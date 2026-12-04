@@ -31,6 +31,7 @@ class CuePlayerTest {
     private var now = 10_000L
     private val prepared = slot<MediaPlayer.OnPreparedListener>()
     private val completed = slot<MediaPlayer.OnCompletionListener>()
+    private val failed = slot<MediaPlayer.OnErrorListener>()
     private var position = 0
     private var playing = false
     private val speaker = device(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)
@@ -42,6 +43,7 @@ class CuePlayerTest {
     private val view = mockk<VideoView>(relaxed = true) {
         every { setOnPreparedListener(capture(prepared)) } answers { }
         every { setOnCompletionListener(capture(completed)) } answers { }
+        every { setOnErrorListener(capture(failed)) } answers { }
         every { currentPosition } answers { position }
         every { isPlaying } answers { playing }
         every { start() } answers { playing = true }
@@ -155,6 +157,21 @@ class CuePlayerTest {
         p.detach()
         p.correctDrift()
 
+        verify(exactly = 0) { view.seekTo(any<Int>()) }
+    }
+
+    @Test
+    fun `a playback error is claimed, so VideoView never shows its own dialog`() {
+        // Unclaimed, VideoView opens an AlertDialog on the view's context, which on
+        // the hall screen is a Presentation window and crashes the app.
+        val p = cuePlayer()
+        p.open(VideoCue(playing = true))
+        assertTrue(failed.captured.onError(player, MediaPlayer.MEDIA_ERROR_UNKNOWN, 0))
+
+        // The broken player is forgotten: drift correction no longer touches it.
+        playing = true
+        now += 60_000
+        p.correctDrift()
         verify(exactly = 0) { view.seekTo(any<Int>()) }
     }
 

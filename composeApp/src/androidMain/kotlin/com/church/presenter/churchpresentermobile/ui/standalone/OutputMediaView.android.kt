@@ -35,6 +35,7 @@ import com.church.presenter.churchpresentermobile.model.VIDEO_SYNC_TOLERANCE_MS
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.expectedPositionMs
 import com.church.presenter.churchpresentermobile.model.shouldSeek
+import com.church.presenter.churchpresentermobile.util.Logger
 
 @Composable
 actual fun OutputWebView(url: String, modifier: Modifier) {
@@ -173,6 +174,19 @@ internal class CuePlayer(
         target.setOnCompletionListener {
             if (cue?.endAction == VideoEndAction.BLACK) onEndedToBlack()
         }
+        // Claim every playback error. Unhandled, VideoView pops its own "Can't play
+        // this video" AlertDialog using the view's context — and on the hall screen
+        // that context is the Presentation window (type 2037), which cannot host a
+        // dialog: the app dies with "Window type mismatch" instead of the slide
+        // simply staying dark. An output surface must never raise UI of its own.
+        target.setOnErrorListener { _, what, extra -> onPlaybackError(what, extra) }
+    }
+
+    /** Forgets the broken player and reports the failure; always handled. */
+    internal fun onPlaybackError(what: Int, extra: Int): Boolean {
+        player = null
+        Logger.e(TAG, "playback failed for $url (what=$what extra=$extra)")
+        return true
     }
 
     fun detach() {
@@ -254,6 +268,8 @@ internal class CuePlayer(
 internal fun phoneOutput(devices: Array<AudioDeviceInfo>): AudioDeviceInfo? =
     devices.firstOrNull { it.type in HEADPHONE_TYPES }
         ?: devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+
+private const val TAG = "OutputVideoView"
 
 private val HEADPHONE_TYPES = setOf(
     AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
