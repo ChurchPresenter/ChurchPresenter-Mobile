@@ -14,10 +14,6 @@ import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -183,25 +179,22 @@ class PresentationService(
      * @param fileBytes Raw bytes of the presentation file.
      * @param fileName  Original file name (used for MIME detection and display).
      */
-    @OptIn(ExperimentalEncodingApi::class)
     suspend fun uploadPresentation(
         fileBytes: ByteArray,
         fileName: String,
     ): Result<UploadPresentationResponse> {
         val url = "${settings.apiBaseUrl}/${ApiConstants.PRESENTATIONS_UPLOAD_ENDPOINT}"
-        val encoded = Base64.encode(fileBytes)
         val mimeType = mimeTypeForExtension(fileName.substringAfterLast('.', "pptx").lowercase())
-        val dataUri = "data:$mimeType;base64,$encoded"
-        val body = """{"name":${json.encodeToString(fileName)},"data":${json.encodeToString(dataUri)}}"""
+        // Streamed, not built as a string: see DataUriUploadBody for the OOM it prevents.
+        val body = DataUriUploadBody(fileName, mimeType, fileBytes)
         Logger.d(
             TAG,
             "uploadPresentation ▶ POST $url  name=$fileName  mime=$mimeType  " +
-                "bytes=${fileBytes.size}  encodedBytes=${encoded.length}"
+                "bytes=${fileBytes.size}  bodyBytes=${body.contentLength}"
         )
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large files
             val response = uploadClient.post(url) {
-                contentType(ContentType.Application.Json)
                 setBody(body)
                 applyApiKey()
             }

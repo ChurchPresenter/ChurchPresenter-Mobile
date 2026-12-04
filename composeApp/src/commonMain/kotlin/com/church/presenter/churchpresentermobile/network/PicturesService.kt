@@ -13,10 +13,6 @@ import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -148,21 +144,18 @@ class PicturesService(
      * The server saves the file, accumulates it in the shared "Device Photos" folder, and
      * returns `{ "ok": true, "folder-id": "device_uploads", "image-index": <N> }`.
      */
-    @OptIn(ExperimentalEncodingApi::class)
     suspend fun uploadPhoto(
         imageBytes: ByteArray,
         fileName: String,
     ): Result<UploadPhotoResponse> {
         val url = "${settings.apiBaseUrl}/${ApiConstants.PICTURES_UPLOAD_ENDPOINT}"
-        val encoded = Base64.encode(imageBytes)
         val mimeType = mimeTypeForExtension(fileName.substringAfterLast('.', "jpg").lowercase())
-        val dataUri = "data:$mimeType;base64,$encoded"
-        val body = """{"name":${json.encodeToString(fileName)},"data":${json.encodeToString(dataUri)}}"""
+        // Streamed, not built as a string: see DataUriUploadBody for the OOM it prevents.
+        val body = DataUriUploadBody(fileName, mimeType, imageBytes)
         Logger.d(TAG, "uploadPhoto ▶ POST $url  name=$fileName  mime=$mimeType  bytes=${imageBytes.size}")
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large photos
             val response = uploadClient.post(url) {
-                contentType(ContentType.Application.Json)
                 setBody(body)
                 applyApiKey()
             }
