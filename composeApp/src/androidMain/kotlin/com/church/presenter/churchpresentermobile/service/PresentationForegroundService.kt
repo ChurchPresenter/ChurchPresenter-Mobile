@@ -19,6 +19,9 @@ import com.church.presenter.churchpresentermobile.present.NowShowing
 import com.church.presenter.churchpresentermobile.util.ActivityHolder
 import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 private const val TAG = "PresentationService"
 
@@ -92,6 +95,7 @@ class PresentationForegroundService : Service() {
 
     override fun onDestroy() {
         running = false
+        renderer.cancel()
         releaseLocks()
         releaseMedia()
         Logger.d(TAG, "presentation service stopped")
@@ -188,6 +192,15 @@ class PresentationForegroundService : Service() {
         @Volatile private var running = false
         @Volatile private var media: PresentationMediaSession? = null
 
+        /** One drawing at a time, newest slide only, posted back on the main thread. */
+        private val renderer by lazy {
+            val main = Handler(Looper.getMainLooper())
+            LatestOnly(
+                scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1)),
+                onMain = { block -> main.post(block) },
+            )
+        }
+
         /**
          * Redraws the notification for what the screens now show. Remembered
          * when the service is not running, so it starts already showing it.
@@ -195,10 +208,20 @@ class PresentationForegroundService : Service() {
         fun show(context: Context, nowShowing: NowShowing?) {
             this.nowShowing = nowShowing
             if (!running) return
-            runCatching {
-                context.getSystemService(NotificationManager::class.java)
-                    ?.notify(NOTIFICATION_ID, buildPresentationNotification(context, url, nowShowing, media))
-            }.onFailure { Logger.e(TAG, "could not update the notification: ${it.message}") }
+            // Drawn off the main thread: laying the slide's words out to fit is
+            // slow enough on a long slide and a slow phone to ANR the app when
+            // every slide change did it inline (see LatestOnly).
+            renderer.submit(
+                work = { runCatching { buildPresentationNotification(context, url, nowShowing, media) } },
+                deliver = { built ->
+                    // Re-checked on the main thread, where onDestroy runs: an ongoing
+                    // notification posted after the service stopped could not be swiped away.
+                    if (!running) return@submit
+                    built.mapCatching {
+                        context.getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, it)
+                    }.onFailure { Logger.e(TAG, "could not update the notification: ${it.message}") }
+                },
+            )
         }
 
         /** What the notification's Close button sends this service. */
