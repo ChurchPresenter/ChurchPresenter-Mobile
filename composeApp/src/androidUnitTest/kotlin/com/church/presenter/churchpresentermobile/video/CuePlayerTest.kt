@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.view.SurfaceHolder
 import android.widget.VideoView
 import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
@@ -32,6 +33,10 @@ class CuePlayerTest {
     private val prepared = slot<MediaPlayer.OnPreparedListener>()
     private val completed = slot<MediaPlayer.OnCompletionListener>()
     private val failed = slot<MediaPlayer.OnErrorListener>()
+    private val surfaceCallback = slot<SurfaceHolder.Callback>()
+    private val holder = mockk<SurfaceHolder>(relaxed = true) {
+        every { addCallback(capture(surfaceCallback)) } answers { }
+    }
     private var position = 0
     private var playing = false
     private val speaker = device(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)
@@ -44,6 +49,7 @@ class CuePlayerTest {
         every { setOnPreparedListener(capture(prepared)) } answers { }
         every { setOnCompletionListener(capture(completed)) } answers { }
         every { setOnErrorListener(capture(failed)) } answers { }
+        every { holder } returns this@CuePlayerTest.holder
         every { currentPosition } answers { position }
         every { isPlaying } answers { playing }
         every { start() } answers { playing = true }
@@ -173,6 +179,36 @@ class CuePlayerTest {
         now += 60_000
         p.correctDrift()
         verify(exactly = 0) { view.seekTo(any<Int>()) }
+    }
+
+    @Test
+    fun `a player released with its surface is not touched again`() {
+        val p = cuePlayer()
+        p.open(VideoCue(playing = true))
+        surfaceCallback.captured.surfaceDestroyed(holder)
+
+        // VideoView has released it; a setter on it would throw.
+        every { player.isLooping = any() } throws IllegalStateException()
+        p.update(view, URL, VideoCue(playing = true, seq = 2), false, false)
+        verify(exactly = 1) { player.isLooping = any() }
+
+        // The surface comes back with a fresh player, which is driven as usual.
+        val reopened = mockk<MediaPlayer>(relaxed = true)
+        prepared.captured.onPrepared(reopened)
+        verify { reopened.isLooping = false }
+    }
+
+    @Test
+    fun `a player that throws is dropped instead of crashing the frame`() {
+        val p = cuePlayer()
+        p.open(VideoCue(playing = true))
+        every { player.isLooping = any() } throws IllegalStateException()
+
+        p.update(view, URL, VideoCue(playing = true, seq = 2), false, false)
+        p.update(view, URL, VideoCue(playing = true, seq = 3), false, false)
+
+        // Tried once, failed, forgotten: the second cue does not try again.
+        verify(exactly = 2) { player.isLooping = any() }
     }
 
     @Test
