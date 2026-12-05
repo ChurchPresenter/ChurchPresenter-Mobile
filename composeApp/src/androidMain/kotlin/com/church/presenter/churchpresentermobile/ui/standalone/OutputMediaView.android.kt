@@ -8,6 +8,7 @@ import android.media.MediaPlayer
 import android.os.Build
 import android.os.SystemClock
 import android.view.Gravity
+import android.view.SurfaceHolder
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -35,6 +36,7 @@ import com.church.presenter.churchpresentermobile.model.VIDEO_SYNC_TOLERANCE_MS
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.expectedPositionMs
 import com.church.presenter.churchpresentermobile.model.shouldSeek
+import com.church.presenter.churchpresentermobile.util.Logger
 
 @Composable
 actual fun OutputWebView(url: String, modifier: Modifier) {
@@ -173,6 +175,33 @@ internal class CuePlayer(
         target.setOnCompletionListener {
             if (cue?.endAction == VideoEndAction.BLACK) onEndedToBlack()
         }
+        // Claim every playback error. Unhandled, VideoView pops its own "Can't play
+        // this video" AlertDialog using the view's context — and on the hall screen
+        // that context is the Presentation window (type 2037), which cannot host a
+        // dialog: the app dies with "Window type mismatch" instead of the slide
+        // simply staying dark. An output surface must never raise UI of its own.
+        target.setOnErrorListener { _, what, extra -> onPlaybackError(what, extra) }
+        // VideoView releases its MediaPlayer whenever its surface goes — the app
+        // backgrounded, the preview scrolled away, the hall screen unplugged — and
+        // builds a new one (with a fresh onPrepared) when the surface returns. The
+        // old reference must go with it: any call on a released player throws.
+        target.holder.addCallback(object : SurfaceHolder.Callback {
+            override fun surfaceCreated(holder: SurfaceHolder) = Unit
+            override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) = Unit
+            override fun surfaceDestroyed(holder: SurfaceHolder) = onSurfaceDestroyed()
+        })
+    }
+
+    /** The view has released its player; wait for the next `onPrepared`. */
+    internal fun onSurfaceDestroyed() {
+        player = null
+    }
+
+    /** Forgets the broken player and reports the failure; always handled. */
+    internal fun onPlaybackError(what: Int, extra: Int): Boolean {
+        player = null
+        Logger.e(TAG, "playback failed for $url (what=$what extra=$extra)")
+        return true
     }
 
     fun detach() {
@@ -207,6 +236,18 @@ internal class CuePlayer(
     private fun apply() {
         val target = view ?: return
         val active = player ?: return
+        // Belt and braces: a player VideoView has already released or put in its
+        // error state throws on every setter. Drop it and wait for the next
+        // onPrepared rather than crash the frame that recomposed us.
+        try {
+            applyTo(target, active)
+        } catch (e: IllegalStateException) {
+            Logger.e(TAG, "player no longer usable, waiting for it to reopen", e)
+            if (player === active) player = null
+        }
+    }
+
+    private fun applyTo(target: VideoView, active: MediaPlayer) {
         val current = cue
         if (current == null) {
             // A video slide that did not come from the transport: the old behaviour.
@@ -254,6 +295,8 @@ internal class CuePlayer(
 internal fun phoneOutput(devices: Array<AudioDeviceInfo>): AudioDeviceInfo? =
     devices.firstOrNull { it.type in HEADPHONE_TYPES }
         ?: devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+
+private const val TAG = "OutputVideoView"
 
 private val HEADPHONE_TYPES = setOf(
     AudioDeviceInfo.TYPE_WIRED_HEADPHONES,

@@ -8,6 +8,7 @@ import com.church.presenter.churchpresentermobile.testutil.mockClient
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.toByteArray
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headersOf
 import io.ktor.http.HttpStatusCode
@@ -204,7 +205,7 @@ class PicturesServiceTest {
             FakeWsSender(),
             mockClient { respond("{}") },
             uploadClient = HttpClient(MockEngine { request ->
-                capture((request.body as io.ktor.http.content.TextContent).text)
+                capture(request.body.toByteArray().decodeToString())
                 respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
             }),
         )
