@@ -73,6 +73,7 @@ import churchpresentermobile.composeapp.generated.resources.section_tag
 import churchpresentermobile.composeapp.generated.resources.section_verse
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryField
+import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.model.SectionType
 import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
@@ -290,8 +291,8 @@ private fun SectionCard(
         )
 
         OutlinedTextField(
-            value = text.layoutSafe(),
-            onValueChange = { onTextChange(it.layoutSafe()) },
+            value = text.take(MAX_FIELD_CHARS).layoutSafe(),
+            onValueChange = { onTextChange(it.take(MAX_FIELD_CHARS).layoutSafe()) },
             placeholder = { Text(stringResource(Res.string.editor_section_text_placeholder), fontSize = 13.sp) },
             minLines = 3,
             // Past this the field scrolls inside itself. Grown to fit, a section that is really a
@@ -381,8 +382,8 @@ internal fun EditorField(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, color = colors.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
         OutlinedTextField(
-            value = value.layoutSafe(),
-            onValueChange = { onValueChange(it.layoutSafe()) },
+            value = value.take(MAX_FIELD_CHARS).layoutSafe(),
+            onValueChange = { onValueChange(it.take(MAX_FIELD_CHARS).layoutSafe()) },
             isError = error != null,
             minLines = minLines,
             // Capped for the reason the section fields are: a value that is really a whole
@@ -481,3 +482,11 @@ private val SECTION_TYPES = SectionType.entries
 
 /** Taller than any real verse, chorus or notice, so an ordinary one never has to scroll. */
 private const val SECTION_MAX_LINES = 12
+
+/**
+ * The most text an editor field will hold. A text field lays out all of its text, not just
+ * the lines it shows, and on a low-end device a few hundred kilobytes held the main thread
+ * long enough for an ANR. Five times the longest section that can be saved still leaves
+ * room to paste a long block and split it.
+ */
+private const val MAX_FIELD_CHARS = LibraryValidation.MAX_SECTION_CHARS * 5
