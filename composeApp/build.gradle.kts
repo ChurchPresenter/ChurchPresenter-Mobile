@@ -1177,9 +1177,11 @@ dependencies {
 // sentry-kotlin-extensions) into the JS/WasmJs dependency graph and breaks
 // resolution there, regardless of its autoInstallation/tracingInstrumentation
 // toggles. So it's deliberately not applied here; Sentry itself works fully via
-// the plain io.sentry:sentry-android dependency in androidMain below — this
-// only costs the "source context" (readable source lines in the Sentry
-// dashboard), not any actual crash/error reporting functionality.
+// the plain io.sentry:sentry-android dependency in androidMain below.
+// The plugin's other job, uploading R8's mapping.txt so Sentry can de-obfuscate
+// Android stack traces, is done instead by android-release.yml: it embeds a
+// ProGuard UUID in assets/sentry-debug-meta.properties before the build and
+// uploads the mapping under that UUID afterwards. Only source context is lost.
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------

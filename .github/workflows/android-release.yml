@@ -101,6 +101,20 @@ jobs:
           echo "$GS_B64" | tr -d '\r\n' | base64 -d > composeApp/google-services.json
           test -s composeApp/google-services.json || { echo "ERROR: composeApp/google-services.json is empty after decode" >&2; exit 1; }
 
+      # Release builds are shrunk by R8, so every Java/Kotlin frame Sentry receives
+      # is an obfuscated name (`a (SourceFile:116)`) until it has this build's
+      # mapping.txt. The UUID ties the two together: it is baked into the app here,
+      # where the Sentry SDK reads it from assets and sends it with every event, and
+      # the mapping is uploaded under the same UUID after the build. The file is
+      # gitignored — it is only ever written here.
+      - name: Embed Sentry ProGuard UUID
+        run: |
+          uuid=$(cat /proc/sys/kernel/random/uuid)
+          mkdir -p composeApp/src/androidMain/assets
+          echo "io.sentry.ProguardUuids=$uuid" > composeApp/src/androidMain/assets/sentry-debug-meta.properties
+          echo "SENTRY_PROGUARD_UUID=$uuid" >> "$GITHUB_ENV"
+          echo "ProGuard UUID: $uuid"
+
       - name: Build release AAB
         if: ${{ inputs.build_type == 'aab' }}
         run: ./gradlew :composeApp:bundleRelease
@@ -127,4 +141,30 @@ jobs:
         with:
           name: release-apk-${{ github.run_number }}
           path: composeApp/build/outputs/apk/release/*.apk
+          retention-days: 30
+
+      # Skips (does not fail) when SENTRY_AUTH_TOKEN is unset, like the iOS dSYM
+      # upload. The mapping is also saved as an artifact, so it can be uploaded by
+      # hand from any past run:
+      #   sentry-cli upload-proguard --uuid <UUID from the log above> mapping.txt
+      - name: Upload ProGuard mapping to Sentry
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: church-projector
+          SENTRY_PROJECT: church-presenter-mobile
+        run: |
+          if [ -z "$SENTRY_AUTH_TOKEN" ]; then
+            echo "⚠️  SENTRY_AUTH_TOKEN is not set — skipping ProGuard mapping upload."
+            echo "   Android stack traces will stay obfuscated in Sentry until it is."
+            exit 0
+          fi
+          curl -sL https://sentry.io/get-cli/ | bash
+          sentry-cli upload-proguard --require-one --uuid "$SENTRY_PROGUARD_UUID" \
+            composeApp/build/outputs/mapping/release/mapping.txt
+
+      - name: Save ProGuard mapping as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-mapping-${{ github.run_number }}
+          path: composeApp/build/outputs/mapping/release/mapping.txt
           retention-days: 30

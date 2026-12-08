@@ -8,37 +8,59 @@ actual object RemoteConfig {
     private const val TAG = "RemoteConfig"
     /** Keeps a failure breadcrumb short — Crashlytics logs are size-limited. */
     private const val BREADCRUMB_MAX = 200
-    private val rc: FirebaseRemoteConfig by lazy { FirebaseRemoteConfig.getInstance() }
+
+    /**
+     * Null when the default FirebaseApp was never initialised in this process.
+     * `FirebaseInitProvider` normally does that before any Activity, but it can
+     * be skipped — a process started in restricted backup/restore mode runs no
+     * content providers — and `getInstance()` then throws IllegalStateException
+     * from MainActivity.onCreate. Remote Config is optional: without it the app
+     * runs on its compiled-in defaults, exactly as it does offline. Analytics
+     * and CrashReporting guard their Firebase handles the same way.
+     */
+    private val rc: FirebaseRemoteConfig? by lazy {
+        runCatching { FirebaseRemoteConfig.getInstance() }
+            .onFailure { Logger.e(TAG, "Firebase unavailable — using defaults", it) }
+            .getOrNull()
+    }
 
     actual fun init(defaults: Map<String, Any>, fetchIntervalSeconds: Long) {
+        val config = rc ?: return
         val settings = FirebaseRemoteConfigSettings.Builder()
             .setMinimumFetchIntervalInSeconds(fetchIntervalSeconds)
             .build()
-        rc.setConfigSettingsAsync(settings)
+        config.setConfigSettingsAsync(settings)
         if (defaults.isNotEmpty()) {
-            rc.setDefaultsAsync(defaults)
+            config.setDefaultsAsync(defaults)
         }
         Logger.d("RemoteConfig", "Initialised — fetchInterval=${fetchIntervalSeconds}s defaults=${defaults.keys}")
     }
 
     actual fun fetchAndActivate(onComplete: (activated: Boolean) -> Unit) {
-        rc.fetchAndActivate()
+        val config = rc ?: return onComplete(false)
+        config.fetchAndActivate()
             .addOnSuccessListener { activated ->
                 Logger.d(TAG, "fetchAndActivate — activated=$activated")
-                Logger.d(TAG, "  is_demo_mode              = ${rc.getBoolean(RemoteConfigKeys.IS_DEMO_MODE)}")
-                Logger.d(TAG, "  maintenance_mode          = ${rc.getBoolean(RemoteConfigKeys.MAINTENANCE_MODE)}")
-                Logger.d(TAG, "  feature_bible             = ${rc.getBoolean(RemoteConfigKeys.FEATURE_BIBLE_ENABLED)}")
-                Logger.d(TAG, "  feature_songs             = ${rc.getBoolean(RemoteConfigKeys.FEATURE_SONGS_ENABLED)}")
+                Logger.d(TAG, "  is_demo_mode              = ${config.getBoolean(RemoteConfigKeys.IS_DEMO_MODE)}")
+                Logger.d(TAG, "  maintenance_mode          = ${config.getBoolean(RemoteConfigKeys.MAINTENANCE_MODE)}")
                 Logger.d(
                     TAG,
-                    "  feature_pictures          = ${rc.getBoolean(RemoteConfigKeys.FEATURE_PICTURES_ENABLED)}"
+                    "  feature_bible             = ${config.getBoolean(RemoteConfigKeys.FEATURE_BIBLE_ENABLED)}"
                 )
                 Logger.d(
                     TAG,
-                    "  feature_presentation      = ${rc.getBoolean(RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED)}"
+                    "  feature_songs             = ${config.getBoolean(RemoteConfigKeys.FEATURE_SONGS_ENABLED)}"
                 )
-                Logger.d(TAG, "  min_app_version           = ${rc.getLong(RemoteConfigKeys.MIN_APP_VERSION)}")
-                Logger.d(TAG, "  announcement_banner       = ${rc.getString(RemoteConfigKeys.ANNOUNCEMENT_BANNER)}")
+                Logger.d(
+                    TAG,
+                    "  feature_pictures          = ${config.getBoolean(RemoteConfigKeys.FEATURE_PICTURES_ENABLED)}"
+                )
+                Logger.d(
+                    TAG,
+                    "  feature_presentation      = ${config.getBoolean(RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED)}"
+                )
+                Logger.d(TAG, "  min_app_version           = ${config.getLong(RemoteConfigKeys.MIN_APP_VERSION)}")
+                Logger.d(TAG, "  announcement_banner       = ${config.getString(RemoteConfigKeys.ANNOUNCEMENT_BANNER)}")
                 onComplete(activated)
             }
             .addOnFailureListener { e ->
@@ -55,12 +77,12 @@ actual object RemoteConfig {
     }
 
     actual fun getString(key: String, default: String): String =
-        rc.getString(key).ifEmpty { default }
+        rc?.getString(key).orEmpty().ifEmpty { default }
 
     actual fun getBoolean(key: String, default: Boolean): Boolean =
-        rc.getBoolean(key)
+        rc?.getBoolean(key) ?: default
 
     actual fun getLong(key: String, default: Long): Long =
-        rc.getLong(key)
+        rc?.getLong(key) ?: default
 }
 

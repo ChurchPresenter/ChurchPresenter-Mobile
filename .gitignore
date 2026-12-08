@@ -28,3 +28,6 @@ iosApp/Configuration/Signing.xcconfig
 
 kotlin-js-store/
 /.claude
+
+# Sentry ProGuard UUID — written by android-release.yml for each release build
+composeApp/src/androidMain/assets/sentry-debug-meta.properties

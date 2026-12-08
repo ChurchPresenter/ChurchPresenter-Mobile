@@ -11,6 +11,7 @@ import com.church.presenter.churchpresentermobile.model.SectionType
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.ValidationResult
+import com.church.presenter.churchpresentermobile.model.splitToFit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,7 +48,7 @@ class LibraryEditorViewModel(
 
     /** Loads [id] for editing, or starts a new song when it is null or unknown. */
     fun editSong(id: String?) {
-        _song.value = id?.let(repository::song) ?: blankSong()
+        _song.value = (id?.let(repository::song) ?: blankSong()).withSectionsThatFit()
         _isDirty.value = false
         revalidateSong()
     }
@@ -106,6 +107,27 @@ class LibraryEditorViewModel(
             sections = song.sections.toMutableList().apply {
                 removeAt(index)
                 addAll(index, replacements)
+            }
+        )
+    }
+
+    /**
+     * Splits every section too long to save into sections that are not.
+     *
+     * An import can put a whole file into one section. Saving refuses it anyway, and laying
+     * it out in the editor's text field froze the main thread long enough for an ANR on
+     * low-end devices, so the editor opens with the split the save button would ask for.
+     * Nothing is stored until the user saves.
+     */
+    private fun LocalSong.withSectionsThatFit(): LocalSong {
+        if (sections.none { it.text.length > LibraryValidation.MAX_SECTION_CHARS }) return this
+        return copy(
+            sections = sections.flatMap { section ->
+                if (section.text.length <= LibraryValidation.MAX_SECTION_CHARS) {
+                    listOf(section)
+                } else {
+                    splitToFit(section.text).map { section.copy(text = it, label = null) }
+                }
             }
         )
     }
