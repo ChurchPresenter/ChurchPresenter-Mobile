@@ -47,6 +47,25 @@ enum class SlideReferenceSize(val scale: Float) {
     LARGE(1.6f),
 }
 
+/**
+ * How much a photo backdrop is darkened so the words stay legible over it. [alpha] is the
+ * black laid over the picture; [MEDIUM] is what every output used before this was a setting.
+ */
+@Serializable
+enum class SlideBackdropDim(val alpha: Float) {
+    NONE(0f),
+    LIGHT(0.3f),
+    MEDIUM(0.6f),
+    HEAVY(0.8f),
+}
+
+/** How a photo backdrop is placed: [FILL] crops it to cover the screen, [FIT] shows all of it. */
+@Serializable
+enum class SlideBackdropFit {
+    FILL,
+    FIT,
+}
+
 /** What sits behind the slide text. */
 @Serializable
 enum class SlideBackdrop {
@@ -113,6 +132,8 @@ enum class SlideVerticalAlign {
  * @property showChords Whether chords are drawn with the words, on every output
  *   as well as the phone.
  * @property margin How much room is left around the words.
+ * @property backdropDim How much a photo backdrop is darkened.
+ * @property backdropFit Whether a photo backdrop fills the screen or is shown whole.
  * @property referenceSize How large the reference line is drawn.
  * @property autoFitText Shrink the words until the whole slide fits, rather than
  *   letting a long verse run off the bottom of the screen. On by default: a verse
@@ -144,6 +165,8 @@ data class SlideTheme(
     val verticalAlign: SlideVerticalAlign = SlideVerticalAlign.TOP,
     val margin: SlideMargin = SlideMargin.MEDIUM,
     val referenceSize: SlideReferenceSize = SlideReferenceSize.MEDIUM,
+    val backdropDim: SlideBackdropDim = SlideBackdropDim.MEDIUM,
+    val backdropFit: SlideBackdropFit = SlideBackdropFit.FILL,
     val autoFitText: Boolean = true,
     val ignoreLineBreaks: Boolean = false,
 )

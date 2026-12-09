@@ -590,6 +590,14 @@
     <string name="standalone_backdrop_image">Image</string>
     <string name="standalone_backdrop_black">Black</string>
     <string name="standalone_text_size">Text size</string>
+    <string name="standalone_photo_dim">Photo darkening</string>
+    <string name="standalone_dim_none">None</string>
+    <string name="standalone_dim_light">Light</string>
+    <string name="standalone_dim_medium">Medium</string>
+    <string name="standalone_dim_heavy">Heavy</string>
+    <string name="standalone_photo_fit">Photo placement</string>
+    <string name="standalone_fit_fill">Fill screen</string>
+    <string name="standalone_fit_whole">Show whole photo</string>
     <string name="standalone_reference_size">Reference size</string>
     <string name="standalone_size_small">Small</string>
     <string name="standalone_size_medium">Medium</string>

@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
+import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
 import com.church.presenter.churchpresentermobile.library.Chords
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
 import com.church.presenter.churchpresentermobile.model.showsReference
@@ -273,10 +275,15 @@ private fun Backdrop(slide: Slide) {
                 AsyncImage(
                     model = url,
                     contentDescription = null,
+                    contentScale = if (slide.theme.backdropFit == SlideBackdropFit.FIT) {
+                        ContentScale.Fit
+                    } else {
+                        ContentScale.Crop
+                    },
                     modifier = Modifier.fillMaxSize(),
                 )
                 // Scrim: unmodified photos almost never carry legible white text.
-                Box(Modifier.fillMaxSize().background(IMAGE_SCRIM))
+                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = slide.theme.backdropDim.alpha)))
             }
         }
     }
@@ -398,7 +405,6 @@ private const val CORNER_PAD = 0.035f
 /** Only reached when a theme carries an unreadable color — the defaults live in SlideTheme. */
 private val GRADIENT_TOP = Color(0xFF2A1D5E)
 private val GRADIENT_BOTTOM = Color(0xFF05060D)
-private val IMAGE_SCRIM = Color(0x99000000)
 
 /** The kinds whose media *is* the slide, so nothing of the text layer is drawn over it. */
 private val MEDIA_KINDS = setOf(SlideKind.WEB, SlideKind.VIDEO, SlideKind.CANVAS)
