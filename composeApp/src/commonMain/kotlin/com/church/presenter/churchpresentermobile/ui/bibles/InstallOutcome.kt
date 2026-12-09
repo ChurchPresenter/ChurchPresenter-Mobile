@@ -21,6 +21,7 @@ import churchpresentermobile.composeapp.generated.resources.bibles_failure_netwo
 import churchpresentermobile.composeapp.generated.resources.bibles_failure_no_verses
 import churchpresentermobile.composeapp.generated.resources.bibles_failure_not_a_bible
 import churchpresentermobile.composeapp.generated.resources.bibles_failure_storage
+import churchpresentermobile.composeapp.generated.resources.bibles_failure_unknown
 import churchpresentermobile.composeapp.generated.resources.bibles_field_books
 import churchpresentermobile.composeapp.generated.resources.bibles_field_license
 import churchpresentermobile.composeapp.generated.resources.bibles_field_source
@@ -101,6 +102,7 @@ internal fun failureText(failure: InstallFailure): String = stringResource(
         InstallFailure.ENCODING -> Res.string.bibles_failure_encoding
         InstallFailure.NO_VERSES -> Res.string.bibles_failure_no_verses
         InstallFailure.STORAGE -> Res.string.bibles_failure_storage
+        InstallFailure.UNKNOWN -> Res.string.bibles_failure_unknown
     },
 )
 

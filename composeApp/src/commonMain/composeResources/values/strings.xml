@@ -1116,6 +1116,7 @@
     <string name="bibles_failure_not_a_bible">It isn’t Zefania, USFX or Beblia XML — no &lt;XMLBIBLE&gt;, &lt;usfx&gt; or &lt;bible&gt; root was found. Check you exported the whole Bible, not a single chapter.</string>
     <string name="bibles_failure_encoding">The file uses a text encoding this app can’t read. Save it as UTF-8 and try again.</string>
     <string name="bibles_failure_no_verses">The file was read, but it contains no verses.</string>
+    <string name="bibles_failure_unknown">Something went wrong installing this Bible. The problem has been reported — try again, or pick another translation.</string>
     <string name="bibles_failure_storage">The Bible couldn’t be saved on this device. Free up some space and try again.</string>
     <string name="bibles_convert_title">Convert to .spb</string>
     <string name="bibles_convert_subtitle">Zefania XML · eBible USFX · Beblia XML</string>

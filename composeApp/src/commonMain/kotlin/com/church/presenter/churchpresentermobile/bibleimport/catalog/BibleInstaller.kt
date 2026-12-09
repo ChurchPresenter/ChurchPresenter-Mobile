@@ -49,6 +49,9 @@ enum class InstallFailure {
 
     /** The device would not store it. */
     STORAGE,
+
+    /** Something nobody anticipated went wrong; the report carries the details. */
+    UNKNOWN,
 }
 
 class InstallException(

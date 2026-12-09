@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.bibleimport.catalog
 
 import com.church.presenter.churchpresentermobile.library.FileStore
 import com.church.presenter.churchpresentermobile.library.createFileStore
+import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -9,6 +10,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private const val TAG = "BibleWebCatalog"
+
+/** A catalogue that would not load, sent to the crash reporter — see [BibleDownloads]. */
+private fun reportFailure(source: BibleSource, cause: Exception) {
+    CrashReporting.setCustomKey("bible_catalogue_source", source.name)
+    CrashReporting.recordException(cause)
+}
 
 /** One source's list and how it was obtained. */
 private typealias Loaded = Pair<List<CatalogBible>, SourceStatus>
@@ -150,13 +157,19 @@ class BibleWebCatalog(
             }
             response.status == HTTP_FORBIDDEN && response.headers["x-ratelimit-remaining"] == "0" ->
                 fallback(cached, SourceStatus.RateLimited(response.headers["x-ratelimit-reset"]?.toLongOrNull()))
-            !response.isSuccess -> fallback(cached, SourceStatus.Failed)
+            !response.isSuccess -> {
+                reportFailure(source, IllegalStateException("${source.name} catalogue answered ${response.status}"))
+                fallback(cached, SourceStatus.Failed)
+            }
             else -> {
                 val body = response.body.decodeToString()
                 parse(body)?.let { parsed ->
                     writeCache(source, body, response.headers["etag"].orEmpty())
                     parsed to SourceStatus.Fresh(now())
-                } ?: fallback(cached, SourceStatus.Failed)
+                } ?: run {
+                    reportFailure(source, IllegalStateException("${source.name} catalogue unusable (${body.length})"))
+                    fallback(cached, SourceStatus.Failed)
+                }
             }
         }
     }
@@ -173,6 +186,7 @@ class BibleWebCatalog(
     } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
         // Ktor surfaces a dropped connection as several unrelated exception types per engine.
         Logger.e(TAG, "${source.name} catalogue fetch failed: ${e.message}")
+        reportFailure(source, e)
         null
     }
 
