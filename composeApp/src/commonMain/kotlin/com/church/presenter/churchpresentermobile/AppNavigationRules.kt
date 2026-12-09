@@ -17,6 +17,17 @@ import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
  */
 
 /**
+ * The tab the app opens on: one a shortcut asked for, if this mode has it, or
+ * else the mode's first.
+ *
+ * It was always Songs, which is first in remote but not in standalone — and
+ * opening on a page that is not the strip's first left the header and strip on
+ * one tab with another tab's content under them.
+ */
+internal fun startTab(requested: AppTab?, tabs: List<AppTab>): AppTab =
+    requested?.takeIf { it in tabs } ?: tabs.first()
+
+/**
  * The tab to show, given what was selected and what the strip now holds.
  *
  * `selectedTab` is remembered across a mode switch, so it can name a tab the
@@ -26,13 +37,19 @@ internal fun settledTab(selected: AppTab, tabs: List<AppTab>): AppTab =
     if (selected in tabs) selected else tabs.first()
 
 /**
- * The More destination to keep open after a mode switch.
+ * The More destination to keep open after a mode switch, or after the window
+ * changes shape.
  *
  * Standalone cannot fill the desktop-backed screens, so one left open would
  * strand the operator somewhere the launcher no longer offers a way back to.
+ * The canvas likewise closes when the window narrows past [tablet] — an iPad
+ * entering Split View — since it has no layout for the narrower window.
  */
-internal fun settledMoreDestination(current: MoreDestination?, mode: AppMode): MoreDestination? =
-    current?.takeIf { it in MoreDestination.forMode(mode) }
+internal fun settledMoreDestination(
+    current: MoreDestination?,
+    mode: AppMode,
+    tablet: Boolean = false,
+): MoreDestination? = current?.takeIf { it in MoreDestination.forMode(mode, tablet) }
 
 /** The page in the pager that shows [tab], or the first page when it has none. */
 internal fun pageForTab(tab: AppTab, tabs: List<AppTab>): Int =
@@ -44,8 +61,8 @@ internal fun tabForPage(page: Int, tabs: List<AppTab>): AppTab =
 
 /** The name a tab reports to the "Pages and screens" report. */
 internal fun tabScreenName(tab: AppTab): String = when (tab) {
-    AppTab.PRESENT -> AnalyticsScreen.STANDALONE
     AppTab.LIBRARY -> AnalyticsScreen.LIBRARY
+    AppTab.ANNOUNCEMENTS -> AnalyticsScreen.ANNOUNCEMENTS
     AppTab.SONGS -> AnalyticsScreen.SONGS
     AppTab.BIBLE -> AnalyticsScreen.BIBLE_BOOKS
     AppTab.MEDIA -> AnalyticsScreen.MEDIA
@@ -55,21 +72,80 @@ internal fun tabScreenName(tab: AppTab): String = when (tab) {
 }
 
 /**
- * The name a More sub-screen reports, or null for one that reports nothing.
- *
- * Contact posts to a public endpoint rather than being a screen of the app's
- * own data, and the launcher grid itself is already covered by the More tab.
+ * The name a More sub-screen reports, or null for the launcher grid, which is
+ * already covered by the More tab.
  */
 internal fun moreScreenName(destination: MoreDestination?): String? = when (destination) {
     MoreDestination.CALENDAR -> AnalyticsScreen.CALENDAR
+    MoreDestination.CANVAS -> AnalyticsScreen.CANVAS
     MoreDestination.PICTURES -> AnalyticsScreen.PICTURES
     MoreDestination.QA -> AnalyticsScreen.QA_ADMIN
     MoreDestination.DICTIONARY -> AnalyticsScreen.DICTIONARY
     MoreDestination.ANNOUNCEMENTS -> AnalyticsScreen.ANNOUNCEMENTS
     MoreDestination.WEB -> AnalyticsScreen.WEB
     MoreDestination.REPORT -> AnalyticsScreen.CCLI_REPORT
-    MoreDestination.CONTACT -> null
+    MoreDestination.CONTACT -> AnalyticsScreen.CONTACT
     null -> null
+}
+
+/** Which full-screen step of startup, if any, is covering the app. */
+internal enum class StartupGate { SPLASH, MODE_PICKER, STATUS, CONNECT_SETUP }
+
+/** Which overlay, if any, is drawn over the tabs — the topmost when several are. */
+internal enum class AppOverlay { CONTACT, BIBLES, SETTINGS, CANVAS, SCHEDULE_DRAWER }
+
+/** Which Library editor, if any, has replaced the Library list. */
+internal enum class LibraryEditor { SONG, ANNOUNCEMENT }
+
+/** Everything that decides which screen the operator is looking at. */
+internal data class ScreenLocation(
+    val gate: StartupGate? = null,
+    val overlay: AppOverlay? = null,
+    val tab: AppTab,
+    val moreDestination: MoreDestination? = null,
+    val inSongDetail: Boolean = false,
+    val bibleHasBook: Boolean = false,
+    val bibleHasChapter: Boolean = false,
+    val libraryEditor: LibraryEditor? = null,
+)
+
+/**
+ * The one name the "Pages and screens" report should show for [where], or null
+ * where the screen on show reports its own pages.
+ *
+ * Settings and the Bibles manager return null: each has pages of its own that
+ * only it knows about, and logs them itself. Everything else is decided here, so
+ * that leaving an overlay re-reports the screen underneath it — which scattered
+ * per-screen effects never did, leaving the time spent there credited to
+ * whichever overlay was opened last.
+ */
+internal fun currentScreenName(where: ScreenLocation): String? = when {
+    where.gate != null -> when (where.gate) {
+        StartupGate.SPLASH -> AnalyticsScreen.SPLASH
+        StartupGate.MODE_PICKER -> AnalyticsScreen.MODE_PICKER
+        StartupGate.STATUS -> AnalyticsScreen.STATUS
+        StartupGate.CONNECT_SETUP -> AnalyticsScreen.CONNECT_SETUP
+    }
+    where.overlay != null -> when (where.overlay) {
+        AppOverlay.CONTACT -> AnalyticsScreen.CONTACT
+        AppOverlay.BIBLES, AppOverlay.SETTINGS -> null
+        AppOverlay.CANVAS -> AnalyticsScreen.CANVAS
+        AppOverlay.SCHEDULE_DRAWER -> AnalyticsScreen.SCHEDULE
+    }
+    else -> tabContentScreenName(where)
+}
+
+/** The screen inside the tab strip: a tab, or the detail it has drilled into. */
+private fun tabContentScreenName(where: ScreenLocation): String = when (where.tab) {
+    AppTab.SONGS -> if (where.inSongDetail) AnalyticsScreen.SONG_DETAIL else AnalyticsScreen.SONGS
+    AppTab.BIBLE -> bibleScreenName(where.bibleHasBook, where.bibleHasChapter)
+    AppTab.MORE -> moreScreenName(where.moreDestination) ?: AnalyticsScreen.MORE
+    AppTab.LIBRARY -> when (where.libraryEditor) {
+        LibraryEditor.SONG -> AnalyticsScreen.SONG_EDITOR
+        LibraryEditor.ANNOUNCEMENT -> AnalyticsScreen.ANNOUNCEMENT_EDITOR
+        null -> AnalyticsScreen.LIBRARY
+    }
+    else -> tabScreenName(where.tab)
 }
 
 /** How deep into the Bible the operator is, in the report's terms. */
@@ -121,10 +197,10 @@ internal fun tabDrawsOwnHeader(tab: AppTab, twoPane: Boolean): Boolean =
  * The tabs that lay themselves out in panes.
  *
  * Everything but [AppTab.PRESENTATION], which the tablet design does not cover —
- * it keeps the single bar and the one-screen layout until it does.
+ * it keeps the single bar and the one-screen layout until it does — and
+ * [AppTab.ANNOUNCEMENTS], a single list that the shell's one header serves.
  */
 private val TABS_WITH_PANE_HEADERS = setOf(
-    AppTab.PRESENT,
     AppTab.SONGS,
     AppTab.BIBLE,
     AppTab.MEDIA,

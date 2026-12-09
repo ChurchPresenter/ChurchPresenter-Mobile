@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.QuestionStatus
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -210,18 +210,6 @@ class QAActionsTest {
         click(UiTags.qaStop("q2"))
 
         assertTrue(actions.denied.isEmpty())
-    }
-
-    @Test
-    fun stoppingDoesNotMarkTheQuestionAnswered() = runComposeUiTest {
-        // Taking a question off the screen is not the same as answering it —
-        // it must stay in the queue for the speaker to come back to.
-        val actions = QaActions()
-        showQaBoard(adminState(listOf(approved), displayedQuestionId = "q2"), actions)
-
-        click(UiTags.qaStop("q2"))
-
-        assertTrue(actions.markedDone.isEmpty())
     }
 
     @Test

@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideKind
@@ -104,7 +104,7 @@ class OutputBackdropTest {
         // take the audience screen down.
         showScreen {
             StandaloneOutputScreen(
-                slide(theme = SlideTheme(gradientTop = "not a colour", gradientBottom = ""))
+                slide(theme = SlideTheme(gradientTop = "not a color", gradientBottom = ""))
             )
         }
 

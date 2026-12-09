@@ -27,19 +27,41 @@ class AppNavigationRulesTest {
     // ── Settling the tab after a mode switch ─────────────────────────────
 
     @Test
+    fun `standalone opens on its first tab, not on songs`() {
+        // Opening on Songs, which is not standalone's first, left the header and
+        // strip on one tab with the Songs list under them.
+        assertEquals(AppTab.BIBLE, startTab(null, standaloneTabs))
+    }
+
+    @Test
+    fun `remote still opens on songs`() {
+        assertEquals(AppTab.SONGS, startTab(null, remoteTabs))
+    }
+
+    @Test
+    fun `a shortcut's tab is opened when this mode has it`() {
+        assertEquals(AppTab.LIBRARY, startTab(AppTab.LIBRARY, standaloneTabs))
+    }
+
+    @Test
+    fun `a shortcut's tab this mode lacks opens the first instead`() {
+        assertEquals(AppTab.BIBLE, startTab(AppTab.PRESENTATION, standaloneTabs))
+    }
+
+    @Test
     fun `a tab the strip still has is kept`() {
         assertEquals(AppTab.SONGS, settledTab(AppTab.SONGS, standaloneTabs))
     }
 
     @Test
     fun `a tab the strip has lost falls back to the first`() {
-        // MEDIA is remote-only; standalone opens on the live controller.
-        assertEquals(AppTab.PRESENT, settledTab(AppTab.MEDIA, standaloneTabs))
+        // PRESENTATION is remote-only.
+        assertEquals(AppTab.BIBLE, settledTab(AppTab.PRESENTATION, standaloneTabs))
     }
 
     @Test
     fun `a standalone-only tab falls back when going remote`() {
-        assertEquals(AppTab.SONGS, settledTab(AppTab.PRESENT, remoteTabs))
+        assertEquals(AppTab.SONGS, settledTab(AppTab.ANNOUNCEMENTS, remoteTabs))
     }
 
     @Test
@@ -49,7 +71,7 @@ class AppNavigationRulesTest {
 
     @Test
     fun `the presentation tab falls back when going standalone`() {
-        assertEquals(AppTab.PRESENT, settledTab(AppTab.PRESENTATION, standaloneTabs))
+        assertEquals(AppTab.BIBLE, settledTab(AppTab.PRESENTATION, standaloneTabs))
     }
 
     @Test
@@ -107,20 +129,15 @@ class AppNavigationRulesTest {
     }
 
     @Test
-    fun `notices stay open across a switch to standalone`() {
-        // A different screen with the same name, but the operator still has one.
-        assertEquals(
-            MoreDestination.ANNOUNCEMENTS,
-            settledMoreDestination(MoreDestination.ANNOUNCEMENTS, AppMode.STANDALONE),
-        )
+    fun `the remote composer closes on a switch to standalone`() {
+        // Standalone has its own Announcements tab, not this desktop-backed screen.
+        assertNull(settledMoreDestination(MoreDestination.ANNOUNCEMENTS, AppMode.STANDALONE))
     }
 
     @Test
-    fun `the web screen stays open across a switch to standalone`() {
-        assertEquals(
-            MoreDestination.WEB,
-            settledMoreDestination(MoreDestination.WEB, AppMode.STANDALONE),
-        )
+    fun `the web screen closes on a switch to standalone`() {
+        // Web is remote-only, so one left open would strand the operator.
+        assertNull(settledMoreDestination(MoreDestination.WEB, AppMode.STANDALONE))
     }
 
     @Test
@@ -142,6 +159,20 @@ class AppNavigationRulesTest {
         MoreDestination.forMode(AppMode.REMOTE).forEach {
             assertEquals(it, settledMoreDestination(it, AppMode.REMOTE))
         }
+    }
+
+    @Test
+    fun `the canvas stays open on a tablet and closes when the window narrows`() {
+        assertEquals(
+            MoreDestination.CANVAS,
+            settledMoreDestination(MoreDestination.CANVAS, AppMode.STANDALONE, tablet = true),
+        )
+        assertEquals(
+            MoreDestination.CANVAS,
+            settledMoreDestination(MoreDestination.CANVAS, AppMode.REMOTE, tablet = true),
+        )
+        assertNull(settledMoreDestination(MoreDestination.CANVAS, AppMode.STANDALONE, tablet = false))
+        assertNull(settledMoreDestination(MoreDestination.CANVAS, AppMode.CALENDAR, tablet = true))
     }
 
     @Test
@@ -176,7 +207,7 @@ class AppNavigationRulesTest {
 
     @Test
     fun `a tab the strip has lost falls back to the first page`() {
-        assertEquals(0, pageForTab(AppTab.MEDIA, standaloneTabs))
+        assertEquals(0, pageForTab(AppTab.PRESENTATION, standaloneTabs))
     }
 
     @Test
@@ -230,8 +261,8 @@ class AppNavigationRulesTest {
     }
 
     @Test
-    fun `the live controller reports the standalone screen`() {
-        assertEquals(AnalyticsScreen.STANDALONE, tabScreenName(AppTab.PRESENT))
+    fun `the announcements tab reports the announcements screen`() {
+        assertEquals(AnalyticsScreen.ANNOUNCEMENTS, tabScreenName(AppTab.ANNOUNCEMENTS))
     }
 
     @Test
@@ -299,10 +330,94 @@ class AppNavigationRulesTest {
     }
 
     @Test
-    fun `the contact form reports nothing`() {
-        // It is a form posting to a public endpoint, not a screen of the app's
-        // own content.
-        assertNull(moreScreenName(MoreDestination.CONTACT))
+    fun `the contact form and canvas report themselves`() {
+        assertEquals(AnalyticsScreen.CONTACT, moreScreenName(MoreDestination.CONTACT))
+        assertEquals(AnalyticsScreen.CANVAS, moreScreenName(MoreDestination.CANVAS))
+    }
+
+    @Test
+    fun `a startup gate outranks everything behind it`() {
+        val where = ScreenLocation(
+            gate = StartupGate.STATUS,
+            overlay = AppOverlay.SCHEDULE_DRAWER,
+            tab = AppTab.SONGS,
+            inSongDetail = true,
+        )
+
+        assertEquals(AnalyticsScreen.STATUS, currentScreenName(where))
+    }
+
+    @Test
+    fun `every startup gate reports a name`() {
+        StartupGate.entries.forEach { gate ->
+            assertTrue(currentScreenName(ScreenLocation(gate = gate, tab = AppTab.SONGS))!!.isNotBlank())
+        }
+    }
+
+    @Test
+    fun `settings and the bibles manager leave the reporting to themselves`() {
+        assertNull(currentScreenName(ScreenLocation(overlay = AppOverlay.SETTINGS, tab = AppTab.SONGS)))
+        assertNull(currentScreenName(ScreenLocation(overlay = AppOverlay.BIBLES, tab = AppTab.BIBLE)))
+    }
+
+    @Test
+    fun `the open schedule drawer reports the schedule`() {
+        val where = ScreenLocation(overlay = AppOverlay.SCHEDULE_DRAWER, tab = AppTab.MEDIA)
+
+        assertEquals(AnalyticsScreen.SCHEDULE, currentScreenName(where))
+    }
+
+    @Test
+    fun `closing an overlay reports the screen beneath it again`() {
+        // The whole point of one derived name: the effect re-fires when it changes back.
+        val beneath = ScreenLocation(tab = AppTab.SONGS, inSongDetail = true)
+
+        assertEquals(AnalyticsScreen.CONTACT, currentScreenName(beneath.copy(overlay = AppOverlay.CONTACT)))
+        assertEquals(AnalyticsScreen.SONG_DETAIL, currentScreenName(beneath))
+    }
+
+    @Test
+    fun `a song detail reports itself, not the list`() {
+        assertEquals(
+            AnalyticsScreen.SONG_DETAIL,
+            currentScreenName(ScreenLocation(tab = AppTab.SONGS, inSongDetail = true)),
+        )
+        assertEquals(AnalyticsScreen.SONGS, currentScreenName(ScreenLocation(tab = AppTab.SONGS)))
+    }
+
+    @Test
+    fun `the bible reports how deep the operator is`() {
+        val where = ScreenLocation(tab = AppTab.BIBLE, bibleHasBook = true, bibleHasChapter = true)
+
+        assertEquals(AnalyticsScreen.BIBLE_VERSES, currentScreenName(where))
+    }
+
+    @Test
+    fun `the more launcher reports More and a destination reports itself`() {
+        assertEquals(AnalyticsScreen.MORE, currentScreenName(ScreenLocation(tab = AppTab.MORE)))
+        assertEquals(
+            AnalyticsScreen.DICTIONARY,
+            currentScreenName(ScreenLocation(tab = AppTab.MORE, moreDestination = MoreDestination.DICTIONARY)),
+        )
+    }
+
+    @Test
+    fun `the library editors report themselves`() {
+        assertEquals(
+            AnalyticsScreen.SONG_EDITOR,
+            currentScreenName(ScreenLocation(tab = AppTab.LIBRARY, libraryEditor = LibraryEditor.SONG)),
+        )
+        assertEquals(
+            AnalyticsScreen.ANNOUNCEMENT_EDITOR,
+            currentScreenName(ScreenLocation(tab = AppTab.LIBRARY, libraryEditor = LibraryEditor.ANNOUNCEMENT)),
+        )
+        assertEquals(AnalyticsScreen.LIBRARY, currentScreenName(ScreenLocation(tab = AppTab.LIBRARY)))
+    }
+
+    @Test
+    fun `a settings page is named after its section`() {
+        assertEquals(AnalyticsScreen.SETTINGS, AnalyticsScreen.settingsSection(null))
+        assertEquals("Settings – Server", AnalyticsScreen.settingsSection("Server"))
     }
 
     @Test

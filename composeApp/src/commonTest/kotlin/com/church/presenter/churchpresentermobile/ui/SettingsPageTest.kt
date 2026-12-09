@@ -2,7 +2,7 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
@@ -131,7 +131,7 @@ class SettingsPageTest {
     @Test
     fun checkingTheStatusReachesTheSheet() = runComposeUiTest {
         val recorder = Recorder()
-        showPage(SettingsSection.SERVER, recorder = recorder)
+        showPage(SettingsSection.SERVER, status = StatusUiState.Error("refused"), recorder = recorder)
 
         click(UiTags.SETTINGS_CHECK_STATUS)
 

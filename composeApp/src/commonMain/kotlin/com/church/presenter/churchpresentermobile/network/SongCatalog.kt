@@ -17,7 +17,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 private const val TAG = "SongCatalog"
 
@@ -59,6 +62,8 @@ data class LoadedSong(val detail: SongDetail, val deck: SlideDeck)
  *
  * @param library The on-device library. Null means remote-only, which is the
  *   right default for previews and for tests that predate standalone.
+ * @param work Where a song is turned into slides. Not the main thread: the work grows with the
+ *   song, and a song that is really a whole file pasted in held the UI long enough for an ANR.
  */
 class SongCatalog(
     private val mode: StateFlow<AppMode>,
@@ -66,6 +71,7 @@ class SongCatalog(
     private val library: LibraryRepository? = null,
     /** The desktop's songbooks as last received, from the LAN or the relay, for planning away from church. */
     private val catalogStore: SongCatalogStore? = null,
+    private val work: CoroutineDispatcher = Dispatchers.Default,
 ) {
     /** True when songs are being served from this device rather than a desktop. */
     val isLocal: Boolean
@@ -118,11 +124,13 @@ class SongCatalog(
      * with the church computer off. The two name a song the same way (`songbook::number`), so
      * the desktop finds either in its own library when the plan comes back.
      */
-    suspend fun listForPlanning(): List<Song> {
-        if (isLocal) return list().getOrDefault(emptyList())
+    suspend fun listForPlanning(): List<Song> = withContext(work) {
+        // Off the main thread: the desktop's catalog is every songbook it has, decoded and then
+        // written to disk here, and the calendar's song list froze until it was done.
+        if (isLocal) return@withContext list().getOrDefault(emptyList())
         val fromDesktop = remote.getSongs().getOrNull()
         val fromCatalog = if (fromDesktop == null) catalogStore?.songs().orEmpty() else emptyList()
-        return when {
+        when {
             fromDesktop != null -> {
                 // The desktop is here: take its songbooks too, so the lengths -- and the list
                 // itself, next time the desktop is off -- are the current ones.
@@ -146,7 +154,7 @@ class SongCatalog(
     }
 
     /** How long each song usually runs on the desktop -- what the songbooks carry -- for planning a service. */
-    fun durations(): SongDurations = catalogStore?.durations() ?: SongDurations.NONE
+    suspend fun durations(): SongDurations = withContext(work) { catalogStore?.durations() ?: SongDurations.NONE }
 
     /**
      * Lyrics for [song], plus the deck to project.
@@ -161,13 +169,13 @@ class SongCatalog(
     suspend fun detail(song: Song): Result<LoadedSong> {
         val local = library.takeIf { isLocal }
             ?: return remote.getSongDetail(song.number, song.bookName, song.id, song.title)
-                .map { LoadedSong(it, SlideDeckBuilder.fromSong(song, it)) }
+                .map { withContext(work) { LoadedSong(it, SlideDeckBuilder.fromSong(song, it)) } }
 
         val match = resolve(local, song)
             ?: return Result.failure(NoSuchElementException("That song is no longer in your library"))
 
         return Result.success(
-            LoadedSong(LocalSongAdapter.toDetail(match), SlideDeckBuilder.fromLocalSong(match))
+            withContext(work) { LoadedSong(LocalSongAdapter.toDetail(match), SlideDeckBuilder.fromLocalSong(match)) }
         )
     }
 

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -49,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.media_title
-import churchpresentermobile.composeapp.generated.resources.media_load_label
 import churchpresentermobile.composeapp.generated.resources.media_url_placeholder
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
@@ -196,7 +195,7 @@ fun MediaScreen(
             Spacer(Modifier.height(24.dp))
         }
 
-        SnackbarHost(snackbarHostState, modifier = Modifier.align(Alignment.BottomCenter))
+        ToastHost(snackbarHostState)
     }
 }
 
@@ -217,11 +216,16 @@ internal fun UrlField(value: String, onValueChange: (String) -> Unit, modifier: 
         Icon(Icons.Outlined.Link, contentDescription = null, tint = colors.accent, modifier = Modifier.size(16.dp))
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) {
-                Text(stringResource(Res.string.media_url_placeholder), color = colors.muted, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
+                Text(
+                    stringResource(Res.string.media_url_placeholder),
+                    color = colors.muted,
+                    fontSize = 13.sp,
+                    fontFamily = FontFamily.Monospace,
+                )
             }
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
+                value = value.layoutSafe(),
+                onValueChange = { onValueChange(it.layoutSafe()) },
                 singleLine = true,
                 textStyle = TextStyle(color = colors.text, fontSize = 13.sp, fontFamily = FontFamily.Monospace),
                 cursorBrush = SolidColor(colors.accent),
@@ -231,6 +235,9 @@ internal fun UrlField(value: String, onValueChange: (String) -> Unit, modifier: 
         }
     }
 }
+
+/** Height of the strip the shell's top-right gear and mode badge occupy, as a [ScreenHeader] would. */
+private val ShellControlsClearance = 48.dp
 
 /**
  * The tablet's arrangement for the Media tab: the player on the left, and
@@ -285,11 +292,15 @@ internal fun MediaTwoPane(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 14.dp),
             ) {
+                // The shell floats the window's gear and mode badge over the top-right
+                // corner, which is this pane's top. Leave a header's worth of room so
+                // the first control — Add video, the source picker — is not under them.
+                Spacer(Modifier.statusBarsPadding().height(ShellControlsClearance))
                 send()
                 Spacer(Modifier.height(24.dp))
             }
         }
 
-        SnackbarHost(snackbarHostState, modifier = Modifier.align(Alignment.BottomCenter))
+        ToastHost(snackbarHostState)
     }
 }

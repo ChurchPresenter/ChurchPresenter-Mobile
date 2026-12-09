@@ -16,6 +16,9 @@ object SlideDeckBuilder {
     /** Separator between the title and the section label on a slide's reference line. */
     private const val REFERENCE_SEPARATOR = " · "
 
+    /** An untitled announcement takes its title from the start of its first line. */
+    private const val UNTITLED_TITLE_CHARS = 40
+
     /**
      * Builds a deck from a song and its fetched lyrics.
      *
@@ -176,7 +179,7 @@ object SlideDeckBuilder {
 
         return SlideDeck(
             kind = SlideKind.ANNOUNCEMENT,
-            title = title?.takeIf { it.isNotBlank() } ?: body.lineSequence().first().take(40),
+            title = title?.takeIf { it.isNotBlank() } ?: body.lineSequence().first().take(UNTITLED_TITLE_CHARS),
             slides = listOf(
                 Slide(
                     kind = SlideKind.ANNOUNCEMENT,
@@ -264,6 +267,29 @@ object SlideDeckBuilder {
     }
 
     /**
+     * A single-slide deck for a video stored on this device.
+     *
+     * Unlike [fromVideo] this accepts a `file:` address: it is never typed by
+     * anyone, only ever built by [com.church.presenter.churchpresentermobile.present.VideoLibrary]
+     * from its own storage, for a screen plugged into the phone while the network
+     * server is down. The browser page still refuses anything but http(s).
+     *
+     * @param sourceId The video's id, so the CCLI log and the list can name it.
+     */
+    fun fromLocalVideo(url: String, title: String, sourceId: String): SlideDeck {
+        val link = url.trim()
+        val scheme = SCHEME.find(link)?.value?.lowercase()
+        if (scheme !in LOCAL_VIDEO_SCHEMES) return SlideDeck(kind = SlideKind.VIDEO, title = title)
+        return SlideDeck(
+            kind = SlideKind.VIDEO,
+            title = title,
+            slides = listOf(Slide(kind = SlideKind.VIDEO, mediaUrl = link, sourceId = sourceId, index = 0, total = 1)),
+        )
+    }
+
+    private val LOCAL_VIDEO_SCHEMES = setOf("http:", "https:", "file:")
+
+    /**
      * Builds a deck of photographs, one per slide.
      *
      * The image is the slide: no body text, and the backdrop carries it, so the
@@ -290,6 +316,18 @@ object SlideDeckBuilder {
             },
         )
     }
+
+    /**
+     * A one-slide deck showing a canvas page: the picture of it at [url], framed
+     * by [paper] where the screen's shape and the page's differ.
+     */
+    fun fromCanvas(url: String, paper: String, title: String = ""): SlideDeck = SlideDeck(
+        kind = SlideKind.CANVAS,
+        title = title,
+        slides = listOf(
+            Slide(kind = SlideKind.CANVAS, mediaUrl = url, paper = paper, sourceId = url, index = 0, total = 1),
+        ),
+    )
 
     /**
      * Builds a deck where each entry is its own slide — used for a list of

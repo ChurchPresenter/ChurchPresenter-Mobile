@@ -83,15 +83,20 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         // 1b. Bridge iOS Analytics to Kotlin
         IosAnalyticsBridge.shared.reporter = SwiftAnalyticsReporter()
 
-        // 2. Track launches and show the App Store review prompt at milestones.
-        //    No scene is connected yet at this point in the launch, so the
-        //    request itself waits for the first didBecomeActive (see below).
+        // 2. Track launches, and show the App Store review prompt once the
+        //    operator has actually used the app (ReviewPrompt in Kotlin counts
+        //    go-lives). No scene is connected yet at this point in the launch,
+        //    so the request itself waits for the first didBecomeActive (see below).
         let defaults = UserDefaults.standard
         let openCount = defaults.integer(forKey: AppConstants.appOpenCountKey) + 1
         defaults.set(openCount, forKey: AppConstants.appOpenCountKey)
-        if AppDelegate.shouldRequestReview(openCount: openCount) {
+        // Not in a development build: iOS always shows the prompt there, but its
+        // Submit does nothing, so it only gets in the way of testing.
+        #if !DEBUG
+        if ReviewPrompt.shared.consumeDue() {
             requestReviewWhenActive()
         }
+        #endif
 
         // 3. Check App Store for a newer version (delayed to not block launch)
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
@@ -103,7 +108,9 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         let rcSettings = RemoteConfigSettings()
         rcSettings.minimumFetchInterval = 3600
         rc.configSettings = rcSettings
-        try? rc.setDefaults(from: [
+        // Every key Kotlin reads (RemoteConfigKeys), with RemoteConfigDefaults' values. The keys
+        // handed to Kotlin below are these, so a key added here can never be left out of them.
+        let rcDefaults: [String: String] = [
             "maintenance_mode"            : "false",
             "min_app_version"             : "1",
             "announcement_banner"         : "",
@@ -111,8 +118,13 @@ class AppDelegate: NSObject, UIApplicationDelegate,
             "feature_songs_enabled"       : "true",
             "feature_pictures_enabled"    : "true",
             "feature_presentation_enabled": "true",
+            "feature_tv_signage"          : "false",
             "is_demo_mode"                : "false",
-        ])
+            // Where the calendar relay's client key is fetched; without it no phone can sync.
+            // Empty: Kotlin then uses the build's own (RemoteConfigDefaults.RELAY_CONFIG_URL).
+            "relay_config_url"            : "",
+        ]
+        try? rc.setDefaults(from: rcDefaults)
         rc.fetchAndActivate { status, error in
             if let error = error {
                 print("RemoteConfig fetchAndActivate error: \(error)")
@@ -123,14 +135,8 @@ class AppDelegate: NSObject, UIApplicationDelegate,
             // of whether the fetch succeeded — Firebase returns the last cached
             // (or default) values even on error, so Kotlin always gets something.
             // Dispatch to main thread so Kotlin Compose state updates safely.
-            let keys = [
-                "maintenance_mode", "min_app_version", "announcement_banner",
-                "feature_bible_enabled", "feature_songs_enabled",
-                "feature_pictures_enabled", "feature_presentation_enabled",
-                "is_demo_mode"
-            ]
             var values: [String: String] = [:]
-            for key in keys {
+            for key in rcDefaults.keys {
                 values[key] = rc[key].stringValue ?? ""
             }
             DispatchQueue.main.async {
@@ -189,6 +195,26 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         }
     }
 
+    // MARK: - External display (AirPlay / wired)
+
+    /// Claims the external-display scene so standalone mode can show its own
+    /// output on a TV instead of a mirror. The app is scene-based, so a window
+    /// only reaches the TV if it is created on this scene — see
+    /// `IosExternalDisplaySink`. Until that window exists, iOS keeps mirroring.
+    /// Every other role gets a plain configuration, which SwiftUI fills in.
+    func application(
+        _ application: UIApplication,
+        configurationForConnecting connectingSceneSession: UISceneSession,
+        options: UIScene.ConnectionOptions
+    ) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
+        print("D/ExternalDisplay: scene requested — role=\(connectingSceneSession.role.rawValue)")
+        if connectingSceneSession.role == .windowExternalDisplayNonInteractive {
+            config.delegateClass = ExternalDisplaySceneDelegate.self
+        }
+        return config
+    }
+
     // MARK: - Home-screen quick actions (long-press app icon)
 
     func application(
@@ -240,12 +266,6 @@ class AppDelegate: NSObject, UIApplicationDelegate,
 
     // MARK: - App Store review prompt
 
-    /// Same milestone rule as `AppReview.shouldRequest` on Android:
-    /// 3rd open, 10th open, then every 20th open after that.
-    static func shouldRequestReview(openCount: Int) -> Bool {
-        openCount == 3 || openCount == 10 || (openCount > 10 && openCount % 20 == 0)
-    }
-
     private var reviewObserver: NSObjectProtocol?
 
     /// `AppStore.requestReview(in:)` needs a foreground-active window scene, and
@@ -263,9 +283,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
                 self?.reviewObserver = nil
             }
             Task { @MainActor in
-                guard let scene = UIApplication.shared.connectedScenes
-                    .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene
-                else { return }
+                guard let scene = UIApplication.shared.appScene else { return }
                 AppStore.requestReview(in: scene)
             }
         }
@@ -294,8 +312,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
 
     private func showUpdateAlert(storeVersion: String, storeUrl: String) {
         guard
-            let scene = UIApplication.shared.connectedScenes
-                .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene,
+            let scene = UIApplication.shared.appScene,
             let rootVC = scene.windows.first?.rootViewController
         else { return }
 
@@ -346,7 +363,51 @@ class AppDelegate: NSObject, UIApplicationDelegate,
     }
 }
 
+// MARK: - Scenes
+
+extension UIApplication {
+    /// The iPad's or iPhone's own window scene — never the external display.
+    ///
+    /// With a TV attached over AirPlay or a cable, the presenter output is a second
+    /// active scene. "The first foreground scene" can be that one, which put the
+    /// Update alert on the projector in front of the congregation. Anything shown
+    /// to the operator must be presented here instead.
+    var appScene: UIWindowScene? {
+        connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0.session.role == .windowApplication }
+            .first { $0.activationState == .foregroundActive }
+    }
+}
+
 // MARK: - Crashlytics bridge
+
+/**
+ * Delegate for the external-display scene (AirPlay or a wired adapter).
+ * Hands the scene to Kotlin's `ExternalDisplayScenes`, where the standalone
+ * output sink puts its window on it while presenting.
+ */
+final class ExternalDisplaySceneDelegate: NSObject, UIWindowSceneDelegate {
+
+    func scene(
+        _ scene: UIScene,
+        willConnectTo session: UISceneSession,
+        options connectionOptions: UIScene.ConnectionOptions
+    ) {
+        guard let windowScene = scene as? UIWindowScene else {
+            print("D/ExternalDisplay: willConnect — not a window scene")
+            return
+        }
+        print("D/ExternalDisplay: willConnect — \(windowScene.screen.bounds.size)")
+        ExternalDisplayScenes.shared.connect(scene: windowScene)
+    }
+
+    func sceneDidDisconnect(_ scene: UIScene) {
+        print("D/ExternalDisplay: didDisconnect")
+        guard let windowScene = scene as? UIWindowScene else { return }
+        ExternalDisplayScenes.shared.disconnect(scene: windowScene)
+    }
+}
 
 /**
  * Swift implementation of the Kotlin [IosCrashlyticsReporter] interface.

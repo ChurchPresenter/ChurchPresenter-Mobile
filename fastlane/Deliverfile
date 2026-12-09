@@ -1,4 +1,4 @@
-# App Store listing text for every localization, uploaded with `fastlane deliver`.
+# App Store listing text and What's New for every localization, uploaded with `fastlane deliver`.
 # Text only: the binary goes up through Store Release, screenshots by hand.
 #
 # Run by the "App Store Metadata" workflow (.github/workflows/ios-metadata.yml),
@@ -11,6 +11,10 @@ metadata_path("./fastlane/metadata")
 skip_binary_upload(true)
 skip_screenshots(true)
 submit_for_review(false)
+
+# Precheck cannot read in-app purchases with an API key and fails the run after the upload is done;
+# it only matters for a submission, which this never makes.
+run_precheck_before_submit(false)
 
 # Skips the HTML preview prompt, which a CI run cannot answer.
 force(true)

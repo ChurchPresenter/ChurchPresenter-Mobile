@@ -22,6 +22,7 @@ import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.AnalyticsParam
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.util.ReviewPrompt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
@@ -148,6 +149,16 @@ class SongsViewModel(
 
     private val _toastEvent = MutableStateFlow<ToastEvent?>(null)
     val toastEvent = _toastEvent.asStateFlow()
+
+    // Requests on their way to the desktop, which may be waiting on its
+    // operator's approval for up to two minutes. See [DesktopRequests].
+    private val requests = DesktopRequests()
+
+    /** Which buttons have a request out — each shows a spinner and ignores taps. */
+    val pendingRequests: StateFlow<Set<DesktopRequest>> = requests.pending
+
+    /** Said when a request has not been answered at once — likely an approval prompt. */
+    private val waitingForDesktop: () -> Unit = { _toastEvent.value = ToastEvent.WaitingForDesktop }
 
     private val _scheduleRefreshTrigger = MutableStateFlow(0)
     val scheduleRefreshTrigger = _scheduleRefreshTrigger.asStateFlow()
@@ -359,7 +370,10 @@ class SongsViewModel(
                     _songDetail.value = loaded.detail
                     loadedDeck = loaded.deck
                     presenter?.loadDeck(loaded.deck)
-                    Logger.d(TAG, "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}")
+                    Logger.d(
+                        TAG,
+                        "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}"
+                    )
                 }
                 .onFailure { e ->
                     _detailError.value = "Failed to load song details: ${e.recordNetworkError(TAG, "openSongDetail")}"
@@ -417,6 +431,9 @@ class SongsViewModel(
             projectLocally(presenter)
             return
         }
+        // Pressed again while the last press is still waiting on the desktop: a
+        // second toggle here would send a clear behind the go-live.
+        if (requests.isPending(DesktopRequest.PROJECT)) return
         val nowProjecting = !_isProjecting.value
         _isProjecting.value = nowProjecting
         if (!nowProjecting) {
@@ -427,7 +444,7 @@ class SongsViewModel(
                 return
             }
             Logger.d(TAG, "toggleProjecting OFF — firing clearDisplay")
-            viewModelScope.launch {
+            requests.launch(viewModelScope, DesktopRequest.PROJECT) {
                 songService.clearDisplay()
                     .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                     .onFailure { e ->
@@ -449,17 +466,20 @@ class SongsViewModel(
             return
         }
         Logger.d(TAG, "toggleProjecting — firing projectSong for ${song.number}")
-        viewModelScope.launch {
+        requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             songService.projectSong(song)
                 .onSuccess {
                     Logger.d(TAG, "projectSong — success")
                     Analytics.logEvent(AnalyticsEvent.SONG_PROJECTED)
+                    ReviewPrompt.recordProjection(appSettings)
                     _toastEvent.value = ToastEvent.SongLive
                 }
                 .onFailure { e ->
                     Logger.e(TAG, "projectSong — FAILED: ${e.message}", e)
                     _isProjecting.value = false
-                    _toastEvent.value = e.toToastEvent { ToastEvent.FailedToProject(e.recordNetworkError(TAG, "toggleProjecting/projectSong")) }
+                    _toastEvent.value = e.toToastEvent {
+                        ToastEvent.FailedToProject(e.recordNetworkError(TAG, "toggleProjecting/projectSong"))
+                    }
                 }
         }
     }
@@ -481,6 +501,7 @@ class SongsViewModel(
         _selectedVerseIndex.value?.let(presenter::showSlide)
         _isProjecting.value = true
         Analytics.logEvent(AnalyticsEvent.SONG_PROJECTED)
+        ReviewPrompt.recordProjection(appSettings)
         _toastEvent.value = ToastEvent.SongLive
         Logger.d(TAG, "projectLocally — projected ${deck.slides.size} slides")
     }
@@ -534,7 +555,7 @@ class SongsViewModel(
             return
         }
         Logger.d(TAG, "addSongToSchedule — firing for ${song.number} / ${song.title}")
-        viewModelScope.launch {
+        requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             songService.addSongToSchedule(song)
                 .onSuccess {
                     Logger.d(TAG, "addSongToSchedule — success")
@@ -545,7 +566,9 @@ class SongsViewModel(
                 }
                 .onFailure { e ->
                     Logger.e(TAG, "addSongToSchedule — FAILED: ${e.message}", e)
-                    _toastEvent.value = e.toToastEvent { ToastEvent.FailedToAddSchedule(e.recordNetworkError(TAG, "addSongToSchedule")) }
+                    _toastEvent.value = e.toToastEvent {
+                        ToastEvent.FailedToAddSchedule(e.recordNetworkError(TAG, "addSongToSchedule"))
+                    }
                 }
         }
     }
@@ -597,7 +620,7 @@ class SongsViewModel(
         val song = _selectedSong.value ?: return
         Logger.d(TAG, "selectVerse — firing for ${song.number} section=$index bookName=${song.bookName}")
         viewModelScope.launch {
-            songService.selectVerse(song.number, song.bookName, index)
+            songService.selectVerse(song.number, index)
                 .onSuccess { Logger.d(TAG, "selectVerse — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "selectVerse — FAILED: ${e.message}", e)

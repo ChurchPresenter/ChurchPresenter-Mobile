@@ -29,6 +29,10 @@ import kotlinx.serialization.json.jsonObject
 
 private const val TAG = "SongService"
 
+/** How much of a response body, and of a song's plain text, the debug log shows. */
+private const val BODY_LOG_CHARS = 500
+private const val PLAIN_TEXT_LOG_CHARS = 80
+
 private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
 /**
@@ -42,7 +46,10 @@ class SongService(
     private val client: HttpClient = createHttpClient(),
 ) : SongReader {
     init {
-        Logger.d(TAG, "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}")
+        Logger.d(
+            TAG,
+            "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}"
+        )
     }
 
     /**
@@ -55,7 +62,7 @@ class SongService(
             val httpResponse = client.get(url) { applyApiKey() }
             Logger.d(TAG, "getSongs — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getSongs — raw body (first 500 chars): ${raw.take(500)}")
+            Logger.d(TAG, "getSongs — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val response = json.decodeFromString<SongsResponse>(raw)
             val songs = response.songBook.flatMap { book ->
@@ -80,7 +87,12 @@ class SongService(
      * Uses a two-pass approach: standard JSON decode first, then a flexible
      * JsonObject scan as a safety net for any unrecognised field names.
      */
-    override suspend fun getSongDetail(number: String, bookName: String?, songId: Int, title: String?): Result<SongDetail> {
+    override suspend fun getSongDetail(
+        number: String,
+        bookName: String?,
+        songId: Int,
+        title: String?,
+    ): Result<SongDetail> {
         val pathSegment = number.ifBlank { "_" }
         val url = "${settings.apiBaseUrl}/${ApiConstants.SONGS_ENDPOINT}/$pathSegment"
         Logger.d(TAG, "getSongDetail — requesting URL: $url  bookName=$bookName  songId=$songId  title=$title")
@@ -98,7 +110,11 @@ class SongService(
 
             // Pass 1: standard decode (handles all @SerialName variants in the model)
             val base = json.decodeFromString<SongDetail>(raw)
-            Logger.d(TAG, "getSongDetail — pass1: verses=${base.allVerses.size}  plainText=${base.plainText?.take(80)}")
+            Logger.d(
+                TAG,
+                "getSongDetail — pass1: verses=${base.allVerses.size}  " +
+                    "plainText=${base.plainText?.take(PLAIN_TEXT_LOG_CHARS)}",
+            )
 
             if (base.hasLyrics) return@apiRunCatching base
 
@@ -136,7 +152,9 @@ class SongService(
                 .map { (k, v) -> k to (v as JsonPrimitive).contentOrNull.orEmpty() }
                 .filter { (_, text) -> text.contains('\n') && text.length > 30 }
                 .maxByOrNull { (_, text) -> text.length }
-                ?.also { (key, text) -> Logger.d(TAG, "flexibleScan — found plain lyrics under key='$key' (${text.length} chars)") }
+                ?.also { (key, text) ->
+                    Logger.d(TAG, "flexibleScan — found plain lyrics under key='$key' (${text.length} chars)")
+                }
                 ?.second
         } else null
 
@@ -179,7 +197,7 @@ class SongService(
      * @param songNumber  The song number string.
      * @param verseIndex  0-based section index.
      */
-    suspend fun selectVerse(songNumber: String, bookName: String?, verseIndex: Int): Result<Unit> {
+    suspend fun selectVerse(songNumber: String, verseIndex: Int): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(SelectSectionRequest(number = songNumber, section = verseIndex))
             Logger.d(TAG, "selectVerse ▶ WS select_song_section  section=$verseIndex  payload=$payload")

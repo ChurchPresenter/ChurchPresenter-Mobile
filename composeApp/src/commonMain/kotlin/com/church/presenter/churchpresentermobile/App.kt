@@ -2,7 +2,9 @@ package com.church.presenter.churchpresentermobile
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
@@ -16,10 +18,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +47,8 @@ import churchpresentermobile.composeapp.generated.resources.deep_link_connected
 import churchpresentermobile.composeapp.generated.resources.media_title
 import churchpresentermobile.composeapp.generated.resources.tab_bible
 import churchpresentermobile.composeapp.generated.resources.tab_more
+import churchpresentermobile.composeapp.generated.resources.announcements_title
+import churchpresentermobile.composeapp.generated.resources.tab_library
 import churchpresentermobile.composeapp.generated.resources.tab_presentation
 import churchpresentermobile.composeapp.generated.resources.tab_songs
 import coil3.request.crossfade
@@ -52,10 +56,18 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.library.CanvasPictures
+import com.church.presenter.churchpresentermobile.library.CanvasRepository
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.library.ServiceOrder
+import com.church.presenter.churchpresentermobile.present.reportNowShowing
+import com.church.presenter.churchpresentermobile.present.PresentationKeepAlive
+import com.church.presenter.churchpresentermobile.present.CanvasOutput
+import com.church.presenter.churchpresentermobile.present.CanvasProjectionRouter
+import com.church.presenter.churchpresentermobile.present.CanvasProjector
+import com.church.presenter.churchpresentermobile.present.RemoteCanvasProjector
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.ProjectionRouter
 import com.church.presenter.churchpresentermobile.present.PlayRecorder
@@ -64,7 +76,6 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
 import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
 import com.church.presenter.churchpresentermobile.model.MoreDestination
-import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.model.ScheduleItem
 import com.church.presenter.churchpresentermobile.model.supportsEmbeddedServer
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
@@ -95,24 +106,31 @@ import androidx.compose.ui.Alignment
 import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.usesNavRail
 import com.church.presenter.churchpresentermobile.ui.usesTwoPaneLayout
+import com.church.presenter.churchpresentermobile.ui.isTabletWindow
+import com.church.presenter.churchpresentermobile.ui.NewBadges
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
+import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
+import com.church.presenter.churchpresentermobile.ui.ModeBadge
+import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
+import com.church.presenter.churchpresentermobile.ui.SettingsSection
 import com.church.presenter.churchpresentermobile.ui.ConnectSetupScreen
 import com.church.presenter.churchpresentermobile.ui.PicturesScreen
 import com.church.presenter.churchpresentermobile.ui.PresentationScreen
 import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
-import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SettingsScreen
 import com.church.presenter.churchpresentermobile.ui.SongsTable
 import com.church.presenter.churchpresentermobile.ui.ModePickerScreen
 import com.church.presenter.churchpresentermobile.ui.SplashScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.CcliReportScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
+import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
+import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
 import com.church.presenter.churchpresentermobile.ui.ContactOverlay
+import com.church.presenter.churchpresentermobile.ui.canvas.CanvasScreen
 import com.church.presenter.churchpresentermobile.ui.ContactScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalWebScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneControllerScreen
 import com.church.presenter.churchpresentermobile.ui.library.AnnouncementEditorScreen
 import com.church.presenter.churchpresentermobile.ui.library.LibraryScreen
 import com.church.presenter.churchpresentermobile.ui.library.LibraryTwoPane
@@ -128,7 +146,6 @@ import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.AnalyticsParam
-import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleService
@@ -151,8 +168,17 @@ import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.ui.StatusScreen
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleDownloads
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleWebCatalog
+import com.church.presenter.churchpresentermobile.library.createFileStore
+import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
+import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
+import com.church.presenter.churchpresentermobile.present.VideoTransport
+import com.church.presenter.churchpresentermobile.present.cueFor
+import com.church.presenter.churchpresentermobile.present.createVideoFiles
+import com.church.presenter.churchpresentermobile.present.runVideoClock
 import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
 import com.church.presenter.churchpresentermobile.ui.bibles.BiblesScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
 import kotlin.time.Clock
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -272,12 +298,52 @@ fun App(
     // need the same set: the screen that picks and projects them, and the
     // presentation server that serves the bytes to whatever is displaying.
     val photoLibrary = remember { PhotoLibrary(newId = { generateUUID() }) }
+    // The canvas's live page, served by the same server at the same address as the
+    // photos, so every output reaches it the way it reaches a photo.
+    val canvasOutput = remember(photoLibrary) { CanvasOutput(photoLibrary.baseUrl) }
+    val photoBaseUrl by photoLibrary.baseUrl.collectAsState()
     // Sink state as a stream. SinkRegistry.hasAttachedSink is a plain getter, so a screen
     // attaching or detaching would not have recomposed anything reading it.
     val sinkStatuses by sinkRegistry.statuses.collectAsState()
     val standaloneEngine = remember(sinkRegistry) {
         StandaloneEngine(AppModeHolder.mode, sinkRegistry)
     }
+    // Videos copied onto this device for standalone, and the player that puts one on the
+    // hall screen. Both outlive the Media tab, so a clip keeps its time when the operator
+    // goes to the Bible mid-video. The engine asks the transport how a video slide should
+    // be playing at every emit; the transport tells the engine when that changes.
+    val videoLibrary = remember {
+        VideoLibrary(
+            files = createVideoFiles(),
+            store = createFileStore(),
+            newId = { generateUUID() },
+            now = { Clock.System.now().toEpochMilliseconds() },
+        ).also {
+            it.load()
+            LocalVideoFiles.resolve = it::localFileUrl
+        }
+    }
+    val videoTransport = remember(standaloneEngine) {
+        VideoTransport(clock = { Clock.System.now().toEpochMilliseconds() }).also { transport ->
+            standaloneEngine.videoCue = transport::cueFor
+            transport.onChange = standaloneEngine::refreshVideo
+        }
+    }
+    LaunchedEffect(videoTransport) { runVideoClock(videoTransport, standaloneEngine::refreshVideo) }
+    // Where the canvas goes live: this device's outputs in standalone, the desktop's in
+    // remote (after the operator there allows it). One router, read per call, so a
+    // canvas left open across a mode switch follows the app, as every other screen does.
+    val canvasProjection = remember(canvasOutput, standaloneEngine, eventService) {
+        CanvasProjectionRouter(
+            mode = AppModeHolder.mode,
+            standalone = CanvasProjector(canvasOutput, standaloneEngine),
+            remote = RemoteCanvasProjector(appSettings, eventService.liveSlide),
+        )
+    }
+    val desktopConnected by eventService.connected.collectAsState()
+    // The canvas on this device's disk, kept apart from the library like the play log.
+    val canvasRepository = remember { CanvasRepository() }
+    val canvasPictures = remember { CanvasPictures(newKey = { generateUUID() }) }
     val projectionRouter = remember(standaloneEngine) {
         ProjectionRouter(AppModeHolder.mode, eventService, standaloneEngine)
     }
@@ -292,6 +358,9 @@ fun App(
     LaunchedEffect(standaloneEngine, sinkRegistry, playLogRepository) {
         PlayRecorder(standaloneEngine.currentSlide, sinkRegistry.statuses, playLogRepository).run()
     }
+    // The notification pictures what is on the screens, music-player style, so it
+    // follows the engine rather than whoever changed the slide.
+    LaunchedEffect(standaloneEngine) { reportNowShowing(standaloneEngine, PresentationKeepAlive::show) }
 
     // ── Output sinks ──────────────────────────────────────────────────────
     // Registered where the platform supports them at all; attached only while
@@ -310,8 +379,13 @@ fun App(
                     // The same server that serves the display page serves the
                     // operator's photos, so the browser screen and the in-process
                     // one fetch an image from the identical address.
-                    photos = photoLibrary.source,
-                    onBaseUrl = { photoLibrary.serveFrom(it) },
+                    photos = { id -> canvasOutput.source.photo(id) ?: photoLibrary.source.photo(id) },
+                    onBaseUrl = {
+                        photoLibrary.serveFrom(it)
+                        videoLibrary.serveFrom(it)
+                    },
+                    // Videos stream from the same server, a range at a time.
+                    videos = videoLibrary.source,
                 )
             )
         }
@@ -372,18 +446,19 @@ fun App(
             bibles = bibleRepository,
         )
     }
+    // What "add to schedule" writes to in standalone: an ordered list on this
+    // device, in place of a desktop schedule that isn't there.
+    val serviceOrder = remember(libraryRepository) { ServiceOrder(libraryRepository) }
     val bibleViewModel: BibleViewModel = viewModel(key = "bible_$isDemoMode") {
         BibleViewModel(
             appSettings, projectionRouter, isDemoMode, standaloneEngine,
             catalog = bibleCatalog,
+            service = serviceOrder,
         )
     }
     // Where song content is read from, decided per call by the current mode —
     // the desktop in remote, this device's library in standalone. The same idea
     // as projectionRouter above, applied to reads instead of actions.
-    // What "add to schedule" writes to in standalone: an ordered list on this
-    // device, in place of a desktop schedule that isn't there.
-    val serviceOrder = remember(libraryRepository) { ServiceOrder(libraryRepository) }
     val songCatalog = remember(appSettings, libraryRepository) {
         SongCatalog(
             mode = AppModeHolder.mode,
@@ -497,6 +572,12 @@ fun App(
 
     // Settings are only opened manually by the user — not on first launch
     var showSettings by remember { mutableStateOf(false) }
+    // The page Settings opens on, when something asked for one (the live bar's
+    // screens dot asks for Display); null for the usual menu.
+    var settingsSection by remember { mutableStateOf<SettingsSection?>(null) }
+    // Standalone's live bar folded into the header chip. Persisted: it is a
+    // preference about the screen, not about one service.
+    var liveBarCollapsed by remember { mutableStateOf(appSettings.liveBarCollapsed) }
     // Getting, converting and managing Bibles, over the tabs like Settings; null when closed.
     var biblesPage by remember { mutableStateOf<BiblesPage?>(null) }
     // Show connect QR-scan setup screen — set to true by the splash callback on
@@ -506,10 +587,7 @@ fun App(
     var showContact by remember { mutableStateOf(false) }
 
     LaunchedEffect(showSettings) {
-        if (showSettings) Analytics.logScreenView(AnalyticsScreen.SETTINGS)
-    }
-    LaunchedEffect(showConnectSetup) {
-        if (showConnectSetup) Analytics.logScreenView(AnalyticsScreen.CONNECT_SETUP)
+        if (!showSettings) settingsSection = null
     }
 
     // Apply deep-linked settings and notify screens to reload.
@@ -560,17 +638,22 @@ fun App(
     // Read from the window rather than asked of the platform, so a window that
     // changes size — a foldable opening, a desktop browser being dragged wider,
     // an iPad entering Split View — moves between the two without a restart.
-    val windowWidthDp = with(LocalDensity.current) {
-        LocalWindowInfo.current.containerSize.width.toDp()
-    }
+    val windowSize = LocalWindowInfo.current.containerSize
+    val windowWidthDp = with(LocalDensity.current) { windowSize.width.toDp() }
+    val windowHeightDp = with(LocalDensity.current) { windowSize.height.toDp() }
     val useRail = usesNavRail(windowWidthDp)
     val twoPane = usesTwoPaneLayout(windowWidthDp)
+    // The canvas needs a tablet, not two panes: an iPad held upright is too narrow
+    // to split, but has all the room a drawing surface wants.
+    val tablet = isTabletWindow(windowWidthDp, windowHeightDp)
+    // "New" badges show for one session; see NewBadges.
+    val newBadges = remember(appSettings) { NewBadges(appSettings) }
 
     // Seed the initial tab from any pending shortcut/quick-action so that
     // rememberPagerState starts on the correct page immediately.  Without this,
     // the snapshotFlow's first emission (settledPage == 0) races against the
     // LaunchedEffect(shortcutTab) and can reset navigation back to Songs.
-    val initialTab = TabNavigationHandler.requestedTab.value ?: AppTab.SONGS
+    val initialTab = startTab(TabNavigationHandler.requestedTab.value, tabs)
     var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
 
     // Selecting a tab, hoisted because both strips do it: the phone's bottom bar
@@ -624,12 +707,13 @@ fun App(
     // selectedTab is rememberSaveable, so after a mode switch it can still hold a
     // tab that is no longer in the strip. Every index lookup below is therefore
     // written to survive a -1, and this effect settles it on the next frame.
-    LaunchedEffect(appMode) {
+    LaunchedEffect(appMode, tablet) {
         selectedTab = settledTab(selectedTab, tabs)
         // Same for a More destination opened before the switch: standalone cannot
         // fill the desktop-backed screens, so leaving one open would strand the
-        // operator on a screen the launcher no longer offers a way back to.
-        moreDestination = settledMoreDestination(moreDestination, appMode)
+        // operator on a screen the launcher no longer offers a way back to. The
+        // canvas is tablet-only, so a window narrowing to a phone's — Split View — closes it.
+        moreDestination = settledMoreDestination(moreDestination, appMode, tablet = tablet)
     }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
@@ -638,8 +722,8 @@ fun App(
     // hamburger is at the rail's top-left and the gear at the window's
     // top-right, drawn once by the shell, so every pane header on a tablet
     // starts and ends with its title.
-    // Calendar mode has no drawer either: the remote one is the desktop's schedule
-    // and the standalone one is this device's running order, and it has neither.
+    // Calendar mode has no drawer: the remote one is the desktop's schedule and the
+    // standalone one is this device's running order, and it has neither.
     val hasDrawer = appMode != AppMode.CALENDAR
     val paneMenu: (() -> Unit)? =
         if (useRail || !hasDrawer) null else ({ coroutineScope.launch { drawerState.open() } })
@@ -695,22 +779,6 @@ fun App(
         // Breadcrumb only — doesn't count against Sentry's event quota, but gives
         // crash reports a trail of which tabs were visited leading up to the crash.
         CrashReporting.log("Tab selected: ${selectedTab.name.lowercase()}")
-        // Only log the tab-level screen when not inside a detail sub-screen
-        Analytics.logScreenView(tabScreenName(selectedTab))
-    }
-
-    // Song detail open/close → update screen name
-    LaunchedEffect(songDetailTitle) {
-        if (songDetailTitle != null) Analytics.logScreenView(AnalyticsScreen.SONG_DETAIL)
-        else if (selectedTab == AppTab.SONGS) Analytics.logScreenView(AnalyticsScreen.SONGS)
-    }
-
-    // Bible depth navigation → update screen name
-    LaunchedEffect(bibleBook, bibleChapter) {
-        if (selectedTab != AppTab.BIBLE) return@LaunchedEffect
-        Analytics.logScreenView(
-            bibleScreenName(hasBook = bibleBook != null, hasChapter = bibleChapter != null)
-        )
     }
 
     // Schedule drawer open → log event
@@ -724,16 +792,15 @@ fun App(
     val inSongDetail = selectedTab == AppTab.SONGS && songDetailTitle != null
     val inBibleDetail = selectedTab == AppTab.BIBLE && bibleBook != null
     val inMoreDetail = selectedTab == AppTab.MORE && moreDestination != null
+    // The canvas fills the whole window over the shell, rail and all, as the tablet
+    // design draws it — it is a drawing surface, and the rail would only crowd it.
+    val canvasOpen = tablet && selectedTab == AppTab.MORE && moreDestination == MoreDestination.CANVAS
 
     // System back inside a More sub-screen returns to the More launcher grid. Not
     // in two panes, where the launcher never went away: back would empty the
     // right-hand pane, which is not what the gesture means anywhere else.
     AppBackHandler(enabled = inMoreDetail && !twoPane) { moreDestination = null }
 
-    // Log More sub-screen views
-    LaunchedEffect(moreDestination) {
-        moreScreenName(moreDestination)?.let(Analytics::logScreenView)
-    }
 
     // Dedicated image HTTP client: same SSL bypass but no ContentNegotiation,
     // so Coil can read raw JPEG bytes without Ktor interfering.
@@ -753,8 +820,42 @@ fun App(
     var showModePicker by remember { mutableStateOf(false) }
     // Status screen state — shown once after splash; re-shown when settings are saved
     var showStatusScreen by remember { mutableStateOf(false) }
-    LaunchedEffect(showStatusScreen) {
-        if (showStatusScreen) Analytics.logScreenView(AnalyticsScreen.STATUS)
+
+    // ── "Pages and screens" ───────────────────────────────────────────────
+    // One name for whatever is on show, worked out from all of the navigation
+    // state at once, so closing an overlay re-reports the screen beneath it.
+    // Mirrors the order the gates and overlays are drawn in below.
+    val screenLocation = ScreenLocation(
+        gate = when {
+            showSplash -> StartupGate.SPLASH
+            showModePicker -> StartupGate.MODE_PICKER
+            showStatusScreen && appMode == AppMode.REMOTE -> StartupGate.STATUS
+            showConnectSetup && !appSettings.isConnectSetupDone && appMode == AppMode.REMOTE ->
+                StartupGate.CONNECT_SETUP
+            else -> null
+        },
+        overlay = when {
+            showContact -> AppOverlay.CONTACT
+            biblesPage != null -> AppOverlay.BIBLES
+            showSettings -> AppOverlay.SETTINGS
+            canvasOpen -> AppOverlay.CANVAS
+            drawerState.currentValue == DrawerValue.Open -> AppOverlay.SCHEDULE_DRAWER
+            else -> null
+        },
+        tab = selectedTab,
+        moreDestination = moreDestination,
+        inSongDetail = inSongDetail,
+        bibleHasBook = bibleBook != null,
+        bibleHasChapter = bibleChapter != null,
+        libraryEditor = when {
+            editingSongId != null || creatingSong -> LibraryEditor.SONG
+            editingAnnouncementId != null || creatingAnnouncement -> LibraryEditor.ANNOUNCEMENT
+            else -> null
+        },
+    )
+    val screenName = currentScreenName(screenLocation)
+    LaunchedEffect(screenName) {
+        screenName?.let(Analytics::logScreenView)
     }
 
     val statusViewModel: StatusViewModel =
@@ -776,12 +877,16 @@ fun App(
     // The Media tab gates its upload UI on the server's live "file uploads allowed" permission —
     // re-fetch on entry so a desktop-side toggle is reflected without restarting the app.
     LaunchedEffect(selectedTab) {
-        if (selectedTab == AppTab.MEDIA) statusViewModel.refreshQuietly()
+        if (selectedTab == AppTab.MEDIA && appMode == AppMode.REMOTE) statusViewModel.refreshQuietly()
     }
 
     // Preload the target screen's content when a schedule-drawer tap requests it.
     LaunchedEffect(pendingMediaUrl) {
-        pendingMediaUrl?.let { mediaViewModel.setSource(MediaSource.URL); mediaViewModel.setUrl(it); pendingMediaUrl = null }
+        pendingMediaUrl?.let {
+            mediaViewModel.setSource(MediaSource.URL)
+            mediaViewModel.setUrl(it)
+            pendingMediaUrl = null
+        }
     }
     LaunchedEffect(pendingWebUrl) {
         pendingWebUrl?.let { webViewModel.setUrl(it); pendingWebUrl = null }
@@ -790,7 +895,10 @@ fun App(
         pendingAnnouncement?.let { announcementsViewModel.preload(it); pendingAnnouncement = null }
     }
     LaunchedEffect(pendingDictionaryQuery) {
-        pendingDictionaryQuery?.let { if (it.isNotBlank()) dictionaryViewModel.setSearchQuery(it); pendingDictionaryQuery = null }
+        pendingDictionaryQuery?.let {
+            if (it.isNotBlank()) dictionaryViewModel.setSearchQuery(it)
+            pendingDictionaryQuery = null
+        }
     }
 
     AppTheme(themeMode = themeMode) {
@@ -866,6 +974,30 @@ fun App(
             )
             return@AppTheme
         }
+        // Standalone's live controls: the bar above the tab strip, or — folded
+        // away — the chip beside every header's gear. Neither exists in the other
+        // modes, where the desktop is what projects.
+        val showsLiveBar = appMode == AppMode.STANDALONE && !liveBarCollapsed
+        val liveBar: @Composable () -> Unit = {
+            LiveBar(
+                engine = standaloneEngine,
+                registry = sinkRegistry,
+                settings = appSettings,
+                photos = photoLibrary,
+                onCollapse = { liveBarCollapsed = true; appSettings.liveBarCollapsed = true },
+                onOpenScreens = { settingsSection = SettingsSection.DISPLAY; showSettings = true },
+            )
+        }
+        val liveChip: (@Composable () -> Unit)? =
+            if (appMode == AppMode.STANDALONE && liveBarCollapsed) ({
+                LiveChip(
+                    engine = standaloneEngine,
+                    registry = sinkRegistry,
+                    settings = appSettings,
+                    photos = photoLibrary,
+                    onExpand = { liveBarCollapsed = false; appSettings.liveBarCollapsed = false },
+                )
+            }) else null
         // The app, with or without the schedule drawer around it. Calendar mode has no drawer, and an
         // empty one is not harmless: at zero width its open and closed positions coincide, the drawer
         // reads as open, and its invisible scrim swallowed every tap after a switch to that mode.
@@ -897,14 +1029,28 @@ fun App(
                     // and the run of show inside it carries the service's name and its
                     // Armed switch, neither of which the shell's bar has room for.
                     inMoreDetail && moreDestination == MoreDestination.CALENDAR -> Unit
+                    // A Library editor draws its own header, with the back arrow that closes it.
+                    selectedTab == AppTab.LIBRARY &&
+                        (editingSongId != null || creatingSong ||
+                            editingAnnouncementId != null || creatingAnnouncement) -> Unit
                     selectedTab == AppTab.CALENDAR -> Unit
                     inMoreDetail -> ScreenHeader(
-                        title = moreDestinationTitle(moreDestination, appMode),
+                        title = moreDestinationTitle(moreDestination),
                         onBack = { moreDestination = null },
                         // Q&A keeps the settings gear; the dictionary header (screen 11) has none.
                         onSettings = if (moreDestination == MoreDestination.QA) paneSettings else null
                     )
                     else -> when (selectedTab) {
+                        AppTab.LIBRARY -> ScreenHeader(
+                            title = stringResource(Res.string.tab_library),
+                            onMenu = paneMenu,
+                            onSettings = paneSettings
+                        )
+                        AppTab.ANNOUNCEMENTS -> ScreenHeader(
+                            title = stringResource(Res.string.announcements_title),
+                            onMenu = paneMenu,
+                            onSettings = paneSettings
+                        )
                         AppTab.SONGS -> ScreenHeader(
                             title = stringResource(Res.string.tab_songs),
                             onMenu = paneMenu,
@@ -945,34 +1091,31 @@ fun App(
                 snackbarHost = { SnackbarHost(snackbarHostState) },
                 topBar = { if (!useRail) appHeader() },
                 bottomBar = {
-                    if (!useRail && showsTabBar(tabs)) {
-                        BottomTabBar(
-                            selectedTab = selectedTab,
-                            tabs = tabs,
-                            onTabSelected = selectTab,
-                        )
+                    Column {
+                        if (!useRail && showsLiveBar) liveBar()
+                        if (!useRail && showsTabBar(tabs)) {
+                            BottomTabBar(
+                                selectedTab = selectedTab,
+                                tabs = tabs,
+                                onTabSelected = selectTab,
+                            )
+                        }
                     }
                 }
             ) { innerPadding ->
+                // Consumed as well as applied: the bars stay behind the keyboard, so an
+                // editor's imePadding counts only the part of the keyboard above them.
                 // One tab's screen. Hoisted so the phone's pager and the tablet's
                 // single pane draw it from the same place — two copies of this
                 // `when` would drift the first time a screen gained an argument.
                 val renderTab: @Composable (AppTab) -> Unit = { tab ->
                     when (tab) {
-                        // The standalone live controller. Given the engine and the
-                        // sink registry directly — they are collaborators, not
-                        // ViewModels, so the screen still owns its own ViewModel.
-                        AppTab.PRESENT -> StandaloneControllerScreen(
-                            engine = standaloneEngine,
-                            registry = sinkRegistry,
-                            settings = appSettings,
-                            twoPane = twoPane,
-                            onMenu = paneMenu,
-                            onSettings = paneSettings,
-                            // The same library the Photos screen fills, so a photo
-                            // added there can be chosen as the backdrop here.
-                            photos = photoLibrary,
-                            modifier = Modifier.fillMaxSize()
+                        // A notice written in the Library, put on this device's own outputs.
+                        AppTab.ANNOUNCEMENTS -> LocalNoticesScreen(
+                            repository = libraryRepository,
+                            presenter = standaloneEngine,
+                            hasOutput = sinkStatuses.any { it.isAttached },
+                            modifier = Modifier.fillMaxSize(),
                         )
                         AppTab.SONGS -> SongsTable(
                             providedViewModel = songsViewModel,
@@ -1025,6 +1168,20 @@ fun App(
                             bibles = bibleRepository,
                             onOpenBibles = if (bibleDownloadsSupported) ({ biblesPage = it }) else null,
                             modifier = Modifier.fillMaxSize()
+                        )
+                        // Standalone plays videos stored on this phone; remote drives the desktop's player.
+                        AppTab.MEDIA if appMode == AppMode.STANDALONE -> LocalMediaScreen(
+                            library = videoLibrary,
+                            transport = videoTransport,
+                            engine = standaloneEngine,
+                            phoneSoundAvailable = !(
+                                getPlatform().os == "ios" &&
+                                    sinkStatuses.any { it.id == EXTERNAL_DISPLAY_SINK_ID && it.isAttached }
+                                ),
+                            twoPane = twoPane,
+                            onMenu = paneMenu,
+                            onSettings = paneSettings,
+                            modifier = Modifier.fillMaxSize(),
                         )
                         AppTab.MEDIA -> MediaScreen(
                             viewModel = mediaViewModel,
@@ -1115,35 +1272,17 @@ fun App(
                                         settingsSaveToken = settingsSaveToken,
                                         modifier = Modifier.fillMaxSize()
                                     )
-                                    // Standalone has no desktop schedule to add to, so this
-                                    // is the local notices list: a notice written in the
-                                    // Library, put on this device's own outputs.
-                                    MoreDestination.ANNOUNCEMENTS if appMode == AppMode.STANDALONE ->
-                                        LocalNoticesScreen(
-                                            repository = libraryRepository,
-                                            presenter = standaloneEngine,
-                                            hasOutput = sinkStatuses.any { it.isAttached },
-                                            modifier = Modifier.fillMaxSize(),
-                                        )
                                     MoreDestination.ANNOUNCEMENTS -> AnnouncementsScreen(
                                         viewModel = announcementsViewModel,
                                         modifier = Modifier.fillMaxSize()
                                     )
-                                    // Standalone has no desktop to hand a link to, so the
-                                    // page goes on this device's own outputs.
-                                    MoreDestination.WEB if appMode == AppMode.STANDALONE ->
-                                        LocalWebScreen(
-                                            presenter = standaloneEngine,
-                                            // Collected, not read: hasAttachedSink is a plain getter, so
-                                            // plugging a screen in never cleared the "no output" warning.
-                                            hasOutput = sinkStatuses.any { it.isAttached },
-                                            modifier = Modifier.fillMaxSize(),
-                                        )
                                     // Standalone only: what this device itself has projected.
                                     MoreDestination.REPORT -> CcliReportScreen(
                                         repository = playLogRepository,
                                         modifier = Modifier.fillMaxSize(),
                                     )
+                                    // Drawn over the whole window instead; see canvasOpen.
+                                    MoreDestination.CANVAS -> Unit
                                     MoreDestination.CONTACT -> ContactScreen(
                                         modifier = Modifier.fillMaxSize()
                                     )
@@ -1160,6 +1299,9 @@ fun App(
                             // back arrow to the launcher.
                             if (twoPane && moreDestination == MoreDestination.CALENDAR) {
                                 moreTool()
+                            } else if (canvasOpen) {
+                                // Covered by the canvas, which the shell draws over everything.
+                                Unit
                             } else if (twoPane) {
                                 MoreTwoPane(
                                     mode = appMode,
@@ -1169,12 +1311,17 @@ fun App(
                                     onMenu = paneMenu,
                                     onSettings = paneSettings,
                                     modifier = Modifier.fillMaxSize(),
+                                    newBadges = newBadges.showing,
+                                    onBadgesShown = newBadges::shown,
                                 )
                             } else if (moreDestination == null) {
                                 MoreScreen(
                                     mode = appMode,
                                     onSelect = { moreDestination = it },
-                                    modifier = Modifier.fillMaxSize()
+                                    modifier = Modifier.fillMaxSize(),
+                                    tablet = tablet,
+                                    newBadges = newBadges.showing,
+                                    onBadgesShown = newBadges::shown,
                                 )
                             } else {
                                 moreTool()
@@ -1237,7 +1384,7 @@ fun App(
                 }
 
                 if (useRail) {
-                    Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+                    Row(modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) {
                         if (showsTabBar(tabs) || hasDrawer) NavRail(
                             selectedTab = selectedTab,
                             tabs = if (showsTabBar(tabs)) tabs else emptyList(),
@@ -1251,6 +1398,7 @@ fun App(
                                 // split yet still get the one bar across the top.
                                 if (!tabDrawsOwnHeader(selectedTab, twoPane)) appHeader()
                                 Box(modifier = Modifier.weight(1f)) { renderTab(selectedTab) }
+                                if (showsLiveBar) liveBar()
                             }
                             // The one gear for the whole window, in its top-right
                             // corner, over whichever header happens to be there. The
@@ -1258,14 +1406,20 @@ fun App(
                             // tab draws the gear in its own header instead.
                             val calendarOpen = selectedTab == AppTab.CALENDAR ||
                                 (selectedTab == AppTab.MORE && moreDestination == MoreDestination.CALENDAR)
-                            if (!calendarOpen) GearButton(
-                                onClick = { showSettings = true },
+                            if (!calendarOpen) Row(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
                                     .statusBarsPadding()
-                                    .padding(top = 14.dp, end = 20.dp)
-                                    .testTag(UiTags.HEADER_SETTINGS),
-                            )
+                                    .padding(top = 14.dp, end = 20.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                LocalHeaderAccessory.current?.invoke()
+                                GearButton(
+                                    onClick = { showSettings = true },
+                                    modifier = Modifier.testTag(UiTags.HEADER_SETTINGS),
+                                )
+                            }
                         }
                     }
                 } else {
@@ -1275,7 +1429,7 @@ fun App(
                     HorizontalPager(
                         state = pagerState,
                         userScrollEnabled = !inSongDetail && !inBibleDetail && !inMoreDetail,
-                        modifier = Modifier.fillMaxSize().padding(innerPadding),
+                        modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding),
                         beyondViewportPageCount = 0  // only compose the visible page
                     ) { page ->
                         renderTab(tabs.getOrNull(page) ?: tabs.first())
@@ -1283,9 +1437,35 @@ fun App(
                 }
             }
 
+            if (canvasOpen) {
+                CanvasScreen(
+                    onBack = { moreDestination = null },
+                    // Go Live needs somewhere to go: the presentation server in standalone,
+                    // a connected desktop in remote.
+                    projector = canvasProjection,
+                    canProject = when (appMode) {
+                        AppMode.STANDALONE -> photoBaseUrl != null
+                        AppMode.REMOTE -> desktopConnected
+                        AppMode.CALENDAR -> false
+                    },
+                    store = canvasRepository,
+                    pictures = canvasPictures,
+                )
+            }
             if (showSettings) {
                 SettingsScreen(
                     appSettings = appSettings,
+                    initialSection = settingsSection,
+                    displayPage = {
+                        DisplaySettingsPage(
+                            engine = standaloneEngine,
+                            registry = sinkRegistry,
+                            settings = appSettings,
+                            // The same library the Photos screen fills, so a photo
+                            // added there can be chosen as the backdrop here.
+                            photos = photoLibrary,
+                        )
+                    },
                     onContact = {
                         showSettings = false
                         if (contactOpensOverlay(tabs)) {
@@ -1295,6 +1475,7 @@ fun App(
                             moreDestination = MoreDestination.CONTACT
                         }
                     },
+                    onThemeChange = { themeMode = it },
                     onDismiss = {
                         appSettings.isSetupComplete = true
                         showSettings = false
@@ -1328,12 +1509,25 @@ fun App(
             }
             if (showContact) ContactOverlay(onClose = { showContact = false })
         }
+        val headerAccessory: @Composable () -> Unit = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                liveChip?.invoke()
+                ModeBadge(appMode)
+            }
+        }
+        val chippedShell: @Composable () -> Unit = {
+            CompositionLocalProvider(LocalHeaderAccessory provides headerAccessory, content = shell)
+        }
         if (!hasDrawer) {
-            shell()
+            chippedShell()
         } else {
             ModalNavigationDrawer(
                 drawerState = drawerState,
-                gesturesEnabled = true,
+                // Not over the canvas: a stroke started at the left edge would open the drawer.
+                gesturesEnabled = !canvasOpen,
                 scrimColor = LocalAppColors.current.scrim,
                 drawerContent = {
                     // Standalone's running order is this device's own list, so it gets
@@ -1341,8 +1535,10 @@ fun App(
                     // else — and, being local, it is editable in place.
                     if (appMode == AppMode.STANDALONE) {
                         val serviceEntries by serviceOrder.entries.collectAsState(initial = serviceOrder.current)
+                        val liveDeck by standaloneEngine.deck.collectAsState()
                         ServiceOrderDrawerContent(
                             entries = serviceEntries,
+                            liveTitle = liveDeck.title.takeUnless { liveDeck.isEmpty },
                             onMove = { from, to -> serviceOrder.move(from, to) },
                             onRemove = { index -> serviceOrder.removeAt(index) },
                             onClear = { serviceOrder.clear() },
@@ -1350,25 +1546,7 @@ fun App(
                             onItemClick = { entry ->
                                 coroutineScope.launch {
                                     drawerState.close()
-                                    // Same reset as the remote drawer below: the
-                                    // destination should show its own header rather
-                                    // than the previous screen's.
-                                    songDetailTitle = null
-                                    songDetailBookName = null
-                                    bibleBook = null
-                                    bibleChapter = null
-                                    when (entry.type) {
-                                        SetlistEntryType.SONG -> {
-                                            selectedTab = AppTab.SONGS
-                                            pendingSongTitle = entry.title
-                                            pendingSongBook = null
-                                        }
-                                        // Announcements live in the Library tab in
-                                        // standalone — that is where they are written
-                                        // and where projecting one from starts.
-                                        SetlistEntryType.ANNOUNCEMENT -> selectedTab = AppTab.LIBRARY
-                                        SetlistEntryType.BIBLE -> selectedTab = AppTab.BIBLE
-                                    }
+                                    openScheduleItem(destinationFor(entry))
                                 }
                             },
                         )
@@ -1389,7 +1567,7 @@ fun App(
                                         }
                     )
                 },
-            ) { shell() }
+            ) { chippedShell() }
         }
     }
 }

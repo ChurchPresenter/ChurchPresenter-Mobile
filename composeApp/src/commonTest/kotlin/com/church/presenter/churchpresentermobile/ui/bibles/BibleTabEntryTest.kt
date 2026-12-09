@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.CatalogBible
@@ -27,7 +27,7 @@ import kotlin.test.assertTrue
 
 /**
  * The Bible tab's way in — the selector, its sheet on a phone and its popover on a tablet — and
- * the screens again in the light theme, whose colours are a separate set of choices.
+ * the screens again in the light theme, whose colors are a separate set of choices.
  */
 @OptIn(ExperimentalTestApi::class)
 class BibleTabEntryTest {

@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.InstalledBible
 import com.church.presenter.churchpresentermobile.network.BibleDownloadService
 import com.church.presenter.churchpresentermobile.util.Logger
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -93,7 +94,9 @@ class BibleSyncViewModel(
                     Logger.e(TAG, "loadChoices — FAILED: ${error.message}")
                     // A rejected key is a different problem from an unreachable computer, and
                     // only one of them is fixed by typing a key.
-                    if ((error as? ApiException)?.httpStatus == 401) _needsApiKey.value = true
+                    if ((error as? ApiException)?.httpStatus == HttpStatusCode.Unauthorized.value) {
+                        _needsApiKey.value = true
+                    }
                     _loadError.value = error.message ?: "Could not reach your computer"
                 }
             _isLoadingChoices.value = false
@@ -112,9 +115,12 @@ class BibleSyncViewModel(
         _outcome.value = null
         viewModelScope.launch {
             val result = service.sync(wanted)
-            _outcome.value = result
             _selection.value = emptySet()
             loadChoicesQuietly()
+            // Last: whoever reacts to "done" must find the ticks already updated.
+            // Published first, a reader could see the result and a translation still
+            // shown as not installed — the test on CI's slower runner did.
+            _outcome.value = result
         }
     }
 

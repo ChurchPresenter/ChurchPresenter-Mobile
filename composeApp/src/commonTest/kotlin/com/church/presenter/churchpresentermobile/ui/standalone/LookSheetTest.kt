@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -10,7 +11,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.NamedTheme
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideMargin
@@ -64,19 +65,25 @@ class LookSheetTest {
             var theme by remember { mutableStateOf(state.theme) }
             var size by remember { mutableStateOf(state.textSize) }
             var chords by remember { mutableStateOf(state.showChords) }
-            LookSheetContent(
-                theme = theme,
-                onThemeChange = { edit -> theme = edit(theme); state.theme = theme },
-                showChords = chords,
-                onShowChordsChange = { chords = it; state.showChords = it },
-                textSize = size,
-                onTextSizeChange = { size = it; state.textSize = it },
-                presets = presets,
-                savedThemes = savedThemes,
-                onApplyTheme = onApplyTheme,
-                onSaveTheme = onSaveTheme,
-                onDeleteTheme = onDeleteTheme,
-            )
+            Column {
+                LookPresets(
+                    presets = presets,
+                    savedThemes = savedThemes,
+                    current = theme,
+                    onPreset = onApplyTheme,
+                    onSaved = onApplyTheme,
+                    onDeleteSaved = onDeleteTheme,
+                )
+                LookSheetContent(
+                    theme = theme,
+                    onThemeChange = { edit -> theme = edit(theme); state.theme = theme },
+                    showChords = chords,
+                    onShowChordsChange = { chords = it; state.showChords = it },
+                    textSize = size,
+                    onTextSizeChange = { size = it; state.textSize = it },
+                    onSaveTheme = onSaveTheme,
+                )
+            }
         }
         return state
     }
@@ -108,7 +115,7 @@ class LookSheetTest {
     @Test
     fun tappingAPresetAdoptsIt() = runComposeUiTest {
         // Setting up on a Sunday morning should not mean assembling a readable
-        // screen out of six colour fields.
+        // screen out of six color fields.
         var applied: String? = null
         showLook(onApplyTheme = { applied = it.name })
 
@@ -203,7 +210,7 @@ class LookSheetTest {
         assertFalse(exists(LookTags.THEME_NAME))
     }
 
-    // ── Colours ──────────────────────────────────────────────────────────
+    // ── Colors ──────────────────────────────────────────────────────────
 
     @Test
     fun allFourColoursAreOffered() = runComposeUiTest {
@@ -269,7 +276,7 @@ class LookSheetTest {
 
         type(LookTags.TEXT_COLOUR, "#FFE")
 
-        // Three digits is a complete colour; four is not.
+        // Three digits is a complete color; four is not.
         type(LookTags.GRADIENT_TOP, "#12")
 
         assertEquals(before.gradientTop, state.theme.gradientTop)
@@ -442,12 +449,12 @@ class LookSheetTest {
     }
 
     @Test
-    fun wordsCanBeMovedToTheTop() = runComposeUiTest {
+    fun wordsCanBeMovedToTheMiddle() = runComposeUiTest {
         val state = showLook()
 
-        click(LookTags.verticalAlign(0))
+        click(LookTags.verticalAlign(1))
 
-        assertEquals(SlideVerticalAlign.TOP, state.theme.verticalAlign)
+        assertEquals(SlideVerticalAlign.MIDDLE, state.theme.verticalAlign)
     }
 
     @Test
@@ -460,10 +467,10 @@ class LookSheetTest {
     }
 
     @Test
-    fun theMiddleIsWhereWordsSitToBeginWith() = runComposeUiTest {
+    fun theTopIsWhereWordsSitToBeginWith() = runComposeUiTest {
         showLook()
 
-        tagged(LookTags.verticalAlign(1)).assertIsSelected()
+        tagged(LookTags.verticalAlign(0)).assertIsSelected()
     }
 
     // ── The church's name in the corner ──────────────────────────────────

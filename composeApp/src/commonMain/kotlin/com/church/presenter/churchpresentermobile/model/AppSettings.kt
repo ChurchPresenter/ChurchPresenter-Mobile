@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.model
 
+import com.church.presenter.churchpresentermobile.tv.TvSource
+import kotlinx.serialization.json.Json
 import com.church.presenter.churchpresentermobile.deviceName
 import com.church.presenter.churchpresentermobile.generateUUID
 import com.church.presenter.churchpresentermobile.network.ApiConstants
@@ -19,11 +21,17 @@ private const val KEY_SAVED_ANNOUNCEMENTS = "saved_announcements"
 private const val KEY_SAVED_BOOKMARKS = "saved_bookmarks"
 private const val KEY_FCM_TOKEN        = "fcm_token"
 private const val KEY_APP_OPEN_COUNT   = "app_open_count"
+private const val KEY_REVIEW_PROJECTIONS = "review_projection_count"
+private const val KEY_REVIEW_PROMPTS   = "review_prompts_shown"
 private const val KEY_SETUP_COMPLETE   = "setup_complete"
 private const val KEY_CONNECT_SETUP    = "connect_setup_done"
 private const val KEY_TELEMETRY_ENABLED = "telemetry_enabled"
 private const val KEY_APP_MODE         = "app_mode"
 private const val KEY_MODE_CHOSEN      = "mode_chosen"
+private const val KEY_LIVE_BAR_COLLAPSED = "live_bar_collapsed"
+private const val KEY_TV_LAST_SOURCE = "tv_last_source"
+private const val KEY_TV_SIGNAGE_ON = "tv_signage_on"
+private const val KEY_TV_START_ON_BOOT = "tv_start_on_boot"
 private const val KEY_STANDALONE_PORT  = "standalone_port"
 private const val KEY_LIBRARY_SYNC      = "library_sync_state"
 private const val KEY_SLIDE_THEME       = "slide_theme"
@@ -31,6 +39,7 @@ private const val KEY_SAVED_THEMES = "saved_themes"
 private const val KEY_CALENDAR_SYNC = "calendar_sync"
 private const val KEY_RELAY_CLIENT_KEY = "relay_client_key"
 private const val KEY_RELAY_CLIENT_KEY_AT = "relay_client_key_at"
+private const val KEY_SEEN_NEW_BADGES = "seen_new_badges"
 
 /**
  * Increment this whenever DEFAULT_HOST or DEFAULT_PORT changes.
@@ -65,13 +74,21 @@ class AppSettings(
     private fun migrateIfNeeded() {
         val storedVersion = storage.getInt(KEY_SETTINGS_VERSION, 0)
         if (storedVersion < CURRENT_SETTINGS_VERSION) {
-            Logger.d(TAG, "Migrating settings from version $storedVersion to $CURRENT_SETTINGS_VERSION — resetting host=$defaultHost port=${ApiConstants.DEFAULT_PORT}")
+            Logger.d(
+                TAG,
+                "Migrating settings from version $storedVersion to $CURRENT_SETTINGS_VERSION — " +
+                    "resetting host=$defaultHost port=${ApiConstants.DEFAULT_PORT}"
+            )
             storage.putString(KEY_HOST, defaultHost)
             storage.putInt(KEY_PORT, ApiConstants.DEFAULT_PORT)
             storage.putInt(KEY_SETTINGS_VERSION, CURRENT_SETTINGS_VERSION)
             Logger.d(TAG, "Migration complete — host=$defaultHost port=${ApiConstants.DEFAULT_PORT}")
         } else {
-            Logger.d(TAG, "Settings version $storedVersion is current — host=${storage.getString(KEY_HOST, defaultHost)} port=${storage.getInt(KEY_PORT, ApiConstants.DEFAULT_PORT)}")
+            Logger.d(
+                TAG,
+                "Settings version $storedVersion is current — host=${storage.getString(KEY_HOST, defaultHost)} " +
+                    "port=${storage.getInt(KEY_PORT, ApiConstants.DEFAULT_PORT)}"
+            )
         }
     }
 
@@ -115,9 +132,9 @@ class AppSettings(
 
     /**
      * JSON of the operator's chosen look for the audience screen — gradient, text and accent
-     * colours, font, corner line, clock. Defaults to "{}", which decodes to the built-in look.
+     * colors, font, corner line, clock. Defaults to "{}", which decodes to the built-in look.
      *
-     * Persisted because a church sets its colours once and would otherwise find them reset every
+     * Persisted because a church sets its colors once and would otherwise find them reset every
      * Sunday morning. Same blob pattern as [savedAnnouncementsJson].
      */
     var slideThemeJson: String
@@ -152,7 +169,15 @@ class AppSettings(
         get() = storage.getString(KEY_SAVED_BOOKMARKS, "[]")
         set(value) { storage.putString(KEY_SAVED_BOOKMARKS, value) }
 
-    /** The user's preferred colour scheme. Defaults to [ThemeMode.SYSTEM]. */
+    /**
+     * The "New" badges already shown in an earlier session, by name. A badge is
+     * shown for one session only, so the set read at launch is what hides them.
+     */
+    var seenNewBadges: Set<String>
+        get() = storage.getString(KEY_SEEN_NEW_BADGES, "").split(',').filter { it.isNotBlank() }.toSet()
+        set(value) { storage.putString(KEY_SEEN_NEW_BADGES, value.sorted().joinToString(",")) }
+
+    /** The user's preferred color scheme. Defaults to [ThemeMode.SYSTEM]. */
     var themeMode: ThemeMode
         get() = storage.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name)
             .let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } ?: ThemeMode.SYSTEM }
@@ -205,11 +230,24 @@ class AppSettings(
     /**
      * Number of times the app has been opened. Incremented in MainActivity on
      * Android and AppDelegate on iOS. Used to decide when to show the in-app
-     * review prompt (3rd, 10th, then every 20th launch).
+     * review prompt on Android (3rd, 10th, then every 20th launch).
      */
     var appOpenCount: Int
         get() = storage.getInt(KEY_APP_OPEN_COUNT, 0)
         set(value) { storage.putInt(KEY_APP_OPEN_COUNT, value) }
+
+    /**
+     * Successful go-lives (a song or Bible passage put on screen) counted toward
+     * the next in-app review prompt. See [com.church.presenter.churchpresentermobile.util.ReviewPrompt].
+     */
+    var reviewProjectionCount: Int
+        get() = storage.getInt(KEY_REVIEW_PROJECTIONS, 0)
+        set(value) { storage.putInt(KEY_REVIEW_PROJECTIONS, value) }
+
+    /** How many times the in-app review prompt has been requested on this device. */
+    var reviewPromptsShown: Int
+        get() = storage.getInt(KEY_REVIEW_PROMPTS, 0)
+        set(value) { storage.putInt(KEY_REVIEW_PROMPTS, value) }
 
     /**
      * True once the user has dismissed the first-launch settings screen at least once
@@ -269,6 +307,42 @@ class AppSettings(
     var isModeChosen: Boolean
         get() = storage.getInt(KEY_MODE_CHOSEN, 0) == 1
         set(value) { storage.putInt(KEY_MODE_CHOSEN, if (value) 1 else 0) }
+
+    /**
+     * Whether standalone's live bar is folded away into the header's live chip.
+     * Remembered because it is a preference about the screen, not about one
+     * service: an operator who wants the room has wanted it every time.
+     */
+    var liveBarCollapsed: Boolean
+        get() = storage.getInt(KEY_LIVE_BAR_COLLAPSED, 0) == 1
+        set(value) { storage.putInt(KEY_LIVE_BAR_COLLAPSED, if (value) 1 else 0) }
+
+    /** On a TV: it is a signage player, and goes back to being one after a restart. */
+    var tvSignageOn: Boolean
+        get() = storage.getInt(KEY_TV_SIGNAGE_ON, 0) == 1
+        set(value) { storage.putInt(KEY_TV_SIGNAGE_ON, if (value) 1 else 0) }
+
+    /** On a TV: open by itself when the TV starts. Off until someone asks for it. */
+    var tvStartOnBoot: Boolean
+        get() = storage.getInt(KEY_TV_START_ON_BOOT, 0) == 1
+        set(value) { storage.putInt(KEY_TV_START_ON_BOOT, if (value) 1 else 0) }
+
+    /** Whether to open at boot: only when asked to, and with something to go back to. */
+    val tvResumesOnBoot: Boolean
+        get() = tvStartOnBoot && (tvSignageOn || tvLastSource != null)
+
+    /**
+     * On a TV: what it was last showing, or null. Kept so a lobby TV goes straight
+     * back to it after a power cut; cleared when someone backs out of it on purpose.
+     */
+    var tvLastSource: TvSource?
+        get() = runCatching {
+            Json.decodeFromString<TvSource>(storage.getString(KEY_TV_LAST_SOURCE, ""))
+        }.getOrNull()
+        set(value) {
+            val json = value?.let { Json.encodeToString(TvSource.serializer(), it) }
+            storage.putString(KEY_TV_LAST_SOURCE, json.orEmpty())
+        }
 
     /**
      * Port the standalone presentation web server last bound successfully.

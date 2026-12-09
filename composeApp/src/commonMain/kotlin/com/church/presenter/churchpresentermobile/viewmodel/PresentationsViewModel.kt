@@ -16,6 +16,7 @@ import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.AnalyticsParam
 import com.church.presenter.churchpresentermobile.util.Logger
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -102,6 +103,16 @@ class PresentationsViewModel(
     /** Transient toast/snackbar event; consumed once by the UI then cleared via [toastShown]. */
     private val _toastEvent = MutableStateFlow<ToastEvent?>(null)
     val toastEvent: StateFlow<ToastEvent?> = _toastEvent.asStateFlow()
+
+    // Requests on their way to the desktop, which may be waiting on its
+    // operator's approval for up to two minutes. See [DesktopRequests].
+    private val requests = DesktopRequests()
+
+    /** Which buttons have a request out — each shows a spinner and ignores taps. */
+    val pendingRequests: StateFlow<Set<DesktopRequest>> = requests.pending
+
+    /** Said when a request has not been answered at once — likely an approval prompt. */
+    private val waitingForDesktop: () -> Unit = { _toastEvent.value = ToastEvent.WaitingForDesktop }
 
     init {
         loadPresentations()
@@ -191,6 +202,9 @@ class PresentationsViewModel(
      * @param slideIndex   The zero-based index of the slide that was tapped.
      */
     fun selectPresentation(presentation: Presentation, slideIndex: Int) {
+        // The last one is still waiting on the desktop; another would queue behind
+        // its approval and land out of order.
+        if (requests.isPending(DesktopRequest.PROJECT)) return
         _selectedPresentation.value = presentation
         _selectedSlideIndex.value = slideIndex
         _isProjecting.value = true
@@ -205,7 +219,7 @@ class PresentationsViewModel(
             return
         }
         Logger.d(TAG, "selectPresentation — id=$id name=${presentation.displayName} slideIndex=$slideIndex")
-        viewModelScope.launch {
+        requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             presentationService.selectPresentation(id, slideIndex)
                 .onSuccess {
                     Logger.d(TAG, "selectPresentation — success")
@@ -216,7 +230,8 @@ class PresentationsViewModel(
                 }
                 .onFailure { e ->
                     Logger.e(TAG, "selectPresentation — FAILED: ${e.message}", e)
-                    _toastEvent.value = ToastEvent.FailedToSelectPresentation(e.recordNetworkError(TAG, "selectPresentation"))
+                    _toastEvent.value =
+                        ToastEvent.FailedToSelectPresentation(e.recordNetworkError(TAG, "selectPresentation"))
                 }
         }
     }
@@ -245,6 +260,7 @@ class PresentationsViewModel(
 
     /** POSTs /api/clear and resets projection state. */
     fun clearDisplay() {
+        if (requests.isPending(DesktopRequest.PROJECT)) return
         _isProjecting.value = false
         // _selectedPresentation and _selectedSlideIndex are intentionally kept so
         // the Cast button can re-project and Add-to-Schedule still has a target.
@@ -253,7 +269,7 @@ class PresentationsViewModel(
             Logger.d(TAG, "clearDisplay — DEMO MODE")
             return
         }
-        viewModelScope.launch {
+        requests.launch(viewModelScope, DesktopRequest.PROJECT) {
             presentationService.clearDisplay()
                 .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                 .onFailure { e ->
@@ -273,7 +289,7 @@ class PresentationsViewModel(
             return
         }
         Logger.d(TAG, "addToSchedule — id=${presentation.displayId}")
-        viewModelScope.launch {
+        requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             presentationService.addToSchedule(presentation)
                 .onSuccess {
                     Logger.d(TAG, "addToSchedule — success")
@@ -283,7 +299,8 @@ class PresentationsViewModel(
                 }
                 .onFailure { e ->
                     Logger.e(TAG, "addToSchedule — FAILED: ${e.message}", e)
-                    _toastEvent.value = ToastEvent.FailedToAddPresentationSchedule(e.recordNetworkError(TAG, "addToSchedule"))
+                    _toastEvent.value =
+                        ToastEvent.FailedToAddPresentationSchedule(e.recordNetworkError(TAG, "addToSchedule"))
                 }
         }
     }
@@ -320,7 +337,11 @@ class PresentationsViewModel(
                         if (attempt > 0) delay(UPLOAD_POLL_INTERVAL_MS)
                         presentationService.getPresentations()
                             .onSuccess { list ->
-                                Logger.d(TAG, "uploadPresentationFile — poll attempt=${attempt + 1} list.size=${list.size} ids=${list.map { it.id }}")
+                                Logger.d(
+                                    TAG,
+                                    "uploadPresentationFile — poll attempt=${attempt + 1} " +
+                                        "list.size=${list.size} ids=${list.map { it.id }}",
+                                )
                                 if (uploadedId == null || list.any { it.id == uploadedId }) {
                                     _presentations.value = list
                                     if (uploadedId != null) {
@@ -342,17 +363,19 @@ class PresentationsViewModel(
                         presentationService.getPresentations()
                             .onSuccess { _presentations.value = it }
                             .onFailure { e ->
-                                _toastEvent.value = ToastEvent.UploadReloadFailed(e.recordNetworkError(TAG, "uploadPresentationFile/reload"))
+                                _toastEvent.value = ToastEvent.UploadReloadFailed(
+                                    e.recordNetworkError(TAG, "uploadPresentationFile/reload")
+                                )
                             }
                     }
                 }
                 .onFailure { e ->
                     Logger.e(TAG, "uploadPresentationFile — FAILED: ${e.message}", e)
                     _toastEvent.value = when ((e as? ApiException)?.httpStatus) {
-                        404          -> ToastEvent.UploadUnsupported
-                        413          -> ToastEvent.UploadFileTooLarge
-                        in 400..599  -> ToastEvent.UploadServerError(e.message ?: "")
-                        else         -> ToastEvent.UploadFailed(e.recordNetworkError(TAG, "uploadPresentationFile"))
+                        HttpStatusCode.NotFound.value -> ToastEvent.UploadUnsupported
+                        HttpStatusCode.PayloadTooLarge.value -> ToastEvent.UploadFileTooLarge
+                        in 400..599 -> ToastEvent.UploadServerError(e.message ?: "")
+                        else -> ToastEvent.UploadFailed(e.recordNetworkError(TAG, "uploadPresentationFile"))
                     }
                 }
             _uploadProgress.value = null

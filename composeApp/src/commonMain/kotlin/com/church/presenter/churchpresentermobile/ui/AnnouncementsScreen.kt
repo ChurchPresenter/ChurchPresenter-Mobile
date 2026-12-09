@@ -33,7 +33,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -107,12 +106,29 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementForm
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
 
-/** Widened for the UI tests, which press a swatch by the colour it carries. */
+private const val LAST_HOUR = 23
+private const val LAST_MINUTE = 59
+private const val LAST_SECOND = 59
+private const val DEGREES_IN_CIRCLE = 360f
+
+// Font size stepper bounds, in the desktop's points.
+private const val MIN_FONT_SIZE = 16
+private const val MAX_FONT_SIZE = 160
+private const val MAX_ANIMATION_SECONDS = 30f
+
+/** "Show on screen" is the wider of the two action buttons, against Clear's 1f. */
+private const val SHOW_BUTTON_WEIGHT = 1.6f
+
+private const val PREVIEW_FONT_SCALE = 0.32f
+private const val PREVIEW_MIN_FONT_SP = 14f
+private const val PREVIEW_MAX_FONT_SP = 44f
+
+/** Widened for the UI tests, which press a swatch by the color it carries. */
 internal val TEXT_SWATCHES = listOf("#FFFFFF", "#F5C518", "#22C55E")
 internal val BG_SWATCHES = listOf("#000000", "#1E3A8A", "#7F1D1D")
 
 private fun parseHex(hex: String): Color = try {
-    Color(("FF" + hex.removePrefix("#")).toLong(16))
+    Color(("FF" + hex.removePrefix("#")).toLong(HEX_RADIX))
 } catch (_: Exception) { Color.White }
 
 private fun p2(n: Int) = n.toString().padStart(2, '0')
@@ -143,7 +159,10 @@ fun AnnouncementsScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             // ── Type (extra — not in the base design) ─────────────────────
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 AnnouncementType.entries.forEach { t ->
                     Chip(
                         label = announcementTypeLabel(t),
@@ -177,7 +196,7 @@ fun AnnouncementsScreen(
                             stringResource(Res.string.stepper_hrs),
                             form.hours,
                             0,
-                            23,
+                            LAST_HOUR,
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_HOURS,
                         ) { v -> viewModel.update { it.copy(hours = v) } }
@@ -185,7 +204,7 @@ fun AnnouncementsScreen(
                             stringResource(Res.string.stepper_min),
                             form.minutes,
                             0,
-                            59,
+                            LAST_MINUTE,
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_MINUTES,
                         ) { v -> viewModel.update { it.copy(minutes = v) } }
@@ -193,7 +212,7 @@ fun AnnouncementsScreen(
                             stringResource(Res.string.stepper_sec),
                             form.seconds,
                             0,
-                            59,
+                            LAST_SECOND,
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_SECONDS,
                         ) { v -> viewModel.update { it.copy(seconds = v) } }
@@ -209,7 +228,7 @@ fun AnnouncementsScreen(
                             stringResource(Res.string.stepper_hour),
                             form.targetHour,
                             0,
-                            23,
+                            LAST_HOUR,
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_TARGET_HOUR,
                         ) { v -> viewModel.update { it.copy(targetHour = v) } }
@@ -217,7 +236,7 @@ fun AnnouncementsScreen(
                             stringResource(Res.string.stepper_min),
                             form.targetMinute,
                             0,
-                            59,
+                            LAST_MINUTE,
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_TARGET_MINUTE,
                         ) { v -> viewModel.update { it.copy(targetMinute = v) } }
@@ -247,8 +266,8 @@ fun AnnouncementsScreen(
             Stepper(
                 stringResource(Res.string.stepper_font_size),
                 form.fontSize,
-                16,
-                160,
+                MIN_FONT_SIZE,
+                MAX_FONT_SIZE,
                 step = 4,
                 tag = UiTags.ANNOUNCE_FONT_SIZE,
             ) { v -> viewModel.update { it.copy(fontSize = v) } }
@@ -260,17 +279,29 @@ fun AnnouncementsScreen(
             ) { a -> viewModel.update { it.copy(animation = a) } }
             Spacer(Modifier.height(14.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(Res.string.announcements_animation_duration_label), color = colors.muted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.05.em, modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(Res.string.announcements_animation_duration_label),
+                    color = colors.muted,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.05.em,
+                    modifier = Modifier.weight(1f),
+                )
                 // Show the duration in seconds with one decimal (0.5 s steps), e.g. "5.0".
                 val halfSecs = form.animationDuration / 500
                 val secondsLabel = "${halfSecs / 2}.${if (halfSecs % 2 == 0) "0" else "5"}"
-                Text(stringResource(Res.string.announce_duration_seconds, secondsLabel), color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    stringResource(Res.string.announce_duration_seconds, secondsLabel),
+                    color = colors.text,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
             Slider(
                 modifier = Modifier.testTag(UiTags.ANNOUNCE_DURATION),
-                value = (form.animationDuration / 1000f).coerceIn(0f, 30f),
+                value = (form.animationDuration / 1000f).coerceIn(0f, MAX_ANIMATION_SECONDS),
                 onValueChange = { v -> viewModel.update { it.copy(animationDuration = (v * 2).roundToInt() * 500) } },
-                valueRange = 0f..30f,
+                valueRange = 0f..MAX_ANIMATION_SECONDS,
                 steps = 59, // 0–30 s in 0.5 s increments
                 colors = SliderDefaults.colors(
                     thumbColor = colors.accent,
@@ -293,11 +324,16 @@ fun AnnouncementsScreen(
                         .clickable { viewModel.clearScreen() },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(stringResource(Res.string.action_clear), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(
+                        stringResource(Res.string.action_clear),
+                        color = colors.text,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
                 }
                 Row(
                     modifier = Modifier
-                        .weight(1.6f)
+                        .weight(SHOW_BUTTON_WEIGHT)
                         .height(50.dp)
                         .clip(RoundedCornerShape(13.dp))
                         .background(colors.accent)
@@ -306,9 +342,19 @@ fun AnnouncementsScreen(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = colors.onAccent, modifier = Modifier.size(20.dp))
+                    Icon(
+                        Icons.Filled.PlayArrow,
+                        contentDescription = null,
+                        tint = colors.onAccent,
+                        modifier = Modifier.size(20.dp),
+                    )
                     Spacer(Modifier.size(8.dp))
-                    Text(stringResource(Res.string.action_go_live), color = colors.onAccent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        stringResource(Res.string.action_go_live),
+                        color = colors.onAccent,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -324,15 +370,32 @@ fun AnnouncementsScreen(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = null, tint = colors.amber, modifier = Modifier.size(18.dp))
+                Icon(
+                    Icons.AutoMirrored.Filled.PlaylistAdd,
+                    contentDescription = null,
+                    tint = colors.amber,
+                    modifier = Modifier.size(18.dp),
+                )
                 Spacer(Modifier.size(8.dp))
-                Text(stringResource(Res.string.label_add_to_schedule), color = colors.amber, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    stringResource(Res.string.label_add_to_schedule),
+                    color = colors.amber,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
             }
 
             Spacer(Modifier.height(24.dp))
             // ── Saved (matches design) ────────────────────────────────────
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(Res.string.announcements_saved_label), color = colors.muted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.05.em, modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(Res.string.announcements_saved_label),
+                    color = colors.muted,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.05.em,
+                    modifier = Modifier.weight(1f),
+                )
                 Text(
                     stringResource(Res.string.announcements_add_new),
                     color = colors.accent,
@@ -364,7 +427,7 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(24.dp))
         }
 
-        SnackbarHost(snackbarHostState, modifier = Modifier.align(Alignment.BottomCenter))
+        ToastHost(snackbarHostState)
     }
 
     if (pickerTarget != null) {
@@ -384,7 +447,13 @@ fun AnnouncementsScreen(
 @Composable
 private fun Overline(label: String) {
     val colors = LocalAppColors.current
-    Text(label.uppercase(), color = colors.muted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.05.em)
+    Text(
+        label.uppercase(),
+        color = colors.muted,
+        fontSize = 10.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.05.em,
+    )
     Spacer(Modifier.height(8.dp))
 }
 
@@ -399,7 +468,12 @@ private fun Chip(label: String, selected: Boolean, modifier: Modifier = Modifier
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
-        Text(label, color = if (selected) colors.accent else colors.secondary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(
+            label,
+            color = if (selected) colors.accent else colors.secondary,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+        )
     }
 }
 
@@ -433,7 +507,7 @@ private fun SwatchGroup(
                         .clickable { onSelect(hex) },
                 )
             }
-            // Custom color picker — shows the current custom colour when active
+            // Custom color picker — shows the current custom color when active
             Box(
                 modifier = Modifier
                     .size(32.dp)
@@ -448,7 +522,12 @@ private fun SwatchGroup(
                     .clickable(onClick = onOpenPicker),
                 contentAlignment = Alignment.Center,
             ) {
-                if (!isCustom) Icon(Icons.Outlined.Palette, contentDescription = stringResource(Res.string.cd_custom_color), tint = colors.muted, modifier = Modifier.size(16.dp))
+                if (!isCustom) Icon(
+                    Icons.Outlined.Palette,
+                    contentDescription = stringResource(Res.string.cd_custom_color),
+                    tint = colors.muted,
+                    modifier = Modifier.size(16.dp),
+                )
             }
         }
     }
@@ -471,6 +550,7 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
             Modifier
                 .clip(RoundedCornerShape(20.dp))
                 .background(colors.sheetBackground)
+                .verticalScrollWithScrollbar(rememberScrollState())
                 .padding(20.dp),
         ) {
             Text(
@@ -494,10 +574,10 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
 
             ColorSlider(
                 stringResource(Res.string.color_slider_hue),
-                hue / 360f,
+                hue / DEGREES_IN_CIRCLE,
                 colors.accent,
                 UiTags.COLOR_PICKER_HUE,
-            ) { hue = it * 360f }
+            ) { hue = it * DEGREES_IN_CIRCLE }
             ColorSlider(
                 stringResource(Res.string.color_slider_saturation),
                 sat,
@@ -525,7 +605,14 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
                         .testTag(UiTags.COLOR_PICKER_USE)
                         .clickable { onPick(hex) },
                     contentAlignment = Alignment.Center,
-                ) { Text(stringResource(Res.string.color_picker_use), color = colors.onAccent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+                ) {
+                    Text(
+                        stringResource(Res.string.color_picker_use),
+                        color = colors.onAccent,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
             }
         }
     }
@@ -535,12 +622,22 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
 private fun ColorSlider(label: String, value: Float, accent: Color, tag: String, onChange: (Float) -> Unit) {
     val colors = LocalAppColors.current
     Spacer(Modifier.height(6.dp))
-    Text(label.uppercase(), color = colors.muted, fontSize = 9.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.05.em)
+    Text(
+        label.uppercase(),
+        color = colors.muted,
+        fontSize = 9.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.05.em,
+    )
     Slider(
         value = value,
         onValueChange = onChange,
         modifier = Modifier.testTag(tag),
-        colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent, inactiveTrackColor = colors.inputBg),
+        colors = SliderDefaults.colors(
+            thumbColor = accent,
+            activeTrackColor = accent,
+            inactiveTrackColor = colors.inputBg,
+        ),
     )
 }
 
@@ -559,7 +656,7 @@ internal fun rgbToHsv(c: Color): FloatArray {
         max == g -> 60f * (((b - r) / d) + 2f)
         else -> 60f * (((r - g) / d) + 4f)
     }
-    if (h < 0f) h += 360f
+    if (h < 0f) h += DEGREES_IN_CIRCLE
     val s = if (max == 0f) 0f else d / max
     return floatArrayOf(h, s, max)
 }
@@ -591,12 +688,24 @@ private fun SavedRow(
         ) {
             Text("Aa", color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
-        Text(label, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f), maxLines = 1)
+        Text(
+            label,
+            color = colors.text,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+        )
         Box(
             modifier = deleteModifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onDelete),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.cd_delete), tint = colors.muted, modifier = Modifier.size(16.dp))
+            Icon(
+                Icons.Filled.Close,
+                contentDescription = stringResource(Res.string.cd_delete),
+                tint = colors.muted,
+                modifier = Modifier.size(16.dp),
+            )
         }
     }
 }
@@ -615,7 +724,7 @@ private fun PreviewCard(form: AnnouncementForm, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(16f / 9f)
+            .aspectRatio(SCREEN_ASPECT_RATIO)
             .clip(RoundedCornerShape(12.dp))
             .background(parseHex(form.backgroundColor))
             .border(1.dp, colors.border, RoundedCornerShape(12.dp))
@@ -625,7 +734,7 @@ private fun PreviewCard(form: AnnouncementForm, modifier: Modifier = Modifier) {
         Text(
             previewText,
             color = parseHex(form.textColor),
-            fontSize = (form.fontSize * 0.32f).coerceIn(14f, 44f).sp,
+            fontSize = (form.fontSize * PREVIEW_FONT_SCALE).coerceIn(PREVIEW_MIN_FONT_SP, PREVIEW_MAX_FONT_SP).sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
@@ -651,8 +760,8 @@ private fun TextArea(
     ) {
         if (value.isEmpty()) Text(placeholder, color = colors.muted, fontSize = 15.sp)
         BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
+            value = value.layoutSafe(),
+            onValueChange = { onValueChange(it.layoutSafe()) },
             textStyle = TextStyle(color = colors.text, fontSize = 15.sp),
             cursorBrush = SolidColor(colors.accent),
             modifier = Modifier.fillMaxWidth(),
@@ -730,8 +839,18 @@ private fun AnimationDropdown(
                 .padding(horizontal = 14.dp, vertical = 13.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(announcementAnimationLabel(selected), color = colors.text, fontSize = 15.sp, modifier = Modifier.weight(1f))
-            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = colors.muted, modifier = Modifier.size(20.dp))
+            Text(
+                announcementAnimationLabel(selected),
+                color = colors.text,
+                fontSize = 15.sp,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                Icons.Filled.KeyboardArrowDown,
+                contentDescription = null,
+                tint = colors.muted,
+                modifier = Modifier.size(20.dp),
+            )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             AnnouncementAnimation.entries.forEach { a ->

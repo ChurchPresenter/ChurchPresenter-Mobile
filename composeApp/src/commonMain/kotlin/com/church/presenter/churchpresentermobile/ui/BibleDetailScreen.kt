@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.bible_multi_select_count
 import churchpresentermobile.composeapp.generated.resources.bible_no_verses
+import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -65,7 +66,6 @@ fun BibleDetailScreen(
     isLoading: Boolean = false,
     isProjecting: Boolean,
     isHolding: Boolean = false,
-    scheduleAdded: Boolean,
     selectedVerseIndices: Set<Int>,
     projectedVerseIndex: Int?,
     isMultiSelectMode: Boolean = false,
@@ -76,7 +76,9 @@ fun BibleDetailScreen(
     onToggleHold: () -> Unit = {},
     onClearDisplay: () -> Unit = {},
     onAddToSchedule: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Requests still waiting on the desktop; their buttons spin and take no taps. */
+    pendingRequests: Set<DesktopRequest> = emptySet(),
 ) {
     if (selectedChapter != null) {
         BibleVersesPane(
@@ -86,7 +88,6 @@ fun BibleDetailScreen(
             isLoading = isLoading,
             isProjecting = isProjecting,
             isHolding = isHolding,
-            scheduleAdded = scheduleAdded,
             selectedVerseIndices = selectedVerseIndices,
             projectedVerseIndex = projectedVerseIndex,
             isMultiSelectMode = isMultiSelectMode,
@@ -98,6 +99,7 @@ fun BibleDetailScreen(
             onClearDisplay = onClearDisplay,
             onAddToSchedule = onAddToSchedule,
             modifier = modifier,
+            pendingRequests = pendingRequests,
         )
     } else {
         ChaptersGrid(
@@ -122,7 +124,6 @@ internal fun BibleVersesPane(
     selectedChapter: Int,
     verses: List<BibleVerse>,
     isProjecting: Boolean,
-    scheduleAdded: Boolean,
     selectedVerseIndices: Set<Int>,
     projectedVerseIndex: Int?,
     onChapterSelect: (Int) -> Unit,
@@ -136,6 +137,8 @@ internal fun BibleVersesPane(
     onToggleMultiSelect: () -> Unit = {},
     onToggleHold: () -> Unit = {},
     onClearDisplay: () -> Unit = {},
+    /** Requests still waiting on the desktop; their buttons spin and take no taps. */
+    pendingRequests: Set<DesktopRequest> = emptySet(),
 ) {
     val colors = LocalAppColors.current
     run {
@@ -195,7 +198,6 @@ internal fun BibleVersesPane(
             // ── Action buttons (bottom-right, overlaid on the pager) ──────
             ContentActionButtons(
                 isProjecting       = isProjecting,
-                scheduleAdded      = scheduleAdded,
                 onToggleProjecting = onToggleProjecting,
                 onAddToSchedule    = onAddToSchedule,
                 modifier           = Modifier.align(Alignment.BottomEnd),
@@ -203,8 +205,9 @@ internal fun BibleVersesPane(
                 isHolding          = isHolding,
                 onToggleHold       = onToggleHold,
                 onClearDisplay     = onClearDisplay,
-                isMultiSelectMode  = isMultiSelectMode,
                 onToggleMultiSelect = onToggleMultiSelect,
+                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
+                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
             )
         }
     }

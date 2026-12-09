@@ -19,7 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CallSplit
+import androidx.compose.material.icons.automirrored.filled.CallSplit
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -73,8 +73,12 @@ import churchpresentermobile.composeapp.generated.resources.section_tag
 import churchpresentermobile.composeapp.generated.resources.section_verse
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryField
+import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.model.SectionType
+import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
+import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
+import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
@@ -129,7 +133,10 @@ fun SongEditorScreen(
         )
 
         LazyColumn(
-            modifier = Modifier.weight(1f).padding(horizontal = AppDimens.space16),
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = AppDimens.space16)
+                .testTag(LibraryTags.EDITOR_LIST),
             verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
         ) {
             item {
@@ -186,7 +193,7 @@ fun SongEditorScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .aspectRatio(16f / 9f)
+                            .aspectRatio(SCREEN_ASPECT_RATIO)
                             .clip(RoundedCornerShape(AppDimens.radiusChip)),
                     ) {
                         StandaloneOutputScreen(preview)
@@ -284,10 +291,13 @@ private fun SectionCard(
         )
 
         OutlinedTextField(
-            value = text,
-            onValueChange = onTextChange,
+            value = text.take(MAX_FIELD_CHARS).layoutSafe(),
+            onValueChange = { onTextChange(it.take(MAX_FIELD_CHARS).layoutSafe()) },
             placeholder = { Text(stringResource(Res.string.editor_section_text_placeholder), fontSize = 13.sp) },
             minLines = 3,
+            // Past this the field scrolls inside itself. Grown to fit, a section that is really a
+            // whole file outgrows what Compose can measure, and opening the song crashes.
+            maxLines = SECTION_MAX_LINES,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(LibraryTags.verse(index))
@@ -303,7 +313,7 @@ private fun SectionCard(
             )
             if (canSplit) {
                 IconAction(
-                    icon = Icons.Filled.CallSplit,
+                    icon = Icons.AutoMirrored.Filled.CallSplit,
                     description = stringResource(Res.string.editor_split_section),
                     onClick = onSplit,
                     modifier = Modifier.testTag(LibraryTags.verseSplit(index)),
@@ -372,10 +382,15 @@ internal fun EditorField(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, color = colors.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
         OutlinedTextField(
-            value = value,
-            onValueChange = onValueChange,
+            value = value.take(MAX_FIELD_CHARS).layoutSafe(),
+            onValueChange = { onValueChange(it.take(MAX_FIELD_CHARS).layoutSafe()) },
             isError = error != null,
             minLines = minLines,
+            // Capped for the reason the section fields are: a value that is really a whole
+            // file — an imported song whose copyright is its lyrics, a notice pasted from a
+            // document — grown to fit outgrows what Compose's Constraints can hold, and
+            // measuring the editor throws. Past the cap the field scrolls inside itself.
+            maxLines = SECTION_MAX_LINES.coerceAtLeast(minLines),
             modifier = Modifier.fillMaxWidth(),
         )
         error?.let { ProblemText(it, isError = true) }
@@ -440,7 +455,7 @@ internal fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
     AlertDialog(
         onDismissRequest = onKeepEditing,
         title = { Text(stringResource(Res.string.editor_discard_title)) },
-        text = { Text(stringResource(Res.string.editor_discard_body)) },
+        text = { ScrollingDialogBody { Text(stringResource(Res.string.editor_discard_body)) } },
         confirmButton = {
             TextButton(onClick = onDiscard, modifier = Modifier.testTag(LibraryTags.DISCARD)) {
                 Text(stringResource(Res.string.editor_discard_confirm))
@@ -464,3 +479,14 @@ private fun SectionType.label(): String = when (this) {
 }
 
 private val SECTION_TYPES = SectionType.entries
+
+/** Taller than any real verse, chorus or notice, so an ordinary one never has to scroll. */
+private const val SECTION_MAX_LINES = 12
+
+/**
+ * The most text an editor field will hold. A text field lays out all of its text, not just
+ * the lines it shows, and on a low-end device a few hundred kilobytes held the main thread
+ * long enough for an ANR. Five times the longest section that can be saved still leaves
+ * room to paste a long block and split it.
+ */
+private const val MAX_FIELD_CHARS = LibraryValidation.MAX_SECTION_CHARS * 5

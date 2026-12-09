@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,7 +38,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -253,15 +253,28 @@ private fun SongsOverline(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            val menuScroll = rememberScrollState()
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                modifier = Modifier.verticalScrollbar(menuScroll),
+                scrollState = menuScroll,
+            ) {
                 DropdownMenuItem(
-                    text = { Text(allBooksLabel, fontWeight = if (selectedBook == null) FontWeight.Bold else FontWeight.Normal) },
+                    text = {
+                        Text(
+                            allBooksLabel,
+                            fontWeight = if (selectedBook == null) FontWeight.Bold else FontWeight.Normal,
+                        )
+                    },
                     onClick = { onBookSelected(null); expanded = false },
                     modifier = Modifier.testTag(UiTags.bookOption(null)),
                 )
                 availableBooks.forEach { book ->
                     DropdownMenuItem(
-                        text = { Text(book, fontWeight = if (book == selectedBook) FontWeight.Bold else FontWeight.Normal) },
+                        text = {
+                            Text(book, fontWeight = if (book == selectedBook) FontWeight.Bold else FontWeight.Normal)
+                        },
                         onClick = { onBookSelected(book); expanded = false },
                         modifier = Modifier.testTag(UiTags.bookOption(book)),
                     )
@@ -327,7 +340,7 @@ private fun SongCard(
             )
             if (!song.bookName.isNullOrBlank()) {
                 Text(
-                    text = song.bookName!!,
+                    text = song.bookName,
                     color = colors.muted,
                     fontSize = 12.sp,
                     maxLines = 1,

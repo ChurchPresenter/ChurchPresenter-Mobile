@@ -26,14 +26,17 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Draw
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -57,8 +60,8 @@ import churchpresentermobile.composeapp.generated.resources.more_announcements_s
 import churchpresentermobile.composeapp.generated.resources.more_announcements_title
 import churchpresentermobile.composeapp.generated.resources.more_contact_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_contact_title
-import churchpresentermobile.composeapp.generated.resources.more_notices_subtitle
-import churchpresentermobile.composeapp.generated.resources.more_notices_title
+import churchpresentermobile.composeapp.generated.resources.more_rate_subtitle
+import churchpresentermobile.composeapp.generated.resources.more_rate_title
 import churchpresentermobile.composeapp.generated.resources.more_dictionary_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_dictionary_title
 import churchpresentermobile.composeapp.generated.resources.more_photos_subtitle
@@ -71,21 +74,29 @@ import churchpresentermobile.composeapp.generated.resources.more_web_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_web_title
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.MoreDestination
+import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.compose.material.icons.outlined.CalendarMonth
 import churchpresentermobile.composeapp.generated.resources.more_calendar_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_calendar_title
+import churchpresentermobile.composeapp.generated.resources.more_canvas_subtitle
+import churchpresentermobile.composeapp.generated.resources.more_canvas_title
 import churchpresentermobile.composeapp.generated.resources.more_new_badge
 import androidx.compose.ui.unit.em
 import org.jetbrains.compose.resources.stringResource
 
 private data class MoreEntry(
-    val destination: MoreDestination,
+    /** The tool this tile opens; null for a tile that is an action instead. */
+    val destination: MoreDestination?,
     val title: String,
     val subtitle: String,
     val icon: ImageVector,
     /** A small tag after the title — `New` on a tool that has just arrived. */
     val badge: String? = null,
+    /** Run instead of opening a destination — the store link, which leaves the app. */
+    val action: (() -> Unit)? = null,
+    val tag: String = destination?.let(UiTags::moreRow).orEmpty(),
 )
 
 /**
@@ -103,6 +114,15 @@ private data class MoreEntry(
  * @param selected Drawn as the open tile. Only meaningful beside a detail pane —
  *   on a phone, opening a destination replaces this screen, so there is never a
  *   selected tile to see.
+ * @param tablet Whether this is a tablet, in either orientation, which adds the
+ *   tablet-only tools (the canvas) to the list.
+ * @param newBadges The tools to tag "New" — see [NewBadges], which keeps each tag
+ *   to a single session.
+ * @param onBadgesShown Told which of [newBadges] were on screen, so they can be
+ *   left off next session.
+ * @param rateUrl The store page the "Rate the app" tile opens; null hides the
+ *   tile. A parameter so tests, whose targets have no store, can show it.
+ * @param onRate Opens [rateUrl]. A parameter so a test can see the tap.
  */
 @Composable
 fun MoreScreen(
@@ -110,30 +130,62 @@ fun MoreScreen(
     onSelect: (MoreDestination) -> Unit,
     modifier: Modifier = Modifier,
     selected: MoreDestination? = null,
+    tablet: Boolean = false,
+    newBadges: Set<MoreDestination> = NewFeatures,
+    onBadgesShown: (Set<MoreDestination>) -> Unit = {},
+    rateUrl: String? = storeReviewUrl,
+    onRate: (String) -> Unit = ::openUrl,
 ) {
-    val colors = LocalAppColors.current
-    val available = MoreDestination.forMode(mode)
+    val available = MoreDestination.forMode(mode, tablet)
+    val badgeFor = rememberNewBadges(newBadges, available, onBadgesShown)
     val entries = listOf(
         MoreEntry(
             MoreDestination.CALENDAR,
             stringResource(Res.string.more_calendar_title),
             stringResource(Res.string.more_calendar_subtitle),
             Icons.Outlined.CalendarMonth,
-            badge = stringResource(Res.string.more_new_badge),
+            badge = badgeFor(MoreDestination.CALENDAR),
         ),
-        MoreEntry(MoreDestination.PICTURES, stringResource(Res.string.more_photos_title), stringResource(Res.string.more_photos_subtitle), Icons.Outlined.Image),
-        MoreEntry(MoreDestination.QA, stringResource(Res.string.more_qa_title), stringResource(Res.string.more_qa_subtitle), Icons.Outlined.ChatBubbleOutline),
-        MoreEntry(MoreDestination.DICTIONARY, stringResource(Res.string.more_dictionary_title), stringResource(Res.string.more_dictionary_subtitle), Icons.AutoMirrored.Outlined.MenuBook),
+        MoreEntry(
+            MoreDestination.CANVAS,
+            stringResource(Res.string.more_canvas_title),
+            stringResource(Res.string.more_canvas_subtitle),
+            Icons.Outlined.Draw,
+            badge = badgeFor(MoreDestination.CANVAS),
+        ),
+        MoreEntry(
+            MoreDestination.PICTURES,
+            stringResource(Res.string.more_photos_title),
+            stringResource(Res.string.more_photos_subtitle),
+            Icons.Outlined.Image,
+        ),
+        MoreEntry(
+            MoreDestination.QA,
+            stringResource(Res.string.more_qa_title),
+            stringResource(Res.string.more_qa_subtitle),
+            Icons.Outlined.ChatBubbleOutline,
+        ),
+        MoreEntry(
+            MoreDestination.DICTIONARY,
+            stringResource(Res.string.more_dictionary_title),
+            stringResource(Res.string.more_dictionary_subtitle),
+            Icons.AutoMirrored.Outlined.MenuBook,
+        ),
         // Same slot, two screens: the desktop's announcements, or this device's
         // own notices. The labels follow, so the subtitle does not promise
         // clocks and countdowns that only the remote screen has.
         MoreEntry(
             MoreDestination.ANNOUNCEMENTS,
-            stringResource(if (mode == AppMode.STANDALONE) Res.string.more_notices_title else Res.string.more_announcements_title),
-            stringResource(if (mode == AppMode.STANDALONE) Res.string.more_notices_subtitle else Res.string.more_announcements_subtitle),
+            stringResource(Res.string.more_announcements_title),
+            stringResource(Res.string.more_announcements_subtitle),
             Icons.Outlined.Campaign,
         ),
-        MoreEntry(MoreDestination.WEB, stringResource(Res.string.more_web_title), stringResource(Res.string.more_web_subtitle), Icons.Outlined.Public),
+        MoreEntry(
+            MoreDestination.WEB,
+            stringResource(Res.string.more_web_title),
+            stringResource(Res.string.more_web_subtitle),
+            Icons.Outlined.Public,
+        ),
         // Standalone only: what this device itself has projected, for licence reporting.
         MoreEntry(
             MoreDestination.REPORT,
@@ -141,8 +193,43 @@ fun MoreScreen(
             stringResource(Res.string.more_report_subtitle),
             Icons.Outlined.BarChart,
         ),
-        MoreEntry(MoreDestination.CONTACT, stringResource(Res.string.more_contact_title), stringResource(Res.string.more_contact_subtitle), Icons.Outlined.MailOutline),
-    ).filter { it.destination in available }
+        MoreEntry(
+            MoreDestination.CONTACT,
+            stringResource(Res.string.more_contact_title),
+            stringResource(Res.string.more_contact_subtitle),
+            Icons.Outlined.MailOutline,
+        ),
+    ).filter { it.destination in available } + listOfNotNull(rateEntry(rateUrl, onRate))
+    MoreGrid(entries = entries, selected = selected, onSelect = onSelect, modifier = modifier)
+}
+
+/**
+ * "Rate the app": opens the store's review page. Unlike the system prompt this
+ * always works and is never rate-limited, so it is there for the operator who
+ * wants to leave a rating whenever they like. Absent where there is no store.
+ */
+@Composable
+private fun rateEntry(url: String?, onRate: (String) -> Unit): MoreEntry? {
+    if (url == null) return null
+    return MoreEntry(
+        destination = null,
+        title = stringResource(Res.string.more_rate_title),
+        subtitle = stringResource(Res.string.more_rate_subtitle),
+        icon = Icons.Outlined.StarOutline,
+        action = { onRate(url) },
+        tag = UiTags.MORE_RATE,
+    )
+}
+
+/** [entries] as tiles, as many to a row as fit. */
+@Composable
+private fun MoreGrid(
+    entries: List<MoreEntry>,
+    selected: MoreDestination?,
+    onSelect: (MoreDestination) -> Unit,
+    modifier: Modifier,
+) {
+    val colors = LocalAppColors.current
     // Laid out by hand rather than with LazyVerticalGrid: a lazy grid sizes each
     // tile to its own text, so one subtitle wrapping to a second line made its
     // tile taller than the rest of its row. Seven tiles need no laziness, and a
@@ -162,8 +249,8 @@ fun MoreScreen(
                     row.forEach { entry ->
                         MoreRow(
                             entry = entry,
-                            isSelected = entry.destination == selected,
-                            onClick = { onSelect(entry.destination) },
+                            isSelected = entry.destination != null && entry.destination == selected,
+                            onClick = { entry.action?.invoke() ?: entry.destination?.let(onSelect) },
                             modifier = Modifier.weight(1f).fillMaxHeight(),
                         )
                     }
@@ -175,6 +262,22 @@ fun MoreScreen(
     }
 }
 
+/**
+ * The "New" label for each tool in [newBadges] the launcher lists, null for the
+ * rest; the badged tools are reported to [onShown] once they are on screen.
+ */
+@Composable
+private fun rememberNewBadges(
+    newBadges: Set<MoreDestination>,
+    available: List<MoreDestination>,
+    onShown: (Set<MoreDestination>) -> Unit,
+): (MoreDestination) -> String? {
+    val label = stringResource(Res.string.more_new_badge)
+    val badged = newBadges.filterTo(LinkedHashSet()) { it in available }
+    LaunchedEffect(badged) { if (badged.isNotEmpty()) onShown(badged) }
+    return { destination -> label.takeIf { destination in badged } }
+}
+
 private val MoreGridPadding: Dp = 16.dp
 private val MoreGridGap: Dp = 9.dp
 
@@ -184,7 +287,7 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
     val shape = RoundedCornerShape(14.dp)
     Row(
         modifier = modifier
-            .testTag(UiTags.moreRow(entry.destination))
+            .testTag(entry.tag)
             .fillMaxWidth()
             .clip(shape)
             .background(if (isSelected) colors.accentTint else colors.surface)
@@ -263,15 +366,14 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
  * different screen per mode, and the header names the one actually open.
  */
 @Composable
-fun moreDestinationTitle(destination: MoreDestination?, mode: AppMode): String =
+fun moreDestinationTitle(destination: MoreDestination?): String =
     when (destination) {
         MoreDestination.CALENDAR -> stringResource(Res.string.more_calendar_title)
+        MoreDestination.CANVAS -> stringResource(Res.string.more_canvas_title)
         MoreDestination.PICTURES -> stringResource(Res.string.more_photos_title)
         MoreDestination.QA -> stringResource(Res.string.tab_qa_admin)
         MoreDestination.DICTIONARY -> stringResource(Res.string.strongs_dictionary_title)
-        MoreDestination.ANNOUNCEMENTS ->
-            if (mode == AppMode.STANDALONE) stringResource(Res.string.more_notices_title)
-            else stringResource(Res.string.announcements_title)
+        MoreDestination.ANNOUNCEMENTS -> stringResource(Res.string.announcements_title)
         MoreDestination.WEB -> stringResource(Res.string.web_title)
         MoreDestination.REPORT -> stringResource(Res.string.more_report_title)
         MoreDestination.CONTACT -> stringResource(Res.string.contact_us_title)
@@ -287,6 +389,7 @@ fun moreDestinationTitle(destination: MoreDestination?, mode: AppMode): String =
  * no back arrow and no single title that could name both halves — which is why
  * each pane carries its own header.
  *
+ * @param newBadges As [MoreScreen]'s, passed on to the launcher pane.
  * @param tool The open destination's screen. Built by the caller, because these
  *   are six unrelated screens with six unrelated sets of collaborators; this
  *   composable's job is where they go, not what they are.
@@ -300,6 +403,8 @@ fun MoreTwoPane(
     modifier: Modifier = Modifier,
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
+    newBadges: Set<MoreDestination> = NewFeatures,
+    onBadgesShown: (Set<MoreDestination>) -> Unit = {},
 ) {
     val colors = LocalAppColors.current
     Row(modifier = modifier.fillMaxSize().background(colors.background)) {
@@ -310,7 +415,15 @@ fun MoreTwoPane(
                 onSettings = onSettings,
             )
             Box(modifier = Modifier.weight(1f)) {
-                MoreScreen(mode = mode, onSelect = onSelect, selected = selected)
+                // This split only exists in the two-pane layout, so the tablet-only tools belong in it.
+                MoreScreen(
+                    mode = mode,
+                    onSelect = onSelect,
+                    selected = selected,
+                    tablet = true,
+                    newBadges = newBadges,
+                    onBadgesShown = onBadgesShown,
+                )
             }
         }
 
@@ -320,7 +433,7 @@ fun MoreTwoPane(
             if (selected != null) {
                 // No gear here: the launcher's header beside it already carries
                 // one, and two gears on one screen open the same settings.
-                ScreenHeader(title = moreDestinationTitle(selected, mode))
+                ScreenHeader(title = moreDestinationTitle(selected))
                 HorizontalDivider(color = colors.borderSubtle)
                 Box(modifier = Modifier.weight(1f)) { tool() }
             } else {

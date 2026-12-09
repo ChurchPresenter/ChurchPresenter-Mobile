@@ -13,6 +13,8 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.church.presenter.churchpresentermobile.tv.isTelevision
+import com.church.presenter.churchpresentermobile.ui.tv.TvApp
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
@@ -72,9 +74,10 @@ class MainActivity : ComponentActivity() {
                 RemoteConfigKeys.IS_DEMO_MODE                  to RemoteConfigDefaults.IS_DEMO_MODE,
                 RemoteConfigKeys.RELAY_CONFIG_URL              to RemoteConfigDefaults.RELAY_CONFIG_URL,
             ),
-            fetchIntervalSeconds = if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0)
-                                      RemoteConfigDefaults.FETCH_INTERVAL_DEBUG
-                                  else RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION
+            fetchIntervalSeconds =
+                if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0)
+                    RemoteConfigDefaults.FETCH_INTERVAL_DEBUG
+                else RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION
         )
         RemoteConfig.fetchAndActivate { activated ->
             CrashReporting.log("RemoteConfig fetchAndActivate — activated=$activated")
@@ -83,7 +86,9 @@ class MainActivity : ComponentActivity() {
         // Push notifications — request runtime permission (Android 13+)
         requestNotificationPermission()
 
-        setContent { App() }
+        // A TV is a screen, not a remote: it gets its own app, and the phone's
+        // tabs, mode picker and connect flow never start there.
+        setContent { if (isTelevision()) TvApp() else App() }
 
         // Deep link from cold-start is picked up in onResume (see below).
     }

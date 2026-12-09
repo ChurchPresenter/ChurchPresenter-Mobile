@@ -24,7 +24,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.IosShare
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -90,6 +90,8 @@ import churchpresentermobile.composeapp.generated.resources.share_title
 import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
+import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.LibrarySyncState
@@ -99,7 +101,6 @@ import kotlin.time.Clock
 import com.church.presenter.churchpresentermobile.model.ContentOrigin
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.LocalSong
-import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SearchField
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
@@ -537,7 +538,7 @@ private fun AddChoiceDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.library_add)) },
-        text = { Text(stringResource(Res.string.library_empty_body)) },
+        text = { ScrollingDialogBody { Text(stringResource(Res.string.library_empty_body)) } },
         confirmButton = { TextButton(
             onClick = onSong,
             modifier = Modifier.testTag(LibraryTags.ADD_SONG),
@@ -556,7 +557,7 @@ private fun DeleteConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.library_delete_confirm_title)) },
-        text = { Text(stringResource(Res.string.library_delete_confirm_body)) },
+        text = { ScrollingDialogBody { Text(stringResource(Res.string.library_delete_confirm_body)) } },
         confirmButton = {
             TextButton(onClick = onConfirm, modifier = Modifier.testTag(LibraryTags.DELETE_CONFIRM)) {
                 Text(stringResource(Res.string.library_delete))
@@ -607,7 +608,7 @@ private fun BibleChip(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(
-                imageVector = Icons.Filled.MenuBook,
+                imageVector = Icons.AutoMirrored.Filled.MenuBook,
                 contentDescription = null,
                 tint = colors.muted,
                 modifier = Modifier.size(14.dp),
@@ -628,9 +629,12 @@ private fun BibleChip(
             )
         }
 
+        val menuScroll = rememberScrollState()
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
+            modifier = Modifier.verticalScrollbar(menuScroll),
+            scrollState = menuScroll,
             containerColor = colors.sheetBackground,
         ) {
             Text(
@@ -831,8 +835,11 @@ internal data class SyncAge(val bucket: Bucket, val count: Long) {
  * tab has to open either way; a wrong chip is not worth a crash.
  */
 internal fun readSyncState(storedJson: String): LibrarySyncState = runCatching {
-    Json { ignoreUnknownKeys = true }.decodeFromString<LibrarySyncState>(storedJson)
+    syncStateJson.decodeFromString<LibrarySyncState>(storedJson)
 }.getOrDefault(LibrarySyncState.NEVER)
+
+/** Built once: a Json instance per call is slow, and this runs on every Library open. */
+private val syncStateJson = Json { ignoreUnknownKeys = true }
 
 /**
  * Which bucket [state]'s last sync falls into as of [nowMs], and the number to

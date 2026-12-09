@@ -4,6 +4,8 @@ import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
 import com.church.presenter.churchpresentermobile.calendar.nowIso
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.network.apiRunCatching
+import com.church.presenter.churchpresentermobile.network.isExpectedConnectivityError
+import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,9 +24,30 @@ sealed class SyncStatus {
     data object NotEnrolled : SyncStatus()
     data object Syncing : SyncStatus()
     data class Synced(val at: String, val pulled: Int, val pushed: Int) : SyncStatus()
-    data class Failed(val message: String) : SyncStatus()
+    data class Failed(val message: String, val reason: SyncFailReason = SyncFailReason.OTHER) : SyncStatus()
     /** The relay no longer accepts this phone: revoked, or the desktop started over with a new key. */
     data object Unauthorized : SyncStatus()
+    /**
+     * The relay refused this phone before it ever synced: the invite it scanned expired before it was
+     * used, or another phone used it first. A new invite is the way on, not "enroll again".
+     */
+    data object CodeExpired : SyncStatus()
+}
+
+/** Why a round failed, as far as the person holding the phone can do something about it. */
+enum class SyncFailReason {
+    /** No network, or the relay could not be reached. */
+    CONNECTION,
+
+    /** Rate limited for now; it clears within minutes. */
+    TOO_MANY,
+
+    /** This network is blocked until tomorrow. */
+    BLOCKED,
+
+    /** The sync service refused the app's key or is down: wait, or update the app. */
+    SERVICE,
+    OTHER,
 }
 
 /**
@@ -95,18 +118,44 @@ class CalendarSyncEngine(
         when (e) {
             is RelayFailure.Unauthorized -> {
                 Logger.e(TAG, "the relay no longer accepts this phone: ${e.message}")
-                _status.value = SyncStatus.Unauthorized
+                // Never synced: the invite it was enrolled with, not a phone the church let go.
+                _status.value = if (state().lastSyncAt.isEmpty()) SyncStatus.CodeExpired else SyncStatus.Unauthorized
             }
             is RelayFailure -> {
                 Logger.e(TAG, "sync failed: ${e.message}")
-                _status.value = SyncStatus.Failed(e.message.orEmpty())
+                if (e is RelayFailure.Rejected) report(e)
+                _status.value = SyncStatus.Failed(e.message.orEmpty(), reasonFor(e))
             }
             else -> {
                 Logger.e(TAG, "sync failed: ${e.message}", e)
-                _status.value = SyncStatus.Failed(e.message.orEmpty())
+                if (!e.isExpectedConnectivityError()) CrashReporting.recordException(e)
+                _status.value = SyncStatus.Failed(e.message.orEmpty(), SyncFailReason.CONNECTION)
             }
         }
         return false
+    }
+
+    /**
+     * Sends a refusal the phone has no answer for -- a 5xx, an unexpected status, a reply that went
+     * backwards -- to crash reporting with everything known about the call. The refusals that are a
+     * state of their own (token, key, rate limit, conflict) are not reported; they are not faults.
+     */
+    private fun report(e: RelayFailure.Rejected) {
+        val call = e.call
+        val where = if (call == null) "in sync" else "${call.method} ${call.route} on ${call.host}"
+        val ray = call?.ray?.takeIf { it.isNotEmpty() }?.let { ", cf-ray $it" }.orEmpty()
+        CrashReporting.setCustomKey("relay_status", e.status.toString())
+        CrashReporting.setCustomKey("relay_route", call?.let { "${it.method} ${it.route}" } ?: "in sync")
+        CrashReporting.setCustomKey("relay_ray", call?.ray.orEmpty())
+        CrashReporting.log("relay rejected $where (${e.status})$ray")
+        CrashReporting.recordException(RelayRejectedReport("relay $where answered ${e.status}: ${e.detail}$ray", e))
+    }
+
+    private fun reasonFor(failure: RelayFailure): SyncFailReason = when (failure) {
+        is RelayFailure.TooMany -> SyncFailReason.TOO_MANY
+        is RelayFailure.Banned -> SyncFailReason.BLOCKED
+        is RelayFailure.ClientKey, is RelayFailure.Unavailable -> SyncFailReason.SERVICE
+        else -> SyncFailReason.OTHER
     }
 
     private suspend fun round(client: RelayClient, sealing: Sealing, current: CalendarSyncState) {
@@ -241,3 +290,6 @@ class CalendarSyncEngine(
 
 /** `YYYY-MM-DD` at the front of an ISO instant. */
 private const val DATE_CHARS = 10
+
+/** What crash reporting is handed for a [RelayFailure.Rejected]: the call it came from, in the title. */
+class RelayRejectedReport(message: String, cause: RelayFailure.Rejected) : Exception(message, cause)

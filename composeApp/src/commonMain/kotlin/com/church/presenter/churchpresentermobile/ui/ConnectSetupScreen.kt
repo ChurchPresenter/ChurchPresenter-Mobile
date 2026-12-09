@@ -256,34 +256,44 @@ fun ConnectSetupScreen(
                         Spacer(Modifier.height(8.dp))
                     }
                     OutlinedTextField(
-                        value = hostInput, onValueChange = { hostInput = it },
+                        value = hostInput.layoutSafe(), onValueChange = { hostInput = it.layoutSafe() },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_HOST),
                         label = { Text(stringResource(Res.string.settings_host_label)) },
                         placeholder = { Text(stringResource(Res.string.settings_host_placeholder)) },
                         isError = manualHostError != null,
-                        supportingText = manualHostError?.let { msg -> { Text(msg, color = MaterialTheme.colorScheme.error) } },
+                        supportingText = manualHostError?.let { msg ->
+                            { Text(msg, color = MaterialTheme.colorScheme.error) }
+                        },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                     )
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
-                        value = portInput, onValueChange = { portInput = it },
+                        value = portInput.layoutSafe(), onValueChange = { portInput = it.layoutSafe() },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_PORT),
                         label = { Text(stringResource(Res.string.settings_port_label)) },
                         placeholder = { Text(stringResource(Res.string.settings_port_placeholder)) },
                         isError = manualPortError != null,
-                        supportingText = manualPortError?.let { msg -> { Text(msg, color = MaterialTheme.colorScheme.error) } },
+                        supportingText = manualPortError?.let { msg ->
+                            { Text(msg, color = MaterialTheme.colorScheme.error) }
+                        },
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Next,
+                        ),
                     )
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
-                        value = apiKeyInput, onValueChange = { apiKeyInput = it },
+                        value = apiKeyInput.layoutSafe(), onValueChange = { apiKeyInput = it.layoutSafe() },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_API_KEY),
                         label = { Text(stringResource(Res.string.settings_api_key_label)) },
                         placeholder = { Text(stringResource(Res.string.settings_api_key_placeholder)) },
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Password,
+                            imeAction = ImeAction.Done,
+                        ),
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(

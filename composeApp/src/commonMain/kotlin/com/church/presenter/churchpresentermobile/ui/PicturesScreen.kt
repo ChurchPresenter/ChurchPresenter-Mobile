@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.Block
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -44,6 +43,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.pictures_loading_error
@@ -111,7 +111,9 @@ fun PicturesScreen(
     // The internal fallback is only here so the composable still works in
     // isolation (e.g. Compose Previews or tests).
     val viewModel: PicturesViewModel = providedViewModel
-        ?: viewModel(key = isDemoMode.toString()) { PicturesViewModel(appSettings, ServerEventService(appSettings), isDemoMode) }
+        ?: viewModel(key = isDemoMode.toString()) {
+            PicturesViewModel(appSettings, ServerEventService(appSettings), isDemoMode)
+        }
 
     // React to settings changes – rebuild the service and reload
     LaunchedEffect(settingsSaveToken) {
@@ -132,6 +134,7 @@ fun PicturesScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
     val isProjecting by viewModel.isProjecting.collectAsState()
+    val pendingRequests by viewModel.pendingRequests.collectAsState()
     val scheduleAdded by viewModel.scheduleAdded.collectAsState()
     val isUploading by viewModel.isUploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
@@ -274,8 +277,9 @@ fun PicturesScreen(
                 }
             ) { launchPicker ->
                 ContentActionButtons(
+                    projectBusy        = DesktopRequest.PROJECT in pendingRequests,
+                    scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
                     isProjecting       = isProjecting,
-                    scheduleAdded      = scheduleAdded,
                     onToggleProjecting = {
                         if (isProjecting) viewModel.clearDisplay()
                         else selectedImage?.let { viewModel.selectPicture(it) }
@@ -284,8 +288,11 @@ fun PicturesScreen(
                     modifier           = Modifier.align(Alignment.BottomEnd),
                     extraLeadingContent = {
                         // From Device FAB — picker is live
-                        val neutralShadow = if (colors.isDark) androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
-                            else androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
+                        val neutralShadow = if (colors.isDark) {
+                            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
+                        } else {
+                            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
+                        }
                         if (isUploading) {
                             Box(
                                 modifier = Modifier
@@ -320,8 +327,9 @@ fun PicturesScreen(
             // Tapping it shows the "upload disabled" snackbar; the OS picker is
             // never registered and therefore can never be presented.
             ContentActionButtons(
+                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
+                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
                 isProjecting       = isProjecting,
-                scheduleAdded      = scheduleAdded,
                 onToggleProjecting = {
                     if (isProjecting) viewModel.clearDisplay()
                     else selectedImage?.let { viewModel.selectPicture(it) }
@@ -352,10 +360,7 @@ fun PicturesScreen(
         }
 
         // Non-dismissible upload overlay — shown until the upload completes
-        SnackbarHost(
-            hostState = snackbarHostState,
-            modifier  = Modifier.align(Alignment.BottomCenter),
-        )
+        ToastHost(snackbarHostState)
 
         if (isUploading) {
             val detail = if (uploadPhotoTotal > 1) {
@@ -410,7 +415,7 @@ private fun PictureCell(
             .sizeIn(maxWidth = 500.dp, maxHeight = 500.dp)
             .aspectRatio(1f)
             .clip(RoundedCornerShape(8.dp))
-            // The highlight on the picture being shown is a border colour, which
+            // The highlight on the picture being shown is a border color, which
             // no test can read. Saying "selected" out loud states the same thing
             // to a screen reader and to a test.
             .semantics { selected = isSelected }

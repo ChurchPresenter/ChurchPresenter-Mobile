@@ -76,7 +76,7 @@ class StandaloneViewModel(
             ?: MutableStateFlow(false)
 
     init {
-        // A church sets its colours once. Without this they would be back to the built-in
+        // A church sets its colors once. Without this they would be back to the built-in
         // purple every Sunday morning.
         settings?.let { stored ->
             runCatching { themeJson.decodeFromString<SlideTheme>(stored.slideThemeJson) }
@@ -162,6 +162,17 @@ class StandaloneViewModel(
      * so deleting a saved look never changes what is on the screen.
      */
     fun applyTheme(named: NamedTheme) = updateTheme { named.theme }
+
+    /**
+     * Adopts a built-in look. The church's name and the chords are not part of a
+     * look, and its gradient only shows on the gradient backdrop.
+     */
+    fun applyPreset(named: NamedTheme) {
+        updateTheme { current ->
+            named.theme.copy(brandLine = current.brandLine, showChords = current.showChords)
+        }
+        setBackdrop(SlideBackdrop.GRADIENT)
+    }
 
     /** Saves the current look under [name], replacing any saved look of that name. */
     fun saveCurrentTheme(name: String) {

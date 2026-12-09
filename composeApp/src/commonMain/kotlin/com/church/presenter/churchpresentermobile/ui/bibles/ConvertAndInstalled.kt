@@ -80,9 +80,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import churchpresentermobile.composeapp.generated.resources.Res
+import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.library.InstallDetails
 import com.church.presenter.churchpresentermobile.model.InstalledBible
+import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ConvertPhase
 import com.church.presenter.churchpresentermobile.viewmodel.PickedBible
@@ -378,8 +380,8 @@ private fun FormField(label: String, value: String, onValue: (String) -> Unit, t
             modifier = Modifier.padding(start = 4.dp, bottom = 7.dp),
         )
         BasicTextField(
-            value = value,
-            onValueChange = onValue,
+            value = value.layoutSafe(),
+            onValueChange = { onValue(it.layoutSafe()) },
             singleLine = true,
             textStyle = TextStyle(
                 color = colors.text,
@@ -460,7 +462,9 @@ internal fun InstalledList(
             onDismissRequest = { confirming = null },
             containerColor = colors.sheetBackground,
             title = { Text(stringResource(Res.string.bibles_remove_title, bible.title), color = colors.text) },
-            text = { Text(stringResource(Res.string.bibles_remove_body), color = colors.secondary) },
+            text = {
+                ScrollingDialogBody { Text(stringResource(Res.string.bibles_remove_body), color = colors.secondary) }
+            },
             confirmButton = {
                 TextButton(
                     onClick = { onRemove(bible.id); confirming = null },

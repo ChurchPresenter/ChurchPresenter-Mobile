@@ -1,9 +1,12 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.library.ServiceOrder
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
+import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleReader
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
@@ -15,9 +18,9 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import com.church.presenter.churchpresentermobile.testutil.tearDown
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -74,6 +77,39 @@ class BibleViewModelStandaloneTest {
 
     // ── The tab that stayed empty ────────────────────────────────────────────
 
+    @Test
+    fun standaloneAddsVersesToTheRunningOrderOnThisDevice() = runVmTest {
+        // There is no desktop to send them to: this used to go nowhere.
+        val bibles = LocalBibleRepository(InMemoryFileStorage()) { 1_700_000_000_000 }
+        bibles.install("en_KJV.spb", module("King James Version"))
+        val mode = MutableStateFlow(AppMode.STANDALONE)
+        val sender = FakeWsSender()
+        val order = ServiceOrder(LibraryRepository(InMemoryFileStorage()) { 1_700_000_000_000 })
+        val vm = BibleViewModel(
+            appSettings = AppSettings(InMemorySettingsStorage()),
+            eventService = sender,
+            isDemoMode = false,
+            presenter = null,
+            mode = mode,
+            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles, work = Dispatchers.Unconfined),
+            service = order,
+        )
+        advanceUntilIdle()
+        vm.selectBook(vm.books.value.first())
+        advanceUntilIdle()
+        vm.selectChapter(1)
+        advanceUntilIdle()
+        vm.toggleVerseSelection(0)
+
+        vm.addToSchedule()
+        advanceUntilIdle()
+
+        val entry = order.current.single()
+        assertEquals(SetlistEntryType.BIBLE, entry.type)
+        assertEquals("Genesis 1:1", entry.title)
+        assertEquals("Genesis:1:1", entry.reference)
+    }
+
     private fun module(title: String) = """
         ##Title: $title
         1 Genesis 50
@@ -109,7 +145,7 @@ class BibleViewModelStandaloneTest {
             isDemoMode = false,
             presenter = null,
             mode = mode,
-            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles),
+            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles, work = Dispatchers.Unconfined),
         )
         advanceUntilIdle()
         assertTrue(vm.books.value.isEmpty(), "nothing is installed yet")
@@ -136,7 +172,7 @@ class BibleViewModelStandaloneTest {
             isDemoMode = false,
             presenter = null,
             mode = mode,
-            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles),
+            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles, work = Dispatchers.Unconfined),
         )
         advanceUntilIdle()
         assertNotNull(vm.error.value, "nothing installed and no computer: the banner is honest here")
@@ -172,7 +208,7 @@ class BibleViewModelStandaloneTest {
                 isDemoMode = false,
                 presenter = engine,
                 mode = mode,
-                catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles),
+                catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles, work = Dispatchers.Unconfined),
             )
         }
     }

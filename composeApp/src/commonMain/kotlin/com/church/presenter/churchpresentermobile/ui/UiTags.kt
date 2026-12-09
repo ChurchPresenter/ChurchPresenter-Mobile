@@ -54,6 +54,8 @@ internal object UiTags {
     const val SONG_DETAIL_ERROR = "songDetail:error"
     const val SONG_DETAIL_NO_LYRICS = "songDetail:noLyrics"
     const val SONG_DETAIL_PLAIN_TEXT = "songDetail:plainText"
+    const val SONG_DETAIL_NOTES = "songDetail:notes"
+    fun verseCue(index: Int) = "songDetail:verse:$index:cue"
 
     /** One verse card, by its position in the song. */
     fun verseCard(index: Int) = "songDetail:verse:$index"
@@ -96,6 +98,7 @@ internal object UiTags {
     fun bookmarkLive(id: String) = "web:bookmark:$id:live"
 
     // ── The running-order drawer ─────────────────────────────────────────
+    const val HEADER_MODE = "header:mode"
     const val DRAWER_CLOSE = "drawer:close"
     const val DRAWER_COUNT = "drawer:count"
     const val DRAWER_EMPTY = "drawer:empty"
@@ -309,6 +312,9 @@ internal object UiTags {
      */
     fun moreRow(destination: MoreDestination) = "more:row:${destination.name.lowercase()}"
 
+    /** The "Rate the app" tile, which opens the store rather than a destination. */
+    const val MORE_RATE = "more:row:rate"
+
     /** The Incoming / Answered tabs, by position. */
     fun qaTab(index: Int) = "qa:tab:$index"
 
@@ -374,6 +380,9 @@ internal object UiTags {
     const val SETTINGS_SERVER_SECTION = "settings:serverSection"
     const val SETTINGS_COMPUTER_SECTION = "settings:computerSection"
     const val SETTINGS_MODE_SECTION = "settings:modeSection"
+    const val SETTINGS_DISPLAY_SECTION = "settings:displaySection"
+    const val SETTINGS_TVS_SECTION = "settings:tvsSection"
+    const val TOAST_HOST = "toastHost"
     const val SETTINGS_TEST_ERROR = "settings:testError"
     const val SETTINGS_TEST_ERROR_SENT = "settings:testErrorSent"
 
@@ -427,16 +436,16 @@ internal object UiTags {
 
     fun stepperValue(tag: String) = "$tag:value"
 
-    /** One preset colour, by the swatch group it belongs to and its hex. */
+    /** One preset color, by the swatch group it belongs to and its hex. */
     fun announceSwatch(group: String, hex: String) = "announce:swatch:$group:$hex"
 
-    /** The "any other colour" tile at the end of a swatch group. */
+    /** The "any other color" tile at the end of a swatch group. */
     fun announceCustomSwatch(group: String) = "announce:swatch:$group:custom"
 
     /** One entry of the animation menu. */
     fun announceAnimation(name: String) = "announce:animation:$name"
 
-    // ── The colour picker ────────────────────────────────────────────────
+    // ── The color picker ────────────────────────────────────────────────
     const val COLOR_PICKER = "colorPicker"
     const val COLOR_PICKER_USE = "colorPicker:use"
     const val COLOR_PICKER_CANCEL = "colorPicker:cancel"

@@ -23,7 +23,9 @@ import kotlin.test.assertTrue
  */
 class AnnouncementsViewModelTest {
 
-    private fun vmWith(storage: InMemorySettingsStorage = InMemorySettingsStorage()): Pair<AnnouncementsViewModel, AppSettings> {
+    private fun vmWith(
+        storage: InMemorySettingsStorage = InMemorySettingsStorage(),
+    ): Pair<AnnouncementsViewModel, AppSettings> {
         val settings = AppSettings(storage)
         return AnnouncementsViewModel(settings, ServerEventService(settings)) to settings
     }
@@ -309,8 +311,8 @@ class AnnouncementsViewModelTest {
     }
 
     @Test
-    fun `the timer reuses the announcement's own text colour`() = runVmTestUnconfined {
-        // One colour picker on screen drives both, so they must not diverge.
+    fun `the timer reuses the announcement's own text color`() = runVmTestUnconfined {
+        // One color picker on screen drives both, so they must not diverge.
         val (vm, ws) = sendingVm()
         try {
             vm.update { it.copy(type = AnnouncementType.COUNTDOWN) }
@@ -566,7 +568,7 @@ class AnnouncementsViewModelTest {
             val message = vm.message.first { it != null }
 
             assertNotNull(message)
-            assertTrue(message!!.isNotBlank())
+            assertTrue(message.isNotBlank())
         } finally {
             tearDown(vm)
         }

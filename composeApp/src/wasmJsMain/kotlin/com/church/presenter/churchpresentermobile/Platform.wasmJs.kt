@@ -1,6 +1,8 @@
+@file:OptIn(ExperimentalWasmJsInterop::class)
+
 package com.church.presenter.churchpresentermobile
 
-class WasmPlatform : Platform {
+private class WasmPlatform : Platform {
     override val name: String = "Web with Kotlin/Wasm"
     override val os: String = "web"
 }
@@ -19,3 +21,5 @@ actual fun deviceName(): String = ""
 private external fun jsOpenUrl(url: String)
 
 actual fun openUrl(url: String) = jsOpenUrl(url)
+
+actual val storeReviewUrl: String? = null

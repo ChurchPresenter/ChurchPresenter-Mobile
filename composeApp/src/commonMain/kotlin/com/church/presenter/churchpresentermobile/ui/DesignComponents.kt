@@ -76,8 +76,8 @@ fun SearchField(
                 )
             }
             BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
+                value = value.layoutSafe(),
+                onValueChange = { onValueChange(it.layoutSafe()) },
                 singleLine = true,
                 textStyle = TextStyle(color = colors.text, fontSize = 14.sp),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(colors.accent),
@@ -220,17 +220,24 @@ fun SettingsField(
                     Text(placeholder, color = colors.dim, fontSize = 15.sp)
                 }
                 BasicTextField(
-                    value = value,
-                    onValueChange = onValueChange,
+                    value = value.layoutSafe(),
+                    onValueChange = { onValueChange(it.layoutSafe()) },
                     singleLine = true,
                     textStyle = TextStyle(
                         color = colors.text,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
-                        fontFamily = if (mono) androidx.compose.ui.text.font.FontFamily.Monospace else androidx.compose.ui.text.font.FontFamily.Default,
+                        fontFamily = if (mono) {
+                            androidx.compose.ui.text.font.FontFamily.Monospace
+                        } else {
+                            androidx.compose.ui.text.font.FontFamily.Default
+                        },
                     ),
                     visualTransformation = visual,
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        keyboardType = keyboardType,
+                        imeAction = imeAction,
+                    ),
                     cursorBrush = androidx.compose.ui.graphics.SolidColor(colors.accent),
                     modifier = Modifier.fillMaxWidth(),
                 )

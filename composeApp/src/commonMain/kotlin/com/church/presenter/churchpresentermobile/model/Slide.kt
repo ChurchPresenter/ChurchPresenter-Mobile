@@ -16,6 +16,13 @@ enum class SlideKind {
     WEB,
     /** A video played on the output. */
     VIDEO,
+    /**
+     * A canvas page, sent as a picture of itself in [Slide.mediaUrl]. A picture
+     * rather than a photo slide: a drawing must not be dimmed by the scrim that
+     * keeps text legible over a photo, and each new frame must replace the last
+     * without the screen going dark while it loads.
+     */
+    CANVAS,
     LOGO,
     BLANK,
 }
@@ -93,8 +100,8 @@ enum class SlideVerticalAlign {
  * Presentation styling shared by every slide in a service.
  *
  * @property font Typeface family for the body text.
- * @property textColor Body text colour as `#RRGGBB`.
- * @property accentColor Colour used for the reference/footer line.
+ * @property textColor Body text color as `#RRGGBB`.
+ * @property accentColor Color used for the reference/footer line.
  * @property brandLine Optional church name rendered in the top-left corner.
  * @property showClock Whether the output shows a wall clock in the top-right corner.
  * @property showSongReference Whether a song's title and section line is shown.
@@ -134,7 +141,7 @@ data class SlideTheme(
     val gradientTop: String = DEFAULT_GRADIENT_TOP,
     val gradientBottom: String = DEFAULT_GRADIENT_BOTTOM,
     val textAlign: SlideTextAlign = SlideTextAlign.CENTER,
-    val verticalAlign: SlideVerticalAlign = SlideVerticalAlign.MIDDLE,
+    val verticalAlign: SlideVerticalAlign = SlideVerticalAlign.TOP,
     val margin: SlideMargin = SlideMargin.MEDIUM,
     val referenceSize: SlideReferenceSize = SlideReferenceSize.MEDIUM,
     val autoFitText: Boolean = true,
@@ -179,9 +186,12 @@ const val DEFAULT_GRADIENT_BOTTOM: String = "#05060D"
  * @property sourceId Identifier of the originating item (song number, `John:3:16`, announcement id).
  * @property index Zero-based position within the owning [SlideDeck].
  * @property showReference Whether the line naming the song section or Bible verse is shown.
- * @property gradientTop Top colour of the gradient backdrop as `#RRGGBB`.
- * @property gradientBottom Bottom colour of the gradient backdrop as `#RRGGBB`.
+ * @property gradientTop Top color of the gradient backdrop as `#RRGGBB`.
+ * @property gradientBottom Bottom color of the gradient backdrop as `#RRGGBB`.
  * @property total Number of slides in the owning [SlideDeck].
+ * @property paper The color round a [SlideKind.CANVAS] frame where its shape and the
+ *   screen's differ, as `#RRGGBB` — the canvas's own board color, so the page reads
+ *   as filling the screen rather than floating in black bars.
  * @property songCredit The song this slide belongs to, for the CCLI report. Only on song slides.
  * @property verseCredit The verse this slide is, for the CCLI report. Only on Bible slides.
  */
@@ -209,6 +219,9 @@ data class Slide(
     val total: Int = 0,
     val songCredit: SongCredit? = null,
     val verseCredit: VerseCredit? = null,
+    val paper: String? = null,
+    /** How a [SlideKind.VIDEO] slide should be playing. Null for every other kind. */
+    val video: VideoCue? = null,
 ) {
     /** True when the renderer should show nothing but the backdrop. */
     val isHidden: Boolean get() = isBlank || !isLive

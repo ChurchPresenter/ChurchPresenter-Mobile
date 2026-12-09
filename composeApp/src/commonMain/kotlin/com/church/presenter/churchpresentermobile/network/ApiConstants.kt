@@ -17,6 +17,9 @@ object ApiConstants {
      */
     const val STANDALONE_HTTP_PORT_DEFAULT = 8766
 
+    /** The port ChurchPresenter on a computer serves on unless told otherwise. */
+    const val DESKTOP_PORT_DEFAULT = 8765
+
     /**
      * Ports tried in order when [STANDALONE_HTTP_PORT_DEFAULT] is already taken
      * (a second instance, or another app). If every candidate is busy the
@@ -36,6 +39,16 @@ object ApiConstants {
     const val SOCKET_TIMEOUT_MS = 15_000L
     /** Socket-connect timeout for the persistent WebSocket connection. */
     const val WS_CONNECT_TIMEOUT_MS = 4_000L
+    // Thumbnails are generated on demand by the desktop and can be slow under a
+    // burst of grid requests, so the image client is far more patient.
+    /** Overall request timeout for thumbnail/image requests. */
+    const val IMAGE_REQUEST_TIMEOUT_MS = 30_000L
+    /** Socket-connect timeout for thumbnail/image requests. */
+    const val IMAGE_CONNECT_TIMEOUT_MS = 15_000L
+    /** Socket read timeout for thumbnail/image requests. */
+    const val IMAGE_SOCKET_TIMEOUT_MS = 30_000L
+    /** Parallel image connections to one server — enough for a grid to fill at once. */
+    const val IMAGE_MAX_CONNECTIONS_PER_HOST = 12
 
     const val SONGS_ENDPOINT = "songs"
     const val SONG_CATALOG_ENDPOINT = "song-catalog"
@@ -61,6 +74,13 @@ object ApiConstants {
     const val PICTURES_SELECT_ENDPOINT = "pictures/select"
     const val PICTURES_UPLOAD_ENDPOINT = "pictures/upload"
     const val MEDIA_UPLOAD_ENDPOINT = "media/upload"
+    /**
+     * A canvas page going live on the desktop, which calls it a drawing (its "canvas" is
+     * the scene editor). `frame` sends the page — a take-over waits for the operator to
+     * approve it — and `end` takes it down.
+     */
+    const val DRAWING_FRAME_ENDPOINT = "drawing/frame"
+    const val DRAWING_END_ENDPOINT = "drawing/end"
     const val SCHEDULE_ENDPOINT = "schedule"
     const val CLEAR_ENDPOINT = "clear"
     const val STATUS_ENDPOINT = "status"

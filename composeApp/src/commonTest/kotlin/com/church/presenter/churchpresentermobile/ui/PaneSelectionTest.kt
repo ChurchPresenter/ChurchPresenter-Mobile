@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.MoreDestination
@@ -134,12 +134,13 @@ class PaneSelectionTest {
         // The `selected` parameter must not have quietly changed which tiles the
         // mode filter lets through.
         showScreen {
-            MoreScreen(mode = AppMode.STANDALONE, onSelect = {}, selected = MoreDestination.WEB)
+            MoreScreen(mode = AppMode.STANDALONE, onSelect = {}, selected = MoreDestination.PICTURES)
         }
 
         assertFalse(exists(UiTags.moreRow(MoreDestination.QA)))
         assertFalse(exists(UiTags.moreRow(MoreDestination.DICTIONARY)))
-        assertTrue(exists(UiTags.moreRow(MoreDestination.WEB)))
+        assertFalse(exists(UiTags.moreRow(MoreDestination.WEB)))
+        assertTrue(exists(UiTags.moreRow(MoreDestination.PICTURES)))
     }
 
     private val genesis = BibleBook(name = "Genesis", chapterTotal = 50)

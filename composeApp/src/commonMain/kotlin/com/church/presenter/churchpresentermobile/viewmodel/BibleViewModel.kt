@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.church.presenter.churchpresentermobile.model.ApiException
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
+import com.church.presenter.churchpresentermobile.library.ServiceOrder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
@@ -21,6 +22,7 @@ import com.church.presenter.churchpresentermobile.network.recordNetworkError
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.util.ReviewPrompt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -67,6 +69,8 @@ class BibleViewModel(
      * tests can drive them without a desktop; [catalog] already covers reading.
      */
     private val serviceFactory: (AppSettings) -> BibleService = { BibleService(it, eventService) },
+    /** The running order on this device, which standalone adds to in place of a desktop's schedule. */
+    private val service: ServiceOrder? = null,
 ) : ViewModel() {
     private var bibleService = serviceFactory(appSettings)
 
@@ -151,6 +155,16 @@ class BibleViewModel(
 
     private val _toastEvent = MutableStateFlow<ToastEvent?>(null)
     val toastEvent = _toastEvent.asStateFlow()
+
+    // Requests on their way to the desktop, which may be waiting on its
+    // operator's approval for up to two minutes. See [DesktopRequests].
+    private val requests = DesktopRequests()
+
+    /** Which buttons have a request out — each shows a spinner and ignores taps. */
+    val pendingRequests: StateFlow<Set<DesktopRequest>> = requests.pending
+
+    /** Said when a request has not been answered at once — likely an approval prompt. */
+    private val waitingForDesktop: () -> Unit = { _toastEvent.value = ToastEvent.WaitingForDesktop }
 
     // ── Loading / error ───────────────────────────────────────────────────────
 
@@ -466,6 +480,8 @@ class BibleViewModel(
             projectLocally(presenter)
             return
         }
+        // Pressed again while the last press is still waiting on the desktop.
+        if (requests.isPending(DesktopRequest.PROJECT)) return
         if (_isProjecting.value) {
             _isProjecting.value        = false
             _projectedVerseIndex.value = null
@@ -475,7 +491,7 @@ class BibleViewModel(
                 return
             }
             Logger.d(TAG, "toggleProjecting OFF — firing clearDisplay")
-            viewModelScope.launch {
+            requests.launch(viewModelScope, DesktopRequest.PROJECT) {
                 bibleService.clearDisplay()
                     .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                     .onFailure { e ->
@@ -506,8 +522,12 @@ class BibleViewModel(
         }
         val nums = selectedVerses.map { it.number }
         val verseRange: String? = verseRangeString(nums)
-        Logger.d(TAG, "toggleProjecting ON — firing selectBibleVerse ${book.displayName} $chapter:${firstVerse.number} range=$verseRange")
-        viewModelScope.launch {
+        Logger.d(
+            TAG,
+            "toggleProjecting ON — firing selectBibleVerse " +
+                "${book.displayName} $chapter:${firstVerse.number} range=$verseRange",
+        )
+        requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             bibleService.selectBibleVerse(
                 bookName    = book.displayName,
                 chapter     = chapter,
@@ -522,9 +542,12 @@ class BibleViewModel(
                 _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
                 _toastEvent.value          = ToastEvent.BibleLive
                 Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
+                ReviewPrompt.recordProjection(appSettings)
             }.onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
-                _toastEvent.value = ToastEvent.FailedToProjectBible(e.recordNetworkError(TAG, "toggleProjecting/selectBibleVerse"))
+                _toastEvent.value = ToastEvent.FailedToProjectBible(
+                    e.recordNetworkError(TAG, "toggleProjecting/selectBibleVerse")
+                )
             }
         }
     }
@@ -552,6 +575,7 @@ class BibleViewModel(
         _projectedVerseIndex.value = firstSelected
         _toastEvent.value          = ToastEvent.BibleLive
         Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
+        ReviewPrompt.recordProjection(appSettings)
         Logger.d(TAG, "projectLocally — projected verse index $firstSelected")
     }
 
@@ -655,7 +679,10 @@ class BibleViewModel(
             Logger.d(TAG, "projectVerseAtIndex — DEMO MODE, skipping API call")
             return
         }
-        Logger.d(TAG, "projectVerseAtIndex — firing selectBibleVerse ${book.displayName} $chapter:${verse.number} index=$index")
+        Logger.d(
+            TAG,
+            "projectVerseAtIndex — firing selectBibleVerse ${book.displayName} $chapter:${verse.number} index=$index",
+        )
         viewModelScope.launch {
             bibleService.selectBibleVerse(
                 bookName    = book.displayName,
@@ -668,7 +695,9 @@ class BibleViewModel(
                 Logger.d(TAG, "selectBibleVerse — success")
             }.onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
-                _toastEvent.value = ToastEvent.FailedToProjectBible(e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse"))
+                _toastEvent.value = ToastEvent.FailedToProjectBible(
+                    e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse")
+                )
             }
         }
     }
@@ -700,8 +729,19 @@ class BibleViewModel(
             _toastEvent.value = ToastEvent.BibleAddedToSchedule(ref)
             return
         }
+        // Standalone: the running order is on this device, so the add is a local
+        // write with nothing to fail and nothing to wait for.
+        val service = service
+        if (catalog.isLocal && service != null) {
+            service.addPassage("${book.displayName}:$chapter:${verseRangeString(nums) ?: nums.first()}", ref)
+            Analytics.logEvent(AnalyticsEvent.BIBLE_ADDED_TO_SCHEDULE)
+            _scheduleAdded.value = true
+            _scheduleRefreshTrigger.value++
+            _toastEvent.value = ToastEvent.BibleAddedToSchedule(ref)
+            return
+        }
         Logger.d(TAG, "addToSchedule — firing addBibleToSchedule for $ref (${selectedVerses.size} verses)")
-        viewModelScope.launch {
+        requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             bibleService.addBibleToSchedule(
                 bookName = book.displayName,
                 chapter  = chapter,
@@ -716,7 +756,9 @@ class BibleViewModel(
                 Analytics.logEvent(AnalyticsEvent.BIBLE_ADDED_TO_SCHEDULE)
             }.onFailure { e ->
                 Logger.e(TAG, "addBibleToSchedule — FAILED: ${e.message}", e)
-                _toastEvent.value = e.toToastEvent { ToastEvent.FailedToAddBibleSchedule(e.recordNetworkError(TAG, "addToSchedule/addBibleToSchedule")) }
+                _toastEvent.value = e.toToastEvent {
+                    ToastEvent.FailedToAddBibleSchedule(e.recordNetworkError(TAG, "addToSchedule/addBibleToSchedule"))
+                }
             }
         }
     }

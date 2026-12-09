@@ -2,7 +2,7 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.network.ContactReporter
 import com.church.presenter.churchpresentermobile.viewmodel.ContactType
 import com.church.presenter.churchpresentermobile.viewmodel.ContactViewModel
@@ -46,6 +46,17 @@ class ContactScreenTest {
         assertTrue(exists(UiTags.CONTACT_NAME))
         assertTrue(exists(UiTags.CONTACT_EMAIL))
         assertTrue(exists(UiTags.CONTACT_MESSAGE))
+    }
+
+    @Test
+    fun anEnormousMessageStillShowsTheForm() = runComposeUiTest {
+        // A pasted log grown to fit outgrew what Compose can measure and crashed the form.
+        val vm = ContactViewModel()
+        vm.setMessage(List(12_000) { "line $it" }.joinToString("\n"))
+        showContact(vm)
+
+        assertTrue(exists(UiTags.CONTACT_MESSAGE))
+        assertTrue(exists(UiTags.CONTACT_SEND))
     }
 
     @Test

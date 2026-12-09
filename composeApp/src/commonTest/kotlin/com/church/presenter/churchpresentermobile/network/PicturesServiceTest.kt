@@ -8,6 +8,7 @@ import com.church.presenter.churchpresentermobile.testutil.mockClient
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.toByteArray
 import io.ktor.http.HttpHeaders
 import io.ktor.http.headersOf
 import io.ktor.http.HttpStatusCode
@@ -116,6 +117,17 @@ class PicturesServiceTest {
     }
 
     @Test
+    fun selectPictureAlsoSendsTheFileName() = runTest {
+        // The desktop names the image by file in its remote-action log; without
+        // it the operator sees "image 3" instead of the picture they tapped.
+        val ws = FakeWsSender()
+
+        wsService(ws).selectPicture("f1", "a.jpg", indexFallback = 3).getOrThrow()
+
+        assertTrue(ws.lastPayload.contains("\"file-name\":\"a.jpg\""), ws.lastPayload)
+    }
+
+    @Test
     fun selectPictureIsFireAndForget() = runTest {
         // Projecting must not block on an acknowledgement — the operator taps and
         // the picture appears; waiting for a round-trip made the grid feel stuck.
@@ -193,7 +205,7 @@ class PicturesServiceTest {
             FakeWsSender(),
             mockClient { respond("{}") },
             uploadClient = HttpClient(MockEngine { request ->
-                capture((request.body as io.ktor.http.content.TextContent).text)
+                capture(request.body.toByteArray().decodeToString())
                 respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
             }),
         )

@@ -14,14 +14,14 @@ import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private const val TAG = "PresentationService"
+
+/** How much of a response body the debug log shows. */
+private const val BODY_LOG_CHARS = 500
+private const val UPLOAD_BODY_LOG_CHARS = 300
 
 /** Lenient JSON parser — ignores unknown keys and is tolerant of malformed input. */
 private val json = Json {
@@ -60,7 +60,7 @@ class PresentationService(
             val httpResponse = client.get(url) { applyApiKey() }
             Logger.d(TAG, "getPresentationById — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getPresentationById — raw body (first 500 chars): ${raw.take(500)}")
+            Logger.d(TAG, "getPresentationById — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val imageBase = "http://${settings.host}:${settings.port}"
             val presentation = json.decodeFromString<Presentation>(raw)
@@ -87,7 +87,7 @@ class PresentationService(
             val httpResponse = client.get(url) { applyApiKey() }
             Logger.d(TAG, "getPresentations — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getPresentations — raw body (first 500 chars): ${raw.take(500)}")
+            Logger.d(TAG, "getPresentations — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             // Thumbnail URLs are root-relative (e.g. /api/presentations/…/slides/0),
             // so prefix with scheme+host+port only — NOT apiBaseUrl which already appends /api.
@@ -179,26 +179,27 @@ class PresentationService(
      * @param fileBytes Raw bytes of the presentation file.
      * @param fileName  Original file name (used for MIME detection and display).
      */
-    @OptIn(ExperimentalEncodingApi::class)
     suspend fun uploadPresentation(
         fileBytes: ByteArray,
         fileName: String,
     ): Result<UploadPresentationResponse> {
         val url = "${settings.apiBaseUrl}/${ApiConstants.PRESENTATIONS_UPLOAD_ENDPOINT}"
-        val encoded = Base64.encode(fileBytes)
         val mimeType = mimeTypeForExtension(fileName.substringAfterLast('.', "pptx").lowercase())
-        val dataUri = "data:$mimeType;base64,$encoded"
-        val body = """{"name":${json.encodeToString(fileName)},"data":${json.encodeToString(dataUri)}}"""
-        Logger.d(TAG, "uploadPresentation ▶ POST $url  name=$fileName  mime=$mimeType  bytes=${fileBytes.size}  encodedBytes=${encoded.length}")
+        // Streamed, not built as a string: see DataUriUploadBody for the OOM it prevents.
+        val body = DataUriUploadBody(fileName, mimeType, fileBytes)
+        Logger.d(
+            TAG,
+            "uploadPresentation ▶ POST $url  name=$fileName  mime=$mimeType  " +
+                "bytes=${fileBytes.size}  bodyBytes=${body.contentLength}"
+        )
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large files
             val response = uploadClient.post(url) {
-                contentType(ContentType.Application.Json)
                 setBody(body)
                 applyApiKey()
             }
             val raw = response.bodyAsText()
-            Logger.d(TAG, "uploadPresentation ◀ status=${response.status}  body=${raw.take(300)}")
+            Logger.d(TAG, "uploadPresentation ◀ status=${response.status}  body=${raw.take(UPLOAD_BODY_LOG_CHARS)}")
             response.ensureSuccess(raw)
             // Parse leniently: accept {"ok":true} with no id/name (both are nullable)
             runCatching { json.decodeFromString<UploadPresentationResponse>(raw) }

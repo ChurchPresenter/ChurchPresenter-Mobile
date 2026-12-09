@@ -13,14 +13,14 @@ import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
-import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private const val TAG = "PicturesService"
+
+/** How much of a response body the debug log shows. */
+private const val BODY_LOG_CHARS = 300
+private const val UPLOAD_BODY_LOG_CHARS = 200
 
 private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
@@ -59,7 +59,7 @@ class PicturesService(
             val httpResponse = client.get(url) { applyApiKey() }
             Logger.d(TAG, "getPictures — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getPictures — raw body (first 300 chars): ${raw.take(300)}")
+            Logger.d(TAG, "getPictures — raw body (first 300 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val folder = json.decodeFromString<PicturesFolder>(raw)
             // Thumbnail URLs are root-relative — prefix with scheme+host+port only (not /api)
@@ -79,19 +79,27 @@ class PicturesService(
     /**
      * Sends POST /api/pictures/select to display the given image on screen.
      *
-     * [fileName] is the primary identifier — the desktop server resolves the file by name,
-     * making selection immune to any index-ordering difference between clients.
-     * [indexFallback] is included in the request body **only** when [fileName] is null, as a
-     * last-resort for servers that do not yet support name-based resolution.
+     * Both identifiers are sent. The desktop's WS `select_picture` handler still
+     * displays by [indexFallback], and uses [fileName] to name the image in its
+     * remote-action log — so dropping either one costs the desktop something.
      *
      * @param folderId      The folder ID from the current [PicturesFolder].
-     * @param fileName      The exact filename; used as the primary identifier when non-null.
-     * @param indexFallback Server image index; sent only when [fileName] is null.
+     * @param fileName      The exact filename, when known.
+     * @param indexFallback Server image index — what the desktop displays.
      */
-    suspend fun selectPicture(folderId: String, fileName: String?, indexFallback: Int? = null): Result<Unit> {
+    suspend fun selectPicture(
+        folderId: String,
+        fileName: String?,
+        indexFallback: Int? = null,
+    ): Result<Unit> {
         return apiRunCatching {
-            val payload = json.encodeToString(PictureSelectRequest(folderId = folderId, index = indexFallback))
-            Logger.d(TAG, "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload")
+            val payload = json.encodeToString(
+                PictureSelectRequest(folderId = folderId, fileName = fileName, index = indexFallback),
+            )
+            Logger.d(
+                TAG,
+                "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload"
+            )
             wsService.sendAction(WsMessageType.SELECT_PICTURE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e ->
             Logger.e(TAG, "selectPicture — FAILED: ${e.message}", e)
@@ -116,7 +124,9 @@ class PicturesService(
     suspend fun addToSchedule(folderId: String, imageIndex: Int, displayText: String): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(
-                PictureScheduleAddRequest(PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText))
+                PictureScheduleAddRequest(
+                    PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText)
+                )
             )
             Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
@@ -134,26 +144,23 @@ class PicturesService(
      * The server saves the file, accumulates it in the shared "Device Photos" folder, and
      * returns `{ "ok": true, "folder-id": "device_uploads", "image-index": <N> }`.
      */
-    @OptIn(ExperimentalEncodingApi::class)
     suspend fun uploadPhoto(
         imageBytes: ByteArray,
         fileName: String,
     ): Result<UploadPhotoResponse> {
         val url = "${settings.apiBaseUrl}/${ApiConstants.PICTURES_UPLOAD_ENDPOINT}"
-        val encoded = Base64.encode(imageBytes)
         val mimeType = mimeTypeForExtension(fileName.substringAfterLast('.', "jpg").lowercase())
-        val dataUri = "data:$mimeType;base64,$encoded"
-        val body = """{"name":${json.encodeToString(fileName)},"data":${json.encodeToString(dataUri)}}"""
+        // Streamed, not built as a string: see DataUriUploadBody for the OOM it prevents.
+        val body = DataUriUploadBody(fileName, mimeType, imageBytes)
         Logger.d(TAG, "uploadPhoto ▶ POST $url  name=$fileName  mime=$mimeType  bytes=${imageBytes.size}")
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large photos
             val response = uploadClient.post(url) {
-                contentType(ContentType.Application.Json)
                 setBody(body)
                 applyApiKey()
             }
             val raw = response.bodyAsText()
-            Logger.d(TAG, "uploadPhoto ◀ status=${response.status}  body=${raw.take(200)}")
+            Logger.d(TAG, "uploadPhoto ◀ status=${response.status}  body=${raw.take(UPLOAD_BODY_LOG_CHARS)}")
             response.ensureSuccess(raw)
             json.decodeFromString<UploadPhotoResponse>(raw)
         }.onFailure { e -> Logger.e(TAG, "uploadPhoto — FAILED: ${e.message}", e) }

@@ -24,9 +24,18 @@ actual fun BinaryDocumentPicker(
 }
 
 @Composable
+actual fun ImageFilePicker(
+    onPicked: (PickedBinaryFile?) -> Unit,
+    onError: (String) -> Unit,
+    content: @Composable (launch: () -> Unit) -> Unit,
+) {
+    content { onError("Importing files is not available in the browser") }
+}
+
+@Composable
 actual fun TextDocumentExporter(
     onError: (String) -> Unit,
-    content: @Composable (share: (text: String, suggestedName: String) -> Unit) -> Unit,
+    content: @Composable (share: (writer: TextDocumentWriter, suggestedName: String) -> Unit) -> Unit,
 ) {
     content { _, _ -> onError("Exporting files is not available in the browser") }
 }

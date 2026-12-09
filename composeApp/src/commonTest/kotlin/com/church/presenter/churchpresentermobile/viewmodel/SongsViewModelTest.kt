@@ -1,5 +1,9 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.update
+import com.church.presenter.churchpresentermobile.network.WsSender
+import kotlinx.coroutines.CompletableDeferred
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -98,7 +102,7 @@ class SongsViewModelTest {
             eventService = ServerEventService(settings),
             isDemoMode = false,
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
         try {
@@ -346,7 +350,7 @@ class SongsViewModelTest {
                    {"label":"Chorus","lines":["How sweet the sound"]}]}
     """.trimIndent()
 
-    private fun liveVm(ws: FakeWsSender = FakeWsSender()): SongsViewModel {
+    private fun liveVm(ws: WsSender = FakeWsSender()): SongsViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
         val reader = SongService(settings, ws, mockClient { path ->
             if (path.contains("/songs/")) respond(detailJson) else respond(catalogueJson)
@@ -356,7 +360,7 @@ class SongsViewModelTest {
             eventService = ServerEventService(settings),
             isDemoMode = false,
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
     }
@@ -403,6 +407,81 @@ class SongsViewModelTest {
         }
     }
 
+    /**
+     * A desktop with its approval prompt up for [held] — `project` and
+     * `add_to_schedule` are the two that wait on one. Everything else it
+     * answers at once, as the real desktop does.
+     */
+    private class DecidingDesktop(private val held: String) : WsSender {
+        val answer = CompletableDeferred<Result<Unit>>()
+
+        // A StateFlow, not a list: the request is sent from a worker thread,
+        // and the test waits on it arriving rather than polling.
+        private val _sent = MutableStateFlow<List<String>>(emptyList())
+        val sent: List<String> get() = _sent.value
+
+        /** How many [held] requests reached the desktop. */
+        val heldCount: Int get() = sent.count { it == held }
+
+        /** Suspends until the [held] request has reached the desktop. */
+        suspend fun awaitHeld() {
+            _sent.first { held in it }
+        }
+
+        override suspend fun sendAction(type: String, payloadJson: String, fireAndForget: Boolean): Result<Unit> {
+            _sent.update { it + type }
+            return if (type == held) answer.await() else Result.success(Unit)
+        }
+    }
+
+    @Test
+    fun `pressing go live again while the desktop decides sends nothing more`() = runVmTestUnconfined {
+        // The bug: the button looked untouched while the desktop's approval
+        // prompt was up, so it was pressed again — and the second toggle sent
+        // a clear behind the go-live.
+        val desktop = DecidingDesktop(held = WsMessageType.PROJECT)
+        val vm = liveVm(desktop)
+        try {
+            vm.openFirstSong()
+            vm.toggleProjecting()
+            // Waited on the request reaching the desktop, not on the pending
+            // flag: the flag is set on the press, the send happens a moment later
+            // on a worker thread, and counting before then raced it.
+            desktop.awaitHeld()
+
+            vm.toggleProjecting()
+            vm.toggleProjecting()
+
+            assertEquals(1, desktop.heldCount)
+            assertFalse(WsMessageType.CLEAR in desktop.sent, "a second press must not clear")
+            assertTrue(vm.isProjecting.value, "still going live, not cleared")
+
+            desktop.answer.complete(Result.success(Unit))
+            vm.pendingRequests.first { it.isEmpty() }
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `adding to the schedule again while the desktop decides adds it once`() = runVmTestUnconfined {
+        val desktop = DecidingDesktop(held = WsMessageType.ADD_TO_SCHEDULE)
+        val vm = liveVm(desktop)
+        try {
+            vm.openFirstSong()
+            vm.addSongToSchedule()
+            desktop.awaitHeld()
+
+            vm.addSongToSchedule()
+
+            assertEquals(1, desktop.heldCount)
+            desktop.answer.complete(Result.success(Unit))
+            vm.pendingRequests.first { it.isEmpty() }
+        } finally {
+            tearDown(vm)
+        }
+    }
+
     @Test
     fun `projecting sends the song to the desktop`() = runVmTestUnconfined {
         val ws = FakeWsSender()
@@ -429,11 +508,15 @@ class SongsViewModelTest {
         val vm = liveVm(ws)
         try {
             vm.openFirstSong()
+            // Opening a song tells the desktop which one, after the detail loads; that
+            // message must be out before the toggles, or it can land after the clear.
+            ws.awaitSent(WsMessageType.SELECT_SONG)
             vm.toggleProjecting()
             vm.isProjecting.first { it }
 
             vm.toggleProjecting()
             vm.isProjecting.first { !it }
+            ws.awaitSent(WsMessageType.CLEAR)
 
             assertEquals(WsMessageType.CLEAR, ws.lastType)
             assertNull(vm.selectedVerseIndex.value)
@@ -559,7 +642,7 @@ class SongsViewModelTest {
             eventService = ServerEventService(settings),
             isDemoMode = false,
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
         try {
@@ -764,7 +847,7 @@ class SongsViewModelTest {
             eventService = ServerEventService(settings),
             isDemoMode = false,
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
         try {
@@ -794,7 +877,7 @@ class SongsViewModelTest {
             eventService = ServerEventService(settings),
             isDemoMode = false,
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
         try {
@@ -943,7 +1026,7 @@ class SongsViewModelTest {
             appSettings = settings,
             eventService = ServerEventService(settings),
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
         try {
@@ -973,7 +1056,7 @@ class SongsViewModelTest {
             appSettings = settings,
             eventService = ServerEventService(settings),
             sender = ws,
-            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader),
+            catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), reader, work = Dispatchers.Main),
             serviceFactory = { SongService(it, ws, mockClient { respond("{}") }) },
         )
     }

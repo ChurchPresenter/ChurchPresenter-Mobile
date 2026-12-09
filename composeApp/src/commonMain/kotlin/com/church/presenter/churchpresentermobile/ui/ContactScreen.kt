@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -117,24 +117,27 @@ fun ContactScreen(
         }
 
         OutlinedTextField(
-            value = name,
-            onValueChange = { vm.setName(it) },
+            value = name.layoutSafe(),
+            onValueChange = { vm.setName(it.layoutSafe()) },
             label = { Text(stringResource(Res.string.contact_name_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_NAME),
         )
         OutlinedTextField(
-            value = email,
-            onValueChange = { vm.setEmail(it) },
+            value = email.layoutSafe(),
+            onValueChange = { vm.setEmail(it.layoutSafe()) },
             label = { Text(stringResource(Res.string.contact_email_label)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_EMAIL),
         )
         OutlinedTextField(
-            value = message,
-            onValueChange = { vm.setMessage(it) },
+            value = message.layoutSafe(),
+            onValueChange = { vm.setMessage(it.layoutSafe()) },
             label = { Text(stringResource(Res.string.contact_message_label)) },
+            // Scrolls inside itself past this: a pasted log grown to fit would outgrow what
+            // Compose can measure and crash the form (see EditorField).
+            maxLines = CONTACT_MESSAGE_MAX_LINES,
             modifier = Modifier.fillMaxWidth().heightIn(min = 140.dp).testTag(UiTags.CONTACT_MESSAGE),
         )
 
@@ -142,13 +145,13 @@ fun ContactScreen(
             OutlineActionButton(
                 label = if (status is SendStatus.Sending) stringResource(Res.string.contact_sending)
                         else stringResource(Res.string.contact_send),
-                icon = Icons.Filled.Send,
+                icon = Icons.AutoMirrored.Filled.Send,
                 onClick = { vm.send(errorText, networkText, rateLimitedText) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_SEND),
             )
             OutlineActionButton(
                 label = stringResource(Res.string.contact_open_browser),
-                icon = Icons.Outlined.OpenInNew,
+                icon = Icons.AutoMirrored.Outlined.OpenInNew,
                 onClick = { openUrl(ContactReporter.WEB_CONTACT_URL) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_OPEN_BROWSER),
             )
@@ -179,3 +182,6 @@ private val typeLabels: List<Pair<ContactType, StringResource>> = listOf(
     ContactType.TESTIMONIAL to Res.string.contact_type_testimonial,
     ContactType.BUG to Res.string.contact_type_bug,
 )
+
+/** Room for any real message; a longer one scrolls within the field. */
+private const val CONTACT_MESSAGE_MAX_LINES = 12

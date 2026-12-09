@@ -1,14 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
@@ -30,19 +27,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.KeyboardOptions
+import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 /**
- * One colour of the look, as a live swatch beside the hex that produced it.
+ * One color of the look, as a live swatch beside the hex that produced it.
  *
  * Two ways in, because operators arrive in two states. Someone who already knows the value —
- * the church's own colour, or one copied off the desktop — types it, and the swatch confirms it
+ * the church's own color, or one copied off the desktop — types it, and the swatch confirms it
  * on every keystroke that parses. Someone who does not taps the swatch and drags until it looks
  * right.
  *
  * Half-typed input is kept on screen but not published: "#2A1D" is on the way to something, not a
- * colour to project.
+ * color to project.
  */
 @Composable
 internal fun ColorField(
@@ -85,8 +84,9 @@ internal fun ColorField(
                 modifier = tag?.let { Modifier.testTag("$it:swatch") } ?: Modifier,
             )
             BasicTextField(
-                value = draft,
-                onValueChange = { typed ->
+                value = draft.layoutSafe(),
+                onValueChange = { raw ->
+                    val typed = raw.layoutSafe()
                     draft = typed
                     parseHexColorOrNull(typed)?.let { onValueChange(normaliseHex(typed)) }
                 },
@@ -118,7 +118,7 @@ internal fun parseHexColorOrNull(hex: String): Color? {
         else -> return null
     }
     if (!expanded.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }) return null
-    return runCatching { Color(("FF$expanded").toLong(16)) }.getOrNull()
+    return runCatching { Color(("FF$expanded").toLong(HEX_RADIX)) }.getOrNull()
 }
 
 /** What gets stored and sent on the wire, so every renderer sees the same shape. */
