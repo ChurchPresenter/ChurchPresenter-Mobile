@@ -16,6 +16,7 @@ import com.church.presenter.churchpresentermobile.model.NamedTheme
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
+import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
@@ -409,6 +410,24 @@ class LookSheetTest {
         click(LookTags.margin(0))
 
         assertEquals(SlideMargin.THIN, state.theme.margin)
+    }
+
+    @Test
+    fun aLargerReferenceCanBeChosen() = runComposeUiTest {
+        val state = showLook()
+
+        click(LookTags.referenceSize(2))
+
+        assertEquals(SlideReferenceSize.LARGE, state.theme.referenceSize)
+    }
+
+    @Test
+    fun aSmallerReferenceCanBeChosen() = runComposeUiTest {
+        val state = showLook()
+
+        click(LookTags.referenceSize(0))
+
+        assertEquals(SlideReferenceSize.SMALL, state.theme.referenceSize)
     }
 
     @Test

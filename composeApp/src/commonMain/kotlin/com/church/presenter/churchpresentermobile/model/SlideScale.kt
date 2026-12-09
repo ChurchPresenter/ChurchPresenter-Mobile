@@ -15,6 +15,9 @@ val SlideTextSize.widthFraction: Float
 /** The reference line. */
 const val REFERENCE_WIDTH_FRACTION: Float = 0.017f
 
+/** The reference line's share of the slide width, after the operator's size choice. */
+fun SlideTheme.referenceWidthFraction(): Float = REFERENCE_WIDTH_FRACTION * referenceSize.scale
+
 /** The footer. */
 const val FOOTER_WIDTH_FRACTION: Float = 0.011f
 

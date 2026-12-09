@@ -52,6 +52,7 @@ import churchpresentermobile.composeapp.generated.resources.standalone_ignore_br
 import churchpresentermobile.composeapp.generated.resources.standalone_size_large
 import churchpresentermobile.composeapp.generated.resources.standalone_size_medium
 import churchpresentermobile.composeapp.generated.resources.standalone_size_small
+import churchpresentermobile.composeapp.generated.resources.standalone_reference_size
 import churchpresentermobile.composeapp.generated.resources.standalone_text_size
 import churchpresentermobile.composeapp.generated.resources.standalone_margin
 import churchpresentermobile.composeapp.generated.resources.standalone_margin_medium
@@ -72,6 +73,7 @@ import churchpresentermobile.composeapp.generated.resources.standalone_text_colo
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
+import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
@@ -233,6 +235,18 @@ private fun LookLayout(
         selectedIndex = TEXT_SIZES.indexOf(textSize).coerceAtLeast(0),
         onSelect = { index -> onTextSizeChange(TEXT_SIZES[index]) },
         optionTag = { LookTags.textSize(it) },
+    )
+
+    OverlineRow(stringResource(Res.string.standalone_reference_size))
+    SegmentedControl(
+        options = listOf(
+            stringResource(Res.string.standalone_size_small),
+            stringResource(Res.string.standalone_size_medium),
+            stringResource(Res.string.standalone_size_large),
+        ),
+        selectedIndex = REFERENCE_SIZES.indexOf(theme.referenceSize).coerceAtLeast(0),
+        onSelect = { index -> onThemeChange { it.copy(referenceSize = REFERENCE_SIZES[index]) } },
+        optionTag = { LookTags.referenceSize(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_font))
@@ -438,6 +452,10 @@ private val VERTICAL_ALIGNS =
 /** Option order for the margin control — must match its labels. */
 private val MARGINS = listOf(SlideMargin.THIN, SlideMargin.MEDIUM, SlideMargin.THICK)
 
+/** Option order for the reference-size control — must match its labels. */
+private val REFERENCE_SIZES =
+    listOf(SlideReferenceSize.SMALL, SlideReferenceSize.MEDIUM, SlideReferenceSize.LARGE)
+
 /** Option order for the text-size control — must match its labels. */
 private val TEXT_SIZES =
     listOf(SlideTextSize.SMALL, SlideTextSize.MEDIUM, SlideTextSize.LARGE)
@@ -474,6 +492,8 @@ internal object LookTags {
     fun deleteTheme(name: String) = "look:saved:$name:delete"
 
     fun textSize(index: Int) = "look:textSize:$index"
+
+    fun referenceSize(index: Int) = "look:referenceSize:$index"
 
     fun font(index: Int) = "look:font:$index"
 

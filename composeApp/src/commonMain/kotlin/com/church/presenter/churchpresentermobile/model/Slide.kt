@@ -35,6 +35,18 @@ enum class SlideTextSize {
     LARGE,
 }
 
+/**
+ * How large the reference line ("John 3:16") is drawn, relative to the body text.
+ * [scale] multiplies the renderer's default, so [MEDIUM] is what shipped before
+ * the operator could choose and older saved themes look unchanged.
+ */
+@Serializable
+enum class SlideReferenceSize(val scale: Float) {
+    SMALL(0.75f),
+    MEDIUM(1f),
+    LARGE(1.6f),
+}
+
 /** What sits behind the slide text. */
 @Serializable
 enum class SlideBackdrop {
@@ -101,8 +113,10 @@ enum class SlideVerticalAlign {
  * @property showChords Whether chords are drawn with the words, on every output
  *   as well as the phone.
  * @property margin How much room is left around the words.
+ * @property referenceSize How large the reference line is drawn.
  * @property autoFitText Shrink the words until the whole slide fits, rather than
- *   letting a long verse run off the bottom of the screen.
+ *   letting a long verse run off the bottom of the screen. On by default: a verse
+ *   that is cut off with no way to see the rest is worse than a smaller one.
  * @property ignoreLineBreaks Treat the line breaks in a verse as spaces and let
  *   the words wrap to the screen instead. A hymnbook's lines are set for a narrow
  *   page and are often far too long for a projector.
@@ -129,7 +143,8 @@ data class SlideTheme(
     val textAlign: SlideTextAlign = SlideTextAlign.CENTER,
     val verticalAlign: SlideVerticalAlign = SlideVerticalAlign.TOP,
     val margin: SlideMargin = SlideMargin.MEDIUM,
-    val autoFitText: Boolean = false,
+    val referenceSize: SlideReferenceSize = SlideReferenceSize.MEDIUM,
+    val autoFitText: Boolean = true,
     val ignoreLineBreaks: Boolean = false,
 )
 

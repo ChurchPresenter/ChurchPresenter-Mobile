@@ -211,12 +211,19 @@ class SlideTest {
     }
 
     @Test
-    fun theTwoFittingSettingsStartOff() {
-        // Both change what the congregation sees, so neither may arrive switched
-        // on for a church that has not asked for it.
+    fun autoFitStartsOnAndLineBreakIgnoringStartsOff() {
+        // A verse cut off the bottom of the screen cannot be read (issues #86,
+        // #89), so shrinking to fit is the default. Ignoring line breaks rewrites
+        // the layout of a hymn, so that one stays opt-in.
         val theme = SlideTheme()
 
-        assertEquals(false, theme.autoFitText)
+        assertEquals(true, theme.autoFitText)
         assertEquals(false, theme.ignoreLineBreaks)
+    }
+
+    @Test
+    fun referenceSizeDefaultsToTheScaleThatShippedBefore() {
+        assertEquals(SlideReferenceSize.MEDIUM, SlideTheme().referenceSize)
+        assertEquals(1f, SlideReferenceSize.MEDIUM.scale)
     }
 }

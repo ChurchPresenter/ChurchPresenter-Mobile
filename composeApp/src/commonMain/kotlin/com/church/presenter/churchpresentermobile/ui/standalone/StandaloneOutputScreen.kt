@@ -42,6 +42,7 @@ import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.displayBody
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.model.SlideKind
+import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
 import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.AUTO_FIT_FLOOR
@@ -51,7 +52,6 @@ import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
 import com.church.presenter.churchpresentermobile.model.FOOTER_WIDTH_FRACTION
 import com.church.presenter.churchpresentermobile.model.REFERENCE_GAP
 import com.church.presenter.churchpresentermobile.model.REFERENCE_TRACKING
-import com.church.presenter.churchpresentermobile.model.REFERENCE_WIDTH_FRACTION
 import com.church.presenter.churchpresentermobile.model.widthFraction
 import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
@@ -88,7 +88,7 @@ fun StandaloneOutputScreen(
         val scaleWidth = minOf(boxWidth, boxHeight * SCREEN_ASPECT_RATIO).coerceAtLeast(1.dp)
         val density = LocalDensity.current
         val bodySize = with(density) { (scaleWidth * slide.textSize.widthFraction).toSp() }
-        val referenceSize = with(density) { (scaleWidth * REFERENCE_WIDTH_FRACTION).toSp() }
+        val referenceSize = with(density) { (scaleWidth * slide.theme.referenceWidthFraction()).toSp() }
         val footerSize = with(density) { (scaleWidth * FOOTER_WIDTH_FRACTION).toSp() }
         val cornerSize = with(density) { (scaleWidth * CORNER_WIDTH_FRACTION).toSp() }
 

@@ -590,6 +590,7 @@
     <string name="standalone_backdrop_image">Image</string>
     <string name="standalone_backdrop_black">Black</string>
     <string name="standalone_text_size">Text size</string>
+    <string name="standalone_reference_size">Reference size</string>
     <string name="standalone_size_small">Small</string>
     <string name="standalone_size_medium">Medium</string>
     <string name="standalone_size_large">Large</string>
