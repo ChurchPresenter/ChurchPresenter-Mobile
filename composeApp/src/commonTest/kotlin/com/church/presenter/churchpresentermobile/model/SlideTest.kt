@@ -226,4 +226,15 @@ class SlideTest {
         assertEquals(SlideReferenceSize.MEDIUM, SlideTheme().referenceSize)
         assertEquals(1f, SlideReferenceSize.MEDIUM.scale)
     }
+
+    /** The browser page's `REFERENCE_SCALES` in `present/app.js` repeats these numbers. */
+    @Test
+    fun referenceScalesMatchTheBrowserPage() {
+        assertEquals(0.75f, SlideReferenceSize.SMALL.scale)
+        assertEquals(1.6f, SlideReferenceSize.LARGE.scale)
+        assertEquals(
+            0.017f * 1.6f,
+            SlideTheme(referenceSize = SlideReferenceSize.LARGE).referenceWidthFraction(),
+        )
+    }
 }

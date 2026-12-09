@@ -24,11 +24,11 @@ import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
 import com.church.presenter.churchpresentermobile.model.FOOTER_WIDTH_FRACTION
 import com.church.presenter.churchpresentermobile.model.REFERENCE_GAP
 import com.church.presenter.churchpresentermobile.model.REFERENCE_TRACKING
-import com.church.presenter.churchpresentermobile.model.REFERENCE_WIDTH_FRACTION
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.model.displayBody
+import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
 import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.widthFraction
 import com.church.presenter.churchpresentermobile.present.NowShowing
@@ -134,7 +134,7 @@ private fun drawSlide(canvas: Canvas, nowShowing: NowShowing, width: Float, heig
     val marginX = width * slide.theme.margin.horizontal
     val marginY = height * slide.theme.margin.vertical
     val textWidth = (width - 2 * marginX).toInt()
-    val referenceHeight = width * REFERENCE_WIDTH_FRACTION * LINE_HEIGHT_OF_ONE
+    val referenceHeight = width * slide.theme.referenceWidthFraction() * LINE_HEIGHT_OF_ONE
     val footerHeight = width * FOOTER_WIDTH_FRACTION * LINE_HEIGHT_OF_ONE
     val zoneHeight = height - 2 * marginY - height * (REFERENCE_GAP + FOOTER_GAP) - referenceHeight - footerHeight
 
@@ -182,7 +182,7 @@ private fun referenceLine(reference: String, slide: Slide, textWidth: Int, slide
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = parseColor(slide.theme.accentColor, DEFAULT_TEXT)
         alpha = REFERENCE_OPACITY
-        textSize = slideWidth * REFERENCE_WIDTH_FRACTION
+        textSize = slideWidth * slide.theme.referenceWidthFraction()
         typeface = Typeface.SANS_SERIF
         letterSpacing = REFERENCE_TRACKING
     }
