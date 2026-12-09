@@ -794,6 +794,7 @@
     <string name="share_title">Share &amp; import</string>
     <string name="share_export">Export my library</string>
     <string name="share_import">Import a file</string>
+    <string name="share_import_many">Import several files (text, ChordPro, JSON, Word)</string>
     <string name="share_explain">Send your library to another phone, or bring in songs from a file. ChordPro (.cho, .chordpro) and ChurchPresenter (.cpset) files are supported.</string>
     <string name="import_preview_title">Import</string>
     <string name="import_new_count">%1$s new</string>

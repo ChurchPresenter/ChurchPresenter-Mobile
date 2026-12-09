@@ -41,6 +41,19 @@ expect fun BinaryDocumentPicker(
 )
 
 /**
+ * Opens several files at once, each as bytes — a folder's worth of hymns, text, ChordPro, JSON or
+ * Word. [BinaryDocumentPicker] with multiple selection.
+ *
+ * @param onPicked Called with every file read, or an empty list when the user cancels.
+ */
+@Composable
+expect fun MultiDocumentPicker(
+    onPicked: (List<PickedBinaryFile>) -> Unit,
+    onError: (String) -> Unit,
+    content: @Composable (launch: () -> Unit) -> Unit,
+)
+
+/**
  * Opens a picture from the device's files — the Files app on iOS, the document
  * browser on Android — as bytes. [BinaryDocumentPicker], filtered to images.
  *

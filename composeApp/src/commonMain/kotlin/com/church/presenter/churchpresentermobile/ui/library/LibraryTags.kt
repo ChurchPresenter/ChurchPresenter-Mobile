@@ -110,6 +110,7 @@ internal object LibraryTags {
     // ── Sharing a library ────────────────────────────────────────────────
     const val SHARE_EXPORT = "share:export"
     const val SHARE_IMPORT = "share:import"
+    const val SHARE_IMPORT_MANY = "share:import-many"
     const val SHARE_RESULT = "share:result"
     const val SHARE_PREVIEW = "share:preview"
     const val SHARE_PREVIEW_CANCEL = "share:preview:cancel"

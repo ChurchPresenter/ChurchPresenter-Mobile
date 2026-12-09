@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import com.church.presenter.churchpresentermobile.library.CpsetSerializer
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.library.StoredZip
 import com.church.presenter.churchpresentermobile.model.ConflictResolution
 import com.church.presenter.churchpresentermobile.model.ContentOrigin
 import com.church.presenter.churchpresentermobile.model.CpsetDocument
@@ -229,5 +230,42 @@ class LibraryShareViewModelTest {
         val (vm, repository) = fixture()
         vm.confirmImport(ConflictResolution.REPLACE)
         assertTrue(repository.songs.isEmpty())
+    }
+
+    // ── Bulk import ──────────────────────────────────────────────────────
+
+    @Test
+    fun `several files preview as one import`() {
+        val (vm, _) = fixture()
+
+        vm.onFilesPicked(
+            listOf(
+                "a.txt" to "Hymn A\nwords\n---\nHymn B\nmore words".encodeToByteArray(),
+                "b.json" to """[{"title":"Hymn C","lyrics":"la"}]""".encodeToByteArray(),
+            ),
+        )
+
+        val preview = assertIs<ShareUiState.Previewing>(vm.uiState.value).preview
+        assertEquals(3, preview.newCount)
+    }
+
+    @Test
+    fun `files with no hymns in them report nothing to import`() {
+        val (vm, _) = fixture()
+
+        vm.onFilesPicked(listOf("x.txt" to ByteArray(0)))
+
+        assertEquals(CpsetError.EMPTY, assertIs<ShareUiState.Error>(vm.uiState.value).error)
+    }
+
+    @Test
+    fun `a word file is read alongside text files`() {
+        val (vm, _) = fixture()
+        val xml = "<w:p><w:r><w:t>Doc Hymn</w:t></w:r></w:p><w:p><w:r><w:t>words</w:t></w:r></w:p>"
+        val docx = StoredZip.write(listOf("word/document.xml" to xml.encodeToByteArray()))
+
+        vm.onFilesPicked(listOf("hymnal.docx" to docx))
+
+        assertEquals(1, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
     }
 }

@@ -24,6 +24,15 @@ actual fun BinaryDocumentPicker(
 }
 
 @Composable
+actual fun MultiDocumentPicker(
+    onPicked: (List<PickedBinaryFile>) -> Unit,
+    onError: (String) -> Unit,
+    content: @Composable (launch: () -> Unit) -> Unit,
+) {
+    content { onError("Importing files is not available in the browser") }
+}
+
+@Composable
 actual fun ImageFilePicker(
     onPicked: (PickedBinaryFile?) -> Unit,
     onError: (String) -> Unit,

@@ -134,6 +134,45 @@ actual fun BinaryDocumentPicker(
     content { launcher.launch(arrayOf("text/xml", "application/xml", "application/octet-stream", "*/*")) }
 }
 
+/** A hymnal is text or Word; this stops a video or a disk image being read whole into memory. */
+private const val MAX_HYMN_FILE_BYTES = 25L * 1024 * 1024
+
+@Composable
+actual fun MultiDocumentPicker(
+    onPicked: (List<PickedBinaryFile>) -> Unit,
+    onError: (String) -> Unit,
+    content: @Composable (launch: () -> Unit) -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris ->
+        if (uris.isEmpty()) { onPicked(emptyList()); return@rememberLauncherForActivityResult }
+
+        scope.launch {
+            val files = withContext(Dispatchers.IO) {
+                uris.mapNotNull { uri ->
+                    runCatching {
+                        val name = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                            val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                            if (cursor.moveToFirst() && index >= 0) cursor.getString(index) else null
+                        }
+                        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                        if (bytes == null || bytes.size > MAX_HYMN_FILE_BYTES) null
+                        else PickedBinaryFile(bytes, name ?: "hymn")
+                    }.getOrNull()
+                }
+            }
+            if (files.size < uris.size) onError("Some files could not be read and were skipped")
+            onPicked(files)
+        }
+    }
+
+    content { launcher.launch(TEXT_DOCUMENT_MIME_TYPES) }
+}
+
 @Composable
 actual fun ImageFilePicker(
     onPicked: (PickedBinaryFile?) -> Unit,
