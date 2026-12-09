@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.bibleimport.catalog
 import com.church.presenter.churchpresentermobile.library.InstallDetails
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.InstalledBible
+import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -135,8 +136,27 @@ class BibleDownloads(
             throw e
         } catch (e: InstallException) {
             Logger.e(TAG, "install ${bible.key} failed: ${e.failure} ${e.message}")
+            report(bible, e.failure, e)
             set(InstallState.Failed(bible, e.failure, e.message.orEmpty(), progress))
+        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+            // Anything else escaping a launched coroutine ends the app on iOS, and leaves the row
+            // "Running" for ever elsewhere. Say it failed, and report it: it is a bug to fix.
+            Logger.e(TAG, "install ${bible.key} failed unexpectedly: ${e.message}", e)
+            report(bible, InstallFailure.UNKNOWN, e)
+            set(InstallState.Failed(bible, InstallFailure.UNKNOWN, e.message.orEmpty(), progress))
         }
+    }
+
+    /**
+     * Sends a failed install to the crash reporter as a non-fatal, tagged with what was being
+     * installed. A Bible that will not install on one platform and not another can only be told
+     * apart from here: the operator sees one sentence, and the reporter sees the rest.
+     */
+    private fun report(bible: CatalogBible, failure: InstallFailure, cause: Exception) {
+        CrashReporting.setCustomKey("bible_install_source", bible.source.name)
+        CrashReporting.setCustomKey("bible_install_key", bible.key)
+        CrashReporting.setCustomKey("bible_install_failure", failure.name)
+        CrashReporting.recordException(cause)
     }
 
     /**

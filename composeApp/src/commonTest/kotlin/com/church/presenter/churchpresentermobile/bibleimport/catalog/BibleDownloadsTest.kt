@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.bibleimport.catalog
 
+import com.church.presenter.churchpresentermobile.library.FileStore
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import kotlinx.coroutines.CompletableDeferred
@@ -136,6 +137,25 @@ class BibleDownloadsTest {
         fetcher.failWith = null
         downloads.retry(bible.key)
         downloads.states.first { it[bible.key] is InstallState.Done }
+    }
+
+    @Test
+    fun `an unexpected exception fails the install instead of escaping the coroutine`() = runTest {
+        val inner = InMemoryFileStorage()
+        val storage = object : FileStore by inner {
+            override fun write(name: String, text: String) = error("disk exploded")
+        }
+        val downloads = BibleDownloads(
+            LocalBibleRepository(storage), FakeWebFetcher(mapOf(url to ok(xml))), clock = { 0L },
+            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
+        val bible = luther()
+
+        downloads.install(bible)
+
+        val failed = downloads.states.first { it[bible.key] is InstallState.Failed }[bible.key] as InstallState.Failed
+        assertEquals(InstallFailure.UNKNOWN, failed.failure)
+        assertEquals("disk exploded", failed.detail)
     }
 
     @Test
