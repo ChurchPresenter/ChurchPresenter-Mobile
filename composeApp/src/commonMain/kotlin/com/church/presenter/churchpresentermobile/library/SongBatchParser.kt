@@ -50,7 +50,7 @@ object SongBatchParser {
     fun parse(text: String, fileName: String, newId: () -> String): List<LocalSong> {
         val trimmed = text.trimStart('﻿').trim()
         return if (trimmed.startsWith("[") || trimmed.startsWith("{") && trimmed.contains("\"songs\"")) {
-            fromJson(trimmed, newId).ifEmpty { fromText(trimmed, fileName, newId) }
+            fromJson(trimmed, newId) ?: fromText(trimmed, fileName, newId)
         } else {
             fromText(trimmed, fileName, newId)
         }
@@ -98,8 +98,9 @@ object SongBatchParser {
         return directives + lines.drop(1).joinToString("\n")
     }
 
-    private fun fromJson(text: String, newId: () -> String): List<LocalSong> {
-        val root = runCatching { json.parseToJsonElement(text) }.getOrNull() ?: return emptyList()
+    /** The songs in a JSON document, or `null` when [text] is not JSON at all — it is lyrics then. */
+    private fun fromJson(text: String, newId: () -> String): List<LocalSong>? {
+        val root = runCatching { json.parseToJsonElement(text) }.getOrNull() ?: return null
         val entries = when (root) {
             is JsonArray -> root
             is JsonObject -> root["songs"] as? JsonArray ?: return emptyList()

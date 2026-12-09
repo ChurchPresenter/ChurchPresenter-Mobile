@@ -268,4 +268,19 @@ class LibraryShareViewModelTest {
 
         assertEquals(1, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
     }
+
+    @Test
+    fun `a broken word file and a one byte file are skipped`() {
+        val (vm, _) = fixture()
+
+        vm.onFilesPicked(
+            listOf(
+                "bad.docx" to byteArrayOf('P'.code.toByte(), 'K'.code.toByte(), 0),
+                "one.txt" to byteArrayOf(' '.code.toByte()),
+                "ok.txt" to "Real\nwords".encodeToByteArray(),
+            ),
+        )
+
+        assertEquals(1, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
+    }
 }

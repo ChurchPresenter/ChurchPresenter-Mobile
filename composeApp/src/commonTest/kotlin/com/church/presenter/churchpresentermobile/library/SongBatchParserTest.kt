@@ -112,4 +112,42 @@ class SongBatchParserTest {
     fun `a zip with no document yields nothing`() {
         assertNull(DocxText.read(StoredZip.write(listOf("other.xml" to byteArrayOf(1)))))
     }
+
+    @Test
+    fun `a first line that is too long or alone is not taken as a title`() {
+        val long = "x".repeat(100)
+        val songs = parse("$long\nwords\n---\n{title: Kept}\nla\n---\nlonely")
+
+        assertEquals(listOf("Kept"), songs.map { it.title }.filter { it == "Kept" })
+        assertEquals(1, songs.count { it.title == "Kept" })
+    }
+
+    @Test
+    fun `json that is not a song list yields nothing`() {
+        assertTrue(parse("""{"songs":"none"}""").isEmpty())
+        assertTrue(parse("""[1,2]""").isEmpty())
+        assertTrue(parse("""{"songs":3}""").isEmpty())
+    }
+
+    @Test
+    fun `json sections may be plain strings with unknown or missing types`() {
+        val songs = parse(
+            """[{"name":"S","no":"7","artist":"A","hymnal":"H","copyright":"C","sections":[
+                "plain stanza",{"type":"zzz","text":"odd"},{"type":"bridge"},{"text":"  "}]}]""",
+        )
+
+        val song = songs.single()
+        assertEquals("7", song.number)
+        assertEquals("H", song.bookName)
+        assertEquals("C", song.copyright)
+        assertEquals(listOf("plain stanza", "odd"), song.sections.map { it.text })
+        assertEquals(SectionType.VERSE, song.sections[1].type)
+    }
+
+    @Test
+    fun `json words may come under text or words`() {
+        assertEquals(1, parse("""[{"title":"T","text":"a"}]""").size)
+        assertEquals(1, parse("""[{"title":"T","words":"a"}]""").size)
+        assertTrue(parse("""[{"title":"T","verses":[null,"  "]}]""").isEmpty())
+    }
 }
