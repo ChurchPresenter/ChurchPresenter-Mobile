@@ -220,4 +220,10 @@ class SlideTest {
         assertEquals(true, theme.autoFitText)
         assertEquals(false, theme.ignoreLineBreaks)
     }
+
+    @Test
+    fun referenceSizeDefaultsToTheScaleThatShippedBefore() {
+        assertEquals(SlideReferenceSize.MEDIUM, SlideTheme().referenceSize)
+        assertEquals(1f, SlideReferenceSize.MEDIUM.scale)
+    }
 }

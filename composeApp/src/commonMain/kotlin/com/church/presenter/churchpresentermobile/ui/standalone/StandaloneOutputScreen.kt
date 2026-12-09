@@ -63,7 +63,9 @@ fun StandaloneOutputScreen(
         val boxHeight = maxHeight
         val widthPx = boxWidth.value
         val bodySize = scaledSp(widthPx, slide.textSize)
-        val referenceSize = (bodySize.value * REFERENCE_RATIO).coerceIn(8f, 22f).sp
+        val referenceScale = slide.theme.referenceSize.scale
+        val referenceSize = (bodySize.value * REFERENCE_RATIO * referenceScale)
+            .coerceIn(REFERENCE_MIN_SP * referenceScale, REFERENCE_MAX_SP * referenceScale).sp
         val cornerSize = (bodySize.value * CORNER_RATIO).coerceIn(7f, 15f).sp
 
         // Fade rather than cut, matching the mockup's 450ms opacity transition —
@@ -345,6 +347,8 @@ private const val HIDE_FADE_MS = 450
 private const val AUTO_FIT_FLOOR = 0.45f
 private const val BODY_LINE_HEIGHT = 1.32f
 private const val REFERENCE_RATIO = 0.46f
+private const val REFERENCE_MIN_SP = 8f
+private const val REFERENCE_MAX_SP = 22f
 private const val REFERENCE_TRACKING = 0.14f
 private const val REFERENCE_ALPHA = 0.72f
 private const val CORNER_RATIO = 0.30f
