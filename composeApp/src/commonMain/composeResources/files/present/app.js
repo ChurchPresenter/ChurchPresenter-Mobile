@@ -386,6 +386,9 @@
     THICK: { h: 14, v: 10 },
   };
 
+  // Must match SlideReferenceSize in the app: one set of numbers for every renderer.
+  var REFERENCE_SCALES = { SMALL: 0.75, MEDIUM: 1, LARGE: 1.6 };
+
   /**
    * Shrinks the words until the slide fits, when the operator asks for it.
    *
@@ -465,6 +468,8 @@
 
     if (theme.textColor) { el.screen.style.color = theme.textColor; }
     if (theme.accentColor) { el.reference.style.color = theme.accentColor; }
+    // An app that sends no size gets the one every output used before it was a setting.
+    el.reference.style.setProperty('--reference-scale', REFERENCE_SCALES[String(theme.referenceSize)] || 1);
 
     // Shrink to fit after the text and every size that affects it are set, and
     // only then: it measures the laid-out page, so anything decided afterwards

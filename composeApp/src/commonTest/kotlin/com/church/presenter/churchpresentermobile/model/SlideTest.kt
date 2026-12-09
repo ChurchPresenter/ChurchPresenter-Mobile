@@ -237,4 +237,15 @@ class SlideTest {
         assertEquals(0.8f, SlideBackdropDim.HEAVY.alpha)
         assertEquals(SlideBackdropFit.FILL, theme.backdropFit)
     }
+
+    /** The browser page's `REFERENCE_SCALES` in `present/app.js` repeats these numbers. */
+    @Test
+    fun referenceScalesMatchTheBrowserPage() {
+        assertEquals(0.75f, SlideReferenceSize.SMALL.scale)
+        assertEquals(1.6f, SlideReferenceSize.LARGE.scale)
+        assertEquals(
+            0.017f * 1.6f,
+            SlideTheme(referenceSize = SlideReferenceSize.LARGE).referenceWidthFraction(),
+        )
+    }
 }
