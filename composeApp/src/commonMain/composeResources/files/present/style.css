@@ -135,7 +135,7 @@ html, body {
   margin: .7em 0 0;
   min-height: 1.2em;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: clamp(10px, min(1.7vw, 3.02vh), 30px);
+  font-size: calc(clamp(10px, min(1.7vw, 3.02vh), 30px) * var(--reference-scale, 1));
   letter-spacing: .14em;
   text-transform: uppercase;
   opacity: .72;
