@@ -74,6 +74,9 @@
     return url;
   }
 
+  // Must match SlideBackdropDim in the app: one set of numbers for every renderer.
+  var BACKDROP_DIMS = { NONE: 0, LIGHT: 0.3, MEDIUM: 0.6, HEAVY: 0.8 };
+
   function applyBackdrop(slide) {
     // A video sits on black, never on the backdrop: Blank on a video cuts to
     // black instead of revealing the lyric gradient (as the phone's own output does).
@@ -92,6 +95,13 @@
       el.backdrop.className = '';
       el.backdrop.style.background = '';
       el.backdrop.style.backgroundImage = 'url("' + encodeURI(url) + '"), ' + wash;
+      // Fill crops the photo to cover the screen; whole shows all of it, with the wash
+      // showing through where it does not reach. Same two choices as the phone's output.
+      var fitWhole = (imageTheme.backdropFit === 'FIT');
+      el.backdrop.style.backgroundSize = fitWhole ? 'contain, cover' : 'cover, cover';
+      el.backdrop.style.backgroundRepeat = 'no-repeat';
+      var dim = BACKDROP_DIMS[String(imageTheme.backdropDim)];
+      el.scrim.style.background = 'rgba(0, 0, 0, ' + (dim === undefined ? BACKDROP_DIMS.MEDIUM : dim) + ')';
       el.scrim.classList.remove('hidden');
     } else {
       el.backdrop.style.backgroundImage = '';

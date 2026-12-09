@@ -53,6 +53,14 @@ import churchpresentermobile.composeapp.generated.resources.standalone_size_larg
 import churchpresentermobile.composeapp.generated.resources.standalone_size_medium
 import churchpresentermobile.composeapp.generated.resources.standalone_size_small
 import churchpresentermobile.composeapp.generated.resources.standalone_reference_size
+import churchpresentermobile.composeapp.generated.resources.standalone_photo_dim
+import churchpresentermobile.composeapp.generated.resources.standalone_dim_none
+import churchpresentermobile.composeapp.generated.resources.standalone_dim_light
+import churchpresentermobile.composeapp.generated.resources.standalone_dim_medium
+import churchpresentermobile.composeapp.generated.resources.standalone_dim_heavy
+import churchpresentermobile.composeapp.generated.resources.standalone_photo_fit
+import churchpresentermobile.composeapp.generated.resources.standalone_fit_fill
+import churchpresentermobile.composeapp.generated.resources.standalone_fit_whole
 import churchpresentermobile.composeapp.generated.resources.standalone_text_size
 import churchpresentermobile.composeapp.generated.resources.standalone_margin
 import churchpresentermobile.composeapp.generated.resources.standalone_margin_medium
@@ -73,6 +81,8 @@ import churchpresentermobile.composeapp.generated.resources.standalone_text_colo
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
+import com.church.presenter.churchpresentermobile.model.SlideBackdropDim
+import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
 import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideMargin
@@ -161,6 +171,7 @@ internal fun LookSheetContent(
             fontWeight = FontWeight.Bold,
         )
         backdropControls()
+        LookPhoto(theme, onThemeChange)
         LookColours(theme, onThemeChange)
         LookLayout(theme, onThemeChange, textSize, onTextSizeChange)
         LookExtras(theme, onThemeChange, showChords, onShowChordsChange)
@@ -177,6 +188,34 @@ internal fun LookSheetContent(
 
         Box(Modifier.padding(bottom = AppDimens.space16))
     }
+}
+
+/** How a photo backdrop is darkened and placed. Harmless with no photo chosen. */
+@Composable
+private fun LookPhoto(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
+    OverlineRow(stringResource(Res.string.standalone_photo_dim))
+    SegmentedControl(
+        options = listOf(
+            stringResource(Res.string.standalone_dim_none),
+            stringResource(Res.string.standalone_dim_light),
+            stringResource(Res.string.standalone_dim_medium),
+            stringResource(Res.string.standalone_dim_heavy),
+        ),
+        selectedIndex = BACKDROP_DIMS.indexOf(theme.backdropDim).coerceAtLeast(0),
+        onSelect = { index -> onThemeChange { it.copy(backdropDim = BACKDROP_DIMS[index]) } },
+        optionTag = { LookTags.Photo.dim(it) },
+    )
+
+    OverlineRow(stringResource(Res.string.standalone_photo_fit))
+    SegmentedControl(
+        options = listOf(
+            stringResource(Res.string.standalone_fit_fill),
+            stringResource(Res.string.standalone_fit_whole),
+        ),
+        selectedIndex = BACKDROP_FITS.indexOf(theme.backdropFit).coerceAtLeast(0),
+        onSelect = { index -> onThemeChange { it.copy(backdropFit = BACKDROP_FITS[index]) } },
+        optionTag = { LookTags.Photo.fit(it) },
+    )
 }
 
 /** The four colors of a look. */
@@ -452,6 +491,15 @@ private val VERTICAL_ALIGNS =
 /** Option order for the margin control — must match its labels. */
 private val MARGINS = listOf(SlideMargin.THIN, SlideMargin.MEDIUM, SlideMargin.THICK)
 
+/** Option order for the photo controls — must match their labels. */
+private val BACKDROP_DIMS = listOf(
+    SlideBackdropDim.NONE,
+    SlideBackdropDim.LIGHT,
+    SlideBackdropDim.MEDIUM,
+    SlideBackdropDim.HEAVY,
+)
+private val BACKDROP_FITS = listOf(SlideBackdropFit.FILL, SlideBackdropFit.FIT)
+
 /** Option order for the reference-size control — must match its labels. */
 private val REFERENCE_SIZES =
     listOf(SlideReferenceSize.SMALL, SlideReferenceSize.MEDIUM, SlideReferenceSize.LARGE)
@@ -495,6 +543,7 @@ internal object LookTags {
 
     fun referenceSize(index: Int) = "look:referenceSize:$index"
 
+
     fun font(index: Int) = "look:font:$index"
 
     fun align(index: Int) = "look:align:$index"
@@ -502,4 +551,11 @@ internal object LookTags {
     fun margin(index: Int) = "look:margin:$index"
 
     fun verticalAlign(index: Int) = "look:valign:$index"
+
+    /** The photo backdrop's two controls. */
+    object Photo {
+        fun dim(index: Int) = "look:photoDim:$index"
+
+        fun fit(index: Int) = "look:photoFit:$index"
+    }
 }

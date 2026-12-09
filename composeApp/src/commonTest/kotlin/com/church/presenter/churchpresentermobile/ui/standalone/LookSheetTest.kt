@@ -16,6 +16,8 @@ import com.church.presenter.churchpresentermobile.model.NamedTheme
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
+import com.church.presenter.churchpresentermobile.model.SlideBackdropDim
+import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
 import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
@@ -428,6 +430,24 @@ class LookSheetTest {
         click(LookTags.referenceSize(0))
 
         assertEquals(SlideReferenceSize.SMALL, state.theme.referenceSize)
+    }
+
+    @Test
+    fun aLighterPhotoDimmingCanBeChosen() = runComposeUiTest {
+        val state = showLook()
+
+        click(LookTags.Photo.dim(1))
+
+        assertEquals(SlideBackdropDim.LIGHT, state.theme.backdropDim)
+    }
+
+    @Test
+    fun theWholePhotoCanBeChosenInsteadOfFillingTheScreen() = runComposeUiTest {
+        val state = showLook()
+
+        click(LookTags.Photo.fit(1))
+
+        assertEquals(SlideBackdropFit.FIT, state.theme.backdropFit)
     }
 
     @Test

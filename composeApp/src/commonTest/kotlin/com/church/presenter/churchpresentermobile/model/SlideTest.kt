@@ -226,4 +226,15 @@ class SlideTest {
         assertEquals(SlideReferenceSize.MEDIUM, SlideTheme().referenceSize)
         assertEquals(1f, SlideReferenceSize.MEDIUM.scale)
     }
+
+    /** The browser page's `BACKDROP_DIMS` in `present/app.js` repeats these numbers. */
+    @Test
+    fun photoDefaultsKeepTheScrimEveryOutputHadBefore() {
+        val theme = SlideTheme()
+
+        assertEquals(SlideBackdropDim.MEDIUM, theme.backdropDim)
+        assertEquals(0.6f, theme.backdropDim.alpha)
+        assertEquals(0.8f, SlideBackdropDim.HEAVY.alpha)
+        assertEquals(SlideBackdropFit.FILL, theme.backdropFit)
+    }
 }
