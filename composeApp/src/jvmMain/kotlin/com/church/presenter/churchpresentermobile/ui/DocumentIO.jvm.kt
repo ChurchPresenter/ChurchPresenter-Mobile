@@ -21,6 +21,15 @@ actual fun BinaryDocumentPicker(
 }
 
 @Composable
+actual fun MultiDocumentPicker(
+    onPicked: (List<PickedBinaryFile>) -> Unit,
+    onError: (String) -> Unit,
+    content: @Composable (launch: () -> Unit) -> Unit,
+) {
+    content { onPicked(emptyList()) }
+}
+
+@Composable
 actual fun ImageFilePicker(
     onPicked: (PickedBinaryFile?) -> Unit,
     onError: (String) -> Unit,

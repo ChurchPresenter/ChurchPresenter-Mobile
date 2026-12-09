@@ -2,15 +2,17 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.church.presenter.churchpresentermobile.generateUUID
-import com.church.presenter.churchpresentermobile.library.ChordProParser
+import com.church.presenter.churchpresentermobile.library.DocxText
 import com.church.presenter.churchpresentermobile.library.CpsetSerializer
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.library.SongBatchParser
 import com.church.presenter.churchpresentermobile.model.CPSET_EXTENSION
 import com.church.presenter.churchpresentermobile.model.ConflictResolution
 import com.church.presenter.churchpresentermobile.model.CpsetDocument
 import com.church.presenter.churchpresentermobile.model.CpsetError
 import com.church.presenter.churchpresentermobile.model.CpsetReadResult
 import com.church.presenter.churchpresentermobile.model.ImportPreview
+import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -84,22 +86,39 @@ class LibraryShareViewModel(
                 }
             }
         } else {
-            val song = ChordProParser.parse(
-                text = text,
-                id = generateUUID(),
-                fallbackTitle = fileName.substringBeforeLast('.'),
-            )
-            if (song.sections.isEmpty()) {
-                _uiState.value = ShareUiState.Error(CpsetError.EMPTY)
-                return
-            }
-            CpsetDocument(exportedAt = now(), name = song.title, songs = listOf(song))
+            previewSongs(SongBatchParser.parse(text, fileName, ::generateUUID), name = fileName)
+            return
         }
 
         _uiState.value = ShareUiState.Previewing(
             CpsetSerializer.preview(document, repository.library.value)
         )
     }
+
+    /**
+     * Reads several picked files at once — hymnals as text, ChordPro, JSON or Word — into one
+     * preview, so a whole collection is a single confirmation rather than one per file.
+     *
+     * A file that cannot be read is skipped; the preview shows what did come through.
+     */
+    fun onFilesPicked(files: List<Pair<String, ByteArray>>) {
+        val songs = files.flatMap { (fileName, bytes) ->
+            val text = if (bytes.isZip()) DocxText.read(bytes) else bytes.decodeToString()
+            text?.let { SongBatchParser.parse(it, fileName, ::generateUUID) }.orEmpty()
+        }
+        previewSongs(songs, name = "${files.size} files")
+    }
+
+    private fun previewSongs(songs: List<LocalSong>, name: String) {
+        if (songs.isEmpty()) {
+            _uiState.value = ShareUiState.Error(CpsetError.EMPTY)
+            return
+        }
+        val document = CpsetDocument(exportedAt = now(), name = songs.singleOrNull()?.title ?: name, songs = songs)
+        _uiState.value = ShareUiState.Previewing(CpsetSerializer.preview(document, repository.library.value))
+    }
+
+    private fun ByteArray.isZip(): Boolean = size > 1 && this[0] == 'P'.code.toByte() && this[1] == 'K'.code.toByte()
 
     /** Applies the pending import with the chosen conflict [resolution]. */
     fun confirmImport(resolution: ConflictResolution) {

@@ -48,12 +48,14 @@ import churchpresentermobile.composeapp.generated.resources.import_replace
 import churchpresentermobile.composeapp.generated.resources.share_explain
 import churchpresentermobile.composeapp.generated.resources.share_export
 import churchpresentermobile.composeapp.generated.resources.share_import
+import churchpresentermobile.composeapp.generated.resources.share_import_many
 import churchpresentermobile.composeapp.generated.resources.share_title
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.ConflictResolution
 import com.church.presenter.churchpresentermobile.model.CpsetError
 import com.church.presenter.churchpresentermobile.model.ImportPreview
 import com.church.presenter.churchpresentermobile.ui.TextDocumentExporter
+import com.church.presenter.churchpresentermobile.ui.MultiDocumentPicker
 import com.church.presenter.churchpresentermobile.ui.TextDocumentPicker
 import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -190,6 +192,21 @@ internal fun ShareSheetContent(
                             isPrimary = false,
                             onClick = launch,
                             modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT),
+                        )
+                    }
+                    MultiDocumentPicker(
+                        onPicked = { files ->
+                            if (files.isNotEmpty()) {
+                                offMain { viewModel.onFilesPicked(files.map { it.fileName to it.bytes }) }
+                            }
+                        },
+                        onError = onMessage,
+                    ) { launch ->
+                        ActionButton(
+                            label = stringResource(Res.string.share_import_many),
+                            isPrimary = false,
+                            onClick = launch,
+                            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT_MANY),
                         )
                     }
                 }

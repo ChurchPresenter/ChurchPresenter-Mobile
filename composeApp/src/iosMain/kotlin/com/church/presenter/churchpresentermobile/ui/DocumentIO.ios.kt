@@ -158,6 +158,61 @@ private class BinaryPickerDelegate : NSObject(), UIDocumentPickerDelegateProtoco
     }
 }
 
+/** The picker as [BinaryDocumentPicker], with several files allowed; every file chosen comes back. */
+@Composable
+actual fun MultiDocumentPicker(
+    onPicked: (List<PickedBinaryFile>) -> Unit,
+    onError: (String) -> Unit,
+    content: @Composable (launch: () -> Unit) -> Unit,
+) {
+    val delegate = remember { MultiPickerDelegate() }
+    delegate.onPicked = onPicked
+    delegate.onError = onError
+
+    content {
+        val controller = UIDocumentPickerViewController(
+            documentTypes = listOf("public.text", "public.json", "public.data"),
+            inMode = platform.UIKit.UIDocumentPickerMode.UIDocumentPickerModeImport,
+        )
+        controller.allowsMultipleSelection = true
+        controller.delegate = delegate
+        rootViewController()?.presentViewController(controller, animated = true, completion = null)
+            ?: onError("Could not open the file picker")
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private class MultiPickerDelegate : NSObject(), UIDocumentPickerDelegateProtocol {
+    var onPicked: ((List<PickedBinaryFile>) -> Unit)? = null
+    var onError: ((String) -> Unit)? = null
+
+    override fun documentPicker(
+        controller: UIDocumentPickerViewController,
+        didPickDocumentsAtURLs: List<*>,
+    ) {
+        val files = didPickDocumentsAtURLs.filterIsInstance<NSURL>().mapNotNull { url ->
+            val claimed = url.startAccessingSecurityScopedResource()
+            try {
+                NSData.dataWithContentsOfURL(url)?.let { data ->
+                    val bytes = ByteArray(data.length.toInt())
+                    if (bytes.isNotEmpty()) {
+                        bytes.usePinned { pinned -> memcpy(pinned.addressOf(0), data.bytes, data.length) }
+                    }
+                    PickedBinaryFile(bytes = bytes, fileName = url.lastPathComponent ?: "hymn")
+                }
+            } finally {
+                if (claimed) url.stopAccessingSecurityScopedResource()
+            }
+        }
+        if (files.size < didPickDocumentsAtURLs.size) onError?.invoke("Some files could not be read and were skipped")
+        onPicked?.invoke(files)
+    }
+
+    override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) {
+        onPicked?.invoke(emptyList())
+    }
+}
+
 /** Same picker as [BinaryDocumentPicker], showing only pictures. */
 @Composable
 actual fun ImageFilePicker(
