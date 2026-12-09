@@ -14,6 +14,8 @@ import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -194,9 +196,15 @@ class PresentationService(
         )
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large files
-            val response = uploadClient.post(url) {
-                setBody(body)
-                applyApiKey()
+            // Off the main thread: the Darwin engine runs on Dispatchers.Unconfined, so its body
+            // pump (`while (!outputStream.hasSpaceAvailable) yield()`) would otherwise busy-spin
+            // on whatever thread started the call — main, from viewModelScope — and hang the UI
+            // for the whole upload (Sentry CHURCH-PRESENTER-MOBILE-31/32).
+            val response = withContext(Dispatchers.Default) {
+                uploadClient.post(url) {
+                    setBody(body)
+                    applyApiKey()
+                }
             }
             val raw = response.bodyAsText()
             Logger.d(TAG, "uploadPresentation ◀ status=${response.status}  body=${raw.take(UPLOAD_BODY_LOG_CHARS)}")
