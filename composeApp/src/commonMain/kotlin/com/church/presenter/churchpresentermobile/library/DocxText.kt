@@ -12,7 +12,7 @@ import com.church.presenter.churchpresentermobile.bibleimport.ZipReader
  */
 internal object DocxText {
 
-    private val paragraphs = Regex("""<w:p[ >].*?</w:p>|<w:p/>""", RegexOption.DOT_MATCHES_ALL)
+    private val paragraphs = Regex("""<w:p[ >][\s\S]*?</w:p>|<w:p/>""")
     private val breaks = Regex("""<w:br\s*/>|<w:cr\s*/>""")
     private val tabs = Regex("""<w:tab\s*/>""")
     private val tags = Regex("""<[^>]+>""")
