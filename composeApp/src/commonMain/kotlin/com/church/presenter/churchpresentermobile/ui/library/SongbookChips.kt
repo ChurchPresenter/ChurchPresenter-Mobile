@@ -1,0 +1,47 @@
+package com.church.presenter.churchpresentermobile.ui.library
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import churchpresentermobile.composeapp.generated.resources.Res
+import churchpresentermobile.composeapp.generated.resources.library_all_songbooks
+import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Narrows the song list to one songbook. Draws nothing when no song names a book,
+ * since a lone "All songbooks" chip would only take room.
+ */
+@Composable
+internal fun SongbookChips(
+    songbooks: List<String>,
+    selected: String?,
+    onSelect: (String?) -> Unit,
+) {
+    if (songbooks.isEmpty()) return
+    Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+    ) {
+        FilterChip(
+            selected = selected == null,
+            onClick = { onSelect(null) },
+            label = { Text(stringResource(Res.string.library_all_songbooks)) },
+            modifier = Modifier.testTag(LibraryTags.songbook(null)),
+        )
+        songbooks.forEach { book ->
+            FilterChip(
+                selected = selected == book,
+                onClick = { onSelect(book) },
+                label = { Text(book) },
+                modifier = Modifier.testTag(LibraryTags.songbook(book)),
+            )
+        }
+    }
+}

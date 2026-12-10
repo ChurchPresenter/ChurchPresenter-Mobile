@@ -130,6 +130,8 @@ internal fun ShareSheetContent(
         }
     }
 
+    PreviewIncomingShare(busy = working) { files -> offMain { viewModel.onFilesPicked(files) } }
+
     run {
         Column(
             modifier = Modifier

@@ -181,4 +181,68 @@ class LibraryViewModelTest {
         assertEquals(2, vm.library.value.songs.size)
         assertEquals(2, vm.visibleSongs().size)
     }
+
+    // ── Songbooks ────────────────────────────────────────────────────────
+
+    private fun inBook(id: String, book: String?, number: String?, title: String = id) =
+        LocalSong(id = id, number = number.orEmpty(), title = title, bookName = book)
+
+    @Test
+    fun `songbooks are listed once each and blanks are left out`() {
+        val (vm, _) = fixture(
+            songs = listOf(
+                inBook("a", "Psalms", "1"),
+                inBook("b", "Hymns", "2"),
+                inBook("c", "Hymns", "3"),
+                inBook("d", "", "4"),
+                inBook("e", null, "5"),
+            ),
+        )
+
+        assertEquals(listOf("Hymns", "Psalms"), vm.songbooks())
+    }
+
+    @Test
+    fun `a chosen songbook shows its songs in hymn number order and no notices`() {
+        val (vm, _) = fixture(
+            songs = listOf(
+                inBook("ten", "Hymns", "10"),
+                inBook("loose", "Hymns", null),
+                inBook("two", "Hymns", "2"),
+                inBook("other", "Psalms", "1"),
+            ),
+            announcements = listOf(welcome),
+        )
+
+        vm.setSongbook("Hymns")
+
+        assertEquals(listOf("two", "ten", "loose"), vm.visibleSongs().map { it.id })
+        assertTrue(vm.visibleAnnouncements().isEmpty())
+    }
+
+    @Test
+    fun `searching stays inside the chosen songbook`() {
+        val (vm, _) = fixture(
+            songs = listOf(
+                inBook("a", "Hymns", "1", "Grace alone"),
+                inBook("b", "Psalms", "2", "Grace abounds"),
+            ),
+        )
+
+        vm.setSongbook("Hymns")
+        vm.setQuery("grace")
+
+        assertEquals(listOf("a"), vm.visibleSongs().map { it.id })
+    }
+
+    @Test
+    fun `deleting the last song of the chosen book goes back to all of them`() {
+        val (vm, _) = fixture(songs = listOf(inBook("a", "Hymns", "1"), inBook("b", "Psalms", "2")))
+        vm.setSongbook("Hymns")
+
+        vm.deleteSong("a")
+
+        assertEquals(null, vm.selectedSongbook())
+        assertEquals(listOf("b"), vm.visibleSongs().map { it.id })
+    }
 }

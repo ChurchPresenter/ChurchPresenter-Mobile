@@ -100,8 +100,15 @@ class LibraryShareViewModel(
      * preview, so a whole collection is a single confirmation rather than one per file.
      *
      * A file that cannot be read is skipped; the preview shows what did come through.
+     * A single text file goes the same way as a picked one, so a set or library
+     * file is still recognised. Files shared from another app arrive here too.
      */
     fun onFilesPicked(files: List<Pair<String, ByteArray>>) {
+        val only = files.singleOrNull()
+        if (only != null && !only.second.isZip()) {
+            onFilePicked(only.second.decodeToString(), only.first)
+            return
+        }
         val songs = files.flatMap { (fileName, bytes) ->
             val text = if (bytes.isZip()) DocxText.read(bytes) else bytes.decodeToString()
             text?.let { SongBatchParser.parse(it, fileName, ::generateUUID) }.orEmpty()

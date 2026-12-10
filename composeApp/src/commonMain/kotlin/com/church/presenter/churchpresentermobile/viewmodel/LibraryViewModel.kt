@@ -43,6 +43,11 @@ class LibraryViewModel(
     private val _filter = MutableStateFlow(LibraryFilter.ALL)
     val filter: StateFlow<LibraryFilter> = _filter.asStateFlow()
 
+    private val _songbook = MutableStateFlow<String?>(null)
+
+    /** The songbook the song list is narrowed to, or null for all of them. */
+    val songbook: StateFlow<String?> = _songbook.asStateFlow()
+
     init {
         repository.load()
     }
@@ -51,17 +56,35 @@ class LibraryViewModel(
 
     fun setFilter(value: LibraryFilter) { _filter.value = value }
 
-    /** Songs matching the current query, best match first. */
-    fun visibleSongs(): List<LocalSong> =
-        if (_filter.value == LibraryFilter.ALL || _filter.value == LibraryFilter.SONGS) {
-            LibrarySearch.songs(library.value.songs, _query.value)
+    fun setSongbook(value: String?) { _songbook.value = value }
+
+    /** Every songbook the library has songs from, for the chips to offer. */
+    fun songbooks(): List<String> =
+        library.value.songs.mapNotNull { it.bookName?.takeIf(String::isNotBlank) }.distinct().sorted()
+
+    /** The chosen songbook, unless its last song has since gone. */
+    fun selectedSongbook(): String? = _songbook.value?.takeIf { it in songbooks() }
+
+    /**
+     * Songs matching the current query, best match first. Within one songbook and
+     * with nothing typed they run in hymn-number order, as the printed book does.
+     */
+    fun visibleSongs(): List<LocalSong> {
+        if (_filter.value != LibraryFilter.ALL && _filter.value != LibraryFilter.SONGS) return emptyList()
+        val book = selectedSongbook() ?: return LibrarySearch.songs(library.value.songs, _query.value)
+        val inBook = library.value.songs.filter { it.bookName == book }
+        return if (_query.value.isBlank()) {
+            inBook.sortedWith(compareBy({ it.number.toIntOrNull() ?: Int.MAX_VALUE }, { it.displayTitle }))
         } else {
-            emptyList()
+            LibrarySearch.songs(inBook, _query.value)
         }
+    }
 
     /** Announcements matching the current query, best match first. */
     fun visibleAnnouncements(): List<LocalAnnouncement> =
-        if (_filter.value == LibraryFilter.ALL || _filter.value == LibraryFilter.ANNOUNCEMENTS) {
+        if (_filter.value == LibraryFilter.ANNOUNCEMENTS ||
+            (_filter.value == LibraryFilter.ALL && selectedSongbook() == null)
+        ) {
             LibrarySearch.announcements(library.value.announcements, _query.value)
         } else {
             emptyList()

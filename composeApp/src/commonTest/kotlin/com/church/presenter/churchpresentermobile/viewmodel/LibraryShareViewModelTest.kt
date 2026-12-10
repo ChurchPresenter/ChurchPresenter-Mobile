@@ -283,4 +283,39 @@ class LibraryShareViewModelTest {
 
         assertEquals(1, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
     }
+
+    // ── Shared from another app ──────────────────────────────────────────
+
+    @Test
+    fun `a shared set file is recognised as one`() {
+        val (vm, _) = fixture()
+        val text = CpsetSerializer.write(CpsetDocument(songs = listOf(song("s1"))))
+
+        vm.onFilesPicked(listOf("set.cpset" to text.encodeToByteArray()))
+
+        assertEquals(1, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
+    }
+
+    @Test
+    fun `several shared files are previewed together`() {
+        val (vm, _) = fixture()
+
+        vm.onFilesPicked(
+            listOf(
+                "One.txt" to "first words".encodeToByteArray(),
+                "Two.txt" to "second words".encodeToByteArray(),
+            ),
+        )
+
+        assertEquals(2, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
+    }
+
+    @Test
+    fun `a shared word file is not read as plain text`() {
+        val (vm, _) = fixture()
+
+        vm.onFilesPicked(listOf("broken.docx" to "PK".encodeToByteArray()))
+
+        assertIs<ShareUiState.Error>(vm.uiState.value)
+    }
 }
