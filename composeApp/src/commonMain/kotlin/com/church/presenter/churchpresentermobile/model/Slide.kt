@@ -48,6 +48,20 @@ enum class SlideReferenceSize(val scale: Float) {
 }
 
 /**
+ * How one slide gives way to the next. [FADE] is the default; [NONE] is the hard cut every
+ * output made before this was a setting, for a church that wants words to change at once.
+ */
+@Serializable
+enum class SlideTransition {
+    NONE,
+    FADE,
+    SLIDE,
+}
+
+/** How long the words take to change over, shared by the phone's renderer and the browser page. */
+const val SLIDE_TRANSITION_MS = 350
+
+/**
  * How much a photo backdrop is darkened so the words stay legible over it. [alpha] is the
  * black laid over the picture; [MEDIUM] is what every output used before this was a setting.
  */
@@ -137,6 +151,7 @@ enum class SlideVerticalAlign {
  * @property margin How much room is left around the words.
  * @property backdropDim How much a photo backdrop is darkened.
  * @property backdropFit Whether a photo backdrop fills the screen or is shown whole.
+ * @property transition How the words change from one slide to the next.
  * @property referenceSize How large the reference line is drawn.
  * @property autoFitText Shrink the words until the whole slide fits, rather than
  *   letting a long verse run off the bottom of the screen. On by default: a verse
@@ -170,6 +185,7 @@ data class SlideTheme(
     val referenceSize: SlideReferenceSize = SlideReferenceSize.MEDIUM,
     val backdropDim: SlideBackdropDim = SlideBackdropDim.MEDIUM,
     val backdropFit: SlideBackdropFit = SlideBackdropFit.FILL,
+    val transition: SlideTransition = SlideTransition.FADE,
     val autoFitText: Boolean = true,
     val ignoreLineBreaks: Boolean = false,
 )

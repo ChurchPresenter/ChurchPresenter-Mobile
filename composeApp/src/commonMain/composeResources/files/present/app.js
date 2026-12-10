@@ -468,6 +468,26 @@
       el.body.scrollWidth <= el.body.clientWidth;
   }
 
+  // Must match SLIDE_TRANSITION_MS in the app: one duration for every renderer.
+  var TRANSITION_MS = 350;
+  var lastTextKey = null;
+
+  // Eases the words in when they have changed, in the style the operator chose. Only the words
+  // move — the backdrop and corner furniture stay put — and a slide that differs in nothing the
+  // audience reads (a re-send, a theme tweak) does not animate at all.
+  function animateWords(slide, theme) {
+    var key = [slide.body, slide.chordBody, slide.reference, slide.footer, slide.kind].join('\u0001');
+    var changed = lastTextKey !== null && key !== lastTextKey;
+    lastTextKey = key;
+    var style = String(theme.transition || 'FADE');
+    if (!changed || style === 'NONE' || !el.content.animate) { return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    var from = { opacity: 0 };
+    var to = { opacity: 1 };
+    if (style === 'SLIDE') { from.transform = 'translateX(4vw)'; to.transform = 'none'; }
+    el.content.animate([from, to], { duration: TRANSITION_MS, easing: 'ease-out' });
+  }
+
   function applySlide(slide) {
     var theme = slide.theme || {};
 
@@ -505,6 +525,8 @@
     if (theme.accentColor) { el.reference.style.color = theme.accentColor; }
     // An app that sends no size gets the one every output used before it was a setting.
     el.reference.style.setProperty('--reference-scale', REFERENCE_SCALES[String(theme.referenceSize)] || 1);
+
+    animateWords(slide, theme);
 
     // Shrink to fit after the text and every size that affects it are set, and
     // only then: it measures the laid-out page, so anything decided afterwards

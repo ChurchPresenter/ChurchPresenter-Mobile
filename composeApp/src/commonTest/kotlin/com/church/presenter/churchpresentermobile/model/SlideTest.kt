@@ -248,4 +248,18 @@ class SlideTest {
             SlideTheme(referenceSize = SlideReferenceSize.LARGE).referenceWidthFraction(),
         )
     }
+
+    /** The browser page's `TRANSITION_MS` in `present/app.js` repeats this number. */
+    @Test
+    fun slidesFadeByDefaultAndTheDurationMatchesTheBrowserPage() {
+        assertEquals(SlideTransition.FADE, SlideTheme().transition)
+        assertEquals(350, SLIDE_TRANSITION_MS)
+    }
+
+    @Test
+    fun aThemeSavedBeforeTransitionsExistedStillLoadsWithTheDefault() {
+        val old = Json { ignoreUnknownKeys = true }.decodeFromString<SlideTheme>("""{"textColor":"#FFFFFF"}""")
+
+        assertEquals(SlideTransition.FADE, old.transition)
+    }
 }

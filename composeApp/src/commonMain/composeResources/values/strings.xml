@@ -604,6 +604,10 @@
     <string name="standalone_photo_fit">Photo placement</string>
     <string name="standalone_fit_fill">Fill screen</string>
     <string name="standalone_fit_whole">Show whole photo</string>
+    <string name="standalone_transition">Slide change</string>
+    <string name="standalone_transition_none">Cut</string>
+    <string name="standalone_transition_fade">Fade</string>
+    <string name="standalone_transition_slide">Slide</string>
     <string name="standalone_reference_size">Reference size</string>
     <string name="standalone_size_small">Small</string>
     <string name="standalone_size_medium">Medium</string>

@@ -1,9 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -39,14 +39,11 @@ import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
 import com.church.presenter.churchpresentermobile.library.Chords
-import com.church.presenter.churchpresentermobile.model.SlideTextAlign
 import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.displayBody
-import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.model.SlideKind
 import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
 import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
-import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.AUTO_FIT_FLOOR
 import com.church.presenter.churchpresentermobile.model.BODY_LINE_HEIGHT
 import com.church.presenter.churchpresentermobile.model.CORNER_WIDTH_FRACTION
@@ -89,9 +86,6 @@ fun StandaloneOutputScreen(
         val boxHeight = maxHeight
         val scaleWidth = minOf(boxWidth, boxHeight * SCREEN_ASPECT_RATIO).coerceAtLeast(1.dp)
         val density = LocalDensity.current
-        val bodySize = with(density) { (scaleWidth * slide.textSize.widthFraction).toSp() }
-        val referenceSize = with(density) { (scaleWidth * slide.theme.referenceWidthFraction()).toSp() }
-        val footerSize = with(density) { (scaleWidth * FOOTER_WIDTH_FRACTION).toSp() }
         val cornerSize = with(density) { (scaleWidth * CORNER_WIDTH_FRACTION).toSp() }
 
         // Fade rather than cut, matching the mockup's 450ms opacity transition —
@@ -124,52 +118,16 @@ fun StandaloneOutputScreen(
         val showsText = mediaUrl == null || slide.kind !in MEDIA_KINDS
 
         val textColor = parseHexColor(slide.theme.textColor, Color.White)
-        val accentColor = parseHexColor(slide.theme.accentColor, Color.White)
 
-        // Both axes come from the theme so the phone, an attached screen and a
-        // watching browser lay the words out the same way.
-        val bodyAlign = slide.theme.textAlign.toTextAlign()
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .alpha(if (showsText) contentAlpha else 0f)
-                .padding(
-                    horizontal = boxWidth * slide.theme.margin.horizontal,
-                    vertical = boxHeight * slide.theme.margin.vertical,
-                ),
-            horizontalAlignment = slide.theme.textAlign.toHorizontalAlignment(),
-        ) {
-            // The words have a zone of their own, and the reference and footer always
-            // take their place below it, even when empty: a slide of four lines and a
-            // slide of six put them in the same spot, so nothing under the words moves.
-            Column(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                horizontalAlignment = slide.theme.textAlign.toHorizontalAlignment(),
-                verticalArrangement = slide.theme.verticalAlign.toVerticalArrangement(),
-            ) {
-                SlideWords(slide, bodySize, textColor, accentColor)
-            }
-            Text(
-                text = slide.reference?.takeIf { slide.showsReference() }.orEmpty().uppercase().ifBlank { " " },
-                style = TextStyle(
-                    fontSize = referenceSize,
-                    letterSpacing = referenceSize * REFERENCE_TRACKING,
-                    fontFamily = FontFamily.SansSerif,
-                    color = accentColor.copy(alpha = REFERENCE_ALPHA),
-                    textAlign = bodyAlign,
-                ),
-                modifier = Modifier.padding(top = boxHeight * REFERENCE_GAP),
-            )
-            Text(
-                text = slide.footer.orEmpty().ifBlank { " " },
-                style = TextStyle(
-                    fontSize = footerSize,
-                    fontFamily = FontFamily.SansSerif,
-                    color = textColor.copy(alpha = FOOTER_ALPHA),
-                    textAlign = TextAlign.Center,
-                ),
-                modifier = Modifier.padding(top = boxHeight * FOOTER_GAP),
-            )
+        val textAlpha = if (showsText) contentAlpha else 0f
+        AnimatedContent(
+            targetState = slide,
+            contentKey = { it.textKey() },
+            transitionSpec = { slideTransitionSpec(targetState.theme.transition) },
+            modifier = Modifier.fillMaxSize(),
+            label = "slideText",
+        ) { shown ->
+            SlideText(shown, boxWidth, boxHeight, scaleWidth, textAlpha)
         }
 
         // Corner furniture stays visible while the slide is blanked: a black
@@ -198,6 +156,63 @@ fun StandaloneOutputScreen(
             )
         }
     }
+}
+
+/** The words, reference and footer of [slide], which fade or slide as one when the slide changes. */
+@Composable
+private fun SlideText(slide: Slide, boxWidth: Dp, boxHeight: Dp, scaleWidth: Dp, alpha: Float) {
+    val density = LocalDensity.current
+    val bodySize = with(density) { (scaleWidth * slide.textSize.widthFraction).toSp() }
+    val referenceSize = with(density) { (scaleWidth * slide.theme.referenceWidthFraction()).toSp() }
+    val footerSize = with(density) { (scaleWidth * FOOTER_WIDTH_FRACTION).toSp() }
+    val textColor = parseHexColor(slide.theme.textColor, Color.White)
+    val accentColor = parseHexColor(slide.theme.accentColor, Color.White)
+    // Both axes come from the theme so the phone, an attached screen and a
+    // watching browser lay the words out the same way.
+    val bodyAlign = slide.theme.textAlign.toTextAlign()
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .alpha(alpha)
+            .padding(
+                horizontal = boxWidth * slide.theme.margin.horizontal,
+                vertical = boxHeight * slide.theme.margin.vertical,
+            ),
+        horizontalAlignment = slide.theme.textAlign.toHorizontalAlignment(),
+    ) {
+        // The words have a zone of their own, and the reference and footer always
+        // take their place below it, even when empty: a slide of four lines and a
+        // slide of six put them in the same spot, so nothing under the words moves.
+        Column(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            horizontalAlignment = slide.theme.textAlign.toHorizontalAlignment(),
+            verticalArrangement = slide.theme.verticalAlign.toVerticalArrangement(),
+        ) {
+            SlideWords(slide, bodySize, textColor, accentColor)
+        }
+        Text(
+            text = slide.reference?.takeIf { slide.showsReference() }.orEmpty().uppercase().ifBlank { " " },
+            style = TextStyle(
+                fontSize = referenceSize,
+                letterSpacing = referenceSize * REFERENCE_TRACKING,
+                fontFamily = FontFamily.SansSerif,
+                color = accentColor.copy(alpha = REFERENCE_ALPHA),
+                textAlign = bodyAlign,
+            ),
+            modifier = Modifier.padding(top = boxHeight * REFERENCE_GAP),
+        )
+        Text(
+            text = slide.footer.orEmpty().ifBlank { " " },
+            style = TextStyle(
+                fontSize = footerSize,
+                fontFamily = FontFamily.SansSerif,
+                color = textColor.copy(alpha = FOOTER_ALPHA),
+                textAlign = TextAlign.Center,
+            ),
+            modifier = Modifier.padding(top = boxHeight * FOOTER_GAP),
+        )
+    }
+
 }
 
 /** The words, with their chords when asked for; auto-fit shrinks them to the height they are given. */
@@ -350,39 +365,6 @@ private fun OutputChordChart(
 
 /** Chords are drawn smaller than the words they sit over. */
 private const val CHORD_RATIO = 0.55f
-
-/**
- * The desktop resolves the same three names to the same three alignments.
- *
- * Absolute Left/Right rather than Start/End, and deliberately so: this is the
- * one place in the app where mirroring would be wrong. The operator picked a
- * side for the words on the hall screen, and that side is a property of the
- * slide — it must not flip because the phone driving it happens to be set to
- * Arabic. Everything that is app *chrome* uses start/end and does mirror.
- */
-private fun SlideTextAlign.toTextAlign(): TextAlign = when (this) {
-    SlideTextAlign.LEFT -> TextAlign.Left
-    SlideTextAlign.RIGHT -> TextAlign.Right
-    SlideTextAlign.CENTER -> TextAlign.Center
-}
-
-/** Absolute for the same reason [toTextAlign] is. */
-private fun SlideTextAlign.toHorizontalAlignment(): Alignment.Horizontal = when (this) {
-    SlideTextAlign.LEFT -> AbsoluteAlignment.Left
-    SlideTextAlign.RIGHT -> AbsoluteAlignment.Right
-    SlideTextAlign.CENTER -> Alignment.CenterHorizontally
-}
-
-private fun SlideVerticalAlign.toVerticalArrangement(): Arrangement.Vertical = when (this) {
-    SlideVerticalAlign.TOP -> Arrangement.Top
-    SlideVerticalAlign.BOTTOM -> Arrangement.Bottom
-    SlideVerticalAlign.MIDDLE -> Arrangement.Center
-}
-
-private fun SlideFont.toFontFamily(): FontFamily = when (this) {
-    SlideFont.SERIF -> FontFamily.Serif
-    SlideFont.SANS -> FontFamily.SansSerif
-}
 
 /**
  * Parses `#RRGGBB` / `#AARRGGBB`, falling back to [fallback] on anything else.

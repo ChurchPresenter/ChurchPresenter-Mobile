@@ -19,6 +19,7 @@ import com.church.presenter.churchpresentermobile.model.SlideTextAlign
 import com.church.presenter.churchpresentermobile.model.SlideBackdropDim
 import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
 import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
+import com.church.presenter.churchpresentermobile.model.SlideTransition
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
@@ -421,6 +422,17 @@ class LookSheetTest {
         click(LookTags.referenceSize(2))
 
         assertEquals(SlideReferenceSize.LARGE, state.theme.referenceSize)
+    }
+
+    @Test
+    fun slidesCanChangeWithACutOrASlide() = runComposeUiTest {
+        val state = showLook()
+
+        click(LookTags.Motion.transition(0))
+        assertEquals(SlideTransition.NONE, state.theme.transition)
+
+        click(LookTags.Motion.transition(2))
+        assertEquals(SlideTransition.SLIDE, state.theme.transition)
     }
 
     @Test
