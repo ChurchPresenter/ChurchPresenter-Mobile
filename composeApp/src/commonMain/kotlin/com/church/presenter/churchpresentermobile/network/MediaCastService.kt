@@ -14,6 +14,8 @@ import io.ktor.http.ContentType
 import io.ktor.http.content.OutgoingContent
 import io.ktor.http.encodeURLQueryComponent
 import io.ktor.utils.io.ByteWriteChannel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -82,19 +84,25 @@ class MediaCastService(
         val total = picked.sizeBytes
         Logger.d(TAG, "uploadMedia ▶ POST $url  name=${picked.fileName}  size=$total")
         return apiRunCatching {
-            val response = uploadClient.post(url) {
-                val key = settings.apiKey
-                if (key.isNotBlank()) header(ApiConstants.API_KEY_HEADER, key)
-                identifyDevice(settings)
-                setBody(object : OutgoingContent.WriteChannelContent() {
-                    override val contentType = ContentType.Application.OctetStream
-                    override val contentLength = total.takeIf { it > 0 }
-                    override suspend fun writeTo(channel: ByteWriteChannel) {
-                        picked.streamTo(channel) { sent ->
-                            if (total > 0) onProgress((sent.toFloat() / total).coerceIn(0f, 1f))
+            // Off the main thread: the Darwin engine runs on Dispatchers.Unconfined, so its body
+            // pump (`while (!outputStream.hasSpaceAvailable) yield()`) would otherwise busy-spin
+            // on whatever thread started the call — main, from viewModelScope — and hang the UI
+            // for the whole upload (Sentry CHURCH-PRESENTER-MOBILE-31/32).
+            val response = withContext(Dispatchers.Default) {
+                uploadClient.post(url) {
+                    val key = settings.apiKey
+                    if (key.isNotBlank()) header(ApiConstants.API_KEY_HEADER, key)
+                    identifyDevice(settings)
+                    setBody(object : OutgoingContent.WriteChannelContent() {
+                        override val contentType = ContentType.Application.OctetStream
+                        override val contentLength = total.takeIf { it > 0 }
+                        override suspend fun writeTo(channel: ByteWriteChannel) {
+                            picked.streamTo(channel) { sent ->
+                                if (total > 0) onProgress((sent.toFloat() / total).coerceIn(0f, 1f))
+                            }
                         }
-                    }
-                })
+                    })
+                }
             }
             val raw = response.bodyAsText()
             Logger.d(TAG, "uploadMedia ◀ status=${response.status}  body=${raw.take(UPLOAD_BODY_LOG_CHARS)}")
