@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
+import com.church.presenter.churchpresentermobile.model.Slide
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -106,13 +108,13 @@ internal fun TvLiveContent(state: LiveState, sourceName: String) {
     Box(modifier = Modifier.fillMaxSize().background(Color.Black).testTag(TvTags.LIVE)) {
         when (state) {
             LiveState.Connecting -> TvMessage(stringResource(Res.string.tv_connecting, sourceName))
-            is LiveState.Showing -> StandaloneOutputScreen(state.slide)
+            is LiveState.Showing -> StandaloneOutputScreen(state.slide.withoutCamera())
             is LiveState.Picture -> DesktopPicture(state.image, state.version)
             is LiveState.Lost -> {
                 // The last slide stays up: a few seconds stale beats a black room.
                 when {
                     state.lastPicture != null -> DesktopPicture(state.lastPicture, 0)
-                    state.lastSlide != null -> StandaloneOutputScreen(state.lastSlide)
+                    state.lastSlide != null -> StandaloneOutputScreen(state.lastSlide.withoutCamera())
                     else -> TvMessage(stringResource(Res.string.tv_connecting, sourceName))
                 }
                 ReconnectingBadge(sourceName, Modifier.align(Alignment.BottomEnd))
@@ -163,3 +165,7 @@ private fun ReconnectingBadge(sourceName: String, modifier: Modifier = Modifier)
             .testTag(TvTags.STATUS),
     )
 }
+
+/** The sender's camera cannot be seen from here, and this screen's own is not it. */
+internal fun Slide.withoutCamera(): Slide =
+    if (backdrop == SlideBackdrop.CAMERA) copy(backdrop = SlideBackdrop.GRADIENT) else this
