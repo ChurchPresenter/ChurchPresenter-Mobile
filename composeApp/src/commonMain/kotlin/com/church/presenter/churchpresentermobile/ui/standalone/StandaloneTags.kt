@@ -68,6 +68,10 @@ internal object StandaloneTags {
 
     // ── Notices held on this device ──────────────────────────────────────
     const val NOTICES_EMPTY = "localNotices:empty"
+    const val QUICK_TEXT = "localNotices:quick"
+    const val QUICK_TEXT_PRESENT = "localNotices:quick:present"
+    const val QUICK_TEXT_SAVE = "localNotices:quick:save"
+    const val QUICK_TEXT_CLEAR = "localNotices:quick:clear"
     const val NO_OUTPUT = "localNotices:noOutput"
 
     fun notice(id: String) = "localNotices:row:$id"
