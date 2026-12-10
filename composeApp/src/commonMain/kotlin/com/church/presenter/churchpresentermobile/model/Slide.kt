@@ -72,6 +72,9 @@ enum class SlideBackdrop {
     GRADIENT,
     IMAGE,
     BLACK,
+
+    /** A video from the device playing on a loop, muted, behind the words. [Slide.backdropUrl] is its address. */
+    VIDEO,
 }
 
 /** Typeface family for the slide body. */
@@ -199,7 +202,8 @@ const val DEFAULT_GRADIENT_BOTTOM: String = "#05060D"
  * @property body The slide text. Line breaks are significant and preserved.
  * @property reference Attribution line, e.g. `JOHN 3:16` or `AMAZING GRACE · VERSE 2`.
  * @property footer Optional secondary line, e.g. a copyright or CCLI number.
- * @property backdropUrl Image URL — only meaningful when [backdrop] is [SlideBackdrop.IMAGE].
+ * @property backdropUrl Image or video URL — only meaningful when [backdrop] is
+ *   [SlideBackdrop.IMAGE] or [SlideBackdrop.VIDEO].
  * @property mediaUrl The page or video this slide *is*, for [SlideKind.WEB] and
  *   [SlideKind.VIDEO]. Separate from [backdropUrl] because a backdrop sits
  *   behind text, while this replaces it: the renderer hands the URL to a browser

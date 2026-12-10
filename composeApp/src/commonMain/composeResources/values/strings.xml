@@ -589,6 +589,9 @@
     <string name="standalone_backdrop_gradient">Gradient</string>
     <string name="standalone_backdrop_image">Image</string>
     <string name="standalone_backdrop_black">Black</string>
+    <string name="standalone_backdrop_motion">Motion</string>
+    <string name="standalone_backdrop_no_videos">No videos on this device yet. Add some in More → Media.</string>
+    <string name="standalone_backdrop_videos_need_server">Turn on the Browser screen first — videos are served from it.</string>
     <string name="standalone_text_size">Text size</string>
     <string name="standalone_photo_dim">Photo darkening</string>
     <string name="standalone_dim_none">None</string>

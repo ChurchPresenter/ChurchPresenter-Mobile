@@ -339,7 +339,7 @@ class DisplayLookTest {
         showDisplaySettings(f.engine, f.registry)
         click(StandaloneTags.LOOK)
         awaitThat { exists(LookTags.textSize(0)) }
-        click(StandaloneTags.backdrop(2))
+        click(StandaloneTags.backdrop(3))
         awaitThat { f.engine.backdrop.value == SlideBackdrop.BLACK }
 
         click(LookTags.textSize(0))

@@ -12,7 +12,12 @@ import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
+import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
+import com.church.presenter.churchpresentermobile.network.PickedMediaFile
+import io.ktor.utils.io.writeFully
+import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.ui.standalone.normaliseHex
@@ -245,6 +250,63 @@ class StandaloneLookTest {
 
         assertEquals(emptyList(), viewModel.backdropPhotos.value)
         assertEquals(false, viewModel.canUsePhotoBackdrop.value)
+    }
+
+    // ── Motion backdrop ──────────────────────────────────────────────────────
+
+    private suspend fun videoLibraryWithOne(baseUrl: String? = "http://192.168.1.50:8080"): VideoLibrary {
+        val library = VideoLibrary(FakeVideoFiles(), InMemoryFileStorage(), newId = { "v1" }, now = { 1L })
+        library.serveFrom(baseUrl)
+        library.import(PickedMediaFile("Loop.mp4", 4L) { channel, _ -> channel.writeFully(ByteArray(4)) })
+        return library
+    }
+
+    @Test
+    fun pickingAVideoPlaysItBehindTheWords() = runVmTest {
+        val library = videoLibraryWithOne()
+        val engine = engine()
+        val viewModel = StandaloneViewModel(engine, SinkRegistry(), null, null, library)
+
+        viewModel.setVideoBackdrop(viewModel.backdropVideos.value.single())
+
+        assertEquals(SlideBackdrop.VIDEO, engine.backdrop.value)
+        assertEquals("http://192.168.1.50:8080/video/v1.mp4", engine.backdropUrl.value)
+        assertEquals(true, viewModel.canUseVideoBackdrop.value)
+    }
+
+    @Test
+    fun aVideoBackdropWaitsForTheServer() = runVmTest {
+        val library = videoLibraryWithOne(baseUrl = null)
+        val engine = engine()
+        val viewModel = StandaloneViewModel(engine, SinkRegistry(), null, null, library)
+
+        viewModel.setVideoBackdrop(viewModel.backdropVideos.value.single())
+
+        assertEquals(SlideBackdrop.GRADIENT, engine.backdrop.value)
+        assertEquals(false, viewModel.canUseVideoBackdrop.value)
+    }
+
+    @Test
+    fun goingBackToMotionRemembersTheVideo() = runVmTest {
+        val library = videoLibraryWithOne()
+        val engine = engine()
+        val viewModel = StandaloneViewModel(engine, SinkRegistry(), null, null, library)
+        viewModel.setVideoBackdrop(viewModel.backdropVideos.value.single())
+
+        viewModel.setBackdrop(SlideBackdrop.BLACK)
+        viewModel.setBackdrop(SlideBackdrop.VIDEO)
+
+        assertEquals("http://192.168.1.50:8080/video/v1.mp4", engine.backdropUrl.value)
+    }
+
+    @Test
+    fun withNoVideoLibraryMotionIsSimplyAbsent() = runVmTest {
+        val viewModel = StandaloneViewModel(engine(), SinkRegistry(), null, null, null)
+
+        assertEquals(emptyList(), viewModel.backdropVideos.value)
+        assertEquals(false, viewModel.canUseVideoBackdrop.value)
+        viewModel.setBackdrop(SlideBackdrop.VIDEO)
+        assertNull(engine().backdropUrl.value)
     }
 
     // ── Alignment ────────────────────────────────────────────────────────────

@@ -33,6 +33,8 @@ internal object StandaloneTags {
     const val BACKDROP_PHOTOS = "controller:backdrop:photos"
     const val BACKDROP_NO_PHOTOS = "controller:backdrop:noPhotos"
     const val BACKDROP_NEEDS_SERVER = "controller:backdrop:needsServer"
+    const val BACKDROP_NO_VIDEOS = "controller:backdrop:noVideos"
+    const val BACKDROP_VIDEOS = "controller:backdrop:videos"
 
     /** One section of the open deck, by its position. */
     fun section(index: Int) = "controller:section:$index"
@@ -42,6 +44,8 @@ internal object StandaloneTags {
 
     /** One photo offered as a backdrop. */
     fun backdropPhoto(id: String) = "controller:backdrop:photo:$id"
+
+    fun backdropVideo(id: String) = "controller:backdrop:video:$id"
 
     // ── Settings → Display ───────────────────────────────────────────────
     const val DISPLAY_OUTPUTS = "display:outputs"
