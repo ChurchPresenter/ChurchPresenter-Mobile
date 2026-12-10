@@ -137,6 +137,9 @@ internal object LibraryTags {
     /** One of the All / Songs / Notices filters. */
     fun filter(index: Int) = "library:filter:$index"
 
+    /** One songbook's filter chip, or the "all songbooks" one. */
+    fun songbook(name: String?) = "library:songbook:${name.orEmpty()}"
+
     /** One half of the copy sheet — songs or Bible. */
     fun syncSection(index: Int) = "sync:section:$index"
 

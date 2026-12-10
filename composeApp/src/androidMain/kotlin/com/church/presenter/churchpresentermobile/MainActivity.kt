@@ -2,6 +2,9 @@ package com.church.presenter.churchpresentermobile
 
 import android.Manifest
 import android.content.Intent
+import com.church.presenter.churchpresentermobile.model.AppMode
+import kotlin.concurrent.thread
+import android.widget.Toast
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -127,6 +130,32 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         processStoredDeepLink()
         processShortcutIntent()
+        processSharedFiles()
+    }
+
+    /**
+     * Hands anything another app shared to the Library, once. Read off the main
+     * thread: the file may come from a cloud provider.
+     */
+    private fun processSharedFiles() {
+        val shared = intent ?: return
+        if (!carriesFiles(shared.action, shared.data?.scheme)) return
+        // Reopening from Recents replays the old intent; that is not a new share.
+        if (shared.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (shared.getBooleanExtra(EXTRA_HANDLED, false)) return
+        shared.putExtra(EXTRA_HANDLED, true)
+        thread {
+            val files = readSharedFiles(shared, contentResolver)
+            if (files.isEmpty()) return@thread
+            IncomingFiles.offer(files)
+            if (AppSettings().appMode == AppMode.STANDALONE) {
+                TabNavigationHandler.navigateTo(AppTab.LIBRARY)
+            } else {
+                runOnUiThread {
+                    Toast.makeText(this, R.string.share_needs_standalone, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
     }
 
     // Deduplicate so the same URL isn't handled twice (e.g. after a config change).
@@ -168,6 +197,7 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         private const val RC_NOTIFICATION_PERMISSION = 1001
+        private const val EXTRA_HANDLED = "shared_files_handled"
     }
 }
 

@@ -118,6 +118,15 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="application/json"/>
                 <data android:mimeType="text/plain"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+            </intent-filter>
+            <!-- The same, for several hymns selected at once. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="application/json"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
             </intent-filter>
             <!-- Static app shortcuts (Songs + Bible) shown on home-screen long-press -->
             <meta-data

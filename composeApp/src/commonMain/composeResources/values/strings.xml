@@ -389,6 +389,7 @@
     <string name="media_playing_generic">media</string>
 
     <!-- More launcher -->
+    <string name="library_all_songbooks">All songbooks</string>
     <string name="more_screen_title">Use as a screen</string>
     <string name="more_screen_subtitle">Show another phone or computer on this device</string>
     <string name="more_photos_title">Photos</string>

@@ -143,6 +143,7 @@ fun LibraryScreen(
     val library by viewModel.library.collectAsState()
     val query by viewModel.query.collectAsState()
     val filter by viewModel.filter.collectAsState()
+    val songbook by viewModel.songbook.collectAsState()
 
     // Recomputed on every change to the query, the filter, or the library itself.
     val songs = viewModel.visibleSongs()
@@ -155,6 +156,8 @@ fun LibraryScreen(
     var showShare by remember { mutableStateOf(false) }
     var showClear by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+
+    IncomingShareEffect { showShare = true }
 
     if (showShare) {
         ShareSheet(
@@ -263,6 +266,14 @@ fun LibraryScreen(
                 onSelect = { viewModel.setFilter(FILTERS[it]) },
                 optionTag = { LibraryTags.filter(it) },
             )
+
+            if (filter != LibraryFilter.ANNOUNCEMENTS) {
+                SongbookChips(
+                    songbooks = viewModel.songbooks(),
+                    selected = songbook?.takeIf { it in viewModel.songbooks() },
+                    onSelect = viewModel::setSongbook,
+                )
+            }
 
             when {
                 library.isEmpty -> EmptyLibraryHint(
