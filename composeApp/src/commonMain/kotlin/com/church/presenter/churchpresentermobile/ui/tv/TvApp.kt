@@ -101,11 +101,14 @@ private sealed interface TvPage {
  * straight back to it when it starts, so a lobby TV recovers from a power cut
  * with nobody touching it.
  *
+ * @param onExit Set when a phone opened this from the app rather than a TV
+ * launching it: Back on the home page then returns to the app.
+ *
  * It can also be sent something from a phone: [TvControlServer] listens on every
  * page, so nobody has to find the remote at all.
  */
 @Composable
-fun TvApp(settings: AppSettings = remember { AppSettings() }) {
+fun TvApp(settings: AppSettings = remember { AppSettings() }, onExit: (() -> Unit)? = null) {
     var page by remember {
         mutableStateOf(
             when {
@@ -147,7 +150,10 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }) {
     // Dark always: a TV is in a room with the lights down, and white would glare.
     AppTheme(themeMode = ThemeMode.DARK) {
         when (val current = page) {
-            TvPage.Home -> TvHome(
+            TvPage.Home -> {
+                // On a phone the receiver is a visit: Back from its home leaves it.
+                if (onExit != null) AppBackHandler(onBack = onExit)
+                TvHome(
                 onLive = { page = TvPage.Pick },
                 onSignage = if (signageOffered()) ({
                     settings.tvSignageOn = true
@@ -158,7 +164,8 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }) {
                     startOnBoot = !startOnBoot
                     settings.tvStartOnBoot = startOnBoot
                 },
-            )
+                )
+            }
             TvPage.Signage -> {
                 // Back leaves signage on purpose, so a restart stays on the home screen.
                 AppBackHandler {

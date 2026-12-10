@@ -70,6 +70,8 @@ import churchpresentermobile.composeapp.generated.resources.more_qa_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_qa_title
 import churchpresentermobile.composeapp.generated.resources.more_report_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_report_title
+import churchpresentermobile.composeapp.generated.resources.more_screen_subtitle
+import churchpresentermobile.composeapp.generated.resources.more_screen_title
 import churchpresentermobile.composeapp.generated.resources.more_web_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_web_title
 import com.church.presenter.churchpresentermobile.model.AppMode
@@ -78,6 +80,8 @@ import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Cast
+import androidx.compose.runtime.staticCompositionLocalOf
 import churchpresentermobile.composeapp.generated.resources.more_calendar_subtitle
 import churchpresentermobile.composeapp.generated.resources.more_calendar_title
 import churchpresentermobile.composeapp.generated.resources.more_canvas_subtitle
@@ -135,6 +139,7 @@ fun MoreScreen(
     onBadgesShown: (Set<MoreDestination>) -> Unit = {},
     rateUrl: String? = storeReviewUrl,
     onRate: (String) -> Unit = ::openUrl,
+    onUseAsScreen: (() -> Unit)? = LocalUseAsScreen.current,
 ) {
     val available = MoreDestination.forMode(mode, tablet)
     val badgeFor = rememberNewBadges(newBadges, available, onBadgesShown)
@@ -199,8 +204,31 @@ fun MoreScreen(
             stringResource(Res.string.more_contact_subtitle),
             Icons.Outlined.MailOutline,
         ),
-    ).filter { it.destination in available } + listOfNotNull(rateEntry(rateUrl, onRate))
+    ).filter { it.destination in available } + listOfNotNull(screenEntry(onUseAsScreen), rateEntry(rateUrl, onRate))
     MoreGrid(entries = entries, selected = selected, onSelect = onSelect, modifier = modifier)
+}
+
+/**
+ * "Use this phone as a screen": hands the whole device over to the receiver that
+ * shows another phone's or a computer's output. Absent where the platform has none.
+ */
+/**
+ * Set by the platform host that has a receiver to offer, so the app's own
+ * signature need not carry a platform feature. Null: no tile.
+ */
+val LocalUseAsScreen = staticCompositionLocalOf<(() -> Unit)?> { null }
+
+@Composable
+private fun screenEntry(onOpen: (() -> Unit)?): MoreEntry? {
+    if (onOpen == null) return null
+    return MoreEntry(
+        destination = null,
+        title = stringResource(Res.string.more_screen_title),
+        subtitle = stringResource(Res.string.more_screen_subtitle),
+        icon = Icons.Outlined.Cast,
+        action = onOpen,
+        tag = UiTags.MORE_SCREEN,
+    )
 }
 
 /**

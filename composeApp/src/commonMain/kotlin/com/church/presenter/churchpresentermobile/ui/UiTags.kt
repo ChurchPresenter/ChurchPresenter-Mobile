@@ -239,6 +239,7 @@ internal object UiTags {
     fun dictAppearsVerse(reference: String) = "dict:appears:$reference"
 
     // ── The pictures grid ────────────────────────────────────────────────
+    const val MORE_SCREEN = "more:screen"
     const val PICTURES_ERROR = "pictures:error"
     const val PICTURES_RETRY = "pictures:retry"
     const val PICTURES_EMPTY = "pictures:empty"
