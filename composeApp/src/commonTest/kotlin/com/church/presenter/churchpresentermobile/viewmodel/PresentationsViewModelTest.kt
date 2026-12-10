@@ -564,7 +564,9 @@ class PresentationsViewModelTest {
             vm.uploadPresentationFile(file())
             vm.pendingScrollToId.first { it != null }
 
-            assertFalse(vm.isUploading.value)
+            // Awaited, not read: the deck is selected just before the spinner is lowered, and
+            // the upload resumes from another thread, so reading it here raced the last line.
+            vm.isUploading.first { !it }
         } finally {
             tearDown(vm)
         }
