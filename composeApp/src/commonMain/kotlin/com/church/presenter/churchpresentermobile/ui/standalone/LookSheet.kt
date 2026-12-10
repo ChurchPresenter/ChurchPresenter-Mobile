@@ -53,6 +53,10 @@ import churchpresentermobile.composeapp.generated.resources.standalone_size_larg
 import churchpresentermobile.composeapp.generated.resources.standalone_size_medium
 import churchpresentermobile.composeapp.generated.resources.standalone_size_small
 import churchpresentermobile.composeapp.generated.resources.standalone_reference_size
+import churchpresentermobile.composeapp.generated.resources.standalone_transition
+import churchpresentermobile.composeapp.generated.resources.standalone_transition_fade
+import churchpresentermobile.composeapp.generated.resources.standalone_transition_none
+import churchpresentermobile.composeapp.generated.resources.standalone_transition_slide
 import churchpresentermobile.composeapp.generated.resources.standalone_photo_dim
 import churchpresentermobile.composeapp.generated.resources.standalone_dim_none
 import churchpresentermobile.composeapp.generated.resources.standalone_dim_light
@@ -85,6 +89,7 @@ import com.church.presenter.churchpresentermobile.model.SlideBackdropDim
 import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
 import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
+import com.church.presenter.churchpresentermobile.model.SlideTransition
 import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
@@ -172,6 +177,7 @@ internal fun LookSheetContent(
         )
         backdropControls()
         LookPhoto(theme, onThemeChange)
+        LookTransition(theme, onThemeChange)
         LookColours(theme, onThemeChange)
         LookLayout(theme, onThemeChange, textSize, onTextSizeChange)
         LookExtras(theme, onThemeChange, showChords, onShowChordsChange)
@@ -191,6 +197,22 @@ internal fun LookSheetContent(
 }
 
 /** How a photo backdrop is darkened and placed. Harmless with no photo chosen. */
+/** How the words change from one slide to the next. */
+@Composable
+private fun LookTransition(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
+    OverlineRow(stringResource(Res.string.standalone_transition))
+    SegmentedControl(
+        options = listOf(
+            stringResource(Res.string.standalone_transition_none),
+            stringResource(Res.string.standalone_transition_fade),
+            stringResource(Res.string.standalone_transition_slide),
+        ),
+        selectedIndex = TRANSITIONS.indexOf(theme.transition).coerceAtLeast(0),
+        onSelect = { index -> onThemeChange { it.copy(transition = TRANSITIONS[index]) } },
+        optionTag = { LookTags.Motion.transition(it) },
+    )
+}
+
 @Composable
 private fun LookPhoto(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
     OverlineRow(stringResource(Res.string.standalone_photo_dim))
@@ -500,6 +522,9 @@ private val BACKDROP_DIMS = listOf(
 )
 private val BACKDROP_FITS = listOf(SlideBackdropFit.FILL, SlideBackdropFit.FIT)
 
+/** Option order for the transition control — must match its labels. */
+private val TRANSITIONS = listOf(SlideTransition.NONE, SlideTransition.FADE, SlideTransition.SLIDE)
+
 /** Option order for the reference-size control — must match its labels. */
 private val REFERENCE_SIZES =
     listOf(SlideReferenceSize.SMALL, SlideReferenceSize.MEDIUM, SlideReferenceSize.LARGE)
@@ -551,6 +576,11 @@ internal object LookTags {
     fun margin(index: Int) = "look:margin:$index"
 
     fun verticalAlign(index: Int) = "look:valign:$index"
+
+    /** The slide-change control. */
+    object Motion {
+        fun transition(index: Int) = "look:transition:$index"
+    }
 
     /** The photo backdrop's two controls. */
     object Photo {
