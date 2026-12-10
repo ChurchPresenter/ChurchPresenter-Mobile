@@ -89,6 +89,10 @@ internal object StandaloneTags {
     const val PHOTOS_EMPTY = "localPhotos:empty"
     const val PHOTOS_PICK = "localPhotos:pick"
     const val PHOTOS_CLEAR = "localPhotos:clear"
+    const val SLIDESHOW_PLAY = "slideshow:play"
+    const val SLIDESHOW_STOP = "slideshow:stop"
+    const val SLIDESHOW_SHUFFLE = "slideshow:shuffle"
+    fun slideshowSeconds(seconds: Int) = "slideshow:seconds:$seconds"
     const val PHOTOS_NO_SERVER = "localPhotos:noServer"
 
     /** One picked photo, by its id. */

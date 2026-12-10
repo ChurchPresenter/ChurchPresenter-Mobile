@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.model
 
+import com.church.presenter.churchpresentermobile.present.DEFAULT_SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.tv.TvSource
 import kotlinx.serialization.json.Json
 import com.church.presenter.churchpresentermobile.deviceName
@@ -32,6 +33,8 @@ private const val KEY_LIVE_BAR_COLLAPSED = "live_bar_collapsed"
 private const val KEY_TV_LAST_SOURCE = "tv_last_source"
 private const val KEY_TV_SIGNAGE_ON = "tv_signage_on"
 private const val KEY_TV_START_ON_BOOT = "tv_start_on_boot"
+private const val KEY_SLIDESHOW_SECONDS = "slideshow_seconds"
+private const val KEY_SLIDESHOW_SHUFFLE = "slideshow_shuffle"
 private const val KEY_STANDALONE_PORT  = "standalone_port"
 private const val KEY_LIBRARY_SYNC      = "library_sync_state"
 private const val KEY_SLIDE_THEME       = "slide_theme"
@@ -323,6 +326,16 @@ class AppSettings(
         set(value) { storage.putInt(KEY_TV_SIGNAGE_ON, if (value) 1 else 0) }
 
     /** On a TV: open by itself when the TV starts. Off until someone asks for it. */
+    /** How long the photo slideshow holds each picture. */
+    var slideshowSeconds: Int
+        get() = storage.getInt(KEY_SLIDESHOW_SECONDS, DEFAULT_SLIDESHOW_SECONDS)
+        set(value) { storage.putInt(KEY_SLIDESHOW_SECONDS, value) }
+
+    /** Whether the photo slideshow runs in a random order. */
+    var slideshowShuffle: Boolean
+        get() = storage.getInt(KEY_SLIDESHOW_SHUFFLE, 0) == 1
+        set(value) { storage.putInt(KEY_SLIDESHOW_SHUFFLE, if (value) 1 else 0) }
+
     var tvStartOnBoot: Boolean
         get() = storage.getInt(KEY_TV_START_ON_BOOT, 0) == 1
         set(value) { storage.putInt(KEY_TV_START_ON_BOOT, if (value) 1 else 0) }
