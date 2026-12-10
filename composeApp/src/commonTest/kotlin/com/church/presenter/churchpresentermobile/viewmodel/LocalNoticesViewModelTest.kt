@@ -225,4 +225,61 @@ class LocalNoticesViewModelTest {
             tearDown(f.viewModel)
         }
     }
+
+    // ── Typed text ───────────────────────────────────────────────────────
+
+    @Test
+    fun `typed text goes on the screen at once and is not kept`() = runVmTest {
+        val f = Fixture()
+        try {
+            f.viewModel.presentNow("  Pastor John  ")
+
+            assertEquals(QUICK_TEXT_ID, f.viewModel.liveId.value)
+            assertEquals("Pastor John", f.engine.deck.value.slides.first().body)
+            assertTrue(f.repository.announcements.isEmpty())
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    @Test
+    fun `blank text cannot put anything on the screen`() = runVmTest {
+        val f = Fixture()
+        try {
+            f.viewModel.presentNow("   ")
+
+            assertNull(f.viewModel.liveId.value)
+            assertTrue(f.sink.rendered.isEmpty())
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    @Test
+    fun `with no presenter typed text goes nowhere`() = runVmTest {
+        val f = Fixture(withPresenter = false)
+        try {
+            f.viewModel.presentNow("hello")
+
+            assertNull(f.viewModel.liveId.value)
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    @Test
+    fun `saving typed text keeps it as a notice titled by its first line`() = runVmTest {
+        val f = Fixture()
+        try {
+            f.viewModel.saveForLater("Welcome everyone\nService at ten")
+            f.viewModel.saveForLater("   ")
+            advanceUntilIdle()
+
+            val saved = f.viewModel.notices.value.single()
+            assertEquals("Welcome everyone", saved.title)
+            assertEquals("Welcome everyone\nService at ten", saved.body)
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
 }

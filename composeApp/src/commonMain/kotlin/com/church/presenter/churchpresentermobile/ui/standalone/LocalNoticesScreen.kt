@@ -22,6 +22,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -35,12 +38,17 @@ import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.action_clear_display
 import churchpresentermobile.composeapp.generated.resources.action_go_live
 import churchpresentermobile.composeapp.generated.resources.notices_empty
+import churchpresentermobile.composeapp.generated.resources.quick_text_label
+import churchpresentermobile.composeapp.generated.resources.quick_text_present
+import churchpresentermobile.composeapp.generated.resources.quick_text_save
 import churchpresentermobile.composeapp.generated.resources.standalone_no_output
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
+import com.church.presenter.churchpresentermobile.ui.library.EditorField
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.QUICK_TEXT_ID
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -81,6 +89,13 @@ fun LocalNoticesScreen(
             )
         }
 
+        QuickText(
+            onPresent = vm::presentNow,
+            onSave = vm::saveForLater,
+            onClear = vm::clear,
+            isLive = liveId == QUICK_TEXT_ID,
+        )
+
         if (notices.isEmpty()) {
             Text(
                 text = stringResource(Res.string.notices_empty),
@@ -108,6 +123,54 @@ fun LocalNoticesScreen(
                     clearModifier = Modifier.testTag(StandaloneTags.noticeClear(notice.id)),
                 )
             }
+        }
+    }
+}
+
+/**
+ * A box to type anything and put it on the screen: a name, a sermon topic, a Bible reference.
+ * Its look is the one set in Settings → Display, like every other slide.
+ */
+@Composable
+private fun QuickText(
+    onPresent: (String) -> Unit,
+    onSave: (String) -> Unit,
+    onClear: () -> Unit,
+    isLive: Boolean,
+) {
+    var text by rememberSaveable { mutableStateOf("") }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        EditorField(
+            label = stringResource(Res.string.quick_text_label),
+            value = text,
+            onValueChange = { text = it },
+            minLines = 2,
+            modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlineActionButton(
+                label = stringResource(Res.string.quick_text_present),
+                icon = Icons.Filled.Wifi,
+                onClick = { onPresent(text) },
+                modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_PRESENT).weight(1f),
+            )
+            OutlineActionButton(
+                label = stringResource(Res.string.quick_text_save),
+                icon = Icons.Filled.Campaign,
+                onClick = { onSave(text) },
+                modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_SAVE).weight(1f),
+            )
+        }
+        if (isLive) {
+            OutlineActionButton(
+                label = stringResource(Res.string.action_clear_display),
+                icon = Icons.Outlined.Delete,
+                onClick = onClear,
+                modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_CLEAR).fillMaxWidth(),
+            )
         }
     }
 }

@@ -6,6 +6,7 @@ import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.type
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -415,5 +416,31 @@ class LocalNoticesScreenTest {
         showLocalNotices(repository, f.engine)
 
         assertEquals(listOf("n1", "n2"), repository.announcements.map { it.id })
+    }
+
+    // ── Typed text ───────────────────────────────────────────────────────
+
+    @Test
+    fun typedTextCanBePresentedWithoutAnyNoticeSaved() = runComposeUiTest {
+        val f = StandaloneFixture()
+        showLocalNotices(libraryWith(), f.engine)
+
+        type(StandaloneTags.QUICK_TEXT, "Sermon: Grace")
+        click(StandaloneTags.QUICK_TEXT_PRESENT)
+
+        awaitThat { f.engine.deck.value.slides.firstOrNull()?.body == "Sermon: Grace" }
+        awaitThat { exists(StandaloneTags.QUICK_TEXT_CLEAR) }
+    }
+
+    @Test
+    fun typedTextCanBeSavedAsANotice() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val library = libraryWith()
+        showLocalNotices(library, f.engine)
+
+        type(StandaloneTags.QUICK_TEXT, "Offering")
+        click(StandaloneTags.QUICK_TEXT_SAVE)
+
+        awaitThat { library.announcements.singleOrNull()?.body == "Offering" }
     }
 }

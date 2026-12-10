@@ -421,6 +421,9 @@
     <string name="sync_action_selected">Copy %1$d songbooks</string>
     <string name="sync_action_selected_one">Copy 1 songbook</string>
     <string name="sync_done_close">Done</string>
+    <string name="quick_text_label">Type anything to show</string>
+    <string name="quick_text_present">Present</string>
+    <string name="quick_text_save">Save for later</string>
     <string name="notices_empty">No announcements yet. Write one in the Library tab.</string>
     <string name="more_web_title">Web</string>
     <string name="more_web_subtitle">Project a web page on screen</string>

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.church.presenter.churchpresentermobile.generateUUID
 import androidx.lifecycle.viewModelScope
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
@@ -15,6 +16,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 private const val TAG = "LocalNoticesViewModel"
+
+/** Identifies typed-in text on the screen, which is no notice's id. */
+internal const val QUICK_TEXT_ID = "quick-text"
+
+private const val MAX_TITLE = 60
 
 /**
  * The notices kept on this device, and the press that puts one on the screen.
@@ -60,6 +66,32 @@ class LocalNoticesViewModel(
         )
         _liveId.value = announcement.id
         Logger.d(TAG, "project — notice ${announcement.id} is live")
+    }
+
+    /**
+     * Puts [text] on the screen at once, without keeping it. For what is needed this minute — a
+     * name, a topic, a Bible reference — typed into the box and shown.
+     *
+     * Does nothing for blank text, so an empty press cannot blank the hall.
+     */
+    fun presentNow(text: String) {
+        val presenter = presenter ?: return
+        if (text.isBlank()) return
+        presenter.setDeck(SlideDeckBuilder.fromAnnouncement(text = text.trim(), title = null, id = QUICK_TEXT_ID))
+        _liveId.value = QUICK_TEXT_ID
+        Logger.d(TAG, "presentNow — typed text is live")
+    }
+
+    /**
+     * Keeps [text] as a notice, so a line used every week is one tap rather than retyped.
+     * The first line becomes its title.
+     */
+    fun saveForLater(text: String) {
+        val body = text.trim()
+        if (body.isEmpty()) return
+        repository.upsertAnnouncement(
+            LocalAnnouncement(id = generateUUID(), title = body.lineSequence().first().take(MAX_TITLE), body = body),
+        )
     }
 
     /** Takes the notice off the screen. */
