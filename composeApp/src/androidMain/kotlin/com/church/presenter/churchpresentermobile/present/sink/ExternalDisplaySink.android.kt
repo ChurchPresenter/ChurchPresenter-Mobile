@@ -210,7 +210,7 @@ internal class SlidePresentation(
                 // Cast receiver can hold the last frame back until another one
                 // follows — the TV ran a verse behind. Redraw after every change.
                 LaunchedEffect(envelope) { nudger.start() }
-                StandaloneOutputScreen(envelope.slide ?: Slide.BLANK)
+                StandaloneOutputScreen(envelope.slide ?: Slide.BLANK, liveCamera = true)
             }
         }
         content = view

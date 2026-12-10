@@ -34,6 +34,7 @@ import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.standalone_advanced
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_black
+import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_camera
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_motion
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_no_videos
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_videos_need_server
@@ -46,6 +47,7 @@ import churchpresentermobile.composeapp.generated.resources.standalone_themes
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
+import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
@@ -114,6 +116,8 @@ fun DisplaySettingsPage(
             onDismiss = { showLook = false },
             backdropControls = {
                 BackdropControls(
+                    theme = theme,
+                    onThemeChange = viewModel::updateTheme,
                     backdrop = backdrop,
                     backdropPhotos = backdropPhotos,
                     backdropUrl = backdropUrl,
@@ -174,6 +178,8 @@ internal fun phoneSource(sinks: List<SinkStatus>, name: String): TvSource? =
 /** What goes behind the words. */
 @Composable
 private fun ColumnScope.BackdropControls(
+    theme: SlideTheme,
+    onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit,
     backdrop: SlideBackdrop,
     backdropPhotos: List<StoredPhoto>,
     backdropUrl: String?,
@@ -185,16 +191,18 @@ private fun ColumnScope.BackdropControls(
     onBackdropChange: (SlideBackdrop) -> Unit,
     onPickImage: (StoredPhoto) -> Unit,
 ) {
+    val chooseCamera = rememberCameraAccess { onBackdropChange(SlideBackdrop.CAMERA) }
     OverlineRow(stringResource(Res.string.standalone_backdrop))
     SegmentedControl(
-        options = listOf(
+        options = listOfNotNull(
             stringResource(Res.string.standalone_backdrop_gradient),
             stringResource(Res.string.standalone_backdrop_image),
             stringResource(Res.string.standalone_backdrop_motion),
             stringResource(Res.string.standalone_backdrop_black),
+            stringResource(Res.string.standalone_backdrop_camera).takeIf { cameraFeedSupported },
         ),
         selectedIndex = BACKDROPS.indexOf(backdrop).coerceAtLeast(0),
-        onSelect = { onBackdropChange(BACKDROPS[it]) },
+        onSelect = { if (BACKDROPS[it] == SlideBackdrop.CAMERA) chooseCamera() else onBackdropChange(BACKDROPS[it]) },
         optionTag = { StandaloneTags.backdrop(it) },
     )
 
@@ -211,6 +219,7 @@ private fun ColumnScope.BackdropControls(
             onPick = onPickImage,
         )
     }
+    if (backdrop == SlideBackdrop.CAMERA) CameraSwitches(theme, onThemeChange)
     if (backdrop == SlideBackdrop.VIDEO) {
         BackdropVideoStrip(
             videos = backdropVideos,
@@ -350,4 +359,10 @@ private fun BackdropPhotoStrip(
 }
 
 /** Declaration order must match the segmented-control label order in [BackdropControls]. */
-private val BACKDROPS = listOf(SlideBackdrop.GRADIENT, SlideBackdrop.IMAGE, SlideBackdrop.VIDEO, SlideBackdrop.BLACK)
+private val BACKDROPS = listOf(
+    SlideBackdrop.GRADIENT,
+    SlideBackdrop.IMAGE,
+    SlideBackdrop.VIDEO,
+    SlideBackdrop.BLACK,
+    SlideBackdrop.CAMERA,
+)

@@ -61,6 +61,7 @@ import churchpresentermobile.composeapp.generated.resources.standalone_prev
 import churchpresentermobile.composeapp.generated.resources.standalone_slide_position
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
@@ -300,6 +301,10 @@ internal fun LiveViewContent(viewModel: StandaloneViewModel, onCleared: () -> Un
             verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
         ) {
             SlidePreview(slide, deck.slides.size, index, Modifier.testTag(StandaloneTags.PREVIEW))
+            if (slide.backdrop == SlideBackdrop.CAMERA) {
+                CameraSwitches(slide.theme, viewModel::updateTheme)
+                CameraFullScreenButton(slide)
+            }
             TransportRow(
                 canStepBack = index > 0,
                 canStepForward = index < deck.slides.lastIndex,

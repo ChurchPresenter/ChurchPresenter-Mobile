@@ -89,6 +89,12 @@ enum class SlideBackdrop {
 
     /** A video from the device playing on a loop, muted, behind the words. [Slide.backdropUrl] is its address. */
     VIDEO,
+
+    /**
+     * This phone's camera, live behind the words. Only the phone's own outputs can draw it; the
+     * browser page and the TV receiver show the gradient instead.
+     */
+    CAMERA,
 }
 
 /** Typeface family for the slide body. */
@@ -159,6 +165,10 @@ enum class SlideVerticalAlign {
  * @property ignoreLineBreaks Treat the line breaks in a verse as spaces and let
  *   the words wrap to the screen instead. A hymnbook's lines are set for a narrow
  *   page and are often far too long for a projector.
+ * @property cameraSongs Whether song words are drawn over the camera feed.
+ * @property cameraBible Whether Bible verses are drawn over the camera feed.
+ * @property cameraLowerThird Whether words over the camera sit in a band at the bottom
+ *   rather than covering the picture.
  * @property textAlign Where the words sit across the screen.
  * @property verticalAlign Where the words sit down the screen.
  *
@@ -188,6 +198,9 @@ data class SlideTheme(
     val transition: SlideTransition = SlideTransition.FADE,
     val autoFitText: Boolean = true,
     val ignoreLineBreaks: Boolean = false,
+    val cameraSongs: Boolean = true,
+    val cameraBible: Boolean = true,
+    val cameraLowerThird: Boolean = true,
 )
 
 /**

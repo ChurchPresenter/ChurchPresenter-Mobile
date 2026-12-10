@@ -11,6 +11,11 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 internal object StandaloneTags {
 
     // ── The live bar, and the chip it folds into ─────────────────────────
+    const val CAMERA_SONGS = "camera:songs"
+    const val CAMERA_BIBLE = "camera:bible"
+    const val CAMERA_LOWER_THIRD = "camera:lowerThird"
+    const val CAMERA_FULL_SCREEN = "camera:fullScreen"
+
     const val LIVE_BAR = "liveBar"
     const val LIVE_BAR_PREVIEW = "liveBar:preview"
     const val LIVE_BAR_PREV = "liveBar:prev"

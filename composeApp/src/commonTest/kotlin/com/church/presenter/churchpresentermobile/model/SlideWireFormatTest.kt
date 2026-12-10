@@ -91,7 +91,8 @@ class SlideWireFormatTest {
     /** app.js switches on 'BLACK', 'IMAGE' and 'VIDEO', defaulting everything else to the gradient. */
     @Test
     fun `every backdrop is handled by the page`() {
-        val handled = setOf("BLACK", "IMAGE", "VIDEO", "GRADIENT")
+        // CAMERA is deliberately the gradient there: the page cannot see the phone's camera.
+        val handled = setOf("BLACK", "IMAGE", "VIDEO", "GRADIENT", "CAMERA")
         SlideBackdrop.entries.forEach { backdrop ->
             assertTrue(backdrop.name in handled, "app.js has no branch for $backdrop")
         }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
@@ -73,6 +74,7 @@ import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
  *   thumbnail, the live view. A video there would be another decoder running the
  *   same clip, and with the sound on the hall screen, a second copy of it coming
  *   out of the phone; a preview shows that a video is up instead.
+ * @param liveCamera True only for a real output, which may take the camera for a CAMERA backdrop.
  */
 @Composable
 fun StandaloneOutputScreen(
@@ -80,6 +82,7 @@ fun StandaloneOutputScreen(
     modifier: Modifier = Modifier,
     showClock: Boolean = true,
     playsVideo: Boolean = true,
+    liveCamera: Boolean = false,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val boxWidth = maxWidth
@@ -96,7 +99,7 @@ fun StandaloneOutputScreen(
             label = "slideAlpha",
         )
 
-        Backdrop(slide)
+        Backdrop(slide, liveCamera)
 
         // A page or a video *is* the slide, so it replaces the text layer rather
         // than sitting behind it — and stands down while blanked, like everything
@@ -115,7 +118,7 @@ fun StandaloneOutputScreen(
                 else -> Unit
             }
         }
-        val showsText = mediaUrl == null || slide.kind !in MEDIA_KINDS
+        val showsText = (mediaUrl == null || slide.kind !in MEDIA_KINDS) && !slide.hiddenOnCamera()
 
         val textColor = parseHexColor(slide.theme.textColor, Color.White)
 
@@ -124,10 +127,15 @@ fun StandaloneOutputScreen(
             targetState = slide,
             contentKey = { it.textKey() },
             transitionSpec = { slideTransitionSpec(targetState.theme.transition) },
-            modifier = Modifier.fillMaxSize(),
+            modifier = if (slide.inLowerThird()) {
+                Modifier.fillMaxWidth().height(boxHeight * LOWER_THIRD).align(Alignment.BottomCenter)
+            } else {
+                Modifier.fillMaxSize()
+            },
             label = "slideText",
         ) { shown ->
-            SlideText(shown, boxWidth, boxHeight, scaleWidth, textAlpha)
+            val textHeight = if (shown.inLowerThird()) boxHeight * LOWER_THIRD else boxHeight
+            SlideText(shown.forLowerThird(), boxWidth, textHeight, scaleWidth, textAlpha)
         }
 
         // Corner furniture stays visible while the slide is blanked: a black
@@ -263,7 +271,7 @@ private fun ColumnScope.SlideWords(slide: Slide, bodySize: TextUnit, textColor: 
 
 /** The layer behind the text: a gradient wash, a photo, or plain black. */
 @Composable
-private fun Backdrop(slide: Slide) {
+private fun Backdrop(slide: Slide, liveCamera: Boolean) {
     // A video sits on black, never on the church's backdrop: letterboxing reads as
     // part of the picture, and Blank on a video must cut to black rather than reveal
     // the lyric gradient behind it.
@@ -281,6 +289,8 @@ private fun Backdrop(slide: Slide) {
                 )
             )
         )
+
+        SlideBackdrop.CAMERA -> CameraBackdrop(slide, liveCamera)
 
         SlideBackdrop.VIDEO -> {
             Box(Modifier.fillMaxSize().background(Color.Black))
