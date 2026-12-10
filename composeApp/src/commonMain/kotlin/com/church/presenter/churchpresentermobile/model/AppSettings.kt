@@ -35,6 +35,8 @@ private const val KEY_TV_SIGNAGE_ON = "tv_signage_on"
 private const val KEY_TV_START_ON_BOOT = "tv_start_on_boot"
 private const val KEY_SLIDESHOW_SECONDS = "slideshow_seconds"
 private const val KEY_SLIDESHOW_SHUFFLE = "slideshow_shuffle"
+private const val KEY_MUSIC_VOLUME = "music_volume"
+private const val FULL_VOLUME = 100
 private const val KEY_STANDALONE_PORT  = "standalone_port"
 private const val KEY_LIBRARY_SYNC      = "library_sync_state"
 private const val KEY_SLIDE_THEME       = "slide_theme"
@@ -335,6 +337,11 @@ class AppSettings(
     var slideshowShuffle: Boolean
         get() = storage.getInt(KEY_SLIDESHOW_SHUFFLE, 0) == 1
         set(value) { storage.putInt(KEY_SLIDESHOW_SHUFFLE, if (value) 1 else 0) }
+
+    /** The slideshow music's volume, 0 to 100. */
+    var musicVolume: Int
+        get() = storage.getInt(KEY_MUSIC_VOLUME, FULL_VOLUME)
+        set(value) { storage.putInt(KEY_MUSIC_VOLUME, value) }
 
     var tvStartOnBoot: Boolean
         get() = storage.getInt(KEY_TV_START_ON_BOOT, 0) == 1

@@ -136,6 +136,8 @@ fun LocalPhotosScreen(
             )
         }
 
+        MusicSection(presenter)
+
         if (photos.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
