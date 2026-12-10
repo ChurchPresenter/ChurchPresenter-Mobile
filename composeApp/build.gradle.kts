@@ -930,6 +930,8 @@ kotlin {
             implementation(libs.ktor.client.okhttp)
             implementation(libs.cryptography.provider.jdk)
             implementation(libs.androidx.core.splashscreen)
+            // Animates a GIF backdrop; without it Coil draws only the first frame.
+            implementation(libs.coil.gif)
             // Firebase — BOM version is enforced via the top-level dependencies block
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.messaging)

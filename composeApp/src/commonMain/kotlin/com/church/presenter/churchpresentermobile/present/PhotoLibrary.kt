@@ -91,7 +91,7 @@ class PhotoLibrary(
         // memory for the life of the session and sent to every screen watching,
         // so a camera-sized original would be paid for twice over. A phone photo
         // is several times larger than any output this app drives can show.
-        keep(fileName, bytes, downscale(bytes))
+        keep(fileName, bytes, shrink(bytes))
 
     /**
      * [add], with the shrinking run on [worker] instead of the caller's thread.
@@ -102,7 +102,13 @@ class PhotoLibrary(
      * thread, so the list only ever changes there.
      */
     suspend fun add(fileName: String, bytes: ByteArray, worker: CoroutineContext): StoredPhoto =
-        keep(fileName, bytes, withContext(worker) { downscale(bytes) })
+        keep(fileName, bytes, withContext(worker) { shrink(bytes) })
+
+    /**
+     * [downscale], except for a GIF: re-encoding keeps only the first frame, which would turn an
+     * animated background into a still. A GIF is kept as it came — it is small by nature.
+     */
+    private fun shrink(bytes: ByteArray): ByteArray = if (isGif(bytes)) bytes else downscale(bytes)
 
     private fun keep(fileName: String, bytes: ByteArray, stored: ByteArray): StoredPhoto {
         val photo = StoredPhoto(id = newId(), fileName = fileName)
@@ -140,7 +146,11 @@ class PhotoLibrary(
     /** This library as something the server can serve from. */
     val source: PhotoSource = PhotoSource { id ->
         bytes(id)?.let { bytes ->
-            ServedPhoto(bytes, contentTypeFor(_photos.value.firstOrNull { it.id == id }?.fileName ?: ""))
+            // The bytes name the format better than the file does: a picker can hand over a GIF
+            // under no extension at all, and a browser will not animate one served as a JPEG.
+            val type = if (isGif(bytes)) "image/gif"
+            else contentTypeFor(_photos.value.firstOrNull { it.id == id }?.fileName ?: "")
+            ServedPhoto(bytes, type)
         }
     }
 
@@ -153,3 +163,9 @@ class PhotoLibrary(
         else -> "image/jpeg"
     }
 }
+
+/** True when [bytes] open with a GIF header (`GIF87a` or `GIF89a`). */
+internal fun isGif(bytes: ByteArray): Boolean =
+    bytes.size > GIF_MAGIC.size && GIF_MAGIC.indices.all { bytes[it] == GIF_MAGIC[it] }
+
+private val GIF_MAGIC = "GIF8".encodeToByteArray()

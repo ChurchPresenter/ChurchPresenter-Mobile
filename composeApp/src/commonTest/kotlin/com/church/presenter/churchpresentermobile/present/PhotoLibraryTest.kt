@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.present
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -253,5 +254,41 @@ class PhotoLibraryTest {
 
         assertNull(library.source.photo(a.id))
         assertNull(library.source.photo(b.id))
+    }
+
+    // ── Animated GIFs ────────────────────────────────────────────────────
+
+    private val gif = "GIF89a".encodeToByteArray() + byteArrayOf(1, 2, 3)
+
+    @Test
+    fun aGifIsKeptWholeSoItKeepsMovingNotShrunkToItsFirstFrame() {
+        val library = PhotoLibrary(newId = { "g1" }, downscale = { byteArrayOf(9) })
+
+        val photo = library.add("loop.gif", gif)
+
+        assertTrue(library.bytes(photo.id)!!.contentEquals(gif))
+    }
+
+    @Test
+    fun aStillIsStillShrunk() {
+        val library = PhotoLibrary(newId = { "p1" }, downscale = { byteArrayOf(9) })
+
+        val photo = library.add("a.jpg", byteArrayOf(1, 2, 3, 4, 5, 6, 7))
+
+        assertTrue(library.bytes(photo.id)!!.contentEquals(byteArrayOf(9)))
+    }
+
+    @Test
+    fun aGifIsServedAsOneEvenWithNoExtension() {
+        val library = PhotoLibrary(newId = { "g1" }, downscale = { byteArrayOf(9) })
+        val photo = library.add("download", gif)
+
+        assertEquals("image/gif", library.source.photo(photo.id)!!.contentType)
+    }
+
+    @Test
+    fun anotherFormatIsNotMistakenForAGif() {
+        assertFalse(isGif(byteArrayOf(1, 2, 3)))
+        assertFalse(isGif("GIF8".encodeToByteArray()))
     }
 }
