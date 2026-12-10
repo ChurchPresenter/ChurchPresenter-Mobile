@@ -42,6 +42,17 @@ html, body {
 
 .bd-black { background: #000; }
 
+/* A looping video behind the words: between the wash and the scrim, never over the text. */
+#bgvideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#bgvideo.fit-whole { object-fit: contain; }
+
 /* Photographic backdrops almost never carry legible white text unaided. */
 #scrim {
   position: fixed;

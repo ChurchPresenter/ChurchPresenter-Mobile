@@ -62,6 +62,7 @@ import churchpresentermobile.composeapp.generated.resources.standalone_slide_pos
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
@@ -101,11 +102,12 @@ fun LiveBar(
     onOpenScreens: () -> Unit,
     modifier: Modifier = Modifier,
     photos: PhotoLibrary? = null,
+    videos: VideoLibrary? = null,
     /** Supplied by tests only; the bar owns its own otherwise. */
     providedViewModel: StandaloneViewModel? = null,
 ) {
     val viewModel: StandaloneViewModel = providedViewModel
-        ?: viewModel(key = "standalone") { StandaloneViewModel(engine, registry, settings, photos) }
+        ?: viewModel(key = "standalone") { StandaloneViewModel(engine, registry, settings, photos, videos) }
     val deck by viewModel.deck.collectAsState()
     val index by viewModel.index.collectAsState()
     val slide by viewModel.currentSlide.collectAsState()
@@ -220,11 +222,12 @@ fun LiveChip(
     onExpand: () -> Unit,
     modifier: Modifier = Modifier,
     photos: PhotoLibrary? = null,
+    videos: VideoLibrary? = null,
     /** Supplied by tests only; the chip owns its own otherwise. */
     providedViewModel: StandaloneViewModel? = null,
 ) {
     val viewModel: StandaloneViewModel = providedViewModel
-        ?: viewModel(key = "standalone") { StandaloneViewModel(engine, registry, settings, photos) }
+        ?: viewModel(key = "standalone") { StandaloneViewModel(engine, registry, settings, photos, videos) }
     val deck by viewModel.deck.collectAsState()
     val index by viewModel.index.collectAsState()
     val isBlank by viewModel.isBlank.collectAsState()

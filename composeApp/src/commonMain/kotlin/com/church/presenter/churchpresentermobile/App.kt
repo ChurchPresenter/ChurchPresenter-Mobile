@@ -984,6 +984,7 @@ fun App(
                 registry = sinkRegistry,
                 settings = appSettings,
                 photos = photoLibrary,
+                videos = videoLibrary,
                 onCollapse = { liveBarCollapsed = true; appSettings.liveBarCollapsed = true },
                 onOpenScreens = { settingsSection = SettingsSection.DISPLAY; showSettings = true },
             )
@@ -995,6 +996,7 @@ fun App(
                     registry = sinkRegistry,
                     settings = appSettings,
                     photos = photoLibrary,
+                    videos = videoLibrary,
                     onExpand = { liveBarCollapsed = false; appSettings.liveBarCollapsed = false },
                 )
             }) else null
@@ -1464,6 +1466,7 @@ fun App(
                             // The same library the Photos screen fills, so a photo
                             // added there can be chosen as the backdrop here.
                             photos = photoLibrary,
+                            videos = videoLibrary,
                         )
                     },
                     onContact = {

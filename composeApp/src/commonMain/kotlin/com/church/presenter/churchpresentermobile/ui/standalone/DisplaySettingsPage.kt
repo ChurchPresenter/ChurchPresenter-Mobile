@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -33,6 +34,9 @@ import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.standalone_advanced
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_black
+import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_motion
+import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_no_videos
+import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_videos_need_server
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_gradient
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_image
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_needs_server
@@ -40,10 +44,12 @@ import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_pick
 import churchpresentermobile.composeapp.generated.resources.standalone_themes
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
@@ -77,16 +83,19 @@ fun DisplaySettingsPage(
     registry: SinkRegistry,
     settings: AppSettings,
     photos: PhotoLibrary? = null,
+    videos: VideoLibrary? = null,
     /** Supplied by tests only; the page owns its own otherwise. */
     providedViewModel: StandaloneViewModel? = null,
 ) {
     val viewModel: StandaloneViewModel = providedViewModel
-        ?: viewModel(key = "standalone") { StandaloneViewModel(engine, registry, settings, photos) }
+        ?: viewModel(key = "standalone") { StandaloneViewModel(engine, registry, settings, photos, videos) }
     val sinks by viewModel.sinks.collectAsState()
     val backdrop by viewModel.backdrop.collectAsState()
     val backdropUrl by viewModel.backdropUrl.collectAsState()
     val backdropPhotos by viewModel.backdropPhotos.collectAsState()
     val canUsePhotoBackdrop by viewModel.canUsePhotoBackdrop.collectAsState()
+    val backdropVideos by viewModel.backdropVideos.collectAsState()
+    val canUseVideoBackdrop by viewModel.canUseVideoBackdrop.collectAsState()
     val theme by viewModel.theme.collectAsState()
     val showChords by viewModel.showChords.collectAsState()
     val textSize by viewModel.textSize.collectAsState()
@@ -108,6 +117,9 @@ fun DisplaySettingsPage(
                     backdrop = backdrop,
                     backdropPhotos = backdropPhotos,
                     backdropUrl = backdropUrl,
+                    backdropVideos = backdropVideos,
+                    canUseVideoBackdrop = canUseVideoBackdrop,
+                    onPickVideo = viewModel::setVideoBackdrop,
                     canUsePhotoBackdrop = canUsePhotoBackdrop,
                     urlFor = { photos?.urlFor(it) },
                     onBackdropChange = viewModel::setBackdrop,
@@ -165,6 +177,9 @@ private fun ColumnScope.BackdropControls(
     backdrop: SlideBackdrop,
     backdropPhotos: List<StoredPhoto>,
     backdropUrl: String?,
+    backdropVideos: List<LocalVideo>,
+    canUseVideoBackdrop: Boolean,
+    onPickVideo: (LocalVideo) -> Unit,
     canUsePhotoBackdrop: Boolean,
     urlFor: (String) -> String?,
     onBackdropChange: (SlideBackdrop) -> Unit,
@@ -175,6 +190,7 @@ private fun ColumnScope.BackdropControls(
         options = listOf(
             stringResource(Res.string.standalone_backdrop_gradient),
             stringResource(Res.string.standalone_backdrop_image),
+            stringResource(Res.string.standalone_backdrop_motion),
             stringResource(Res.string.standalone_backdrop_black),
         ),
         selectedIndex = BACKDROPS.indexOf(backdrop).coerceAtLeast(0),
@@ -194,6 +210,71 @@ private fun ColumnScope.BackdropControls(
             urlFor = urlFor,
             onPick = onPickImage,
         )
+    }
+    if (backdrop == SlideBackdrop.VIDEO) {
+        BackdropVideoStrip(
+            videos = backdropVideos,
+            selectedUrl = backdropUrl,
+            canUse = canUseVideoBackdrop,
+            onPick = onPickVideo,
+        )
+    }
+}
+
+/**
+ * The imported videos, offered to play behind the words.
+ *
+ * Says which thing is missing — a video, or the server — rather than letting a tap do nothing,
+ * as [BackdropPhotoStrip] does for photos.
+ */
+@Composable
+private fun BackdropVideoStrip(
+    videos: List<LocalVideo>,
+    selectedUrl: String?,
+    canUse: Boolean,
+    onPick: (LocalVideo) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        when {
+            videos.isEmpty() -> Text(
+                text = stringResource(Res.string.standalone_backdrop_no_videos),
+                color = colors.muted,
+                fontSize = 12.sp,
+                modifier = Modifier.testTag(StandaloneTags.BACKDROP_NO_VIDEOS),
+            )
+            !canUse -> Text(
+                text = stringResource(Res.string.standalone_backdrop_videos_need_server),
+                color = colors.muted,
+                fontSize = 12.sp,
+                modifier = Modifier.testTag(StandaloneTags.BACKDROP_NEEDS_SERVER),
+            )
+            else -> LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.testTag(StandaloneTags.BACKDROP_VIDEOS),
+            ) {
+                items(videos, key = { it.id }) { video ->
+                    val isSelected = selectedUrl?.endsWith("/${video.fileName}") == true
+                    Text(
+                        text = video.title,
+                        color = if (isSelected) colors.accent else colors.text,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(colors.surface)
+                            .border(
+                                width = if (isSelected) 2.dp else 1.dp,
+                                color = if (isSelected) colors.accent else colors.borderSubtle,
+                                shape = RoundedCornerShape(10.dp),
+                            )
+                            .testTag(StandaloneTags.backdropVideo(video.id))
+                            .clickable { onPick(video) }
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -269,4 +350,4 @@ private fun BackdropPhotoStrip(
 }
 
 /** Declaration order must match the segmented-control label order in [BackdropControls]. */
-private val BACKDROPS = listOf(SlideBackdrop.GRADIENT, SlideBackdrop.IMAGE, SlideBackdrop.BLACK)
+private val BACKDROPS = listOf(SlideBackdrop.GRADIENT, SlideBackdrop.IMAGE, SlideBackdrop.VIDEO, SlideBackdrop.BLACK)

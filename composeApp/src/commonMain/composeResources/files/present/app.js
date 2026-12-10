@@ -19,6 +19,7 @@
   var el = {
     backdrop: document.getElementById('backdrop'),
     scrim: document.getElementById('scrim'),
+    bgvideo: document.getElementById('bgvideo'),
     screen: document.getElementById('screen'),
     content: document.getElementById('content'),
     body: document.getElementById('body'),
@@ -69,7 +70,9 @@
     if (typeof url !== 'string') { return null; }
     try {
       var parsed = new URL(url, window.location.href); // offline-ok: parsing, not fetching
-      if (parsed.pathname.indexOf('/photo/') === 0) { return parsed.pathname + parsed.search; }
+      if (parsed.pathname.indexOf('/photo/') === 0 || parsed.pathname.indexOf('/video/') === 0) {
+        return parsed.pathname + parsed.search;
+      }
     } catch (e) { /* not a URL we can reason about — send it on unchanged */ }
     return url;
   }
@@ -77,12 +80,44 @@
   // Must match SlideBackdropDim in the app: one set of numbers for every renderer.
   var BACKDROP_DIMS = { NONE: 0, LIGHT: 0.3, MEDIUM: 0.6, HEAVY: 0.8 };
 
+  // Plays [url] muted and looping behind the words, or stops and hides the video when it is null.
+  // The source is only reassigned when it changes, so stepping through slides never restarts the loop.
+  function applyBackdropVideo(url, theme) {
+    var video = el.bgvideo;
+    if (!video) { return; }
+    if (!url) {
+      if (video.getAttribute('src')) { video.removeAttribute('src'); video.load(); }
+      video.classList.add('hidden');
+      return;
+    }
+    if (video.getAttribute('src') !== url) { video.setAttribute('src', url); }
+    video.muted = true;
+    video.classList.toggle('fit-whole', theme.backdropFit === 'FIT');
+    video.classList.remove('hidden');
+    var started = video.play();
+    if (started && started.catch) { started.catch(function () { /* autoplay refused: the wash shows */ }); }
+  }
+
   function applyBackdrop(slide) {
     // A video sits on black, never on the backdrop: Blank on a video cuts to
     // black instead of revealing the lyric gradient (as the phone's own output does).
     var kind = slide.kind === 'VIDEO' ? 'BLACK' : (slide.backdrop || 'GRADIENT');
     var url = ownPhoto(slide.backdropUrl);
-    if (kind === 'IMAGE' && url) {
+    applyBackdropVideo(kind === 'VIDEO' && url ? url : null, slide.theme || {});
+    if (kind === 'VIDEO' && url) {
+      // The wash stays underneath so a video that will not load leaves the gradient, not a bare screen.
+      var motionTheme = slide.theme || {};
+      var motionTop = safeColor(motionTheme.gradientTop);
+      var motionBottom = safeColor(motionTheme.gradientBottom);
+      el.backdrop.style.backgroundImage = '';
+      el.backdrop.className = 'bd-gradient';
+      el.backdrop.style.background = (motionTop && motionBottom)
+        ? 'linear-gradient(160deg, ' + motionTop + ' 0%, ' + motionBottom + ' 100%)'
+        : '';
+      var motionDim = BACKDROP_DIMS[String(motionTheme.backdropDim)];
+      el.scrim.style.background = 'rgba(0, 0, 0, ' + (motionDim === undefined ? BACKDROP_DIMS.MEDIUM : motionDim) + ')';
+      el.scrim.classList.remove('hidden');
+    } else if (kind === 'IMAGE' && url) {
       var imageTheme = slide.theme || {};
       var imageTop = safeColor(imageTheme.gradientTop);
       var imageBottom = safeColor(imageTheme.gradientBottom);

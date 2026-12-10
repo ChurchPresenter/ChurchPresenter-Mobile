@@ -18,6 +18,9 @@ import kotlinx.serialization.json.jsonPrimitive
 import androidx.lifecycle.viewModelScope
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
+import com.church.presenter.churchpresentermobile.present.VIDEO_ROUTE
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
@@ -41,12 +44,15 @@ import kotlinx.coroutines.flow.stateIn
  * @param registry Attached output sinks, for the "casting to…" chip.
  * @param photos The device's photos, so one can be chosen as the backdrop. Null
  *   where the platform has no photo library, which simply hides the choice.
+ * @param videos The device's imported videos, so one can play behind the words. Null
+ *   where the platform keeps none.
  */
 class StandaloneViewModel(
     private val engine: StandaloneEngine,
     private val registry: SinkRegistry,
     private val settings: AppSettings? = null,
     private val photos: PhotoLibrary? = null,
+    private val videos: VideoLibrary? = null,
 ) : ViewModel() {
 
     val deck: StateFlow<SlideDeck> = engine.deck
@@ -73,6 +79,18 @@ class StandaloneViewModel(
     val canUsePhotoBackdrop: StateFlow<Boolean> =
         photos?.baseUrl?.map { it != null }
             ?.stateIn(viewModelScope, SharingStarted.Eagerly, photos.baseUrl.value != null)
+            ?: MutableStateFlow(false)
+
+    /** Videos imported on this device, offered when the backdrop is motion. */
+    val backdropVideos: StateFlow<List<LocalVideo>> = videos?.videos ?: MutableStateFlow(emptyList())
+
+    /**
+     * Whether a video can play behind the words yet — only once the server is up, because a TV or
+     * a browser reaches the file by its address, which a `file://` path on the phone is not.
+     */
+    val canUseVideoBackdrop: StateFlow<Boolean> =
+        videos?.baseUrl?.map { it != null }
+            ?.stateIn(viewModelScope, SharingStarted.Eagerly, videos.baseUrl.value != null)
             ?: MutableStateFlow(false)
 
     init {
@@ -122,6 +140,9 @@ class StandaloneViewModel(
      */
     private var lastPhotoUrl: String? = null
 
+    /** The video last chosen, remembered for the same reason as [lastPhotoUrl]. */
+    private var lastVideoUrl: String? = null
+
     /**
      * Chooses the kind of backdrop.
      *
@@ -130,6 +151,7 @@ class StandaloneViewModel(
      */
     fun setBackdrop(backdrop: SlideBackdrop) = when (backdrop) {
         SlideBackdrop.IMAGE -> engine.setBackdrop(backdrop, lastPhotoUrl)
+        SlideBackdrop.VIDEO -> engine.setBackdrop(backdrop, lastVideoUrl)
         else -> engine.setBackdrop(backdrop)
     }
 
@@ -145,6 +167,14 @@ class StandaloneViewModel(
         val url = photos?.urlFor(photo.id) ?: return
         lastPhotoUrl = url
         engine.setBackdrop(SlideBackdrop.IMAGE, url)
+    }
+
+    /** Plays [video], muted and looping, behind the words. Does nothing until the server is up. */
+    fun setVideoBackdrop(video: LocalVideo) {
+        val base = videos?.baseUrl?.value ?: return
+        val url = "$base/$VIDEO_ROUTE/${video.fileName}"
+        lastVideoUrl = url
+        engine.setBackdrop(SlideBackdrop.VIDEO, url)
     }
 
     private val _savedThemes = MutableStateFlow(readSavedThemes())

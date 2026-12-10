@@ -267,6 +267,15 @@ private fun Backdrop(slide: Slide) {
             )
         )
 
+        SlideBackdrop.VIDEO -> {
+            Box(Modifier.fillMaxSize().background(Color.Black))
+            slide.backdropUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                // Muted and looping: it is scenery, so the hymn is what the room hears and reads.
+                OutputVideoView(LocalVideoFiles.playable(url), cue = null, Modifier.fillMaxSize(), muted = true)
+                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = slide.theme.backdropDim.alpha)))
+            }
+        }
+
         SlideBackdrop.IMAGE -> {
             // Paint black underneath so a slow or failed image load shows a
             // clean screen rather than whatever was behind it.

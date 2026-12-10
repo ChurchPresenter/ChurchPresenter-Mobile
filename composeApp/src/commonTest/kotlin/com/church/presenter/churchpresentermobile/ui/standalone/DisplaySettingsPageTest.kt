@@ -133,7 +133,7 @@ class DisplaySettingsPageTest {
         click(StandaloneTags.LOOK)
         awaitThat { exists(LookTags.GRADIENT_TOP) }
 
-        click(StandaloneTags.backdrop(2))
+        click(StandaloneTags.backdrop(3))
 
         awaitThat { f.engine.backdrop.value == SlideBackdrop.BLACK }
     }
@@ -144,7 +144,7 @@ class DisplaySettingsPageTest {
         showDisplaySettings(f.engine, f.registry)
         click(StandaloneTags.LOOK)
         awaitThat { exists(LookTags.GRADIENT_TOP) }
-        click(StandaloneTags.backdrop(2))
+        click(StandaloneTags.backdrop(3))
         awaitThat { f.engine.backdrop.value == SlideBackdrop.BLACK }
 
         click(StandaloneTags.backdrop(0))
