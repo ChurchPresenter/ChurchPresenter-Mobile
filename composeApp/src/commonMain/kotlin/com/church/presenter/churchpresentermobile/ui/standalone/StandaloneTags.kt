@@ -93,6 +93,12 @@ internal object StandaloneTags {
     const val SLIDESHOW_STOP = "slideshow:stop"
     const val SLIDESHOW_SHUFFLE = "slideshow:shuffle"
     fun slideshowSeconds(seconds: Int) = "slideshow:seconds:$seconds"
+    const val MUSIC_ADD = "music:add"
+    const val MUSIC_PLAY = "music:play"
+    const val MUSIC_STOP = "music:stop"
+    const val MUSIC_VOLUME = "music:volume"
+    fun track(fileName: String) = "music:track:$fileName"
+    fun trackRemove(fileName: String) = "music:track:$fileName:remove"
     const val PHOTOS_NO_SERVER = "localPhotos:noServer"
 
     /** One picked photo, by its id. */

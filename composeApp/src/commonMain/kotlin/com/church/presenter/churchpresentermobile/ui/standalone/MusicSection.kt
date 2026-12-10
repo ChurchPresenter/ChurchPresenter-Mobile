@@ -1,0 +1,134 @@
+package com.church.presenter.churchpresentermobile.ui.standalone
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.LibraryMusic
+import androidx.compose.material.icons.outlined.Pause
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import churchpresentermobile.composeapp.generated.resources.Res
+import churchpresentermobile.composeapp.generated.resources.action_remove_named
+import churchpresentermobile.composeapp.generated.resources.music_add
+import churchpresentermobile.composeapp.generated.resources.music_pause
+import churchpresentermobile.composeapp.generated.resources.music_play
+import churchpresentermobile.composeapp.generated.resources.music_stop
+import churchpresentermobile.composeapp.generated.resources.music_title
+import com.church.presenter.churchpresentermobile.library.createFileStore
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.present.MusicLibrary
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.createAudioOutput
+import com.church.presenter.churchpresentermobile.present.createMusicFiles
+import com.church.presenter.churchpresentermobile.present.musicSupported
+import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.generateUUID
+import com.church.presenter.churchpresentermobile.viewmodel.MusicState
+import com.church.presenter.churchpresentermobile.viewmodel.MusicViewModel
+import org.jetbrains.compose.resources.stringResource
+
+/** Music to go with the pictures. Draws nothing where the platform cannot play it. */
+@Composable
+internal fun MusicSection(presenter: StandaloneEngine?) {
+    if (!musicSupported) return
+    val files = createMusicFiles() ?: return
+    val output = createAudioOutput() ?: return
+    val vm: MusicViewModel = viewModel(key = "music") {
+        MusicViewModel(MusicLibrary(files, createFileStore()) { generateUUID() }, output, presenter, AppSettings())
+    }
+    MusicControls(vm)
+}
+
+/** The playlist with its play, pause, stop and volume. Tapping a track starts there. */
+@Composable
+internal fun MusicControls(vm: MusicViewModel) {
+    val tracks by vm.tracks.collectAsState()
+    val state by vm.state.collectAsState()
+    val current by vm.current.collectAsState()
+    val volume by vm.volume.collectAsState()
+    val colors = LocalAppColors.current
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(Res.string.music_title), color = colors.muted, fontSize = 12.sp)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            AudioPicker(onPicked = vm::addFiles) { launch ->
+                OutlineActionButton(
+                    stringResource(Res.string.music_add),
+                    Icons.Outlined.LibraryMusic,
+                    launch,
+                    Modifier.weight(1f).testTag(StandaloneTags.MUSIC_ADD),
+                )
+            }
+            if (tracks.isNotEmpty()) {
+                val playing = state == MusicState.PLAYING
+                OutlineActionButton(
+                    stringResource(if (playing) Res.string.music_pause else Res.string.music_play),
+                    if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                    vm::togglePause,
+                    Modifier.weight(1f).testTag(StandaloneTags.MUSIC_PLAY),
+                )
+            }
+            if (state != MusicState.STOPPED) {
+                OutlineActionButton(
+                    stringResource(Res.string.music_stop),
+                    Icons.Outlined.Stop,
+                    vm::stop,
+                    Modifier.weight(1f).testTag(StandaloneTags.MUSIC_STOP),
+                )
+            }
+        }
+        if (tracks.isEmpty()) return@Column
+        Slider(value = volume, onValueChange = vm::setVolume, modifier = Modifier.testTag(StandaloneTags.MUSIC_VOLUME))
+        // A short window onto the list, so a long playlist never pushes the pictures away.
+        Column(Modifier.heightIn(max = 132.dp).verticalScroll(rememberScrollState())) {
+            tracks.forEach { track ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        track.title,
+                        color = if (track == current) colors.accent else colors.text,
+                        fontWeight = if (track == current) FontWeight.SemiBold else FontWeight.Normal,
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                            .clickable { vm.play(track) }
+                            .testTag(StandaloneTags.track(track.fileName)),
+                    )
+                    IconButton(
+                        onClick = { vm.remove(track) },
+                        modifier = Modifier.testTag(StandaloneTags.trackRemove(track.fileName)),
+                    ) {
+                        Icon(
+                            Icons.Outlined.Delete,
+                            contentDescription = stringResource(Res.string.action_remove_named, track.title),
+                            tint = colors.muted,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
