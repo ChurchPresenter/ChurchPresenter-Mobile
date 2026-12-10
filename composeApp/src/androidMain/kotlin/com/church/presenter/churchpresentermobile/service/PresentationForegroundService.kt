@@ -93,6 +93,18 @@ class PresentationForegroundService : Service() {
         return START_NOT_STICKY
     }
 
+    /**
+     * The app was swiped away from Recents. That reads as "quit": the screen and
+     * its controls are gone, so nothing can change a slide, and a server left
+     * serving would hold the port and strand the room's TV on the last slide.
+     * Ends the process exactly as the notification's Close button does.
+     */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        Logger.d(TAG, "app swiped away from Recents — closing")
+        closeApp()
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
         running = false
         renderer.cancel()
