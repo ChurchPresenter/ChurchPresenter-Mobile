@@ -67,6 +67,31 @@ class MoreScreenTest {
     }
 
     @Test
+    fun noScreenTileWhereThePlatformHasNoReceiver() = runComposeUiTest {
+        setContent(themed { MoreScreen(mode = AppMode.STANDALONE, onSelect = {}, onUseAsScreen = null) })
+
+        onAllNodesWithTag(UiTags.MORE_SCREEN).assertCountEquals(0)
+    }
+
+    @Test
+    fun theScreenTileOpensTheReceiverAndPicksNoDestination() = runComposeUiTest {
+        var opened = 0
+        var picked: MoreDestination? = null
+        setContent(themed {
+            MoreScreen(
+                mode = AppMode.STANDALONE,
+                onSelect = { picked = it },
+                onUseAsScreen = { opened++ },
+            )
+        })
+
+        onNodeWithTag(UiTags.MORE_SCREEN).performClick()
+
+        assertEquals(1, opened)
+        assertNull(picked)
+    }
+
+    @Test
     fun tappingARowReportsItsDestination() = runComposeUiTest {
         var picked: MoreDestination? = null
         setContent(themed { MoreScreen(mode = AppMode.REMOTE, onSelect = { picked = it }) })

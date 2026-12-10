@@ -12,8 +12,14 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.Preview
 import com.church.presenter.churchpresentermobile.tv.isTelevision
+import com.church.presenter.churchpresentermobile.ui.LocalUseAsScreen
 import com.church.presenter.churchpresentermobile.ui.tv.TvApp
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
@@ -88,7 +94,14 @@ class MainActivity : ComponentActivity() {
 
         // A TV is a screen, not a remote: it gets its own app, and the phone's
         // tabs, mode picker and connect flow never start there.
-        setContent { if (isTelevision()) TvApp() else App() }
+        setContent {
+            var asScreen by remember { mutableStateOf(false) }
+            when {
+                isTelevision() -> TvApp()
+                asScreen -> TvApp(onExit = { asScreen = false })
+                else -> CompositionLocalProvider(LocalUseAsScreen provides { asScreen = true }) { App() }
+            }
+        }
 
         // Deep link from cold-start is picked up in onResume (see below).
     }
