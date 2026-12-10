@@ -42,6 +42,8 @@ import churchpresentermobile.composeapp.generated.resources.pictures_no_items
 import churchpresentermobile.composeapp.generated.resources.pictures_pick_from_device
 import churchpresentermobile.composeapp.generated.resources.standalone_no_output
 import coil3.compose.AsyncImage
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.present.SlideshowState
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
@@ -72,10 +74,15 @@ fun LocalPhotosScreen(
 ) {
     val colors = LocalAppColors.current
     val vm: LocalPhotosViewModel = providedViewModel
-        ?: viewModel(key = "local_photos") { LocalPhotosViewModel(library, presenter) }
+        ?: viewModel(key = "local_photos") {
+            LocalPhotosViewModel(library, presenter, settings = AppSettings())
+        }
     val photos by vm.photos.collectAsState()
     val canProject by vm.canProject.collectAsState()
     val projectingId by vm.projectingId.collectAsState()
+    val slideshow by vm.slideshowState.collectAsState()
+    val seconds by vm.seconds.collectAsState()
+    val shuffle by vm.shuffle.collectAsState()
 
     Column(
         modifier = modifier.fillMaxSize().background(colors.background).padding(16.dp),
@@ -111,6 +118,21 @@ fun LocalPhotosScreen(
                 color = colors.muted,
                 fontSize = 12.sp,
                 modifier = Modifier.testTag(StandaloneTags.PHOTOS_NO_SERVER),
+            )
+        }
+
+        if (photos.isNotEmpty() || slideshow != SlideshowState.STOPPED) {
+            SlideshowControls(
+                state = slideshow,
+                seconds = seconds,
+                shuffle = shuffle,
+                canStart = canProject,
+                onStart = vm::startSlideshow,
+                onPause = vm::toggleSlideshowPause,
+                onResume = vm::toggleSlideshowPause,
+                onStop = vm::stopSlideshow,
+                onSeconds = vm::setSeconds,
+                onShuffle = vm::setShuffle,
             )
         }
 

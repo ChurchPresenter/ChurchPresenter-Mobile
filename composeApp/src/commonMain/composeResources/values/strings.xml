@@ -395,6 +395,12 @@
     <string name="camera_bible">Show Bible on camera</string>
     <string name="camera_lower_third">Lower third</string>
     <string name="camera_full_screen">Full screen on this phone</string>
+    <string name="slideshow_start">Start slideshow</string>
+    <string name="slideshow_pause">Pause</string>
+    <string name="slideshow_resume">Resume</string>
+    <string name="slideshow_stop">Stop</string>
+    <string name="slideshow_shuffle">Shuffle</string>
+    <string name="slideshow_seconds">%1$s s</string>
     <string name="more_screen_title">Use as a screen</string>
     <string name="more_screen_subtitle">Show another phone or computer on this device</string>
     <string name="more_photos_title">Photos</string>

@@ -72,6 +72,8 @@ import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.ProjectionRouter
 import com.church.presenter.churchpresentermobile.present.PlayRecorder
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
+import kotlinx.coroutines.Dispatchers
+import com.church.presenter.churchpresentermobile.present.createPhotoFiles
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
 import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
@@ -297,7 +299,8 @@ fun App(
     // Photos the operator picks for this service. Held here because two things
     // need the same set: the screen that picks and projects them, and the
     // presentation server that serves the bytes to whatever is displaying.
-    val photoLibrary = remember { PhotoLibrary(newId = { generateUUID() }) }
+    val photoLibrary = remember { PhotoLibrary(newId = { generateUUID() }, files = createPhotoFiles()) }
+    LaunchedEffect(photoLibrary) { photoLibrary.restore(Dispatchers.Default) }
     // The canvas's live page, served by the same server at the same address as the
     // photos, so every output reaches it the way it reaches a photo.
     val canvasOutput = remember(photoLibrary) { CanvasOutput(photoLibrary.baseUrl) }
