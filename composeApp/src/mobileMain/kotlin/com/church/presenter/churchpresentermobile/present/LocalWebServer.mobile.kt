@@ -35,10 +35,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 private const val TAG = "LocalWebServer"
+
+/** Guards [live] and makes retiring an old server and binding the new one one step. */
+private val startLock = Mutex()
+
+/** Servers started in this process and not yet stopped; at most one is meant to be. */
+private val live = mutableSetOf<LocalWebServer>()
 
 /**
  * Ktor CIO implementation shared by Android and iOS.
@@ -63,8 +71,19 @@ actual class LocalWebServer actual constructor(
 
     private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
 
-    actual suspend fun start(preferredPort: Int, candidates: List<Int>): Int {
-        if (server != null) return boundPort
+    actual suspend fun start(preferredPort: Int, candidates: List<Int>): Int = startLock.withLock {
+        if (server != null) return@withLock boundPort
+        // Android keeps the process alive for the foreground service after the
+        // app is swiped from Recents, so the previous activity's server is still
+        // bound when the next one starts. Left running it holds 8766 and pushes
+        // the new server up the ladder — the room's TV, still pointed at the old
+        // address, then shows a dead page. There is only ever one display server
+        // per process, so the newcomer retires any it finds.
+        live.filter { it !== this }.forEach { it.stop() }
+        bind(preferredPort, candidates).also { live += this }
+    }
+
+    private suspend fun bind(preferredPort: Int, candidates: List<Int>): Int {
 
         // Ports are tried by actually binding them: a pre-flight "is it free?"
         // probe would be a race, and CIO gives no cheaper way to ask.
@@ -150,6 +169,7 @@ actual class LocalWebServer actual constructor(
     }
 
     actual suspend fun stop() {
+        live -= this
         val running = server ?: return
         server = null
         _clientCount.value = 0

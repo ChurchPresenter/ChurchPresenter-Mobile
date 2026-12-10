@@ -10,6 +10,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
+import java.net.ServerSocket
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -93,13 +94,31 @@ class LocalWebServerTest {
     fun `a port already taken is stepped over rather than giving up`() = runBlocking {
         // The failure this replaced: an occupied 8766 left the sink in ERROR
         // instead of moving to 8767, because CIO reports a failed bind by
-        // cancelling its own engine job.
-        val (_, taken) = serving()
+        // cancelling its own engine job. Held by another app, not by us.
+        ServerSocket(0).use { other ->
+            val taken = other.localPort
 
-        val (_, second) = serving(preferredPort = taken)
+            val (_, second) = serving(preferredPort = taken)
 
-        assertTrue(second != taken, "the second server rebound the occupied port")
-        assertTrue(second > 0)
+            assertTrue(second != taken, "the server rebound a port another app holds")
+            assertTrue(second > 0)
+        }
+    }
+
+    @Test
+    fun `a new server retires the one an earlier activity left running`() = runBlocking {
+        // Swiping the app from Recents leaves its process alive for the foreground
+        // service, so the old server still held the port and the new one climbed
+        // to the next — leaving the room's TV on a dead page.
+        val (old, port) = serving()
+
+        val (_, again) = serving(preferredPort = port)
+
+        assertEquals(port, again)
+        assertEquals(HttpStatusCode.OK, client.get("http://127.0.0.1:$again/").status)
+        // The retired one no longer counts as running, so stopping it again is a no-op.
+        old.stop()
+        assertEquals(HttpStatusCode.OK, client.get("http://127.0.0.1:$again/").status)
     }
 
     @Test
