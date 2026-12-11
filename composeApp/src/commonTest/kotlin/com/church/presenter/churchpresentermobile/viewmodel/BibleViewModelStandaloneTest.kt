@@ -110,6 +110,47 @@ class BibleViewModelStandaloneTest {
         assertEquals("Genesis:1:1", entry.reference)
     }
 
+    @Test
+    fun aVerseAfterALongOneIsStillTheOneProjected() = runVmTest {
+        // The long verse takes two slides, so verse and slide numbers stop matching.
+        val bibles = LocalBibleRepository(InMemoryFileStorage()) { 1_700_000_000_000 }
+        bibles.install(
+            "en_KJV.spb",
+            module("King James Version").replace("In the beginning", "In the beginning, ".repeat(15)),
+        )
+        val mode = MutableStateFlow(AppMode.STANDALONE)
+        val engine = StandaloneEngine(mode, SinkRegistry())
+        val vm = BibleViewModel(
+            appSettings = AppSettings(InMemorySettingsStorage()),
+            eventService = FakeWsSender(),
+            isDemoMode = false,
+            presenter = engine,
+            mode = mode,
+            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles, work = Dispatchers.Unconfined),
+        )
+        try {
+            advanceUntilIdle()
+            vm.selectBook(vm.books.value.first())
+            vm.selectChapter(1)
+            advanceUntilIdle()
+
+            vm.toggleVerseSelection(1)
+            vm.toggleProjecting()
+            advanceUntilIdle()
+            assertEquals("Genesis 1:2", engine.currentSlide.value.reference)
+
+            vm.toggleVerseSelection(0)
+            advanceUntilIdle()
+            assertEquals("Genesis 1:1 (1/2)", engine.currentSlide.value.reference)
+
+            vm.toggleVerseSelection(1)
+            advanceUntilIdle()
+            assertEquals("Genesis 1:2", engine.currentSlide.value.reference)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
     private fun module(title: String) = """
         ##Title: $title
         1 Genesis 50

@@ -118,7 +118,7 @@ object SlideDeckBuilder {
     }
 
     /**
-     * Builds a deck of one slide per verse.
+     * Builds a deck of one slide per verse, or two for a long one (see [splitVerse]).
      *
      * When [selectedVerses] is non-empty only those verse numbers are included,
      * which is how the operator projects a passage rather than a whole chapter.
@@ -143,14 +143,19 @@ object SlideDeckBuilder {
                 else all.filter { it.number in selectedVerses }.ifEmpty { all }
             }
 
-        val slides = included.mapIndexed { index, verse ->
+        val pieces = included.flatMap { verse ->
+            val parts = splitVerse(verse.displayText.trim())
+            val label = "$chapter:${verse.number}"
+            parts.mapIndexed { part, text -> Triple(verse, text, partLabel(label, part, parts.size)) }
+        }
+        val slides = pieces.mapIndexed { index, (verse, text, label) ->
             Slide(
                 kind = SlideKind.BIBLE,
-                body = verse.displayText.trim(),
-                reference = "$bookName $chapter:${verse.number}",
+                body = text,
+                reference = "$bookName $label",
                 sourceId = "$bookName:$chapter:${verse.number}",
                 index = index,
-                total = included.size,
+                total = pieces.size,
                 verseCredit = VerseCredit(
                     bibleName = bibleName,
                     bookName = bookName,

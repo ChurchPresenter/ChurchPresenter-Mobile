@@ -12,6 +12,7 @@ import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.DemoData
 import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.model.VerseSource
+import com.church.presenter.churchpresentermobile.model.slideOfVerse
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.WsSender
@@ -512,7 +513,7 @@ class BibleViewModel(
         // The local audience screen, if this device is the presenter. Opening the chapter only
         // loaded it; this is the press that puts the verse in front of anyone.
         val firstSelected = _selectedVerseIndices.value.minOrNull() ?: 0
-        presenter?.showSlide(firstSelected)
+        presenter?.showSlide(loadedDeck?.slideOfVerse(firstVerse.number) ?: firstSelected)
         if (isDemoMode) {
             Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success")
             _isProjecting.value        = true
@@ -570,7 +571,8 @@ class BibleViewModel(
             return
         }
         presenter.setDeck(deck)
-        presenter.showSlide(firstSelected)
+        val number = _verses.value.getOrNull(firstSelected)?.number
+        presenter.showSlide(number?.let(deck::slideOfVerse) ?: firstSelected)
         _isProjecting.value        = true
         _projectedVerseIndex.value = firstSelected
         _toastEvent.value          = ToastEvent.BibleLive
@@ -674,7 +676,7 @@ class BibleViewModel(
         // The audience screen this device drives, moved before the desktop is told anything:
         // in standalone there is no desktop, and without this the deck sits on whichever verse
         // loadChapter left it at while the operator taps their way down the chapter.
-        presenter?.showSlide(index)
+        presenter?.showSlide(loadedDeck?.slideOfVerse(verse.number) ?: index)
         if (isDemoMode) {
             Logger.d(TAG, "projectVerseAtIndex — DEMO MODE, skipping API call")
             return
