@@ -926,6 +926,8 @@ kotlin {
 
         androidMain.dependencies {
             implementation(project(":signage-core"))
+            // Shortcut and splash/notification icons (see icons/build.gradle.kts).
+            implementation(project(":icons"))
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.okhttp)

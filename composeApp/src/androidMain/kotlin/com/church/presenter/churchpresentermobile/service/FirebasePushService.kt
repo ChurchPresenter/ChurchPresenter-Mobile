@@ -8,6 +8,7 @@ import androidx.core.app.NotificationCompat
 import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
 import com.church.presenter.churchpresentermobile.R
+import com.church.presenter.churchpresentermobile.icons.R as IconsR
 import com.church.presenter.churchpresentermobile.util.Logger
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -62,7 +63,7 @@ open class FirebasePushService : FirebaseMessagingService() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_splash_cross)
+            .setSmallIcon(IconsR.drawable.ic_splash_cross)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
