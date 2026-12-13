@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">यो फोनमा र हरेक पर्दामा।</string>
     <string name="standalone_themes">थिमहरू</string>
     <string name="standalone_themes_saved">तपाईंले सुरक्षित गरेका रूपहरू</string>
-    <string name="standalone_theme_save">हालको रूप सुरक्षित गर्नुहोस्…</string>
     <string name="standalone_theme_name">यो रूपको नाम राख्नुहोस्</string>
     <string name="standalone_theme_save_action">सुरक्षित गर्नुहोस्</string>
     <string name="standalone_theme_delete">मेटाउनुहोस्</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">यी ट्युटोरियल र लेखहरूले कम्प्युटरको Church Presenter र यो मोबाइल एप दुवैलाई समेट्छन्।</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">ne</string>
+    <string name="standalone_theme_default_name">मेरो रूप</string>
 </resources>

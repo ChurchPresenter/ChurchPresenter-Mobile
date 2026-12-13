@@ -908,7 +908,6 @@
     <string name="standalone_show_chords_hint">Op deze telefoon en op elk scherm.</string>
     <string name="standalone_themes">Thema's</string>
     <string name="standalone_themes_saved">Je opgeslagen weergaven</string>
-    <string name="standalone_theme_save">Huidige weergave opslaan…</string>
     <string name="standalone_theme_name">Geef deze weergave een naam</string>
     <string name="standalone_theme_save_action">Opslaan</string>
     <string name="standalone_theme_delete">Verwijderen</string>
@@ -1518,4 +1517,5 @@
     <string name="learn_note">Deze tutorials en berichten gaan over Church Presenter voor de computer én over deze mobiele app.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">nl</string>
+    <string name="standalone_theme_default_name">Mijn stijl</string>
 </resources>

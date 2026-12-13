@@ -908,7 +908,6 @@
     <string name="standalone_show_chords_hint">V tomto telefóne aj na každej obrazovke.</string>
     <string name="standalone_themes">Témy</string>
     <string name="standalone_themes_saved">Vaše uložené vzhľady</string>
-    <string name="standalone_theme_save">Uložiť aktuálny vzhľad…</string>
     <string name="standalone_theme_name">Pomenujte tento vzhľad</string>
     <string name="standalone_theme_save_action">Uložiť</string>
     <string name="standalone_theme_delete">Odstrániť</string>
@@ -1518,4 +1517,5 @@
     <string name="learn_note">Tieto návody a články sa týkajú Church Presenter pre počítač aj tejto mobilnej aplikácie.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">sk</string>
+    <string name="standalone_theme_default_name">Môj vzhľad</string>
 </resources>

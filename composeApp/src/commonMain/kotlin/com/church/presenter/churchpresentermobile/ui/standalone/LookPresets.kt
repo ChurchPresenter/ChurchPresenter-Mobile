@@ -46,6 +46,7 @@ private const val THUMB_WORDS = "\u2014\u2014\u2014\u2014\n\u2014\u2014\u2014\u2
  * come after the built-in ones and can be removed.
  *
  * @param current The look on screen now; the one that matches it is outlined.
+ * @param onEditSaved Tapping the saved look already on screen opens it for editing.
  */
 @Composable
 internal fun LookPresets(
@@ -56,6 +57,8 @@ internal fun LookPresets(
     onSaved: (NamedTheme) -> Unit,
     onDeleteSaved: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onEditSaved: (NamedTheme) -> Unit = {},
+    backdropFor: (NamedTheme) -> Pair<SlideBackdrop, String?> = { SlideBackdrop.GRADIENT to null },
 ) {
     LazyRow(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(presets, key = { "preset:${it.name}" }) { preset ->
@@ -67,10 +70,12 @@ internal fun LookPresets(
             )
         }
         items(savedThemes, key = { "saved:${it.name}" }) { saved ->
+            val selected = saved.theme == current
             LookThumbnail(
                 look = saved,
-                selected = saved.theme == current,
-                onClick = { onSaved(saved) },
+                backdrop = backdropFor(saved),
+                selected = selected,
+                onClick = { if (selected) onEditSaved(saved) else onSaved(saved) },
                 onDelete = { onDeleteSaved(saved.name) },
                 modifier = Modifier.testTag(LookTags.savedTheme(saved.name)),
                 deleteModifier = Modifier.testTag(LookTags.deleteTheme(saved.name)),
@@ -89,6 +94,7 @@ private fun LookThumbnail(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    backdrop: Pair<SlideBackdrop, String?> = SlideBackdrop.GRADIENT to null,
     onDelete: (() -> Unit)? = null,
     deleteModifier: Modifier = Modifier,
 ) {
@@ -108,7 +114,8 @@ private fun LookThumbnail(
                 slide = Slide(
                     body = THUMB_WORDS,
                     theme = look.theme,
-                    backdrop = SlideBackdrop.GRADIENT,
+                    backdrop = backdrop.first,
+                    backdropUrl = backdrop.second,
                     textSize = SlideTextSize.LARGE,
                 ),
                 showClock = false,

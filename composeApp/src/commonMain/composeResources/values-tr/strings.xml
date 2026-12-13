@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Bu telefonda ve tüm ekranlarda.</string>
     <string name="standalone_themes">Temalar</string>
     <string name="standalone_themes_saved">Kayıtlı görünümleriniz</string>
-    <string name="standalone_theme_save">Geçerli görünümü kaydet…</string>
     <string name="standalone_theme_name">Bu görünüme ad verin</string>
     <string name="standalone_theme_save_action">Kaydet</string>
     <string name="standalone_theme_delete">Sil</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Bu eğitimler ve yazılar hem bilgisayar için Church Presenter’ı hem de bu mobil uygulamayı kapsar.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">tr</string>
+    <string name="standalone_theme_default_name">Görünümüm</string>
 </resources>

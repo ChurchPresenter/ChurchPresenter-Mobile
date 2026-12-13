@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">ໃນໂທລະສັບນີ້ ແລະ ທຸກຈໍ.</string>
     <string name="standalone_themes">ທີມ</string>
     <string name="standalone_themes_saved">ຮູບແບບທີ່ທ່ານບັນທຶກໄວ້</string>
-    <string name="standalone_theme_save">ບັນທຶກຮູບແບບປັດຈຸບັນ…</string>
     <string name="standalone_theme_name">ຕັ້ງຊື່ຮູບແບບນີ້</string>
     <string name="standalone_theme_save_action">ບັນທຶກ</string>
     <string name="standalone_theme_delete">ລຶບ</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">ບົດສອນ ແລະ ບົດຄວາມເຫຼົ່ານີ້ ກ່ຽວກັບທັງ Church Presenter ສຳລັບຄອມພິວເຕີ ແລະ ແອັບມືຖືນີ້.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">lo</string>
+    <string name="standalone_theme_default_name">ຮູບແບບຂອງຂ້ອຍ</string>
 </resources>

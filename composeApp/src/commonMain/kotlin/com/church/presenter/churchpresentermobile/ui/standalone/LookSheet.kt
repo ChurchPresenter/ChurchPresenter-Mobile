@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.church.presenter.churchpresentermobile.ui.TintButton
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -78,7 +78,6 @@ import churchpresentermobile.composeapp.generated.resources.standalone_show_refe
 import churchpresentermobile.composeapp.generated.resources.standalone_show_chords
 import churchpresentermobile.composeapp.generated.resources.standalone_show_chords_hint
 import churchpresentermobile.composeapp.generated.resources.standalone_show_clock
-import churchpresentermobile.composeapp.generated.resources.standalone_theme_save
 import churchpresentermobile.composeapp.generated.resources.standalone_theme_save_action
 import churchpresentermobile.composeapp.generated.resources.standalone_theme_name
 import churchpresentermobile.composeapp.generated.resources.standalone_text_colour
@@ -121,6 +120,7 @@ internal fun LookSheet(
     onTextSizeChange: (SlideTextSize) -> Unit,
     onSaveTheme: (String) -> Unit,
     onDismiss: () -> Unit,
+    lookName: String? = null,
     backdropControls: @Composable ColumnScope.() -> Unit = {},
 ) {
     val colors = LocalAppColors.current
@@ -137,6 +137,8 @@ internal fun LookSheet(
             textSize = textSize,
             onTextSizeChange = onTextSizeChange,
             onSaveTheme = onSaveTheme,
+            lookName = lookName,
+            onSaved = onDismiss,
             backdropControls = backdropControls,
         )
     }
@@ -158,6 +160,8 @@ internal fun LookSheetContent(
     textSize: SlideTextSize,
     onTextSizeChange: (SlideTextSize) -> Unit,
     onSaveTheme: (String) -> Unit,
+    lookName: String? = null,
+    onSaved: () -> Unit = {},
     backdropControls: @Composable ColumnScope.() -> Unit = {},
 ) {
     val colors = LocalAppColors.current
@@ -181,15 +185,13 @@ internal fun LookSheetContent(
         LookColours(theme, onThemeChange)
         LookLayout(theme, onThemeChange, textSize, onTextSizeChange)
         LookExtras(theme, onThemeChange, showChords, onShowChordsChange)
-        LookSaver(onSaveTheme)
-        Text(
-            text = stringResource(Res.string.standalone_look_reset),
-            color = colors.accent,
-            fontSize = 13.sp,
-            modifier = Modifier
-                .padding(top = AppDimens.space8)
-                .testTag(LookTags.RESET)
-                .clickable { onThemeChange { SlideTheme() } },
+        LookSaver(
+            lookName = lookName,
+            onSave = { name ->
+                onSaveTheme(name)
+                onSaved()
+            },
+            onReset = { onThemeChange { SlideTheme() } },
         )
 
         Box(Modifier.padding(bottom = AppDimens.space16))
@@ -438,43 +440,52 @@ private fun LookExtras(
     )
 }
 
-/** Keeps the look under a name, to sit beside the presets. */
+/**
+ * The name to keep the look under, then Reset and Save side by side.
+ *
+ * The name starts as the saved look in use ([lookName]), so saving a tweak is one tap;
+ * a different name makes a new look. Left blank, the page picks one — see [untakenLookName].
+ */
 @Composable
-private fun LookSaver(onSaveTheme: (String) -> Unit) {
-    var namingTheme by remember { mutableStateOf(false) }
-    var themeName by remember { mutableStateOf("") }
+private fun LookSaver(lookName: String?, onSave: (String) -> Unit, onReset: () -> Unit) {
+    var themeName by remember(lookName) { mutableStateOf(lookName.orEmpty()) }
     val colors = LocalAppColors.current
-    if (namingTheme) {
-        SettingsField(
-            label = stringResource(Res.string.standalone_theme_name),
-            modifier = Modifier.testTag(LookTags.THEME_NAME),
-            value = themeName,
-            onValueChange = { themeName = it },
-            placeholder = "",
-            keyboardType = KeyboardType.Text,
-            imeAction = ImeAction.Done,
+    SettingsField(
+        label = stringResource(Res.string.standalone_theme_name),
+        modifier = Modifier.testTag(LookTags.THEME_NAME),
+        value = themeName,
+        onValueChange = { themeName = it },
+        placeholder = "",
+        keyboardType = KeyboardType.Text,
+        imeAction = ImeAction.Done,
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = AppDimens.space8),
+        horizontalArrangement = Arrangement.spacedBy(AppDimens.space12),
+    ) {
+        TintButton(
+            label = stringResource(Res.string.standalone_look_reset),
+            tint = colors.danger,
+            onClick = onReset,
+            modifier = Modifier.weight(1f).testTag(LookTags.RESET),
         )
-        Text(
-            text = stringResource(Res.string.standalone_theme_save_action),
-            color = colors.accent,
-            fontSize = 13.sp,
-            modifier = Modifier
-                .testTag(LookTags.THEME_SAVE_CONFIRM)
-                .clickable {
-                    onSaveTheme(themeName)
-                    themeName = ""
-                    namingTheme = false
-                },
-        )
-    } else {
-        Text(
-            text = stringResource(Res.string.standalone_theme_save),
-            color = colors.accent,
-            fontSize = 13.sp,
-            modifier = Modifier.testTag(LookTags.THEME_SAVE).clickable { namingTheme = true },
+        TintButton(
+            label = stringResource(Res.string.standalone_theme_save_action),
+            tint = colors.accent,
+            onClick = { onSave(themeName.trim()) },
+            modifier = Modifier.weight(1f).testTag(LookTags.THEME_SAVE_CONFIRM),
         )
     }
 }
+
+/**
+ * A name no saved look has yet: [base] itself, else "[base] 2", "[base] 3", …
+ * Used when Save is pressed with the name left blank.
+ */
+internal fun untakenLookName(base: String, taken: Collection<String>): String =
+    generateSequence(1) { it + 1 }
+        .map { if (it == 1) base else "$base $it" }
+        .first { it !in taken }
 
 /** A label, an optional line saying what it does, and the switch. */
 @Composable
@@ -542,7 +553,6 @@ private val TEXT_SIZES =
  */
 internal object LookTags {
     const val THEME_NAME = "look:themeName"
-    const val THEME_SAVE = "look:themeSave"
     const val THEME_SAVE_CONFIRM = "look:themeSave:confirm"
     const val GRADIENT_TOP = "look:gradientTop"
     const val GRADIENT_BOTTOM = "look:gradientBottom"

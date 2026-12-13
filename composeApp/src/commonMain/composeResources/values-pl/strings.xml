@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Na tym telefonie i na każdym ekranie.</string>
     <string name="standalone_themes">Motywy</string>
     <string name="standalone_themes_saved">Zapisane wyglądy</string>
-    <string name="standalone_theme_save">Zapisz obecny wygląd…</string>
     <string name="standalone_theme_name">Nazwij ten wygląd</string>
     <string name="standalone_theme_save_action">Zapisz</string>
     <string name="standalone_theme_delete">Usuń</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Te poradniki i wpisy dotyczą zarówno Church Presenter na komputer, jak i tej aplikacji mobilnej.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">pl</string>
+    <string name="standalone_theme_default_name">Mój wygląd</string>
 </resources>

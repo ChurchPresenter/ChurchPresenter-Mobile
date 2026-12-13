@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Bu telefonda va barcha ekranlarda.</string>
     <string name="standalone_themes">Mavzular</string>
     <string name="standalone_themes_saved">Saqlangan ko'rinishlaringiz</string>
-    <string name="standalone_theme_save">Joriy ko'rinishni saqlash…</string>
     <string name="standalone_theme_name">Bu ko'rinishga nom bering</string>
     <string name="standalone_theme_save_action">Saqlash</string>
     <string name="standalone_theme_delete">O'chirish</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Bu qo‘llanmalar va maqolalar kompyuter uchun Church Presenter’ni ham, ushbu mobil ilovani ham qamrab oladi.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">uz</string>
+    <string name="standalone_theme_default_name">Mening ko‘rinishim</string>
 </resources>

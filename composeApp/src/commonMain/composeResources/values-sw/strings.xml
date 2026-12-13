@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Kwenye simu hii na kwenye kila skrini.</string>
     <string name="standalone_themes">Mandhari</string>
     <string name="standalone_themes_saved">Mionekano uliyohifadhi</string>
-    <string name="standalone_theme_save">Hifadhi mwonekano wa sasa…</string>
     <string name="standalone_theme_name">Ipe mwonekano huu jina</string>
     <string name="standalone_theme_save_action">Hifadhi</string>
     <string name="standalone_theme_delete">Futa</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Mafunzo na makala haya yanahusu Church Presenter ya kompyuta pamoja na programu hii ya simu.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">sw</string>
+    <string name="standalone_theme_default_name">Mwonekano wangu</string>
 </resources>

@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">На цьому телефоні та на всіх екранах.</string>
     <string name="standalone_themes">Теми</string>
     <string name="standalone_themes_saved">Ваші збережені вигляди</string>
-    <string name="standalone_theme_save">Зберегти поточний вигляд…</string>
     <string name="standalone_theme_name">Назвіть цей вигляд</string>
     <string name="standalone_theme_save_action">Зберегти</string>
     <string name="standalone_theme_delete">Видалити</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Ці уроки й статті стосуються як Church Presenter для комп’ютера, так і цього мобільного застосунку.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">uk</string>
+    <string name="standalone_theme_default_name">Мій стиль</string>
 </resources>

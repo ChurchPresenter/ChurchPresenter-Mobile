@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">在这台手机和所有屏幕上。</string>
     <string name="standalone_themes">主题</string>
     <string name="standalone_themes_saved">已保存的外观</string>
-    <string name="standalone_theme_save">保存当前外观…</string>
     <string name="standalone_theme_name">为此外观命名</string>
     <string name="standalone_theme_save_action">保存</string>
     <string name="standalone_theme_delete">删除</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">这些教程和文章既涵盖电脑版 Church Presenter，也涵盖本移动应用。</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">zh</string>
+    <string name="standalone_theme_default_name">我的样式</string>
 </resources>

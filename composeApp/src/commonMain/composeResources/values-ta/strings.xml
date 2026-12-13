@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">இந்தத் தொலைபேசியிலும் ஒவ்வொரு திரையிலும்.</string>
     <string name="standalone_themes">தீம்கள்</string>
     <string name="standalone_themes_saved">நீங்கள் சேமித்த தோற்றங்கள்</string>
-    <string name="standalone_theme_save">தற்போதைய தோற்றத்தைச் சேமி…</string>
     <string name="standalone_theme_name">இந்தத் தோற்றத்திற்குப் பெயரிடவும்</string>
     <string name="standalone_theme_save_action">சேமி</string>
     <string name="standalone_theme_delete">நீக்கு</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">இந்தப் பயிற்சிகளும் பதிவுகளும் கணினிக்கான Church Presenter, இந்த மொபைல் செயலி ஆகிய இரண்டையும் உள்ளடக்குகின்றன.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">ta</string>
+    <string name="standalone_theme_default_name">என் தோற்றம்</string>
 </resources>

@@ -182,6 +182,17 @@ class StandaloneViewModel(
     /** Looks this church has saved, newest last. */
     val savedThemes: StateFlow<List<NamedTheme>> = _savedThemes.asStateFlow()
 
+    // Not stored on its own: after a restart the look on screen is the one that matches it,
+    // so editing a saved look carries on where it left off.
+    private val _lookName = MutableStateFlow(_savedThemes.value.firstOrNull { it.theme == engine.theme.value }?.name)
+
+    /**
+     * The saved look being worked on — the one last picked or saved — or null after a
+     * built-in look or a reset. Saving again goes back into it instead of asking for a
+     * name, which is what someone tweaking their Sunday look expects.
+     */
+    val lookName: StateFlow<String?> = _lookName.asStateFlow()
+
     /** Built-in looks to start from. */
     val presets: List<NamedTheme> = SlideThemePresets.all
 
@@ -191,7 +202,37 @@ class StandaloneViewModel(
      * Copies the values in rather than remembering which entry they came from,
      * so deleting a saved look never changes what is on the screen.
      */
-    fun applyTheme(named: NamedTheme) = updateTheme { named.theme }
+    fun applyTheme(named: NamedTheme) {
+        updateTheme { named.theme }
+        restoreBackdrop(named)
+        _lookName.value = named.name
+    }
+
+    /**
+     * Puts back what was behind the words when [named] was saved. A photo or video that has
+     * since been removed from the device leaves the backdrop as it is rather than blanking it.
+     */
+    private fun restoreBackdrop(named: NamedTheme) {
+        val media = named.backdropMedia
+        when (named.backdrop) {
+            null -> Unit
+            SlideBackdrop.IMAGE -> backdropPhotos.value.firstOrNull { it.id == media }?.let(::setImageBackdrop)
+            SlideBackdrop.VIDEO -> backdropVideos.value.firstOrNull { it.fileName == media }?.let(::setVideoBackdrop)
+            else -> engine.setBackdrop(named.backdrop)
+        }
+    }
+
+    /**
+     * What a look's thumbnail is drawn on: its photo when it has one and the photo can be
+     * served, otherwise its plain backdrop. A video or the camera is drawn as the gradient —
+     * a strip of thumbnails each playing a video is not something to ask a phone for.
+     */
+    fun thumbnailBackdrop(named: NamedTheme): Pair<SlideBackdrop, String?> = when (named.backdrop) {
+        SlideBackdrop.IMAGE -> named.backdropMedia?.let { photos?.urlFor(it) }
+            ?.let { SlideBackdrop.IMAGE to it } ?: (SlideBackdrop.GRADIENT to null)
+        SlideBackdrop.BLACK -> SlideBackdrop.BLACK to null
+        else -> SlideBackdrop.GRADIENT to null
+    }
 
     /**
      * Adopts a built-in look. The church's name and the chords are not part of a
@@ -202,18 +243,29 @@ class StandaloneViewModel(
             named.theme.copy(brandLine = current.brandLine, showChords = current.showChords)
         }
         setBackdrop(SlideBackdrop.GRADIENT)
+        _lookName.value = null
     }
 
     /** Saves the current look under [name], replacing any saved look of that name. */
     fun saveCurrentTheme(name: String) {
         val trimmed = name.trim()
         if (trimmed.isBlank()) return
-        val entry = NamedTheme(trimmed, engine.theme.value)
-        writeSavedThemes(_savedThemes.value.filterNot { it.name == trimmed } + entry)
+        val backdrop = engine.backdrop.value
+        val media = when (backdrop) {
+            SlideBackdrop.IMAGE, SlideBackdrop.VIDEO -> engine.backdropUrl.value?.substringAfterLast('/')
+            else -> null
+        }
+        val entry = NamedTheme(trimmed, engine.theme.value, backdrop, media)
+        // Replaced where it stood, so updating a look does not move it to the end of the row.
+        val themes = _savedThemes.value
+        val at = themes.indexOfFirst { it.name == trimmed }
+        writeSavedThemes(if (at < 0) themes + entry else themes.toMutableList().apply { set(at, entry) })
+        _lookName.value = trimmed
     }
 
     fun deleteSavedTheme(name: String) {
         writeSavedThemes(_savedThemes.value.filterNot { it.name == name })
+        if (_lookName.value == name) _lookName.value = null
     }
 
     private fun readSavedThemes(): List<NamedTheme> {

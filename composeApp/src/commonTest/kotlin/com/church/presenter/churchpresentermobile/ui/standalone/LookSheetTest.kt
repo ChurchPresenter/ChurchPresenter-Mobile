@@ -181,36 +181,14 @@ class LookSheetTest {
     }
 
     @Test
-    fun savingALookAsksForANameFirst() = runComposeUiTest {
-        showLook()
-
-        assertFalse(exists(LookTags.THEME_NAME))
-        click(LookTags.THEME_SAVE)
-
-        assertTrue(exists(LookTags.THEME_NAME))
-    }
-
-    @Test
     fun aNamedLookIsSavedUnderThatName() = runComposeUiTest {
         var saved: String? = null
         showLook(onSaveTheme = { saved = it })
-        click(LookTags.THEME_SAVE)
 
         type(LookTags.THEME_NAME, "Evening")
         click(LookTags.THEME_SAVE_CONFIRM)
 
         assertEquals("Evening", saved)
-    }
-
-    @Test
-    fun savingALookClosesTheNameField() = runComposeUiTest {
-        showLook()
-        click(LookTags.THEME_SAVE)
-
-        type(LookTags.THEME_NAME, "Evening")
-        click(LookTags.THEME_SAVE_CONFIRM)
-
-        assertFalse(exists(LookTags.THEME_NAME))
     }
 
     // ── Colors ──────────────────────────────────────────────────────────

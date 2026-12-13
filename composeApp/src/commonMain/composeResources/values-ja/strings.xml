@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">この端末とすべての画面に表示されます。</string>
     <string name="standalone_themes">テーマ</string>
     <string name="standalone_themes_saved">保存した外観</string>
-    <string name="standalone_theme_save">現在の外観を保存…</string>
     <string name="standalone_theme_name">この外観に名前を付ける</string>
     <string name="standalone_theme_save_action">保存</string>
     <string name="standalone_theme_delete">削除</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">これらのチュートリアルと記事は、パソコン版 Church Presenter とこのモバイルアプリの両方を扱っています。</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">ja</string>
+    <string name="standalone_theme_default_name">マイスタイル</string>
 </resources>

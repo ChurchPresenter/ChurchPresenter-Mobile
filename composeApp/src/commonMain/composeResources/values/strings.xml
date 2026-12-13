@@ -751,9 +751,9 @@
     <string name="standalone_show_chords">Show chords</string>
     <string name="standalone_show_chords_hint">On this phone and on every screen.</string>
     <string name="standalone_themes">Presets</string>
-    <string name="standalone_theme_save">Save current look…</string>
     <string name="standalone_theme_name">Name this look</string>
     <string name="standalone_theme_save_action">Save</string>
+    <string name="standalone_theme_default_name">My look</string>
     <string name="standalone_theme_delete">Delete</string>
     <string name="standalone_show_reference_songs">Song heading</string>
     <string name="standalone_show_reference_bible">Bible reference</string>

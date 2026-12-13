@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Осы телефонда және барлық экрандарда.</string>
     <string name="standalone_themes">Тақырыптар</string>
     <string name="standalone_themes_saved">Сақталған көріністер</string>
-    <string name="standalone_theme_save">Ағымдағы көріністі сақтау…</string>
     <string name="standalone_theme_name">Бұл көрініске ат беріңіз</string>
     <string name="standalone_theme_save_action">Сақтау</string>
     <string name="standalone_theme_delete">Жою</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Бұл оқулықтар мен жазбалар компьютерге арналған Church Presenter туралы да, осы мобильді қолданба туралы да.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">kk</string>
+    <string name="standalone_theme_default_name">Менің көрінісім</string>
 </resources>

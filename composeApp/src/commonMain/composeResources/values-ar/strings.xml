@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">على هذا الهاتف وعلى كل الشاشات.</string>
     <string name="standalone_themes">السمات</string>
     <string name="standalone_themes_saved">مظاهرك المحفوظة</string>
-    <string name="standalone_theme_save">حفظ المظهر الحالي…</string>
     <string name="standalone_theme_name">سمِّ هذا المظهر</string>
     <string name="standalone_theme_save_action">حفظ</string>
     <string name="standalone_theme_delete">حذف</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">تتناول هذه الدروس والمقالات برنامج Church Presenter للحاسوب وهذا التطبيق للجوال معًا.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">ar</string>
+    <string name="standalone_theme_default_name">مظهري</string>
 </resources>

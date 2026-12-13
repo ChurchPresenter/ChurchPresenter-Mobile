@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Sa teleponong ito at sa bawat screen.</string>
     <string name="standalone_themes">Mga tema</string>
     <string name="standalone_themes_saved">Mga naka-save mong hitsura</string>
-    <string name="standalone_theme_save">I-save ang kasalukuyang hitsura…</string>
     <string name="standalone_theme_name">Pangalanan ang hitsurang ito</string>
     <string name="standalone_theme_save_action">I-save</string>
     <string name="standalone_theme_delete">Burahin</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Saklaw ng mga tutorial at post na ito ang Church Presenter para sa computer at ang mobile app na ito.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">tl</string>
+    <string name="standalone_theme_default_name">Aking itsura</string>
 </resources>

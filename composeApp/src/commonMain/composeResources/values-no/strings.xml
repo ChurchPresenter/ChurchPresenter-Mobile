@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">På denne telefonen og på alle skjermer.</string>
     <string name="standalone_themes">Temaer</string>
     <string name="standalone_themes_saved">Dine lagrede utseender</string>
-    <string name="standalone_theme_save">Lagre gjeldende utseende…</string>
     <string name="standalone_theme_name">Gi utseendet et navn</string>
     <string name="standalone_theme_save_action">Lagre</string>
     <string name="standalone_theme_delete">Slett</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Disse veiledningene og innleggene dekker både Church Presenter for datamaskin og denne mobilappen.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">no</string>
+    <string name="standalone_theme_default_name">Mitt utseende</string>
 </resources>

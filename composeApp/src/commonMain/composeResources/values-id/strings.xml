@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Di ponsel ini dan di setiap layar.</string>
     <string name="standalone_themes">Tema</string>
     <string name="standalone_themes_saved">Tampilan tersimpan Anda</string>
-    <string name="standalone_theme_save">Simpan tampilan saat ini…</string>
     <string name="standalone_theme_name">Beri nama tampilan ini</string>
     <string name="standalone_theme_save_action">Simpan</string>
     <string name="standalone_theme_delete">Hapus</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Tutorial dan artikel ini membahas Church Presenter untuk komputer sekaligus aplikasi seluler ini.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">id</string>
+    <string name="standalone_theme_default_name">Tampilan saya</string>
 </resources>

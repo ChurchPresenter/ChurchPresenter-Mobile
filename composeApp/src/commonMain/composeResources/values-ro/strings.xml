@@ -908,7 +908,6 @@
     <string name="standalone_show_chords_hint">Pe acest telefon și pe fiecare ecran.</string>
     <string name="standalone_themes">Teme</string>
     <string name="standalone_themes_saved">Aspectele tale salvate</string>
-    <string name="standalone_theme_save">Salvează aspectul curent…</string>
     <string name="standalone_theme_name">Denumește acest aspect</string>
     <string name="standalone_theme_save_action">Salvează</string>
     <string name="standalone_theme_delete">Șterge</string>
@@ -1518,4 +1517,5 @@
     <string name="learn_note">Aceste tutoriale și articole se referă atât la Church Presenter pentru calculator, cât și la această aplicație mobilă.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">ro</string>
+    <string name="standalone_theme_default_name">Aspectul meu</string>
 </resources>

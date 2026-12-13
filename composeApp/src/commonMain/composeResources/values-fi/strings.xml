@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Tässä puhelimessa ja kaikilla näytöillä.</string>
     <string name="standalone_themes">Teemat</string>
     <string name="standalone_themes_saved">Tallentamasi ulkoasut</string>
-    <string name="standalone_theme_save">Tallenna nykyinen ulkoasu…</string>
     <string name="standalone_theme_name">Nimeä tämä ulkoasu</string>
     <string name="standalone_theme_save_action">Tallenna</string>
     <string name="standalone_theme_delete">Poista</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Nämä opetusvideot ja kirjoitukset käsittelevät sekä tietokoneen Church Presenteria että tätä mobiilisovellusta.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">fi</string>
+    <string name="standalone_theme_default_name">Oma ulkoasu</string>
 </resources>

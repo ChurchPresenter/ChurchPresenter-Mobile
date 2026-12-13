@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">На этом телефоне и на всех экранах.</string>
     <string name="standalone_themes">Темы</string>
     <string name="standalone_themes_saved">Сохранённые оформления</string>
-    <string name="standalone_theme_save">Сохранить текущее оформление…</string>
     <string name="standalone_theme_name">Название оформления</string>
     <string name="standalone_theme_save_action">Сохранить</string>
     <string name="standalone_theme_delete">Удалить</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Эти уроки и статьи посвящены как Church Presenter для компьютера, так и этому мобильному приложению.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">ru</string>
+    <string name="standalone_theme_default_name">Мой стиль</string>
 </resources>

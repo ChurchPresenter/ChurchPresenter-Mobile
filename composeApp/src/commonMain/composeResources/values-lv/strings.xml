@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Šajā tālrunī un visos ekrānos.</string>
     <string name="standalone_themes">Motīvi</string>
     <string name="standalone_themes_saved">Jūsu saglabātie izskati</string>
-    <string name="standalone_theme_save">Saglabāt pašreizējo izskatu…</string>
     <string name="standalone_theme_name">Nosauciet šo izskatu</string>
     <string name="standalone_theme_save_action">Saglabāt</string>
     <string name="standalone_theme_delete">Dzēst</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Šīs pamācības un raksti aptver gan Church Presenter datoram, gan šo mobilo lietotni.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">lv</string>
+    <string name="standalone_theme_default_name">Mans izskats</string>
 </resources>

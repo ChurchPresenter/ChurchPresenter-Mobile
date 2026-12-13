@@ -908,7 +908,6 @@
     <string name="standalone_show_chords_hint">Selles telefonis ja igal ekraanil.</string>
     <string name="standalone_themes">Teemad</string>
     <string name="standalone_themes_saved">Sinu salvestatud välimused</string>
-    <string name="standalone_theme_save">Salvesta praegune välimus…</string>
     <string name="standalone_theme_name">Anna välimusele nimi</string>
     <string name="standalone_theme_save_action">Salvesta</string>
     <string name="standalone_theme_delete">Kustuta</string>
@@ -1518,4 +1517,5 @@
     <string name="learn_note">Need õpetused ja postitused käsitlevad nii arvutile mõeldud Church Presenterit kui ka seda mobiilirakendust.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">et</string>
+    <string name="standalone_theme_default_name">Minu kujundus</string>
 </resources>

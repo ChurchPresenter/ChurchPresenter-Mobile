@@ -877,7 +877,6 @@
     <string name="standalone_show_chords_hint">Na ovom telefonu i na svim zaslonima.</string>
     <string name="standalone_themes">Teme</string>
     <string name="standalone_themes_saved">Vaši spremljeni izgledi</string>
-    <string name="standalone_theme_save">Spremi trenutni izgled…</string>
     <string name="standalone_theme_name">Imenujte ovaj izgled</string>
     <string name="standalone_theme_save_action">Spremi</string>
     <string name="standalone_theme_delete">Izbriši</string>
@@ -1487,4 +1486,5 @@
     <string name="learn_note">Ove upute i objave obuhvaćaju i Church Presenter za računalo i ovu mobilnu aplikaciju.</string>
     <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
     <string name="learn_site_language" translatable="false">hr</string>
+    <string name="standalone_theme_default_name">Moj izgled</string>
 </resources>
