@@ -69,7 +69,7 @@ import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
@@ -143,9 +143,9 @@ fun LiveBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = AppDimens.space12, end = AppDimens.space12, bottom = 8.dp),
+                .padding(start = AppTheme.spacing.spacing12, end = AppTheme.spacing.spacing12, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         ) {
             val openLabel = stringResource(Res.string.cd_live_open)
             Thumbnail(
@@ -298,8 +298,8 @@ internal fun LiveViewContent(viewModel: StandaloneViewModel, onCleared: () -> Un
                 .testTag(StandaloneTags.LIVE_VIEW)
                 .navigationBarsPadding()
                 .verticalScrollWithScrollbar(rememberScrollState())
-                .padding(horizontal = AppDimens.space20, vertical = AppDimens.space8),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+                .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             SlidePreview(slide, deck.slides.size, index, Modifier.testTag(StandaloneTags.PREVIEW))
             if (slide.backdrop == SlideBackdrop.CAMERA) {

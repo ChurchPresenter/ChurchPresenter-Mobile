@@ -2,7 +2,7 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 import kotlin.test.assertEquals

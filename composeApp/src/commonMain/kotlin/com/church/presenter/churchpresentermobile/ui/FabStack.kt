@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.icons.ic_checklist_outlined
@@ -37,7 +36,7 @@ import com.church.presenter.churchpresentermobile.strings.cd_cast
 import com.church.presenter.churchpresentermobile.strings.cd_select
 import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -147,11 +146,11 @@ fun SquareFab(
     modifier: Modifier = Modifier,
     busy: Boolean = false,
 ) {
-    val shape = RoundedCornerShape(AppDimens.radiusFab)
+    val shape = AppTheme.shapes.radius16
     val waiting = stringResource(Res.string.cd_waiting_for_desktop)
     Box(
         modifier = modifier
-            .size(AppDimens.fabSize)
+            .size(AppTheme.sizes.size56)
             .shadow(elevation = 14.dp, shape = shape, spotColor = shadowColor, ambientColor = shadowColor)
             .clip(shape)
             .background(containerColor)

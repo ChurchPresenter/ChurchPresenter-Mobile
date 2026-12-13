@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.icons.ic_cast_connected
@@ -48,7 +47,7 @@ import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.ui.QrCodeImage
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -76,7 +75,7 @@ internal fun OutputTargetsContent(sinks: List<SinkStatus>, modifier: Modifier = 
     run {
         Column(
             modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Text(
                 text = stringResource(Res.string.outputs_title),
@@ -142,10 +141,10 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space16),
-        verticalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Text(
             text = stringResource(
@@ -171,7 +170,7 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
                     text = stringResource(Res.string.outputs_open_cast_settings),
                     color = colors.accent,
                     fontSize = 13.sp,
-                    modifier = Modifier.padding(start = AppDimens.space8),
+                    modifier = Modifier.padding(start = AppTheme.spacing.spacing08),
                 )
             }
         }
@@ -188,11 +187,11 @@ private fun DisplayUrlCard(url: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space16),
+            .padding(AppTheme.spacing.spacing16),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Text(
             text = stringResource(Res.string.outputs_url_label),
@@ -238,11 +237,11 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space14),
+            .padding(AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space12),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             imageVector = when (status.state) {

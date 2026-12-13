@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.KeyboardOptions
 import com.church.presenter.churchpresentermobile.ui.layoutSafe
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
@@ -71,12 +70,12 @@ internal fun ColorField(
         Text(label.uppercase(), color = colors.muted, fontSize = 10.sp, letterSpacing = 0.08.sp)
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(AppDimens.radiusCard))
+                .clip(AppTheme.shapes.radius16)
                 .background(colors.surface)
-                .padding(horizontal = AppDimens.space12, vertical = 10.dp),
+                .padding(horizontal = AppTheme.spacing.spacing12, vertical = 10.dp),
         ) {
             ColorSwatch(
                 color = parsed,

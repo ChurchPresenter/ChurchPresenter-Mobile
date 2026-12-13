@@ -53,7 +53,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.WsMessageType
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.ClearOutcome
@@ -107,8 +107,8 @@ fun ClearContentSheet(
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .verticalScrollWithScrollbar(rememberScrollState())
-                .padding(horizontal = AppDimens.space20, vertical = AppDimens.space8),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+                .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Text(
                 text = stringResource(Res.string.library_clear_title),
@@ -178,7 +178,7 @@ fun ClearContentSheet(
                 )
             }
 
-            Box(Modifier.padding(bottom = AppDimens.space16))
+            Box(Modifier.padding(bottom = AppTheme.spacing.spacing16))
         }
     }
 

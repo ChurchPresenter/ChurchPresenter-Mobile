@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -57,7 +56,7 @@ import com.church.presenter.churchpresentermobile.model.ImportPreview
 import com.church.presenter.churchpresentermobile.ui.TextDocumentExporter
 import com.church.presenter.churchpresentermobile.ui.MultiDocumentPicker
 import com.church.presenter.churchpresentermobile.ui.TextDocumentPicker
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryShareViewModel
@@ -138,8 +137,8 @@ internal fun ShareSheetContent(
                 .fillMaxWidth()
                 .navigationBarsPadding()
                 .verticalScrollWithScrollbar(rememberScrollState())
-                .padding(horizontal = AppDimens.space20, vertical = AppDimens.space8),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+                .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Text(
                 text = stringResource(Res.string.share_title),
@@ -214,7 +213,7 @@ internal fun ShareSheetContent(
                 }
             }
 
-            Box(Modifier.padding(bottom = AppDimens.space16))
+            Box(Modifier.padding(bottom = AppTheme.spacing.spacing16))
         }
     }
 }
@@ -231,10 +230,10 @@ private fun PreviewCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(LibraryTags.SHARE_PREVIEW)
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space16),
-        verticalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         if (preview.isEmpty) {
             Text(stringResource(Res.string.import_nothing), color = colors.muted, fontSize = 13.sp)
@@ -264,7 +263,7 @@ private fun PreviewCard(
                 color = colors.muted,
                 fontSize = 12.sp,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Box(Modifier.weight(1f)) {
                     ActionButton(
                         stringResource(Res.string.import_keep_mine),
@@ -310,9 +309,9 @@ private fun ResultText(
         lineHeight = 18.sp,
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space14),
+            .padding(AppTheme.spacing.spacing16),
     )
 }
 
@@ -327,7 +326,7 @@ private fun ActionButton(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusButton))
+            .clip(AppTheme.shapes.radius12)
             .background(if (isPrimary) colors.accent else colors.surfaceStrong)
             .clickable(onClick = onClick)
             .padding(vertical = 13.dp),

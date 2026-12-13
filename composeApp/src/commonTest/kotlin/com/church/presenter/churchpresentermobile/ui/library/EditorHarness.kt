@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.library
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /** Opening the library's two editor screens. */

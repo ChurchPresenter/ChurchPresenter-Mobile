@@ -56,7 +56,7 @@ import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -140,7 +140,7 @@ fun DisplaySettingsPage(
         )
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(AppDimens.space12)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
         OutputTargetsContent(sinks, Modifier.testTag(StandaloneTags.DISPLAY_OUTPUTS))
         TvPicker(source = phoneSource(sinks, settings.reportedDeviceName))
         LookHeader(onOpenAdvanced = { showLook = true })

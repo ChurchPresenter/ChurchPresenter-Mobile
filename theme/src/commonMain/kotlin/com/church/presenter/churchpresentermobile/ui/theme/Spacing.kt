@@ -1,0 +1,77 @@
+package com.church.presenter.churchpresentermobile.ui.theme
+
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+/**
+ * The spacing scale, from the design's Spacing and sizing board. Each name is its value in dp.
+ *
+ * Read it through [AppTheme.spacing].
+ */
+object AppSpacing {
+    /** Icon to label gap (8 inside buttons), badge offset. */
+    val spacing04: Dp = 4.dp
+
+    /** Gaps inside a control, between chips. */
+    val spacing08: Dp = 8.dp
+
+    /** Between stacked controls. */
+    val spacing12: Dp = 12.dp
+
+    /** Screen margin on phones, card padding. */
+    val spacing16: Dp = 16.dp
+
+    /** Dialog padding at the sides. */
+    val spacing20: Dp = 20.dp
+
+    /** Screen margin on tablets, dialog padding. */
+    val spacing24: Dp = 24.dp
+
+    /** Between sections. */
+    val spacing32: Dp = 32.dp
+}
+
+/**
+ * Component sizes, from the design's Spacing and sizing board. Each name is its value in dp;
+ * the KDoc says what uses it.
+ *
+ * Touch targets are 48dp on both platforms (Android asks 48dp, iOS 44pt).
+ * Read it through [AppTheme.sizes].
+ */
+object AppSizes {
+    /** Icon in a dense place. */
+    val size20: Dp = 20.dp
+
+    /** Icon in an icon button or a floating button. */
+    val size24: Dp = 24.dp
+
+    /** Small button (dense rows only); a segment inside the segmented track. */
+    val size40: Dp = 40.dp
+
+    /** Minimum touch target; button, icon button, segmented track and nav rail row height. */
+    val size48: Dp = 48.dp
+
+    /** Single-line text field height. */
+    val size52: Dp = 52.dp
+
+    /** Floating action button; screen header. */
+    val size56: Dp = 56.dp
+
+    /** Screen header with a subtitle. */
+    val size64: Dp = 64.dp
+
+    /** Bottom tab bar, before the system gesture inset is added. */
+    val size72: Dp = 72.dp
+
+    /** Minimum height of a multiline text field. */
+    val size112: Dp = 112.dp
+
+    /** Tablet nav rail width. */
+    val size240: Dp = 240.dp
+
+    /** Width at which a phone layout becomes a tablet one (nav rail, 24dp margins). */
+    val size600: Dp = 600.dp
+
+    /** Widest the content column grows on a tablet. */
+    val size840: Dp = 840.dp
+}

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
@@ -105,7 +104,7 @@ import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SearchField
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.EmptyState
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
 import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
@@ -211,8 +210,8 @@ fun LibraryScreen(
 
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = AppDimens.space16),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+            modifier = Modifier.fillMaxSize().padding(horizontal = AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             SearchField(
                 value = query,
@@ -225,7 +224,7 @@ fun LibraryScreen(
                 // Four chips overflow a narrow phone, and the Bible one carries
                 // a translation's full name.
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 SyncChip(
                     settings = settings,
@@ -286,7 +285,7 @@ fun LibraryScreen(
                     NoResultsHint(Modifier.testTag(LibraryTags.NO_RESULTS))
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(AppDimens.space8),
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                 ) {
                     if (songs.isNotEmpty()) {
                         item {
@@ -340,7 +339,7 @@ fun LibraryScreen(
             contentColor = colors.onAccent,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(AppDimens.space16)
+                .padding(AppTheme.spacing.spacing16)
                 .testTag(LibraryTags.ADD),
         ) {
             Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
@@ -411,16 +410,16 @@ private fun LibraryRow(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(LibraryTags.row(id))
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
             // Deliberately not clickable. The Library is for writing and keeping
             // content; a tap here used to put the item straight on the audience
             // screen, which meant browsing your own library projected it. Going
             // live belongs to the presenting surfaces — the Songs tab for songs,
             // the Notices screen for notices.
-            .padding(AppDimens.space14),
+            .padding(AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space12),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         icon(colors.muted)
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -473,7 +472,7 @@ private fun RowAction(
         fontSize = 11.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = modifier
-            .clip(RoundedCornerShape(AppDimens.radiusChip))
+            .clip(AppTheme.shapes.radius12)
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 6.dp),
     )
@@ -498,7 +497,7 @@ private fun OriginBadge(origin: ContentOrigin, modifier: Modifier = Modifier) {
         fontSize = 10.sp,
         fontWeight = FontWeight.Medium,
         modifier = modifier
-            .clip(RoundedCornerShape(AppDimens.radiusChip))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.surfaceStrong)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
@@ -535,9 +534,9 @@ private fun HintCard(title: String, body: String, modifier: Modifier = Modifier)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space16),
+            .padding(AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(title, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
@@ -616,10 +615,10 @@ private fun BibleChip(
     Box {
         Row(
             modifier = modifier
-                .clip(RoundedCornerShape(AppDimens.radiusPill))
+                .clip(AppTheme.shapes.full)
                 .background(colors.surface)
                 .clickable { expanded = true }
-                .padding(horizontal = AppDimens.space12, vertical = 6.dp),
+                .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
@@ -657,7 +656,7 @@ private fun BibleChip(
                 text = stringResource(Res.string.library_bible_menu_title),
                 color = colors.muted,
                 fontSize = 11.sp,
-                modifier = Modifier.padding(horizontal = AppDimens.space12, vertical = 6.dp),
+                modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
             )
             installed.forEach { bible ->
                 DropdownMenuItem(
@@ -736,10 +735,10 @@ private fun SyncChip(settings: AppSettings, onClick: () -> Unit, modifier: Modif
 
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(AppDimens.radiusPill))
+            .clip(AppTheme.shapes.full)
             .background(colors.surface)
             .clickable(onClick = onClick)
-            .padding(horizontal = AppDimens.space12, vertical = 6.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -765,10 +764,10 @@ private fun ShareChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(AppDimens.radiusPill))
+            .clip(AppTheme.shapes.full)
             .background(colors.surface)
             .clickable(onClick = onClick)
-            .padding(horizontal = AppDimens.space12, vertical = 6.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -807,10 +806,10 @@ private fun StorageChip(
 
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(AppDimens.radiusPill))
+            .clip(AppTheme.shapes.full)
             .background(colors.surface)
             .clickable(onClick = onClick)
-            .padding(horizontal = AppDimens.space12, vertical = 6.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {

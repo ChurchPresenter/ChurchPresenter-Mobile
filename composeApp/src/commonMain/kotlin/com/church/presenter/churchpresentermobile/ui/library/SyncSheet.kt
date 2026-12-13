@@ -30,7 +30,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import org.jetbrains.compose.resources.stringResource
@@ -67,8 +67,8 @@ fun SyncSheet(
                 .navigationBarsPadding()
                 // Two sections plus an address block overflow a phone screen.
                 .verticalScrollWithScrollbar(rememberScrollState())
-                .padding(horizontal = AppDimens.space20, vertical = AppDimens.space8),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+                .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Text(
                 text = stringResource(Res.string.sync_title),
@@ -100,7 +100,7 @@ fun SyncSheet(
                 SyncSection.BIBLE -> BibleSyncSection(bibles, settings)
             }
 
-            Box(Modifier.padding(bottom = AppDimens.space16))
+            Box(Modifier.padding(bottom = AppTheme.spacing.spacing16))
         }
     }
 }

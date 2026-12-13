@@ -12,7 +12,7 @@ import com.church.presenter.churchpresentermobile.bibleimport.catalog.EBibleCata
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.FakeWebFetcher
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.ok
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click

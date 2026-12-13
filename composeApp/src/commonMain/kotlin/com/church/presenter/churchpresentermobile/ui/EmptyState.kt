@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 /**
@@ -44,7 +44,7 @@ fun EmptyState(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         ) {
             Text(
                 text = title,
@@ -62,7 +62,7 @@ fun EmptyState(
             )
             if (actionLabel != null && actionIcon != null && onAction != null) {
                 // Bounded so the button does not stretch the width of a tablet.
-                Box(Modifier.padding(top = AppDimens.space8).widthIn(max = 300.dp)) {
+                Box(Modifier.padding(top = AppTheme.spacing.spacing08).widthIn(max = 300.dp)) {
                     OutlineActionButton(
                         label = actionLabel,
                         icon = actionIcon,

@@ -54,7 +54,7 @@ import com.church.presenter.churchpresentermobile.strings.standalone_slide_posit
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -85,8 +85,8 @@ internal fun SlidePreview(slide: Slide, total: Int, index: Int, modifier: Modifi
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(SCREEN_ASPECT_RATIO)
-                .clip(RoundedCornerShape(AppDimens.radiusChip))
-                .border(1.dp, colors.border, RoundedCornerShape(AppDimens.radiusChip)),
+                .clip(AppTheme.shapes.radius12)
+                .border(1.dp, colors.border, AppTheme.shapes.radius12),
         ) {
             StandaloneOutputScreen(slide, playsVideo = false)
         }
@@ -102,7 +102,7 @@ internal fun SectionList(
     onSelect: (Int) -> Unit,
 ) {
     val colors = LocalAppColors.current
-    Column(verticalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         OverlineRow(title)
         LazyColumn(
             modifier = Modifier.fillMaxWidth().heightIn(max = 230.dp),
@@ -166,9 +166,9 @@ internal fun EmptyDeckHint(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space16),
+            .padding(AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
@@ -194,7 +194,7 @@ internal fun TransportRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         ControlButton(
             label = stringResource(Res.string.standalone_prev),
@@ -224,8 +224,8 @@ internal fun StateRow(
 ) {
     val colors = LocalAppColors.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(bottom = AppDimens.space16),
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+        modifier = Modifier.fillMaxWidth().padding(bottom = AppTheme.spacing.spacing16),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         ControlButton(
             label = stringResource(Res.string.standalone_blank),

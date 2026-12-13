@@ -60,7 +60,7 @@ import com.church.presenter.churchpresentermobile.library.BibleSyncOutcome
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleSyncViewModel
@@ -99,7 +99,7 @@ internal fun BibleSyncSection(
 
     var pendingRemoval by remember { mutableStateOf<String?>(null) }
 
-    Column(verticalArrangement = Arrangement.spacedBy(AppDimens.space12)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
         Text(
             text = stringResource(Res.string.bible_sync_explain),
             color = colors.muted,
