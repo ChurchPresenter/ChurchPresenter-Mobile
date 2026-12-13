@@ -203,6 +203,7 @@ jobs:
         # coverage block lands on the summary page of the run a reviewer actually opens.
         run: >-
           ./gradlew :composeApp:jacocoTestReport :composeApp:jacocoTestCoverageVerification
+          :theme:jacocoTestCoverageVerification
           -PstepSummary="$GITHUB_STEP_SUMMARY" --continue
       # Every counter, its floor, and the figure this run measured, as one comment on
       # the pull request — the same table the desktop app posts, read from the same
