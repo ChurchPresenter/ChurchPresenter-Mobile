@@ -1397,20 +1397,26 @@ fun App(
                             onMenu = if (hasDrawer) ({ coroutineScope.launch { drawerState.open() } }) else null,
                         )
                         Box(modifier = Modifier.weight(1f).fillMaxSize()) {
-                            Column(modifier = Modifier.fillMaxSize()) {
-                                // A split tab hangs a header over each of its panes,
-                                // so the shell stands back. Tabs that have not been
-                                // split yet still get the one bar across the top.
-                                if (!tabDrawsOwnHeader(selectedTab, twoPane)) appHeader()
-                                Box(modifier = Modifier.weight(1f)) { renderTab(selectedTab) }
-                                if (showsLiveBar) liveBar()
-                            }
                             // The one gear for the whole window, in its top-right
                             // corner, over whichever header happens to be there. The
                             // calendar's right pane keeps Add service there, so that
                             // tab draws the gear in its own header instead.
                             val calendarOpen = selectedTab == AppTab.CALENDAR ||
                                 (selectedTab == AppTab.MORE && moreDestination == MoreDestination.CALENDAR)
+                            // The corner carries the live chip too, so the headers beneath
+                            // it must not draw a second one — except the calendar's, which
+                            // is where the chip goes while the corner stands down.
+                            val paneAccessory = if (calendarOpen) LocalHeaderAccessory.current else null
+                            CompositionLocalProvider(LocalHeaderAccessory provides paneAccessory) {
+                                Column(modifier = Modifier.fillMaxSize()) {
+                                    // A split tab hangs a header over each of its panes,
+                                    // so the shell stands back. Tabs that have not been
+                                    // split yet still get the one bar across the top.
+                                    if (!tabDrawsOwnHeader(selectedTab, twoPane)) appHeader()
+                                    Box(modifier = Modifier.weight(1f)) { renderTab(selectedTab) }
+                                    if (showsLiveBar) liveBar()
+                                }
+                            }
                             if (!calendarOpen) Row(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)

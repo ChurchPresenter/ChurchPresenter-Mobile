@@ -137,7 +137,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
             // Dispatch to main thread so Kotlin Compose state updates safely.
             var values: [String: String] = [:]
             for key in rcDefaults.keys {
-                values[key] = rc[key].stringValue ?? ""
+                values[key] = rc[key].stringValue
             }
             DispatchQueue.main.async {
                 KotlinRemoteConfig.shared.applyValues(values: values)
