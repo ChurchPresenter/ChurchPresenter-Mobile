@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.model.Slide
@@ -240,7 +241,10 @@ private fun ColumnScope.SlideWords(slide: Slide, bodySize: TextUnit, textColor: 
         val bodyText = slide.displayBody()
         val bodyStyle = TextStyle(
             fontSize = bodySize,
-            lineHeight = bodySize * BODY_LINE_HEIGHT,
+            // Relative, so it shrinks with the words. A fixed `bodySize * 1.32` kept
+            // every line at full height while auto-fit shrank the letters, so a long
+            // stanza still overflowed and lost its last lines off the bottom.
+            lineHeight = BODY_LINE_HEIGHT.em,
             fontFamily = slide.theme.font.toFontFamily(),
             color = textColor,
             textAlign = slide.theme.textAlign.toTextAlign(),
