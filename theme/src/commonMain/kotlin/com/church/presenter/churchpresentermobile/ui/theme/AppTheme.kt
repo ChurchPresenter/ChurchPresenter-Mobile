@@ -168,7 +168,7 @@ object AppTheme {
     val typography: AppTypography
         @Composable @ReadOnlyComposable get() = LocalAppTypography.current
 
-    /** The shadows for the current light or dark mode; use with [elevation]. */
+    /** Shadow elevations, and the dark-mode hairline; use with `Modifier.shadow`. */
     val elevation: AppElevation
         @Composable @ReadOnlyComposable get() = LocalAppElevation.current
 

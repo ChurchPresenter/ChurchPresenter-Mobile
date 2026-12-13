@@ -263,16 +263,12 @@ class DesignTokensTest {
     // ── Elevation ────────────────────────────────────────────────────────
 
     @Test
-    fun aFlatSurfaceHasNoShadow() {
-        assertEquals(null, appElevationFor(isDark = false).shadowOf(ElevationLevel.Flat))
-        assertEquals(null, appElevationFor(isDark = true).shadowOf(ElevationLevel.Flat))
-    }
-
-    @Test
-    fun eachLevelFloatsFurtherThanTheOneBelow() {
-        for (elevation in listOf(appElevationFor(isDark = false), appElevationFor(isDark = true))) {
-            val offsets = ElevationLevel.entries.drop(1).map { elevation.shadowOf(it)!!.offsetY.value }
-            assertEquals(offsets.sorted(), offsets)
+    fun eachLevelFloatsHigherThanTheOneBelow() {
+        for (e in listOf(appElevationFor(isDark = false), appElevationFor(isDark = true))) {
+            val levels = listOf(e.level0, e.level1, e.level2, e.level3, e.level4)
+            assertEquals(0f, e.level0.value)
+            assertEquals(levels.sortedBy { it.value }, levels)
+            assertEquals(levels.size, levels.toSet().size)
         }
     }
 

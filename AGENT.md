@@ -72,15 +72,16 @@ IconButton(onClick = { ... }) {
   |---|---|---|
   | Color | `AppTheme.colors.text`, `.muted`, `.accent`, `.danger`… | `DesignTokens.kt` (light + dark) |
   | Corner radius | `AppTheme.shapes.radius12`, `.full`, `.radius24Top`; as `Dp`: `AppTheme.radius.radius12` | `Shapes.kt` |
-  | Type style | `AppTheme.typography.titleLarge`, `.bodyMedium`, `.labelLarge`, `.caption`, `.overline`… | `Typography.kt` |
+  | Type style | `AppTheme.typography.titleLarge`, `.bodyMedium`, `.labelLarge`, `.caption`, `.overline`… | `AppTypography.kt` |
   | Spacing / padding / gap | `AppTheme.spacing.spacing08`, `.spacing16`… | `Spacing.kt` |
   | Component size | `AppTheme.sizes.size48`, `.size56`, `.size72`… (KDoc says what each is for) | `Spacing.kt` |
-  | Shadow | `Modifier.elevation(ElevationLevel.Overlay, shape, AppTheme.elevation)` | `Elevation.kt` |
+  | Shadow | `Modifier.shadow(AppTheme.elevation.level3, shape)`, plus a border in `AppTheme.elevation.hairline` when it isn't null (dark mode) | `AppElevation.kt` |
 
 - 🔢 **Token names are their values**: `spacing08` is 8dp, `radius12` is 12dp, `size72` is 72dp.
+- 📘 Adding or changing a token: follow `theme/AGENT.md` (naming, light + dark, contrast, tests).
 - ❌ **NEVER** write a literal in a composable: no `Color(0x…)`, no `RoundedCornerShape(12.dp)`,
   no `fontSize = 14.sp` / `fontWeight = …` / `lineHeight = …`, no spacing or padding `n.dp`,
-  no `Modifier.shadow(...)`, no Material `tonalElevation`.
+  no `Modifier.shadow(n.dp)`, no Material `tonalElevation`.
 - ❌ **NEVER** keep a private copy of a token ("`private val CardRadius = 14.dp`") — that is a
   literal with a name.
 - ➕ **The value you need is missing?** Add it to the theme first — both light and dark for a
