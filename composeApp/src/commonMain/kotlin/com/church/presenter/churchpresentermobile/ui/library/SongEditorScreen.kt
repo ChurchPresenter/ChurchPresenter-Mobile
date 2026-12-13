@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
@@ -82,7 +81,7 @@ import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryEditorViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -136,9 +135,9 @@ fun SongEditorScreen(
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = AppDimens.space16)
+                .padding(horizontal = AppTheme.spacing.spacing16)
                 .testTag(LibraryTags.EDITOR_LIST),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             item {
                 EditorField(
@@ -150,7 +149,7 @@ fun SongEditorScreen(
                 )
             }
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                     EditorField(
                         label = stringResource(Res.string.editor_field_number),
                         value = song.number,
@@ -195,7 +194,7 @@ fun SongEditorScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(SCREEN_ASPECT_RATIO)
-                            .clip(RoundedCornerShape(AppDimens.radiusChip)),
+                            .clip(AppTheme.shapes.radius12),
                     ) {
                         StandaloneOutputScreen(preview)
                     }
@@ -250,7 +249,7 @@ fun SongEditorScreen(
                     )
                 }
             }
-            item { Box(Modifier.size(AppDimens.space16)) }
+            item { Box(Modifier.size(AppTheme.spacing.spacing16)) }
         }
 
         EditorActions(
@@ -283,10 +282,10 @@ private fun SectionCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .padding(AppDimens.space12),
-        verticalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            .padding(AppTheme.spacing.spacing12),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         SegmentedControl(
             options = SECTION_TYPES.map { it.label() },
@@ -314,7 +313,7 @@ private fun SectionCard(
                 text = "${index + 1}",
                 color = colors.muted,
                 fontSize = 11.sp,
-                modifier = Modifier.padding(end = AppDimens.space8),
+                modifier = Modifier.padding(end = AppTheme.spacing.spacing08),
             )
             if (canSplit) {
                 IconAction(
@@ -366,7 +365,7 @@ private fun IconAction(
         contentDescription = description,
         tint = tint ?: colors.muted,
         modifier = modifier
-            .clip(RoundedCornerShape(AppDimens.radiusChip))
+            .clip(AppTheme.shapes.radius12)
             .clickable(onClick = onClick)
             .padding(6.dp)
             .size(16.dp),
@@ -420,14 +419,14 @@ internal fun EditorActions(canSave: Boolean, onCancel: () -> Unit, onSave: () ->
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.background)
-            .padding(AppDimens.space16),
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+            .padding(AppTheme.spacing.spacing16),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Box(
             modifier = Modifier
                 .weight(1f)
                 .testTag(LibraryTags.CANCEL)
-                .clip(RoundedCornerShape(AppDimens.radiusButton))
+                .clip(AppTheme.shapes.radius12)
                 .background(colors.surface)
                 .clickable(onClick = onCancel)
                 .padding(vertical = 13.dp),
@@ -439,7 +438,7 @@ internal fun EditorActions(canSave: Boolean, onCancel: () -> Unit, onSave: () ->
             modifier = Modifier
                 .weight(1f)
                 .testTag(LibraryTags.SAVE)
-                .clip(RoundedCornerShape(AppDimens.radiusButton))
+                .clip(AppTheme.shapes.radius12)
                 .background(if (canSave) colors.accent else colors.surface)
                 .clickable(enabled = canSave, onClick = onSave)
                 .padding(vertical = 13.dp),

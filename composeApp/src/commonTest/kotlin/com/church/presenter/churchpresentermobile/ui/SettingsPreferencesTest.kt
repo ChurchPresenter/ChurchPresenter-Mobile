@@ -6,7 +6,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.SettingsViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals

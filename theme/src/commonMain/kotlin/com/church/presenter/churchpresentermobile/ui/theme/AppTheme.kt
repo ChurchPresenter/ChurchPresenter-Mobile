@@ -6,8 +6,8 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
-import com.church.presenter.churchpresentermobile.model.ThemeMode
 
 // ── Light palette ─────────────────────────────────────────────────────────────
 
@@ -36,7 +36,7 @@ private val md_dark_tertiary = Color(0xFFC8C3DD)
 private val md_dark_onTertiary = Color(0xFF302E42)
 private val md_dark_tertiaryContainer = Color(0xFF474459)
 private val md_dark_onTertiaryContainer = Color(0xFFE4DFF9)
-private val md_dark_onError = Color(0xFF690005)
+private val md_dark_onError = Color(0xFF09090B)
 private val md_dark_errorContainer = Color(0xFF93000A)
 private val md_dark_onErrorContainer = Color(0xFFFFDAD6)
 private val md_dark_inverseSurface = Color(0xFFE2E2E6)
@@ -56,7 +56,7 @@ private val md_dark_inversePrimary = Color(0xFF3D5A80)
  * scheme under a dark [AppTheme] puts white cards on a near-black background.
  */
 internal val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF16A34A),
+    primary = Color(0xFF107636),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFFFFFFF),
     onPrimaryContainer = Color(0xFF18181B),
@@ -66,9 +66,9 @@ internal val LightColorScheme = lightColorScheme(
     onSurface = Color(0xFF18181B),
     surfaceVariant = Color(0xFFF0F0EE),
     onSurfaceVariant = Color(0xFF3F3F46),
-    outline = Color(0xFFA1A1AA),
-    outlineVariant = Color(0x14000000),
-    error = Color(0xFFEF4444),
+    outline = Color(0xFF898994),
+    outlineVariant = Color(0xFFEBEBEB),
+    error = Color(0xFFD91313),
     secondary = md_light_secondary,
     onSecondary = md_light_onSecondary,
     secondaryContainer = md_light_secondaryContainer,
@@ -88,16 +88,16 @@ internal val LightColorScheme = lightColorScheme(
 internal val DarkColorScheme = darkColorScheme(
     primary = Color(0xFF86EFAC),
     onPrimary = Color(0xFF09090B),
-    primaryContainer = Color(0xFF17171F),
+    primaryContainer = Color(0xFF1A1A22),
     onPrimaryContainer = Color(0xFFFAFAFA),
     background = Color(0xFF0E0E17),
     onBackground = Color(0xFFFAFAFA),
-    surface = Color(0xFF17171F),
+    surface = Color(0xFF1A1A22),
     onSurface = Color(0xFFFAFAFA),
-    surfaceVariant = Color(0xFF1E1E28),
+    surfaceVariant = Color(0xFF1A1A22),
     onSurfaceVariant = Color(0xFFD4D4D8),
-    outline = Color(0xFF3F3F46),
-    outlineVariant = Color(0x1AFFFFFF),
+    outline = Color(0xFF6B6B76),
+    outlineVariant = Color(0xFF2B2B33),
     error = Color(0xFFEF4444),
     secondary = md_dark_secondary,
     onSecondary = md_dark_onSecondary,
@@ -120,10 +120,11 @@ internal val DarkColorScheme = darkColorScheme(
 /**
  * Root theme composable for the Church Presenter app.
  *
- * Applies [LightColorScheme] or [DarkColorScheme] based on [themeMode].
- * When [ThemeMode.SYSTEM] is set the device's current setting is used.
+ * Provides the design tokens read through the [AppTheme] object (colors, type,
+ * elevation) and Material's matching scheme, so a Material component that is
+ * not yet restyled still draws from the same palette.
  *
- * @param themeMode The user's preferred color scheme.
+ * @param themeMode The user's preferred color scheme; [ThemeMode.SYSTEM] follows the device.
  * @param content The composable content to be themed.
  */
 @Composable
@@ -137,11 +138,49 @@ fun AppTheme(
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
-    CompositionLocalProvider(LocalAppColors provides appColorsFor(useDark)) {
+    CompositionLocalProvider(
+        LocalAppColors provides appColorsFor(useDark),
+        LocalAppTypography provides DefaultAppTypography,
+        LocalAppElevation provides appElevationFor(useDark),
+    ) {
         MaterialTheme(
             colorScheme = if (useDark) DarkColorScheme else LightColorScheme,
+            typography = DefaultAppTypography.toMaterial(),
             content = content
         )
     }
 }
 
+/**
+ * The one way a composable reads a design value.
+ *
+ * Colors, corner radii, type, spacing, component sizes and elevation all come
+ * from here. A screen never writes its own `Color(0x…)`, `RoundedCornerShape(n.dp)`,
+ * `fontSize = n.sp` or a spacing `n.dp`: if the value it needs is missing, it is
+ * added to the theme first, light and dark.
+ */
+object AppTheme {
+    /** The palette for the current light or dark mode. */
+    val colors: AppColors
+        @Composable @ReadOnlyComposable get() = LocalAppColors.current
+
+    /** The type scale. */
+    val typography: AppTypography
+        @Composable @ReadOnlyComposable get() = LocalAppTypography.current
+
+    /** The shadows for the current light or dark mode; use with [elevation]. */
+    val elevation: AppElevation
+        @Composable @ReadOnlyComposable get() = LocalAppElevation.current
+
+    /** Corner radii, as [androidx.compose.ui.unit.Dp]. */
+    val radius: AppRadius get() = AppRadius
+
+    /** Corner radii as ready shapes, plus `full` and `sheet`. */
+    val shapes: AppShapes get() = AppShapes
+
+    /** Gaps, padding and margins. */
+    val spacing: AppSpacing get() = AppSpacing
+
+    /** Fixed component sizes: touch target, button, field, FAB, tab bar… */
+    val sizes: AppSizes get() = AppSizes
+}

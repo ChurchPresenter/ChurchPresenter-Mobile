@@ -1,4 +1,4 @@
-package com.church.presenter.churchpresentermobile.model
+package com.church.presenter.churchpresentermobile.ui.theme
 
 /**
  * The user's preferred color scheme for the app.

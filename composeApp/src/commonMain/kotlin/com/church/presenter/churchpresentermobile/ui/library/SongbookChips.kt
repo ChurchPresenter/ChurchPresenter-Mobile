@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.library_all_songbooks
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -27,7 +27,7 @@ internal fun SongbookChips(
     if (songbooks.isEmpty()) return
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space8),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         FilterChip(
             selected = selected == null,

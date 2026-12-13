@@ -28,14 +28,14 @@ import com.church.presenter.churchpresentermobile.strings.camera_lower_third
 import com.church.presenter.churchpresentermobile.strings.camera_songs
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideTheme
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 /** What is drawn over the camera, and how: songs on or off, Bible on or off, and the lower third. */
 @Composable
 internal fun CameraSwitches(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         CameraSwitch(stringResource(Res.string.camera_songs), theme.cameraSongs, StandaloneTags.CAMERA_SONGS) { on ->
             onThemeChange { it.copy(cameraSongs = on) }
         }

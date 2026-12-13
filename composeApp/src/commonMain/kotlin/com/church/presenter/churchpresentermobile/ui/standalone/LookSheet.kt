@@ -94,7 +94,7 @@ import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.SettingsField
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import org.jetbrains.compose.resources.stringResource
@@ -170,8 +170,8 @@ internal fun LookSheetContent(
             .fillMaxWidth()
             .navigationBarsPadding()
             .verticalScrollWithScrollbar(rememberScrollState())
-            .padding(horizontal = AppDimens.space20, vertical = AppDimens.space8),
-        verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Text(
             text = stringResource(Res.string.standalone_advanced),
@@ -194,7 +194,7 @@ internal fun LookSheetContent(
             onReset = { onThemeChange { SlideTheme() } },
         )
 
-        Box(Modifier.padding(bottom = AppDimens.space16))
+        Box(Modifier.padding(bottom = AppTheme.spacing.spacing16))
     }
 }
 
@@ -245,7 +245,7 @@ private fun LookPhoto(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTh
 /** The four colors of a look. */
 @Composable
 private fun LookColours(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         ColorField(
             label = stringResource(Res.string.standalone_gradient_top),
             value = theme.gradientTop,
@@ -262,7 +262,7 @@ private fun LookColours(theme: SlideTheme, onThemeChange: ((SlideTheme) -> Slide
         )
     }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         ColorField(
             label = stringResource(Res.string.standalone_text_colour),
             value = theme.textColor,
@@ -460,8 +460,8 @@ private fun LookSaver(lookName: String?, onSave: (String) -> Unit, onReset: () -
         imeAction = ImeAction.Done,
     )
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = AppDimens.space8),
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space12),
+        modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing08),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         TintButton(
             label = stringResource(Res.string.standalone_look_reset),

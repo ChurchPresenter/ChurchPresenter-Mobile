@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
 import org.jetbrains.compose.resources.vectorResource
@@ -41,7 +40,7 @@ import com.church.presenter.churchpresentermobile.tv.TV_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.tv.clearTv
 import com.church.presenter.churchpresentermobile.tv.showOnTv
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.TvPickerViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -104,7 +103,7 @@ internal fun TvPickerContent(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         Text(
             text = stringResource(Res.string.tv_picker_title),
             color = colors.text,
@@ -153,12 +152,12 @@ private fun TvRow(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(StandaloneTags.tv(tv.name))
-            .clip(RoundedCornerShape(AppDimens.radiusCard))
+            .clip(AppTheme.shapes.radius16)
             .background(if (showing) colors.accentTint else colors.surface)
             .clickable(enabled = enabled, onClick = onSend)
-            .padding(AppDimens.space12),
+            .padding(AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppDimens.space12),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_tv_outlined),
@@ -191,7 +190,7 @@ private fun TvRow(
                 modifier = Modifier
                     .testTag(StandaloneTags.tvStop(tv.name))
                     .clickable(onClick = onStop)
-                    .padding(horizontal = AppDimens.space8, vertical = 4.dp),
+                    .padding(horizontal = AppTheme.spacing.spacing08, vertical = 4.dp),
             )
         }
     }

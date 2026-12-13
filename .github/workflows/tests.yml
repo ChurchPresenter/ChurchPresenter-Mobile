@@ -63,7 +63,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Detekt
-        run: ./gradlew :composeApp:detekt
+        run: ./gradlew :composeApp:detekt :theme:detekt
       - name: Upload detekt report
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,6 +87,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Run commonTest (jsBrowserTest)
         run: ./gradlew :composeApp:jsBrowserTest
+      # The theme's tests live in :theme. Its two that compose AppTheme need
+      # Skia, so they run on the desktop JVM; the system-mode one on Android's.
+      - name: Run :theme tests
+        run: ./gradlew :theme:jvmTest :theme:testDebugUnitTest
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4

@@ -2,7 +2,7 @@ package com.church.presenter.churchpresentermobile.screenshot
 
 import com.church.presenter.churchpresentermobile.App
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlin.test.Test
 

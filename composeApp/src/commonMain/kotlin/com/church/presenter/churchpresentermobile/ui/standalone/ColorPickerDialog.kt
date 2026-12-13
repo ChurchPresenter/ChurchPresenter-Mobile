@@ -37,7 +37,7 @@ import com.church.presenter.churchpresentermobile.strings.color_red
 import com.church.presenter.churchpresentermobile.strings.qa_admin_cancel
 import com.church.presenter.churchpresentermobile.strings.settings_save
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
@@ -75,14 +75,14 @@ internal fun ColorPickerDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            ScrollingDialogBody(verticalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+            ScrollingDialogBody(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .height(56.dp)
-                        .clip(RoundedCornerShape(AppDimens.radiusCard))
+                        .clip(AppTheme.shapes.radius16)
                         .background(picked)
-                        .border(1.dp, colors.borderSubtle, RoundedCornerShape(AppDimens.radiusCard))
+                        .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius16)
                 )
 
                 ChannelSlider(

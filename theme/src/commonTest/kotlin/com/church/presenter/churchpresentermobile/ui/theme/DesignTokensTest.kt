@@ -46,6 +46,14 @@ class DesignTokensTest {
         "amber" to c.amber,
         "amberStroke" to c.amberStroke,
         "danger" to c.danger,
+        "dangerFill" to c.dangerFill,
+        "dangerStrong" to c.dangerStrong,
+        "onDanger" to c.onDanger,
+        "live" to c.live,
+        "disabledContainer" to c.disabledContainer,
+        "onDisabled" to c.onDisabled,
+        "disabledOutline" to c.disabledOutline,
+        "focusRing" to c.focusRing,
         "warning" to c.warning,
         "warningTint" to c.warningTint,
         "taglineWorship" to c.taglineWorship,
@@ -156,16 +164,26 @@ class DesignTokensTest {
     }
 
     @Test
-    fun aTintIsAFadedFormOfItsAccent() {
-        // The tints are the accent at low alpha; a tint that is opaque would
-        // paint a solid block where a wash was intended.
+    fun theWashesAreFadedFormsOfTheirAccent() {
+        // These two are the accent at low alpha; an opaque one would paint a
+        // solid block where a wash was intended. (accentTint is the solid
+        // primary-container now, by design.)
         for (c in listOf(dark, light)) {
             val label = if (c.isDark) "dark" else "light"
-            assertTrue(c.accentTint.alpha < c.accent.alpha, "$label accentTint")
-            assertTrue(c.accentTintStrong.alpha < c.accent.alpha, "$label accentTintStrong")
-            assertTrue(c.accentTint.alpha <= c.accentTintStrong.alpha, "$label tint ordering")
             assertTrue(c.greekAccentTint.alpha < c.greekAccent.alpha, "$label greekAccentTint")
             assertTrue(c.warningTint.alpha < c.warning.alpha, "$label warningTint")
+        }
+    }
+
+    @Test
+    fun disabledColorsAreSolid() {
+        // The design draws disabled controls in solid colors so they do not
+        // pick up whatever sits behind them.
+        for (c in listOf(dark, light)) {
+            val label = if (c.isDark) "dark" else "light"
+            assertEquals(1f, c.disabledContainer.alpha, "$label disabledContainer")
+            assertEquals(1f, c.onDisabled.alpha, "$label onDisabled")
+            assertEquals(1f, c.disabledOutline.alpha, "$label disabledOutline")
         }
     }
 
@@ -205,55 +223,64 @@ class DesignTokensTest {
         }
     }
 
-    // ── Spacing and radii ────────────────────────────────────────────────
+    // ── Spacing, radii and sizes ─────────────────────────────────────────
 
     @Test
-    fun everySpacingStepIsPositiveAndInOrder() {
-        val ramp = listOf(
-            AppDimens.space4, AppDimens.space8, AppDimens.space12,
-            AppDimens.space14, AppDimens.space16, AppDimens.space20, AppDimens.space24,
-        )
+    fun theSpacingScaleRunsSmallToLarge() {
+        val ramp = with(AppSpacing) {
+            listOf(spacing04, spacing08, spacing12, spacing16, spacing20, spacing24, spacing32)
+        }
 
-        assertTrue(ramp.all { it.value > 0f })
-        assertEquals(ramp, ramp.sortedBy { it.value })
+        assertEquals(listOf(4f, 8f, 12f, 16f, 20f, 24f, 32f), ramp.map { it.value })
     }
 
     @Test
-    fun theSpacingStepsMatchTheirNames() {
-        // The names are the scale; a mismatch makes every call site misleading.
-        assertEquals(4f, AppDimens.space4.value)
-        assertEquals(8f, AppDimens.space8.value)
-        assertEquals(12f, AppDimens.space12.value)
-        assertEquals(14f, AppDimens.space14.value)
-        assertEquals(16f, AppDimens.space16.value)
-        assertEquals(20f, AppDimens.space20.value)
-        assertEquals(24f, AppDimens.space24.value)
+    fun theRadiusScaleRunsSmallControlsToLargeSurfaces() {
+        val ramp = with(AppRadius) { listOf(radius04, radius08, radius12, radius16, radius24) }
+
+        assertEquals(listOf(4f, 8f, 12f, 16f, 24f), ramp.map { it.value })
     }
 
     @Test
-    fun everyRadiusIsPositive() {
-        val radii = listOf(
-            AppDimens.radiusCard, AppDimens.radiusTile, AppDimens.radiusChip,
-            AppDimens.radiusSearch, AppDimens.radiusButton, AppDimens.radiusFab,
-            AppDimens.radiusPill, AppDimens.radiusSheet,
-        )
-
-        assertTrue(radii.all { it.value > 0f })
+    fun aSegmentedTrackNestsItsSegmentsRadius() {
+        // outer = inner + padding: an 8dp segment in a 4dp-padded track is 12dp.
+        val padding = (AppSizes.size48 - AppSizes.size40) / 2
+        assertEquals(AppRadius.radius12, AppRadius.radius08 + padding)
     }
 
     @Test
-    fun aSheetIsRoundedMoreThanAButton() {
-        // The radius scale runs small controls → large surfaces.
-        assertTrue(AppDimens.radiusButton.value < AppDimens.radiusCard.value)
-        assertTrue(AppDimens.radiusCard.value < AppDimens.radiusPill.value)
-        assertTrue(AppDimens.radiusPill.value < AppDimens.radiusSheet.value)
+    fun theSizeNamesMatchTheirValues() {
+        // The name is the value; a mismatch makes every call site misleading.
+        val named = with(AppSizes) {
+            mapOf(
+                20 to size20, 24 to size24, 40 to size40, 48 to size48, 52 to size52, 56 to size56,
+                64 to size64, 72 to size72, 112 to size112, 240 to size240, 600 to size600, 840 to size840,
+            )
+        }
+        named.forEach { (value, size) -> assertEquals(value.toFloat(), size.value) }
+    }
+
+    // ── Elevation ────────────────────────────────────────────────────────
+
+    @Test
+    fun aFlatSurfaceHasNoShadow() {
+        assertEquals(null, appElevationFor(isDark = false).shadowOf(ElevationLevel.Flat))
+        assertEquals(null, appElevationFor(isDark = true).shadowOf(ElevationLevel.Flat))
     }
 
     @Test
-    fun theTabBarAndFabAreBigEnoughToTap() {
-        // 44dp is the smallest comfortable touch target; both sit above it.
-        assertTrue(AppDimens.fabSize.value >= 44f, "fab is ${AppDimens.fabSize.value}dp")
-        assertTrue(AppDimens.tabBarHeight.value >= 44f, "tab bar is ${AppDimens.tabBarHeight.value}dp")
+    fun eachLevelFloatsFurtherThanTheOneBelow() {
+        for (elevation in listOf(appElevationFor(isDark = false), appElevationFor(isDark = true))) {
+            val offsets = ElevationLevel.entries.drop(1).map { elevation.shadowOf(it)!!.offsetY.value }
+            assertEquals(offsets.sorted(), offsets)
+        }
+    }
+
+    @Test
+    fun onlyTheDarkPaletteNeedsAHairlineEdge() {
+        // Shadows barely show on the dark page, so the edge does the separating.
+        assertEquals(null, appElevationFor(isDark = false).hairline)
+        assertNotEquals(null, appElevationFor(isDark = true).hairline)
     }
 }
 

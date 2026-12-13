@@ -4,17 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 
-/**
- * Design tokens for the Church Presenter redesign.
- *
- * These mirror the values in the design handoff (README "Design Tokens" section)
- * exactly. They are exposed through [LocalAppColors] so every screen can pull the
- * precise dark/light value without going through Material's [androidx.compose.material3.ColorScheme],
- * which cannot express the semi-transparent surface/border layers this design relies on.
- */
 /**
  * One gradient layer of the splash's field: its colors, and where each sits
  * between the centre (0f) and the edge (1f).
@@ -37,33 +27,43 @@ data class SplashField(
     val wash: SplashLayer,
 )
 
+/**
+ * The app's color roles, light and dark.
+ *
+ * The values are the "ChurchPresenter Mobile Components" design's Colors board.
+ * Each field's comment names the design token it carries, so a value can be
+ * checked against the board. Text passes 4.5:1 on the surface it sits on, and
+ * icons and borders pass 3:1. Disabled colors are solid and sit lower on purpose.
+ *
+ * Read it through [AppTheme.colors]. Never write a `Color(0x…)` in a screen.
+ */
 @Immutable
 data class AppColors(
     val isDark: Boolean,
-    // Backgrounds
+    // Screen background (surface-page)
     val background: Color,
     val splashBackground: Brush,
-    // Surfaces (cards / chips) — two elevations
+    // Cards, sheet buttons, tab bar, nav rail (surface-card)
     val surface: Color,
     val surfaceStrong: Color,
-    // Elevated neutral surface (Select FAB, segmented active pill)
+    // Selected segment, Select FAB (segment-selected)
     val surfaceElevated: Color,
-    // Opaque surface for modals/sheets that float over a scrim (must not be translucent)
+    // Dialogs, pickers, sheets over a scrim; opaque (surface-dialog)
     val sheetBackground: Color,
-    // Input fill (search field, settings field cards)
+    // Text field and segmented track fill (surface-field)
     val inputBg: Color,
-    // Borders / hairlines — three weights
+    // Card edges and dividers (outline-hairline); borderStrong is the text field border, 3:1 (outline-field)
     val borderSubtle: Color,
     val border: Color,
     val borderStrong: Color,
     // Scrim behind sheets / drawers
     val scrim: Color,
-    // Text
+    // Text: text-primary, text-secondary, text-muted; dim is on-disabled
     val text: Color,
     val secondary: Color,
     val muted: Color,
     val dim: Color,
-    // Accent (primary / project)
+    // primary, on-primary, primary-container, primary-container-strong
     val accent: Color,
     val onAccent: Color,
     val accentTint: Color,
@@ -71,12 +71,25 @@ data class AppColors(
     // Greek Strong's number accent — distinct from the (Hebrew) accent so the two are tellable apart
     val greekAccent: Color,
     val greekAccentTint: Color,
-    // Add-to-schedule amber + its dark icon-stroke color
+    // Add-to-schedule FAB (warning-fill) and the icon on it (on-warning)
     val amber: Color,
     val amberStroke: Color,
-    // Danger / deny
+    // Danger / deny: error text, destructive labels, LIVE label (danger)
     val danger: Color,
-    // Warning / limited-functionality (lilac) — distinct from amber (info) and danger
+    // Critical floating buttons, failed progress (danger-fill)
+    val dangerFill: Color,
+    // Filled destructive button, badges (danger-strong) and the text on it (on-danger)
+    val dangerStrong: Color,
+    val onDanger: Color,
+    // The live dot (live)
+    val live: Color,
+    // Disabled fill, text/icons and edge: solid, never see-through
+    val disabledContainer: Color,
+    val onDisabled: Color,
+    val disabledOutline: Color,
+    // Keyboard focus ring, 2dp (focus-ring)
+    val focusRing: Color,
+    // Warning text (warning) and a faded wash of it
     val warning: Color,
     val warningTint: Color,
     // Splash tagline + cross
@@ -100,30 +113,38 @@ private val DarkAppColors = AppColors(
     isDark = true,
     background = Color(0xFF0E0E17),
     splashBackground = Brush.verticalGradient(listOf(Color(0xFF09090B), Color(0xFF09090B))),
-    surface = Color(0x0DFFFFFF),          // rgba(255,255,255,.05)
-    surfaceStrong = Color(0x14FFFFFF),    // rgba(255,255,255,.08)
+    surface = Color(0xFF1A1A22),
+    surfaceStrong = Color(0xFF1A1A22),
     surfaceElevated = Color(0xFF2B2B3D),
-    sheetBackground = Color(0xFF17171F),  // opaque elevated bg for modals/sheets
-    inputBg = Color(0x0DFFFFFF),          // rgba(255,255,255,.05)
-    borderSubtle = Color(0x0FFFFFFF),     // rgba(255,255,255,.06)
-    border = Color(0x14FFFFFF),           // rgba(255,255,255,.08)
-    borderStrong = Color(0x21FFFFFF),     // rgba(255,255,255,.13)
-    scrim = Color(0x8C000000),            // rgba(0,0,0,.55)
+    sheetBackground = Color(0xFF1A1A22),
+    inputBg = Color(0xFF1A1A22),
+    borderSubtle = Color(0xFF2B2B33),
+    border = Color(0xFF2B2B33),
+    borderStrong = Color(0xFF6B6B76),
+    scrim = Color(0x99000000),
     text = Color(0xFFFAFAFA),
     secondary = Color(0xFFD4D4D8),
-    muted = Color(0xFF71717A),
-    dim = Color(0xFF3F3F46),
+    muted = Color(0xFFA1A1AA),
+    dim = Color(0xFF52525B),
     accent = Color(0xFF86EFAC),
     onAccent = Color(0xFF09090B),
-    accentTint = Color(0x1A86EFAC),       // rgba(134,239,172,.10)
-    accentTintStrong = Color(0x2686EFAC), // rgba(134,239,172,.15)
+    accentTint = Color(0xFF252F30),
+    accentTintStrong = Color(0xFF1F2F2D),
     greekAccent = Color(0xFF7DD3FC),      // sky-blue — Greek numbers (vs green Hebrew)
     greekAccentTint = Color(0x1A7DD3FC),  // rgba(125,211,252,.10)
     amber = Color(0xFFD4A853),
-    amberStroke = Color(0xFF4A3A12),
+    amberStroke = Color(0xFF100F17),
     danger = Color(0xFFEF4444),
-    warning = Color(0xFFC4B5FD),          // lilac (violet-300)
-    warningTint = Color(0x1AC4B5FD),      // rgba(196,181,253,.10)
+    dangerFill = Color(0xFFEF4444),
+    dangerStrong = Color(0xFFDC2626),
+    onDanger = Color(0xFFFFFFFF),
+    live = Color(0xFFEF4444),
+    disabledContainer = Color(0xFF1E1E26),
+    onDisabled = Color(0xFF52525B),
+    disabledOutline = Color(0xFF2B2B33),
+    focusRing = Color(0xFF86EFAC),
+    warning = Color(0xFFD4A853),
+    warningTint = Color(0x1AD4A853),
     crossBrush = Brush.verticalGradient(listOf(Color(0xFFD4FCE8), Color(0xFF52C98E))),
     taglineWorship = Color(0xFF86EFAC),
     taglinePresent = Color(0xFF7DD3FC),
@@ -166,25 +187,33 @@ private val LightAppColors = AppColors(
     surfaceElevated = Color(0xFFFFFFFF),
     sheetBackground = Color(0xFFFFFFFF),
     inputBg = Color(0xFFF0F0EE),
-    borderSubtle = Color(0x0F000000),     // rgba(0,0,0,.06)
-    border = Color(0x14000000),           // rgba(0,0,0,.08)
-    borderStrong = Color(0x24000000),     // rgba(0,0,0,.14)
-    scrim = Color(0x59000000),            // rgba(0,0,0,.35)
+    borderSubtle = Color(0xFFEBEBEB),
+    border = Color(0xFFEBEBEB),
+    borderStrong = Color(0xFF898994),
+    scrim = Color(0x80000000),
     text = Color(0xFF18181B),
     secondary = Color(0xFF3F3F46),
-    muted = Color(0xFF71717A),
+    muted = Color(0xFF6C6C75),
     dim = Color(0xFFA1A1AA),
-    accent = Color(0xFF16A34A),
+    accent = Color(0xFF107636),
     onAccent = Color(0xFFFFFFFF),
-    accentTint = Color(0x1416A34A),       // rgba(22,163,74,.08)
-    accentTintStrong = Color(0x1F16A34A), // rgba(22,163,74,.12)
+    accentTint = Color(0xFFEDF8F1),
+    accentTintStrong = Color(0xFFDAEBDE),
     greekAccent = Color(0xFF2563EB),      // blue — Greek numbers (vs green Hebrew)
     greekAccentTint = Color(0x142563EB),  // rgba(37,99,235,.08)
     amber = Color(0xFFE0A94F),
     amberStroke = Color(0xFF4A3410),
-    danger = Color(0xFFEF4444),
-    warning = Color(0xFF7C3AED),          // lilac/violet-600 (readable on light bg)
-    warningTint = Color(0x147C3AED),      // rgba(124,58,237,.08)
+    danger = Color(0xFFD91313),
+    dangerFill = Color(0xFF991B1B),
+    dangerStrong = Color(0xFF991B1B),
+    onDanger = Color(0xFFFFFFFF),
+    live = Color(0xFFEF4444),
+    disabledContainer = Color(0xFFEDEDEB),
+    onDisabled = Color(0xFFA1A1AA),
+    disabledOutline = Color(0xFFDCDCDA),
+    focusRing = Color(0xFF107636),
+    warning = Color(0xFF91641A),
+    warningTint = Color(0x1491641A),
     crossBrush = Brush.verticalGradient(listOf(Color(0xFF5072D8), Color(0xFF17307E))),
     taglineWorship = Color(0xFF1E3A8A),
     taglinePresent = Color(0xFF2563EB),
@@ -218,27 +247,5 @@ private val LightAppColors = AppColors(
 
 fun appColorsFor(isDark: Boolean): AppColors = if (isDark) DarkAppColors else LightAppColors
 
+/** The palette in effect; read it through [AppTheme.colors]. */
 val LocalAppColors = staticCompositionLocalOf { DarkAppColors }
-
-/** Shared corner radii and spacing from the design token scale. */
-object AppDimens {
-    val radiusCard: Dp = 14.dp
-    val radiusTile: Dp = 11.dp        // number chip, icon tiles
-    val radiusChip: Dp = 10.dp
-    val radiusSearch: Dp = 12.dp
-    val radiusButton: Dp = 8.dp
-    val radiusFab: Dp = 14.dp
-    val radiusPill: Dp = 20.dp
-    val radiusSheet: Dp = 24.dp
-
-    val space4: Dp = 4.dp
-    val space8: Dp = 8.dp
-    val space12: Dp = 12.dp
-    val space14: Dp = 14.dp
-    val space16: Dp = 16.dp
-    val space20: Dp = 20.dp
-    val space24: Dp = 24.dp
-
-    val tabBarHeight: Dp = 72.dp
-    val fabSize: Dp = 50.dp
-}

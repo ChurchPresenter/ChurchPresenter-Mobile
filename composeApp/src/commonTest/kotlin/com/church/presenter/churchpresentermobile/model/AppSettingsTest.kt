@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.model
 
 import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

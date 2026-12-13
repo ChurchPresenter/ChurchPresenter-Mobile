@@ -53,7 +53,7 @@ import com.church.presenter.churchpresentermobile.model.SyncOutcome
 import com.church.presenter.churchpresentermobile.network.SongService
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LibrarySyncViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -102,7 +102,7 @@ internal fun SongSyncSection(
     val isFinished = !progress.isRunning && outcome is SyncOutcome.Success
     val isChoosing = !progress.isRunning && !isFinished
 
-    Column(verticalArrangement = Arrangement.spacedBy(AppDimens.space12)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
 
         // The scope comes first, before the prose. Below it — under a paragraph
         // explaining what a sync is — operators read it as a footnote and copied

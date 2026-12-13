@@ -26,7 +26,7 @@ import com.church.presenter.churchpresentermobile.strings.editor_notice_new_titl
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryEditorViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -80,8 +80,8 @@ fun AnnouncementEditorScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = AppDimens.space16),
-            verticalArrangement = Arrangement.spacedBy(AppDimens.space12),
+                .padding(horizontal = AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             EditorField(
                 label = stringResource(Res.string.editor_field_title),

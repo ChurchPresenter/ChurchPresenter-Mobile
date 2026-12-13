@@ -69,7 +69,7 @@ import com.church.presenter.churchpresentermobile.strings.settings_test_error_ti
 import com.church.presenter.churchpresentermobile.strings.settings_tvs_on_wifi
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.tv.SourceKind
 import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.standalone.TvPicker

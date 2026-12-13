@@ -967,6 +967,8 @@ kotlin {
             implementation(libs.compose.material3)
             // The app's icons as vector XML (see icons/build.gradle.kts).
             implementation(project(":icons"))
+            // Design tokens and AppTheme (see theme/build.gradle.kts).
+            implementation(project(":theme"))
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor)
             implementation(libs.compose.ui)

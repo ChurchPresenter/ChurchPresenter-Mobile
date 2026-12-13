@@ -31,7 +31,7 @@ import com.church.presenter.churchpresentermobile.strings.sync_address_needs_key
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DesktopAddress
-import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopAddressViewModel
 import androidx.compose.runtime.LaunchedEffect
@@ -76,8 +76,8 @@ fun DesktopAddressFields(
     val edited by DesktopAddress.changeCount.collectAsState()
     LaunchedEffect(scanned, edited) { viewModel.reloadFromStorage() }
 
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(AppDimens.space8)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             SettingsField(
                 label = stringResource(Res.string.settings_host_label),
                 value = host,

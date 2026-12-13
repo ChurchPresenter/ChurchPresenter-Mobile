@@ -49,7 +49,7 @@ import com.church.presenter.churchpresentermobile.strings.settings_theme_system
 import com.church.presenter.churchpresentermobile.strings.settings_theme_title
 import com.church.presenter.churchpresentermobile.strings.settings_this_device
 import com.church.presenter.churchpresentermobile.deviceName
-import com.church.presenter.churchpresentermobile.model.ThemeMode
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.appColorsFor

@@ -63,6 +63,37 @@ IconButton(onClick = { ... }) {
 }
 ```
 
+### 4a. Design Tokens — **EVERY COLOR, RADIUS, TYPE STYLE, SPACING, SIZE AND SHADOW COMES FROM THE THEME**
+- 📦 The tokens live in the `:theme` module (`theme/src/commonMain/.../ui/theme/`), from the
+  "ChurchPresenter Mobile Components" design's Foundations page, and are read through the
+  **`AppTheme` object** only:
+
+  | Need | Read | Defined in |
+  |---|---|---|
+  | Color | `AppTheme.colors.text`, `.muted`, `.accent`, `.danger`… | `DesignTokens.kt` (light + dark) |
+  | Corner radius | `AppTheme.shapes.radius12`, `.full`, `.radius24Top`; as `Dp`: `AppTheme.radius.radius12` | `Shapes.kt` |
+  | Type style | `AppTheme.typography.titleLarge`, `.bodyMedium`, `.labelLarge`, `.caption`, `.overline`… | `Typography.kt` |
+  | Spacing / padding / gap | `AppTheme.spacing.spacing08`, `.spacing16`… | `Spacing.kt` |
+  | Component size | `AppTheme.sizes.size48`, `.size56`, `.size72`… (KDoc says what each is for) | `Spacing.kt` |
+  | Shadow | `Modifier.elevation(ElevationLevel.Overlay, shape, AppTheme.elevation)` | `Elevation.kt` |
+
+- 🔢 **Token names are their values**: `spacing08` is 8dp, `radius12` is 12dp, `size72` is 72dp.
+- ❌ **NEVER** write a literal in a composable: no `Color(0x…)`, no `RoundedCornerShape(12.dp)`,
+  no `fontSize = 14.sp` / `fontWeight = …` / `lineHeight = …`, no spacing or padding `n.dp`,
+  no `Modifier.shadow(...)`, no Material `tonalElevation`.
+- ❌ **NEVER** keep a private copy of a token ("`private val CardRadius = 14.dp`") — that is a
+  literal with a name.
+- ➕ **The value you need is missing?** Add it to the theme first — both light and dark for a
+  color — with a KDoc saying what uses it, then read it from there. Pick the nearest existing step
+  before adding one: the scales are short on purpose.
+- 🎨 Text color is not part of a type style: pair `AppTheme.typography.*` with
+  `AppTheme.colors.text` / `.secondary` / `.muted`.
+- 📏 Hairlines (`1.dp` borders/dividers) and one-off geometry inside a drawing (canvas paths,
+  slide previews) are not tokens.
+- 🕰️ **Existing code** still has ~670 `fontSize` and ~300 `RoundedCornerShape` literals from
+  before the theme. Don't add more; when you touch a composable, move what you touched onto the
+  theme.
+
 ### 5. Type Annotations
 - ❌ **AVOID**: `width: androidx.compose.ui.unit.Dp = 120.dp`
 - ✅ **PREFER**: `width: Dp = 120.dp` (with proper import)
