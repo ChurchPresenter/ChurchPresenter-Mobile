@@ -52,6 +52,7 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSURLRequest
 import platform.UIKit.UIColor
 import platform.UIKit.UIView
+import platform.QuartzCore.CATransaction
 import platform.WebKit.WKWebView
 import platform.WebKit.WKWebViewConfiguration
 
@@ -108,10 +109,9 @@ actual fun OutputVideoView(
         UIKitView(
             factory = { control.container },
             modifier = Modifier.fillMaxSize(),
-            update = { host ->
-                control.layer.setFrame(host.bounds)
-                control.update(url, cue, muted)
-            },
+            // The layer is sized by the container's own layout pass, not here: this
+            // runs before the view is first laid out, when its bounds are still zero.
+            update = { control.update(url, cue, muted) },
             onRelease = { control.player.pause() },
         )
         if (endedBlack || cue?.endedToBlack == true) {
@@ -130,12 +130,11 @@ actual fun OutputVideoView(
 @OptIn(ExperimentalForeignApi::class)
 private class CuePlayer {
     val player = AVPlayer()
-    val container = UIView(frame = CGRectZero.readValue()).apply { backgroundColor = UIColor.blackColor }
     val layer = AVPlayerLayer().also {
         it.player = player
         it.videoGravity = AVLayerVideoGravityResizeAspect
-        container.layer.addSublayer(it)
     }
+    val container = PlayerLayerView(layer).apply { backgroundColor = UIColor.blackColor }
     var onEndedToBlack: () -> Unit = {}
     private var url: String? = null
     private var cue: VideoCue? = null
@@ -250,5 +249,30 @@ private class CuePlayer {
         const val MS_PER_SECOND = 1000.0
         const val SEEK_TIMESCALE = 600
 
+    }
+}
+
+/**
+ * A view that keeps its [AVPlayerLayer] the size of itself.
+ *
+ * A sublayer does not follow its view's bounds, and sizing it from `UIKitView`'s
+ * `update` only worked when an update happened to arrive after layout: the first
+ * one runs before the view has a size. A player created fresh — pressing play
+ * after switching videos — then drew into a 0×0 layer, a blank preview with the
+ * sound running, until something else happened to call `update` again.
+ */
+@OptIn(ExperimentalForeignApi::class)
+private class PlayerLayerView(private val playerLayer: AVPlayerLayer) : UIView(frame = CGRectZero.readValue()) {
+    init {
+        layer.addSublayer(playerLayer)
+    }
+
+    override fun layoutSubviews() {
+        super.layoutSubviews()
+        // No implicit animation: the picture should be the new size at once, not grow into it.
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        playerLayer.setFrame(bounds)
+        CATransaction.commit()
     }
 }
