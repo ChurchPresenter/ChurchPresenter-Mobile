@@ -34,11 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.mode_section_title
-import churchpresentermobile.composeapp.generated.resources.settings_connection_tap_to_fix
-import churchpresentermobile.composeapp.generated.resources.settings_done
-import churchpresentermobile.composeapp.generated.resources.settings_title
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.mode_section_title
+import com.church.presenter.churchpresentermobile.strings.settings_connection_tap_to_fix
+import com.church.presenter.churchpresentermobile.strings.settings_done
+import com.church.presenter.churchpresentermobile.strings.settings_title
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState

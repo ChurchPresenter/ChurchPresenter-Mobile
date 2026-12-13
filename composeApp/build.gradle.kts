@@ -959,6 +959,8 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
+            // Every user-facing string, in every locale (see strings/build.gradle.kts).
+            implementation(project(":strings"))
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

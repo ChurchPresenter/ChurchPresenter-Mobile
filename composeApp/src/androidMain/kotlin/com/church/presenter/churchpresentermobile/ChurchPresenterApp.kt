@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.os.Build
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.service.FirebasePushService
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.CrashReporting
@@ -38,11 +39,11 @@ class ChurchPresenterApp : Application() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 FirebasePushService.CHANNEL_ID,
-                getString(R.string.notification_channel_name),
+                getString(StringsR.string.notification_channel_name),
                 // HIGH → notifications appear as heads-up banners
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = getString(R.string.notification_channel_description)
+                description = getString(StringsR.string.notification_channel_description)
                 enableLights(true)
                 enableVibration(true)
             }

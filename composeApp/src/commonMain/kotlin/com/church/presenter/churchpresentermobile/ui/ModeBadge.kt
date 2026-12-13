@@ -12,10 +12,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.mode_calendar_title
-import churchpresentermobile.composeapp.generated.resources.mode_remote_title
-import churchpresentermobile.composeapp.generated.resources.mode_standalone_title
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.mode_calendar_title
+import com.church.presenter.churchpresentermobile.strings.mode_remote_title
+import com.church.presenter.churchpresentermobile.strings.mode_standalone_title
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource

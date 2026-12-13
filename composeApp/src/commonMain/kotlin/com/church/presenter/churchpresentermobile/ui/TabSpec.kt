@@ -10,15 +10,15 @@ import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_more_horiz
 import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.announcements_title
-import churchpresentermobile.composeapp.generated.resources.tab_bible
-import churchpresentermobile.composeapp.generated.resources.tab_calendar
-import churchpresentermobile.composeapp.generated.resources.tab_library
-import churchpresentermobile.composeapp.generated.resources.tab_media
-import churchpresentermobile.composeapp.generated.resources.tab_more
-import churchpresentermobile.composeapp.generated.resources.tab_present
-import churchpresentermobile.composeapp.generated.resources.tab_songs
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.announcements_title
+import com.church.presenter.churchpresentermobile.strings.tab_bible
+import com.church.presenter.churchpresentermobile.strings.tab_calendar
+import com.church.presenter.churchpresentermobile.strings.tab_library
+import com.church.presenter.churchpresentermobile.strings.tab_media
+import com.church.presenter.churchpresentermobile.strings.tab_more
+import com.church.presenter.churchpresentermobile.strings.tab_present
+import com.church.presenter.churchpresentermobile.strings.tab_songs
 import com.church.presenter.churchpresentermobile.model.AppTab
 import org.jetbrains.compose.resources.StringResource
 

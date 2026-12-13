@@ -35,11 +35,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.tv_connecting
-import churchpresentermobile.composeapp.generated.resources.tv_ended
-import churchpresentermobile.composeapp.generated.resources.tv_reconnecting
-import churchpresentermobile.composeapp.generated.resources.tv_too_new
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.tv_connecting
+import com.church.presenter.churchpresentermobile.strings.tv_ended
+import com.church.presenter.churchpresentermobile.strings.tv_reconnecting
+import com.church.presenter.churchpresentermobile.strings.tv_too_new
 import com.church.presenter.churchpresentermobile.network.createWebSocketClient
 import com.church.presenter.churchpresentermobile.tv.KeepScreenOn
 import com.church.presenter.churchpresentermobile.tv.LiveState

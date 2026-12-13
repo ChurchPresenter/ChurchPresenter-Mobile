@@ -19,11 +19,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.sync_address_section
-import churchpresentermobile.composeapp.generated.resources.sync_section_bible
-import churchpresentermobile.composeapp.generated.resources.sync_section_songs
-import churchpresentermobile.composeapp.generated.resources.sync_title
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.sync_address_section
+import com.church.presenter.churchpresentermobile.strings.sync_section_bible
+import com.church.presenter.churchpresentermobile.strings.sync_section_songs
+import com.church.presenter.churchpresentermobile.strings.sync_title
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings

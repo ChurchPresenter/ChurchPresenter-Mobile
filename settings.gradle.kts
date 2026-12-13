@@ -33,4 +33,5 @@ dependencyResolutionManagement {
 
 include(":composeApp")
 include(":signage-core")
+include(":strings")
 include(":icons")

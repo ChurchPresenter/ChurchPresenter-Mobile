@@ -32,11 +32,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.cd_cast
-import churchpresentermobile.composeapp.generated.resources.cd_select
-import churchpresentermobile.composeapp.generated.resources.cd_waiting_for_desktop
-import churchpresentermobile.composeapp.generated.resources.label_add_to_schedule
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.cd_cast
+import com.church.presenter.churchpresentermobile.strings.cd_select
+import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
+import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
 import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource

@@ -34,11 +34,18 @@ fun displaySong(
 
 ### ✅ DO: Use string resources for user-facing text (when available)
 ```kotlin
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.loading
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.loading
 
 Text(stringResource(Res.string.loading))
 ```
+
+All strings live in the `:strings` module: Compose strings in
+`strings/src/commonMain/composeResources/values*/strings.xml`, and the few Android
+itself reads (launcher label, shortcuts, notification channels) in
+`strings/src/androidMain/res/values/strings.xml`, referenced from Kotlin as
+`com.church.presenter.churchpresentermobile.strings.R as StringsR`.
+`:composeApp`'s own `Res` now holds only non-string resources (`files/`, `drawable/`).
 
 ### ✅ DO: Use constants for configuration and API-related strings
 ```kotlin
