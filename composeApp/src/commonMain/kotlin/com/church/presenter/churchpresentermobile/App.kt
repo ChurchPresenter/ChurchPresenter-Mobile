@@ -1020,7 +1020,9 @@ fun App(
                         title = songDetailTitle!!,
                         subtitle = songDetailBookName?.takeIf { it.isNotBlank() },
                         largeTitle = false,
-                        onBack = { songNavigateBack?.invoke() }
+                        onBack = { songNavigateBack?.invoke() },
+                        // Null on the rail layout, whose one gear sits in the window's corner.
+                        onSettings = paneSettings,
                     )
                     inBibleDetail -> ScreenHeader(
                         title = if (bibleChapter != null)
@@ -1028,7 +1030,9 @@ fun App(
                         else bibleBook!!.displayName,
                         subtitle = if (bibleChapter == null) "Select a chapter" else null,
                         largeTitle = bibleChapter != null,
-                        onBack = { bibleNavigateBack?.invoke() }
+                        onBack = { bibleNavigateBack?.invoke() },
+                        // Null on the rail layout, whose one gear sits in the window's corner.
+                        onSettings = paneSettings,
                     )
                     // The calendar draws its own header: the month view carries Today,
                     // and the run of show inside it carries the service's name and its
