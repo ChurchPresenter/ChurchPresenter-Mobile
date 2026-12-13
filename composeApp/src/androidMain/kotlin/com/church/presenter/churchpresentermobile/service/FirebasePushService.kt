@@ -8,6 +8,7 @@ import androidx.core.app.NotificationCompat
 import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
 import com.church.presenter.churchpresentermobile.R
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.util.Logger
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -41,7 +42,7 @@ open class FirebasePushService : FirebaseMessagingService() {
             title = notificationTitle(
                 fromNotification = message.notification?.title,
                 fromData = message.data[KEY_DATA_TITLE],
-                default = getString(R.string.notification_default_title),
+                default = getString(StringsR.string.notification_default_title),
             ),
             body = notificationBody(
                 fromNotification = message.notification?.body,

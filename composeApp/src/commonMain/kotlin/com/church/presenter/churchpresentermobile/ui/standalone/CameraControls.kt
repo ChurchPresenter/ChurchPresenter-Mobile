@@ -21,11 +21,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.camera_bible
-import churchpresentermobile.composeapp.generated.resources.camera_full_screen
-import churchpresentermobile.composeapp.generated.resources.camera_lower_third
-import churchpresentermobile.composeapp.generated.resources.camera_songs
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.camera_bible
+import com.church.presenter.churchpresentermobile.strings.camera_full_screen
+import com.church.presenter.churchpresentermobile.strings.camera_lower_third
+import com.church.presenter.churchpresentermobile.strings.camera_songs
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.ui.theme.AppDimens

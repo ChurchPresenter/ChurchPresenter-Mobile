@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.unit.dp
-import churchpresentermobile.composeapp.generated.resources.bibles_convert_subtitle
-import churchpresentermobile.composeapp.generated.resources.bibles_convert_title
-import churchpresentermobile.composeapp.generated.resources.bibles_installed_downloading
-import churchpresentermobile.composeapp.generated.resources.bibles_installed_summary
-import churchpresentermobile.composeapp.generated.resources.bibles_title
+import com.church.presenter.churchpresentermobile.strings.bibles_convert_subtitle
+import com.church.presenter.churchpresentermobile.strings.bibles_convert_title
+import com.church.presenter.churchpresentermobile.strings.bibles_installed_downloading
+import com.church.presenter.churchpresentermobile.strings.bibles_installed_summary
+import com.church.presenter.churchpresentermobile.strings.bibles_title
 import kotlinx.coroutines.cancel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -26,7 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import com.church.presenter.churchpresentermobile.util.Analytics
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import churchpresentermobile.composeapp.generated.resources.Res
+import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleDownloads
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleWebCatalog
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState

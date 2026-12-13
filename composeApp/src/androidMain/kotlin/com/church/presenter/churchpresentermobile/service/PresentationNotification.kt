@@ -17,7 +17,7 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import com.church.presenter.churchpresentermobile.MainActivity
-import com.church.presenter.churchpresentermobile.R
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.model.AUTO_FIT_FLOOR
 import com.church.presenter.churchpresentermobile.model.BODY_LINE_HEIGHT
 import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
@@ -81,7 +81,7 @@ internal fun buildPresentationNotification(
         .addAction(
             Notification.Action.Builder(
                 Icon.createWithResource(context, android.R.drawable.ic_menu_close_clear_cancel),
-                context.getString(R.string.presentation_close_app),
+                context.getString(StringsR.string.presentation_close_app),
                 PresentationForegroundService.closeAppIntent(context),
             ).build()
         )
@@ -92,14 +92,14 @@ internal fun buildPresentationNotification(
     // Drawing can fail on a starved device; a notification without its picture
     // still does its job, one that fails to post does not.
     val art = nowShowing?.let { runCatching { slideArt(it) }.getOrNull() }
-    val idleTitle = context.getString(R.string.presentation_service_title)
+    val idleTitle = context.getString(StringsR.string.presentation_service_title)
     media?.show(art, if (art != null) NO_TITLE else idleTitle)
     if (art != null) {
         builder.setLargeIcon(art)
     } else {
         builder
             .setContentTitle(idleTitle)
-            .setContentText(url ?: context.getString(R.string.presentation_service_text))
+            .setContentText(url ?: context.getString(StringsR.string.presentation_service_text))
     }
     return builder.build()
 }

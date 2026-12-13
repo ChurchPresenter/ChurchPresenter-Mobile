@@ -20,9 +20,9 @@ import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.library.SyncSection
 import androidx.compose.material.icons.filled.CloudDownload
-import churchpresentermobile.composeapp.generated.resources.empty_action_get_bible
+import com.church.presenter.churchpresentermobile.strings.empty_action_get_bible
 import androidx.lifecycle.viewmodel.compose.viewModel
-import churchpresentermobile.composeapp.generated.resources.Res
+import com.church.presenter.churchpresentermobile.strings.Res
 import org.jetbrains.compose.resources.stringResource
 
 /**

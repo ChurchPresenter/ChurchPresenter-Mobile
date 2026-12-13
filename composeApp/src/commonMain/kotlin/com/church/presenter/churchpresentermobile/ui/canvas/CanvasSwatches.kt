@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import churchpresentermobile.composeapp.generated.resources.canvas_color_mixed
+import com.church.presenter.churchpresentermobile.strings.canvas_color_mixed
 import com.church.presenter.churchpresentermobile.model.CanvasInk
 import com.church.presenter.churchpresentermobile.model.inkPalette
 import com.church.presenter.churchpresentermobile.model.PaletteSlot
@@ -19,9 +19,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.canvas_color_custom
-import churchpresentermobile.composeapp.generated.resources.canvas_custom_color_title
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.canvas_color_custom
+import com.church.presenter.churchpresentermobile.strings.canvas_custom_color_title
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorPickerDialog
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
 import org.jetbrains.compose.resources.stringResource

@@ -27,6 +27,7 @@ import com.church.presenter.churchpresentermobile.ui.tv.TvApp
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.util.ActivityHolder
 import com.church.presenter.churchpresentermobile.util.AppReview
 import com.church.presenter.churchpresentermobile.util.AppUpdate
@@ -152,7 +153,7 @@ class MainActivity : ComponentActivity() {
                 TabNavigationHandler.navigateTo(AppTab.LIBRARY)
             } else {
                 runOnUiThread {
-                    Toast.makeText(this, R.string.share_needs_standalone, Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, StringsR.string.share_needs_standalone, Toast.LENGTH_LONG).show()
                 }
             }
         }

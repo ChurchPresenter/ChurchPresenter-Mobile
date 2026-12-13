@@ -6,7 +6,7 @@ import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Bundle
-import com.church.presenter.churchpresentermobile.R
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 private const val SESSION_TAG = "ChurchPresenter"
 private const val CLOSE_ACTION = "close_app"
@@ -32,7 +32,7 @@ internal class PresentationMediaSession(context: Context, onClose: () -> Unit) {
                 .setState(PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 0f)
                 .addCustomAction(
                     CLOSE_ACTION,
-                    context.getString(R.string.presentation_close_app),
+                    context.getString(StringsR.string.presentation_close_app),
                     android.R.drawable.ic_menu_close_clear_cancel,
                 )
                 .build()
