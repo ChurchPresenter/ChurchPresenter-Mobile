@@ -285,7 +285,12 @@ private fun UrlBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_lock_outlined), contentDescription = null, tint = colors.accent, modifier = Modifier.size(15.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_lock_outlined),
+            contentDescription = null,
+            tint = colors.accent,
+            modifier = Modifier.size(15.dp),
+        )
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) {
                 Text(

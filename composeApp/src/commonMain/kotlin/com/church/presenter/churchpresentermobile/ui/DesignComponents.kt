@@ -245,7 +245,10 @@ fun SettingsField(
             }
             if (password && onTogglePasswordVisible != null) {
                 Icon(
-                    imageVector = if (passwordVisible) vectorResource(IconsRes.drawable.ic_visibility_off) else vectorResource(IconsRes.drawable.ic_visibility),
+                    imageVector = vectorResource(
+                        if (passwordVisible) IconsRes.drawable.ic_visibility_off
+                        else IconsRes.drawable.ic_visibility,
+                    ),
                     contentDescription = null,
                     tint = colors.muted,
                     modifier = Modifier.size(18.dp).clickable { onTogglePasswordVisible() }

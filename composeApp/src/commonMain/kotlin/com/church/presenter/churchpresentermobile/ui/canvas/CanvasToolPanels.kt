@@ -138,7 +138,7 @@ internal fun ToolOptionsPanel(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Icon(
-                    imageVector = spec.icon,
+                    imageVector = vectorResource(spec.icon),
                     contentDescription = null,
                     tint = colors.accent,
                     modifier = Modifier.size(18.dp).then(if (spec.mirrored) Modifier.scale(-1f, 1f) else Modifier),
@@ -305,8 +305,16 @@ private fun PenPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) 
     PanelSectionLabel(stringResource(Res.string.canvas_section_pen_type), first = true)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
-            Triple(PenType.BALLPOINT, vectorResource(IconsRes.drawable.ic_edit_outlined), Res.string.canvas_pen_ballpoint),
-            Triple(PenType.FOUNTAIN, vectorResource(IconsRes.drawable.ic_draw_outlined), Res.string.canvas_pen_fountain),
+            Triple(
+                PenType.BALLPOINT,
+                vectorResource(IconsRes.drawable.ic_edit_outlined),
+                Res.string.canvas_pen_ballpoint,
+            ),
+            Triple(
+                PenType.FOUNTAIN,
+                vectorResource(IconsRes.drawable.ic_draw_outlined),
+                Res.string.canvas_pen_fountain,
+            ),
             Triple(PenType.BRUSH, vectorResource(IconsRes.drawable.ic_brush_outlined), Res.string.canvas_pen_brush),
             Triple(PenType.PENCIL, vectorResource(IconsRes.drawable.ic_create), Res.string.canvas_pen_pencil),
         ).forEach { (type, icon, label) ->
@@ -398,9 +406,21 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
     PanelSectionLabel(stringResource(Res.string.canvas_section_mode), first = true)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
-            Triple(EraserMode.STROKE, vectorResource(IconsRes.drawable.ic_gesture_outlined), Res.string.canvas_erase_stroke),
-            Triple(EraserMode.PIXEL, vectorResource(IconsRes.drawable.ic_panorama_fish_eye_outlined), Res.string.canvas_erase_pixel),
-            Triple(EraserMode.AREA, vectorResource(IconsRes.drawable.ic_crop_free_outlined), Res.string.canvas_erase_area),
+            Triple(
+                EraserMode.STROKE,
+                vectorResource(IconsRes.drawable.ic_gesture_outlined),
+                Res.string.canvas_erase_stroke,
+            ),
+            Triple(
+                EraserMode.PIXEL,
+                vectorResource(IconsRes.drawable.ic_panorama_fish_eye_outlined),
+                Res.string.canvas_erase_pixel,
+            ),
+            Triple(
+                EraserMode.AREA,
+                vectorResource(IconsRes.drawable.ic_crop_free_outlined),
+                Res.string.canvas_erase_area,
+            ),
         ).forEach { (mode, icon, label) ->
             OptionTile(
                 icon = icon,

@@ -162,7 +162,7 @@ private fun Answered(state: StatusUiState.Success) {
     val limited = warnings.isNotEmpty()
     Column {
         Banner(
-            icon = if (limited) vectorResource(IconsRes.drawable.ic_warning) else vectorResource(IconsRes.drawable.ic_check_circle),
+            icon = vectorResource(if (limited) IconsRes.drawable.ic_warning else IconsRes.drawable.ic_check_circle),
             tint = if (limited) colors.warning else colors.accent,
             title = stringResource(
                 if (limited) Res.string.status_limited_functionality else Res.string.status_connected,
@@ -258,7 +258,10 @@ private fun PermissionLine(label: String, granted: Boolean, last: Boolean = fals
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = if (granted) vectorResource(IconsRes.drawable.ic_check_circle) else vectorResource(IconsRes.drawable.ic_warning),
+            imageVector = vectorResource(
+                if (granted) IconsRes.drawable.ic_check_circle
+                else IconsRes.drawable.ic_warning,
+            ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
             modifier = Modifier.size(m.row.icon),
@@ -448,7 +451,12 @@ private fun RecheckBar(onRecheck: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_refresh), contentDescription = null, tint = colors.text, modifier = Modifier.size(21.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_refresh),
+            contentDescription = null,
+            tint = colors.text,
+            modifier = Modifier.size(21.dp),
+        )
         Text(
             stringResource(Res.string.settings_status_recheck),
             color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold,

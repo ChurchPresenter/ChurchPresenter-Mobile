@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
+import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_right_alt_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_change_history_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_chat_bubble_outline_outlined
@@ -36,7 +37,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -141,7 +141,7 @@ internal fun ShapesPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { shape ->
                     OptionTile(
-                        icon = shape.icon(),
+                        icon = vectorResource(shape.icon()),
                         label = stringResource(shape.label()),
                         active = shapes.shape == shape,
                         onClick = { onOptions(options.copy(shapes = shapes.copy(shape = shape))) },
@@ -208,15 +208,15 @@ private const val SHAPES_PER_ROW = 4
 private const val DIAMOND_TURN = 45f
 
 /** The tile icon for each shape. Material has no diamond outline, so a square is turned on its corner. */
-private fun CanvasShape.icon(): ImageVector = when (this) {
-    CanvasShape.RECTANGLE -> vectorResource(IconsRes.drawable.ic_crop_square_outlined)
-    CanvasShape.ROUNDED -> vectorResource(IconsRes.drawable.ic_crop_din_outlined)
-    CanvasShape.ELLIPSE -> vectorResource(IconsRes.drawable.ic_panorama_fish_eye_outlined)
-    CanvasShape.TRIANGLE -> vectorResource(IconsRes.drawable.ic_change_history_outlined)
-    CanvasShape.STAR -> vectorResource(IconsRes.drawable.ic_star_border_outlined)
-    CanvasShape.DIAMOND -> vectorResource(IconsRes.drawable.ic_crop_square_outlined)
-    CanvasShape.HEXAGON -> vectorResource(IconsRes.drawable.ic_hexagon_outlined)
-    CanvasShape.SPEECH -> vectorResource(IconsRes.drawable.ic_chat_bubble_outline_outlined)
+private fun CanvasShape.icon(): DrawableResource = when (this) {
+    CanvasShape.RECTANGLE -> IconsRes.drawable.ic_crop_square_outlined
+    CanvasShape.ROUNDED -> IconsRes.drawable.ic_crop_din_outlined
+    CanvasShape.ELLIPSE -> IconsRes.drawable.ic_panorama_fish_eye_outlined
+    CanvasShape.TRIANGLE -> IconsRes.drawable.ic_change_history_outlined
+    CanvasShape.STAR -> IconsRes.drawable.ic_star_border_outlined
+    CanvasShape.DIAMOND -> IconsRes.drawable.ic_crop_square_outlined
+    CanvasShape.HEXAGON -> IconsRes.drawable.ic_hexagon_outlined
+    CanvasShape.SPEECH -> IconsRes.drawable.ic_chat_bubble_outline_outlined
 }
 
 @Composable
@@ -225,9 +225,21 @@ internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
     PanelSectionLabel(stringResource(Res.string.canvas_section_style), first = true)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
-            Triple(LineStyle.STRAIGHT, vectorResource(IconsRes.drawable.ic_horizontal_rule_outlined), Res.string.canvas_line_straight),
-            Triple(LineStyle.CURVE, vectorResource(IconsRes.drawable.ic_timeline_outlined), Res.string.canvas_line_curve),
-            Triple(LineStyle.ELBOW, vectorResource(IconsRes.drawable.ic_polyline_outlined), Res.string.canvas_line_elbow),
+            Triple(
+                LineStyle.STRAIGHT,
+                vectorResource(IconsRes.drawable.ic_horizontal_rule_outlined),
+                Res.string.canvas_line_straight,
+            ),
+            Triple(
+                LineStyle.CURVE,
+                vectorResource(IconsRes.drawable.ic_timeline_outlined),
+                Res.string.canvas_line_curve,
+            ),
+            Triple(
+                LineStyle.ELBOW,
+                vectorResource(IconsRes.drawable.ic_polyline_outlined),
+                Res.string.canvas_line_elbow,
+            ),
         ).forEach { (style, icon, label) ->
             OptionTile(
                 icon = icon,
@@ -286,8 +298,16 @@ private fun LineEndChoice(
     Column(modifier) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(
-                Triple(LineEnd.NONE, vectorResource(IconsRes.drawable.ic_horizontal_rule_outlined), Res.string.canvas_end_none),
-                Triple(LineEnd.ARROW, vectorResource(IconsRes.drawable.ic_arrow_right_alt_outlined), Res.string.canvas_end_arrow),
+                Triple(
+                    LineEnd.NONE,
+                    vectorResource(IconsRes.drawable.ic_horizontal_rule_outlined),
+                    Res.string.canvas_end_none,
+                ),
+                Triple(
+                    LineEnd.ARROW,
+                    vectorResource(IconsRes.drawable.ic_arrow_right_alt_outlined),
+                    Res.string.canvas_end_arrow,
+                ),
                 Triple(LineEnd.DOT, vectorResource(IconsRes.drawable.ic_commit_outlined), Res.string.canvas_end_dot),
             ).forEach { (end, icon, label) ->
                 CanvasChip(

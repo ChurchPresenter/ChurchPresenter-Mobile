@@ -137,7 +137,13 @@ class DesignComponentsScreenshotTest {
 
     @Test
     fun outlineActionButton() = screenshot("outline-action-button__default") {
-        Padded { OutlineActionButton(label = "Cast to computer", icon = vectorResource(IconsRes.drawable.ic_cast), onClick = {}) }
+        Padded {
+            OutlineActionButton(
+                label = "Cast to computer",
+                icon = vectorResource(IconsRes.drawable.ic_cast),
+                onClick = {},
+            )
+        }
     }
 
     @Test

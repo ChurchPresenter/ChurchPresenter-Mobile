@@ -276,11 +276,24 @@ private fun styleFor(type: SetlistEntryType): EntryStyle {
     val colors = LocalAppColors.current
     return when (type) {
         SetlistEntryType.SONG ->
-            EntryStyle(vectorResource(IconsRes.drawable.ic_music_note_outlined), colors.scheduleSongFg, colors.scheduleSongBg, Res.string.tab_songs)
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_music_note_outlined),
+                colors.scheduleSongFg,
+                colors.scheduleSongBg,
+                Res.string.tab_songs,
+            )
         SetlistEntryType.BIBLE -> EntryStyle(
-            vectorResource(IconsRes.drawable.ic_menu_book_outlined), colors.scheduleBibleFg, colors.scheduleBibleBg, Res.string.tab_bible,
+            vectorResource(IconsRes.drawable.ic_menu_book_outlined),
+            colors.scheduleBibleFg,
+            colors.scheduleBibleBg,
+            Res.string.tab_bible,
         )
         SetlistEntryType.ANNOUNCEMENT ->
-            EntryStyle(vectorResource(IconsRes.drawable.ic_campaign_outlined), colors.accent, colors.accentTint, Res.string.announcements_title)
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_campaign_outlined),
+                colors.accent,
+                colors.accentTint,
+                Res.string.announcements_title,
+            )
     }
 }

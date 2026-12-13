@@ -214,7 +214,12 @@ internal fun UrlField(value: String, onValueChange: (String) -> Unit, modifier: 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_link_outlined), contentDescription = null, tint = colors.accent, modifier = Modifier.size(16.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_link_outlined),
+            contentDescription = null,
+            tint = colors.accent,
+            modifier = Modifier.size(16.dp),
+        )
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) {
                 Text(

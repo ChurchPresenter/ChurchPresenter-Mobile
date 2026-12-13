@@ -478,7 +478,10 @@ fun ServerStatusDialog(
                         },
                         navigationIcon = {
                             IconButton(onClick = onDismiss, modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE)) {
-                                Icon(vectorResource(IconsRes.drawable.ic_close), contentDescription = stringResource(Res.string.cd_close))
+                                Icon(
+                                    vectorResource(IconsRes.drawable.ic_close),
+                                    contentDescription = stringResource(Res.string.cd_close),
+                                )
                             }
                         },
                         actions = {

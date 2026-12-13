@@ -114,7 +114,7 @@ private fun RailRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconTile(section.icon, tint, size = 34.dp, radius = 10.dp, iconSize = 18.dp)
+        IconTile(vectorResource(section.icon), tint, size = 34.dp, radius = 10.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(section.title), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             Text(
@@ -243,7 +243,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(13.dp),
     ) {
-        IconTile(appMode.icon(), tint, size = 42.dp, radius = 12.dp, iconSize = 22.dp)
+        IconTile(vectorResource(appMode.icon()), tint, size = 42.dp, radius = 12.dp, iconSize = 22.dp)
         Column(modifier = Modifier.weight(1f)) {
             Eyebrow(stringResource(Res.string.mode_section_title), tint)
             Text(
@@ -275,7 +275,7 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(13.dp),
     ) {
-        IconTile(section.icon, tint, size = 32.dp, radius = 9.dp, iconSize = 17.dp)
+        IconTile(vectorResource(section.icon), tint, size = 32.dp, radius = 9.dp, iconSize = 17.dp)
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(section.title), color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             Text(

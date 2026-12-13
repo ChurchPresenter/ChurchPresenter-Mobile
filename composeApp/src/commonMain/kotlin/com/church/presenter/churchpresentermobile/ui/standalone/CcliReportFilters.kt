@@ -419,7 +419,12 @@ private fun ClearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_delete_outlined), contentDescription = null, tint = colors.danger, modifier = Modifier.size(18.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_delete_outlined),
+            contentDescription = null,
+            tint = colors.danger,
+            modifier = Modifier.size(18.dp),
+        )
         Text(
             text = stringResource(Res.string.report_clear),
             color = colors.danger,

@@ -70,12 +70,23 @@ internal fun SlideshowControls(
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {
                 SlideshowState.STOPPED -> if (canStart) OutlineActionButton(
-                    stringResource(Res.string.slideshow_start), vectorResource(IconsRes.drawable.ic_play_arrow_outlined), onStart, main,
+                    stringResource(Res.string.slideshow_start),
+                    vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    onStart,
+                    main,
                 )
                 SlideshowState.PLAYING ->
-                    OutlineActionButton(stringResource(Res.string.slideshow_pause), vectorResource(IconsRes.drawable.ic_pause_outlined), onPause, main)
+                    OutlineActionButton(
+                        stringResource(Res.string.slideshow_pause),
+                        vectorResource(IconsRes.drawable.ic_pause_outlined),
+                        onPause,
+                        main,
+                    )
                 SlideshowState.PAUSED -> OutlineActionButton(
-                    stringResource(Res.string.slideshow_resume), vectorResource(IconsRes.drawable.ic_play_arrow_outlined), onResume, main,
+                    stringResource(Res.string.slideshow_resume),
+                    vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    onResume,
+                    main,
                 )
             }
             if (state != SlideshowState.STOPPED) {

@@ -116,7 +116,10 @@ internal fun LabelledField(
             }
             if (password && onTogglePasswordVisible != null) {
                 Icon(
-                    imageVector = if (passwordVisible) vectorResource(IconsRes.drawable.ic_visibility_off) else vectorResource(IconsRes.drawable.ic_visibility),
+                    imageVector = vectorResource(
+                        if (passwordVisible) IconsRes.drawable.ic_visibility_off
+                        else IconsRes.drawable.ic_visibility,
+                    ),
                     contentDescription = stringResource(
                         if (passwordVisible) Res.string.cd_hide_key else Res.string.cd_show_key,
                     ),

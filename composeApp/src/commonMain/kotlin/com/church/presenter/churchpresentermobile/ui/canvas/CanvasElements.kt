@@ -196,7 +196,12 @@ private fun PicturePlaceholder(element: CanvasElement.Image, modifier: Modifier)
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier,
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_image_outlined), contentDescription = null, tint = colors.muted, modifier = Modifier.size(20.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_image_outlined),
+            contentDescription = null,
+            tint = colors.muted,
+            modifier = Modifier.size(20.dp),
+        )
         Text(
             text = stringResource(Res.string.canvas_pasted_image) + "\n" + name,
             color = colors.muted,

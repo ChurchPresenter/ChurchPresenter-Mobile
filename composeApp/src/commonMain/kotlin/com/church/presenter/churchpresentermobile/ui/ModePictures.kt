@@ -57,19 +57,44 @@ internal fun ModePicture(mode: AppMode, tint: Color, large: Boolean) {
     val gap = if (large) 14.dp else 8.dp
     when (mode) {
         AppMode.REMOTE -> Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.Top) {
-            Device(vectorResource(IconsRes.drawable.ic_smartphone_outlined), stringResource(Res.string.start_diagram_phone), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_smartphone_outlined),
+                stringResource(Res.string.start_diagram_phone),
+                tint,
+                large,
+            )
             Link(vectorResource(IconsRes.drawable.ic_arrow_forward), tint, large)
-            Device(vectorResource(IconsRes.drawable.ic_computer_outlined), stringResource(Res.string.mode_diagram_computer), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_computer_outlined),
+                stringResource(Res.string.mode_diagram_computer),
+                tint,
+                large,
+            )
             Link(vectorResource(IconsRes.drawable.ic_arrow_forward), tint, large)
-            Device(vectorResource(IconsRes.drawable.ic_slideshow_outlined), stringResource(Res.string.mode_diagram_screen), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_slideshow_outlined),
+                stringResource(Res.string.mode_diagram_screen),
+                tint,
+                large,
+            )
         }
         AppMode.STANDALONE -> Row(
             horizontalArrangement = Arrangement.spacedBy(gap),
             verticalAlignment = Alignment.Top,
         ) {
-            Device(vectorResource(IconsRes.drawable.ic_smartphone_outlined), stringResource(Res.string.start_diagram_phone), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_smartphone_outlined),
+                stringResource(Res.string.start_diagram_phone),
+                tint,
+                large,
+            )
             Link(vectorResource(IconsRes.drawable.ic_cast), tint, large)
-            Device(vectorResource(IconsRes.drawable.ic_tv_outlined), stringResource(Res.string.start_diagram_tv), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_tv_outlined),
+                stringResource(Res.string.start_diagram_tv),
+                tint,
+                large,
+            )
         }
         AppMode.CALENDAR -> SampleRunOfShow(large)
     }

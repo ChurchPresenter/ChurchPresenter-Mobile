@@ -812,7 +812,10 @@ private fun PermissionRow(label: String, granted: Boolean) {
     val m = LocalStatusMetrics.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            imageVector = if (granted) vectorResource(IconsRes.drawable.ic_check_circle) else vectorResource(IconsRes.drawable.ic_warning),
+            imageVector = vectorResource(
+                if (granted) IconsRes.drawable.ic_check_circle
+                else IconsRes.drawable.ic_warning,
+            ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
             modifier = Modifier.size(m.row.icon),

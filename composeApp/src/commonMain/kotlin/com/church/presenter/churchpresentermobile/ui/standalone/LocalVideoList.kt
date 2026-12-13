@@ -216,7 +216,9 @@ private fun AddVideoButton(
                 DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.local_media_from_photos)) },
-                        leadingIcon = { Icon(vectorResource(IconsRes.drawable.ic_photo_library_outlined), contentDescription = null) },
+                        leadingIcon = {
+                            Icon(vectorResource(IconsRes.drawable.ic_photo_library_outlined), contentDescription = null)
+                        },
                         onClick = {
                             choosing = false
                             openPhotos()
@@ -225,7 +227,9 @@ private fun AddVideoButton(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.local_media_from_files)) },
-                        leadingIcon = { Icon(vectorResource(IconsRes.drawable.ic_folder_outlined), contentDescription = null) },
+                        leadingIcon = {
+                            Icon(vectorResource(IconsRes.drawable.ic_folder_outlined), contentDescription = null)
+                        },
                         onClick = {
                             choosing = false
                             openFiles()
@@ -263,7 +267,12 @@ private fun AddVideoRow(importProgress: Float?, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_add),
+            contentDescription = null,
+            tint = colors.accent,
+            modifier = Modifier.size(20.dp),
+        )
         Spacer(Modifier.size(8.dp))
         Text(
             if (importProgress != null) {
@@ -285,7 +294,12 @@ private fun EmptyVideos() {
         modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp).testTag(VideoTags.EMPTY),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_video_library_outlined), contentDescription = null, tint = colors.dim, modifier = Modifier.size(36.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_video_library_outlined),
+            contentDescription = null,
+            tint = colors.dim,
+            modifier = Modifier.size(36.dp),
+        )
         Spacer(Modifier.height(10.dp))
         Text(
             stringResource(Res.string.local_media_empty_title),

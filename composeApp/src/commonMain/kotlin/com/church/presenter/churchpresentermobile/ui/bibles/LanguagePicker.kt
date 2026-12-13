@@ -84,7 +84,12 @@ internal fun LanguageButton(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_language_outlined), contentDescription = null, tint = colors.muted, modifier = Modifier.size(16.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_language_outlined),
+            contentDescription = null,
+            tint = colors.muted,
+            modifier = Modifier.size(16.dp),
+        )
         Text(
             stringResource(Res.string.bibles_language),
             color = if (colors.isDark) colors.muted else colors.dim,
@@ -107,7 +112,10 @@ internal fun LanguageButton(
             fontWeight = FontWeight.SemiBold,
         )
         Icon(
-            if (open) vectorResource(IconsRes.drawable.ic_keyboard_arrow_up) else vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
+            vectorResource(
+                if (open) IconsRes.drawable.ic_keyboard_arrow_up
+                else IconsRes.drawable.ic_keyboard_arrow_down,
+            ),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(14.dp),

@@ -263,7 +263,11 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        ZoomStep(vectorResource(IconsRes.drawable.ic_remove_outlined), stringResource(Res.string.canvas_zoom_out), CanvasTags.ZOOM_OUT) {
+        ZoomStep(
+            vectorResource(IconsRes.drawable.ic_remove_outlined),
+            stringResource(Res.string.canvas_zoom_out),
+            CanvasTags.ZOOM_OUT,
+        ){
             onIntent(CanvasIntent.SetZoom(zoomedOut(zoom)))
         }
         Text(
@@ -275,7 +279,11 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(min = 46.dp).testTag(CanvasTags.ZOOM_VALUE),
         )
-        ZoomStep(vectorResource(IconsRes.drawable.ic_add_outlined), stringResource(Res.string.canvas_zoom_in), CanvasTags.ZOOM_IN) {
+        ZoomStep(
+            vectorResource(IconsRes.drawable.ic_add_outlined),
+            stringResource(Res.string.canvas_zoom_in),
+            CanvasTags.ZOOM_IN,
+        ){
             onIntent(CanvasIntent.SetZoom(zoomedIn(zoom)))
         }
     }
@@ -318,7 +326,10 @@ private fun GoLiveButton(live: Boolean, waiting: Boolean, enabled: Boolean, onCl
     ) {
         // The words beside it say what it does; the icon is decoration.
         Icon(
-            if (live) vectorResource(IconsRes.drawable.ic_cast_connected_outlined) else vectorResource(IconsRes.drawable.ic_cast_outlined),
+            vectorResource(
+                if (live) IconsRes.drawable.ic_cast_connected_outlined
+                else IconsRes.drawable.ic_cast_outlined,
+            ),
             contentDescription = null,
             tint = content,
             modifier = Modifier.size(18.dp),

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.icons.IconsRes
+import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_dns_outlined
@@ -11,8 +12,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_school_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.ui.graphics.vector.ImageVector
 import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.mode_section_title
 import churchpresentermobile.composeapp.generated.resources.settings_about_section
@@ -55,60 +54,60 @@ import org.jetbrains.compose.resources.StringResource
 enum class SettingsSection(
     val title: StringResource,
     val subtitle: StringResource,
-    val icon: ImageVector,
+    val icon: DrawableResource,
 ) {
     MODE(
         Res.string.mode_section_title,
         Res.string.settings_section_mode_subtitle,
-        vectorResource(IconsRes.drawable.ic_swap_horiz_outlined),
+        IconsRes.drawable.ic_swap_horiz_outlined,
     ),
     /** Standalone only: the screens projected onto, and how the words on them look. */
     DISPLAY(
         Res.string.settings_display_section,
         Res.string.settings_section_display_subtitle,
-        vectorResource(IconsRes.drawable.ic_cast_outlined),
+        IconsRes.drawable.ic_cast_outlined,
     ),
     SERVER(
         Res.string.settings_server_section,
         Res.string.settings_section_server_subtitle,
-        vectorResource(IconsRes.drawable.ic_dns_outlined),
+        IconsRes.drawable.ic_dns_outlined,
     ),
     COMPUTER(
         Res.string.settings_computer_section,
         Res.string.settings_section_computer_subtitle,
-        vectorResource(IconsRes.drawable.ic_computer_outlined),
+        IconsRes.drawable.ic_computer_outlined,
     ),
     /** Remote only: sends the computer's output to a TV. Standalone has this on Display. */
     TVS(
         Res.string.settings_tvs_section,
         Res.string.settings_section_tvs_subtitle,
-        vectorResource(IconsRes.drawable.ic_tv_outlined),
+        IconsRes.drawable.ic_tv_outlined,
     ),
     DEVICE(
         Res.string.settings_device_section,
         Res.string.settings_section_device_subtitle,
-        vectorResource(IconsRes.drawable.ic_smartphone_outlined),
+        IconsRes.drawable.ic_smartphone_outlined,
     ),
     APPEARANCE(
         Res.string.settings_appearance_section,
         Res.string.settings_section_appearance_subtitle,
-        vectorResource(IconsRes.drawable.ic_palette_outlined),
+        IconsRes.drawable.ic_palette_outlined,
     ),
     DIAGNOSTICS(
         Res.string.settings_diagnostics_section,
         Res.string.settings_section_diagnostics_subtitle,
-        vectorResource(IconsRes.drawable.ic_monitor_heart_outlined),
+        IconsRes.drawable.ic_monitor_heart_outlined,
     ),
     /** The website's tutorial videos and blog posts, in the device's language. */
     LEARN(
         Res.string.settings_learn_section,
         Res.string.settings_section_learn_subtitle,
-        vectorResource(IconsRes.drawable.ic_school_outlined),
+        IconsRes.drawable.ic_school_outlined,
     ),
     ABOUT(
         Res.string.settings_about_section,
         Res.string.settings_section_about_subtitle,
-        vectorResource(IconsRes.drawable.ic_info_outlined),
+        IconsRes.drawable.ic_info_outlined,
     );
 
     /**

@@ -342,7 +342,7 @@ private fun MediaTransport(
         onForward10 = onForward10,
     ) {
         CircleControl(
-            if (muted) vectorResource(IconsRes.drawable.ic_volume_off) else vectorResource(IconsRes.drawable.ic_volume_up),
+            vectorResource(if (muted) IconsRes.drawable.ic_volume_off else IconsRes.drawable.ic_volume_up),
             stringResource(Res.string.media_cd_mute),
             46.dp,
             enabled = loaded,
@@ -399,7 +399,7 @@ internal fun MediaTransportRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                if (isPlaying) vectorResource(IconsRes.drawable.ic_pause) else vectorResource(IconsRes.drawable.ic_play_arrow),
+                vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
                 contentDescription = stringResource(
                     if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play,
                 ),

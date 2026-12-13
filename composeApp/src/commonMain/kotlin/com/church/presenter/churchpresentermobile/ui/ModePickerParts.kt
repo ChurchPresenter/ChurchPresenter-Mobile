@@ -44,7 +44,12 @@ internal fun RadioMark(selected: Boolean, tint: Color) {
             modifier = Modifier.size(24.dp).clip(CircleShape).background(tint),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(vectorResource(IconsRes.drawable.ic_check), contentDescription = null, tint = look.onAccent, modifier = Modifier.size(16.dp))
+            Icon(
+                vectorResource(IconsRes.drawable.ic_check),
+                contentDescription = null,
+                tint = look.onAccent,
+                modifier = Modifier.size(16.dp),
+            )
         }
     } else {
         Box(modifier = Modifier.size(24.dp).border(2.dp, look.borderStrong, CircleShape))

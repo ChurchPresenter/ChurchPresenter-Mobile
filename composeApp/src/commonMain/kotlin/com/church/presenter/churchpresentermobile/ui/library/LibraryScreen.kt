@@ -362,7 +362,9 @@ private fun SongRow(
 ) {
     LibraryRow(
         id = song.id,
-        icon = { tint -> Icon(vectorResource(IconsRes.drawable.ic_music_note), null, tint = tint, modifier = Modifier.size(18.dp)) },
+        icon = { tint ->
+            Icon(vectorResource(IconsRes.drawable.ic_music_note), null, tint = tint, modifier = Modifier.size(18.dp))
+        },
         title = song.displayTitle,
         subtitle = listOfNotNull(
             song.author,
@@ -383,7 +385,9 @@ private fun AnnouncementRow(
 ) {
     LibraryRow(
         id = announcement.id,
-        icon = { tint -> Icon(vectorResource(IconsRes.drawable.ic_campaign), null, tint = tint, modifier = Modifier.size(18.dp)) },
+        icon = { tint ->
+            Icon(vectorResource(IconsRes.drawable.ic_campaign), null, tint = tint, modifier = Modifier.size(18.dp))
+        },
         title = announcement.title.ifBlank { announcement.body.lineSequence().first() },
         subtitle = announcement.body.lineSequence().firstOrNull().orEmpty(),
         origin = announcement.origin,

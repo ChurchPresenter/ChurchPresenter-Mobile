@@ -217,17 +217,45 @@ private fun scheduleTypeStyleFor(type: String?): ScheduleTypeStyle {
     val colors = LocalAppColors.current
     val t = type?.lowercase() ?: ""
     return when {
-        t.contains("song") -> ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_music_note_outlined), colors.scheduleSongFg, colors.scheduleSongBg)
+        t.contains("song") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_music_note_outlined),
+            colors.scheduleSongFg,
+            colors.scheduleSongBg,
+        )
         t.contains("bible") ->
-            ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_menu_book_outlined), colors.scheduleBibleFg, colors.scheduleBibleBg)
+            ScheduleTypeStyle(
+                vectorResource(IconsRes.drawable.ic_menu_book_outlined),
+                colors.scheduleBibleFg,
+                colors.scheduleBibleBg,
+            )
         t.contains("picture") || t.contains("image") ->
-            ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_image_outlined), colors.schedulePictureFg, colors.schedulePictureBg)
-        t.contains("dictionary") -> ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_translate_outlined), colors.accent, colors.accentTint)
-        t.contains("announcement") -> ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_campaign_outlined), colors.accent, colors.accentTint)
+            ScheduleTypeStyle(
+                vectorResource(IconsRes.drawable.ic_image_outlined),
+                colors.schedulePictureFg,
+                colors.schedulePictureBg,
+            )
+        t.contains("dictionary") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_translate_outlined),
+            colors.accent,
+            colors.accentTint,
+        )
+        t.contains("announcement") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_campaign_outlined),
+            colors.accent,
+            colors.accentTint,
+        )
         t.contains("website") || t.contains("web") ->
             ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_public_outlined), colors.accent, colors.accentTint)
-        t.contains("media") -> ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_play_circle_outline_outlined), colors.accent, colors.accentTint)
-        else -> ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_desktop_windows_outlined), colors.muted, colors.inputBg)
+        t.contains("media") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_play_circle_outline_outlined),
+            colors.accent,
+            colors.accentTint,
+        )
+        else -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
+            colors.muted,
+            colors.inputBg,
+        )
     }
 }
 

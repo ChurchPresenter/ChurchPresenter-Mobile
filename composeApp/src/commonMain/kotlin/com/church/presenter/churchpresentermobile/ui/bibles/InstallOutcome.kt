@@ -138,7 +138,12 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(64.dp).clip(CircleShape).background(colors.chosenFill), contentAlignment = Alignment.Center) {
-            Icon(vectorResource(IconsRes.drawable.ic_check), contentDescription = null, tint = colors.accent, modifier = Modifier.size(30.dp))
+            Icon(
+                vectorResource(IconsRes.drawable.ic_check),
+                contentDescription = null,
+                tint = colors.accent,
+                modifier = Modifier.size(30.dp),
+            )
         }
         Text(
             stringResource(Res.string.bibles_ready_title, title),

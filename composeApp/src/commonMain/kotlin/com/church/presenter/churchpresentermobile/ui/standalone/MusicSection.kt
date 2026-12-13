@@ -87,7 +87,10 @@ internal fun MusicControls(vm: MusicViewModel) {
                 val playing = state == MusicState.PLAYING
                 OutlineActionButton(
                     stringResource(if (playing) Res.string.music_pause else Res.string.music_play),
-                    if (playing) vectorResource(IconsRes.drawable.ic_pause_outlined) else vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    vectorResource(
+                        if (playing) IconsRes.drawable.ic_pause_outlined
+                        else IconsRes.drawable.ic_play_arrow_outlined,
+                    ),
                     vm::togglePause,
                     Modifier.weight(1f).testTag(StandaloneTags.MUSIC_PLAY),
                 )

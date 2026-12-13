@@ -114,7 +114,12 @@ internal fun QuestionCard(
         // Row 2: votes (left) + actions (right)
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (showVotes) {
-                Icon(vectorResource(IconsRes.drawable.ic_star), contentDescription = null, tint = colors.muted, modifier = Modifier.size(13.dp))
+                Icon(
+                    vectorResource(IconsRes.drawable.ic_star),
+                    contentDescription = null,
+                    tint = colors.muted,
+                    modifier = Modifier.size(13.dp),
+                )
                 Spacer(Modifier.width(4.dp))
                 Text(
                     stringResource(Res.string.qa_upvotes_count, question.upvotes),
@@ -127,12 +132,16 @@ internal fun QuestionCard(
 
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconSquareButton(
-                    vectorResource(IconsRes.drawable.ic_edit_outlined), stringResource(Res.string.cd_edit), colors.muted,
+                    vectorResource(IconsRes.drawable.ic_edit_outlined),
+                    stringResource(Res.string.cd_edit),
+                    colors.muted,
                     onClick = onStartEdit,
                     modifier = Modifier.testTag(UiTags.qaEdit(question.id)),
                 )
                 IconSquareButton(
-                    vectorResource(IconsRes.drawable.ic_delete_outlined), stringResource(Res.string.cd_delete), colors.muted,
+                    vectorResource(IconsRes.drawable.ic_delete_outlined),
+                    stringResource(Res.string.cd_delete),
+                    colors.muted,
                     onClick = onDelete,
                     modifier = Modifier.testTag(UiTags.qaDelete(question.id)),
                 )

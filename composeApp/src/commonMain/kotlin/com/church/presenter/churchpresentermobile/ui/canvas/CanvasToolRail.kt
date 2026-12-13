@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The floating rail of tools down the board's left edge, in three groups split by
@@ -95,7 +96,7 @@ internal fun RailButton(tool: CanvasTool, active: Boolean, onClick: () -> Unit, 
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = spec.icon,
+            imageVector = vectorResource(spec.icon),
             contentDescription = stringResource(spec.label),
             tint = if (active) colors.accent else colors.secondary,
             modifier = Modifier

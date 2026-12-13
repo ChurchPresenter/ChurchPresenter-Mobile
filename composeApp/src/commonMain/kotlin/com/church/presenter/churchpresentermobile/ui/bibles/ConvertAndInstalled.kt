@@ -343,7 +343,12 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(vectorResource(IconsRes.drawable.ic_lock_outlined), contentDescription = null, tint = colors.muted, modifier = Modifier.size(13.dp))
+            Icon(
+                vectorResource(IconsRes.drawable.ic_lock_outlined),
+                contentDescription = null,
+                tint = colors.muted,
+                modifier = Modifier.size(13.dp),
+            )
             Text(stringResource(Res.string.bibles_convert_saved_as), color = colors.muted, fontSize = 12.sp)
             Text(
                 ui.savedFileName,

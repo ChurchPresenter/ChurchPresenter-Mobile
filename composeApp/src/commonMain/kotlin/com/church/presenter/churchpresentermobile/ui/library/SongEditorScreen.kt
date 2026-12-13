@@ -238,7 +238,11 @@ fun SongEditorScreen(
                     onClick = { viewModel.addSection() },
                     modifier = Modifier.testTag(LibraryTags.ADD_VERSE),
                 ) {
-                    Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(
+                        vectorResource(IconsRes.drawable.ic_add),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                    )
                     Text(
                         text = stringResource(Res.string.editor_add_section),
                         modifier = Modifier.padding(start = 6.dp),

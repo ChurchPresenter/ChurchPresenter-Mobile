@@ -151,7 +151,10 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
     StatusCard(containerColor = headerColor) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                if (warnings.isEmpty()) vectorResource(IconsRes.drawable.ic_check_circle) else vectorResource(IconsRes.drawable.ic_warning),
+                vectorResource(
+                    if (warnings.isEmpty()) IconsRes.drawable.ic_check_circle
+                    else IconsRes.drawable.ic_warning,
+                ),
                 null,
                 tint = if (warnings.isEmpty()) MaterialTheme.colorScheme.primary
                        else MaterialTheme.colorScheme.tertiary,
@@ -270,7 +273,7 @@ private fun StatusLabel(text: String) {
 private fun StatusPermissionRow(label: String, granted: Boolean) {
     Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            if (granted) vectorResource(IconsRes.drawable.ic_check_circle) else vectorResource(IconsRes.drawable.ic_warning), null,
+            vectorResource(if (granted) IconsRes.drawable.ic_check_circle else IconsRes.drawable.ic_warning), null,
             tint = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.size(14.dp),
         )

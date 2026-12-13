@@ -159,7 +159,7 @@ private fun NavRailItem(spec: TabSpec, active: Boolean, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Icon(
-            imageVector = spec.icon,
+            imageVector = vectorResource(spec.icon),
             contentDescription = label,
             tint = if (active) colors.accent else colors.muted,
             modifier = Modifier.size(20.dp),

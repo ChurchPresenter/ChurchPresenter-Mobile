@@ -184,7 +184,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
     val look = LocalAppColors.current
     Column(modifier = modifier.padding(start = 28.dp, end = 28.dp, top = 26.dp, bottom = 28.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconTile(mode.icon(), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp)
+            IconTile(vectorResource(mode.icon()), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp)
             Text(
                 stringResource(mode.titleRes()),
                 color = look.text,

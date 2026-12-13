@@ -276,7 +276,12 @@ private fun RowAction(row: CatalogRow) {
     val tag = BiblesTags.rowAction(row.bible.key)
     when (val status = row.status) {
         RowStatus.Installed -> Pill(tag, colors.chosenFill, null) {
-            Icon(vectorResource(IconsRes.drawable.ic_check), contentDescription = null, tint = colors.accent, modifier = Modifier.size(14.dp))
+            Icon(
+                vectorResource(IconsRes.drawable.ic_check),
+                contentDescription = null,
+                tint = colors.accent,
+                modifier = Modifier.size(14.dp),
+            )
             Text(
                 stringResource(Res.string.bibles_row_installed),
                 color = colors.accent,

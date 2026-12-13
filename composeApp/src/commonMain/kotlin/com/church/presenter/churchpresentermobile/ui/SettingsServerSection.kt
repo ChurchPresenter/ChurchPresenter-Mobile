@@ -338,7 +338,14 @@ internal fun QrCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            IconTile(vectorResource(IconsRes.drawable.ic_qr_code_scanner), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp, alpha = 0.16f)
+            IconTile(
+                vectorResource(IconsRes.drawable.ic_qr_code_scanner),
+                tint,
+                size = 52.dp,
+                radius = 15.dp,
+                iconSize = 26.dp,
+                alpha = 0.16f,
+            )
             Column {
                 Text(
                     stringResource(
@@ -426,7 +433,7 @@ private fun PermissionRow(label: String, allowed: Boolean) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         IconTile(
-            if (allowed) vectorResource(IconsRes.drawable.ic_check) else vectorResource(IconsRes.drawable.ic_close),
+            vectorResource(if (allowed) IconsRes.drawable.ic_check else IconsRes.drawable.ic_close),
             tone,
             size = 24.dp,
             radius = 12.dp,

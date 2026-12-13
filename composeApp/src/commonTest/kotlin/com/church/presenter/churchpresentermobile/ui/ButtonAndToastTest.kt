@@ -39,7 +39,11 @@ class ButtonAndToastTest {
     fun anActionButtonShowsItsLabelAndIsTappable() = runComposeUiTest {
         var clicks = 0
         setContent(themed {
-            OutlineActionButton(label = "Sync now", icon = vectorResource(IconsRes.drawable.ic_refresh), onClick = { clicks++ })
+            OutlineActionButton(
+                label = "Sync now",
+                icon = vectorResource(IconsRes.drawable.ic_refresh),
+                onClick = { clicks++ },
+            )
         })
 
         onNodeWithText("Sync now").assertHasClickAction().performClick()
@@ -51,7 +55,11 @@ class ButtonAndToastTest {
     fun anActionButtonCanBeTappedRepeatedly() = runComposeUiTest {
         var clicks = 0
         setContent(themed {
-            OutlineActionButton(label = "Retry", icon = vectorResource(IconsRes.drawable.ic_refresh), onClick = { clicks++ })
+            OutlineActionButton(
+                label = "Retry",
+                icon = vectorResource(IconsRes.drawable.ic_refresh),
+                onClick = { clicks++ },
+            )
         })
 
         onNodeWithText("Retry").performClick()

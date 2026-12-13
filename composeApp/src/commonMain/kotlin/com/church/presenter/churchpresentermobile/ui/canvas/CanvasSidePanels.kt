@@ -180,7 +180,12 @@ private fun LayerRow(
             modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.control),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(spec.icon, contentDescription = null, tint = colors.secondary, modifier = Modifier.size(18.dp))
+            Icon(
+                vectorResource(spec.icon),
+                contentDescription = null,
+                tint = colors.secondary,
+                modifier = Modifier.size(18.dp),
+            )
         }
         Text(
             text = element.layerName(),
@@ -192,12 +197,19 @@ private fun LayerRow(
             modifier = Modifier.weight(1f),
         )
         if (element.locked) {
-            LayerFlag(vectorResource(IconsRes.drawable.ic_lock_outlined), Res.string.canvas_unlock, CanvasTags.layerLock(element.id)) {
+            LayerFlag(
+                vectorResource(IconsRes.drawable.ic_lock_outlined),
+                Res.string.canvas_unlock,
+                CanvasTags.layerLock(element.id),
+            ){
                 onIntent(CanvasIntent.ToggleLock(element.id))
             }
         }
         LayerFlag(
-            icon = if (element.hidden) vectorResource(IconsRes.drawable.ic_visibility_off_outlined) else vectorResource(IconsRes.drawable.ic_visibility_outlined),
+            icon = vectorResource(
+                if (element.hidden) IconsRes.drawable.ic_visibility_off_outlined
+                else IconsRes.drawable.ic_visibility_outlined,
+            ),
             description = if (element.hidden) Res.string.canvas_show else Res.string.canvas_hide,
             tag = CanvasTags.layerVisibility(element.id),
         ) { onIntent(CanvasIntent.ToggleHidden(element.id)) }

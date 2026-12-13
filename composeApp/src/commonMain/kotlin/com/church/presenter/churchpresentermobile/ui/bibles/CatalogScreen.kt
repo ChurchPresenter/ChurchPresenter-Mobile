@@ -195,7 +195,12 @@ internal fun CatalogSearch(query: String, onQuery: (String) -> Unit, placeholder
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(vectorResource(IconsRes.drawable.ic_search_outlined), contentDescription = null, tint = colors.muted, modifier = Modifier.size(15.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_search_outlined),
+            contentDescription = null,
+            tint = colors.muted,
+            modifier = Modifier.size(15.dp),
+        )
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) Text(
                 placeholder,

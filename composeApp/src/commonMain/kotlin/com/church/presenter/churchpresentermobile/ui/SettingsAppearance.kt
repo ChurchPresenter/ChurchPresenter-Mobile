@@ -97,7 +97,13 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                IconTile(vectorResource(IconsRes.drawable.ic_smartphone_outlined), tint, size = 40.dp, radius = 12.dp, iconSize = 20.dp)
+                IconTile(
+                    vectorResource(IconsRes.drawable.ic_smartphone_outlined),
+                    tint,
+                    size = 40.dp,
+                    radius = 12.dp,
+                    iconSize = 20.dp,
+                )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         stringResource(Res.string.settings_device_preview_title, previewName),
