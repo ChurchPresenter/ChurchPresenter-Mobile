@@ -41,7 +41,11 @@ class XlsxWriterTest {
     @Test
     fun aNumberCellCarriesItsValueWithoutTheJvmsTrailingZero() {
         val xml = XlsxWriter.worksheet(
-            XlsxSheet(name = "S", header = listOf("n"), rows = listOf(listOf(XlsxCell.Number(4.0), XlsxCell.Number(2.5)))),
+            XlsxSheet(
+                name = "S",
+                header = listOf("n"),
+                rows = listOf(listOf(XlsxCell.Number(4.0), XlsxCell.Number(2.5))),
+            ),
         )
         assertTrue("<v>4</v>" in xml, xml)
         assertTrue("<v>2.5</v>" in xml, xml)
