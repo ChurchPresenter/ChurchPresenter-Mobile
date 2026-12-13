@@ -30,7 +30,7 @@ class SettingsGroupTest {
             listOf(
                 SettingsGroup.CONNECTION to listOf(SettingsSection.SERVER),
                 SettingsGroup.DEVICE to listOf(SettingsSection.DEVICE, SettingsSection.APPEARANCE),
-                SettingsGroup.HELP to listOf(SettingsSection.DIAGNOSTICS, SettingsSection.ABOUT),
+                SettingsGroup.HELP to listOf(SettingsSection.DIAGNOSTICS, SettingsSection.LEARN, SettingsSection.ABOUT),
             ),
             groupsOf(sections),
         )
