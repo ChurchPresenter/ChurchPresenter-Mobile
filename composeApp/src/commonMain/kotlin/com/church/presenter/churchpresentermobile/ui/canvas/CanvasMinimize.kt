@@ -10,20 +10,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowLeft
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowRight
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import org.jetbrains.compose.resources.DrawableResource
+import com.church.presenter.churchpresentermobile.icons.ic_expand_less_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_left_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_right_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -49,22 +50,23 @@ import org.jetbrains.compose.resources.stringResource
 private class ChromeButtons(
     val hide: StringResource,
     val show: StringResource,
-    val hideIcon: ImageVector,
-    val showIcon: ImageVector,
+    val hideIcon: DrawableResource,
+    val showIcon: DrawableResource,
 )
 
 private fun CanvasChrome.buttons(): ChromeButtons = when (this) {
     CanvasChrome.RAIL -> ChromeButtons(
         Res.string.canvas_hide_tools, Res.string.canvas_show_tools,
-        Icons.Outlined.KeyboardDoubleArrowLeft, Icons.Outlined.KeyboardDoubleArrowRight,
+        IconsRes.drawable.ic_keyboard_double_arrow_left_outlined,
+        IconsRes.drawable.ic_keyboard_double_arrow_right_outlined,
     )
     CanvasChrome.DOCK -> ChromeButtons(
         Res.string.canvas_hide_pen_bar, Res.string.canvas_show_pen_bar,
-        Icons.Outlined.KeyboardArrowDown, Icons.Outlined.KeyboardArrowUp,
+        IconsRes.drawable.ic_keyboard_arrow_down_outlined, IconsRes.drawable.ic_keyboard_arrow_up_outlined,
     )
     CanvasChrome.OPTIONS -> ChromeButtons(
         Res.string.canvas_minimize_panel, Res.string.canvas_expand_panel,
-        Icons.Outlined.ExpandLess, Icons.Outlined.ExpandMore,
+        IconsRes.drawable.ic_expand_less_outlined, IconsRes.drawable.ic_expand_more_outlined,
     )
 }
 
@@ -85,7 +87,7 @@ internal fun ChromeToggle(part: CanvasChrome, minimized: Boolean, onToggle: (Boo
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = if (minimized) buttons.showIcon else buttons.hideIcon,
+            imageVector = vectorResource(if (minimized) buttons.showIcon else buttons.hideIcon),
             contentDescription = stringResource(if (minimized) buttons.show else buttons.hide),
             tint = colors.secondary,
             modifier = Modifier.size(18.dp),

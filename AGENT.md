@@ -25,9 +25,15 @@ This document tracks coding standards, common patterns, and debugging notes for 
 ### 4. Icons — **NEVER USE EMOJI OR TEXT AS ICONS**
 - ❌ **NEVER** use emoji or Unicode characters as icons (e.g. `Text("⚙")`, `Text("←")`, `Text("🎵")`)
 - ❌ **NEVER** use `Text` inside `IconButton` to simulate an icon
-- ✅ **ALWAYS** use `Icon(imageVector = Icons.*, contentDescription = "...")` with a real vector asset
-- ✅ **ALWAYS** use `Icons.Filled.*`, `Icons.AutoMirrored.Filled.*`, or `Icons.Outlined.*` from `androidx.compose.material.icons`
-- 📦 The material icons extended dependency (`libs.compose.material.icons.extended.mp`) is already in `commonMain` — all icons are available
+- ✅ **ALWAYS** use `Icon(imageVector = vectorResource(IconsRes.drawable.ic_*), contentDescription = "...")` with a real vector asset
+- 📦 Icons are vector drawable XML in the `:icons` module, `icons/src/commonMain/composeResources/drawable/`, and it
+  holds **only the icons the app uses** — there is no material-icons library. Names are `ic_<name>` for filled
+  and `ic_<name>_outlined` for outlined; mirroring in right-to-left layouts is the XML's `android:autoMirrored`.
+- ➕ **Adding an icon**: drop its vector XML into that folder (Android Studio *New → Vector Asset*, or a Material
+  Symbols download), then `import com.church.presenter.churchpresentermobile.icons.IconsRes` and
+  `...icons.ic_<name>`.
+- 🗂️ Data that names an icon (`TabSpec`, `SettingsSection`, `CanvasToolSpec`…) holds a `DrawableResource`, like
+  labels hold a `StringResource`; call `vectorResource(...)` where it is drawn, since only a composable can.
 
 **Example - WRONG**:
 ```kotlin
@@ -43,14 +49,14 @@ IconButton(onClick = { ... }) {
 ```kotlin
 IconButton(onClick = { ... }) {
     Icon(
-        imageVector = Icons.Filled.Settings,
+        imageVector = vectorResource(IconsRes.drawable.ic_settings),
         contentDescription = "Settings",
         tint = MaterialTheme.colorScheme.onPrimaryContainer
     )
 }
 IconButton(onClick = { ... }) {
     Icon(
-        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+        imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),   // auto-mirrored in RTL
         contentDescription = "Back",
         tint = MaterialTheme.colorScheme.onPrimaryContainer
     )

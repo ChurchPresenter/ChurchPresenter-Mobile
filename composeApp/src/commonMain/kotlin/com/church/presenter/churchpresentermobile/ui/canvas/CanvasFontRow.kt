@@ -14,8 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -77,7 +78,7 @@ internal fun FontRow(text: TextOptions, onChange: (TextOptions) -> Unit) {
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 Icon(
-                    Icons.Filled.ArrowDropDown,
+                    vectorResource(IconsRes.drawable.ic_arrow_drop_down),
                     contentDescription = stringResource(Res.string.canvas_choose_font),
                     tint = colors.text,
                     modifier = Modifier.size(18.dp),

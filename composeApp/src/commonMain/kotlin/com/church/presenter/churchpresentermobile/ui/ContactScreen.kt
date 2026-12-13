@@ -10,9 +10,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_send
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -147,13 +148,13 @@ fun ContactScreen(
             OutlineActionButton(
                 label = if (status is SendStatus.Sending) stringResource(Res.string.contact_sending)
                         else stringResource(Res.string.contact_send),
-                icon = Icons.AutoMirrored.Filled.Send,
+                icon = vectorResource(IconsRes.drawable.ic_send),
                 onClick = { vm.send(errorText, networkText, rateLimitedText) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_SEND),
             )
             OutlineActionButton(
                 label = stringResource(Res.string.contact_open_browser),
-                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                icon = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
                 onClick = { openUrl(ContactReporter.WEB_CONTACT_URL) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_OPEN_BROWSER),
             )

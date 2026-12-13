@@ -29,6 +29,7 @@ import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.theme.AppDimens
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Persistent bottom navigation bar for the redesign.
@@ -92,7 +93,7 @@ fun BottomTabBar(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = spec.icon,
+                            imageVector = vectorResource(spec.icon),
                             contentDescription = label,
                             tint = contentColor,
                             modifier = Modifier.size(20.dp),

@@ -11,10 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.CalendarMonth
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -94,7 +95,7 @@ internal fun ServiceCard(
             MutedText(serviceSummary(service))
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = if (selected) colors.accent else colors.dim,
             modifier = Modifier.size(20.dp),
@@ -129,7 +130,7 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Outlined.CalendarMonth,
+                vectorResource(IconsRes.drawable.ic_calendar_month_outlined),
                 contentDescription = null,
                 tint = colors.muted,
                 modifier = Modifier.size(22.dp),
@@ -173,7 +174,7 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
 internal fun AddServiceBar(onAdd: () -> Unit, modifier: Modifier = Modifier) {
     CalendarPrimaryButton(
         label = stringResource(Res.string.calendar_add_service),
-        icon = Icons.Filled.Add,
+        icon = vectorResource(IconsRes.drawable.ic_add),
         onClick = onAdd,
         modifier = modifier.fillMaxWidth().testTag(CalendarTags.DAY_ADD),
     )

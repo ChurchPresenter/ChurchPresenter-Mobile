@@ -12,13 +12,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.outlined.Computer
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.Smartphone
-import androidx.compose.material.icons.outlined.Tv
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_slideshow_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,19 +57,44 @@ internal fun ModePicture(mode: AppMode, tint: Color, large: Boolean) {
     val gap = if (large) 14.dp else 8.dp
     when (mode) {
         AppMode.REMOTE -> Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.Top) {
-            Device(Icons.Outlined.Smartphone, stringResource(Res.string.start_diagram_phone), tint, large)
-            Link(Icons.AutoMirrored.Filled.ArrowForward, tint, large)
-            Device(Icons.Outlined.Computer, stringResource(Res.string.mode_diagram_computer), tint, large)
-            Link(Icons.AutoMirrored.Filled.ArrowForward, tint, large)
-            Device(Icons.Outlined.Slideshow, stringResource(Res.string.mode_diagram_screen), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_smartphone_outlined),
+                stringResource(Res.string.start_diagram_phone),
+                tint,
+                large,
+            )
+            Link(vectorResource(IconsRes.drawable.ic_arrow_forward), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_computer_outlined),
+                stringResource(Res.string.mode_diagram_computer),
+                tint,
+                large,
+            )
+            Link(vectorResource(IconsRes.drawable.ic_arrow_forward), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_slideshow_outlined),
+                stringResource(Res.string.mode_diagram_screen),
+                tint,
+                large,
+            )
         }
         AppMode.STANDALONE -> Row(
             horizontalArrangement = Arrangement.spacedBy(gap),
             verticalAlignment = Alignment.Top,
         ) {
-            Device(Icons.Outlined.Smartphone, stringResource(Res.string.start_diagram_phone), tint, large)
-            Link(Icons.Filled.Cast, tint, large)
-            Device(Icons.Outlined.Tv, stringResource(Res.string.start_diagram_tv), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_smartphone_outlined),
+                stringResource(Res.string.start_diagram_phone),
+                tint,
+                large,
+            )
+            Link(vectorResource(IconsRes.drawable.ic_cast), tint, large)
+            Device(
+                vectorResource(IconsRes.drawable.ic_tv_outlined),
+                stringResource(Res.string.start_diagram_tv),
+                tint,
+                large,
+            )
         }
         AppMode.CALENDAR -> SampleRunOfShow(large)
     }

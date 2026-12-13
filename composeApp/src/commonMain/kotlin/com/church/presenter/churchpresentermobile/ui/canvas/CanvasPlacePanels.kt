@@ -13,29 +13,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowRightAlt
-import androidx.compose.material.icons.outlined.ChangeHistory
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Commit
-import androidx.compose.material.icons.outlined.CropDin
-import androidx.compose.material.icons.outlined.CropSquare
-import androidx.compose.material.icons.outlined.FormatBold
-import androidx.compose.material.icons.outlined.FormatItalic
-import androidx.compose.material.icons.outlined.FormatStrikethrough
-import androidx.compose.material.icons.outlined.FormatUnderlined
-import androidx.compose.material.icons.outlined.Hexagon
-import androidx.compose.material.icons.outlined.HorizontalRule
-import androidx.compose.material.icons.outlined.PanoramaFishEye
-import androidx.compose.material.icons.outlined.Polyline
-import androidx.compose.material.icons.outlined.StarBorder
-import androidx.compose.material.icons.outlined.Timeline
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import org.jetbrains.compose.resources.DrawableResource
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_right_alt_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_change_history_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_chat_bubble_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_commit_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_crop_din_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_crop_square_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_format_bold_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_format_italic_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_format_strikethrough_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_format_underlined_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_hexagon_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_horizontal_rule_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_polyline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_star_border_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_timeline_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -140,7 +141,7 @@ internal fun ShapesPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 row.forEach { shape ->
                     OptionTile(
-                        icon = shape.icon(),
+                        icon = vectorResource(shape.icon()),
                         label = stringResource(shape.label()),
                         active = shapes.shape == shape,
                         onClick = { onOptions(options.copy(shapes = shapes.copy(shape = shape))) },
@@ -207,15 +208,15 @@ private const val SHAPES_PER_ROW = 4
 private const val DIAMOND_TURN = 45f
 
 /** The tile icon for each shape. Material has no diamond outline, so a square is turned on its corner. */
-private fun CanvasShape.icon(): ImageVector = when (this) {
-    CanvasShape.RECTANGLE -> Icons.Outlined.CropSquare
-    CanvasShape.ROUNDED -> Icons.Outlined.CropDin
-    CanvasShape.ELLIPSE -> Icons.Outlined.PanoramaFishEye
-    CanvasShape.TRIANGLE -> Icons.Outlined.ChangeHistory
-    CanvasShape.STAR -> Icons.Outlined.StarBorder
-    CanvasShape.DIAMOND -> Icons.Outlined.CropSquare
-    CanvasShape.HEXAGON -> Icons.Outlined.Hexagon
-    CanvasShape.SPEECH -> Icons.Outlined.ChatBubbleOutline
+private fun CanvasShape.icon(): DrawableResource = when (this) {
+    CanvasShape.RECTANGLE -> IconsRes.drawable.ic_crop_square_outlined
+    CanvasShape.ROUNDED -> IconsRes.drawable.ic_crop_din_outlined
+    CanvasShape.ELLIPSE -> IconsRes.drawable.ic_panorama_fish_eye_outlined
+    CanvasShape.TRIANGLE -> IconsRes.drawable.ic_change_history_outlined
+    CanvasShape.STAR -> IconsRes.drawable.ic_star_border_outlined
+    CanvasShape.DIAMOND -> IconsRes.drawable.ic_crop_square_outlined
+    CanvasShape.HEXAGON -> IconsRes.drawable.ic_hexagon_outlined
+    CanvasShape.SPEECH -> IconsRes.drawable.ic_chat_bubble_outline_outlined
 }
 
 @Composable
@@ -224,9 +225,21 @@ internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
     PanelSectionLabel(stringResource(Res.string.canvas_section_style), first = true)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
-            Triple(LineStyle.STRAIGHT, Icons.Outlined.HorizontalRule, Res.string.canvas_line_straight),
-            Triple(LineStyle.CURVE, Icons.Outlined.Timeline, Res.string.canvas_line_curve),
-            Triple(LineStyle.ELBOW, Icons.Outlined.Polyline, Res.string.canvas_line_elbow),
+            Triple(
+                LineStyle.STRAIGHT,
+                vectorResource(IconsRes.drawable.ic_horizontal_rule_outlined),
+                Res.string.canvas_line_straight,
+            ),
+            Triple(
+                LineStyle.CURVE,
+                vectorResource(IconsRes.drawable.ic_timeline_outlined),
+                Res.string.canvas_line_curve,
+            ),
+            Triple(
+                LineStyle.ELBOW,
+                vectorResource(IconsRes.drawable.ic_polyline_outlined),
+                Res.string.canvas_line_elbow,
+            ),
         ).forEach { (style, icon, label) ->
             OptionTile(
                 icon = icon,
@@ -285,9 +298,17 @@ private fun LineEndChoice(
     Column(modifier) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(
-                Triple(LineEnd.NONE, Icons.Outlined.HorizontalRule, Res.string.canvas_end_none),
-                Triple(LineEnd.ARROW, Icons.AutoMirrored.Outlined.ArrowRightAlt, Res.string.canvas_end_arrow),
-                Triple(LineEnd.DOT, Icons.Outlined.Commit, Res.string.canvas_end_dot),
+                Triple(
+                    LineEnd.NONE,
+                    vectorResource(IconsRes.drawable.ic_horizontal_rule_outlined),
+                    Res.string.canvas_end_none,
+                ),
+                Triple(
+                    LineEnd.ARROW,
+                    vectorResource(IconsRes.drawable.ic_arrow_right_alt_outlined),
+                    Res.string.canvas_end_arrow,
+                ),
+                Triple(LineEnd.DOT, vectorResource(IconsRes.drawable.ic_commit_outlined), Res.string.canvas_end_dot),
             ).forEach { (end, icon, label) ->
                 CanvasChip(
                     text = null,
@@ -316,10 +337,10 @@ internal fun TextPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
     FontRow(text, set)
     PanelSectionLabel(stringResource(Res.string.canvas_section_style))
     val styles = listOf(
-        Icons.Outlined.FormatBold to Res.string.canvas_bold,
-        Icons.Outlined.FormatItalic to Res.string.canvas_italic,
-        Icons.Outlined.FormatUnderlined to Res.string.canvas_underline,
-        Icons.Outlined.FormatStrikethrough to Res.string.canvas_strikethrough,
+        vectorResource(IconsRes.drawable.ic_format_bold_outlined) to Res.string.canvas_bold,
+        vectorResource(IconsRes.drawable.ic_format_italic_outlined) to Res.string.canvas_italic,
+        vectorResource(IconsRes.drawable.ic_format_underlined_outlined) to Res.string.canvas_underline,
+        vectorResource(IconsRes.drawable.ic_format_strikethrough_outlined) to Res.string.canvas_strikethrough,
     )
     val on = listOf(text.bold, text.italic, text.underline, text.strikethrough)
     CanvasSegmented(

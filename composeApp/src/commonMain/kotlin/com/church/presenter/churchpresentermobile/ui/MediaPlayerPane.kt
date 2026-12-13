@@ -17,15 +17,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Forward10
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.Replay10
-import androidx.compose.material.icons.filled.Stop
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_forward10
+import com.church.presenter.churchpresentermobile.icons.ic_pause
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle
+import com.church.presenter.churchpresentermobile.icons.ic_replay10
+import com.church.presenter.churchpresentermobile.icons.ic_stop
+import com.church.presenter.churchpresentermobile.icons.ic_volume_off
+import com.church.presenter.churchpresentermobile.icons.ic_volume_up
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
@@ -185,7 +186,7 @@ internal fun MediaArtwork(
             content()
         } else {
             Icon(
-                Icons.Filled.PlayCircle,
+                vectorResource(IconsRes.drawable.ic_play_circle),
                 contentDescription = null,
                 tint = colors.accent.copy(
                     alpha = if (loaded) GLYPH_ALPHA_LOADED else GLYPH_ALPHA_IDLE,
@@ -341,7 +342,7 @@ private fun MediaTransport(
         onForward10 = onForward10,
     ) {
         CircleControl(
-            if (muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+            vectorResource(if (muted) IconsRes.drawable.ic_volume_off else IconsRes.drawable.ic_volume_up),
             stringResource(Res.string.media_cd_mute),
             46.dp,
             enabled = loaded,
@@ -372,7 +373,7 @@ internal fun MediaTransportRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CircleControl(
-            Icons.Filled.Stop,
+            vectorResource(IconsRes.drawable.ic_stop),
             stringResource(Res.string.media_cd_stop),
             46.dp,
             enabled = loaded,
@@ -380,7 +381,7 @@ internal fun MediaTransportRow(
             onClick = onStop,
         )
         CircleControl(
-            Icons.Filled.Replay10,
+            vectorResource(IconsRes.drawable.ic_replay10),
             stringResource(Res.string.media_cd_back10),
             52.dp,
             enabled = loaded,
@@ -398,7 +399,7 @@ internal fun MediaTransportRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
                 contentDescription = stringResource(
                     if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play,
                 ),
@@ -407,7 +408,7 @@ internal fun MediaTransportRow(
             )
         }
         CircleControl(
-            Icons.Filled.Forward10,
+            vectorResource(IconsRes.drawable.ic_forward10),
             stringResource(Res.string.media_cd_forward10),
             52.dp,
             enabled = loaded,
@@ -436,7 +437,7 @@ internal fun MediaVolume(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            Icons.AutoMirrored.Filled.VolumeUp,
+            vectorResource(IconsRes.drawable.ic_volume_up),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(18.dp),

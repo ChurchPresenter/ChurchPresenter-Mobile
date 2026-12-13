@@ -20,9 +20,10 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MailOutline
-import androidx.compose.material.icons.outlined.Info
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_info_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_mail_outline
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -205,7 +206,7 @@ private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    IconTile(mode.icon(), tint, size = 44.dp, radius = 13.dp, iconSize = 22.dp)
+                    IconTile(vectorResource(mode.icon()), tint, size = 44.dp, radius = 13.dp, iconSize = 22.dp)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             stringResource(mode.titleRes()),
@@ -254,7 +255,12 @@ private fun ComputerSection(appSettings: AppSettings) {
             .padding(horizontal = 18.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(Icons.Outlined.Info, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_info_outlined),
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(20.dp),
+        )
         Text(
             stringResource(Res.string.settings_computer_explain),
             color = colors.secondary,
@@ -457,7 +463,7 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
         PlainButton(
             label = stringResource(Res.string.contact_us_title),
             onClick = onContact,
-            leading = Icons.Filled.MailOutline,
+            leading = vectorResource(IconsRes.drawable.ic_mail_outline),
             modifier = Modifier.testTag(UiTags.SETTINGS_CONTACT),
         )
         Text(stringResource(Res.string.settings_about_copyright), color = colors.muted, fontSize = 13.sp)

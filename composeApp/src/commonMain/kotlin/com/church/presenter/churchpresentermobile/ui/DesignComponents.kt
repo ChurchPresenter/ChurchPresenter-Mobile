@@ -15,11 +15,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.outlined.Search
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_search_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_visibility
+import com.church.presenter.churchpresentermobile.icons.ic_visibility_off
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +63,7 @@ fun SearchField(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            imageVector = Icons.Outlined.Search,
+            imageVector = vectorResource(IconsRes.drawable.ic_search_outlined),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(18.dp),
@@ -86,7 +87,7 @@ fun SearchField(
         }
         if (value.isNotEmpty()) {
             Icon(
-                imageVector = Icons.Filled.Close,
+                imageVector = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.action_clear),
                 tint = colors.muted,
                 modifier = Modifier.size(18.dp).clickable { onValueChange("") },
@@ -244,7 +245,10 @@ fun SettingsField(
             }
             if (password && onTogglePasswordVisible != null) {
                 Icon(
-                    imageVector = if (passwordVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                    imageVector = vectorResource(
+                        if (passwordVisible) IconsRes.drawable.ic_visibility_off
+                        else IconsRes.drawable.ic_visibility,
+                    ),
                     contentDescription = null,
                     tint = colors.muted,
                     modifier = Modifier.size(18.dp).clickable { onTogglePasswordVisible() }

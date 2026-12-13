@@ -21,12 +21,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.Palette
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -343,7 +344,7 @@ fun AnnouncementsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Filled.PlayArrow,
+                        vectorResource(IconsRes.drawable.ic_play_arrow),
                         contentDescription = null,
                         tint = colors.onAccent,
                         modifier = Modifier.size(20.dp),
@@ -371,7 +372,7 @@ fun AnnouncementsScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.PlaylistAdd,
+                    vectorResource(IconsRes.drawable.ic_playlist_add),
                     contentDescription = null,
                     tint = colors.amber,
                     modifier = Modifier.size(18.dp),
@@ -523,7 +524,7 @@ private fun SwatchGroup(
                 contentAlignment = Alignment.Center,
             ) {
                 if (!isCustom) Icon(
-                    Icons.Outlined.Palette,
+                    vectorResource(IconsRes.drawable.ic_palette_outlined),
                     contentDescription = stringResource(Res.string.cd_custom_color),
                     tint = colors.muted,
                     modifier = Modifier.size(16.dp),
@@ -701,7 +702,7 @@ private fun SavedRow(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Filled.Close,
+                vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_delete),
                 tint = colors.muted,
                 modifier = Modifier.size(16.dp),
@@ -846,7 +847,7 @@ private fun AnimationDropdown(
                 modifier = Modifier.weight(1f),
             )
             Icon(
-                Icons.Filled.KeyboardArrowDown,
+                vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
                 contentDescription = null,
                 tint = colors.muted,
                 modifier = Modifier.size(20.dp),

@@ -21,11 +21,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import com.church.presenter.churchpresentermobile.icons.ic_warning
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -123,21 +124,21 @@ internal fun ServerStatusTablet(
                         )
                     }
                     is StatusUiState.Error -> Failure(
-                        icon = Icons.Filled.Warning,
+                        icon = vectorResource(IconsRes.drawable.ic_warning),
                         title = stringResource(Res.string.status_error_title),
                         body = state.message,
                         address = address,
                         tag = UiTags.STATUS_DIALOG_ERROR,
                     )
                     is StatusUiState.Unauthorized -> Failure(
-                        icon = Icons.Filled.Lock,
+                        icon = vectorResource(IconsRes.drawable.ic_lock),
                         title = stringResource(Res.string.status_unauthorized_title),
                         body = stringResource(Res.string.status_unauthorized_body),
                         address = address,
                         tag = UiTags.STATUS_DIALOG_UNAUTHORIZED,
                     )
                     is StatusUiState.NotChurchPresenter -> Failure(
-                        icon = Icons.Filled.Warning,
+                        icon = vectorResource(IconsRes.drawable.ic_warning),
                         title = stringResource(Res.string.status_not_churchpresenter_title),
                         body = stringResource(Res.string.status_not_churchpresenter_body),
                         address = address,
@@ -161,7 +162,7 @@ private fun Answered(state: StatusUiState.Success) {
     val limited = warnings.isNotEmpty()
     Column {
         Banner(
-            icon = if (limited) Icons.Filled.Warning else Icons.Filled.CheckCircle,
+            icon = vectorResource(if (limited) IconsRes.drawable.ic_warning else IconsRes.drawable.ic_check_circle),
             tint = if (limited) colors.warning else colors.accent,
             title = stringResource(
                 if (limited) Res.string.status_limited_functionality else Res.string.status_connected,
@@ -257,7 +258,10 @@ private fun PermissionLine(label: String, granted: Boolean, last: Boolean = fals
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = if (granted) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+            imageVector = vectorResource(
+                if (granted) IconsRes.drawable.ic_check_circle
+                else IconsRes.drawable.ic_warning,
+            ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
             modifier = Modifier.size(m.row.icon),
@@ -447,7 +451,12 @@ private fun RecheckBar(onRecheck: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.Refresh, contentDescription = null, tint = colors.text, modifier = Modifier.size(21.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_refresh),
+            contentDescription = null,
+            tint = colors.text,
+            modifier = Modifier.size(21.dp),
+        )
         Text(
             stringResource(Res.string.settings_status_recheck),
             color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold,

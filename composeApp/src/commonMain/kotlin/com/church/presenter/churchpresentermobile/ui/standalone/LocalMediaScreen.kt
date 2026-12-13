@@ -15,9 +15,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Repeat
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_repeat
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -238,7 +239,7 @@ internal fun ColumnScope.LocalPlayerPane(
         onForward10 = { onAction(VideoAction.Forward10) },
     ) {
         CircleControl(
-            Icons.Filled.Repeat,
+            vectorResource(IconsRes.drawable.ic_repeat),
             stringResource(Res.string.local_media_cd_loop),
             46.dp,
             enabled = loaded,
@@ -325,7 +326,7 @@ private fun BoxScope.PlayOverlay(onPlay: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.Filled.PlayArrow,
+            vectorResource(IconsRes.drawable.ic_play_arrow),
             contentDescription = stringResource(Res.string.media_cd_play),
             tint = colors.onAccent,
             modifier = Modifier.size(28.dp),

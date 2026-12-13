@@ -16,8 +16,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -302,7 +303,7 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Outlined.Add,
+                vectorResource(IconsRes.drawable.ic_add_outlined),
                 contentDescription = stringResource(Res.string.canvas_add_page),
                 tint = colors.secondary,
                 modifier = Modifier.size(18.dp),

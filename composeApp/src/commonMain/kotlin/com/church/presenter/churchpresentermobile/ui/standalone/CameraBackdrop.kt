@@ -5,8 +5,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Videocam
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_videocam
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -52,7 +53,7 @@ internal fun CameraBackdrop(slide: Slide, live: Boolean) {
             CameraFeedView(Modifier.fillMaxSize())
         } else {
             Icon(
-                Icons.Filled.Videocam,
+                vectorResource(IconsRes.drawable.ic_videocam),
                 contentDescription = null,
                 tint = Color.White.copy(alpha = STAND_IN_ALPHA),
                 modifier = Modifier.fillMaxSize(STAND_IN_FRACTION),

@@ -3,8 +3,9 @@ package com.church.presenter.churchpresentermobile.screenshot
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cast
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -136,7 +137,13 @@ class DesignComponentsScreenshotTest {
 
     @Test
     fun outlineActionButton() = screenshot("outline-action-button__default") {
-        Padded { OutlineActionButton(label = "Cast to computer", icon = Icons.Filled.Cast, onClick = {}) }
+        Padded {
+            OutlineActionButton(
+                label = "Cast to computer",
+                icon = vectorResource(IconsRes.drawable.ic_cast),
+                onClick = {},
+            )
+        }
     }
 
     @Test

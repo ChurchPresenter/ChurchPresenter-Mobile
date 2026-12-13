@@ -20,11 +20,13 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.SettingsRemote
-import androidx.compose.material.icons.outlined.Info
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import org.jetbrains.compose.resources.DrawableResource
+import com.church.presenter.churchpresentermobile.icons.ic_calendar_month
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import com.church.presenter.churchpresentermobile.icons.ic_info_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_settings_remote
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -110,10 +111,10 @@ fun ModePickerScreen(
 
 internal val startModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
 
-internal fun AppMode.icon(): ImageVector = when (this) {
-    AppMode.REMOTE -> Icons.Filled.SettingsRemote
-    AppMode.STANDALONE -> Icons.Filled.Cast
-    AppMode.CALENDAR -> Icons.Filled.CalendarMonth
+internal fun AppMode.icon(): DrawableResource = when (this) {
+    AppMode.REMOTE -> IconsRes.drawable.ic_settings_remote
+    AppMode.STANDALONE -> IconsRes.drawable.ic_cast
+    AppMode.CALENDAR -> IconsRes.drawable.ic_calendar_month
 }
 
 internal fun AppMode.titleRes(): StringResource = when (this) {
@@ -221,7 +222,7 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
             .padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconTile(mode.icon(), tint, size = 46.dp, radius = 14.dp, iconSize = 24.dp)
+            IconTile(vectorResource(mode.icon()), tint, size = 46.dp, radius = 14.dp, iconSize = 24.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     stringResource(mode.titleRes()),
@@ -259,7 +260,7 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
-                        Icons.Outlined.Info,
+                        vectorResource(IconsRes.drawable.ic_info_outlined),
                         contentDescription = null,
                         tint = look.muted,
                         modifier = Modifier.padding(top = 2.dp).size(14.dp),

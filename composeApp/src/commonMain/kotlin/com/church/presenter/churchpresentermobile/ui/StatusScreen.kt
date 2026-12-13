@@ -22,11 +22,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Warning
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_info
+import com.church.presenter.churchpresentermobile.icons.ic_warning
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -336,7 +337,7 @@ private fun AllGoodContent(
         CappedColumn {
             Spacer(Modifier.height(24.dp))
             StatusHeading(
-                icon = Icons.Filled.Check,
+                icon = vectorResource(IconsRes.drawable.ic_check),
                 circle = colors.accentTint,
                 tint = colors.accent,
                 title = stringResource(Res.string.status_connected),
@@ -371,7 +372,7 @@ private fun AllGoodContent(
                 // screen already uses, rather than the phone's outlined one.
                 PrimaryButton(
                     label = stringResource(Res.string.status_continue),
-                    icon = Icons.Filled.CheckCircle,
+                    icon = vectorResource(IconsRes.drawable.ic_check_circle),
                     onClick = onContinue,
                     modifier = Modifier.widthIn(max = StatusSummaryMaxWidth).testTag(UiTags.STATUS_CONTINUE),
                 )
@@ -385,7 +386,7 @@ private fun AllGoodContent(
                 OutlineActionButton(
                     modifier = Modifier.testTag(UiTags.STATUS_CONTINUE),
                     label = stringResource(Res.string.status_continue),
-                    icon = Icons.Filled.CheckCircle,
+                    icon = vectorResource(IconsRes.drawable.ic_check_circle),
                     onClick = onContinue,
                 )
             }
@@ -475,7 +476,7 @@ private fun ErrorContent(
         modifier = Modifier.widthIn(max = StatusContentMaxWidth).testTag(UiTags.STATUS_ERROR),
     ) {
         Icon(
-            imageVector = Icons.Filled.Warning,
+            imageVector = vectorResource(IconsRes.drawable.ic_warning),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(m.hero.errorGlyph),
@@ -570,7 +571,7 @@ private fun WarningsContent(
         CappedColumn {
             Spacer(Modifier.height(16.dp))
             StatusHeading(
-                icon = Icons.Filled.Warning,
+                icon = vectorResource(IconsRes.drawable.ic_warning),
                 circle = colors.warningTint,
                 tint = colors.warning,
                 title = stringResource(Res.string.status_limited_functionality),
@@ -639,7 +640,7 @@ private fun WarningsList(
     }
     if (bibles.isNotEmpty()) {
         InfoCard(
-            icon  = Icons.Filled.Info,
+            icon  = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_bibles),
             body  = bibles.joinToString(", "),
         )
@@ -647,7 +648,7 @@ private fun WarningsList(
     }
     if (songbooks.isNotEmpty()) {
         InfoCard(
-            icon  = Icons.Filled.Info,
+            icon  = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_songbooks),
             body  = songbooks.joinToString(", "),
         )
@@ -655,7 +656,7 @@ private fun WarningsList(
     }
     if (features.isNotEmpty()) {
         InfoCard(
-            icon  = Icons.Filled.Info,
+            icon  = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_features),
             body  = features.joinToString(", "),
         )
@@ -811,7 +812,10 @@ private fun PermissionRow(label: String, granted: Boolean) {
     val m = LocalStatusMetrics.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            imageVector = if (granted) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+            imageVector = vectorResource(
+                if (granted) IconsRes.drawable.ic_check_circle
+                else IconsRes.drawable.ic_warning,
+            ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
             modifier = Modifier.size(m.row.icon),
@@ -851,42 +855,42 @@ internal data class WarningDetails(val icon: ImageVector, val title: String, val
 @Composable
 internal fun warningDetails(warning: StatusWarning): WarningDetails = when (warning) {
     is StatusWarning.NoApiKey -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_api_key_title),
         body  = stringResource(Res.string.status_warn_no_api_key_body),
     )
     is StatusWarning.NoBibles -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_bibles_title),
         body  = stringResource(Res.string.status_warn_no_bibles_body),
     )
     is StatusWarning.NoSongbooks -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_songbooks_title),
         body  = stringResource(Res.string.status_warn_no_songbooks_body),
     )
     is StatusWarning.PresentBlocked -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_present_blocked_title),
         body  = stringResource(Res.string.status_warn_present_blocked_body),
     )
     is StatusWarning.ScheduleBlocked -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_schedule_blocked_title),
         body  = stringResource(Res.string.status_warn_schedule_blocked_body),
     )
     is StatusWarning.UploadBlocked -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_upload_blocked_title),
         body  = stringResource(Res.string.status_warn_upload_blocked_body),
     )
     is StatusWarning.UnknownVersion -> WarningDetails(
-        icon  = Icons.Filled.Info,
+        icon  = vectorResource(IconsRes.drawable.ic_info),
         title = stringResource(Res.string.status_warn_unknown_version_title),
         body  = stringResource(Res.string.status_warn_unknown_version_body, warning.version ?: "unknown"),
     )
     is StatusWarning.MissingEndpoint -> WarningDetails(
-        icon  = Icons.Filled.Warning,
+        icon  = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_missing_endpoint_title, warning.endpoint),
         body  = stringResource(Res.string.status_warn_missing_endpoint_body, warning.endpoint),
     )

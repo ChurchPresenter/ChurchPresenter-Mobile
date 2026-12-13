@@ -11,10 +11,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.outlined.Checklist
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import com.church.presenter.churchpresentermobile.icons.ic_checklist_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -70,7 +71,7 @@ fun FabStack(
         onSelect?.let {
             SquareFab(
                 modifier = Modifier.testTag(UiTags.FAB_SELECT),
-                icon = Icons.Outlined.Checklist,
+                icon = vectorResource(IconsRes.drawable.ic_checklist_outlined),
                 contentDescription = stringResource(Res.string.cd_select),
                 containerColor = colors.surfaceElevated,
                 iconColor = colors.accent,
@@ -81,7 +82,7 @@ fun FabStack(
         onAddToSchedule?.let {
             SquareFab(
                 modifier = Modifier.testTag(UiTags.FAB_ADD_TO_SCHEDULE),
-                icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                icon = vectorResource(IconsRes.drawable.ic_playlist_add),
                 contentDescription = stringResource(Res.string.label_add_to_schedule),
                 containerColor = colors.amber,
                 iconColor = colors.amberStroke,
@@ -94,7 +95,7 @@ fun FabStack(
             Box {
                 SquareFab(
                     modifier = Modifier.testTag(UiTags.FAB_CAST),
-                    icon = Icons.Filled.Cast,
+                    icon = vectorResource(IconsRes.drawable.ic_cast),
                     contentDescription = stringResource(Res.string.cd_cast),
                     containerColor = colors.accent,
                     iconColor = colors.onAccent,

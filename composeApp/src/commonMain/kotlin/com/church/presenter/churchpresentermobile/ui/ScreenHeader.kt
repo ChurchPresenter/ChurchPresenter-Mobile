@@ -13,10 +13,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.outlined.Settings
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_menu
+import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -80,7 +81,7 @@ fun ScreenHeader(
         when {
             onBack != null -> {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),
                     contentDescription = stringResource(Res.string.cd_back),
                     tint = colors.accent,
                     modifier = Modifier
@@ -92,7 +93,7 @@ fun ScreenHeader(
             }
             onMenu != null -> {
                 Icon(
-                    imageVector = Icons.Filled.Menu,
+                    imageVector = vectorResource(IconsRes.drawable.ic_menu),
                     contentDescription = stringResource(Res.string.cd_schedule),
                     tint = colors.text,
                     modifier = Modifier
@@ -145,7 +146,7 @@ fun ScreenHeader(
 fun GearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     IconTileButton(
-        icon = Icons.Outlined.Settings,
+        icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
         contentDescription = stringResource(Res.string.cd_settings),
         tint = colors.muted,
         onClick = onClick,

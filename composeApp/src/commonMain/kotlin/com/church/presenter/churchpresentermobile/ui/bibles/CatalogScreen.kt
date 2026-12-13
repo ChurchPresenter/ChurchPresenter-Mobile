@@ -10,8 +10,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Search
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_search_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -32,7 +34,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -110,7 +111,7 @@ internal fun BackHeader(
     ) {
         IconButton(onClick = onBack, modifier = Modifier.testTag(backTag).size(28.dp)) {
             Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
+                vectorResource(IconsRes.drawable.ic_arrow_back),
                 contentDescription = stringResource(Res.string.cd_back),
                 tint = colors.accent,
                 modifier = Modifier.size(20.dp),
@@ -194,7 +195,12 @@ internal fun CatalogSearch(query: String, onQuery: (String) -> Unit, placeholder
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.muted, modifier = Modifier.size(15.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_search_outlined),
+            contentDescription = null,
+            tint = colors.muted,
+            modifier = Modifier.size(15.dp),
+        )
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) Text(
                 placeholder,

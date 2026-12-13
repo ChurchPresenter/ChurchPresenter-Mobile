@@ -10,9 +10,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
+import com.church.presenter.churchpresentermobile.icons.ic_language_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -34,8 +37,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -83,7 +84,12 @@ internal fun LanguageButton(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(Icons.Outlined.Language, contentDescription = null, tint = colors.muted, modifier = Modifier.size(16.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_language_outlined),
+            contentDescription = null,
+            tint = colors.muted,
+            modifier = Modifier.size(16.dp),
+        )
         Text(
             stringResource(Res.string.bibles_language),
             color = if (colors.isDark) colors.muted else colors.dim,
@@ -106,7 +112,10 @@ internal fun LanguageButton(
             fontWeight = FontWeight.SemiBold,
         )
         Icon(
-            if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+            vectorResource(
+                if (open) IconsRes.drawable.ic_keyboard_arrow_up
+                else IconsRes.drawable.ic_keyboard_arrow_down,
+            ),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(14.dp),
@@ -249,7 +258,7 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
     ) {
         Box(Modifier.width(16.dp)) {
             if (chosen) Icon(
-                Icons.Filled.Check,
+                vectorResource(IconsRes.drawable.ic_check),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(14.dp),

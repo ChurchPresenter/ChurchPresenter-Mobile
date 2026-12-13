@@ -1,7 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertHasClickAction
@@ -38,7 +39,11 @@ class ButtonAndToastTest {
     fun anActionButtonShowsItsLabelAndIsTappable() = runComposeUiTest {
         var clicks = 0
         setContent(themed {
-            OutlineActionButton(label = "Sync now", icon = Icons.Filled.Refresh, onClick = { clicks++ })
+            OutlineActionButton(
+                label = "Sync now",
+                icon = vectorResource(IconsRes.drawable.ic_refresh),
+                onClick = { clicks++ },
+            )
         })
 
         onNodeWithText("Sync now").assertHasClickAction().performClick()
@@ -50,7 +55,11 @@ class ButtonAndToastTest {
     fun anActionButtonCanBeTappedRepeatedly() = runComposeUiTest {
         var clicks = 0
         setContent(themed {
-            OutlineActionButton(label = "Retry", icon = Icons.Filled.Refresh, onClick = { clicks++ })
+            OutlineActionButton(
+                label = "Retry",
+                icon = vectorResource(IconsRes.drawable.ic_refresh),
+                onClick = { clicks++ },
+            )
         })
 
         onNodeWithText("Retry").performClick()

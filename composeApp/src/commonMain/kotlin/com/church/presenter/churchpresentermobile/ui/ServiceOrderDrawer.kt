@@ -20,14 +20,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.Campaign
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.MusicNote
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -129,7 +130,7 @@ fun ServiceOrderDrawerContent(
                 )
             }
             IconTileButton(
-                icon = Icons.Filled.Close,
+                icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
                 tint = colors.muted,
                 onClick = onClose,
@@ -241,7 +242,7 @@ private fun ServiceOrderRow(
         // than the extra tap.
         if (!isFirst) {
             IconTileButton(
-                icon = Icons.Filled.KeyboardArrowUp,
+                icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
                 contentDescription = stringResource(Res.string.service_order_move_up),
                 tint = colors.muted,
                 onClick = onMoveUp,
@@ -250,7 +251,7 @@ private fun ServiceOrderRow(
         }
         if (!isLast) {
             IconTileButton(
-                icon = Icons.Filled.KeyboardArrowDown,
+                icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
                 contentDescription = stringResource(Res.string.service_order_move_down),
                 tint = colors.muted,
                 onClick = onMoveDown,
@@ -258,7 +259,7 @@ private fun ServiceOrderRow(
             )
         }
         IconTileButton(
-            icon = Icons.Outlined.Delete,
+            icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
             contentDescription = stringResource(Res.string.cd_delete),
             tint = colors.muted,
             onClick = onRemove,
@@ -275,11 +276,24 @@ private fun styleFor(type: SetlistEntryType): EntryStyle {
     val colors = LocalAppColors.current
     return when (type) {
         SetlistEntryType.SONG ->
-            EntryStyle(Icons.Outlined.MusicNote, colors.scheduleSongFg, colors.scheduleSongBg, Res.string.tab_songs)
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_music_note_outlined),
+                colors.scheduleSongFg,
+                colors.scheduleSongBg,
+                Res.string.tab_songs,
+            )
         SetlistEntryType.BIBLE -> EntryStyle(
-            Icons.AutoMirrored.Outlined.MenuBook, colors.scheduleBibleFg, colors.scheduleBibleBg, Res.string.tab_bible,
+            vectorResource(IconsRes.drawable.ic_menu_book_outlined),
+            colors.scheduleBibleFg,
+            colors.scheduleBibleBg,
+            Res.string.tab_bible,
         )
         SetlistEntryType.ANNOUNCEMENT ->
-            EntryStyle(Icons.Outlined.Campaign, colors.accent, colors.accentTint, Res.string.announcements_title)
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_campaign_outlined),
+                colors.accent,
+                colors.accentTint,
+                Res.string.announcements_title,
+            )
     }
 }

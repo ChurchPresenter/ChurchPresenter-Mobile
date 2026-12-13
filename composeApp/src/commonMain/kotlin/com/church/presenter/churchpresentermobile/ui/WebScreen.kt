@@ -20,12 +20,13 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.DesktopWindows
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Public
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_lock_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -208,7 +209,7 @@ private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedul
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Outlined.DesktopWindows,
+                vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
                 contentDescription = null,
                 tint = colors.onAccent,
                 modifier = Modifier.size(18.dp),
@@ -236,7 +237,7 @@ private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedul
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.AutoMirrored.Filled.PlaylistAdd,
+            vectorResource(IconsRes.drawable.ic_playlist_add),
             contentDescription = null,
             tint = colors.amber,
             modifier = Modifier.size(18.dp),
@@ -284,7 +285,12 @@ private fun UrlBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        Icon(Icons.Outlined.Lock, contentDescription = null, tint = colors.accent, modifier = Modifier.size(15.dp))
+        Icon(
+            vectorResource(IconsRes.drawable.ic_lock_outlined),
+            contentDescription = null,
+            tint = colors.accent,
+            modifier = Modifier.size(15.dp),
+        )
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) {
                 Text(
@@ -383,7 +389,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Outlined.Public,
+                vectorResource(IconsRes.drawable.ic_public_outlined),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(17.dp),
@@ -432,7 +438,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Filled.Close,
+                    vectorResource(IconsRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.cd_delete),
                     tint = colors.muted,
                     modifier = Modifier.size(16.dp),

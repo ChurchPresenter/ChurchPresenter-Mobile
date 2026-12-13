@@ -16,8 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_menu
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -87,7 +88,7 @@ fun NavRail(
         ) {
             if (onMenu != null) {
                 Icon(
-                    imageVector = Icons.Filled.Menu,
+                    imageVector = vectorResource(IconsRes.drawable.ic_menu),
                     contentDescription = stringResource(Res.string.cd_schedule),
                     tint = colors.text,
                     modifier = Modifier
@@ -158,7 +159,7 @@ private fun NavRailItem(spec: TabSpec, active: Boolean, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Icon(
-            imageVector = spec.icon,
+            imageVector = vectorResource(spec.icon),
             contentDescription = label,
             tint = if (active) colors.accent else colors.muted,
             modifier = Modifier.size(20.dp),

@@ -23,16 +23,17 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Campaign
-import androidx.compose.material.icons.outlined.DesktopWindows
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.PlayCircleOutline
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Translate
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_translate_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -143,7 +144,7 @@ fun ScheduleDrawerContent(
                 )
             }
             IconTileButton(
-                icon = Icons.Filled.Close,
+                icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
                 tint = colors.muted,
                 onClick = onClose,
@@ -216,17 +217,45 @@ private fun scheduleTypeStyleFor(type: String?): ScheduleTypeStyle {
     val colors = LocalAppColors.current
     val t = type?.lowercase() ?: ""
     return when {
-        t.contains("song") -> ScheduleTypeStyle(Icons.Outlined.MusicNote, colors.scheduleSongFg, colors.scheduleSongBg)
+        t.contains("song") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_music_note_outlined),
+            colors.scheduleSongFg,
+            colors.scheduleSongBg,
+        )
         t.contains("bible") ->
-            ScheduleTypeStyle(Icons.AutoMirrored.Outlined.MenuBook, colors.scheduleBibleFg, colors.scheduleBibleBg)
+            ScheduleTypeStyle(
+                vectorResource(IconsRes.drawable.ic_menu_book_outlined),
+                colors.scheduleBibleFg,
+                colors.scheduleBibleBg,
+            )
         t.contains("picture") || t.contains("image") ->
-            ScheduleTypeStyle(Icons.Outlined.Image, colors.schedulePictureFg, colors.schedulePictureBg)
-        t.contains("dictionary") -> ScheduleTypeStyle(Icons.Outlined.Translate, colors.accent, colors.accentTint)
-        t.contains("announcement") -> ScheduleTypeStyle(Icons.Outlined.Campaign, colors.accent, colors.accentTint)
+            ScheduleTypeStyle(
+                vectorResource(IconsRes.drawable.ic_image_outlined),
+                colors.schedulePictureFg,
+                colors.schedulePictureBg,
+            )
+        t.contains("dictionary") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_translate_outlined),
+            colors.accent,
+            colors.accentTint,
+        )
+        t.contains("announcement") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_campaign_outlined),
+            colors.accent,
+            colors.accentTint,
+        )
         t.contains("website") || t.contains("web") ->
-            ScheduleTypeStyle(Icons.Outlined.Public, colors.accent, colors.accentTint)
-        t.contains("media") -> ScheduleTypeStyle(Icons.Outlined.PlayCircleOutline, colors.accent, colors.accentTint)
-        else -> ScheduleTypeStyle(Icons.Outlined.DesktopWindows, colors.muted, colors.inputBg)
+            ScheduleTypeStyle(vectorResource(IconsRes.drawable.ic_public_outlined), colors.accent, colors.accentTint)
+        t.contains("media") -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_play_circle_outline_outlined),
+            colors.accent,
+            colors.accentTint,
+        )
+        else -> ScheduleTypeStyle(
+            vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
+            colors.muted,
+            colors.inputBg,
+        )
     }
 }
 

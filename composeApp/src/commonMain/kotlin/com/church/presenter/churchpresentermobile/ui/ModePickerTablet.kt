@@ -22,9 +22,10 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.SwapHoriz
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -129,7 +130,7 @@ private fun TabletStartContent(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Icon(
-                    Icons.Outlined.SwapHoriz,
+                    vectorResource(IconsRes.drawable.ic_swap_horiz_outlined),
                     contentDescription = null,
                     tint = look.muted,
                     modifier = Modifier.size(18.dp),
@@ -183,7 +184,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
     val look = LocalAppColors.current
     Column(modifier = modifier.padding(start = 28.dp, end = 28.dp, top = 26.dp, bottom = 28.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            IconTile(mode.icon(), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp)
+            IconTile(vectorResource(mode.icon()), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp)
             Text(
                 stringResource(mode.titleRes()),
                 color = look.text,
@@ -205,7 +206,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             mode.greatFor().forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     Icon(
-                        Icons.Filled.Check,
+                        vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
                         tint = tint,
                         modifier = Modifier.padding(top = 2.dp).size(16.dp),

@@ -8,8 +8,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.Check
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -35,7 +37,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -103,7 +104,7 @@ private fun InstallHeader(bible: CatalogBible) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.AutoMirrored.Outlined.MenuBook,
+                vectorResource(IconsRes.drawable.ic_menu_book_outlined),
                 contentDescription = null,
                 tint = colors.scheduleBibleFg,
                 modifier = Modifier.size(24.dp),
@@ -251,7 +252,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
             ) {
                 when (state) {
                     StepState.DONE -> Icon(
-                        Icons.Filled.Check,
+                        vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
                         tint = colors.onAccentButton,
                         modifier = Modifier.size(14.dp),

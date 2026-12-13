@@ -4,7 +4,9 @@ import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -19,7 +21,6 @@ import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.library.SyncSection
-import androidx.compose.material.icons.filled.CloudDownload
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_bible
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -33,7 +34,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun CopyFromDesktopButton() {
     OutlineActionButton(
         label = stringResource(Res.string.empty_action_get_bible),
-        icon = Icons.Filled.CloudDownload,
+        icon = vectorResource(IconsRes.drawable.ic_cloud_download),
         onClick = {
             SyncRequestHandler.request(SyncSection.BIBLE)
             TabNavigationHandler.navigateTo(AppTab.LIBRARY)

@@ -15,9 +15,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_visibility
+import com.church.presenter.churchpresentermobile.icons.ic_visibility_off
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -115,7 +116,10 @@ internal fun LabelledField(
             }
             if (password && onTogglePasswordVisible != null) {
                 Icon(
-                    imageVector = if (passwordVisible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                    imageVector = vectorResource(
+                        if (passwordVisible) IconsRes.drawable.ic_visibility_off
+                        else IconsRes.drawable.ic_visibility,
+                    ),
                     contentDescription = stringResource(
                         if (passwordVisible) Res.string.cd_hide_key else Res.string.cd_show_key,
                     ),

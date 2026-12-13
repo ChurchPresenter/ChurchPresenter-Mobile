@@ -209,8 +209,8 @@ val generateRelayConfig by tasks.registering {
 //
 // Two of those rules are this project's own house rules from CODING_STANDARDS.md,
 // now enforced rather than remembered: WildcardImport, and ForbiddenImport on
-// `androidx.compose.material.*` (Material 2), which the icons package is exempt
-// from because materialIconsExtended lives under it.
+// `androidx.compose.material.*` (Material 2). The rule still exempts the icons
+// package, to match the desktop config; the app's icons now come from :icons.
 //
 // Unlike the desktop's single jvmMain source set, `src` here covers every KMP
 // source set at once — common, android, ios, js, wasmJs, mobile, web and the
@@ -965,7 +965,8 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
-            implementation(libs.compose.material.icons.extended.mp)
+            // The app's icons as vector XML (see icons/build.gradle.kts).
+            implementation(project(":icons"))
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor)
             implementation(libs.compose.ui)

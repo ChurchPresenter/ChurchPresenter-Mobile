@@ -4,10 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Stop
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_stop_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,18 +70,29 @@ internal fun SlideshowControls(
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {
                 SlideshowState.STOPPED -> if (canStart) OutlineActionButton(
-                    stringResource(Res.string.slideshow_start), Icons.Outlined.PlayArrow, onStart, main,
+                    stringResource(Res.string.slideshow_start),
+                    vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    onStart,
+                    main,
                 )
                 SlideshowState.PLAYING ->
-                    OutlineActionButton(stringResource(Res.string.slideshow_pause), Icons.Outlined.Pause, onPause, main)
+                    OutlineActionButton(
+                        stringResource(Res.string.slideshow_pause),
+                        vectorResource(IconsRes.drawable.ic_pause_outlined),
+                        onPause,
+                        main,
+                    )
                 SlideshowState.PAUSED -> OutlineActionButton(
-                    stringResource(Res.string.slideshow_resume), Icons.Outlined.PlayArrow, onResume, main,
+                    stringResource(Res.string.slideshow_resume),
+                    vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    onResume,
+                    main,
                 )
             }
             if (state != SlideshowState.STOPPED) {
                 OutlineActionButton(
                     stringResource(Res.string.slideshow_stop),
-                    Icons.Outlined.Stop,
+                    vectorResource(IconsRes.drawable.ic_stop_outlined),
                     onStop,
                     Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_STOP),
                 )

@@ -19,9 +19,10 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddPhotoAlternate
-import androidx.compose.material.icons.filled.Block
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add_photo_alternate
+import com.church.presenter.churchpresentermobile.icons.ic_block
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarDuration
@@ -310,7 +311,7 @@ fun PicturesScreen(
                             }
                         } else {
                             SquareFab(
-                                icon = Icons.Filled.AddPhotoAlternate,
+                                icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
                                 contentDescription = stringResource(Res.string.pictures_pick_from_device),
                                 containerColor = colors.surfaceElevated,
                                 iconColor = colors.accent,
@@ -340,7 +341,7 @@ fun PicturesScreen(
                     val neutralShadow = if (colors.isDark) androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
                         else androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
                     SquareFab(
-                        icon = Icons.Filled.Block,
+                        icon = vectorResource(IconsRes.drawable.ic_block),
                         contentDescription = stringResource(Res.string.pictures_pick_from_device),
                         containerColor = colors.surfaceElevated,
                         iconColor = colors.muted,

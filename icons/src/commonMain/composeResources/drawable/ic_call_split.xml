@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Icons AutoMirrored.Filled.CallSplit (Apache 2.0), from androidx.compose.material.icons 1.7.3. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:autoMirrored="true">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M14 4l2.29 2.29l-2.88 2.88l1.42 1.42l2.88 -2.88L20 10L20 4ZM10 4L4 4v6l2.29 -2.29l4.71 4.7L11 20h2v-8.41l-5.29 -5.3Z" />
+</vector>

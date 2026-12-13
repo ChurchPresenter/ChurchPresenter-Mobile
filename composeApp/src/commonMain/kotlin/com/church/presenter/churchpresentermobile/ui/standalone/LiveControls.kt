@@ -17,12 +17,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.HideSource
-import androidx.compose.material.icons.filled.DesktopAccessDisabled
-import androidx.compose.material.icons.filled.Sensors
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_access_disabled
+import com.church.presenter.churchpresentermobile.icons.ic_hide_source
+import com.church.presenter.churchpresentermobile.icons.ic_sensors
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -197,14 +198,14 @@ internal fun TransportRow(
     ) {
         ControlButton(
             label = stringResource(Res.string.standalone_prev),
-            icon = Icons.AutoMirrored.Filled.ArrowBack,
+            icon = vectorResource(IconsRes.drawable.ic_arrow_back),
             enabled = canStepBack,
             onClick = onPrevious,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.PREV),
         )
         ControlButton(
             label = stringResource(Res.string.standalone_next),
-            icon = Icons.AutoMirrored.Filled.ArrowForward,
+            icon = vectorResource(IconsRes.drawable.ic_arrow_forward),
             enabled = canStepForward,
             onClick = onNext,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.NEXT),
@@ -228,7 +229,7 @@ internal fun StateRow(
     ) {
         ControlButton(
             label = stringResource(Res.string.standalone_blank),
-            icon = Icons.Filled.HideSource,
+            icon = vectorResource(IconsRes.drawable.ic_hide_source),
             onClick = onToggleBlank,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.BLANK),
             background = if (isBlank) Color.Black else colors.surface,
@@ -241,14 +242,14 @@ internal fun StateRow(
         // loaded, where it would only look like a button that does nothing.
         ControlButton(
             label = stringResource(Res.string.standalone_clear),
-            icon = Icons.Filled.DesktopAccessDisabled,
+            icon = vectorResource(IconsRes.drawable.ic_desktop_access_disabled),
             enabled = hasContent,
             onClick = onClear,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.CLEAR),
         )
         ControlButton(
             label = stringResource(Res.string.standalone_live),
-            icon = Icons.Filled.Sensors,
+            icon = vectorResource(IconsRes.drawable.ic_sensors),
             onClick = onToggleLive,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.LIVE),
             background = if (isLive) colors.danger else colors.surface,

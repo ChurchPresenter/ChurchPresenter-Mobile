@@ -6,8 +6,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
-import androidx.compose.material.icons.filled.Copyright
-import androidx.compose.material.icons.filled.Download
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_copyright
+import com.church.presenter.churchpresentermobile.icons.ic_download
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,7 +48,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -103,7 +104,7 @@ internal fun LicenceDialog(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Filled.Copyright,
+                    vectorResource(IconsRes.drawable.ic_copyright),
                     contentDescription = null,
                     tint = colors.accent,
                     modifier = Modifier.size(22.dp),
@@ -168,7 +169,7 @@ internal fun LicenceDialog(
                     },
                 ),
                 onConfirm,
-                icon = Icons.Filled.Download,
+                icon = vectorResource(IconsRes.drawable.ic_download),
                 height = 44.dp,
                 enabled = readToEnd,
                 tag = BiblesTags.LICENCE_ACCEPT,

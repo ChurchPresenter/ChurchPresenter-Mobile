@@ -1,7 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -90,7 +91,7 @@ class FabStackTest {
     fun aSquareFabIsLabelledForScreenReaders() = runComposeUiTest {
         setContent(themed {
             SquareFab(
-                icon = Icons.Filled.Refresh,
+                icon = vectorResource(IconsRes.drawable.ic_refresh),
                 contentDescription = "Refresh",
                 containerColor = Color.Blue,
                 iconColor = Color.White,
@@ -107,7 +108,7 @@ class FabStackTest {
         var clicks = 0
         setContent(themed {
             SquareFab(
-                icon = Icons.Filled.Refresh,
+                icon = vectorResource(IconsRes.drawable.ic_refresh),
                 contentDescription = "Refresh",
                 containerColor = Color.Blue,
                 iconColor = Color.White,

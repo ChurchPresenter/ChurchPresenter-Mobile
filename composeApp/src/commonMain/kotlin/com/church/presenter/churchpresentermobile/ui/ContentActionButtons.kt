@@ -4,9 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DesktopAccessDisabled
-import androidx.compose.material.icons.filled.Pause
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_access_disabled
+import com.church.presenter.churchpresentermobile.icons.ic_pause
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,7 +63,7 @@ fun ContentActionButtons(
         if (onClearDisplay != null && isProjecting) {
             SquareFab(
                 modifier = Modifier.testTag(UiTags.FAB_CLEAR_DISPLAY),
-                icon = Icons.Filled.DesktopAccessDisabled,
+                icon = vectorResource(IconsRes.drawable.ic_desktop_access_disabled),
                 contentDescription = stringResource(Res.string.action_clear_display),
                 containerColor = colors.danger,
                 iconColor = Color.White,
@@ -76,7 +77,7 @@ fun ContentActionButtons(
         if (onToggleHold != null && isProjecting) {
             SquareFab(
                 modifier = Modifier.testTag(UiTags.FAB_HOLD),
-                icon = Icons.Filled.Pause,
+                icon = vectorResource(IconsRes.drawable.ic_pause),
                 contentDescription = stringResource(Res.string.action_hold_display),
                 containerColor = if (isHolding) colors.danger else colors.surfaceElevated,
                 iconColor = if (isHolding) Color.White else colors.secondary,

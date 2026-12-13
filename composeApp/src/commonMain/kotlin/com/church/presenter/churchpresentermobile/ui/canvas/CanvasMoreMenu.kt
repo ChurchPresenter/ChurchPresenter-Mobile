@@ -4,8 +4,9 @@ import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreHoriz
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_more_horiz_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -52,7 +53,7 @@ internal fun CanvasMoreMenu(state: CanvasUiState, onIntent: (CanvasIntent) -> Un
     var clearing by remember { mutableStateOf(false) }
     Box {
         BarIcon(
-            icon = Icons.Outlined.MoreHoriz,
+            icon = vectorResource(IconsRes.drawable.ic_more_horiz_outlined),
             description = stringResource(Res.string.canvas_more_options),
             tag = CanvasTags.MORE,
             active = open,

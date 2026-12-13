@@ -15,8 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,7 +76,7 @@ internal fun PickerCard(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Filled.Add,
+                vectorResource(IconsRes.drawable.ic_add),
                 contentDescription = stringResource(Res.string.calendar_tap_add),
                 tint = colors.accent,
                 modifier = Modifier.size(16.dp),

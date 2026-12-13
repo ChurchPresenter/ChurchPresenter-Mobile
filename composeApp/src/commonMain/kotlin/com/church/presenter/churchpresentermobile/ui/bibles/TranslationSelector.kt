@@ -1,6 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-import androidx.compose.material.icons.filled.Download
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_download
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,9 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.testTag
@@ -40,7 +42,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -97,7 +98,7 @@ internal fun TranslationSelector(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            Icons.AutoMirrored.Outlined.MenuBook,
+            vectorResource(IconsRes.drawable.ic_menu_book_outlined),
             contentDescription = null,
             tint = colors.accent,
             modifier = Modifier.size(18.dp),
@@ -133,7 +134,7 @@ internal fun TranslationSelector(
             )
         }
         Icon(
-            Icons.Filled.KeyboardArrowDown,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
             contentDescription = null,
             tint = colors.selectorSubtle,
             modifier = Modifier.size(16.dp),
@@ -291,7 +292,7 @@ internal fun TranslationList(
             BiblesButton(
                 label = stringResource(Res.string.bibles_get_more),
                 onClick = onGetMore,
-                icon = Icons.Filled.Download,
+                icon = vectorResource(IconsRes.drawable.ic_download),
                 height = if (compact) 46.dp else 48.dp,
                 tag = BiblesTags.GET_MORE,
                 modifier = Modifier.fillMaxWidth(),
@@ -334,7 +335,7 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            Icons.AutoMirrored.Outlined.MenuBook,
+            vectorResource(IconsRes.drawable.ic_menu_book_outlined),
             contentDescription = null,
             tint = if (chosen) colors.accent else colors.muted,
             modifier = Modifier.size(18.dp),
@@ -361,7 +362,7 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
             }
         }
         if (chosen) Icon(
-            Icons.Filled.Check,
+            vectorResource(IconsRes.drawable.ic_check),
             contentDescription = null,
             tint = colors.accent,
             modifier = Modifier.size(16.dp),
@@ -398,7 +399,7 @@ internal fun NoBibleInstalled(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.AutoMirrored.Outlined.MenuBook,
+                vectorResource(IconsRes.drawable.ic_menu_book_outlined),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(40.dp),
@@ -426,7 +427,7 @@ internal fun NoBibleInstalled(
             BiblesButton(
                 label = stringResource(Res.string.bibles_get),
                 onClick = onGetBibles,
-                icon = Icons.Filled.Download,
+                icon = vectorResource(IconsRes.drawable.ic_download),
                 height = 52.dp,
                 tag = BiblesTags.EMPTY_GET,
                 modifier = Modifier.fillMaxWidth().widthIn360(),

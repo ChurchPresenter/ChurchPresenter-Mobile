@@ -6,9 +6,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Check
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -43,7 +44,12 @@ internal fun RadioMark(selected: Boolean, tint: Color) {
             modifier = Modifier.size(24.dp).clip(CircleShape).background(tint),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Filled.Check, contentDescription = null, tint = look.onAccent, modifier = Modifier.size(16.dp))
+            Icon(
+                vectorResource(IconsRes.drawable.ic_check),
+                contentDescription = null,
+                tint = look.onAccent,
+                modifier = Modifier.size(16.dp),
+            )
         }
     } else {
         Box(modifier = Modifier.size(24.dp).border(2.dp, look.borderStrong, CircleShape))
@@ -59,7 +65,7 @@ internal fun ContinueButton(mode: AppMode, tint: Color, onClick: () -> Unit, mod
         height = 56.dp,
         fontSize = 17.sp,
         radius = 16.dp,
-        trailing = Icons.AutoMirrored.Filled.ArrowForward,
+        trailing = vectorResource(IconsRes.drawable.ic_arrow_forward),
         modifier = modifier.testTag(UiTags.MODE_CONTINUE),
     )
 }

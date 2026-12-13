@@ -5,7 +5,11 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
@@ -18,9 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
@@ -402,7 +403,7 @@ private fun SettingsHeader(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
                         contentDescription = stringResource(Res.string.cd_back),
                         tint = colors.accent,
                         modifier = Modifier.size(24.dp),
@@ -477,7 +478,10 @@ fun ServerStatusDialog(
                         },
                         navigationIcon = {
                             IconButton(onClick = onDismiss, modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE)) {
-                                Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.cd_close))
+                                Icon(
+                                    vectorResource(IconsRes.drawable.ic_close),
+                                    contentDescription = stringResource(Res.string.cd_close),
+                                )
                             }
                         },
                         actions = {
@@ -485,7 +489,7 @@ fun ServerStatusDialog(
                                 onClick = { statusViewModel.recheck() },
                                 modifier = Modifier.testTag(UiTags.STATUS_DIALOG_RECHECK),
                             ) {
-                                Icon(Icons.Filled.Refresh,
+                                Icon(vectorResource(IconsRes.drawable.ic_refresh),
                                     contentDescription = stringResource(Res.string.settings_status_recheck))
                             }
                         },

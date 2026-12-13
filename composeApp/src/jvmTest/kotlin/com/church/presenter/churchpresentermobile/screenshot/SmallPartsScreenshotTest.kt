@@ -3,9 +3,10 @@ package com.church.presenter.churchpresentermobile.screenshot
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Cast
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,7 +48,7 @@ class SmallPartsScreenshotTest {
     fun iconTileButton() = screenshot("icon-tile-button__default", width = null) {
         Padded {
             IconTileButton(
-                icon = Icons.Filled.Cast,
+                icon = vectorResource(IconsRes.drawable.ic_cast),
                 contentDescription = "Cast",
                 tint = LocalAppColors.current.accent,
                 onClick = {},
@@ -59,7 +60,7 @@ class SmallPartsScreenshotTest {
     fun squareFab() = screenshot("square-fab__default", width = null) {
         Padded {
             SquareFab(
-                icon = Icons.Filled.Add,
+                icon = vectorResource(IconsRes.drawable.ic_add),
                 contentDescription = "Add",
                 containerColor = LocalAppColors.current.accent,
                 iconColor = Color.White,

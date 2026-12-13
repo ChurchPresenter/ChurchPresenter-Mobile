@@ -20,17 +20,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.BarChart
-import androidx.compose.material.icons.outlined.Campaign
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Draw
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MailOutline
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.StarOutline
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_bar_chart_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_chat_bubble_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_draw_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import com.church.presenter.churchpresentermobile.icons.ic_mail_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_star_outline_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -79,8 +82,6 @@ import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.church.presenter.churchpresentermobile.strings.more_calendar_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_calendar_title
@@ -148,33 +149,33 @@ fun MoreScreen(
             MoreDestination.CALENDAR,
             stringResource(Res.string.more_calendar_title),
             stringResource(Res.string.more_calendar_subtitle),
-            Icons.Outlined.CalendarMonth,
+            vectorResource(IconsRes.drawable.ic_calendar_month_outlined),
             badge = badgeFor(MoreDestination.CALENDAR),
         ),
         MoreEntry(
             MoreDestination.CANVAS,
             stringResource(Res.string.more_canvas_title),
             stringResource(Res.string.more_canvas_subtitle),
-            Icons.Outlined.Draw,
+            vectorResource(IconsRes.drawable.ic_draw_outlined),
             badge = badgeFor(MoreDestination.CANVAS),
         ),
         MoreEntry(
             MoreDestination.PICTURES,
             stringResource(Res.string.more_photos_title),
             stringResource(Res.string.more_photos_subtitle),
-            Icons.Outlined.Image,
+            vectorResource(IconsRes.drawable.ic_image_outlined),
         ),
         MoreEntry(
             MoreDestination.QA,
             stringResource(Res.string.more_qa_title),
             stringResource(Res.string.more_qa_subtitle),
-            Icons.Outlined.ChatBubbleOutline,
+            vectorResource(IconsRes.drawable.ic_chat_bubble_outline_outlined),
         ),
         MoreEntry(
             MoreDestination.DICTIONARY,
             stringResource(Res.string.more_dictionary_title),
             stringResource(Res.string.more_dictionary_subtitle),
-            Icons.AutoMirrored.Outlined.MenuBook,
+            vectorResource(IconsRes.drawable.ic_menu_book_outlined),
         ),
         // Same slot, two screens: the desktop's announcements, or this device's
         // own notices. The labels follow, so the subtitle does not promise
@@ -183,26 +184,26 @@ fun MoreScreen(
             MoreDestination.ANNOUNCEMENTS,
             stringResource(Res.string.more_announcements_title),
             stringResource(Res.string.more_announcements_subtitle),
-            Icons.Outlined.Campaign,
+            vectorResource(IconsRes.drawable.ic_campaign_outlined),
         ),
         MoreEntry(
             MoreDestination.WEB,
             stringResource(Res.string.more_web_title),
             stringResource(Res.string.more_web_subtitle),
-            Icons.Outlined.Public,
+            vectorResource(IconsRes.drawable.ic_public_outlined),
         ),
         // Standalone only: what this device itself has projected, for licence reporting.
         MoreEntry(
             MoreDestination.REPORT,
             stringResource(Res.string.more_report_title),
             stringResource(Res.string.more_report_subtitle),
-            Icons.Outlined.BarChart,
+            vectorResource(IconsRes.drawable.ic_bar_chart_outlined),
         ),
         MoreEntry(
             MoreDestination.CONTACT,
             stringResource(Res.string.more_contact_title),
             stringResource(Res.string.more_contact_subtitle),
-            Icons.Outlined.MailOutline,
+            vectorResource(IconsRes.drawable.ic_mail_outline_outlined),
         ),
     ).filter { it.destination in available } + listOfNotNull(screenEntry(onUseAsScreen), rateEntry(rateUrl, onRate))
     MoreGrid(entries = entries, selected = selected, onSelect = onSelect, modifier = modifier)
@@ -225,7 +226,7 @@ private fun screenEntry(onOpen: (() -> Unit)?): MoreEntry? {
         destination = null,
         title = stringResource(Res.string.more_screen_title),
         subtitle = stringResource(Res.string.more_screen_subtitle),
-        icon = Icons.Outlined.Cast,
+        icon = vectorResource(IconsRes.drawable.ic_cast_outlined),
         action = onOpen,
         tag = UiTags.MORE_SCREEN,
     )
@@ -243,7 +244,7 @@ private fun rateEntry(url: String?, onRate: (String) -> Unit): MoreEntry? {
         destination = null,
         title = stringResource(Res.string.more_rate_title),
         subtitle = stringResource(Res.string.more_rate_subtitle),
-        icon = Icons.Outlined.StarOutline,
+        icon = vectorResource(IconsRes.drawable.ic_star_outline_outlined),
         action = { onRate(url) },
         tag = UiTags.MORE_RATE,
     )
@@ -374,7 +375,7 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
             )
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = if (isSelected) colors.accent else colors.dim,
             modifier = Modifier.size(20.dp),

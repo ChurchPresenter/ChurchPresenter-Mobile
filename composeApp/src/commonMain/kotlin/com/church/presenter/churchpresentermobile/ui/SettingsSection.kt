@@ -1,17 +1,17 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Cast
-import androidx.compose.material.icons.outlined.Computer
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MonitorHeart
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.Smartphone
-import androidx.compose.material.icons.outlined.SwapHoriz
-import androidx.compose.material.icons.outlined.Tv
-import androidx.compose.ui.graphics.vector.ImageVector
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import org.jetbrains.compose.resources.DrawableResource
+import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_dns_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_info_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_monitor_heart_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_school_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_section_title
 import com.church.presenter.churchpresentermobile.strings.settings_about_section
@@ -54,60 +54,60 @@ import org.jetbrains.compose.resources.StringResource
 enum class SettingsSection(
     val title: StringResource,
     val subtitle: StringResource,
-    val icon: ImageVector,
+    val icon: DrawableResource,
 ) {
     MODE(
         Res.string.mode_section_title,
         Res.string.settings_section_mode_subtitle,
-        Icons.Outlined.SwapHoriz,
+        IconsRes.drawable.ic_swap_horiz_outlined,
     ),
     /** Standalone only: the screens projected onto, and how the words on them look. */
     DISPLAY(
         Res.string.settings_display_section,
         Res.string.settings_section_display_subtitle,
-        Icons.Outlined.Cast,
+        IconsRes.drawable.ic_cast_outlined,
     ),
     SERVER(
         Res.string.settings_server_section,
         Res.string.settings_section_server_subtitle,
-        Icons.Outlined.Dns,
+        IconsRes.drawable.ic_dns_outlined,
     ),
     COMPUTER(
         Res.string.settings_computer_section,
         Res.string.settings_section_computer_subtitle,
-        Icons.Outlined.Computer,
+        IconsRes.drawable.ic_computer_outlined,
     ),
     /** Remote only: sends the computer's output to a TV. Standalone has this on Display. */
     TVS(
         Res.string.settings_tvs_section,
         Res.string.settings_section_tvs_subtitle,
-        Icons.Outlined.Tv,
+        IconsRes.drawable.ic_tv_outlined,
     ),
     DEVICE(
         Res.string.settings_device_section,
         Res.string.settings_section_device_subtitle,
-        Icons.Outlined.Smartphone,
+        IconsRes.drawable.ic_smartphone_outlined,
     ),
     APPEARANCE(
         Res.string.settings_appearance_section,
         Res.string.settings_section_appearance_subtitle,
-        Icons.Outlined.Palette,
+        IconsRes.drawable.ic_palette_outlined,
     ),
     DIAGNOSTICS(
         Res.string.settings_diagnostics_section,
         Res.string.settings_section_diagnostics_subtitle,
-        Icons.Outlined.MonitorHeart,
+        IconsRes.drawable.ic_monitor_heart_outlined,
     ),
     /** The website's tutorial videos and blog posts, in the device's language. */
     LEARN(
         Res.string.settings_learn_section,
         Res.string.settings_section_learn_subtitle,
-        Icons.Outlined.School,
+        IconsRes.drawable.ic_school_outlined,
     ),
     ABOUT(
         Res.string.settings_about_section,
         Res.string.settings_section_about_subtitle,
-        Icons.Outlined.Info,
+        IconsRes.drawable.ic_info_outlined,
     );
 
     /**

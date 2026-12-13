@@ -18,8 +18,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,7 +57,6 @@ import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.library.SyncSection
-import androidx.compose.material.icons.filled.CloudDownload
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_songs
 import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -149,7 +150,7 @@ fun SongsListScreen(
                     title = stringResource(Res.string.songs_empty_local_library),
                     body = stringResource(Res.string.songs_empty_local_library_body),
                     actionLabel = stringResource(Res.string.empty_action_get_songs),
-                    actionIcon = Icons.Filled.CloudDownload,
+                    actionIcon = vectorResource(IconsRes.drawable.ic_cloud_download),
                     onAction = {
                         SyncRequestHandler.request(SyncSection.SONGS)
                         TabNavigationHandler.navigateTo(AppTab.LIBRARY)
@@ -349,7 +350,7 @@ private fun SongCard(
             }
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.dim,
             modifier = Modifier.size(20.dp)

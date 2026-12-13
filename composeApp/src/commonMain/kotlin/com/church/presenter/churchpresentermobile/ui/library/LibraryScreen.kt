@@ -16,16 +16,17 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.IosShare
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.MusicNote
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
+import com.church.presenter.churchpresentermobile.icons.ic_campaign
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
+import com.church.presenter.churchpresentermobile.icons.ic_delete_sweep
+import com.church.presenter.churchpresentermobile.icons.ic_ios_share
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book
+import com.church.presenter.churchpresentermobile.icons.ic_music_note
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -342,7 +343,7 @@ fun LibraryScreen(
                 .padding(AppDimens.space16)
                 .testTag(LibraryTags.ADD),
         ) {
-            Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
             Text(
                 text = stringResource(Res.string.library_add),
                 modifier = Modifier.padding(start = 8.dp),
@@ -361,7 +362,9 @@ private fun SongRow(
 ) {
     LibraryRow(
         id = song.id,
-        icon = { tint -> Icon(Icons.Filled.MusicNote, null, tint = tint, modifier = Modifier.size(18.dp)) },
+        icon = { tint ->
+            Icon(vectorResource(IconsRes.drawable.ic_music_note), null, tint = tint, modifier = Modifier.size(18.dp))
+        },
         title = song.displayTitle,
         subtitle = listOfNotNull(
             song.author,
@@ -382,7 +385,9 @@ private fun AnnouncementRow(
 ) {
     LibraryRow(
         id = announcement.id,
-        icon = { tint -> Icon(Icons.Filled.Campaign, null, tint = tint, modifier = Modifier.size(18.dp)) },
+        icon = { tint ->
+            Icon(vectorResource(IconsRes.drawable.ic_campaign), null, tint = tint, modifier = Modifier.size(18.dp))
+        },
         title = announcement.title.ifBlank { announcement.body.lineSequence().first() },
         subtitle = announcement.body.lineSequence().firstOrNull().orEmpty(),
         origin = announcement.origin,
@@ -512,7 +517,7 @@ private fun EmptyLibraryHint(
         title = stringResource(Res.string.library_empty_title),
         body = stringResource(Res.string.library_empty_body_standalone),
         actionLabel = stringResource(Res.string.empty_action_get_content),
-        actionIcon = Icons.Filled.CloudDownload,
+        actionIcon = vectorResource(IconsRes.drawable.ic_cloud_download),
         onAction = onCopyFromComputer,
         secondaryLabel = stringResource(Res.string.empty_action_write_song),
         onSecondary = onWriteSong,
@@ -619,7 +624,7 @@ private fun BibleChip(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                imageVector = vectorResource(IconsRes.drawable.ic_menu_book),
                 contentDescription = null,
                 tint = colors.muted,
                 modifier = Modifier.size(14.dp),
@@ -633,7 +638,7 @@ private fun BibleChip(
                 overflow = TextOverflow.Ellipsis,
             )
             Icon(
-                imageVector = Icons.Filled.ArrowDropDown,
+                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
                 contentDescription = null,
                 tint = colors.muted,
                 modifier = Modifier.size(14.dp),
@@ -669,7 +674,7 @@ private fun BibleChip(
                         // A tick on the live one rather than a radio: this is a
                         // menu, and the row itself is the press.
                         Icon(
-                            imageVector = Icons.Filled.Check,
+                            imageVector = vectorResource(IconsRes.drawable.ic_check),
                             contentDescription = null,
                             tint = if (bible.id == active?.id) colors.accent else Color.Transparent,
                             modifier = Modifier.size(16.dp),
@@ -693,7 +698,7 @@ private fun BibleChip(
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Filled.CloudDownload,
+                        imageVector = vectorResource(IconsRes.drawable.ic_cloud_download),
                         contentDescription = null,
                         tint = colors.accent,
                         modifier = Modifier.size(16.dp),
@@ -739,7 +744,7 @@ private fun SyncChip(settings: AppSettings, onClick: () -> Unit, modifier: Modif
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            imageVector = Icons.Filled.CloudDownload,
+            imageVector = vectorResource(IconsRes.drawable.ic_cloud_download),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(14.dp),
@@ -768,7 +773,7 @@ private fun ShareChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            imageVector = Icons.Filled.IosShare,
+            imageVector = vectorResource(IconsRes.drawable.ic_ios_share),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(14.dp),
@@ -810,7 +815,7 @@ private fun StorageChip(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            imageVector = Icons.Filled.DeleteSweep,
+            imageVector = vectorResource(IconsRes.drawable.ic_delete_sweep),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(14.dp),

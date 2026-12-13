@@ -2,7 +2,14 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.material.icons.outlined.FileOpen
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_error_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_file_open_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_lock_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
@@ -15,11 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Description
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -61,7 +63,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -132,7 +133,7 @@ internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modif
                     stringResource(Res.string.bibles_convert_choose),
                     actions.onPick,
                     Modifier.fillMaxWidth(),
-                    icon = Icons.Outlined.FileOpen,
+                    icon = vectorResource(IconsRes.drawable.ic_file_open_outlined),
                     tag = BiblesTags.CONVERT_PICK,
                 )
                 else -> BiblesButton(
@@ -159,7 +160,7 @@ private fun ChooseFile(onPick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Outlined.Description,
+                vectorResource(IconsRes.drawable.ic_description_outlined),
                 contentDescription = null,
                 tint = colors.hueOf(BibleXmlFormat.ZEFANIA).fg,
                 modifier = Modifier.size(32.dp),
@@ -243,7 +244,7 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Outlined.Description,
+                    vectorResource(IconsRes.drawable.ic_description_outlined),
                     contentDescription = null,
                     tint = if (unreadable) colors.danger else zefania.fg,
                     modifier = Modifier.size(21.dp),
@@ -292,7 +293,7 @@ private fun ErrorCard(phase: ConvertPhase.Unreadable) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            Icons.Outlined.ErrorOutline,
+            vectorResource(IconsRes.drawable.ic_error_outline_outlined),
             contentDescription = null,
             tint = colors.danger,
             modifier = Modifier.size(18.dp),
@@ -342,7 +343,12 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(Icons.Outlined.Lock, contentDescription = null, tint = colors.muted, modifier = Modifier.size(13.dp))
+            Icon(
+                vectorResource(IconsRes.drawable.ic_lock_outlined),
+                contentDescription = null,
+                tint = colors.muted,
+                modifier = Modifier.size(13.dp),
+            )
             Text(stringResource(Res.string.bibles_convert_saved_as), color = colors.muted, fontSize = 12.sp)
             Text(
                 ui.savedFileName,
@@ -503,7 +509,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            Icons.AutoMirrored.Outlined.MenuBook,
+            vectorResource(IconsRes.drawable.ic_menu_book_outlined),
             contentDescription = null,
             tint = if (active) colors.accent else colors.muted,
             modifier = Modifier.size(18.dp),
@@ -537,7 +543,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
         )
         IconButton(onClick = onRemove, modifier = Modifier.testTag(BiblesTags.remove(bible.id)).size(36.dp)) {
             Icon(
-                Icons.Outlined.Delete,
+                vectorResource(IconsRes.drawable.ic_delete_outlined),
                 contentDescription = stringResource(Res.string.bibles_remove),
                 tint = colors.muted,
                 modifier = Modifier.size(18.dp),

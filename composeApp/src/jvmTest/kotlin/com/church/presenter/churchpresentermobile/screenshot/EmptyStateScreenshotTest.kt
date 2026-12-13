@@ -1,7 +1,8 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import org.jetbrains.compose.resources.vectorResource
 import com.church.presenter.churchpresentermobile.ui.EmptyState
 import kotlin.test.Test
 
@@ -28,7 +29,7 @@ class EmptyStateScreenshotTest {
             title = "No songs yet",
             body = "Sync your library from the desktop app to see it here.",
             actionLabel = "Sync now",
-            actionIcon = Icons.Filled.Refresh,
+            actionIcon = vectorResource(IconsRes.drawable.ic_refresh),
             onAction = {},
         )
     }
@@ -39,7 +40,7 @@ class EmptyStateScreenshotTest {
             title = "No songs yet",
             body = "Sync your library from the desktop app to see it here.",
             actionLabel = "Sync now",
-            actionIcon = Icons.Filled.Refresh,
+            actionIcon = vectorResource(IconsRes.drawable.ic_refresh),
             onAction = {},
             secondaryLabel = "Set up the connection",
             onSecondary = {},
@@ -55,7 +56,7 @@ class EmptyStateScreenshotTest {
             body = "Open ChurchPresenter on your computer, go to Settings → Server, " +
                 "and make sure this phone is on the same Wi-Fi network before syncing.",
             actionLabel = "Try again",
-            actionIcon = Icons.Filled.Refresh,
+            actionIcon = vectorResource(IconsRes.drawable.ic_refresh),
             onAction = {},
         )
     }

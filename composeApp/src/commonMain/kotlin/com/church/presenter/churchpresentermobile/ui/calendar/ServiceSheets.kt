@@ -11,8 +11,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -220,7 +221,7 @@ internal fun ServiceForm(
         if (onDelete != null) {
             CalendarSecondaryButton(
                 label = null,
-                icon = Icons.Outlined.Delete,
+                icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
                 contentDescription = stringResource(Res.string.calendar_delete_service),
                 onClick = onDelete,
                 modifier = Modifier.testTag(SheetTags.SERVICE_DELETE),
