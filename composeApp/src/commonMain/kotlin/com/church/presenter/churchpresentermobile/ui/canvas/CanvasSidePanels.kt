@@ -16,15 +16,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CameraAlt
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_camera_alt_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_content_paste_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_drag_indicator_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_folder_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_lock_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_visibility_off_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_visibility_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -170,7 +171,7 @@ private fun LayerRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            Icons.Outlined.DragIndicator,
+            vectorResource(IconsRes.drawable.ic_drag_indicator_outlined),
             contentDescription = stringResource(Res.string.canvas_layer_reorder),
             tint = colors.muted,
             modifier = Modifier.size(16.dp),
@@ -191,12 +192,12 @@ private fun LayerRow(
             modifier = Modifier.weight(1f),
         )
         if (element.locked) {
-            LayerFlag(Icons.Outlined.Lock, Res.string.canvas_unlock, CanvasTags.layerLock(element.id)) {
+            LayerFlag(vectorResource(IconsRes.drawable.ic_lock_outlined), Res.string.canvas_unlock, CanvasTags.layerLock(element.id)) {
                 onIntent(CanvasIntent.ToggleLock(element.id))
             }
         }
         LayerFlag(
-            icon = if (element.hidden) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+            icon = if (element.hidden) vectorResource(IconsRes.drawable.ic_visibility_off_outlined) else vectorResource(IconsRes.drawable.ic_visibility_outlined),
             description = if (element.hidden) Res.string.canvas_show else Res.string.canvas_hide,
             tag = CanvasTags.layerVisibility(element.id),
         ) { onIntent(CanvasIntent.ToggleHidden(element.id)) }
@@ -266,25 +267,25 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
         listOf(
             InsertRow(
                 ImageSource.CLIPBOARD,
-                Icons.Outlined.ContentPaste,
+                vectorResource(IconsRes.drawable.ic_content_paste_outlined),
                 Res.string.canvas_paste_clipboard,
                 Res.string.canvas_paste_clipboard_hint,
             ),
             InsertRow(
                 ImageSource.PHOTOS,
-                Icons.Outlined.PhotoLibrary,
+                vectorResource(IconsRes.drawable.ic_photo_library_outlined),
                 Res.string.canvas_photo_library,
                 Res.string.canvas_photo_library_hint,
             ),
             InsertRow(
                 ImageSource.CAMERA,
-                Icons.Outlined.CameraAlt,
+                vectorResource(IconsRes.drawable.ic_camera_alt_outlined),
                 Res.string.canvas_take_photo,
                 Res.string.canvas_take_photo_hint,
             ),
             InsertRow(
                 ImageSource.FILES,
-                Icons.Outlined.Folder,
+                vectorResource(IconsRes.drawable.ic_folder_outlined),
                 Res.string.canvas_source_files,
                 Res.string.canvas_files_hint,
             ),

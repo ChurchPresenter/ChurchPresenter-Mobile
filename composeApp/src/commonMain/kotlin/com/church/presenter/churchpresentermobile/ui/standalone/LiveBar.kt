@@ -16,11 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.HideSource
-import androidx.compose.material.icons.filled.KeyboardArrowDown
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
+import com.church.presenter.churchpresentermobile.icons.ic_hide_source
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -133,7 +134,7 @@ fun LiveBar(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Filled.KeyboardArrowDown,
+                imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
                 contentDescription = stringResource(Res.string.cd_live_collapse),
                 tint = colors.muted,
                 modifier = Modifier.size(18.dp),
@@ -181,21 +182,21 @@ fun LiveBar(
                 }
             }
             BarButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                icon = vectorResource(IconsRes.drawable.ic_arrow_back),
                 label = stringResource(Res.string.standalone_prev),
                 enabled = index > 0,
                 onClick = viewModel::previous,
                 modifier = Modifier.testTag(StandaloneTags.LIVE_BAR_PREV),
             )
             BarButton(
-                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                icon = vectorResource(IconsRes.drawable.ic_arrow_forward),
                 label = stringResource(Res.string.standalone_next),
                 enabled = index < deck.slides.lastIndex,
                 onClick = viewModel::next,
                 modifier = Modifier.testTag(StandaloneTags.LIVE_BAR_NEXT),
             )
             BarButton(
-                icon = Icons.Filled.HideSource,
+                icon = vectorResource(IconsRes.drawable.ic_hide_source),
                 label = stringResource(Res.string.standalone_blank),
                 onClick = viewModel::toggleBlank,
                 active = isBlank,

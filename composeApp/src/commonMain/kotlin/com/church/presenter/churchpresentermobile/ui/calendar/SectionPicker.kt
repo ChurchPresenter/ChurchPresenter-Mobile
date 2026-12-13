@@ -10,8 +10,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -63,7 +64,7 @@ internal fun SectionTab(
                     ColorDot(hex, size = 10.dp)
                     TitleText(name, size = 14, modifier = Modifier.weight(1f))
                     Icon(
-                        Icons.Filled.Add,
+                        vectorResource(IconsRes.drawable.ic_add),
                         contentDescription = null,
                         tint = LocalAppColors.current.accent,
                         modifier = Modifier.size(16.dp),

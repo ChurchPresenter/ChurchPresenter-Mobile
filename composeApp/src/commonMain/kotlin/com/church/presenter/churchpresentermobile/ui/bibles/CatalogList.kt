@@ -1,13 +1,15 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-import androidx.compose.material.icons.filled.Download
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_download
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -40,7 +42,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -275,7 +276,7 @@ private fun RowAction(row: CatalogRow) {
     val tag = BiblesTags.rowAction(row.bible.key)
     when (val status = row.status) {
         RowStatus.Installed -> Pill(tag, colors.chosenFill, null) {
-            Icon(Icons.Filled.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.size(14.dp))
+            Icon(vectorResource(IconsRes.drawable.ic_check), contentDescription = null, tint = colors.accent, modifier = Modifier.size(14.dp))
             Text(
                 stringResource(Res.string.bibles_row_installed),
                 color = colors.accent,
@@ -311,7 +312,7 @@ private fun RowAction(row: CatalogRow) {
         }
         RowStatus.Available -> Pill(tag, colors.quietFill, colors.cardEdge) {
             Icon(
-                Icons.Filled.Download,
+                vectorResource(IconsRes.drawable.ic_download),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(16.dp),

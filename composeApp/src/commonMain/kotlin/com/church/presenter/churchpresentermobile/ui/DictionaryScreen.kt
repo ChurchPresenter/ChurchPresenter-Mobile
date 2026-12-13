@@ -19,11 +19,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.DesktopWindows
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -316,7 +317,7 @@ private fun ReferenceFilterRow(
                     .padding(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Close,
+                    imageVector = vectorResource(IconsRes.drawable.ic_close),
                     contentDescription = stringResource(Res.string.dictionary_ref_clear),
                     tint = colors.muted,
                     modifier = Modifier.size(18.dp),
@@ -365,7 +366,7 @@ private fun RefDropdown(
                 overflow = TextOverflow.Ellipsis,
             )
             Icon(
-                imageVector = Icons.Filled.ArrowDropDown,
+                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
                 contentDescription = null,
                 tint = if (active) colors.accent else colors.muted,
                 modifier = Modifier.size(18.dp),
@@ -568,7 +569,7 @@ internal fun EntryDetail(
             )
             Spacer(Modifier.weight(1f))
             IconTileButton(
-                icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                icon = vectorResource(IconsRes.drawable.ic_playlist_add),
                 contentDescription = stringResource(Res.string.label_add_to_schedule),
                 tint = if (scheduleAdded) colors.accent else colors.amber,
                 onClick = onAddToSchedule,
@@ -576,7 +577,7 @@ internal fun EntryDetail(
             )
             Spacer(Modifier.size(8.dp))
             IconTileButton(
-                icon = Icons.Outlined.DesktopWindows,
+                icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
                 contentDescription = stringResource(Res.string.action_go_live),
                 tint = colors.accent,
                 onClick = onProject,

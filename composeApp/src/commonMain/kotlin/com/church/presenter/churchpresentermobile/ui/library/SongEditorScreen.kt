@@ -15,12 +15,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.automirrored.filled.CallSplit
-import androidx.compose.material.icons.filled.Delete
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_upward
+import com.church.presenter.churchpresentermobile.icons.ic_call_split
+import com.church.presenter.churchpresentermobile.icons.ic_delete
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -237,7 +238,7 @@ fun SongEditorScreen(
                     onClick = { viewModel.addSection() },
                     modifier = Modifier.testTag(LibraryTags.ADD_VERSE),
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, modifier = Modifier.size(16.dp))
                     Text(
                         text = stringResource(Res.string.editor_add_section),
                         modifier = Modifier.padding(start = 6.dp),
@@ -313,7 +314,7 @@ private fun SectionCard(
             )
             if (canSplit) {
                 IconAction(
-                    icon = Icons.AutoMirrored.Filled.CallSplit,
+                    icon = vectorResource(IconsRes.drawable.ic_call_split),
                     description = stringResource(Res.string.editor_split_section),
                     onClick = onSplit,
                     modifier = Modifier.testTag(LibraryTags.verseSplit(index)),
@@ -321,7 +322,7 @@ private fun SectionCard(
             }
             if (!isFirst) {
                 IconAction(
-                    icon = Icons.Filled.ArrowUpward,
+                    icon = vectorResource(IconsRes.drawable.ic_arrow_upward),
                     description = stringResource(Res.string.editor_move_up),
                     onClick = onMoveUp,
                     modifier = Modifier.testTag(LibraryTags.verseUp(index)),
@@ -329,7 +330,7 @@ private fun SectionCard(
             }
             if (!isLast) {
                 IconAction(
-                    icon = Icons.Filled.ArrowDownward,
+                    icon = vectorResource(IconsRes.drawable.ic_arrow_downward),
                     description = stringResource(Res.string.editor_move_down),
                     onClick = onMoveDown,
                     modifier = Modifier.testTag(LibraryTags.verseDown(index)),
@@ -337,7 +338,7 @@ private fun SectionCard(
             }
             Box(Modifier.weight(1f))
             IconAction(
-                icon = Icons.Filled.Delete,
+                icon = vectorResource(IconsRes.drawable.ic_delete),
                 description = stringResource(Res.string.editor_remove_section),
                 onClick = onRemove,
                 tint = colors.danger,

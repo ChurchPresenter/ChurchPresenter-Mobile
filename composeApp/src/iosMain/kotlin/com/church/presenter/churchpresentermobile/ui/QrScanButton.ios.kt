@@ -6,9 +6,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.QrCodeScanner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -118,7 +119,7 @@ actual fun QrScanButton(
         button(launch)
     } else {
         OutlinedButton(onClick = launch, modifier = modifier) {
-            Icon(imageVector = Icons.Filled.QrCodeScanner, contentDescription = null)
+            Icon(imageVector = vectorResource(IconsRes.drawable.ic_qr_code_scanner), contentDescription = null)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(Res.string.qr_scan_button))
         }
@@ -169,7 +170,7 @@ actual fun QrScanButton(
                         .padding(top = 52.dp, end = 16.dp)
                 ) {
                     Icon(
-                        imageVector  = Icons.Filled.Close,
+                        imageVector  = vectorResource(IconsRes.drawable.ic_close),
                         contentDescription = stringResource(Res.string.cd_close),
                         tint         = Color.White
                     )

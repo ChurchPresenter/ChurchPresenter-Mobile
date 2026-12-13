@@ -16,15 +16,16 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
-import androidx.compose.material.icons.automirrored.outlined.Redo
-import androidx.compose.material.icons.automirrored.outlined.Undo
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Cast
-import androidx.compose.material.icons.outlined.CastConnected
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.Remove
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back_ios_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cast_connected_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_layers_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_redo_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_remove_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_undo_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -148,14 +149,14 @@ internal fun CanvasTopBar(
             }
             Row(modifier = Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 BarIcon(
-                    icon = Icons.AutoMirrored.Outlined.Undo,
+                    icon = vectorResource(IconsRes.drawable.ic_undo_outlined),
                     description = stringResource(Res.string.canvas_undo),
                     tag = CanvasTags.UNDO,
                     enabled = state.canUndo,
                     onClick = { onIntent(CanvasIntent.Undo) },
                 )
                 BarIcon(
-                    icon = Icons.AutoMirrored.Outlined.Redo,
+                    icon = vectorResource(IconsRes.drawable.ic_redo_outlined),
                     description = stringResource(Res.string.canvas_redo),
                     tag = CanvasTags.REDO,
                     enabled = state.canRedo,
@@ -166,7 +167,7 @@ internal fun CanvasTopBar(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ZoomControl(state.zoom, onIntent)
                 BarIcon(
-                    icon = Icons.Outlined.Layers,
+                    icon = vectorResource(IconsRes.drawable.ic_layers_outlined),
                     description = stringResource(Res.string.canvas_layers),
                     tag = CanvasTags.LAYERS,
                     active = state.panel == CanvasPanel.LAYERS,
@@ -205,7 +206,7 @@ private fun BackLink(onBack: () -> Unit) {
     ) {
         // The label beside it says where Back goes, so the arrow needs no description of its own.
         Icon(
-            Icons.AutoMirrored.Outlined.ArrowBackIos,
+            vectorResource(IconsRes.drawable.ic_arrow_back_ios_outlined),
             contentDescription = null,
             tint = colors.accent,
             modifier = Modifier.size(18.dp),
@@ -262,7 +263,7 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        ZoomStep(Icons.Outlined.Remove, stringResource(Res.string.canvas_zoom_out), CanvasTags.ZOOM_OUT) {
+        ZoomStep(vectorResource(IconsRes.drawable.ic_remove_outlined), stringResource(Res.string.canvas_zoom_out), CanvasTags.ZOOM_OUT) {
             onIntent(CanvasIntent.SetZoom(zoomedOut(zoom)))
         }
         Text(
@@ -274,7 +275,7 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(min = 46.dp).testTag(CanvasTags.ZOOM_VALUE),
         )
-        ZoomStep(Icons.Outlined.Add, stringResource(Res.string.canvas_zoom_in), CanvasTags.ZOOM_IN) {
+        ZoomStep(vectorResource(IconsRes.drawable.ic_add_outlined), stringResource(Res.string.canvas_zoom_in), CanvasTags.ZOOM_IN) {
             onIntent(CanvasIntent.SetZoom(zoomedIn(zoom)))
         }
     }
@@ -317,7 +318,7 @@ private fun GoLiveButton(live: Boolean, waiting: Boolean, enabled: Boolean, onCl
     ) {
         // The words beside it say what it does; the icon is decoration.
         Icon(
-            if (live) Icons.Outlined.CastConnected else Icons.Outlined.Cast,
+            if (live) vectorResource(IconsRes.drawable.ic_cast_connected_outlined) else vectorResource(IconsRes.drawable.ic_cast_outlined),
             contentDescription = null,
             tint = content,
             modifier = Modifier.size(18.dp),

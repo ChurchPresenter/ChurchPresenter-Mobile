@@ -13,10 +13,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.UploadFile
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.icons.ic_upload_file
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -153,7 +154,7 @@ private fun ColumnScope.MediaSendActions(
     val colors = LocalAppColors.current
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         SendButton(
-            icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+            icon = vectorResource(IconsRes.drawable.ic_playlist_add),
             label = stringResource(Res.string.media_add_to_schedule),
             background = colors.amber,
             content = ON_AMBER,
@@ -162,7 +163,7 @@ private fun ColumnScope.MediaSendActions(
             onClick = onAddToSchedule,
         )
         SendButton(
-            icon = Icons.Filled.PlayArrow,
+            icon = vectorResource(IconsRes.drawable.ic_play_arrow),
             label = stringResource(Res.string.media_go_live),
             background = colors.accent,
             content = colors.onAccent,
@@ -290,7 +291,7 @@ private fun ColumnScope.UploadsDisabled() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Filled.UploadFile,
+            vectorResource(IconsRes.drawable.ic_upload_file),
             contentDescription = null,
             tint = colors.dim,
             modifier = Modifier.size(18.dp),
@@ -338,7 +339,7 @@ private fun ColumnScope.UploadPicker(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Filled.UploadFile,
+                vectorResource(IconsRes.drawable.ic_upload_file),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(18.dp),

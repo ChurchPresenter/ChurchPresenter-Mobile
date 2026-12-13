@@ -14,11 +14,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DragIndicator
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.Close
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_drag_indicator
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,7 +69,7 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            Icons.Filled.DragIndicator,
+            vectorResource(IconsRes.drawable.ic_drag_indicator),
             contentDescription = null,
             tint = colors.dim,
             modifier = Modifier.size(18.dp).then(actions.handle),
@@ -104,7 +105,7 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Filled.DragIndicator,
+            vectorResource(IconsRes.drawable.ic_drag_indicator),
             contentDescription = null,
             tint = colors.dim,
             modifier = Modifier.size(18.dp).then(actions.handle),
@@ -168,19 +169,19 @@ private fun InlineRowActions(actions: RowActions) {
     if (actions.onMoveUp == null && actions.onMoveDown == null && actions.onRemove == null) return
     Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
         SmallIconButton(
-            Icons.Filled.KeyboardArrowUp,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
             stringResource(Res.string.calendar_move_up),
             actions.onMoveUp,
             colors.muted,
         )
         SmallIconButton(
-            Icons.Filled.KeyboardArrowDown,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
             stringResource(Res.string.calendar_move_down),
             actions.onMoveDown,
             colors.muted,
         )
         SmallIconButton(
-            Icons.Outlined.Close,
+            vectorResource(IconsRes.drawable.ic_close_outlined),
             stringResource(Res.string.calendar_remove_row),
             actions.onRemove,
             colors.danger,

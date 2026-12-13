@@ -16,14 +16,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Create
-import androidx.compose.material.icons.outlined.Brush
-import androidx.compose.material.icons.outlined.CropFree
-import androidx.compose.material.icons.outlined.Draw
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Gesture
-import androidx.compose.material.icons.outlined.PanoramaFishEye
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_brush_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_create
+import com.church.presenter.churchpresentermobile.icons.ic_crop_free_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_draw_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_edit_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_gesture_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -304,10 +305,10 @@ private fun PenPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) 
     PanelSectionLabel(stringResource(Res.string.canvas_section_pen_type), first = true)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
-            Triple(PenType.BALLPOINT, Icons.Outlined.Edit, Res.string.canvas_pen_ballpoint),
-            Triple(PenType.FOUNTAIN, Icons.Outlined.Draw, Res.string.canvas_pen_fountain),
-            Triple(PenType.BRUSH, Icons.Outlined.Brush, Res.string.canvas_pen_brush),
-            Triple(PenType.PENCIL, Icons.Filled.Create, Res.string.canvas_pen_pencil),
+            Triple(PenType.BALLPOINT, vectorResource(IconsRes.drawable.ic_edit_outlined), Res.string.canvas_pen_ballpoint),
+            Triple(PenType.FOUNTAIN, vectorResource(IconsRes.drawable.ic_draw_outlined), Res.string.canvas_pen_fountain),
+            Triple(PenType.BRUSH, vectorResource(IconsRes.drawable.ic_brush_outlined), Res.string.canvas_pen_brush),
+            Triple(PenType.PENCIL, vectorResource(IconsRes.drawable.ic_create), Res.string.canvas_pen_pencil),
         ).forEach { (type, icon, label) ->
             OptionTile(
                 icon = icon,
@@ -397,9 +398,9 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
     PanelSectionLabel(stringResource(Res.string.canvas_section_mode), first = true)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
-            Triple(EraserMode.STROKE, Icons.Outlined.Gesture, Res.string.canvas_erase_stroke),
-            Triple(EraserMode.PIXEL, Icons.Outlined.PanoramaFishEye, Res.string.canvas_erase_pixel),
-            Triple(EraserMode.AREA, Icons.Outlined.CropFree, Res.string.canvas_erase_area),
+            Triple(EraserMode.STROKE, vectorResource(IconsRes.drawable.ic_gesture_outlined), Res.string.canvas_erase_stroke),
+            Triple(EraserMode.PIXEL, vectorResource(IconsRes.drawable.ic_panorama_fish_eye_outlined), Res.string.canvas_erase_pixel),
+            Triple(EraserMode.AREA, vectorResource(IconsRes.drawable.ic_crop_free_outlined), Res.string.canvas_erase_area),
         ).forEach { (mode, icon, label) ->
             OptionTile(
                 icon = icon,

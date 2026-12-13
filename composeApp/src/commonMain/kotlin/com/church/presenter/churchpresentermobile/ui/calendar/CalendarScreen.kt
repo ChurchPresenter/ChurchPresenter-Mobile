@@ -9,12 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.CloudDone
-import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.filled.Add
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_done_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_off_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -215,7 +216,7 @@ internal fun MonthHeader(
     ) {
         if (onBack != null) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),
                 contentDescription = stringResource(Res.string.cd_back),
                 tint = colors.accent,
                 modifier = Modifier.size(22.dp).clickable(onClick = onBack),
@@ -243,7 +244,7 @@ private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: 
         Spacer(Modifier.width(8.dp))
         CalendarSecondaryButton(
             label = null,
-            icon = if (synced) Icons.Outlined.CloudDone else Icons.Outlined.CloudOff,
+            icon = if (synced) vectorResource(IconsRes.drawable.ic_cloud_done_outlined) else vectorResource(IconsRes.drawable.ic_cloud_off_outlined),
             contentDescription = stringResource(Res.string.calendar_sync_cd),
             onClick = onSync,
         )
@@ -251,7 +252,7 @@ private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: 
             Spacer(Modifier.width(8.dp))
             CalendarSecondaryButton(
                 label = null,
-                icon = Icons.Outlined.Settings,
+                icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
                 contentDescription = stringResource(Res.string.cd_settings),
                 onClick = onSettings,
             )
@@ -279,7 +280,7 @@ internal fun DayHeader(
         if (services.isNotEmpty()) {
             CalendarPrimaryButton(
                 stringResource(Res.string.calendar_add_service),
-                icon = Icons.Filled.Add,
+                icon = vectorResource(IconsRes.drawable.ic_add),
                 onClick = onAdd,
             )
         }

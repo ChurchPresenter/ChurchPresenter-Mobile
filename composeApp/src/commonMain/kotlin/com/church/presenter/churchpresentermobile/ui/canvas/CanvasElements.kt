@@ -17,8 +17,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Image
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -195,7 +196,7 @@ private fun PicturePlaceholder(element: CanvasElement.Image, modifier: Modifier)
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier,
     ) {
-        Icon(Icons.Outlined.Image, contentDescription = null, tint = colors.muted, modifier = Modifier.size(20.dp))
+        Icon(vectorResource(IconsRes.drawable.ic_image_outlined), contentDescription = null, tint = colors.muted, modifier = Modifier.size(20.dp))
         Text(
             text = stringResource(Res.string.canvas_pasted_image) + "\n" + name,
             color = colors.muted,

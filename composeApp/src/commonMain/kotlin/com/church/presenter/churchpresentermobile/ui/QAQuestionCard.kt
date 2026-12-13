@@ -15,11 +15,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.filled.Star
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_edit_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_star
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -113,7 +114,7 @@ internal fun QuestionCard(
         // Row 2: votes (left) + actions (right)
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (showVotes) {
-                Icon(Icons.Filled.Star, contentDescription = null, tint = colors.muted, modifier = Modifier.size(13.dp))
+                Icon(vectorResource(IconsRes.drawable.ic_star), contentDescription = null, tint = colors.muted, modifier = Modifier.size(13.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(
                     stringResource(Res.string.qa_upvotes_count, question.upvotes),
@@ -126,12 +127,12 @@ internal fun QuestionCard(
 
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconSquareButton(
-                    Icons.Outlined.Edit, stringResource(Res.string.cd_edit), colors.muted,
+                    vectorResource(IconsRes.drawable.ic_edit_outlined), stringResource(Res.string.cd_edit), colors.muted,
                     onClick = onStartEdit,
                     modifier = Modifier.testTag(UiTags.qaEdit(question.id)),
                 )
                 IconSquareButton(
-                    Icons.Outlined.Delete, stringResource(Res.string.cd_delete), colors.muted,
+                    vectorResource(IconsRes.drawable.ic_delete_outlined), stringResource(Res.string.cd_delete), colors.muted,
                     onClick = onDelete,
                     modifier = Modifier.testTag(UiTags.qaDelete(question.id)),
                 )
@@ -168,7 +169,7 @@ private fun StatusActions(
         )
         question.status == QuestionStatus.APPROVED -> {
             IconSquareButton(
-                Icons.Filled.Close, stringResource(Res.string.cd_deny), colors.danger,
+                vectorResource(IconsRes.drawable.ic_close), stringResource(Res.string.cd_deny), colors.danger,
                 onClick = onDeny,
                 modifier = Modifier.testTag(UiTags.qaDeny(question.id)),
             )
@@ -179,7 +180,7 @@ private fun StatusActions(
         }
         question.status == QuestionStatus.PENDING -> {
             IconSquareButton(
-                Icons.Filled.Close, stringResource(Res.string.cd_deny), colors.danger,
+                vectorResource(IconsRes.drawable.ic_close), stringResource(Res.string.cd_deny), colors.danger,
                 onClick = onDeny,
                 modifier = Modifier.testTag(UiTags.qaDeny(question.id)),
             )

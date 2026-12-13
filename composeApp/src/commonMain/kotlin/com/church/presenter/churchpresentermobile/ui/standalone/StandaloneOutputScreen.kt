@@ -15,8 +15,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Movie
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_movie
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -419,7 +420,7 @@ private val MEDIA_KINDS = setOf(SlideKind.WEB, SlideKind.VIDEO, SlideKind.CANVAS
 private fun VideoStandIn() {
     Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
         Icon(
-            Icons.Filled.Movie,
+            vectorResource(IconsRes.drawable.ic_movie),
             contentDescription = null,
             tint = Color.White.copy(alpha = VIDEO_STAND_IN_ALPHA),
             modifier = Modifier.fillMaxSize(VIDEO_STAND_IN_FRACTION),

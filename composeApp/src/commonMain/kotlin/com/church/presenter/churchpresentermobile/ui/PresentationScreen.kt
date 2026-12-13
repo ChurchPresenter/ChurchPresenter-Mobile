@@ -18,10 +18,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.UploadFile
-import androidx.compose.material.icons.outlined.Description
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_block
+import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_upload_file
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -332,7 +333,7 @@ fun PresentationScreen(
                             }
                         } else {
                             SquareFab(
-                                icon = Icons.Filled.UploadFile,
+                                icon = vectorResource(IconsRes.drawable.ic_upload_file),
                                 contentDescription = stringResource(Res.string.presentation_upload_file),
                                 containerColor = colors.surfaceElevated,
                                 iconColor = colors.accent,
@@ -366,7 +367,7 @@ fun PresentationScreen(
                     val neutralShadow = if (colors.isDark) androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
                         else androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
                     SquareFab(
-                        icon = Icons.Filled.Block,
+                        icon = vectorResource(IconsRes.drawable.ic_block),
                         contentDescription = stringResource(Res.string.presentation_upload_file),
                         containerColor = colors.surfaceElevated,
                         iconColor = colors.muted,
@@ -437,7 +438,7 @@ private fun PresentationHeader(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Icon(
-            imageVector = Icons.Outlined.Description,
+            imageVector = vectorResource(IconsRes.drawable.ic_description_outlined),
             contentDescription = null,
             tint = if (isSelected) colors.accent else colors.muted,
             modifier = Modifier.size(16.dp)

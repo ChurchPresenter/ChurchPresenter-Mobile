@@ -11,8 +11,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -122,7 +123,7 @@ private fun LookThumbnail(
             )
             if (onDelete != null) {
                 Icon(
-                    imageVector = Icons.Outlined.Close,
+                    imageVector = vectorResource(IconsRes.drawable.ic_close_outlined),
                     contentDescription = stringResource(Res.string.standalone_theme_delete),
                     tint = Color.White,
                     modifier = deleteModifier

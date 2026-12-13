@@ -15,12 +15,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.VideoLibrary
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_folder_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_video_library_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -215,7 +216,7 @@ private fun AddVideoButton(
                 DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.local_media_from_photos)) },
-                        leadingIcon = { Icon(Icons.Outlined.PhotoLibrary, contentDescription = null) },
+                        leadingIcon = { Icon(vectorResource(IconsRes.drawable.ic_photo_library_outlined), contentDescription = null) },
                         onClick = {
                             choosing = false
                             openPhotos()
@@ -224,7 +225,7 @@ private fun AddVideoButton(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.local_media_from_files)) },
-                        leadingIcon = { Icon(Icons.Outlined.Folder, contentDescription = null) },
+                        leadingIcon = { Icon(vectorResource(IconsRes.drawable.ic_folder_outlined), contentDescription = null) },
                         onClick = {
                             choosing = false
                             openFiles()
@@ -262,7 +263,7 @@ private fun AddVideoRow(importProgress: Float?, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.Add, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
+        Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
         Spacer(Modifier.size(8.dp))
         Text(
             if (importProgress != null) {
@@ -284,7 +285,7 @@ private fun EmptyVideos() {
         modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp).testTag(VideoTags.EMPTY),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(Icons.Outlined.VideoLibrary, contentDescription = null, tint = colors.dim, modifier = Modifier.size(36.dp))
+        Icon(vectorResource(IconsRes.drawable.ic_video_library_outlined), contentDescription = null, tint = colors.dim, modifier = Modifier.size(36.dp))
         Spacer(Modifier.height(10.dp))
         Text(
             stringResource(Res.string.local_media_empty_title),
@@ -349,7 +350,7 @@ private fun VideoRow(
             }
         }
         Icon(
-            Icons.Outlined.DeleteOutline,
+            vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
             contentDescription = stringResource(Res.string.local_media_cd_delete),
             tint = colors.muted,
             modifier = Modifier

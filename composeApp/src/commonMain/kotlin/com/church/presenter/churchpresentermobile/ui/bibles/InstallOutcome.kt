@@ -6,8 +6,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.ErrorOutline
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_error_outline_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -36,7 +38,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -67,7 +68,7 @@ internal fun FailureNote(state: InstallState.Failed) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            Icons.Outlined.ErrorOutline,
+            vectorResource(IconsRes.drawable.ic_error_outline_outlined),
             contentDescription = null,
             tint = colors.danger,
             modifier = Modifier.size(18.dp),
@@ -137,7 +138,7 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(64.dp).clip(CircleShape).background(colors.chosenFill), contentAlignment = Alignment.Center) {
-            Icon(Icons.Filled.Check, contentDescription = null, tint = colors.accent, modifier = Modifier.size(30.dp))
+            Icon(vectorResource(IconsRes.drawable.ic_check), contentDescription = null, tint = colors.accent, modifier = Modifier.size(30.dp))
         }
         Text(
             stringResource(Res.string.bibles_ready_title, title),

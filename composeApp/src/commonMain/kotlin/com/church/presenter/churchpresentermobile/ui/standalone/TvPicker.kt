@@ -9,8 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Tv
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -160,7 +161,7 @@ private fun TvRow(
         horizontalArrangement = Arrangement.spacedBy(AppDimens.space12),
     ) {
         Icon(
-            imageVector = Icons.Outlined.Tv,
+            imageVector = vectorResource(IconsRes.drawable.ic_tv_outlined),
             contentDescription = null,
             tint = if (showing) colors.accent else colors.muted,
             modifier = Modifier.size(20.dp),

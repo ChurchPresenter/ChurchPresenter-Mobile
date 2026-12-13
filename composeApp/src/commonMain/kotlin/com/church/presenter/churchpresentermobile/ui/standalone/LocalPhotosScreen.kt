@@ -17,10 +17,11 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Image
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_visibility
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -94,7 +95,7 @@ fun LocalPhotosScreen(
             ) { launch ->
                 OutlineActionButton(
                     label = stringResource(Res.string.pictures_pick_from_device),
-                    icon = Icons.Outlined.Image,
+                    icon = vectorResource(IconsRes.drawable.ic_image_outlined),
                     onClick = launch,
                     modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_PICK),
                 )
@@ -102,7 +103,7 @@ fun LocalPhotosScreen(
             if (projectingId != null) {
                 OutlineActionButton(
                     label = stringResource(Res.string.action_clear_display),
-                    icon = Icons.Outlined.Delete,
+                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
                     onClick = { vm.clearDisplay() },
                     modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_CLEAR),
                 )
@@ -221,7 +222,7 @@ private fun PhotoTile(
         }
 
         IconTileButton(
-            icon = Icons.Outlined.Delete,
+            icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
             contentDescription = stringResource(Res.string.cd_delete),
             tint = colors.muted,
             onClick = onRemove,
@@ -230,7 +231,7 @@ private fun PhotoTile(
 
         if (isProjecting) {
             Icon(
-                imageVector = Icons.Filled.Visibility,
+                imageVector = vectorResource(IconsRes.drawable.ic_visibility),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = liveModifier.align(Alignment.BottomStart).padding(8.dp).size(18.dp),

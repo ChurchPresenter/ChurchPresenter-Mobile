@@ -15,10 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.HideSource
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Sensors
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_hide_source
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_sensors
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -118,7 +119,7 @@ internal fun VideoScreenActions(
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         ActionButton(
             label = stringResource(Res.string.standalone_blank),
-            icon = Icons.Filled.HideSource,
+            icon = vectorResource(IconsRes.drawable.ic_hide_source),
             enabled = loaded && onScreen,
             background = if (blank && onScreen) Color.Black else colors.surface,
             content = if (blank && onScreen) Color.White else colors.text,
@@ -138,7 +139,7 @@ internal fun VideoScreenActions(
         )
         ActionButton(
             label = stringResource(if (live) Res.string.local_media_on_screen else Res.string.standalone_live),
-            icon = if (live) null else Icons.Filled.Sensors,
+            icon = if (live) null else vectorResource(IconsRes.drawable.ic_sensors),
             dot = live,
             enabled = loaded,
             background = if (live) colors.danger.copy(alpha = ON_SCREEN_FILL_ALPHA) else colors.danger,
@@ -280,7 +281,7 @@ private fun <T> OptionRow(
                     fontWeight = FontWeight.Medium,
                 )
                 Icon(
-                    Icons.Filled.KeyboardArrowDown,
+                    vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
                     contentDescription = null,
                     tint = colors.muted,
                     modifier = Modifier.size(18.dp),

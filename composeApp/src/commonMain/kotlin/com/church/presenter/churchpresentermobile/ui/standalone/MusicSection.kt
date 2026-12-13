@@ -8,12 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Stop
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_library_music_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_stop_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
@@ -77,7 +78,7 @@ internal fun MusicControls(vm: MusicViewModel) {
             AudioPicker(onPicked = vm::addFiles) { launch ->
                 OutlineActionButton(
                     stringResource(Res.string.music_add),
-                    Icons.Outlined.LibraryMusic,
+                    vectorResource(IconsRes.drawable.ic_library_music_outlined),
                     launch,
                     Modifier.weight(1f).testTag(StandaloneTags.MUSIC_ADD),
                 )
@@ -86,7 +87,7 @@ internal fun MusicControls(vm: MusicViewModel) {
                 val playing = state == MusicState.PLAYING
                 OutlineActionButton(
                     stringResource(if (playing) Res.string.music_pause else Res.string.music_play),
-                    if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                    if (playing) vectorResource(IconsRes.drawable.ic_pause_outlined) else vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
                     vm::togglePause,
                     Modifier.weight(1f).testTag(StandaloneTags.MUSIC_PLAY),
                 )
@@ -94,7 +95,7 @@ internal fun MusicControls(vm: MusicViewModel) {
             if (state != MusicState.STOPPED) {
                 OutlineActionButton(
                     stringResource(Res.string.music_stop),
-                    Icons.Outlined.Stop,
+                    vectorResource(IconsRes.drawable.ic_stop_outlined),
                     vm::stop,
                     Modifier.weight(1f).testTag(StandaloneTags.MUSIC_STOP),
                 )
@@ -122,7 +123,7 @@ internal fun MusicControls(vm: MusicViewModel) {
                         modifier = Modifier.testTag(StandaloneTags.trackRemove(track.fileName)),
                     ) {
                         Icon(
-                            Icons.Outlined.Delete,
+                            vectorResource(IconsRes.drawable.ic_delete_outlined),
                             contentDescription = stringResource(Res.string.action_remove_named, track.title),
                             tint = colors.muted,
                         )

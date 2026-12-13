@@ -10,13 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowLeft
-import androidx.compose.material.icons.outlined.KeyboardDoubleArrowRight
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_expand_less_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_left_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_right_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -56,15 +57,15 @@ private class ChromeButtons(
 private fun CanvasChrome.buttons(): ChromeButtons = when (this) {
     CanvasChrome.RAIL -> ChromeButtons(
         Res.string.canvas_hide_tools, Res.string.canvas_show_tools,
-        Icons.Outlined.KeyboardDoubleArrowLeft, Icons.Outlined.KeyboardDoubleArrowRight,
+        vectorResource(IconsRes.drawable.ic_keyboard_double_arrow_left_outlined), vectorResource(IconsRes.drawable.ic_keyboard_double_arrow_right_outlined),
     )
     CanvasChrome.DOCK -> ChromeButtons(
         Res.string.canvas_hide_pen_bar, Res.string.canvas_show_pen_bar,
-        Icons.Outlined.KeyboardArrowDown, Icons.Outlined.KeyboardArrowUp,
+        vectorResource(IconsRes.drawable.ic_keyboard_arrow_down_outlined), vectorResource(IconsRes.drawable.ic_keyboard_arrow_up_outlined),
     )
     CanvasChrome.OPTIONS -> ChromeButtons(
         Res.string.canvas_minimize_panel, Res.string.canvas_expand_panel,
-        Icons.Outlined.ExpandLess, Icons.Outlined.ExpandMore,
+        vectorResource(IconsRes.drawable.ic_expand_less_outlined), vectorResource(IconsRes.drawable.ic_expand_more_outlined),
     )
 }
 

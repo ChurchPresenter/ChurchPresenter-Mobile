@@ -18,10 +18,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.ContentCopy
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_content_copy_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
@@ -104,7 +105,7 @@ internal fun RunOfShowScreen(
                 title = stringResource(Res.string.calendar_run_empty_title),
                 body = stringResource(Res.string.calendar_run_empty_body),
                 actionLabel = stringResource(Res.string.calendar_add_item),
-                actionIcon = Icons.Filled.Add,
+                actionIcon = vectorResource(IconsRes.drawable.ic_add),
                 onAction = { sheet = OpenSheet.ADD },
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             )
@@ -214,7 +215,7 @@ private fun RunHeader(
     ) {
         if (onBack != null) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),
                 contentDescription = stringResource(Res.string.cd_back),
                 tint = colors.accent,
                 modifier = Modifier.size(22.dp).testTag(CalendarTags.RUN_BACK).clickable(onClick = onBack),
@@ -281,14 +282,14 @@ private fun RunBottomBar(onAdd: () -> Unit, onCopy: () -> Unit) {
     ) {
         CalendarSecondaryButton(
             label = null,
-            icon = Icons.Filled.Add,
+            icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.calendar_add_item),
             onClick = onAdd,
             modifier = Modifier.testTag(CalendarTags.RUN_ADD),
         )
         CalendarSecondaryButton(
             label = null,
-            icon = Icons.Outlined.ContentCopy,
+            icon = vectorResource(IconsRes.drawable.ic_content_copy_outlined),
             contentDescription = stringResource(Res.string.calendar_copy_service),
             onClick = onCopy,
             modifier = Modifier.testTag(CalendarTags.RUN_COPY),

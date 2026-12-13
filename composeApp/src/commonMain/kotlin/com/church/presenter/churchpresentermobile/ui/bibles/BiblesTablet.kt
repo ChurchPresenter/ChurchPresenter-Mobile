@@ -2,7 +2,13 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.material.icons.filled.Download
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_download
+import com.church.presenter.churchpresentermobile.icons.ic_language_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,10 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
@@ -50,7 +52,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -121,7 +122,7 @@ private fun TabletNav(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 IconButton(onClick = onClose, modifier = Modifier.testTag(BiblesTags.CATALOG_BACK).size(28.dp)) {
                     Icon(
-                        Icons.AutoMirrored.Filled.ArrowBack,
+                        vectorResource(IconsRes.drawable.ic_arrow_back),
                         stringResource(Res.string.cd_back),
                         tint = colors.accent,
                         modifier = Modifier.size(20.dp),
@@ -148,21 +149,21 @@ private fun TabletNav(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             NavItem(
-                Icons.AutoMirrored.Outlined.MenuBook,
+                vectorResource(IconsRes.drawable.ic_menu_book_outlined),
                 stringResource(Res.string.bibles_nav_installed),
                 installed.size.toString(),
                 page == BiblesPage.INSTALLED,
                 BiblesTags.NAV_INSTALLED,
             ) { onPage(BiblesPage.INSTALLED) }
             NavItem(
-                Icons.Outlined.Language,
+                vectorResource(IconsRes.drawable.ic_language_outlined),
                 stringResource(Res.string.bibles_get),
                 null,
                 page == BiblesPage.GET,
                 BiblesTags.NAV_GET,
             ) { onPage(BiblesPage.GET) }
             NavItem(
-                Icons.Outlined.Description,
+                vectorResource(IconsRes.drawable.ic_description_outlined),
                 stringResource(Res.string.bibles_nav_convert),
                 null,
                 page == BiblesPage.CONVERT,
@@ -401,7 +402,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     stringResource(Res.string.bibles_row_get)
                 },
                 onClick = onGet,
-                icon = Icons.Filled.Download,
+                icon = vectorResource(IconsRes.drawable.ic_download),
                 tag = BiblesTags.rowAction("detail"),
                 modifier = Modifier.padding(top = 22.dp).fillMaxWidth(),
             )

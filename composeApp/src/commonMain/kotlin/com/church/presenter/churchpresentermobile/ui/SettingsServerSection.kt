@@ -16,10 +16,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.QrCodeScanner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -337,7 +338,7 @@ internal fun QrCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            IconTile(Icons.Filled.QrCodeScanner, tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp, alpha = 0.16f)
+            IconTile(vectorResource(IconsRes.drawable.ic_qr_code_scanner), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp, alpha = 0.16f)
             Column {
                 Text(
                     stringResource(
@@ -366,7 +367,7 @@ internal fun QrCard(
                 onClick = launch,
                 height = 44.dp,
                 fontSize = 15.sp,
-                leading = Icons.Filled.QrCodeScanner,
+                leading = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
                 modifier = modifier,
             )
         }
@@ -425,7 +426,7 @@ private fun PermissionRow(label: String, allowed: Boolean) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         IconTile(
-            if (allowed) Icons.Filled.Check else Icons.Filled.Close,
+            if (allowed) vectorResource(IconsRes.drawable.ic_check) else vectorResource(IconsRes.drawable.ic_close),
             tone,
             size = 24.dp,
             radius = 12.dp,

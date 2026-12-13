@@ -16,8 +16,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Smartphone
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -96,7 +97,7 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                IconTile(Icons.Outlined.Smartphone, tint, size = 40.dp, radius = 12.dp, iconSize = 20.dp)
+                IconTile(vectorResource(IconsRes.drawable.ic_smartphone_outlined), tint, size = 40.dp, radius = 12.dp, iconSize = 20.dp)
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         stringResource(Res.string.settings_device_preview_title, previewName),

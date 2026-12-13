@@ -1,20 +1,21 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.Campaign
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.PlayCircleOutline
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.Subtitles
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Widgets
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_bolt_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_layers_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_person_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_slideshow_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_star_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_subtitles_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_timer_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_widgets_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -28,19 +29,19 @@ internal class KindLook(val icon: ImageVector, val tint: Color)
 internal fun kindLook(kind: String): KindLook {
     val colors = LocalAppColors.current
     return when (kind) {
-        RowKind.SONG -> KindLook(Icons.Outlined.MusicNote, colors.scheduleSongFg)
-        RowKind.BIBLE -> KindLook(Icons.AutoMirrored.Outlined.MenuBook, colors.scheduleBibleFg)
-        RowKind.MINISTRY -> KindLook(Icons.Outlined.Person, colors.accent)
-        RowKind.PICTURES -> KindLook(Icons.Outlined.Image, colors.schedulePictureFg)
-        RowKind.PRESENTATION -> KindLook(Icons.Outlined.Slideshow, colors.warning)
-        RowKind.MEDIA -> KindLook(Icons.Outlined.PlayCircleOutline, colors.warning)
-        RowKind.SCENE -> KindLook(Icons.Outlined.Layers, colors.greekAccent)
-        RowKind.TIMER -> KindLook(Icons.Outlined.Timer, colors.amber)
-        RowKind.ANNOUNCEMENT -> KindLook(Icons.Outlined.Campaign, colors.amber)
-        RowKind.LOWER_THIRD -> KindLook(Icons.Outlined.Subtitles, colors.greekAccent)
-        RowKind.WEBSITE -> KindLook(Icons.Outlined.Public, colors.greekAccent)
-        RowKind.CUE -> KindLook(Icons.Outlined.Bolt, colors.amber)
-        RowKind.PRESET -> KindLook(Icons.Outlined.Star, colors.amber)
-        else -> KindLook(Icons.Outlined.Widgets, colors.muted)
+        RowKind.SONG -> KindLook(vectorResource(IconsRes.drawable.ic_music_note_outlined), colors.scheduleSongFg)
+        RowKind.BIBLE -> KindLook(vectorResource(IconsRes.drawable.ic_menu_book_outlined), colors.scheduleBibleFg)
+        RowKind.MINISTRY -> KindLook(vectorResource(IconsRes.drawable.ic_person_outlined), colors.accent)
+        RowKind.PICTURES -> KindLook(vectorResource(IconsRes.drawable.ic_image_outlined), colors.schedulePictureFg)
+        RowKind.PRESENTATION -> KindLook(vectorResource(IconsRes.drawable.ic_slideshow_outlined), colors.warning)
+        RowKind.MEDIA -> KindLook(vectorResource(IconsRes.drawable.ic_play_circle_outline_outlined), colors.warning)
+        RowKind.SCENE -> KindLook(vectorResource(IconsRes.drawable.ic_layers_outlined), colors.greekAccent)
+        RowKind.TIMER -> KindLook(vectorResource(IconsRes.drawable.ic_timer_outlined), colors.amber)
+        RowKind.ANNOUNCEMENT -> KindLook(vectorResource(IconsRes.drawable.ic_campaign_outlined), colors.amber)
+        RowKind.LOWER_THIRD -> KindLook(vectorResource(IconsRes.drawable.ic_subtitles_outlined), colors.greekAccent)
+        RowKind.WEBSITE -> KindLook(vectorResource(IconsRes.drawable.ic_public_outlined), colors.greekAccent)
+        RowKind.CUE -> KindLook(vectorResource(IconsRes.drawable.ic_bolt_outlined), colors.amber)
+        RowKind.PRESET -> KindLook(vectorResource(IconsRes.drawable.ic_star_outlined), colors.amber)
+        else -> KindLook(vectorResource(IconsRes.drawable.ic_widgets_outlined), colors.muted)
     }
 }

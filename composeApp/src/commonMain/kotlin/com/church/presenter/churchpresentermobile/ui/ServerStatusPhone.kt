@@ -10,11 +10,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Warning
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import com.church.presenter.churchpresentermobile.icons.ic_warning
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -75,19 +76,19 @@ internal fun ServerStatusPhone(
         when (state) {
             is StatusUiState.Loading -> PhoneLoading()
             is StatusUiState.Error -> PhoneFailure(
-                icon = Icons.Filled.Warning,
+                icon = vectorResource(IconsRes.drawable.ic_warning),
                 title = stringResource(Res.string.status_error_title),
                 body = state.message,
                 tag = UiTags.STATUS_DIALOG_ERROR,
             )
             is StatusUiState.Unauthorized -> PhoneFailure(
-                icon = Icons.Filled.Lock,
+                icon = vectorResource(IconsRes.drawable.ic_lock),
                 title = stringResource(Res.string.status_unauthorized_title),
                 body = stringResource(Res.string.status_unauthorized_body),
                 tag = UiTags.STATUS_DIALOG_UNAUTHORIZED,
             )
             is StatusUiState.NotChurchPresenter -> PhoneFailure(
-                icon = Icons.Filled.Warning,
+                icon = vectorResource(IconsRes.drawable.ic_warning),
                 title = stringResource(Res.string.status_not_churchpresenter_title),
                 body = stringResource(Res.string.status_not_churchpresenter_body),
                 tag = UiTags.STATUS_DIALOG_NOT_CHURCHPRESENTER,
@@ -150,7 +151,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
     StatusCard(containerColor = headerColor) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                if (warnings.isEmpty()) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+                if (warnings.isEmpty()) vectorResource(IconsRes.drawable.ic_check_circle) else vectorResource(IconsRes.drawable.ic_warning),
                 null,
                 tint = if (warnings.isEmpty()) MaterialTheme.colorScheme.primary
                        else MaterialTheme.colorScheme.tertiary,
@@ -230,7 +231,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         ) {
             warnings.forEach { warning ->
                 Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.Top) {
-                    Icon(Icons.Filled.Warning, null,
+                    Icon(vectorResource(IconsRes.drawable.ic_warning), null,
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(14.dp).padding(top = 1.dp))
                     Spacer(Modifier.size(8.dp))
@@ -269,7 +270,7 @@ private fun StatusLabel(text: String) {
 private fun StatusPermissionRow(label: String, granted: Boolean) {
     Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            if (granted) Icons.Filled.CheckCircle else Icons.Filled.Warning, null,
+            if (granted) vectorResource(IconsRes.drawable.ic_check_circle) else vectorResource(IconsRes.drawable.ic_warning), null,
             tint = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.size(14.dp),
         )
@@ -289,7 +290,7 @@ private fun StatusPermissionRow(label: String, granted: Boolean) {
 @Composable
 private fun StatusRecheckButton(onClick: () -> Unit) {
     OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Icon(Icons.Filled.Refresh, null, modifier = Modifier.size(16.dp))
+        Icon(vectorResource(IconsRes.drawable.ic_refresh), null, modifier = Modifier.size(16.dp))
         Spacer(Modifier.size(6.dp))
         Text(stringResource(Res.string.settings_status_recheck))
     }

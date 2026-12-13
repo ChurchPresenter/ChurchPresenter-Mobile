@@ -20,9 +20,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.Delete
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -245,7 +246,7 @@ internal fun QAAdminContent(
 
         // Add-question FAB (accent)
         SquareFab(
-            icon = Icons.Filled.Add,
+            icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.qa_admin_add_question),
             containerColor = colors.accent,
             iconColor = colors.onAccent,
@@ -381,7 +382,7 @@ internal fun QuestionEditor(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Outlined.Delete,
+                vectorResource(IconsRes.drawable.ic_delete_outlined),
                 contentDescription = null,
                 tint = colors.danger,
                 modifier = Modifier.size(18.dp),

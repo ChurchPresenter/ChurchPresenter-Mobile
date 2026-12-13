@@ -5,10 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.Delete
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -190,21 +191,21 @@ private fun RowPlaceButtons(
 ) {
     CalendarSecondaryButton(
         label = null,
-        icon = Icons.Filled.KeyboardArrowUp,
+        icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
         contentDescription = stringResource(Res.string.calendar_move_up),
         onClick = { if (canMoveUp) onMove(-1) },
         modifier = Modifier.testTag(CalendarTags.ROW_UP),
     )
     CalendarSecondaryButton(
         label = null,
-        icon = Icons.Filled.KeyboardArrowDown,
+        icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
         contentDescription = stringResource(Res.string.calendar_move_down),
         onClick = { if (canMoveDown) onMove(1) },
         modifier = Modifier.testTag(CalendarTags.ROW_DOWN),
     )
     CalendarSecondaryButton(
         label = null,
-        icon = Icons.Outlined.Delete,
+        icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
         contentDescription = stringResource(Res.string.calendar_remove_row),
         onClick = onRemove,
         modifier = Modifier.testTag(CalendarTags.ROW_REMOVE),

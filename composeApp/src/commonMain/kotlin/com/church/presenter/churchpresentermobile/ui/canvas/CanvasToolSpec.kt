@@ -1,16 +1,17 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.StickyNote2
-import androidx.compose.material.icons.outlined.BorderColor
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.CleaningServices
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.HighlightAlt
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.NearMe
-import androidx.compose.material.icons.outlined.NorthEast
-import androidx.compose.material.icons.outlined.Title
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_border_color_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_category_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cleaning_services_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_edit_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_highlight_alt_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_near_me_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_north_east_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_sticky_note2_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_title_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.graphics.vector.ImageVector
 import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.canvas_tool_eraser
@@ -31,7 +32,7 @@ import org.jetbrains.compose.resources.StringResource
  * Layers panel, so one tool cannot wear two icons on one screen.
  *
  * @param mirrored Draws the icon flipped left-to-right. Material's pointer
- *   ([Icons.Outlined.NearMe]) points up and right; a selection cursor points up and left.
+ *   ([vectorResource(IconsRes.drawable.ic_near_me_outlined)]) points up and right; a selection cursor points up and left.
  */
 internal data class CanvasToolSpec(
     val label: StringResource,
@@ -40,16 +41,16 @@ internal data class CanvasToolSpec(
 )
 
 internal fun CanvasTool.spec(): CanvasToolSpec = when (this) {
-    CanvasTool.SELECT -> CanvasToolSpec(Res.string.canvas_tool_select, Icons.Outlined.NearMe, mirrored = true)
-    CanvasTool.LASSO -> CanvasToolSpec(Res.string.canvas_tool_lasso, Icons.Outlined.HighlightAlt)
-    CanvasTool.PEN -> CanvasToolSpec(Res.string.canvas_tool_pen, Icons.Outlined.Edit)
-    CanvasTool.HIGHLIGHTER -> CanvasToolSpec(Res.string.canvas_tool_highlighter, Icons.Outlined.BorderColor)
-    CanvasTool.ERASER -> CanvasToolSpec(Res.string.canvas_tool_eraser, Icons.Outlined.CleaningServices)
-    CanvasTool.SHAPES -> CanvasToolSpec(Res.string.canvas_tool_shapes, Icons.Outlined.Category)
-    CanvasTool.LINE -> CanvasToolSpec(Res.string.canvas_tool_line, Icons.Outlined.NorthEast)
-    CanvasTool.TEXT -> CanvasToolSpec(Res.string.canvas_tool_text, Icons.Outlined.Title)
-    CanvasTool.STICKY -> CanvasToolSpec(Res.string.canvas_tool_sticky, Icons.AutoMirrored.Outlined.StickyNote2)
-    CanvasTool.IMAGE -> CanvasToolSpec(Res.string.canvas_tool_image, Icons.Outlined.Image)
+    CanvasTool.SELECT -> CanvasToolSpec(Res.string.canvas_tool_select, vectorResource(IconsRes.drawable.ic_near_me_outlined), mirrored = true)
+    CanvasTool.LASSO -> CanvasToolSpec(Res.string.canvas_tool_lasso, vectorResource(IconsRes.drawable.ic_highlight_alt_outlined))
+    CanvasTool.PEN -> CanvasToolSpec(Res.string.canvas_tool_pen, vectorResource(IconsRes.drawable.ic_edit_outlined))
+    CanvasTool.HIGHLIGHTER -> CanvasToolSpec(Res.string.canvas_tool_highlighter, vectorResource(IconsRes.drawable.ic_border_color_outlined))
+    CanvasTool.ERASER -> CanvasToolSpec(Res.string.canvas_tool_eraser, vectorResource(IconsRes.drawable.ic_cleaning_services_outlined))
+    CanvasTool.SHAPES -> CanvasToolSpec(Res.string.canvas_tool_shapes, vectorResource(IconsRes.drawable.ic_category_outlined))
+    CanvasTool.LINE -> CanvasToolSpec(Res.string.canvas_tool_line, vectorResource(IconsRes.drawable.ic_north_east_outlined))
+    CanvasTool.TEXT -> CanvasToolSpec(Res.string.canvas_tool_text, vectorResource(IconsRes.drawable.ic_title_outlined))
+    CanvasTool.STICKY -> CanvasToolSpec(Res.string.canvas_tool_sticky, vectorResource(IconsRes.drawable.ic_sticky_note2_outlined))
+    CanvasTool.IMAGE -> CanvasToolSpec(Res.string.canvas_tool_image, vectorResource(IconsRes.drawable.ic_image_outlined))
 }
 
 /**

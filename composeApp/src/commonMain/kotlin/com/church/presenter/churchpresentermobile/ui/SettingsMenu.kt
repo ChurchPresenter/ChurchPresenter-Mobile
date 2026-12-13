@@ -16,8 +16,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -255,7 +256,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
             )
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(18.dp),
@@ -285,7 +286,7 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
             )
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.muted,
             modifier = Modifier.size(16.dp),

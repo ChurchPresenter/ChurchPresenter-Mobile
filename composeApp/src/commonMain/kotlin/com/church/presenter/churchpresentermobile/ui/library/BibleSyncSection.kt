@@ -9,9 +9,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DeleteOutline
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outline
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -156,7 +157,7 @@ internal fun BibleSyncSection(
                         modifier = Modifier.testTag(LibraryTags.bibleRemove(bible.id)),
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.DeleteOutline,
+                            imageVector = vectorResource(IconsRes.drawable.ic_delete_outline),
                             contentDescription = stringResource(Res.string.bible_sync_remove),
                             tint = colors.muted,
                         )
@@ -248,7 +249,7 @@ internal fun BibleSyncSection(
                             )
                             if (choice.isInstalled) {
                                 Icon(
-                                    imageVector = Icons.Filled.CheckCircle,
+                                    imageVector = vectorResource(IconsRes.drawable.ic_check_circle),
                                     contentDescription = stringResource(Res.string.bible_sync_installed),
                                     tint = colors.accent,
                                 )

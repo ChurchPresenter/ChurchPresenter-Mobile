@@ -15,9 +15,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.Close
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,7 +64,7 @@ internal fun SheetTitle(title: String, onClose: () -> Unit, modifier: Modifier =
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Outlined.Close,
+                vectorResource(IconsRes.drawable.ic_close_outlined),
                 contentDescription = stringResource(Res.string.calendar_close),
                 tint = colors.secondary,
                 modifier = Modifier.size(16.dp),
@@ -202,7 +203,7 @@ internal fun CheckCard(
         ) {
             if (checked) {
                 Icon(
-                    Icons.Filled.Check,
+                    vectorResource(IconsRes.drawable.ic_check),
                     contentDescription = null,
                     tint = colors.onAccent,
                     modifier = Modifier.size(14.dp),

@@ -8,10 +8,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.CastConnected
-import androidx.compose.material.icons.filled.ErrorOutline
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import com.church.presenter.churchpresentermobile.icons.ic_cast_connected
+import com.church.presenter.churchpresentermobile.icons.ic_error_outline
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
@@ -161,7 +162,7 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
         if (canOpenMirroringSettings) {
             TextButton(onClick = { openMirroringSettings() }) {
                 Icon(
-                    imageVector = Icons.Filled.Cast,
+                    imageVector = vectorResource(IconsRes.drawable.ic_cast),
                     contentDescription = null,
                     tint = colors.accent,
                     modifier = Modifier.size(18.dp),
@@ -245,9 +246,9 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
     ) {
         Icon(
             imageVector = when (status.state) {
-                SinkState.ATTACHED -> Icons.Filled.CastConnected
-                SinkState.ERROR -> Icons.Filled.ErrorOutline
-                else -> Icons.Filled.Cast
+                SinkState.ATTACHED -> vectorResource(IconsRes.drawable.ic_cast_connected)
+                SinkState.ERROR -> vectorResource(IconsRes.drawable.ic_error_outline)
+                else -> vectorResource(IconsRes.drawable.ic_cast)
             },
             contentDescription = null,
             tint = tint,

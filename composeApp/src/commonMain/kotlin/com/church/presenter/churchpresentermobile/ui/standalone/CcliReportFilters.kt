@@ -12,11 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.TableChart
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_table_chart_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -225,7 +226,7 @@ private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit,
                 fontWeight = FontWeight.SemiBold,
             )
             Icon(
-                imageVector = Icons.Filled.ArrowDropDown,
+                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
                 contentDescription = null,
                 tint = if (selected) colors.onAccent else colors.muted,
                 modifier = Modifier.size(18.dp),
@@ -338,7 +339,7 @@ private fun ContentFilterMenu(
                 fontWeight = FontWeight.Medium,
             )
             Icon(
-                imageVector = Icons.Filled.ArrowDropDown,
+                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(18.dp),
@@ -377,13 +378,13 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
         val buttons: @Composable (Modifier) -> Unit = { each ->
             OutlineActionButton(
                 label = stringResource(Res.string.report_export_csv),
-                icon = Icons.Outlined.Description,
+                icon = vectorResource(IconsRes.drawable.ic_description_outlined),
                 onClick = onExportCsv,
                 modifier = each.testTag(ReportTags.EXPORT_CSV),
             )
             OutlineActionButton(
                 label = stringResource(Res.string.report_export_xls),
-                icon = Icons.Outlined.TableChart,
+                icon = vectorResource(IconsRes.drawable.ic_table_chart_outlined),
                 onClick = onExportXls,
                 modifier = each.testTag(ReportTags.EXPORT_XLS),
             )
@@ -418,7 +419,7 @@ private fun ClearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Outlined.Delete, contentDescription = null, tint = colors.danger, modifier = Modifier.size(18.dp))
+        Icon(vectorResource(IconsRes.drawable.ic_delete_outlined), contentDescription = null, tint = colors.danger, modifier = Modifier.size(18.dp))
         Text(
             text = stringResource(Res.string.report_clear),
             color = colors.danger,

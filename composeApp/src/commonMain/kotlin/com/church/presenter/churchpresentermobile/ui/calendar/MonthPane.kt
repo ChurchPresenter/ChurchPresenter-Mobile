@@ -15,9 +15,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -75,7 +76,7 @@ internal fun MonthGrid(
     Column(modifier = modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             NavButton(
-                Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
                 stringResource(Res.string.calendar_prev_month),
                 onPrevious,
                 Modifier.testTag(CalendarTags.MONTH_PREVIOUS),
@@ -89,7 +90,7 @@ internal fun MonthGrid(
                 textAlign = TextAlign.Center,
             )
             NavButton(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
                 stringResource(Res.string.calendar_next_month),
                 onNext,
                 Modifier.testTag(CalendarTags.MONTH_NEXT),

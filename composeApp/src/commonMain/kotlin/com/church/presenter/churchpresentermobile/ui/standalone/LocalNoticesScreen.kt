@@ -13,10 +13,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.Wifi
-import androidx.compose.material.icons.outlined.Delete
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_campaign
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_wifi
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -153,13 +154,13 @@ private fun QuickText(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             OutlineActionButton(
                 label = stringResource(Res.string.quick_text_present),
-                icon = Icons.Filled.Wifi,
+                icon = vectorResource(IconsRes.drawable.ic_wifi),
                 onClick = { onPresent(text) },
                 modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_PRESENT).weight(1f),
             )
             OutlineActionButton(
                 label = stringResource(Res.string.quick_text_save),
-                icon = Icons.Filled.Campaign,
+                icon = vectorResource(IconsRes.drawable.ic_campaign),
                 onClick = { onSave(text) },
                 modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_SAVE).weight(1f),
             )
@@ -167,7 +168,7 @@ private fun QuickText(
         if (isLive) {
             OutlineActionButton(
                 label = stringResource(Res.string.action_clear_display),
-                icon = Icons.Outlined.Delete,
+                icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
                 onClick = onClear,
                 modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_CLEAR).fillMaxWidth(),
             )
@@ -201,7 +202,7 @@ private fun NoticeRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(
-                imageVector = Icons.Filled.Campaign,
+                imageVector = vectorResource(IconsRes.drawable.ic_campaign),
                 contentDescription = null,
                 tint = if (isLive) colors.accent else colors.muted,
                 modifier = Modifier.size(18.dp),
@@ -229,14 +230,14 @@ private fun NoticeRow(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             OutlineActionButton(
                 label = stringResource(Res.string.action_go_live),
-                icon = Icons.Filled.Wifi,
+                icon = vectorResource(IconsRes.drawable.ic_wifi),
                 onClick = onProject,
                 modifier = projectModifier.weight(1f),
             )
             if (isLive) {
                 OutlineActionButton(
                     label = stringResource(Res.string.action_clear_display),
-                    icon = Icons.Outlined.Delete,
+                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
                     onClick = onClear,
                     modifier = clearModifier.weight(1f),
                 )

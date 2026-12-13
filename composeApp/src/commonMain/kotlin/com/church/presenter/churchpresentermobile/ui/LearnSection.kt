@@ -9,7 +9,11 @@ import churchpresentermobile.composeapp.generated.resources.learn_load_more
 import churchpresentermobile.composeapp.generated.resources.learn_blog_all
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.material.icons.outlined.ExpandMore
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_refresh_outlined
+import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -20,9 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
@@ -173,7 +174,7 @@ internal fun LearnContent(
             PlainButton(
                 label = stringResource(Res.string.learn_all_videos),
                 onClick = { onOpen(ApiConstants.YOUTUBE_CHANNEL_URL) },
-                leading = Icons.AutoMirrored.Outlined.OpenInNew,
+                leading = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
                 modifier = Modifier.testTag(UiTags.LEARN_ALL_VIDEOS),
             )
         } else {
@@ -181,7 +182,7 @@ internal fun LearnContent(
             PlainButton(
                 label = stringResource(Res.string.learn_all_posts),
                 onClick = { onOpen(blogUrl) },
-                leading = Icons.AutoMirrored.Outlined.OpenInNew,
+                leading = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
                 modifier = Modifier.testTag(UiTags.LEARN_ALL_POSTS),
             )
         }
@@ -205,7 +206,7 @@ private fun LoadFailed(onRetry: () -> Unit) {
         PlainButton(
             label = stringResource(Res.string.learn_retry),
             onClick = onRetry,
-            leading = Icons.Outlined.Refresh,
+            leading = vectorResource(IconsRes.drawable.ic_refresh_outlined),
             modifier = Modifier.testTag(UiTags.LEARN_RETRY),
         )
     }
@@ -290,7 +291,7 @@ private fun BlogList(
             PlainButton(
                 label = stringResource(Res.string.learn_load_more),
                 onClick = onLoadMore,
-                leading = Icons.Outlined.ExpandMore,
+                leading = vectorResource(IconsRes.drawable.ic_expand_more_outlined),
                 modifier = Modifier.align(Alignment.CenterHorizontally).testTag(UiTags.LEARN_LOAD_MORE),
             )
         }
