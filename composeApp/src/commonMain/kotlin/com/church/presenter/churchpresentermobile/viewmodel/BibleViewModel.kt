@@ -13,6 +13,7 @@ import com.church.presenter.churchpresentermobile.model.DemoData
 import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.model.slideOfVerse
+import com.church.presenter.churchpresentermobile.model.verseHalfAt
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.WsSender
@@ -32,6 +33,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -145,6 +147,29 @@ class BibleViewModel(
     /** 0-based index of the verse currently being projected on screen, or null. */
     private val _projectedVerseIndex = MutableStateFlow<Int?>(null)
     val projectedVerseIndex = _projectedVerseIndex.asStateFlow()
+
+    /**
+     * Whether a long verse is two slides here — only where this device is the screen.
+     * The desktop shows a verse whole, so in remote mode the list draws no split.
+     */
+    val splitsLongVerses: StateFlow<Boolean> = mode
+        .map { it == AppMode.STANDALONE && presenter != null }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, mode.value == AppMode.STANDALONE && presenter != null)
+
+    /**
+     * Which half of its verse is on this device's screen — 0 or 1 — read off the
+     * engine, so stepping with the live bar moves the highlight too. Null when the
+     * screen is not showing a verse.
+     */
+    val projectedHalf: StateFlow<Int?> = (
+        presenter?.let { engine -> combine(engine.deck, engine.index) { deck, i -> deck.verseHalfAt(i) } }
+            ?: flowOf(null)
+        ).stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** The half the operator last tapped, as (verse index, half), so Go Live shows that half. */
+    private var chosenHalf: Pair<Int, Int>? = null
+
+    private fun halfFor(index: Int): Int = chosenHalf?.takeIf { it.first == index }?.second ?: 0
 
     private val _scheduleAdded = MutableStateFlow(false)
     val scheduleAdded = _scheduleAdded.asStateFlow()
@@ -390,6 +415,7 @@ class BibleViewModel(
         _isMultiSelectMode.value = false
         _selectedVerseIndices.value = emptySet()
         _projectedVerseIndex.value = null
+        chosenHalf = null
         _scheduleAdded.value = false
         Analytics.logEvent(AnalyticsEvent.BIBLE_CHAPTER_SELECTED)
 
@@ -513,7 +539,7 @@ class BibleViewModel(
         // The local audience screen, if this device is the presenter. Opening the chapter only
         // loaded it; this is the press that puts the verse in front of anyone.
         val firstSelected = _selectedVerseIndices.value.minOrNull() ?: 0
-        presenter?.showSlide(loadedDeck?.slideOfVerse(firstVerse.number) ?: firstSelected)
+        presenter?.showSlide(loadedDeck?.slideOfVerse(firstVerse.number, halfFor(firstSelected)) ?: firstSelected)
         if (isDemoMode) {
             Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success")
             _isProjecting.value        = true
@@ -572,7 +598,7 @@ class BibleViewModel(
         }
         presenter.setDeck(deck)
         val number = _verses.value.getOrNull(firstSelected)?.number
-        presenter.showSlide(number?.let(deck::slideOfVerse) ?: firstSelected)
+        presenter.showSlide(number?.let { deck.slideOfVerse(it, halfFor(firstSelected)) } ?: firstSelected)
         _isProjecting.value        = true
         _projectedVerseIndex.value = firstSelected
         _toastEvent.value          = ToastEvent.BibleLive
@@ -644,6 +670,28 @@ class BibleViewModel(
         if (_isProjecting.value) projectVerseAtIndex(index)
     }
 
+    /**
+     * The operator tapped [half] (0 or 1) of the long verse at [index].
+     *
+     * The verse is selected as a whole, as any verse is; the half only decides
+     * which of its two slides goes up. Tapping the other half of a verse that is
+     * already selected moves to that half rather than deselecting it — only a tap
+     * on the half already chosen toggles the verse off, as a tap on a whole verse does.
+     */
+    fun selectVerseHalf(index: Int, half: Int) {
+        val current = when {
+            _isProjecting.value && _projectedVerseIndex.value == index -> projectedHalf.value ?: halfFor(index)
+            else -> halfFor(index)
+        }
+        val switching = index in _selectedVerseIndices.value && half != current
+        chosenHalf = index to half
+        if (!switching) {
+            toggleVerseSelection(index)
+        } else if (_isProjecting.value) {
+            projectVerseAtIndex(index)
+        }
+    }
+
     fun toggleMultiSelectMode() {
         val newValue = !_isMultiSelectMode.value
         _isMultiSelectMode.value = newValue
@@ -676,7 +724,7 @@ class BibleViewModel(
         // The audience screen this device drives, moved before the desktop is told anything:
         // in standalone there is no desktop, and without this the deck sits on whichever verse
         // loadChapter left it at while the operator taps their way down the chapter.
-        presenter?.showSlide(loadedDeck?.slideOfVerse(verse.number) ?: index)
+        presenter?.showSlide(loadedDeck?.slideOfVerse(verse.number, halfFor(index)) ?: index)
         if (isDemoMode) {
             Logger.d(TAG, "projectVerseAtIndex — DEMO MODE, skipping API call")
             return

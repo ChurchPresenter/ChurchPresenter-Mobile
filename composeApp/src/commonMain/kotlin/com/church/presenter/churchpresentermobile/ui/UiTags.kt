@@ -81,6 +81,9 @@ internal object UiTags {
     /** One verse row, by its position in the chapter. */
     fun bibleVerse(index: Int) = "bible:verse:$index"
 
+    /** One half (0 or 1) of a long verse that is shown as two slides. */
+    fun bibleVerseHalf(index: Int, half: Int) = "bible:verse:$index:half:$half"
+
     // ── Web page ─────────────────────────────────────────────────────────
     const val WEB_URL = "web:url"
     const val WEB_GO_LIVE = "web:goLive"
