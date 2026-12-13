@@ -32,14 +32,16 @@ class LearnSectionTest {
         append(
             (1..25).joinToString(",") { n ->
                 val tags = if (n % 3 == 0) """["guide","mobile"]""" else """["guide"]"""
-                """{"slug":"p$n","title":"Post $n","pubDate":"2026-12-01","url":"https://site/blog/p$n/","tags":$tags}"""
+                """{"slug":"p$n","title":"Post $n","pubDate":"2026-12-01",""" +
+                    """"url":"https://site/blog/p$n/","tags":$tags}"""
             },
         )
         append("""],"categories":[{"key":"guide","label":"Guide"},{"key":"mobile","label":"Mobile"}]}""")
     }
 
     private val tutorialsJson =
-        """{"categories":[{"key":"start","title":"Start","videos":[{"key":"install","youtubeId":"abc","title":"Install"}]}]}"""
+        """{"categories":[{"key":"start","title":"Start",""" +
+            """"videos":[{"key":"install","youtubeId":"abc","title":"Install"}]}]}"""
 
     private fun site() = LearnService(
         HttpClient(MockEngine { request ->
