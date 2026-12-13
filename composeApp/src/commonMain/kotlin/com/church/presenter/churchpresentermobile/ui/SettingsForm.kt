@@ -158,6 +158,7 @@ internal fun SettingsPage(
                     onTelemetry = onTelemetry,
                     onOpenServer = onOpenServer,
                 )
+                SettingsSection.LEARN -> LearnSection()
                 SettingsSection.ABOUT -> AboutSection(status = status, onContact = onContact)
             }
         }

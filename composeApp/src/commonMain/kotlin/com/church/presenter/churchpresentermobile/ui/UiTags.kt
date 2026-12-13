@@ -81,6 +81,9 @@ internal object UiTags {
     /** One verse row, by its position in the chapter. */
     fun bibleVerse(index: Int) = "bible:verse:$index"
 
+    /** One half (0 or 1) of a long verse that is shown as two slides. */
+    fun bibleVerseHalf(index: Int, half: Int) = "bible:verse:$index:half:$half"
+
     // ── Web page ─────────────────────────────────────────────────────────
     const val WEB_URL = "web:url"
     const val WEB_GO_LIVE = "web:goLive"
@@ -141,6 +144,7 @@ internal object UiTags {
     // ── The contact form ─────────────────────────────────────────────────
     const val CONTACT_NAME = "contact:name"
     const val CONTACT_EMAIL = "contact:email"
+    const val CONTACT_EMAIL_ERROR = "contact:email-error"
     const val CONTACT_MESSAGE = "contact:message"
     const val CONTACT_SEND = "contact:send"
     const val CONTACT_OPEN_BROWSER = "contact:openBrowser"
@@ -466,4 +470,19 @@ internal object UiTags {
 
     /** One segment of the URL / Upload source control. */
     fun mediaSource(index: Int) = "media:source:$index"
+
+    // ── Settings → Tutorials & blog ──────────────────────────────────────
+    const val SETTINGS_LEARN_SECTION = "settings:learn"
+    const val LEARN_TAB_TUTORIALS = "learn:tab:tutorials"
+    const val LEARN_TAB_BLOG = "learn:tab:blog"
+    const val LEARN_ALL_VIDEOS = "learn:all-videos"
+    const val LEARN_ALL_POSTS = "learn:all-posts"
+    const val LEARN_FAILED = "learn:failed"
+    const val LEARN_RETRY = "learn:retry"
+    fun learnVideo(key: String) = "learn:video:$key"
+    fun learnPost(slug: String) = "learn:post:$slug"
+    const val LEARN_LOAD_MORE = "learn:load-more"
+    const val LEARN_NOTE = "learn:note"
+    /** A blog category chip; null is All. */
+    fun learnCategory(key: String?) = "learn:category:${key ?: "all"}"
 }

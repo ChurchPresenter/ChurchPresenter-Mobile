@@ -1,0 +1,385 @@
+package com.church.presenter.churchpresentermobile.ui
+
+import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.model.blogPage
+import com.church.presenter.churchpresentermobile.model.BlogIndex
+import com.church.presenter.churchpresentermobile.model.BlogCategory
+import com.church.presenter.churchpresentermobile.model.BLOG_PAGE_SIZE
+import churchpresentermobile.composeapp.generated.resources.learn_load_more
+import churchpresentermobile.composeapp.generated.resources.learn_blog_all
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import churchpresentermobile.composeapp.generated.resources.Res
+import churchpresentermobile.composeapp.generated.resources.learn_all_posts
+import churchpresentermobile.composeapp.generated.resources.learn_all_videos
+import churchpresentermobile.composeapp.generated.resources.learn_load_failed
+import churchpresentermobile.composeapp.generated.resources.learn_note
+import churchpresentermobile.composeapp.generated.resources.learn_retry
+import churchpresentermobile.composeapp.generated.resources.learn_site_language
+import churchpresentermobile.composeapp.generated.resources.learn_tab_blog
+import churchpresentermobile.composeapp.generated.resources.learn_tab_tutorials
+import androidx.compose.runtime.staticCompositionLocalOf
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.compose.LocalPlatformContext
+import coil3.compose.AsyncImage
+import com.church.presenter.churchpresentermobile.model.BlogPost
+import com.church.presenter.churchpresentermobile.model.TutorialCategory
+import com.church.presenter.churchpresentermobile.model.TutorialVideo
+import com.church.presenter.churchpresentermobile.model.blogPageUrl
+import com.church.presenter.churchpresentermobile.model.dayLabel
+import com.church.presenter.churchpresentermobile.model.siteLanguage
+import com.church.presenter.churchpresentermobile.network.ApiConstants
+import com.church.presenter.churchpresentermobile.network.LearnService
+import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.LearnViewModel
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Settings → Tutorials & blog: the website's tutorial videos and blog posts, in
+ * the language the app is showing, English where the site does not have it.
+ *
+ * Tapping a video opens it on YouTube, a post opens its page. When the lists
+ * cannot be read — offline, or the site is down — the links to the channel and
+ * the blog still work, so the page is never a dead end.
+ *
+ * @param service Where the lists come from; a test passes one answered without a network.
+ * @param onOpen Opens a link; a test records it instead of leaving the app.
+ */
+@Composable
+internal fun LearnSection(
+    service: () -> LearnService = { LearnService() },
+    onOpen: (String) -> Unit = ::openUrl,
+) {
+    // The language the app's own words are in, not the device's: on iOS the two can differ,
+    // and the lists should read like the page around them.
+    val language = siteLanguage(stringResource(Res.string.learn_site_language))
+    val vm: LearnViewModel = viewModel(key = "learn_$language") { LearnViewModel(language, service()) }
+    val tutorials by vm.tutorials.collectAsState()
+    val blog by vm.blog.collectAsState()
+    val isLoading by vm.isLoading.collectAsState()
+    val failed by vm.failed.collectAsState()
+    var showsBlog by rememberSaveable { mutableStateOf(false) }
+    var blogCategory by rememberSaveable { mutableStateOf<String?>(null) }
+    var blogShown by rememberSaveable { mutableIntStateOf(BLOG_PAGE_SIZE) }
+
+    LearnContent(
+        showsBlog = showsBlog,
+        tutorials = tutorials,
+        blog = blog,
+        blogCategory = blogCategory,
+        blogShown = blogShown,
+        isLoading = isLoading,
+        failed = failed,
+        onShowBlog = { showsBlog = it },
+        onBlogCategory = { blogCategory = it; blogShown = BLOG_PAGE_SIZE },
+        onLoadMore = { blogShown += BLOG_PAGE_SIZE },
+        onRetry = vm::load,
+        onOpen = onOpen,
+        blogUrl = blogPageUrl(language, ApiConstants.WEBSITE_URL),
+    )
+}
+
+/** The page from plain values — `internal` so a test can frame each state without a network. */
+@Composable
+internal fun LearnContent(
+    /** The blog half rather than the tutorials. */
+    showsBlog: Boolean,
+    tutorials: List<TutorialCategory>,
+    blog: BlogIndex,
+    /** The tag the blog is filtered to, or null for every post. */
+    blogCategory: String?,
+    /** How many of the matching posts are listed; Load more adds a page. */
+    blogShown: Int,
+    isLoading: Boolean,
+    failed: Boolean,
+    onShowBlog: (Boolean) -> Unit,
+    onBlogCategory: (String?) -> Unit,
+    onLoadMore: () -> Unit,
+    onRetry: () -> Unit,
+    onOpen: (String) -> Unit,
+    blogUrl: String,
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag(UiTags.SETTINGS_LEARN_SECTION),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        // The site covers the desktop app as much as this one, and a volunteer looking for
+        // help with the phone should know a video about the computer is not a wrong turn.
+        Text(
+            text = stringResource(Res.string.learn_note),
+            color = LocalAppColors.current.muted,
+            fontSize = 13.sp,
+            modifier = Modifier.testTag(UiTags.LEARN_NOTE),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = !showsBlog,
+                onClick = { onShowBlog(false) },
+                label = { Text(stringResource(Res.string.learn_tab_tutorials)) },
+                modifier = Modifier.testTag(UiTags.LEARN_TAB_TUTORIALS),
+            )
+            FilterChip(
+                selected = showsBlog,
+                onClick = { onShowBlog(true) },
+                label = { Text(stringResource(Res.string.learn_tab_blog)) },
+                modifier = Modifier.testTag(UiTags.LEARN_TAB_BLOG),
+            )
+        }
+        val shownEmpty = if (showsBlog) blog.posts.isEmpty() else tutorials.isEmpty()
+        if (isLoading && shownEmpty) {
+            CircularProgressIndicator(
+                color = LocalAppColors.current.accent,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
+        }
+        if (failed && !isLoading) LoadFailed(onRetry)
+        if (!showsBlog) {
+            tutorials.forEach { category -> TutorialGroup(category, onOpen) }
+            PlainButton(
+                label = stringResource(Res.string.learn_all_videos),
+                onClick = { onOpen(ApiConstants.YOUTUBE_CHANNEL_URL) },
+                leading = Icons.AutoMirrored.Outlined.OpenInNew,
+                modifier = Modifier.testTag(UiTags.LEARN_ALL_VIDEOS),
+            )
+        } else {
+            BlogList(blog, blogCategory, blogShown, onBlogCategory, onLoadMore, onOpen)
+            PlainButton(
+                label = stringResource(Res.string.learn_all_posts),
+                onClick = { onOpen(blogUrl) },
+                leading = Icons.AutoMirrored.Outlined.OpenInNew,
+                modifier = Modifier.testTag(UiTags.LEARN_ALL_POSTS),
+            )
+        }
+    }
+}
+
+@Composable
+private fun LoadFailed(onRetry: () -> Unit) {
+    val colors = LocalAppColors.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.testTag(UiTags.LEARN_FAILED),
+    ) {
+        Text(
+            text = stringResource(Res.string.learn_load_failed),
+            color = colors.muted,
+            fontSize = 13.sp,
+            modifier = Modifier.weight(1f),
+        )
+        PlainButton(
+            label = stringResource(Res.string.learn_retry),
+            onClick = onRetry,
+            leading = Icons.Outlined.Refresh,
+            modifier = Modifier.testTag(UiTags.LEARN_RETRY),
+        )
+    }
+}
+
+@Composable
+private fun TutorialGroup(category: TutorialCategory, onOpen: (String) -> Unit) {
+    Column {
+        GroupLabel(category.title)
+        LookCard {
+            category.videos.forEachIndexed { i, video ->
+                if (i > 0) LookDivider()
+                VideoRow(video, onOpen)
+            }
+        }
+    }
+}
+
+@Composable
+private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
+    val colors = LocalAppColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(UiTags.learnVideo(video.key))
+            .clickable { onOpen(video.watchUrl) }
+            .padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        AsyncImage(
+            model = video.thumbnailUrl,
+            imageLoader = learnImageLoader(),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
+        )
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                text = video.title,
+                color = colors.text,
+                fontSize = 14.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (video.description.isNotBlank()) {
+                Text(
+                    text = video.description,
+                    color = colors.muted,
+                    fontSize = 12.5.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/** The blog's category filter, its posts a page at a time, and Load more while any remain. */
+@Composable
+private fun BlogList(
+    blog: BlogIndex,
+    category: String?,
+    shown: Int,
+    onCategory: (String?) -> Unit,
+    onLoadMore: () -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    if (blog.posts.isEmpty()) return
+    val labels = remember(blog.categories) { blog.categories.associate { it.key to it.label } }
+    val (page, hasMore) = blogPage(blog.posts, category, shown)
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        if (blog.categories.isNotEmpty()) CategoryChips(blog.categories, category, onCategory)
+        LookCard {
+            page.forEachIndexed { i, post ->
+                if (i > 0) LookDivider()
+                PostRow(post, post.tags.mapNotNull(labels::get), onOpen)
+            }
+        }
+        if (hasMore) {
+            PlainButton(
+                label = stringResource(Res.string.learn_load_more),
+                onClick = onLoadMore,
+                leading = Icons.Outlined.ExpandMore,
+                modifier = Modifier.align(Alignment.CenterHorizontally).testTag(UiTags.LEARN_LOAD_MORE),
+            )
+        }
+    }
+}
+
+@Composable
+private fun CategoryChips(categories: List<BlogCategory>, selected: String?, onSelect: (String?) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(
+            selected = selected == null,
+            onClick = { onSelect(null) },
+            label = { Text(stringResource(Res.string.learn_blog_all)) },
+            modifier = Modifier.testTag(UiTags.learnCategory(null)),
+        )
+        categories.forEach { category ->
+            FilterChip(
+                selected = selected == category.key,
+                onClick = { onSelect(category.key) },
+                label = { Text(category.label) },
+                modifier = Modifier.testTag(UiTags.learnCategory(category.key)),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -> Unit) {
+    val colors = LocalAppColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(UiTags.learnPost(post.slug))
+            .clickable { onOpen(post.url) }
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        post.image?.let { image ->
+            AsyncImage(
+                model = image,
+                imageLoader = learnImageLoader(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = (listOf(post.dayLabel()) + categories).joinToString(" · "),
+                color = colors.muted,
+                fontSize = 12.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = post.title,
+                color = colors.text,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (post.description.isNotBlank()) {
+                Text(
+                    text = post.description,
+                    color = colors.muted,
+                    fontSize = 13.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/** Blog pictures and YouTube's medium thumbnails are both 16:9. */
+private const val THUMBNAIL_ASPECT = 16f / 9f
+
+/**
+ * The loader the page's pictures come through: Coil's shared one, unless a test supplies
+ * one that never touches the network — the thumbnails are on YouTube and the website, and
+ * a screenshot must not depend on either answering.
+ */
+internal val LocalLearnImageLoader = staticCompositionLocalOf<ImageLoader?> { null }
+
+@Composable
+private fun learnImageLoader(): ImageLoader =
+    LocalLearnImageLoader.current ?: SingletonImageLoader.get(LocalPlatformContext.current)

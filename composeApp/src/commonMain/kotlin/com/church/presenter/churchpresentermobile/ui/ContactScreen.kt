@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.lifecycle.viewmodel.compose.viewModel
 import churchpresentermobile.composeapp.generated.resources.Res
+import churchpresentermobile.composeapp.generated.resources.contact_email_invalid
 import churchpresentermobile.composeapp.generated.resources.contact_email_label
 import churchpresentermobile.composeapp.generated.resources.contact_error
 import churchpresentermobile.composeapp.generated.resources.contact_message_label
@@ -52,6 +54,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ContactType
 import com.church.presenter.churchpresentermobile.viewmodel.ContactViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.SendStatus
+import com.church.presenter.churchpresentermobile.viewmodel.isAcceptableContactEmail
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -85,6 +88,7 @@ fun ContactScreen(
     val email by vm.email.collectAsState()
     val message by vm.message.collectAsState()
     val status by vm.status.collectAsState()
+    val showEmailError by vm.showEmailError.collectAsState()
 
     // Captured in composable scope so the ViewModel can report without resource lookups.
     val errorText = stringResource(Res.string.contact_error)
@@ -123,13 +127,11 @@ fun ContactScreen(
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_NAME),
         )
-        OutlinedTextField(
-            value = email.layoutSafe(),
-            onValueChange = { vm.setEmail(it.layoutSafe()) },
-            label = { Text(stringResource(Res.string.contact_email_label)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
-            modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_EMAIL),
+        EmailField(
+            email = email,
+            showError = showEmailError && !isAcceptableContactEmail(email),
+            onChange = vm::setEmail,
+            onLeft = vm::onEmailFieldLeft,
         )
         OutlinedTextField(
             value = message.layoutSafe(),
@@ -173,6 +175,37 @@ fun ContactScreen(
             else -> Unit
         }
     }
+}
+
+/**
+ * The optional reply address, which says so when what was typed is not one.
+ *
+ * @param showError Whether to mark the field invalid — only once the user has
+ *   left it or pressed Send, never mid-word.
+ * @param onLeft Called when the field loses focus.
+ */
+@Composable
+private fun EmailField(email: String, showError: Boolean, onChange: (String) -> Unit, onLeft: () -> Unit) {
+    OutlinedTextField(
+        value = email.layoutSafe(),
+        onValueChange = { onChange(it.layoutSafe()) },
+        label = { Text(stringResource(Res.string.contact_email_label)) },
+        singleLine = true,
+        isError = showError,
+        supportingText = if (showError) {
+            {
+                Text(
+                    text = stringResource(Res.string.contact_email_invalid),
+                    modifier = Modifier.testTag(UiTags.CONTACT_EMAIL_ERROR),
+                )
+            }
+        } else null,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(UiTags.CONTACT_EMAIL)
+            .onFocusChanged { if (!it.isFocused) onLeft() },
+    )
 }
 
 /** The four kinds the server accepts, paired with their localized labels. */

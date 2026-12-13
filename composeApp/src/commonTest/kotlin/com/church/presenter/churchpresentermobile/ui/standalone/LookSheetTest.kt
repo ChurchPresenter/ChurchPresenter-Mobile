@@ -62,6 +62,7 @@ class LookSheetTest {
         onApplyTheme: (NamedTheme) -> Unit = {},
         onSaveTheme: (String) -> Unit = {},
         onDeleteTheme: (String) -> Unit = {},
+        onEditTheme: (NamedTheme) -> Unit = {},
         state: LookState = LookState(initial, initialTextSize, initialShowChords),
     ): LookState {
         showScreen {
@@ -76,6 +77,7 @@ class LookSheetTest {
                     onPreset = onApplyTheme,
                     onSaved = onApplyTheme,
                     onDeleteSaved = onDeleteTheme,
+                    onEditSaved = onEditTheme,
                 )
                 LookSheetContent(
                     theme = theme,
@@ -154,11 +156,29 @@ class LookSheetTest {
     @Test
     fun aSavedLookCanBeAdopted() = runComposeUiTest {
         var applied: String? = null
-        showLook(savedThemes = listOf(preset("Mine")), onApplyTheme = { applied = it.name })
+        // A different look from the one on screen: tapping the one already on screen edits it.
+        val mine = preset("Mine", SlideTheme(font = SlideFont.SANS))
+        showLook(savedThemes = listOf(mine), onApplyTheme = { applied = it.name })
 
         click(LookTags.savedTheme("Mine"))
 
         assertEquals("Mine", applied)
+    }
+
+    @Test
+    fun tappingTheSavedLookOnScreenOpensItForEditing() = runComposeUiTest {
+        var applied: String? = null
+        var edited: String? = null
+        showLook(
+            savedThemes = listOf(preset("Mine")),
+            onApplyTheme = { applied = it.name },
+            onEditTheme = { edited = it.name },
+        )
+
+        click(LookTags.savedTheme("Mine"))
+
+        assertEquals("Mine", edited)
+        assertEquals(null, applied)
     }
 
     @Test
@@ -181,36 +201,14 @@ class LookSheetTest {
     }
 
     @Test
-    fun savingALookAsksForANameFirst() = runComposeUiTest {
-        showLook()
-
-        assertFalse(exists(LookTags.THEME_NAME))
-        click(LookTags.THEME_SAVE)
-
-        assertTrue(exists(LookTags.THEME_NAME))
-    }
-
-    @Test
     fun aNamedLookIsSavedUnderThatName() = runComposeUiTest {
         var saved: String? = null
         showLook(onSaveTheme = { saved = it })
-        click(LookTags.THEME_SAVE)
 
         type(LookTags.THEME_NAME, "Evening")
         click(LookTags.THEME_SAVE_CONFIRM)
 
         assertEquals("Evening", saved)
-    }
-
-    @Test
-    fun savingALookClosesTheNameField() = runComposeUiTest {
-        showLook()
-        click(LookTags.THEME_SAVE)
-
-        type(LookTags.THEME_NAME, "Evening")
-        click(LookTags.THEME_SAVE_CONFIRM)
-
-        assertFalse(exists(LookTags.THEME_NAME))
     }
 
     // ── Colors ──────────────────────────────────────────────────────────

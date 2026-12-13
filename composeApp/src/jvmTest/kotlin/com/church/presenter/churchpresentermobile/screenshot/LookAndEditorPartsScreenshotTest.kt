@@ -47,6 +47,21 @@ class LookAndEditorPartsScreenshotTest {
         )
     }
 
+    /** A saved look in use: its name is already in the field, so Save updates it. */
+    @Test
+    fun lookSheetEditingSaved() = screenshot("look-sheet__editing-saved") {
+        LookSheetContent(
+            theme = SlideTheme(),
+            onThemeChange = {},
+            showChords = false,
+            onShowChordsChange = {},
+            textSize = SlideTextSize.MEDIUM,
+            onTextSizeChange = {},
+            onSaveTheme = {},
+            lookName = "Sunday",
+        )
+    }
+
     // ── Editor parts ─────────────────────────────────────────────────────
 
     @Test

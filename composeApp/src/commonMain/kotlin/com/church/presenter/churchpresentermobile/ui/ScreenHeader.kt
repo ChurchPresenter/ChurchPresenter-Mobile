@@ -126,11 +126,14 @@ fun ScreenHeader(
             }
         }
 
+        // Every header, not only those with a gear: the live chip is the only way back
+        // to a folded live bar, and the detail screens (a song, a Bible chapter) have
+        // no gear — on a phone in portrait, folding the bar there stranded it.
+        LocalHeaderAccessory.current?.let { accessory ->
+            Spacer(Modifier.width(12.dp))
+            accessory()
+        }
         if (onSettings != null) {
-            LocalHeaderAccessory.current?.let { accessory ->
-                Spacer(Modifier.width(12.dp))
-                accessory()
-            }
             Spacer(Modifier.width(12.dp))
             GearButton(onClick = onSettings, modifier = Modifier.testTag(UiTags.HEADER_SETTINGS))
         }

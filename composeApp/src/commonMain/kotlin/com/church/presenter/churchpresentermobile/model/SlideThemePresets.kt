@@ -2,9 +2,22 @@ package com.church.presenter.churchpresentermobile.model
 
 import kotlinx.serialization.Serializable
 
-/** A look with a name on it — a built-in preset, or one a church saved. */
+/**
+ * A look with a name on it — a built-in preset, or one a church saved.
+ *
+ * A saved look also keeps what was behind the words: [backdrop], and for a photo or a
+ * video [backdropMedia] — the photo's id or the video's file name, not its address, since
+ * the address carries the phone's IP and port and those change from one network to the
+ * next. Null in both for presets and for looks saved before this was kept, which leave
+ * the backdrop as it is.
+ */
 @Serializable
-data class NamedTheme(val name: String, val theme: SlideTheme)
+data class NamedTheme(
+    val name: String,
+    val theme: SlideTheme,
+    val backdrop: SlideBackdrop? = null,
+    val backdropMedia: String? = null,
+)
 
 /**
  * Looks to start from.

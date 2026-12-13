@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import churchpresentermobile.composeapp.generated.resources.Res
 import churchpresentermobile.composeapp.generated.resources.standalone_advanced
+import churchpresentermobile.composeapp.generated.resources.standalone_theme_default_name
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_black
 import churchpresentermobile.composeapp.generated.resources.standalone_backdrop_camera
@@ -102,6 +103,8 @@ fun DisplaySettingsPage(
     val showChords by viewModel.showChords.collectAsState()
     val textSize by viewModel.textSize.collectAsState()
     val savedThemes by viewModel.savedThemes.collectAsState()
+    val lookName by viewModel.lookName.collectAsState()
+    val defaultLookName = stringResource(Res.string.standalone_theme_default_name)
     var showLook by remember { mutableStateOf(false) }
 
     if (showLook) {
@@ -112,7 +115,11 @@ fun DisplaySettingsPage(
             onShowChordsChange = viewModel::setShowChords,
             textSize = textSize,
             onTextSizeChange = viewModel::setTextSize,
-            onSaveTheme = viewModel::saveCurrentTheme,
+            onSaveTheme = { name ->
+                val taken = savedThemes.map { it.name }
+                viewModel.saveCurrentTheme(name.ifBlank { untakenLookName(defaultLookName, taken) })
+            },
+            lookName = lookName,
             onDismiss = { showLook = false },
             backdropControls = {
                 BackdropControls(
@@ -144,6 +151,11 @@ fun DisplaySettingsPage(
             onPreset = viewModel::applyPreset,
             onSaved = viewModel::applyTheme,
             onDeleteSaved = viewModel::deleteSavedTheme,
+            backdropFor = viewModel::thumbnailBackdrop,
+            onEditSaved = { saved ->
+                viewModel.applyTheme(saved)
+                showLook = true
+            },
         )
     }
 }

@@ -38,3 +38,18 @@ private fun nearestMiddle(text: String, cuts: List<Int>): Int? =
 /** The first slide of verse [number] in a chapter's deck, or null when the deck does not hold it. */
 internal fun SlideDeck.slideOfVerse(number: Int): Int? =
     slides.indexOfFirst { it.verseCredit?.verse == number }.takeIf { it >= 0 }
+
+/**
+ * The slide showing half [part] of verse [number]: 0 is the first, 1 the second of
+ * a long verse. A part the verse does not have falls back to its first slide.
+ */
+internal fun SlideDeck.slideOfVerse(number: Int, part: Int): Int? {
+    val first = slideOfVerse(number) ?: return null
+    return (first + part).takeIf { slides.getOrNull(it)?.verseCredit?.verse == number } ?: first
+}
+
+/** Which half of its verse the slide at [index] is — 0 or 1 — or null when it is not a verse. */
+internal fun SlideDeck.verseHalfAt(index: Int): Int? {
+    val number = slides.getOrNull(index)?.verseCredit?.verse ?: return null
+    return slideOfVerse(number)?.let { index - it }
+}

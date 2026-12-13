@@ -151,6 +151,115 @@ class BibleViewModelStandaloneTest {
         }
     }
 
+    // ── Choosing a half of a long verse ──────────────────────────────────────
+
+    /** Genesis 1 with verse 1 long enough to take two slides, on a live engine. */
+    private suspend fun kotlinx.coroutines.test.TestScope.splitChapter(): Pair<BibleViewModel, StandaloneEngine> {
+        val bibles = LocalBibleRepository(InMemoryFileStorage()) { 1_700_000_000_000 }
+        bibles.install(
+            "en_KJV.spb",
+            module("King James Version").replace("In the beginning", "In the beginning, ".repeat(15)),
+        )
+        val mode = MutableStateFlow(AppMode.STANDALONE)
+        val engine = StandaloneEngine(mode, SinkRegistry())
+        val vm = BibleViewModel(
+            appSettings = AppSettings(InMemorySettingsStorage()),
+            eventService = FakeWsSender(),
+            isDemoMode = false,
+            presenter = engine,
+            mode = mode,
+            catalog = BibleCatalog(mode, SlowlyTimingOutReader(), bibles, work = Dispatchers.Unconfined),
+        )
+        advanceUntilIdle()
+        vm.selectBook(vm.books.value.first())
+        vm.selectChapter(1)
+        advanceUntilIdle()
+        return vm to engine
+    }
+
+    @Test
+    fun theSecondHalfTappedIsTheOneThatGoesLive() = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            vm.selectVerseHalf(0, 1)
+            vm.toggleProjecting()
+            advanceUntilIdle()
+
+            assertEquals("Genesis 1:1 (2/2)", engine.currentSlide.value.reference)
+            assertEquals(1, vm.projectedHalf.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun theOtherHalfOfALiveVerseMovesTheScreenWithoutDeselecting() = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            vm.selectVerseHalf(0, 0)
+            vm.toggleProjecting()
+            advanceUntilIdle()
+            assertEquals("Genesis 1:1 (1/2)", engine.currentSlide.value.reference)
+
+            vm.selectVerseHalf(0, 1)
+            advanceUntilIdle()
+
+            assertEquals("Genesis 1:1 (2/2)", engine.currentSlide.value.reference)
+            assertTrue(0 in vm.selectedVerseIndices.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun theOtherHalfOfASelectedVerseIsChosenBeforeGoingLive() = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            vm.selectVerseHalf(0, 0)
+            vm.selectVerseHalf(0, 1)
+            assertTrue(0 in vm.selectedVerseIndices.value, "switching halves keeps the verse selected")
+
+            vm.toggleProjecting()
+            advanceUntilIdle()
+
+            assertEquals("Genesis 1:1 (2/2)", engine.currentSlide.value.reference)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun tappingTheChosenHalfAgainDeselectsTheVerse() = runVmTest {
+        val (vm, _) = splitChapter()
+        try {
+            vm.selectVerseHalf(0, 1)
+            assertTrue(0 in vm.selectedVerseIndices.value)
+
+            vm.selectVerseHalf(0, 1)
+
+            assertFalse(0 in vm.selectedVerseIndices.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun aHalfTappedOnAnotherVerseDoesNotCarryOver() = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            vm.selectVerseHalf(0, 1)
+            vm.toggleVerseSelection(0)
+            vm.toggleVerseSelection(1)
+            vm.toggleProjecting()
+            advanceUntilIdle()
+
+            assertEquals("Genesis 1:2", engine.currentSlide.value.reference)
+            assertEquals(0, vm.projectedHalf.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
     private fun module(title: String) = """
         ##Title: $title
         1 Genesis 50

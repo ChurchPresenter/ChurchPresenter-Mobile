@@ -122,7 +122,7 @@ internal fun SectionList(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = (i + 1).toString(),
+                        text = sectionLabel(slides, i),
                         color = if (active) colors.onAccent.copy(alpha = 0.6f) else colors.muted,
                         fontSize = 11.sp,
                         modifier = Modifier.size(width = 26.dp, height = 16.dp),
@@ -139,6 +139,24 @@ internal fun SectionList(
             }
         }
     }
+}
+
+/**
+ * What a row of [SectionList] is called: its verse number for a Bible slide, its
+ * position for anything else.
+ *
+ * A long verse is two slides (see `splitVerse`), so position and verse number part
+ * company after the first one — numbering by position labelled Esther 8:8 as "9"
+ * once 8:5 had been split, and the operator tapped "9" and got verse 8. The halves
+ * of a split verse read "5a" and "5b".
+ */
+internal fun sectionLabel(slides: List<Slide>, index: Int): String {
+    val verse = slides[index].verseCredit?.verse ?: return (index + 1).toString()
+    val sameVerse = { i: Int -> slides.getOrNull(i)?.verseCredit?.verse == verse }
+    if (!sameVerse(index - 1) && !sameVerse(index + 1)) return verse.toString()
+    var part = 0
+    while (sameVerse(index - part - 1)) part++
+    return "$verse${'a' + part}"
 }
 
 @Composable
