@@ -63,6 +63,7 @@ import com.church.presenter.churchpresentermobile.model.blogPageUrl
 import com.church.presenter.churchpresentermobile.model.dayLabel
 import com.church.presenter.churchpresentermobile.model.siteLanguage
 import com.church.presenter.churchpresentermobile.network.ApiConstants
+import com.church.presenter.churchpresentermobile.network.LearnService
 import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LearnViewModel
@@ -75,13 +76,19 @@ import org.jetbrains.compose.resources.stringResource
  * Tapping a video opens it on YouTube, a post opens its page. When the lists
  * cannot be read — offline, or the site is down — the links to the channel and
  * the blog still work, so the page is never a dead end.
+ *
+ * @param service Where the lists come from; a test passes one answered without a network.
+ * @param onOpen Opens a link; a test records it instead of leaving the app.
  */
 @Composable
-internal fun LearnSection() {
+internal fun LearnSection(
+    service: () -> LearnService = { LearnService() },
+    onOpen: (String) -> Unit = ::openUrl,
+) {
     // The language the app's own words are in, not the device's: on iOS the two can differ,
     // and the lists should read like the page around them.
     val language = siteLanguage(stringResource(Res.string.learn_site_language))
-    val vm: LearnViewModel = viewModel(key = "learn_$language") { LearnViewModel(language) }
+    val vm: LearnViewModel = viewModel(key = "learn_$language") { LearnViewModel(language, service()) }
     val tutorials by vm.tutorials.collectAsState()
     val blog by vm.blog.collectAsState()
     val isLoading by vm.isLoading.collectAsState()
@@ -102,7 +109,7 @@ internal fun LearnSection() {
         onBlogCategory = { blogCategory = it; blogShown = BLOG_PAGE_SIZE },
         onLoadMore = { blogShown += BLOG_PAGE_SIZE },
         onRetry = vm::load,
-        onOpen = ::openUrl,
+        onOpen = onOpen,
         blogUrl = blogPageUrl(language, ApiConstants.WEBSITE_URL),
     )
 }
