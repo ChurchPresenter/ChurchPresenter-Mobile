@@ -1505,4 +1505,17 @@
     <string name="settings_test_error_send">Trimite test</string>
     <string name="cd_show_key">Arată cheia</string>
     <string name="cd_hide_key">Ascunde cheia</string>
+    <string name="settings_learn_section">Tutoriale și blog</string>
+    <string name="settings_section_learn_subtitle">Videoclipuri și articole despre folosirea Church Presenter</string>
+    <string name="learn_tab_tutorials">Tutoriale</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Toate videoclipurile pe YouTube</string>
+    <string name="learn_all_posts">Toate articolele pe site</string>
+    <string name="learn_load_failed">Lista nu a putut fi încărcată. Verifică conexiunea la internet.</string>
+    <string name="learn_retry">Reîncearcă</string>
+    <string name="learn_blog_all">Toate</string>
+    <string name="learn_load_more">Încarcă mai multe</string>
+    <string name="learn_note">Aceste tutoriale și articole se referă atât la Church Presenter pentru calculator, cât și la această aplicație mobilă.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">ro</string>
 </resources>

@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Kirim uji</string>
     <string name="cd_show_key">Tampilkan kunci</string>
     <string name="cd_hide_key">Sembunyikan kunci</string>
+    <string name="settings_learn_section">Tutorial &amp; blog</string>
+    <string name="settings_section_learn_subtitle">Video dan artikel tentang cara memakai Church Presenter</string>
+    <string name="learn_tab_tutorials">Tutorial</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Semua video di YouTube</string>
+    <string name="learn_all_posts">Semua artikel di situs web</string>
+    <string name="learn_load_failed">Daftar tidak dapat dimuat. Periksa koneksi internet Anda.</string>
+    <string name="learn_retry">Coba lagi</string>
+    <string name="learn_blog_all">Semua</string>
+    <string name="learn_load_more">Muat lebih banyak</string>
+    <string name="learn_note">Tutorial dan artikel ini membahas Church Presenter untuk komputer sekaligus aplikasi seluler ini.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">id</string>
 </resources>

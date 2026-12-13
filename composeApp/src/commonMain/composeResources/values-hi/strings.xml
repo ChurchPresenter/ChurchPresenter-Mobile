@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">परीक्षण भेजें</string>
     <string name="cd_show_key">कुंजी दिखाएँ</string>
     <string name="cd_hide_key">कुंजी छिपाएँ</string>
+    <string name="settings_learn_section">ट्यूटोरियल और ब्लॉग</string>
+    <string name="settings_section_learn_subtitle">Church Presenter इस्तेमाल करने पर वीडियो और लेख</string>
+    <string name="learn_tab_tutorials">ट्यूटोरियल</string>
+    <string name="learn_tab_blog">ब्लॉग</string>
+    <string name="learn_all_videos">YouTube पर सभी वीडियो</string>
+    <string name="learn_all_posts">वेबसाइट पर सभी लेख</string>
+    <string name="learn_load_failed">सूची लोड नहीं हो सकी। अपना इंटरनेट कनेक्शन जाँचें।</string>
+    <string name="learn_retry">पुनः प्रयास करें</string>
+    <string name="learn_blog_all">सभी</string>
+    <string name="learn_load_more">और लोड करें</string>
+    <string name="learn_note">ये ट्यूटोरियल और लेख कंप्यूटर के लिए Church Presenter और इस मोबाइल ऐप, दोनों के बारे में हैं।</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">hi</string>
 </resources>

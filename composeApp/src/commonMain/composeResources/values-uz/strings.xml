@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Sinovni yuborish</string>
     <string name="cd_show_key">Kalitni koʻrsatish</string>
     <string name="cd_hide_key">Kalitni yashirish</string>
+    <string name="settings_learn_section">Qo‘llanmalar va blog</string>
+    <string name="settings_section_learn_subtitle">Church Presenter’dan foydalanish haqida videolar va maqolalar</string>
+    <string name="learn_tab_tutorials">Qo‘llanmalar</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">YouTube’dagi barcha videolar</string>
+    <string name="learn_all_posts">Saytdagi barcha maqolalar</string>
+    <string name="learn_load_failed">Ro‘yxatni yuklab bo‘lmadi. Internet aloqasini tekshiring.</string>
+    <string name="learn_retry">Qayta urinish</string>
+    <string name="learn_blog_all">Hammasi</string>
+    <string name="learn_load_more">Yana yuklash</string>
+    <string name="learn_note">Bu qo‘llanmalar va maqolalar kompyuter uchun Church Presenter’ni ham, ushbu mobil ilovani ham qamrab oladi.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">uz</string>
 </resources>

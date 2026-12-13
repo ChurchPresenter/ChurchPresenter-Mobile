@@ -1616,4 +1616,17 @@
     <string name="local_media_delete_body">“%1$s” will be removed from this phone.</string>
     <string name="local_media_cd_loop">Loop</string>
     <string name="local_media_cd_delete">Delete video</string>
+    <string name="settings_learn_section">Tutorials &amp; blog</string>
+    <string name="settings_section_learn_subtitle">Videos and articles on using Church Presenter</string>
+    <string name="learn_tab_tutorials">Tutorials</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">All videos on YouTube</string>
+    <string name="learn_all_posts">All posts on the website</string>
+    <string name="learn_load_failed">Couldn't load the list. Check your internet connection.</string>
+    <string name="learn_retry">Retry</string>
+    <string name="learn_blog_all">All</string>
+    <string name="learn_load_more">Load more</string>
+    <string name="learn_note">These tutorials and posts cover both Church Presenter for computers and this mobile app.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">en</string>
 </resources>

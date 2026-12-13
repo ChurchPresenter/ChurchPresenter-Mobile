@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">சோதனையை அனுப்பு</string>
     <string name="cd_show_key">விசையைக் காட்டு</string>
     <string name="cd_hide_key">விசையை மறை</string>
+    <string name="settings_learn_section">பயிற்சிகள் &amp; வலைப்பதிவு</string>
+    <string name="settings_section_learn_subtitle">Church Presenter பயன்படுத்துவது பற்றிய வீடியோக்களும் கட்டுரைகளும்</string>
+    <string name="learn_tab_tutorials">பயிற்சிகள்</string>
+    <string name="learn_tab_blog">வலைப்பதிவு</string>
+    <string name="learn_all_videos">YouTube-இல் எல்லா வீடியோக்களும்</string>
+    <string name="learn_all_posts">இணையதளத்தில் எல்லா பதிவுகளும்</string>
+    <string name="learn_load_failed">பட்டியலை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.</string>
+    <string name="learn_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="learn_blog_all">அனைத்தும்</string>
+    <string name="learn_load_more">மேலும் ஏற்று</string>
+    <string name="learn_note">இந்தப் பயிற்சிகளும் பதிவுகளும் கணினிக்கான Church Presenter, இந்த மொபைல் செயலி ஆகிய இரண்டையும் உள்ளடக்குகின்றன.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">ta</string>
 </resources>

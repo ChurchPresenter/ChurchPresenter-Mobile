@@ -23,7 +23,7 @@ internal val SettingsSection.group: SettingsGroup?
         SettingsSection.SERVER, SettingsSection.TVS -> SettingsGroup.CONNECTION
         SettingsSection.DISPLAY, SettingsSection.COMPUTER -> SettingsGroup.PRESENTING
         SettingsSection.DEVICE, SettingsSection.APPEARANCE -> SettingsGroup.DEVICE
-        SettingsSection.DIAGNOSTICS, SettingsSection.ABOUT -> SettingsGroup.HELP
+        SettingsSection.DIAGNOSTICS, SettingsSection.LEARN, SettingsSection.ABOUT -> SettingsGroup.HELP
     }
 
 internal fun AppColors.groupTint(group: SettingsGroup, mode: AppMode): Color = when (group) {

@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">发送测试</string>
     <string name="cd_show_key">显示密钥</string>
     <string name="cd_hide_key">隐藏密钥</string>
+    <string name="settings_learn_section">教程与博客</string>
+    <string name="settings_section_learn_subtitle">关于使用 Church Presenter 的视频和文章</string>
+    <string name="learn_tab_tutorials">教程</string>
+    <string name="learn_tab_blog">博客</string>
+    <string name="learn_all_videos">在 YouTube 上查看全部视频</string>
+    <string name="learn_all_posts">在网站上查看全部文章</string>
+    <string name="learn_load_failed">无法加载列表。请检查网络连接。</string>
+    <string name="learn_retry">重试</string>
+    <string name="learn_blog_all">全部</string>
+    <string name="learn_load_more">加载更多</string>
+    <string name="learn_note">这些教程和文章既涵盖电脑版 Church Presenter，也涵盖本移动应用。</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">zh</string>
 </resources>

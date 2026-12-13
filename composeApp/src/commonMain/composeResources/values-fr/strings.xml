@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Envoyer le test</string>
     <string name="cd_show_key">Afficher la clé</string>
     <string name="cd_hide_key">Masquer la clé</string>
+    <string name="settings_learn_section">Tutoriels et blog</string>
+    <string name="settings_section_learn_subtitle">Vidéos et articles pour bien utiliser Church Presenter</string>
+    <string name="learn_tab_tutorials">Tutoriels</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Toutes les vidéos sur YouTube</string>
+    <string name="learn_all_posts">Tous les articles sur le site</string>
+    <string name="learn_load_failed">Impossible de charger la liste. Vérifiez votre connexion internet.</string>
+    <string name="learn_retry">Réessayer</string>
+    <string name="learn_blog_all">Tout</string>
+    <string name="learn_load_more">Charger plus</string>
+    <string name="learn_note">Ces tutoriels et articles concernent à la fois Church Presenter pour ordinateur et cette application mobile.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">fr</string>
 </resources>

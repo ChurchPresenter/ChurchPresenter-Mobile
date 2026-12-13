@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Test gönder</string>
     <string name="cd_show_key">Anahtarı göster</string>
     <string name="cd_hide_key">Anahtarı gizle</string>
+    <string name="settings_learn_section">Eğitimler ve blog</string>
+    <string name="settings_section_learn_subtitle">Church Presenter kullanımıyla ilgili videolar ve makaleler</string>
+    <string name="learn_tab_tutorials">Eğitimler</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">YouTube’daki tüm videolar</string>
+    <string name="learn_all_posts">Web sitesindeki tüm yazılar</string>
+    <string name="learn_load_failed">Liste yüklenemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="learn_retry">Tekrar dene</string>
+    <string name="learn_blog_all">Tümü</string>
+    <string name="learn_load_more">Daha fazla yükle</string>
+    <string name="learn_note">Bu eğitimler ve yazılar hem bilgisayar için Church Presenter’ı hem de bu mobil uygulamayı kapsar.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">tr</string>
 </resources>

@@ -1505,4 +1505,17 @@
     <string name="settings_test_error_send">Test versturen</string>
     <string name="cd_show_key">Sleutel tonen</string>
     <string name="cd_hide_key">Sleutel verbergen</string>
+    <string name="settings_learn_section">Tutorials en blog</string>
+    <string name="settings_section_learn_subtitle">Video’s en artikelen over het werken met Church Presenter</string>
+    <string name="learn_tab_tutorials">Tutorials</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Alle video’s op YouTube</string>
+    <string name="learn_all_posts">Alle berichten op de website</string>
+    <string name="learn_load_failed">De lijst kon niet worden geladen. Controleer je internetverbinding.</string>
+    <string name="learn_retry">Opnieuw proberen</string>
+    <string name="learn_blog_all">Alles</string>
+    <string name="learn_load_more">Meer laden</string>
+    <string name="learn_note">Deze tutorials en berichten gaan over Church Presenter voor de computer én over deze mobiele app.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">nl</string>
 </resources>

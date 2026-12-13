@@ -470,4 +470,19 @@ internal object UiTags {
 
     /** One segment of the URL / Upload source control. */
     fun mediaSource(index: Int) = "media:source:$index"
+
+    // ── Settings → Tutorials & blog ──────────────────────────────────────
+    const val SETTINGS_LEARN_SECTION = "settings:learn"
+    const val LEARN_TAB_TUTORIALS = "learn:tab:tutorials"
+    const val LEARN_TAB_BLOG = "learn:tab:blog"
+    const val LEARN_ALL_VIDEOS = "learn:all-videos"
+    const val LEARN_ALL_POSTS = "learn:all-posts"
+    const val LEARN_FAILED = "learn:failed"
+    const val LEARN_RETRY = "learn:retry"
+    fun learnVideo(key: String) = "learn:video:$key"
+    fun learnPost(slug: String) = "learn:post:$slug"
+    const val LEARN_LOAD_MORE = "learn:load-more"
+    const val LEARN_NOTE = "learn:note"
+    /** A blog category chip; null is All. */
+    fun learnCategory(key: String?) = "learn:category:${key ?: "all"}"
 }

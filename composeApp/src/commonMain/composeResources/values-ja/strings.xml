@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">テスト送信</string>
     <string name="cd_show_key">キーを表示</string>
     <string name="cd_hide_key">キーを非表示</string>
+    <string name="settings_learn_section">チュートリアルとブログ</string>
+    <string name="settings_section_learn_subtitle">Church Presenter の使い方を解説する動画と記事</string>
+    <string name="learn_tab_tutorials">チュートリアル</string>
+    <string name="learn_tab_blog">ブログ</string>
+    <string name="learn_all_videos">YouTube ですべての動画を見る</string>
+    <string name="learn_all_posts">ウェブサイトですべての記事を見る</string>
+    <string name="learn_load_failed">一覧を読み込めませんでした。インターネット接続を確認してください。</string>
+    <string name="learn_retry">再試行</string>
+    <string name="learn_blog_all">すべて</string>
+    <string name="learn_load_more">さらに読み込む</string>
+    <string name="learn_note">これらのチュートリアルと記事は、パソコン版 Church Presenter とこのモバイルアプリの両方を扱っています。</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">ja</string>
 </resources>

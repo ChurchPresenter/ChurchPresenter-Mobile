@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Wyślij test</string>
     <string name="cd_show_key">Pokaż klucz</string>
     <string name="cd_hide_key">Ukryj klucz</string>
+    <string name="settings_learn_section">Poradniki i blog</string>
+    <string name="settings_section_learn_subtitle">Filmy i artykuły o pracy z Church Presenter</string>
+    <string name="learn_tab_tutorials">Poradniki</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Wszystkie filmy na YouTube</string>
+    <string name="learn_all_posts">Wszystkie wpisy na stronie</string>
+    <string name="learn_load_failed">Nie udało się wczytać listy. Sprawdź połączenie z internetem.</string>
+    <string name="learn_retry">Spróbuj ponownie</string>
+    <string name="learn_blog_all">Wszystko</string>
+    <string name="learn_load_more">Wczytaj więcej</string>
+    <string name="learn_note">Te poradniki i wpisy dotyczą zarówno Church Presenter na komputer, jak i tej aplikacji mobilnej.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">pl</string>
 </resources>

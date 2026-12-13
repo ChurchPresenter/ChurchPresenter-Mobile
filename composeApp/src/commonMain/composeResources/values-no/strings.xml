@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Send test</string>
     <string name="cd_show_key">Vis nøkkel</string>
     <string name="cd_hide_key">Skjul nøkkel</string>
+    <string name="settings_learn_section">Veiledninger og blogg</string>
+    <string name="settings_section_learn_subtitle">Videoer og artikler om å bruke Church Presenter</string>
+    <string name="learn_tab_tutorials">Veiledninger</string>
+    <string name="learn_tab_blog">Blogg</string>
+    <string name="learn_all_videos">Alle videoer på YouTube</string>
+    <string name="learn_all_posts">Alle innlegg på nettstedet</string>
+    <string name="learn_load_failed">Kunne ikke laste inn listen. Sjekk internettforbindelsen.</string>
+    <string name="learn_retry">Prøv igjen</string>
+    <string name="learn_blog_all">Alle</string>
+    <string name="learn_load_more">Last inn flere</string>
+    <string name="learn_note">Disse veiledningene og innleggene dekker både Church Presenter for datamaskin og denne mobilappen.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">no</string>
 </resources>

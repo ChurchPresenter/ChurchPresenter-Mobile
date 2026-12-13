@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Отправить тест</string>
     <string name="cd_show_key">Показать ключ</string>
     <string name="cd_hide_key">Скрыть ключ</string>
+    <string name="settings_learn_section">Обучение и блог</string>
+    <string name="settings_section_learn_subtitle">Видео и статьи о работе с Church Presenter</string>
+    <string name="learn_tab_tutorials">Обучение</string>
+    <string name="learn_tab_blog">Блог</string>
+    <string name="learn_all_videos">Все видео на YouTube</string>
+    <string name="learn_all_posts">Все статьи на сайте</string>
+    <string name="learn_load_failed">Не удалось загрузить список. Проверьте подключение к интернету.</string>
+    <string name="learn_retry">Повторить</string>
+    <string name="learn_blog_all">Все</string>
+    <string name="learn_load_more">Показать ещё</string>
+    <string name="learn_note">Эти уроки и статьи посвящены как Church Presenter для компьютера, так и этому мобильному приложению.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">ru</string>
 </resources>

@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Tuma jaribio</string>
     <string name="cd_show_key">Onyesha ufunguo</string>
     <string name="cd_hide_key">Ficha ufunguo</string>
+    <string name="settings_learn_section">Mafunzo na blogu</string>
+    <string name="settings_section_learn_subtitle">Video na makala kuhusu kutumia Church Presenter</string>
+    <string name="learn_tab_tutorials">Mafunzo</string>
+    <string name="learn_tab_blog">Blogu</string>
+    <string name="learn_all_videos">Video zote kwenye YouTube</string>
+    <string name="learn_all_posts">Makala zote kwenye tovuti</string>
+    <string name="learn_load_failed">Imeshindwa kupakia orodha. Angalia muunganisho wako wa intaneti.</string>
+    <string name="learn_retry">Jaribu tena</string>
+    <string name="learn_blog_all">Zote</string>
+    <string name="learn_load_more">Pakia zaidi</string>
+    <string name="learn_note">Mafunzo na makala haya yanahusu Church Presenter ya kompyuta pamoja na programu hii ya simu.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">sw</string>
 </resources>

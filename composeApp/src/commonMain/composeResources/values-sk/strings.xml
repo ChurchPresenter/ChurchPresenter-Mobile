@@ -1505,4 +1505,17 @@
     <string name="settings_test_error_send">Odoslať test</string>
     <string name="cd_show_key">Zobraziť kľúč</string>
     <string name="cd_hide_key">Skryť kľúč</string>
+    <string name="settings_learn_section">Návody a blog</string>
+    <string name="settings_section_learn_subtitle">Videá a články o používaní Church Presenter</string>
+    <string name="learn_tab_tutorials">Návody</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Všetky videá na YouTube</string>
+    <string name="learn_all_posts">Všetky príspevky na webe</string>
+    <string name="learn_load_failed">Zoznam sa nepodarilo načítať. Skontrolujte pripojenie na internet.</string>
+    <string name="learn_retry">Skúsiť znova</string>
+    <string name="learn_blog_all">Všetko</string>
+    <string name="learn_load_more">Načítať ďalšie</string>
+    <string name="learn_note">Tieto návody a články sa týkajú Church Presenter pre počítač aj tejto mobilnej aplikácie.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">sk</string>
 </resources>

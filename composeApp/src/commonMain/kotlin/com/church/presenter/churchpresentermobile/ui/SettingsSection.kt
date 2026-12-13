@@ -7,6 +7,7 @@ import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Tv
@@ -25,12 +26,14 @@ import churchpresentermobile.composeapp.generated.resources.settings_connection_
 import churchpresentermobile.composeapp.generated.resources.settings_device_section
 import churchpresentermobile.composeapp.generated.resources.settings_diagnostics_section
 import churchpresentermobile.composeapp.generated.resources.settings_display_section
+import churchpresentermobile.composeapp.generated.resources.settings_learn_section
 import churchpresentermobile.composeapp.generated.resources.settings_section_about_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_appearance_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_computer_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_device_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_diagnostics_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_display_subtitle
+import churchpresentermobile.composeapp.generated.resources.settings_section_learn_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_mode_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_section_server_subtitle
 import churchpresentermobile.composeapp.generated.resources.settings_server_section
@@ -95,6 +98,12 @@ enum class SettingsSection(
         Res.string.settings_section_diagnostics_subtitle,
         Icons.Outlined.MonitorHeart,
     ),
+    /** The website's tutorial videos and blog posts, in the device's language. */
+    LEARN(
+        Res.string.settings_learn_section,
+        Res.string.settings_section_learn_subtitle,
+        Icons.Outlined.School,
+    ),
     ABOUT(
         Res.string.settings_about_section,
         Res.string.settings_section_about_subtitle,
@@ -139,6 +148,7 @@ internal fun settingsSections(
         if (hasDesktop) add(SettingsSection.DEVICE)
         add(SettingsSection.APPEARANCE)
         add(SettingsSection.DIAGNOSTICS)
+        add(SettingsSection.LEARN)
         add(SettingsSection.ABOUT)
     }
 

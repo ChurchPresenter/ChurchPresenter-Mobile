@@ -50,6 +50,14 @@ object ApiConstants {
     /** Parallel image connections to one server — enough for a grid to fill at once. */
     const val IMAGE_MAX_CONNECTIONS_PER_HOST = 12
 
+    // ── The website: Settings → Tutorials & blog ─────────────────────────
+    const val WEBSITE_URL = "https://www.churchpresenter.org"
+    /** One JSON file per language: `<this>/<lang>.json`. */
+    const val TUTORIALS_FEED_URL = "$WEBSITE_URL/api/tutorials"
+    /** One JSON response per language: `<this>/<lang>.json`. */
+    const val BLOG_FEED_URL = "$WEBSITE_URL/api/blog"
+    const val YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@churchpresenter"
+
     const val SONGS_ENDPOINT = "songs"
     const val SONG_CATALOG_ENDPOINT = "song-catalog"
     const val SONG_SELECT_ENDPOINT = "select"

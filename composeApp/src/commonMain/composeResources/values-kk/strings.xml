@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Сынақты жіберу</string>
     <string name="cd_show_key">Кілтті көрсету</string>
     <string name="cd_hide_key">Кілтті жасыру</string>
+    <string name="settings_learn_section">Оқулықтар мен блог</string>
+    <string name="settings_section_learn_subtitle">Church Presenter-мен жұмыс туралы бейнелер мен мақалалар</string>
+    <string name="learn_tab_tutorials">Оқулықтар</string>
+    <string name="learn_tab_blog">Блог</string>
+    <string name="learn_all_videos">Барлық бейнелер YouTube-та</string>
+    <string name="learn_all_posts">Барлық жазбалар сайтта</string>
+    <string name="learn_load_failed">Тізімді жүктеу мүмкін болмады. Интернет байланысын тексеріңіз.</string>
+    <string name="learn_retry">Қайталау</string>
+    <string name="learn_blog_all">Барлығы</string>
+    <string name="learn_load_more">Тағы жүктеу</string>
+    <string name="learn_note">Бұл оқулықтар мен жазбалар компьютерге арналған Church Presenter туралы да, осы мобильді қолданба туралы да.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">kk</string>
 </resources>

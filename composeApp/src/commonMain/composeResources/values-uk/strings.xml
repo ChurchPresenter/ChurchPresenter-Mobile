@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Надіслати тест</string>
     <string name="cd_show_key">Показати ключ</string>
     <string name="cd_hide_key">Сховати ключ</string>
+    <string name="settings_learn_section">Навчання і блог</string>
+    <string name="settings_section_learn_subtitle">Відео та статті про роботу з Church Presenter</string>
+    <string name="learn_tab_tutorials">Навчання</string>
+    <string name="learn_tab_blog">Блог</string>
+    <string name="learn_all_videos">Усі відео на YouTube</string>
+    <string name="learn_all_posts">Усі статті на сайті</string>
+    <string name="learn_load_failed">Не вдалося завантажити список. Перевірте підключення до інтернету.</string>
+    <string name="learn_retry">Повторити</string>
+    <string name="learn_blog_all">Усе</string>
+    <string name="learn_load_more">Показати ще</string>
+    <string name="learn_note">Ці уроки й статті стосуються як Church Presenter для комп’ютера, так і цього мобільного застосунку.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">uk</string>
 </resources>

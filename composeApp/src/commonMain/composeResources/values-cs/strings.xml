@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Odeslat test</string>
     <string name="cd_show_key">Zobrazit klíč</string>
     <string name="cd_hide_key">Skrýt klíč</string>
+    <string name="settings_learn_section">Návody a blog</string>
+    <string name="settings_section_learn_subtitle">Videa a články o používání Church Presenter</string>
+    <string name="learn_tab_tutorials">Návody</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Všechna videa na YouTube</string>
+    <string name="learn_all_posts">Všechny příspěvky na webu</string>
+    <string name="learn_load_failed">Seznam se nepodařilo načíst. Zkontrolujte připojení k internetu.</string>
+    <string name="learn_retry">Zkusit znovu</string>
+    <string name="learn_blog_all">Vše</string>
+    <string name="learn_load_more">Načíst další</string>
+    <string name="learn_note">Tyto návody a články se týkají Church Presenter pro počítač i této mobilní aplikace.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">cs</string>
 </resources>

@@ -1474,4 +1474,17 @@
     <string name="settings_test_error_send">Pošalji probu</string>
     <string name="cd_show_key">Prikaži ključ</string>
     <string name="cd_hide_key">Sakrij ključ</string>
+    <string name="settings_learn_section">Upute i blog</string>
+    <string name="settings_section_learn_subtitle">Videozapisi i članci o korištenju Church Presentera</string>
+    <string name="learn_tab_tutorials">Upute</string>
+    <string name="learn_tab_blog">Blog</string>
+    <string name="learn_all_videos">Svi videozapisi na YouTubeu</string>
+    <string name="learn_all_posts">Sve objave na web-stranici</string>
+    <string name="learn_load_failed">Popis se nije mogao učitati. Provjerite internetsku vezu.</string>
+    <string name="learn_retry">Pokušaj ponovno</string>
+    <string name="learn_blog_all">Sve</string>
+    <string name="learn_load_more">Učitaj još</string>
+    <string name="learn_note">Ove upute i objave obuhvaćaju i Church Presenter za računalo i ovu mobilnu aplikaciju.</string>
+    <!-- The website's code for this language: the blog and tutorials are listed in it. Not translated. -->
+    <string name="learn_site_language" translatable="false">hr</string>
 </resources>
