@@ -51,6 +51,10 @@ import churchpresentermobile.composeapp.generated.resources.learn_retry
 import churchpresentermobile.composeapp.generated.resources.learn_site_language
 import churchpresentermobile.composeapp.generated.resources.learn_tab_blog
 import churchpresentermobile.composeapp.generated.resources.learn_tab_tutorials
+import androidx.compose.runtime.staticCompositionLocalOf
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.compose.LocalPlatformContext
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.model.BlogPost
 import com.church.presenter.churchpresentermobile.model.TutorialCategory
@@ -227,6 +231,7 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
     ) {
         AsyncImage(
             model = video.thumbnailUrl,
+            imageLoader = learnImageLoader(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
@@ -323,6 +328,7 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
         post.image?.let { image ->
             AsyncImage(
                 model = image,
+                imageLoader = learnImageLoader(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
@@ -359,3 +365,14 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
 
 /** Blog pictures and YouTube's medium thumbnails are both 16:9. */
 private const val THUMBNAIL_ASPECT = 16f / 9f
+
+/**
+ * The loader the page's pictures come through: Coil's shared one, unless a test supplies
+ * one that never touches the network — the thumbnails are on YouTube and the website, and
+ * a screenshot must not depend on either answering.
+ */
+internal val LocalLearnImageLoader = staticCompositionLocalOf<ImageLoader?> { null }
+
+@Composable
+private fun learnImageLoader(): ImageLoader =
+    LocalLearnImageLoader.current ?: SingletonImageLoader.get(LocalPlatformContext.current)
