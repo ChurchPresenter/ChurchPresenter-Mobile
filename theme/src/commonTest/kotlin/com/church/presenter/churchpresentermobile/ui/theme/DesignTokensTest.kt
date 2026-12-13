@@ -223,6 +223,45 @@ class DesignTokensTest {
         }
     }
 
+    @Test
+    fun eachSplashLayerPairsAColorWithEveryStop() {
+        // A gradient with a stop and no color (or the reverse) draws nothing on
+        // some platforms; the stops also have to run centre to edge.
+        for (c in listOf(dark, light)) {
+            val label = if (c.isDark) "dark" else "light"
+            for ((name, layer) in listOf(
+                "ambient" to c.splashField.ambient,
+                "core" to c.splashField.core,
+                "wash" to c.splashField.wash,
+            )) {
+                assertEquals(layer.stops.size, layer.colors.size, "$label $name")
+                assertEquals(layer.stops.sorted(), layer.stops, "$label $name stops out of order")
+                assertTrue(layer.stops.all { it in 0f..1f }, "$label $name stops outside 0..1")
+            }
+        }
+    }
+
+    // ── Type ─────────────────────────────────────────────────────────────
+
+    @Test
+    fun theOverlineIsTheSmallestStyleAndTheOnlyOneSpacedOut() {
+        val type = DefaultAppTypography
+        val others = listOf(
+            type.titleLarge, type.titleMedium, type.titleSmall, type.bodyLarge, type.bodyMedium,
+            type.labelLarge, type.labelMedium, type.labelSmall, type.caption,
+        )
+
+        assertTrue(others.all { it.fontSize.value > type.overline.fontSize.value })
+        assertTrue(type.overline.letterSpacing.value > 0f)
+    }
+
+    @Test
+    fun theTitlesStepDownInSize() {
+        val type = DefaultAppTypography
+        assertTrue(type.titleLarge.fontSize.value > type.titleMedium.fontSize.value)
+        assertTrue(type.titleMedium.fontSize.value > type.titleSmall.fontSize.value)
+    }
+
     // ── Spacing, radii and sizes ─────────────────────────────────────────
 
     @Test

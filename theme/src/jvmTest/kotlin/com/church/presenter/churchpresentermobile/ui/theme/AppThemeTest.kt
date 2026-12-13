@@ -16,10 +16,8 @@ import kotlin.test.assertTrue
  * Tests [AppTheme] — which palette each [ThemeMode] resolves to, and that both
  * the app's own tokens and Material's scheme are provided together.
  *
- * Lives in wasmJsTest because composing needs a Skia surface. Note that these
- * do not move the JaCoCo figure: coverage is measured on the Android unit-test
- * JVM, and AppTheme.kt's palettes are private, so nothing in that file is
- * reachable from a plain unit test.
+ * Lives in jvmTest because composing needs a Skia surface, which the desktop
+ * JVM has; this run is one of the two :theme's JaCoCo report measures.
  */
 @OptIn(ExperimentalTestApi::class)
 class AppThemeTest {
