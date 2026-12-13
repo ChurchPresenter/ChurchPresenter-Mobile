@@ -27,11 +27,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.report_empty_body
-import churchpresentermobile.composeapp.generated.resources.report_empty_range
-import churchpresentermobile.composeapp.generated.resources.report_empty_title
-import churchpresentermobile.composeapp.generated.resources.report_export_failed
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.report_empty_body
+import com.church.presenter.churchpresentermobile.strings.report_empty_range
+import com.church.presenter.churchpresentermobile.strings.report_empty_title
+import com.church.presenter.churchpresentermobile.strings.report_export_failed
 import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.ui.BinaryDocumentExporter
 import com.church.presenter.churchpresentermobile.ui.EmptyState

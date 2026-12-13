@@ -1,11 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.graphics.Color
-import churchpresentermobile.composeapp.generated.resources.Res
-import churchpresentermobile.composeapp.generated.resources.settings_group_connection
-import churchpresentermobile.composeapp.generated.resources.settings_group_help
-import churchpresentermobile.composeapp.generated.resources.settings_group_presenting
-import churchpresentermobile.composeapp.generated.resources.settings_this_device
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.settings_group_connection
+import com.church.presenter.churchpresentermobile.strings.settings_group_help
+import com.church.presenter.churchpresentermobile.strings.settings_group_presenting
+import com.church.presenter.churchpresentermobile.strings.settings_this_device
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import org.jetbrains.compose.resources.StringResource

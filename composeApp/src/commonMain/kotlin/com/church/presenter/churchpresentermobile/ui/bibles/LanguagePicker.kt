@@ -18,11 +18,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import churchpresentermobile.composeapp.generated.resources.bibles_all_languages
-import churchpresentermobile.composeapp.generated.resources.bibles_done
-import churchpresentermobile.composeapp.generated.resources.bibles_language
-import churchpresentermobile.composeapp.generated.resources.bibles_on_this_device
-import churchpresentermobile.composeapp.generated.resources.bibles_search_languages
+import com.church.presenter.churchpresentermobile.strings.bibles_all_languages
+import com.church.presenter.churchpresentermobile.strings.bibles_done
+import com.church.presenter.churchpresentermobile.strings.bibles_language
+import com.church.presenter.churchpresentermobile.strings.bibles_on_this_device
+import com.church.presenter.churchpresentermobile.strings.bibles_search_languages
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,7 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import churchpresentermobile.composeapp.generated.resources.Res
+import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogView
 import com.church.presenter.churchpresentermobile.viewmodel.LanguageOption
