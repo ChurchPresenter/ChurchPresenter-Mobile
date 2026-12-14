@@ -14,6 +14,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * The website's lists, read in one language. The two load together and fail apart, so a
@@ -34,11 +36,14 @@ class LearnViewModelTest {
 
     /** Answers each list from [answers] by its path; anything unlisted is a 500. */
     private class Site(var answers: Map<String, String>) {
+        // The two lists are fetched in parallel, and on the JVM the engine answers them on two
+        // threads: an unguarded list can lose one of two simultaneous adds.
+        private val lock = Mutex()
         val asked = mutableListOf<String>()
         val service = LearnService(
             HttpClient(MockEngine { request ->
                 val path = request.url.encodedPath
-                asked += path
+                lock.withLock { asked += path }
                 val body = answers[path]
                 if (body == null) {
                     respond("down", HttpStatusCode.InternalServerError)
