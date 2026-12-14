@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileSliderDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
@@ -137,7 +136,7 @@ private fun SliderThumb(
                     .background(colors.accent, AppTheme.shapes.radius08)
                     .padding(horizontal = MobileSliderDefaults.BubblePaddingX, vertical = MobileSliderDefaults.BubblePaddingY),
                 color = colors.onAccent,
-                style = AppTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.labelSmallBold,
             )
         }
     }

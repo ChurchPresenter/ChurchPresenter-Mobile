@@ -1,34 +1,30 @@
 package com.church.presenter.churchpresentermobile.composables.surface
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
-import com.church.presenter.churchpresentermobile.composables.defaults.CardDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.animatedStateFill
-import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
-import com.church.presenter.churchpresentermobile.composables.foundation.rememberControlState
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileCardDefaults
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
- * A plain card, from the Lists and cards board: radius 16, padding 16, a hairline edge,
+ * A plain card, from the Lists and cards board: Material3's [OutlinedCard], restyled: radius 16, padding 16, a hairline edge,
  * no shadow. With [onClick] the whole card is the target.
  *
  * @param modifier applied to the card.
  * @param onClick makes it tappable.
  * @param enabled whether a tappable card can be tapped.
- * @param interactionSource drives the pressed and focus looks.
+ * @param interactionSource drives the ripple and the focus ring.
  * @param content its text and actions; [CardTitle] and [CardBody] give the board's styles.
  */
 @Composable
@@ -41,35 +37,46 @@ fun Card(
 ) {
     val colors = AppTheme.colors
     val shape = AppTheme.shapes.radius16
-    val state = rememberControlState(interactionSource, enabled)
-    val fill = animatedStateFill(colors.surface, colors.text, state)
-    Column(
-        modifier = modifier
-            .focusRing(state, colors.focusRing, AppTheme.radius.radius16)
-            .clip(shape)
-            .background(fill, shape)
-            .border(CardDefaults.Hairline, colors.border, shape)
-            .then(
-                if (onClick != null) {
-                    Modifier.clickable(interactionSource, null, enabled, role = Role.Button, onClick = onClick)
-                } else {
-                    Modifier
-                },
-            )
-            .padding(CardDefaults.Padding),
-        verticalArrangement = Arrangement.spacedBy(CardDefaults.Gap),
-        content = content,
+    val look = CardDefaults.outlinedCardColors(
+        containerColor = colors.surface,
+        contentColor = colors.text,
+        disabledContainerColor = colors.surface,
+        disabledContentColor = colors.onDisabled,
     )
+    val edge = BorderStroke(MobileCardDefaults.Hairline, colors.border)
+    val inside: @Composable ColumnScope.() -> Unit = {
+        Column(
+            modifier = Modifier.padding(MobileCardDefaults.Padding),
+            verticalArrangement = Arrangement.spacedBy(MobileCardDefaults.Gap),
+            content = content,
+        )
+    }
+    if (onClick == null) {
+        OutlinedCard(modifier, shape, look, border = edge, content = inside)
+    } else {
+        WithRipple(colors.text) {
+            OutlinedCard(
+                onClick = onClick,
+                modifier = modifier.then(rememberFocusRing(interactionSource, enabled, AppTheme.radius.radius16)),
+                enabled = enabled,
+                shape = shape,
+                colors = look,
+                border = edge,
+                interactionSource = interactionSource,
+                content = inside,
+            )
+        }
+    }
 }
 
 /** A card's title, Title small. */
 @Composable
 fun CardTitle(text: String, modifier: Modifier = Modifier) {
-    BasicText(text, modifier, style = AppTheme.typography.titleSmall.copy(color = AppTheme.colors.text))
+    Text(text, modifier, color = AppTheme.colors.text, style = AppTheme.typography.titleSmall)
 }
 
 /** A card's body text, Body medium in muted. */
 @Composable
 fun CardBody(text: String, modifier: Modifier = Modifier) {
-    BasicText(text, modifier, style = AppTheme.typography.bodyMedium.copy(color = AppTheme.colors.muted))
+    Text(text, modifier, color = AppTheme.colors.muted, style = AppTheme.typography.bodyMedium)
 }

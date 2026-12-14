@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -70,9 +69,8 @@ fun UploadOverlay(
         ) {
             BasicText(
                 text = title,
-                style = AppTheme.typography.bodyLarge.copy(
+                style = AppTheme.typography.bodyLargeSemiBold.copy(
                     color = if (status == ProgressStatus.Failed) colors.danger else colors.text,
-                    fontWeight = FontWeight.SemiBold,
                 ),
             )
             LinearProgress(progress, status)

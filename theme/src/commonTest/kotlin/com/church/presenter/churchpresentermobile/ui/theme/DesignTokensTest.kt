@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -319,6 +321,36 @@ class DesignTokensTest {
         val type = DefaultAppTypography
         assertTrue(type.titleLarge.fontSize.value > type.titleMedium.fontSize.value)
         assertTrue(type.titleMedium.fontSize.value > type.titleSmall.fontSize.value)
+    }
+
+    @Test
+    fun eachWeightVariantIsItsBaseAtTheWeightItsNameSays() {
+        val type = DefaultAppTypography
+        val variants = listOf(
+            Triple(type.bodyLargeMedium, type.bodyLarge, FontWeight.Medium),
+            Triple(type.bodyLargeSemiBold, type.bodyLarge, FontWeight.SemiBold),
+            Triple(type.bodyLargeBold, type.bodyLarge, FontWeight.Bold),
+            Triple(type.bodyMediumMedium, type.bodyMedium, FontWeight.Medium),
+            Triple(type.bodyMediumSemiBold, type.bodyMedium, FontWeight.SemiBold),
+            Triple(type.bodyMediumBold, type.bodyMedium, FontWeight.Bold),
+            Triple(type.labelLargeRegular, type.labelLarge, FontWeight.Normal),
+            Triple(type.labelLargeMedium, type.labelLarge, FontWeight.Medium),
+            Triple(type.labelMediumBold, type.labelMedium, FontWeight.Bold),
+            Triple(type.labelSmallBold, type.labelSmall, FontWeight.Bold),
+            Triple(type.titleSmallSemiBold, type.titleSmall, FontWeight.SemiBold),
+        )
+
+        variants.forEach { (variant, base, weight) ->
+            assertEquals(base.copy(fontWeight = weight), variant)
+            assertNotEquals(base.fontWeight, variant.fontWeight)
+        }
+    }
+
+    @Test
+    fun theOverlineSpacingVariantsDifferOnlyInTheSpacingTheirNamesSay() {
+        val type = DefaultAppTypography
+        assertEquals(type.overline.copy(letterSpacing = 0.04.em), type.overlineSpacing04)
+        assertEquals(type.overline.copy(letterSpacing = 0.em), type.overlineSpacing00)
     }
 
     // ── Spacing, radii and sizes ─────────────────────────────────────────

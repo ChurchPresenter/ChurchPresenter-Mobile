@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import com.church.presenter.churchpresentermobile.composables.defaults.LiveDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.ControlColors
 import com.church.presenter.churchpresentermobile.composables.foundation.ControlFrame
@@ -59,10 +58,7 @@ fun LiveChip(
             Box(Modifier.size(LiveDefaults.Dot).background(dot, AppTheme.shapes.full))
             BasicText(
                 text = label.uppercase(),
-                style = AppTheme.typography.labelSmall.copy(
-                    color = if (live) colors.danger else colors.text,
-                    fontWeight = FontWeight.Bold,
-                ),
+                style = AppTheme.typography.labelSmallBold.copy(color = if (live) colors.danger else colors.text),
             )
             position?.let { BasicText(it, style = AppTheme.typography.labelSmall.copy(color = colors.muted)) }
         }

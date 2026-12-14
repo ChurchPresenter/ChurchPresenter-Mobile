@@ -8,7 +8,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.TextUnit
 import com.church.presenter.churchpresentermobile.composables.defaults.BadgeDefaults
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
@@ -42,7 +41,7 @@ fun Badge(count: Int, modifier: Modifier = Modifier) {
         Text(
             text = badgeText(count),
             modifier = Modifier.padding(horizontal = BadgeDefaults.SidePadding - BadgeDefaults.MaterialPadding),
-            style = AppTheme.typography.overline.copy(letterSpacing = TextUnit.Unspecified),
+            style = AppTheme.typography.overlineSpacing00,
             maxLines = 1,
         )
     }

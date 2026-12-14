@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import com.church.presenter.churchpresentermobile.composables.defaults.BottomSheetDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.animatedStateFill
 import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
@@ -68,6 +67,6 @@ fun SheetAction(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         icon?.let { TintedIcon(rememberVectorPainter(it), iconInk, Modifier.size(BottomSheetDefaults.ActionIcon)) }
-        BasicText(text, style = AppTheme.typography.bodyLarge.copy(color = ink, fontWeight = FontWeight.Medium))
+        BasicText(text, style = AppTheme.typography.bodyLargeMedium.copy(color = ink))
     }
 }

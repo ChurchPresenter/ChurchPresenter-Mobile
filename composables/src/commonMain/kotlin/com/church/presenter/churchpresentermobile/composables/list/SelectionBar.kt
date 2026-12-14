@@ -1,13 +1,13 @@
 package com.church.presenter.churchpresentermobile.composables.list
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +24,7 @@ import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The bar that replaces the screen header while several items are selected, from the
- * Selection bar board: ×, "N selected", then the actions as 48dp icon buttons, delete last.
+ * Selection bar board, on a Material3 [Surface]: ×, "N selected", then the actions as 48dp icon buttons, delete last.
  * More than three actions: put the rest in an
  * [OverflowMenu][com.church.presenter.churchpresentermobile.composables.menu.OverflowMenu].
  *
@@ -44,12 +44,25 @@ fun SelectionBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = AppTheme.colors
+    Surface(
+        modifier = modifier.fillMaxWidth().height(SelectionBarDefaults.Height),
+        shape = AppTheme.shapes.radius12,
+        color = colors.accentTint,
+        contentColor = colors.accent,
+    ) {
+        SelectionBarRow(countText, onClear, clearContentDescription, actions)
+    }
+}
+
+@Composable
+private fun SelectionBarRow(
+    countText: String,
+    onClear: () -> Unit,
+    clearContentDescription: String,
+    actions: @Composable RowScope.() -> Unit,
+) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(SelectionBarDefaults.Height)
-            .background(colors.accentTint, AppTheme.shapes.radius12)
-            .padding(SelectionBarDefaults.Padding),
+        modifier = Modifier.padding(SelectionBarDefaults.Padding),
         horizontalArrangement = Arrangement.spacedBy(SelectionBarDefaults.Gap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -59,10 +72,11 @@ fun SelectionBar(
             onClick = onClear,
             style = IconButtonStyle.Accent,
         )
-        BasicText(
+        Text(
             text = countText,
             modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
-            style = AppTheme.typography.titleMedium.copy(color = colors.accent),
+            color = AppTheme.colors.accent,
+            style = AppTheme.typography.titleMedium,
         )
         actions()
     }

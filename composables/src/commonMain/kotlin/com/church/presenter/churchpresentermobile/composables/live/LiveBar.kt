@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -86,7 +85,7 @@ fun LiveBar(
         Column(Modifier.weight(1f)) {
             BasicText(
                 text = title,
-                style = AppTheme.typography.bodyMedium.copy(color = colors.text, fontWeight = FontWeight.SemiBold),
+                style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.text),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

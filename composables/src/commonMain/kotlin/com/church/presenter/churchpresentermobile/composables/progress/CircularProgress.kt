@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.CircularProgressDefaults
@@ -110,7 +109,7 @@ fun CircularProgress(progress: Float, status: ProgressStatus, modifier: Modifier
             Text(
                 text = "${(fraction * PERCENT).toInt()}%",
                 color = colors.text,
-                style = AppTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                style = AppTheme.typography.labelMediumBold,
             )
         } else {
             Icon(vectorResource(mark), null, Modifier.size(CircularProgressDefaults.MarkSize), tint = fill)

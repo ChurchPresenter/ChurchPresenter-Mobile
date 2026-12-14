@@ -29,7 +29,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.defaults.DatePickerDefaults
@@ -150,7 +149,7 @@ private fun MonthRow(
         ) {
             BasicText(
                 text = "${labels.months[month.month.number - 1]} ${month.year}",
-                style = AppTheme.typography.bodyLarge.copy(color = colors.text, fontWeight = FontWeight.SemiBold),
+                style = AppTheme.typography.bodyLargeSemiBold.copy(color = colors.text),
             )
             TintedIcon(
                 rememberVectorPainter(vectorResource(IconsRes.drawable.ic_keyboard_arrow_down)),
@@ -234,13 +233,12 @@ private fun Day(
     ) {
         BasicText(
             text = date.day.toString(),
-            style = AppTheme.typography.bodyMedium.copy(
+            style = when {
+                selected -> AppTheme.typography.bodyMediumBold
+                today -> AppTheme.typography.bodyMediumSemiBold
+                else -> AppTheme.typography.bodyMedium
+            }.copy(
                 color = ink,
-                fontWeight = when {
-                    selected -> FontWeight.Bold
-                    today -> FontWeight.SemiBold
-                    else -> FontWeight.Normal
-                },
             ),
         )
     }

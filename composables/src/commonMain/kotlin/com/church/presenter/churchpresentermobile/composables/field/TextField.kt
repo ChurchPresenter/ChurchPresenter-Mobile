@@ -1,9 +1,5 @@
 package com.church.presenter.churchpresentermobile.composables.field
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -11,37 +7,36 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.VisualTransformation
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFieldDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.InlineMessage
-import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
-import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.FieldState
 import com.church.presenter.churchpresentermobile.composables.model.MessageIntent
 import com.church.presenter.churchpresentermobile.composables.model.fieldState
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
- * A text field with its label above and its helper or problem below, from the Text field board.
+ * A text field with its label above and its helper or problem below, from the Text field board:
+ * Material3's outlined text field, decorated with [OutlinedTextFieldDefaults.DecorationBox] in
+ * the board's colors, padding and borders.
  *
  * 52dp tall (multiline: from 112dp, growing to six lines and then scrolling). The focused
  * look shows on a tap as well as from the keyboard: the field is where typing goes.
@@ -62,7 +57,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  * @param multiline lets the value wrap onto more lines.
  * @param keyboardOptions the keyboard to show: numbers for a number field.
  * @param visualTransformation how the value is drawn: dots for a password.
- * @param interactionSource drives the hover and focus looks.
+ * @param interactionSource drives the hover and focus looks..
  */
 @Composable
 fun TextField(
@@ -124,47 +119,131 @@ internal fun FieldLayout(
     val colors = AppTheme.colors.fieldColors(state)
     val typography = AppTheme.typography
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(MobileFieldDefaults.LabelGap)) {
-        label?.let { BasicText(it, style = typography.labelMedium.copy(color = colors.label)) }
-        FieldBox(
-            state = state,
-            colors = colors,
-            multiline = multiline,
-            leading = leading,
-            trailing = trailing,
+        label?.let { Text(it, color = colors.label, style = typography.labelMedium) }
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier
+                .fillMaxWidth()
+                .hoverable(interactionSource, enabled),
+            enabled = enabled,
+            readOnly = readOnly,
+            textStyle = typography.bodyLarge.copy(color = colors.value).let { style ->
+                valueFont?.let { style.copy(fontFamily = it) } ?: style
+            },
+            keyboardOptions = keyboardOptions,
+            singleLine = !multiline,
+            maxLines = if (multiline) MobileFieldDefaults.MULTILINE_MAX_LINES else 1,
+            visualTransformation = visualTransformation,
             interactionSource = interactionSource,
-        ) {
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = enabled,
-                readOnly = readOnly,
-                textStyle = typography.bodyLarge.copy(color = colors.value).let { style ->
-                    valueFont?.let { style.copy(fontFamily = it) } ?: style
-                },
-                keyboardOptions = keyboardOptions,
-                singleLine = !multiline,
-                maxLines = if (multiline) MobileFieldDefaults.MULTILINE_MAX_LINES else 1,
-                visualTransformation = visualTransformation,
-                interactionSource = interactionSource,
-                cursorBrush = SolidColor(AppTheme.colors.accent),
-                decorationBox = { inner ->
-                    Box {
-                        if (value.isEmpty() && placeholder != null) {
-                            BasicText(
-                                text = placeholder,
-                                style = typography.bodyLarge.copy(color = colors.placeholder),
-                                maxLines = 1,
-                            )
-                        }
-                        inner()
-                    }
-                },
-            )
-        }
+            cursorBrush = SolidColor(AppTheme.colors.accent),
+            decorationBox = { inner ->
+                FieldDecoration(
+                    value = value,
+                    colors = colors,
+                    multiline = multiline,
+                    enabled = enabled,
+                    isError = error != null,
+                    visualTransformation = visualTransformation,
+                    interactionSource = interactionSource,
+                    placeholder = placeholder,
+                    leading = leading,
+                    trailing = trailing,
+                    inner = inner,
+                )
+            },
+        )
         FieldMessage(colors, helper, error, warning)
     }
 }
+
+/**
+ * The field's box: Material3's [OutlinedTextFieldDefaults.DecorationBox] and its outlined
+ * container, every state in the colors [colors] says for the one the field is in, with the
+ * board's 52dp height and padding.
+ */
+@Suppress("LongParameterList")
+@Composable
+internal fun FieldDecoration(
+    value: String,
+    colors: FieldColors,
+    multiline: Boolean,
+    enabled: Boolean,
+    isError: Boolean,
+    visualTransformation: VisualTransformation,
+    interactionSource: MutableInteractionSource,
+    placeholder: String?,
+    leading: (@Composable () -> Unit)?,
+    trailing: (@Composable () -> Unit)?,
+    inner: @Composable () -> Unit,
+) {
+    val material = materialFieldColors(colors)
+    val shape = RoundedCornerShape(MobileFieldDefaults.Radius)
+    val vertical = if (multiline) MobileFieldDefaults.StartPadding else MobileFieldDefaults.VerticalPadding
+    Box(Modifier.heightIn(min = if (multiline) MobileFieldDefaults.MultilineMinHeight else MobileFieldDefaults.Height)) {
+        OutlinedTextFieldDefaults.DecorationBox(
+            value = value,
+            innerTextField = inner,
+            enabled = enabled,
+            singleLine = !multiline,
+            visualTransformation = visualTransformation,
+            interactionSource = interactionSource,
+            isError = isError,
+            placeholder = placeholder?.let { { Text(it, style = AppTheme.typography.bodyLarge, maxLines = 1) } },
+            leadingIcon = leading,
+            trailingIcon = trailing,
+            colors = material,
+            contentPadding = PaddingValues(
+                start = MobileFieldDefaults.StartPadding,
+                end = MobileFieldDefaults.StartPadding,
+                top = vertical,
+                bottom = vertical,
+            ),
+            container = {
+                OutlinedTextFieldDefaults.Container(
+                    enabled = enabled,
+                    isError = isError,
+                    interactionSource = interactionSource,
+                    colors = material,
+                    shape = shape,
+                    focusedBorderThickness = colors.borderWidth,
+                    unfocusedBorderThickness = colors.borderWidth,
+                )
+            },
+        )
+    }
+}
+
+/** [colors] for every Material state: the field already worked out which one it is in. */
+@Composable
+private fun materialFieldColors(colors: FieldColors): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedTextColor = colors.value,
+    unfocusedTextColor = colors.value,
+    disabledTextColor = colors.value,
+    errorTextColor = colors.value,
+    focusedContainerColor = colors.fill,
+    unfocusedContainerColor = colors.fill,
+    disabledContainerColor = colors.fill,
+    errorContainerColor = colors.fill,
+    cursorColor = AppTheme.colors.accent,
+    errorCursorColor = AppTheme.colors.accent,
+    focusedBorderColor = colors.border,
+    unfocusedBorderColor = colors.border,
+    disabledBorderColor = colors.border,
+    errorBorderColor = colors.border,
+    focusedLeadingIconColor = colors.icon,
+    unfocusedLeadingIconColor = colors.icon,
+    disabledLeadingIconColor = colors.icon,
+    errorLeadingIconColor = colors.icon,
+    focusedTrailingIconColor = colors.icon,
+    unfocusedTrailingIconColor = colors.icon,
+    disabledTrailingIconColor = colors.icon,
+    errorTrailingIconColor = colors.icon,
+    focusedPlaceholderColor = colors.placeholder,
+    unfocusedPlaceholderColor = colors.placeholder,
+    disabledPlaceholderColor = colors.placeholder,
+    errorPlaceholderColor = colors.placeholder,
+)
 
 /** The line under a field: an error, else a warning, else the helper. */
 @Composable
@@ -172,49 +251,12 @@ internal fun FieldMessage(colors: FieldColors, helper: String?, error: String?, 
     when {
         error != null -> InlineMessage(error, MessageIntent.Error)
         warning != null -> InlineMessage(warning, MessageIntent.Warning)
-        helper != null -> BasicText(helper, style = AppTheme.typography.caption.copy(color = colors.message))
+        helper != null -> Text(helper, color = colors.message, style = AppTheme.typography.caption)
     }
 }
 
-/** A 20dp leading icon in text-muted. */
+/** A 20dp leading icon; its color is the field's. */
 @Composable
 internal fun FieldLeadingIcon(icon: ImageVector) {
-    TintedIcon(rememberVectorPainter(icon), AppTheme.colors.muted, Modifier.size(MobileFieldDefaults.IconSize))
-}
-
-/** The field's box: fill, border, padding, and the leading and trailing slots around [text]. */
-@Composable
-internal fun FieldBox(
-    state: FieldState,
-    colors: FieldColors,
-    multiline: Boolean,
-    leading: (@Composable () -> Unit)?,
-    trailing: (@Composable () -> Unit)?,
-    interactionSource: MutableInteractionSource,
-    text: @Composable () -> Unit,
-) {
-    val shape = RoundedCornerShape(MobileFieldDefaults.Radius)
-    val fill by animateColorAsState(colors.fill, tween(TRANSITION_MILLIS, easing = EaseOut))
-    val border by animateColorAsState(colors.border, tween(TRANSITION_MILLIS, easing = EaseOut))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = if (multiline) MobileFieldDefaults.MultilineMinHeight else MobileFieldDefaults.Height)
-            .background(fill, shape)
-            .border(colors.borderWidth, border, shape)
-            .hoverable(interactionSource, enabled = state != FieldState.Disabled)
-            .then(
-                if (multiline) {
-                    Modifier.padding(MobileFieldDefaults.StartPadding)
-                } else {
-                    Modifier.padding(start = MobileFieldDefaults.StartPadding, end = MobileFieldDefaults.EndPadding)
-                },
-            ),
-        horizontalArrangement = Arrangement.spacedBy(MobileFieldDefaults.IconGap),
-        verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
-    ) {
-        leading?.invoke()
-        Box(Modifier.weight(1f)) { text() }
-        trailing?.invoke()
-    }
+    Icon(icon, null, Modifier.size(MobileFieldDefaults.IconSize))
 }

@@ -7,7 +7,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.material3.HorizontalDivider as MaterialHorizontalDivider
+import androidx.compose.material3.VerticalDivider as MaterialVerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -25,7 +26,7 @@ internal fun dividerPadding(inset: DividerInset): Pair<Dp, Dp> = when (inset) {
 }
 
 /**
- * A 1dp hairline across, from the Divider board. Prefer spacing and grouped cards; a
+ * A 1dp hairline across, from the Divider board (Material3's divider). Prefer spacing and grouped cards; a
  * divider goes only where rows meet, and never after a group's last row.
  *
  * @param modifier applied to the line.
@@ -34,17 +35,11 @@ internal fun dividerPadding(inset: DividerInset): Pair<Dp, Dp> = when (inset) {
 @Composable
 fun HorizontalDivider(modifier: Modifier = Modifier, inset: DividerInset = DividerInset.None) {
     val (start, end) = dividerPadding(inset)
-    Box(
-        modifier
-            .fillMaxWidth()
-            .padding(start = start, end = end)
-            .height(1.dp)
-            .background(AppTheme.colors.border),
-    )
+    MaterialHorizontalDivider(modifier.padding(start = start, end = end), 1.dp, AppTheme.colors.border)
 }
 
 /**
- * A 1dp hairline down, from the Divider board: 24dp tall between groups of icon buttons,
+ * A 1dp hairline down, from the Divider board (Material3's divider): 24dp tall between groups of icon buttons,
  * or the full height between docked panes on a tablet.
  *
  * @param modifier applied to the line.
@@ -52,17 +47,16 @@ fun HorizontalDivider(modifier: Modifier = Modifier, inset: DividerInset = Divid
  */
 @Composable
 fun VerticalDivider(modifier: Modifier = Modifier, fullHeight: Boolean = false) {
-    Box(
-        modifier
-            .then(
-                if (fullHeight) {
-                    Modifier.fillMaxHeight()
-                } else {
-                    Modifier.padding(horizontal = DividerDefaults.VerticalMargin).height(DividerDefaults.VerticalHeight)
-                },
-            )
-            .width(1.dp)
-            .background(AppTheme.colors.border),
+    MaterialVerticalDivider(
+        modifier.then(
+            if (fullHeight) {
+                Modifier.fillMaxHeight()
+            } else {
+                Modifier.padding(horizontal = DividerDefaults.VerticalMargin).height(DividerDefaults.VerticalHeight)
+            },
+        ),
+        1.dp,
+        AppTheme.colors.border,
     )
 }
 

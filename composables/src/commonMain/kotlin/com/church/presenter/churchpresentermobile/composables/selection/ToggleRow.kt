@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileSwitchDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
@@ -52,7 +51,7 @@ fun ToggleRow(
     WithRipple(colors.text) {
         ListItem(
             headlineContent = {
-                Text(label, style = AppTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
+                Text(label, style = AppTheme.typography.bodyLargeMedium)
             },
             modifier = modifier
                 .fillMaxWidth()

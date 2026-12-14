@@ -31,7 +31,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.TabDefaults
@@ -143,7 +142,7 @@ fun Tab(
             icon?.let { TintedIcon(rememberVectorPainter(it), ink, Modifier.size(TabDefaults.IconSize)) }
             BasicText(
                 text = label,
-                style = AppTheme.typography.bodyMedium.copy(color = ink, fontWeight = FontWeight.SemiBold),
+                style = AppTheme.typography.bodyMediumSemiBold.copy(color = ink),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

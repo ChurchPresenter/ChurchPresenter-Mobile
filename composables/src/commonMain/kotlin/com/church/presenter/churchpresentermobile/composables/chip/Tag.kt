@@ -14,17 +14,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.em
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileChipDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.Spinner
 import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.ChipColor
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-
-/** The Tags board's 0.04em letter spacing on capitals. */
-private const val TAG_TRACKING = 0.04
 
 /**
  * A label that is not tappable, from the Tags and badges board: a status, mode, format or
@@ -50,7 +45,7 @@ fun Tag(
 ) {
     val (ink, fill) = AppTheme.colors.tagColors(intent, color)
     val style = if (allCaps) {
-        AppTheme.typography.overline.copy(color = ink, letterSpacing = TAG_TRACKING.em)
+        AppTheme.typography.overlineSpacing04.copy(color = ink)
     } else {
         AppTheme.typography.labelSmall.copy(color = ink)
     }
@@ -90,9 +85,8 @@ fun NumberPill(count: Int, modifier: Modifier = Modifier, accent: Boolean = fals
     ) {
         BasicText(
             text = count.toString(),
-            style = AppTheme.typography.labelSmall.copy(
+            style = AppTheme.typography.labelSmallBold.copy(
                 color = if (accent) colors.onAccent else colors.secondary,
-                fontWeight = FontWeight.Bold,
             ),
         )
     }

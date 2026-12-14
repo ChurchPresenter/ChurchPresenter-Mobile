@@ -26,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.NavigationRailDefaults
@@ -100,9 +99,8 @@ internal fun NavigationRailRow(item: NavigationItem, selected: Boolean, onClick:
         BasicText(
             text = item.label,
             modifier = Modifier.weight(1f),
-            style = AppTheme.typography.bodyLarge.copy(
+            style = (if (selected) AppTheme.typography.bodyLargeBold else AppTheme.typography.bodyLargeMedium).copy(
                 color = colors.content,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

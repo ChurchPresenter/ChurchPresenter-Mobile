@@ -98,7 +98,7 @@ private fun SingleChoiceSegmentedButtonRowScope.Segment(
         ) {
             Text(
                 text = option.label,
-                style = AppTheme.typography.bodyMedium.copy(fontWeight = AppTheme.typography.labelMedium.fontWeight),
+                style = AppTheme.typography.bodyMediumSemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

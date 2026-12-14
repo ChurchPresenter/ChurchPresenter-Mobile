@@ -78,6 +78,9 @@ internal object MobileFieldDefaults {
     val MultilineMinHeight: Dp = AppSizes.size112
     val Radius: Dp = AppRadius.radius12
     val StartPadding: Dp = 14.dp
+
+    /** Above and below a one-line value: (52dp - its 24dp line) / 2. */
+    val VerticalPadding: Dp = 14.dp
     val EndPadding: Dp = 6.dp
     val LabelGap: Dp = 6.dp
     val IconSize: Dp = AppSizes.size20
@@ -317,7 +320,7 @@ internal object ListDefaults {
 }
 
 /** Lists and cards board: the card. */
-internal object CardDefaults {
+internal object MobileCardDefaults {
     val Padding: Dp = AppSpacing.spacing16
     val Gap: Dp = 6.dp
     val Hairline: Dp = 1.dp
@@ -350,7 +353,7 @@ internal object StepperDefaults {
 }
 
 /** Dropdown menu board. */
-internal object MenuDefaults {
+internal object MobileMenuDefaults {
     val MinWidth: Dp = 200.dp
     val MaxWidth: Dp = 320.dp
     /** 5.5 rows of 48dp with their 2dp gaps, plus the 6dp padding: the half row says it scrolls. */

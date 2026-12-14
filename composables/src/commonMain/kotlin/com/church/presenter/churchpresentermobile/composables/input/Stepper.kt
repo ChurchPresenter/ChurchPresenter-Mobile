@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.composables.input
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -11,7 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -19,17 +23,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import com.church.presenter.churchpresentermobile.composables.defaults.StepperDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlColors
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlFrame
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlLook
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_remove_outlined
@@ -81,14 +81,29 @@ fun Stepper(
     enabled: Boolean = true,
 ) {
     val colors = AppTheme.colors
-    val shape = AppTheme.shapes.radius12
-    Row(
-        modifier = modifier
-            .height(StepperDefaults.Height)
-            .background(if (enabled) colors.inputBg else colors.disabledContainer, shape)
-            .border(StepperDefaults.Edge, if (enabled) colors.borderStrong else colors.disabledOutline, shape),
-        verticalAlignment = Alignment.CenterVertically,
+    Surface(
+        modifier = modifier.height(StepperDefaults.Height),
+        shape = AppTheme.shapes.radius12,
+        color = if (enabled) colors.inputBg else colors.disabledContainer,
+        border = BorderStroke(StepperDefaults.Edge, if (enabled) colors.borderStrong else colors.disabledOutline),
     ) {
+        StepperRow(value, onValueChange, range, decreaseContentDescription, increaseContentDescription, step, enabled)
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun StepperRow(
+    value: Int,
+    onValueChange: (Int) -> Unit,
+    range: IntRange,
+    decreaseContentDescription: String,
+    increaseContentDescription: String,
+    step: Int,
+    enabled: Boolean,
+) {
+    val colors = AppTheme.colors
+    Row(verticalAlignment = Alignment.CenterVertically) {
         StepButton(IconsRes.drawable.ic_remove_outlined, decreaseContentDescription, enabled && value > range.first) {
             onValueChange(stepped(value, -step, range))
         }
@@ -98,12 +113,10 @@ fun Stepper(
                 .semantics { liveRegion = LiveRegionMode.Polite },
             contentAlignment = Alignment.Center,
         ) {
-            BasicText(
+            Text(
                 text = value.toString(),
-                style = AppTheme.typography.titleSmall.copy(
-                    color = if (enabled) colors.text else colors.onDisabled,
-                    fontWeight = FontWeight.SemiBold,
-                ),
+                color = if (enabled) colors.text else colors.onDisabled,
+                style = AppTheme.typography.titleSmallSemiBold,
             )
         }
         StepButton(IconsRes.drawable.ic_add, increaseContentDescription, enabled && value < range.last) {
@@ -112,26 +125,27 @@ fun Stepper(
     }
 }
 
+/** A Material3 [IconButton] that steps once on a tap and keeps stepping while held. */
 @Composable
 private fun StepButton(icon: DrawableResource, description: String, enabled: Boolean, onStep: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
     val step by rememberUpdatedState(onStep)
     val stillEnabled by rememberUpdatedState(enabled)
     val colors = AppTheme.colors
-    ControlFrame(
-        onClick = onStep,
-        interactionSource = interactionSource,
-        modifier = Modifier
-            .size(StepperDefaults.Button)
-            .then(if (enabled) Modifier.holdToRepeat(interactionSource, { stillEnabled }) { step() } else Modifier),
-        look = ControlLook(
-            rest = ControlColors(Color.Transparent, colors.accent, null, layer = colors.text),
-            radius = StepperDefaults.ButtonRadius,
-            seeThrough = true,
-        ),
-        enabled = enabled,
-    ) { tint ->
-        TintedIcon(rememberVectorPainter(vectorResource(icon)), tint, Modifier.size(StepperDefaults.Icon), description)
+    WithRipple(colors.text) {
+        IconButton(
+            onClick = onStep,
+            modifier = Modifier
+                .then(rememberFocusRing(interactionSource, enabled, StepperDefaults.ButtonRadius, inside = true))
+                .size(StepperDefaults.Button)
+                .then(if (enabled) Modifier.holdToRepeat(interactionSource, { stillEnabled }) { step() } else Modifier),
+            enabled = enabled,
+            colors = IconButtonColors(Color.Transparent, colors.accent, Color.Transparent, colors.onDisabled),
+            interactionSource = interactionSource,
+            shape = RoundedCornerShape(StepperDefaults.ButtonRadius),
+        ) {
+            Icon(vectorResource(icon), description, Modifier.size(StepperDefaults.Icon))
+        }
     }
 }
 

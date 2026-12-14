@@ -5,11 +5,15 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFieldDefaults
 import com.church.presenter.churchpresentermobile.composables.model.FieldState
@@ -26,7 +30,7 @@ internal fun PickerField(
     text: String?,
     placeholder: String?,
     open: Boolean,
-    onOpen: () -> Unit,
+    onOpen: (() -> Unit)?,
     modifier: Modifier,
     enabled: Boolean,
     interactionSource: MutableInteractionSource,
@@ -39,16 +43,33 @@ internal fun PickerField(
     val state = fieldState(enabled, readOnly = false, problem = problem, focused = open, hovered = hovered)
     val colors = AppTheme.colors.fieldColors(state)
     Column(
-        modifier = modifier.clickable(interactionSource, null, enabled, role = Role.DropdownList, onClick = onOpen),
+        // With no [onOpen] the caller's modifier takes the tap (an exposed dropdown's anchor).
+        modifier = modifier.then(
+            onOpen?.let { Modifier.clickable(interactionSource, null, enabled, role = Role.DropdownList, onClick = it) }
+                ?: Modifier.semantics(mergeDescendants = true) {
+                    role = Role.DropdownList
+                    if (!enabled) disabled()
+                },
+        ),
         verticalArrangement = Arrangement.spacedBy(MobileFieldDefaults.LabelGap),
     ) {
-        label?.let { BasicText(it, style = AppTheme.typography.labelMedium.copy(color = colors.label)) }
-        FieldBox(state, colors, multiline = false, leading, trailing, interactionSource) {
-            BasicText(
-                text = text ?: placeholder.orEmpty(),
-                style = AppTheme.typography.bodyLarge.copy(
-                    color = if (text == null) colors.placeholder else colors.value,
-                ),
+        label?.let { Text(it, color = colors.label, style = AppTheme.typography.labelMedium) }
+        FieldDecoration(
+            value = text.orEmpty(),
+            colors = colors,
+            multiline = false,
+            enabled = enabled,
+            isError = error != null,
+            visualTransformation = VisualTransformation.None,
+            interactionSource = interactionSource,
+            placeholder = placeholder,
+            leading = leading,
+            trailing = trailing,
+        ) {
+            Text(
+                text = text.orEmpty(),
+                color = colors.value,
+                style = AppTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

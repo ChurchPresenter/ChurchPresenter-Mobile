@@ -20,7 +20,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MessageDefaults
@@ -70,7 +69,7 @@ fun Toast(text: String, modifier: Modifier = Modifier) {
         Box(Modifier.size(MessageDefaults.ToastDot).background(colors.accent, AppTheme.shapes.full))
         BasicText(
             text = text,
-            style = AppTheme.typography.bodyMedium.copy(color = colors.accent, fontWeight = FontWeight.Medium),
+            style = AppTheme.typography.bodyMediumMedium.copy(color = colors.accent),
             maxLines = MessageDefaults.TOAST_MAX_LINES,
             overflow = TextOverflow.Ellipsis,
         )

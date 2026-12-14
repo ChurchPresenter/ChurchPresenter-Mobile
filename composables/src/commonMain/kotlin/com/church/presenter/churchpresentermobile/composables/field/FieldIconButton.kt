@@ -2,17 +2,18 @@ package com.church.presenter.churchpresentermobile.composables.field
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFieldDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlColors
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlFrame
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlLook
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
@@ -25,7 +26,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  * @param onClick called when it is pressed.
  * @param modifier applied to the button.
  * @param enabled whether it can be pressed.
- * @param interactionSource drives the hover, pressed and focus looks.
+ * @param interactionSource drives the ripple and the focus ring.
  */
 @Composable
 fun FieldIconButton(
@@ -37,22 +38,18 @@ fun FieldIconButton(
     enabled: Boolean = true,
 ) {
     val colors = AppTheme.colors
-    ControlFrame(
-        onClick = onClick,
-        interactionSource = interactionSource,
-        modifier = modifier.size(MobileFieldDefaults.TrailingButtonSize),
-        look = ControlLook(
-            rest = ControlColors(Color.Transparent, colors.muted, null, layer = colors.text),
-            radius = MobileFieldDefaults.TrailingButtonRadius,
-            seeThrough = true,
-        ),
-        enabled = enabled,
-    ) { content ->
-        TintedIcon(
-            icon = rememberVectorPainter(icon),
-            tint = content,
-            modifier = Modifier.size(MobileFieldDefaults.IconSize),
-            description = contentDescription,
-        )
+    WithRipple(colors.text) {
+        IconButton(
+            onClick = onClick,
+            modifier = modifier
+                .then(rememberFocusRing(interactionSource, enabled, MobileFieldDefaults.TrailingButtonRadius))
+                .size(MobileFieldDefaults.TrailingButtonSize),
+            enabled = enabled,
+            colors = IconButtonColors(Color.Transparent, colors.muted, Color.Transparent, colors.onDisabled),
+            interactionSource = interactionSource,
+            shape = RoundedCornerShape(MobileFieldDefaults.TrailingButtonRadius),
+        ) {
+            Icon(icon, contentDescription, Modifier.size(MobileFieldDefaults.IconSize))
+        }
     }
 }

@@ -1,8 +1,5 @@
 package com.church.presenter.churchpresentermobile.composables
 
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntRect
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.AdaptiveScaffoldDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.CircularProgressDefaults
@@ -17,7 +14,6 @@ import com.church.presenter.churchpresentermobile.composables.input.stepped
 import com.church.presenter.churchpresentermobile.composables.list.listRowHeight
 import com.church.presenter.churchpresentermobile.composables.list.pullFraction
 import com.church.presenter.churchpresentermobile.composables.list.pulledBy
-import com.church.presenter.churchpresentermobile.composables.menu.menuPosition
 import com.church.presenter.churchpresentermobile.composables.model.DividerInset
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.model.NavigationSuiteType
@@ -38,36 +34,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class LayoutLogicTest {
-
-    private val window = IntSize(400, 800)
-    private val menu = IntSize(200, 300)
-
-    @Test
-    fun aMenuOpensBelowItsAnchor() {
-        assertEquals(IntOffset(16, 100), menuPosition(IntRect(16, 52, 216, 100), window, menu, margin = 8, rtl = false))
-    }
-
-    @Test
-    fun aMenuNearTheBottomOpensAbove() {
-        assertEquals(
-            IntOffset(16, 400),
-            menuPosition(IntRect(16, 700, 216, 748), window, menu, margin = 8, rtl = false),
-        )
-    }
-
-    @Test
-    fun aMenuKeepsItsMarginFromTheScreenEdges() {
-        assertEquals(8, menuPosition(IntRect(0, 52, 40, 100), window, menu, margin = 8, rtl = false).x)
-        assertEquals(192, menuPosition(IntRect(380, 52, 400, 100), window, menu, margin = 8, rtl = false).x)
-        // Right to left, it lines up with the anchor's right edge.
-        assertEquals(184, menuPosition(IntRect(300, 52, 384, 100), window, menu, margin = 8, rtl = true).x)
-    }
-
-    @Test
-    fun aMenuThatFitsNeitherWayStaysBelow() {
-        val tall = IntSize(200, 760)
-        assertEquals(100, menuPosition(IntRect(16, 52, 216, 100), window, tall, margin = 8, rtl = false).y)
-    }
 
     @Test
     fun menuEntriesKnowWhatCanBePicked() {

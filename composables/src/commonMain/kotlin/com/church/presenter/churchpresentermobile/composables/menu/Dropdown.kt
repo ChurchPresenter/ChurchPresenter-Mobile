@@ -4,7 +4,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,17 +18,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.defaults.MenuDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileMenuDefaults
 import com.church.presenter.churchpresentermobile.composables.field.PickerField
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
 import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.model.labelOf
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -36,7 +36,7 @@ import org.jetbrains.compose.resources.vectorResource
 private const val HALF_TURN = 180f
 
 /**
- * A field that opens a list to pick one from, from the Dropdown menu board: read-only, with
+ * A field that opens a list to pick one from, from the Dropdown menu board: Material3's [ExposedDropdownMenuBox], restyled: read-only, with
  * a chevron that turns while the menu is open. The menu is as wide as the field.
  *
  * @param selectedKey the picked item's key, or null for none.
@@ -48,6 +48,7 @@ private const val HALF_TURN = 180f
  * @param enabled whether it can be opened.
  * @param interactionSource drives the field's hover look.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Dropdown(
     selectedKey: String?,
@@ -60,30 +61,41 @@ fun Dropdown(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     var open by remember { mutableStateOf(false) }
-    var width by remember { mutableStateOf(0.dp) }
-    val density = LocalDensity.current
     val turn by animateFloatAsState(if (open) HALF_TURN else 0f, tween(TRANSITION_MILLIS, easing = EaseOut))
-    Box(modifier.onSizeChanged { width = with(density) { it.width.toDp() } }) {
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = enabled && it }, modifier = modifier) {
         PickerField(
             label = label,
             text = entries.labelOf(selectedKey),
             placeholder = placeholder,
             open = open,
-            onOpen = { open = true },
-            modifier = Modifier,
+            onOpen = null,
+            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
             enabled = enabled,
             interactionSource = interactionSource,
             trailing = {
-                TintedIcon(
-                    rememberVectorPainter(vectorResource(IconsRes.drawable.ic_keyboard_arrow_down)),
-                    if (enabled) AppTheme.colors.muted else AppTheme.colors.onDisabled,
-                    Modifier.size(MenuDefaults.ChevronSize).rotate(turn),
+                Icon(
+                    vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
+                    null,
+                    Modifier.size(MobileMenuDefaults.ChevronSize).rotate(turn),
                 )
             },
         )
-        MenuEntries(open, { open = false }, entries, selectedKey, width) {
-            open = false
-            onSelect(it)
+        ExposedDropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            modifier = Modifier.heightIn(max = MobileMenuDefaults.MaxHeight),
+            shape = AppTheme.shapes.radius12,
+            containerColor = AppTheme.colors.surface,
+            tonalElevation = 0.dp,
+            shadowElevation = AppTheme.elevation.level3,
+            border = menuEdge(),
+        ) {
+            MenuColumn {
+                MenuLines(entries, selectedKey) {
+                    open = false
+                    onSelect(it)
+                }
+            }
         }
     }
 }
@@ -110,37 +122,30 @@ fun OverflowMenu(
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         IconButton(icon, contentDescription, onClick = { open = true }, enabled = enabled)
-        MenuEntries(open, { open = false }, entries, selectedKey = null, minWidth = MenuDefaults.MinWidth) {
-            open = false
-            onSelect(it)
+        Menu(open, { open = false }, minWidth = MobileMenuDefaults.MinWidth) {
+            MenuLines(entries, selectedKey = null) {
+                open = false
+                onSelect(it)
+            }
         }
     }
 }
 
-/** [entries] drawn as a [Menu]. */
+/** [entries] as [MenuItem], [MenuHeader] and [MenuDivider] lines. */
 @Composable
-internal fun MenuEntries(
-    expanded: Boolean,
-    onDismiss: () -> Unit,
-    entries: List<MenuEntry>,
-    selectedKey: String?,
-    minWidth: Dp,
-    onPick: (String) -> Unit,
-) {
-    Menu(expanded, onDismiss, minWidth = minWidth) {
-        entries.forEach { entry ->
-            when (entry) {
-                is MenuEntry.Item -> MenuItem(
-                    text = entry.label,
-                    onClick = { onPick(entry.key) },
-                    icon = entry.icon,
-                    selected = entry.key == selectedKey,
-                    danger = entry.danger,
-                    enabled = entry.enabled,
-                )
-                is MenuEntry.Header -> MenuHeader(entry.title)
-                MenuEntry.Divider -> MenuDivider()
-            }
+internal fun MenuLines(entries: List<MenuEntry>, selectedKey: String?, onPick: (String) -> Unit) {
+    entries.forEach { entry ->
+        when (entry) {
+            is MenuEntry.Item -> MenuItem(
+                text = entry.label,
+                onClick = { onPick(entry.key) },
+                icon = entry.icon,
+                selected = entry.key == selectedKey,
+                danger = entry.danger,
+                enabled = entry.enabled,
+            )
+            is MenuEntry.Header -> MenuHeader(entry.title)
+            MenuEntry.Divider -> MenuDivider()
         }
     }
 }
