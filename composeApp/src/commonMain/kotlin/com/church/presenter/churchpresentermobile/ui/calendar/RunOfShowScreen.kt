@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
+import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,8 +26,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_content_copy_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -255,7 +254,6 @@ private fun ArmedSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
             checked = armed,
             onCheckedChange = onArmed,
             modifier = Modifier.testTag(CalendarTags.RUN_ARMED),
-            colors = SwitchDefaults.colors(checkedTrackColor = colors.accent, checkedThumbColor = colors.onAccent),
         )
     }
 }

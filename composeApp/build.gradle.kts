@@ -969,6 +969,8 @@ kotlin {
             implementation(project(":icons"))
             // Design tokens and AppTheme (see theme/build.gradle.kts).
             implementation(project(":theme"))
+            // The shared components, restyled Material3 (see composables/AGENT.md).
+            implementation(project(":composables"))
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor)
             implementation(libs.compose.ui)
