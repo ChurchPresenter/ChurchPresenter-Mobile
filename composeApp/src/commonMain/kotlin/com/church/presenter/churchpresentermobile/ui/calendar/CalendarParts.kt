@@ -29,7 +29,6 @@ import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColor
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal val CardShape = RoundedCornerShape(14.dp)
-internal val ChipShape = RoundedCornerShape(20.dp)
 internal val PagePadding: Dp = 16.dp
 
 /** A small caps label over a group, optionally with a count on the right. */
@@ -46,39 +45,6 @@ internal fun CalendarOverline(label: String, modifier: Modifier = Modifier, trai
             modifier = Modifier.weight(1f),
         )
         if (trailing != null) Text(trailing, color = colors.muted, fontSize = 12.sp)
-    }
-}
-
-/** A pill that is either on or off — the filter tabs and the timing chips. */
-@Composable
-internal fun CalendarChip(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    dim: Boolean = false,
-) {
-    val colors = LocalAppColors.current
-    val fill = when {
-        selected && !dim -> colors.accent
-        selected -> colors.accentTint
-        else -> colors.surface
-    }
-    val stroke = if (selected) colors.accent else colors.borderSubtle
-    val text = when {
-        selected && !dim -> colors.onAccent
-        selected -> colors.accent
-        else -> colors.secondary
-    }
-    Box(
-        modifier = modifier
-            .clip(ChipShape)
-            .background(fill)
-            .border(1.dp, stroke, ChipShape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 13.dp, vertical = 7.dp),
-    ) {
-        Text(label, color = text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }
 

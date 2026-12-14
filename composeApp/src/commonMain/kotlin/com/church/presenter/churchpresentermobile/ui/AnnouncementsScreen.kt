@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
@@ -32,6 +33,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -166,15 +168,16 @@ fun AnnouncementsScreen(
         ) {
             // ── Type (extra — not in the base design) ─────────────────────
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 AnnouncementType.entries.forEach { t ->
-                    Chip(
+                    FilterChip(
                         label = announcementTypeLabel(t),
                         selected = form.type == t,
+                        onSelectedChange = { viewModel.update { it.copy(type = t) } },
                         modifier = Modifier.testTag(UiTags.announceType(t.name)),
-                    ) { viewModel.update { it.copy(type = t) } }
+                    )
                 }
             }
 
@@ -431,26 +434,6 @@ private fun Overline(label: String) {
         letterSpacing = 0.05.em,
     )
     Spacer(Modifier.height(8.dp))
-}
-
-@Composable
-private fun Chip(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (selected) colors.accentTint else colors.surface)
-            .border(1.dp, if (selected) colors.accent else colors.borderSubtle, RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-    ) {
-        Text(
-            label,
-            color = if (selected) colors.accent else colors.secondary,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-        )
-    }
 }
 
 @Composable

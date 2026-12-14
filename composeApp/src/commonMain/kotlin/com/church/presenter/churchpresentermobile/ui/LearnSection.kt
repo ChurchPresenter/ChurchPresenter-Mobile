@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.model.blogPage
@@ -16,6 +17,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_refresh_outlined
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
@@ -28,7 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -152,15 +153,15 @@ internal fun LearnContent(
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
+                label = stringResource(Res.string.learn_tab_tutorials),
                 selected = !showsBlog,
-                onClick = { onShowBlog(false) },
-                label = { Text(stringResource(Res.string.learn_tab_tutorials)) },
+                onSelectedChange = { onShowBlog(false) },
                 modifier = Modifier.testTag(UiTags.LEARN_TAB_TUTORIALS),
             )
             FilterChip(
+                label = stringResource(Res.string.learn_tab_blog),
                 selected = showsBlog,
-                onClick = { onShowBlog(true) },
-                label = { Text(stringResource(Res.string.learn_tab_blog)) },
+                onSelectedChange = { onShowBlog(true) },
                 modifier = Modifier.testTag(UiTags.LEARN_TAB_BLOG),
             )
         }
@@ -313,19 +314,19 @@ private fun BlogList(
 private fun CategoryChips(categories: List<BlogCategory>, selected: String?, onSelect: (String?) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         FilterChip(
+            label = stringResource(Res.string.learn_blog_all),
             selected = selected == null,
-            onClick = { onSelect(null) },
-            label = { Text(stringResource(Res.string.learn_blog_all)) },
+            onSelectedChange = { onSelect(null) },
             modifier = Modifier.testTag(UiTags.learnCategory(null)),
         )
         categories.forEach { category ->
             FilterChip(
+                label = category.label,
                 selected = selected == category.key,
-                onClick = { onSelect(category.key) },
-                label = { Text(category.label) },
+                onSelectedChange = { onSelect(category.key) },
                 modifier = Modifier.testTag(UiTags.learnCategory(category.key)),
             )
         }
