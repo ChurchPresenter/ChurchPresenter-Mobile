@@ -46,20 +46,29 @@ fun AlertDialog(
     text: String? = null,
     dismiss: (@Composable () -> Unit)? = null,
 ) {
-    DialogCard(onDismissRequest, modifier) {
-        BasicText(
-            text = title,
-            modifier = Modifier.semantics { heading() },
-            style = AppTheme.typography.titleMedium.copy(color = AppTheme.colors.text),
-        )
-        text?.let { BasicText(it, style = AppTheme.typography.bodyMedium.copy(color = AppTheme.colors.muted)) }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(AlertDialogDefaults.ActionGap, Alignment.End),
-        ) {
-            dismiss?.invoke()
-            confirm()
-        }
+    DialogCard(onDismissRequest, modifier) { AlertDialogContent(title, text, confirm, dismiss) }
+}
+
+/** The dialog's content, without the window: what a screenshot captures. */
+@Composable
+internal fun AlertDialogContent(
+    title: String,
+    text: String?,
+    confirm: @Composable () -> Unit,
+    dismiss: (@Composable () -> Unit)?,
+) {
+    BasicText(
+        text = title,
+        modifier = Modifier.semantics { heading() },
+        style = AppTheme.typography.titleMedium.copy(color = AppTheme.colors.text),
+    )
+    text?.let { BasicText(it, style = AppTheme.typography.bodyMedium.copy(color = AppTheme.colors.muted)) }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(AlertDialogDefaults.ActionGap, Alignment.End),
+    ) {
+        dismiss?.invoke()
+        confirm()
     }
 }
 

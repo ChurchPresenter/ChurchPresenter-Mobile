@@ -1,22 +1,26 @@
 package com.church.presenter.churchpresentermobile.composables.button
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import com.church.presenter.churchpresentermobile.composables.defaults.BadgeDefaults
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFabDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlFrame
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlLook
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.disabledLook
 import com.church.presenter.churchpresentermobile.composables.foundation.floatingRest
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
@@ -48,30 +52,34 @@ fun FloatingActionButton(
     badge: Int = 0,
 ) {
     val elevation = AppTheme.elevation
-    Box(modifier = modifier) {
-        ControlFrame(
-            onClick = onClick,
-            interactionSource = interactionSource,
-            modifier = Modifier.size(MobileFabDefaults.Size),
-            look = ControlLook(
-                rest = AppTheme.colors.floatingRest(intent),
-                radius = MobileFabDefaults.Radius,
-                shadow = elevation.level2,
-                hoveredShadow = elevation.level3,
-                pressedShadow = elevation.level1,
-            ),
-            enabled = enabled,
-        ) { content ->
-            TintedIcon(
-                icon = rememberVectorPainter(icon),
-                tint = content,
-                modifier = Modifier.size(MobileFabDefaults.IconSize),
-                description = contentDescription,
-            )
+    val rest = AppTheme.colors.floatingRest(intent)
+    val look = if (enabled) rest else AppTheme.colors.disabledLook(rest, seeThrough = false)
+    val shadow = if (enabled) {
+        FloatingActionButtonDefaults.elevation(elevation.level2, elevation.level1, elevation.level2, elevation.level3)
+    } else {
+        FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
+    }
+    BadgedBox(
+        badge = { Badge(badge) },
+        modifier = modifier,
+    ) {
+        WithRipple(rest.layer, ripple = enabled) {
+            // Material's FAB has no `enabled`: a disabled one keeps its press to itself.
+            FloatingActionButton(
+                onClick = { if (enabled) onClick() },
+                modifier = Modifier
+                    .then(rememberFocusRing(interactionSource, enabled, MobileFabDefaults.Radius))
+                    .size(MobileFabDefaults.Size)
+                    .then(if (enabled) Modifier else Modifier.semantics { disabled() })
+                    .then(look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) } ?: Modifier),
+                shape = RoundedCornerShape(MobileFabDefaults.Radius),
+                containerColor = look.container,
+                contentColor = look.content,
+                elevation = shadow,
+                interactionSource = interactionSource,
+            ) {
+                Icon(icon, contentDescription, Modifier.size(MobileFabDefaults.IconSize))
+            }
         }
-        Badge(
-            count = badge,
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = BadgeDefaults.Offset, y = -BadgeDefaults.Offset),
-        )
     }
 }

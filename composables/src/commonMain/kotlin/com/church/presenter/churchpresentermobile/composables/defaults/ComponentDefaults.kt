@@ -22,9 +22,7 @@ internal object FocusRingDefaults {
 /** The loading spinner. */
 internal object SpinnerDefaults {
     val Stroke: Dp = 2.dp
-    const val SWEEP = 270f
     const val FULL_TURN = 360f
-    const val TURN_MILLIS = 800
 }
 
 /** Standard button board. */
@@ -59,6 +57,9 @@ internal object BadgeDefaults {
     val SidePadding: Dp = 6.dp
     val Ring: Dp = 2.dp
     val Offset: Dp = 6.dp
+
+    /** The side padding Material3's large badge already has; the board's 6dp includes it. */
+    val MaterialPadding: Dp = 4.dp
     const val MAX_COUNT = 99
 }
 
@@ -198,8 +199,6 @@ internal object ProgressDefaults {
     val OverlayPadding: Dp = AppSpacing.spacing20
     val OverlayGap: Dp = 10.dp
     val OverlayMaxWidth: Dp = 400.dp
-    const val INDETERMINATE_SEGMENT = 0.3f
-    const val INDETERMINATE_MILLIS = 1_200
 }
 
 /** Chips board, and the Tags and badges board. */
@@ -248,7 +247,7 @@ internal object CircularProgressDefaults {
 }
 
 /** Switch and toggle row board. */
-internal object SwitchDefaults {
+internal object MobileSwitchDefaults {
     val TrackWidth: Dp = AppSizes.size52
     val TrackHeight: Dp = 32.dp
     val TouchHeight: Dp = AppSizes.size48
@@ -283,7 +282,7 @@ internal object SelectionDefaults {
 }
 
 /** Slider board. */
-internal object SliderDefaults {
+internal object MobileSliderDefaults {
     val TouchHeight: Dp = AppSizes.size48
     val Track: Dp = AppSpacing.spacing04
     val Thumb: Dp = AppSizes.size20

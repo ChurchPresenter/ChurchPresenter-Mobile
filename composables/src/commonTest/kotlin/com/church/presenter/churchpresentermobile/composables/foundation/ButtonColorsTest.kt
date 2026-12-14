@@ -6,6 +6,7 @@ import com.church.presenter.churchpresentermobile.composables.button.iconButtonR
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.appColorsFor
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -13,8 +14,8 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 /**
- * The component boards list each hover and pressed color worked out; these check the mix
- * reproduces them, so a change to the rule or a token shows up here.
+ * The component boards list each hover and pressed color worked out; these check that the
+ * ripple's state layer (the layer color at [StateAlpha] over the fill) reproduces them, so a change to the rule or a token shows up here.
  */
 class ButtonColorsTest {
 
@@ -23,7 +24,13 @@ class ButtonColorsTest {
 
     private fun button(hierarchy: ButtonHierarchy, intent: ButtonIntent, state: ControlState, isDark: Boolean = false) =
         appColorsFor(isDark).let {
-            it.inState(it.buttonRest(hierarchy, intent), state, hierarchy == ButtonHierarchy.Tertiary)
+            val rest = it.buttonRest(hierarchy, intent)
+            if (state == ControlState.Disabled) {
+                it.disabledLook(rest, seeThrough = hierarchy == ButtonHierarchy.Tertiary)
+            } else {
+                // What the ripple's state layer draws: the layer color at 8% or 12% over the fill.
+                rest.copy(container = stateFill(rest.container, rest.layer, state))
+            }
         }
 
     @Test
@@ -120,20 +127,24 @@ class ButtonColorsTest {
         val neutral = light.floatingRest(ButtonIntent.Neutral)
         assertEquals(light.accent, neutral.content)
         assertNotNull(neutral.edge)
-        assertColorNear(Color(0xFFECF4EF), light.inState(neutral, ControlState.Hovered, seeThrough = false).container)
+        assertColorNear(Color(0xFFECF4EF), light.layered(neutral, ControlState.Hovered).container)
         assertColorNear(
             Color(0xFFCE9B47),
-            light.inState(light.floatingRest(ButtonIntent.Warning), ControlState.Pressed, false).container,
+            light.layered(light.floatingRest(ButtonIntent.Warning), ControlState.Pressed).container,
         )
     }
 
     @Test
     fun iconButtonsLayerTextPrimaryUnderTheirIcon() {
         val tile = light.iconButtonRest(IconButtonStyle.Tile)
-        assertColorNear(Color(0xFFEDEDED), light.inState(tile, ControlState.Hovered, false).container)
+        assertColorNear(Color(0xFFEDEDED), light.layered(tile, ControlState.Hovered).container)
         val plain = light.iconButtonRest(IconButtonStyle.Plain)
         assertEquals(light.secondary, plain.content)
         assertEquals(light.text, plain.layer)
         assertEquals(light.accent, light.iconButtonRest(IconButtonStyle.Accent).content)
     }
+
+    /** [rest] with the ripple's state layer for [state] over its fill. */
+    private fun AppColors.layered(rest: ControlColors, state: ControlState) =
+        rest.copy(container = stateFill(rest.container, rest.layer, state))
 }

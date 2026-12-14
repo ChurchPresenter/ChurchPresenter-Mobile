@@ -12,14 +12,14 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 
 /** A switch's track, its edge (null for none), and its knob. */
 @Immutable
-internal data class SwitchColors(val track: Color, val edge: Color?, val knob: Color)
+internal data class SwitchLook(val track: Color, val edge: Color?, val knob: Color)
 
 /** The Switch board: off is an outlined field-color track, on is primary. */
-internal fun AppColors.switchColors(checked: Boolean, enabled: Boolean): SwitchColors = when {
-    !enabled && checked -> SwitchColors(onDisabled, null, disabledContainer)
-    !enabled -> SwitchColors(disabledContainer, disabledOutline, onDisabled)
-    checked -> SwitchColors(accent, null, onAccent)
-    else -> SwitchColors(inputBg, borderStrong, muted)
+internal fun AppColors.switchColors(checked: Boolean, enabled: Boolean): SwitchLook = when {
+    !enabled && checked -> SwitchLook(onDisabled, null, disabledContainer)
+    !enabled -> SwitchLook(disabledContainer, disabledOutline, onDisabled)
+    checked -> SwitchLook(accent, null, onAccent)
+    else -> SwitchLook(inputBg, borderStrong, muted)
 }
 
 /** A checkbox's or radio's box fill, border, and mark. */

@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.assertColorNear
 import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
-import com.church.presenter.churchpresentermobile.composables.defaults.SwitchDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileSwitchDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.ControlState
 import com.church.presenter.churchpresentermobile.composables.foundation.StateAlpha
 import com.church.presenter.churchpresentermobile.ui.theme.appColorsFor
@@ -19,21 +19,21 @@ class SelectionLogicTest {
 
     @Test
     fun aSwitchIsAnOutlinedFieldWhenOffAndPrimaryWhenOn() {
-        assertEquals(SwitchColors(light.inputBg, light.borderStrong, light.muted), light.switchColors(false, true))
-        assertEquals(SwitchColors(dark.accent, null, dark.onAccent), dark.switchColors(true, true))
+        assertEquals(SwitchLook(light.inputBg, light.borderStrong, light.muted), light.switchColors(false, true))
+        assertEquals(SwitchLook(dark.accent, null, dark.onAccent), dark.switchColors(true, true))
         assertEquals(
-            SwitchColors(light.disabledContainer, light.disabledOutline, light.onDisabled),
+            SwitchLook(light.disabledContainer, light.disabledOutline, light.onDisabled),
             light.switchColors(false, false),
         )
-        assertEquals(SwitchColors(light.onDisabled, null, light.disabledContainer), light.switchColors(true, false))
+        assertEquals(SwitchLook(light.onDisabled, null, light.disabledContainer), light.switchColors(true, false))
     }
 
     @Test
     fun theKnobGrowsWhenOnAndMoreWhilePressed() {
-        assertEquals(SwitchDefaults.KnobOff, knobSize(checked = false, pressed = false))
-        assertEquals(SwitchDefaults.KnobOn, knobSize(checked = true, pressed = false))
-        assertEquals(SwitchDefaults.KnobPressed, knobSize(checked = false, pressed = true))
-        assertEquals(SwitchDefaults.KnobPressed, knobSize(checked = true, pressed = true))
+        assertEquals(MobileSwitchDefaults.KnobOff, knobSize(checked = false, pressed = false))
+        assertEquals(MobileSwitchDefaults.KnobOn, knobSize(checked = true, pressed = false))
+        assertEquals(MobileSwitchDefaults.KnobPressed, knobSize(checked = false, pressed = true))
+        assertEquals(MobileSwitchDefaults.KnobPressed, knobSize(checked = true, pressed = true))
     }
 
     @Test
@@ -92,8 +92,8 @@ class SelectionLogicTest {
 
     @Test
     fun aToggleRowIsTallerWithADescription() {
-        assertEquals(SwitchDefaults.RowHeight, toggleRowHeight(null))
-        assertEquals(SwitchDefaults.RowHeightWithDescription, toggleRowHeight("Shown on the stage display"))
+        assertEquals(MobileSwitchDefaults.RowHeight, toggleRowHeight(null))
+        assertEquals(MobileSwitchDefaults.RowHeightWithDescription, toggleRowHeight("Shown on the stage display"))
     }
 
     @Test

@@ -53,6 +53,12 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
+            // Screenshot goldens; only `screenshotTest` runs them (below).
+            implementation(libs.roborazzi.composeDesktop)
+        }
+        // The screenshot harness passes ComposeUiTest blocks around; declared once, as in :composeApp.
+        jvmTest {
+            languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
         }
     }
 }
@@ -145,4 +151,49 @@ tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
             }
         }
     }
+}
+
+// ---------------------------------------------------------------------------
+// Screenshot tests (Roborazzi, on the JVM target), as in :composeApp.
+//
+//   ./gradlew :composables:screenshotTest -Precord   → (re)write the goldens
+//   ./gradlew :composables:screenshotTest            → verify against them
+//
+// The goldens in composables/screenshots are committed and recorded on Linux by
+// the Tests workflow's record run, never on a Mac (AGENT.md). They assert nothing
+// about behaviour, so jvmTest, the run JaCoCo measures, leaves them out.
+// ---------------------------------------------------------------------------
+val screenshotTestPackage = "com.church.presenter.churchpresentermobile.composables.screenshot.*"
+
+tasks.withType<AbstractTestTask>().configureEach {
+    if (name != "screenshotTest") filter.excludeTestsMatching(screenshotTestPackage)
+}
+
+val recordScreenshots = providers.gradleProperty("record").isPresent
+
+tasks.register<Test>("screenshotTest") {
+    group = "verification"
+    description = "Renders every component in every state and diffs it against the committed golden."
+
+    val jvmTestCompilation = kotlin.targets.getByName("jvm").compilations.getByName("test")
+    testClassesDirs = jvmTestCompilation.output.classesDirs
+    classpath = jvmTestCompilation.output.allOutputs + (jvmTestCompilation.runtimeDependencyFiles ?: files())
+    filter.includeTestsMatching(screenshotTestPackage)
+
+    // Read inside the test JVM: set on the command line they would reach only the daemon.
+    systemProperty("roborazzi.test.record", recordScreenshots.toString())
+    systemProperty("roborazzi.test.verify", (!recordScreenshots).toString())
+    systemProperty("roborazzi.test.compare", (!recordScreenshots).toString())
+    systemProperty("roborazzi.output.dir", layout.buildDirectory.dir("outputs/roborazzi").get().asFile.path)
+
+    // The goldens are the input when verifying, so an edited PNG re-runs the task;
+    // when recording they are the output, and recording is always what was asked for.
+    if (recordScreenshots) {
+        outputs.upToDateWhen { false }
+    } else {
+        inputs.dir(layout.projectDirectory.dir("screenshots"))
+            .withPropertyName("goldens")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    }
+    maxParallelForks = 1
 }

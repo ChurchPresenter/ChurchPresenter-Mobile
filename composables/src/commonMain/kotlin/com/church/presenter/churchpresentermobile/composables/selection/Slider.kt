@@ -44,7 +44,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.font.FontWeight
-import com.church.presenter.churchpresentermobile.composables.defaults.SliderDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileSliderDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.ControlState
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
 import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
@@ -76,9 +76,9 @@ internal fun fractionOf(value: Float, range: ClosedFloatingPointRange<Float>): F
 internal fun keyStep(range: ClosedFloatingPointRange<Float>, steps: Int, page: Boolean): Float {
     val span = range.endInclusive - range.start
     return when {
-        page -> span * SliderDefaults.PAGE_FRACTION
+        page -> span * MobileSliderDefaults.PAGE_FRACTION
         steps > 0 -> span / (steps + 1)
-        else -> span * SliderDefaults.ARROW_FRACTION
+        else -> span * MobileSliderDefaults.ARROW_FRACTION
     }
 }
 
@@ -114,7 +114,7 @@ fun Slider(
     val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = controlState(enabled, loading = false, hovered = hovered, pressed = dragging, focused = focused)
     val thumb by animateDpAsState(
-        if (dragging) SliderDefaults.ThumbPressed else SliderDefaults.Thumb,
+        if (dragging) MobileSliderDefaults.ThumbPressed else MobileSliderDefaults.Thumb,
         tween(TRANSITION_MILLIS, easing = EaseOut),
     )
     val change by rememberUpdatedState(onValueChange)
@@ -126,7 +126,7 @@ fun Slider(
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
-            .height(SliderDefaults.TouchHeight)
+            .height(MobileSliderDefaults.TouchHeight)
             .hoverable(interactionSource, enabled)
             .focusable(enabled, interactionSource)
             .sliderInput(value, valueRange, steps, enabled) { change(it) }
@@ -155,9 +155,9 @@ fun Slider(
         contentAlignment = Alignment.CenterStart,
     ) {
         val width = maxWidth
-        Canvas(Modifier.fillMaxWidth().height(SliderDefaults.TouchHeight)) {
-            val track = SliderDefaults.Track.toPx()
-            val inset = SliderDefaults.ThumbPressed.toPx() / 2
+        Canvas(Modifier.fillMaxWidth().height(MobileSliderDefaults.TouchHeight)) {
+            val track = MobileSliderDefaults.Track.toPx()
+            val inset = MobileSliderDefaults.ThumbPressed.toPx() / 2
             val usable = size.width - inset * 2
             val y = size.height / 2
             val x = inset + usable * fraction
@@ -167,31 +167,31 @@ fun Slider(
             for (stop in 1..steps) {
                 val sx = inset + usable * stop / (steps + 1)
                 val dot = if (sx <= x) {
-                    colors.onAccent.copy(alpha = SliderDefaults.TICK_ALPHA).compositeOver(active)
+                    colors.onAccent.copy(alpha = MobileSliderDefaults.TICK_ALPHA).compositeOver(active)
                 } else {
                     colors.muted
                 }
-                drawCircle(dot, SliderDefaults.Tick.toPx() / 2, Offset(sx, y))
+                drawCircle(dot, MobileSliderDefaults.Tick.toPx() / 2, Offset(sx, y))
             }
             val center = Offset(x, y)
-            drawCircle(halo, thumb.toPx() / 2 + SliderDefaults.Halo.toPx(), center)
+            drawCircle(halo, thumb.toPx() / 2 + MobileSliderDefaults.Halo.toPx(), center)
             ring?.let {
-                val gap = SliderDefaults.FocusGap.toPx()
-                val stroke = SliderDefaults.FocusRing.toPx()
+                val gap = MobileSliderDefaults.FocusGap.toPx()
+                val stroke = MobileSliderDefaults.FocusRing.toPx()
                 drawCircle(it, thumb.toPx() / 2 + gap + stroke / 2, center, style = Stroke(stroke))
             }
             drawCircle(colors.surface, thumb.toPx() / 2, center)
-            drawCircle(active, thumb.toPx() / 2 - SliderDefaults.ThumbRing.toPx(), center)
+            drawCircle(active, thumb.toPx() / 2 - MobileSliderDefaults.ThumbRing.toPx(), center)
         }
         if (dragging && valueLabel != null) {
-            val inset = SliderDefaults.ThumbPressed / 2
+            val inset = MobileSliderDefaults.ThumbPressed / 2
             val x = inset + (width - inset * 2) * fraction
             BasicText(
                 text = valueLabel(value),
                 modifier = Modifier
-                    .offset(x = x - SliderDefaults.BubbleHalfWidth, y = -SliderDefaults.BubbleRise)
+                    .offset(x = x - MobileSliderDefaults.BubbleHalfWidth, y = -MobileSliderDefaults.BubbleRise)
                     .background(colors.accent, AppTheme.shapes.radius08)
-                    .padding(horizontal = SliderDefaults.BubblePaddingX, vertical = SliderDefaults.BubblePaddingY),
+                    .padding(horizontal = MobileSliderDefaults.BubblePaddingX, vertical = MobileSliderDefaults.BubblePaddingY),
                 style = AppTheme.typography.labelSmall.copy(color = colors.onAccent, fontWeight = FontWeight.Bold),
             )
         }
@@ -259,7 +259,7 @@ fun SliderRow(
     enabled: Boolean = true,
 ) {
     val colors = AppTheme.colors
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(SliderDefaults.RowGap)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(MobileSliderDefaults.RowGap)) {
         Row(Modifier.fillMaxWidth()) {
             BasicText(label, Modifier.weight(1f), style = AppTheme.typography.labelMedium.copy(color = colors.muted))
             BasicText(

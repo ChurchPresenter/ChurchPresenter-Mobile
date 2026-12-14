@@ -9,6 +9,8 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.material3.RippleConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -47,9 +49,27 @@ internal object StateAlpha {
     /** Hovered: only with a pointer (tablet with mouse, trackpad or stylus hover). */
     const val HOVER = 0.08f
 
-    /** Pressed: the main touch feedback. No ripple, no size change. */
+    /** Pressed: the main touch feedback, the ripple's strength. */
     const val PRESSED = 0.12f
+
+    /** Dragged: Material's value; the boards draw no drag state. */
+    const val DRAGGED = 0.16f
 }
+
+/**
+ * The ripple every control in the module uses: Material3's, in [color], at the States
+ * board's strengths. Keyboard focus draws no layer: it shows as the focus ring, which a
+ * tap never brings.
+ */
+internal fun rippleFor(color: Color): RippleConfiguration = RippleConfiguration(
+    color = color,
+    rippleAlpha = RippleAlpha(
+        draggedAlpha = StateAlpha.DRAGGED,
+        focusedAlpha = 0f,
+        hoveredAlpha = StateAlpha.HOVER,
+        pressedAlpha = StateAlpha.PRESSED,
+    ),
+)
 
 /**
  * The fill for [state]: the content color at 8% (hovered) or 12% (pressed) over [fill].

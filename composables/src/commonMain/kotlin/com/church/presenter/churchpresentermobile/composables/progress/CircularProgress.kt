@@ -1,26 +1,23 @@
 package com.church.presenter.churchpresentermobile.composables.progress
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.progressSemantics
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.CircularProgressDefaults
-import com.church.presenter.churchpresentermobile.composables.defaults.SpinnerDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.Spinner
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -48,7 +45,8 @@ internal fun statusMark(status: ProgressStatus): DrawableResource? = when (statu
 }
 
 /**
- * The one spinner, from the Circular progress board: a 270° arc turning once every 0.8s.
+ * The one spinner, from the Circular progress board: Material3's indeterminate
+ * [CircularProgressIndicator], in the board's sizes and colors.
  *
  * Show it only after 300ms of waiting and keep it at least 500ms, and give it a
  * [contentDescription] ("Connecting…") when the wait may be long.
@@ -79,7 +77,8 @@ fun ProgressSpinner(
 }
 
 /**
- * A 56dp ring for work that can be measured, from the Circular progress board: the
+ * A 56dp ring for work that can be measured, from the Circular progress board: Material3's
+ * determinate [CircularProgressIndicator], restyled, with the
  * percent inside while running, a check when finished, "!" when failed, a pause mark when
  * paused. Colors follow [LinearProgress]'s.
  *
@@ -92,40 +91,29 @@ fun CircularProgress(progress: Float, status: ProgressStatus, modifier: Modifier
     val colors = AppTheme.colors
     val fill = colors.progressFill(status)
     val fraction = filledFraction(progress, status) ?: 0f
-    val track = colors.controlOutline
+    // One node for a screen reader: the ring's value, with the percent or mark it shows.
     Box(
-        modifier
-            .size(CircularProgressDefaults.Ring)
-            .progressSemantics(fraction),
+        modifier.size(CircularProgressDefaults.Ring).progressSemantics(fraction),
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.fillMaxSize()) {
-            val width = CircularProgressDefaults.RingStroke.toPx()
-            val inset = Offset(width / 2, width / 2)
-            val ring = Size(size.width - width, size.height - width)
-            drawArc(track, 0f, SpinnerDefaults.FULL_TURN, false, inset, ring, style = Stroke(width))
-            drawArc(
-                color = fill,
-                startAngle = CircularProgressDefaults.TWELVE_O_CLOCK,
-                sweepAngle = SpinnerDefaults.FULL_TURN * fraction,
-                useCenter = false,
-                topLeft = inset,
-                size = ring,
-                style = Stroke(width, cap = StrokeCap.Round),
-            )
-        }
+        CircularProgressIndicator(
+            progress = { fraction },
+            modifier = Modifier.fillMaxSize().clearAndSetSemantics {},
+            color = fill,
+            strokeWidth = CircularProgressDefaults.RingStroke,
+            trackColor = colors.controlOutline,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+        )
         val mark = statusMark(status)
         if (mark == null) {
-            BasicText(
+            Text(
                 text = "${(fraction * PERCENT).toInt()}%",
-                style = AppTheme.typography.labelMedium.copy(color = colors.text, fontWeight = FontWeight.Bold),
+                color = colors.text,
+                style = AppTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
             )
         } else {
-            TintedIcon(
-                rememberVectorPainter(vectorResource(mark)),
-                fill,
-                Modifier.size(CircularProgressDefaults.MarkSize),
-            )
+            Icon(vectorResource(mark), null, Modifier.size(CircularProgressDefaults.MarkSize), tint = fill)
         }
     }
 }

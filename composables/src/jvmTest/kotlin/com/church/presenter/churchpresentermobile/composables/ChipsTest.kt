@@ -8,8 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -40,11 +40,11 @@ class ChipsTest {
                 FilterChip("Locked", false, {}, enabled = false)
             }
         }
-        onNodeWithText("Hymns").assertIsOff().performClick()
+        onNodeWithText("Hymns").assertIsNotSelected().performClick()
         assertEquals(true, hymns)
-        onNodeWithText("Hymns").assertIsOn().performClick()
+        onNodeWithText("Hymns").assertIsSelected().performClick()
         assertEquals(false, hymns)
-        onNodeWithText("Songs").assertIsOn()
+        onNodeWithText("Songs").assertIsSelected()
         onNodeWithText("Locked").assertIsNotEnabled()
         onNodeWithText("Hymns").performMouseInput { enter(center) }
         waitForIdle()

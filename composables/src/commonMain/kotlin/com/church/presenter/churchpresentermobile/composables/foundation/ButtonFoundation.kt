@@ -1,23 +1,25 @@
 package com.church.presenter.churchpresentermobile.composables.foundation
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -26,9 +28,9 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
- * A control's fill, content color, and edge (null for none). [layer] is the color laid over
- * the fill when hovered or pressed: the content color, except where the design layers
- * text-primary under a quieter icon (icon buttons).
+ * A control's fill, content color, and edge (null for none). [layer] is its ripple's color:
+ * the content color, except where the design layers text-primary under a quieter icon
+ * (icon buttons).
  */
 @Immutable
 internal data class ControlColors(
@@ -72,18 +74,14 @@ private fun AppColors.inkFor(intent: ButtonIntent): Color = when (intent) {
 }
 
 /**
- * [rest] in [state]: hover and press lay the content color over the fill, and a disabled
- * control turns to the solid disabled colors whatever its intent. [seeThrough] keeps a
- * text-only control's fill transparent when disabled.
+ * [rest] when disabled: the solid disabled colors whatever its intent, never see-through.
+ * [seeThrough] keeps a text-only control's fill transparent.
  */
-internal fun AppColors.inState(rest: ControlColors, state: ControlState, seeThrough: Boolean): ControlColors =
-    when (state) {
-        ControlState.Disabled -> if (seeThrough) {
-            ControlColors(Color.Transparent, onDisabled, null)
-        } else {
-            ControlColors(disabledContainer, onDisabled, disabledOutline)
-        }
-        else -> rest.copy(container = stateFill(rest.container, rest.layer, state))
+internal fun AppColors.disabledLook(rest: ControlColors, seeThrough: Boolean): ControlColors =
+    if (seeThrough) {
+        ControlColors(Color.Transparent, onDisabled, null, rest.layer)
+    } else {
+        ControlColors(disabledContainer, onDisabled, disabledOutline, rest.layer)
     }
 
 /** What a clickable control needs to draw itself. */
@@ -98,11 +96,13 @@ internal data class ControlLook(
 )
 
 /**
- * The frame every clickable control is drawn in: the state from [interactionSource], its
- * colors, the edge, the focus ring for keyboard focus, and the shadow for floating ones.
- * [content] is drawn in the state's content color. A button has no selected state. With
- * [clickable] false it draws the look with no click action of its own, for a control whose
- * target is larger than its look (a chip's 48dp touch area) or a part inside it.
+ * The frame a clickable control is drawn in when Material3 has no component for it: a
+ * Material3 [Surface] with its ripple in [ControlColors.layer] (see [rippleFor]), the solid
+ * disabled colors, the edge, the focus ring for keyboard focus, and the shadow for floating
+ * ones. [content] is drawn in the content color. Loading keeps the rest colors and stops
+ * presses. With [clickable] false it draws the look with no click action of its own, for a
+ * control whose target is larger than its look (a chip's 48dp touch area). The size is the
+ * caller's: the board's, not Material's 48dp minimum.
  */
 @Composable
 internal fun ControlFrame(
@@ -120,8 +120,7 @@ internal fun ControlFrame(
     val pressed by interactionSource.collectIsPressedAsState()
     val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = controlState(enabled, loading, hovered, pressed, focused)
-    val colors = AppTheme.colors.inState(look.rest, state, look.seeThrough)
-    val container by animateColorAsState(colors.container, tween(TRANSITION_MILLIS, easing = EaseOut))
+    val colors = if (state == ControlState.Disabled) AppTheme.colors.disabledLook(look.rest, look.seeThrough) else look.rest
     val shape = look.radius?.let { RoundedCornerShape(it) } ?: AppTheme.shapes.full
     val elevation = when (state) {
         ControlState.Disabled -> 0.dp
@@ -129,35 +128,51 @@ internal fun ControlFrame(
         ControlState.Hovered -> look.hoveredShadow
         else -> look.shadow
     }
-    val hairline = AppTheme.elevation.hairline.takeIf { elevation > 0.dp }
-    val edge = colors.edge ?: hairline
-    Box(
-        modifier = modifier
-            .then(
-                if (state == ControlState.Focused) {
-                    Modifier.focusRing(AppTheme.colors.focusRing, look.radius)
-                } else {
-                    Modifier
-                },
-            )
-            .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape) else Modifier)
-            .background(container, shape)
-            .then(edge?.let { Modifier.border(1.dp, it, shape) } ?: Modifier)
-            .then(
-                if (clickable) {
-                    Modifier.clickable(
-                        interactionSource = interactionSource,
-                        indication = null,
-                        enabled = enabled && !loading,
-                        role = role,
-                        onClick = onClick,
-                    )
-                } else {
-                    Modifier
-                },
-            ),
-        contentAlignment = Alignment.Center,
+    val edge = (colors.edge ?: AppTheme.elevation.hairline.takeIf { elevation > 0.dp })?.let { BorderStroke(1.dp, it) }
+    val frame = modifier.focusRing(state, AppTheme.colors.focusRing, look.radius)
+    val inside: @Composable () -> Unit = { Box(contentAlignment = Alignment.Center) { content(colors.content) } }
+    CompositionLocalProvider(
+        LocalMinimumInteractiveComponentSize provides Dp.Unspecified,
+        LocalRippleConfiguration provides rippleFor(colors.layer),
     ) {
-        content(colors.content)
+        if (clickable) {
+            Surface(
+                onClick = onClick,
+                modifier = frame.semantics { this.role = role },
+                enabled = enabled && !loading,
+                shape = shape,
+                color = colors.container,
+                contentColor = colors.content,
+                shadowElevation = elevation,
+                border = edge,
+                interactionSource = interactionSource,
+                content = inside,
+            )
+        } else {
+            Surface(frame, shape, colors.container, colors.content, shadowElevation = elevation, border = edge, content = inside)
+        }
     }
+}
+
+/** [rest] while [loading] (colors unchanged, presses stopped), else the solid disabled look. */
+internal fun AppColors.inactiveLook(rest: ControlColors, seeThrough: Boolean, loading: Boolean): ControlColors =
+    if (loading) rest else disabledLook(rest, seeThrough)
+
+/**
+ * The keyboard focus ring for a Material3 control driven by [source], or no modifier while
+ * it is not focused from the keyboard, or is disabled. [radius] is the control's corner.
+ */
+@Composable
+internal fun rememberFocusRing(source: InteractionSource, enabled: Boolean, radius: Dp?, inside: Boolean = false): Modifier {
+    val focused by source.collectIsKeyboardFocusedAsState()
+    return if (enabled && focused) Modifier.focusRing(AppTheme.colors.focusRing, radius, inside) else Modifier
+}
+
+/**
+ * Gives a Material3 control the module's ripple in [layer] (see [rippleFor]); with
+ * [ripple] false, none, for a control that looks disabled but has no `enabled` of its own.
+ */
+@Composable
+internal fun WithRipple(layer: Color, ripple: Boolean = true, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalRippleConfiguration provides if (ripple) rippleFor(layer) else null, content = content)
 }
