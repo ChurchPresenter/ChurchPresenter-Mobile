@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_cancel
 import com.church.presenter.churchpresentermobile.strings.calendar_copy_title
@@ -106,20 +107,22 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
     CalendarOverline(stringResource(Res.string.calendar_include))
     Spacer(Modifier.height(6.dp))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        CheckCard(
+        ChoiceCard(
             title = stringResource(Res.string.calendar_include_rows),
-            subtitle = stringResource(Res.string.calendar_include_rows_hint, service.rows.size),
-            checked = includeRows,
-            onToggle = { includeRows = !includeRows },
+            description = stringResource(Res.string.calendar_include_rows_hint, service.rows.size),
+            selected = includeRows,
+            onClick = { includeRows = !includeRows },
+            multi = true,
             modifier = Modifier.testTag(SheetTags.COPY_INCLUDE_ROWS),
         )
         // Only where there is automation to carry: a service with no cues has nothing to ask.
         if (cueCount > 0) {
-            CheckCard(
+            ChoiceCard(
                 title = stringResource(Res.string.calendar_include_cues),
-                subtitle = stringResource(Res.string.calendar_include_cues_hint, cueCount),
-                checked = includeCues,
-                onToggle = { includeCues = !includeCues },
+                description = stringResource(Res.string.calendar_include_cues_hint, cueCount),
+                selected = includeCues,
+                onClick = { includeCues = !includeCues },
+                multi = true,
                 modifier = Modifier.testTag(SheetTags.COPY_INCLUDE_CUES),
             )
         }
