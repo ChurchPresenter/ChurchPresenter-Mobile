@@ -102,6 +102,20 @@ class ButtonsScreenshotTest {
         screenshot("floating-action-button__badge") {
             FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Add", {}, badge = 3)
         }
+        // Waiting on the desktop: each intent keeps its colors, the spinner in the icon's place.
+        screenshot("floating-action-button__loading", prepare = spinning) {
+            Sheet {
+                intents.forEach { intent ->
+                    FloatingActionButton(
+                        vectorResource(IconsRes.drawable.ic_add),
+                        "Add",
+                        {},
+                        intent = intent,
+                        loading = true,
+                    )
+                }
+            }
+        }
     }
 
     @Test

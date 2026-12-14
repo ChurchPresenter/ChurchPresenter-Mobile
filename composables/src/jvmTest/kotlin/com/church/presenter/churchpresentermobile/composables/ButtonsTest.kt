@@ -88,6 +88,30 @@ class ButtonsTest {
     }
 
     @Test
+    fun aWaitingFloatingButtonCannotBePressedAndKeepsItsLabel() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        var presses = 0
+        themed {
+            FloatingActionButton(
+                icon = vectorResource(IconsRes.drawable.ic_add),
+                contentDescription = "Add to schedule",
+                onClick = { presses++ },
+                intent = ButtonIntent.Warning,
+                badge = 2,
+                loading = true,
+                loadingDescription = "Waiting for the computer",
+            )
+        }
+        mainClock.advanceTimeByFrame()
+        // Pressable no more the moment it waits; the spinner follows after its delay.
+        onNodeWithContentDescription("Add to schedule").assertIsNotEnabled()
+        onNodeWithContentDescription("Waiting for the computer").assertDoesNotExist()
+        mainClock.advanceTimeBy(SPINNER_DELAY)
+        onNodeWithContentDescription("Waiting for the computer").assertExists()
+        assertEquals(0, presses)
+    }
+
+    @Test
     fun aLoadingButtonWithAnIconSpinsInTheIconsPlace() = runComposeUiTest {
         mainClock.autoAdvance = false
         themed {
