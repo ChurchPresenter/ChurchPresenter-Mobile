@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.composables.button.SegmentedBu
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -65,13 +66,21 @@ class ButtonsScreenshotTest {
 
     @Test
     fun iconButtons() {
-        stateSheets("icon-button", IconButtonStyle.entries) { style, source, enabled ->
+        // Every style at Material's default size, then the other two sizes.
+        val variants = IconButtonStyle.entries.map { it to IconButtonSize.Small } + listOf(
+            IconButtonStyle.Plain to IconButtonSize.ExtraSmall,
+            IconButtonStyle.Tile to IconButtonSize.ExtraSmall,
+            IconButtonStyle.Plain to IconButtonSize.Medium,
+            IconButtonStyle.Tile to IconButtonSize.Medium,
+        )
+        stateSheets("icon-button", variants) { (style, size), source, enabled ->
             IconButton(
                 vectorResource(IconsRes.drawable.ic_settings_outlined),
                 "Settings",
                 {},
                 interactionSource = source,
                 style = style,
+                size = size,
                 enabled = enabled,
             )
         }

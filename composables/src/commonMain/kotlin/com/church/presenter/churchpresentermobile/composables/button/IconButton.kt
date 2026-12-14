@@ -7,18 +7,22 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileIconButtonDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.ControlColors
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.disabledLook
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -41,6 +45,8 @@ internal fun AppColors.iconButtonRest(style: IconButtonStyle): ControlColors = w
  * @param interactionSource drives the ripple and the focus ring.
  * @param style [IconButtonStyle.Plain] (gear, menu), [IconButtonStyle.Accent] (back) or
  *   [IconButtonStyle.Tile] (header settings, cast).
+ * @param size one of Material 3's sizes; [IconButtonSize.Small], 40dp, unless the place calls
+ *   for denser or larger. The touch area is 48dp at every size.
  * @param enabled whether the button can be pressed.
  */
 @Composable
@@ -51,6 +57,7 @@ fun IconButton(
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     style: IconButtonStyle = IconButtonStyle.Plain,
+    size: IconButtonSize = IconButtonSize.Small,
     enabled: Boolean = true,
 ) {
     val rest = AppTheme.colors.iconButtonRest(style)
@@ -60,9 +67,9 @@ fun IconButton(
     val shape = RoundedCornerShape(MobileIconButtonDefaults.Radius)
     val frame = modifier
         .then(rememberFocusRing(interactionSource, enabled, MobileIconButtonDefaults.Radius))
-        .size(MobileIconButtonDefaults.Size)
+        .size(size.container)
     val glyph: @Composable () -> Unit = {
-        Icon(icon, contentDescription, Modifier.size(MobileIconButtonDefaults.IconSize))
+        Icon(icon, contentDescription, Modifier.size(size.icon))
     }
     WithRipple(rest.layer) {
         if (tile) {
@@ -73,3 +80,19 @@ fun IconButton(
         }
     }
 }
+
+/** Material 3's drawn size for each [IconButtonSize]. */
+private val IconButtonSize.container: DpSize
+    get() = when (this) {
+        IconButtonSize.ExtraSmall -> IconButtonDefaults.extraSmallContainerSize()
+        IconButtonSize.Small -> IconButtonDefaults.smallContainerSize()
+        IconButtonSize.Medium -> IconButtonDefaults.mediumContainerSize()
+    }
+
+/** Material 3's icon size for each [IconButtonSize]. */
+private val IconButtonSize.icon: Dp
+    get() = when (this) {
+        IconButtonSize.ExtraSmall -> IconButtonDefaults.extraSmallIconSize
+        IconButtonSize.Small -> IconButtonDefaults.smallIconSize
+        IconButtonSize.Medium -> IconButtonDefaults.mediumIconSize
+    }

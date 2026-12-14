@@ -31,6 +31,21 @@ enum class IconButtonStyle {
 }
 
 /**
+ * An [com.church.presenter.churchpresentermobile.composables.button.IconButton]'s size: Material 3's
+ * icon button sizes. Each keeps a 48dp touch area, however small it draws.
+ */
+enum class IconButtonSize {
+    /** 32dp, 20dp icon: dense rows and toolbars (calendar rows, canvas bars). */
+    ExtraSmall,
+
+    /** 40dp, 24dp icon: Material's default, for headers, lists and dialogs. */
+    Small,
+
+    /** 56dp, 24dp icon: a button that leads its area, as a player's main control. */
+    Medium,
+}
+
+/**
  * One segment of a [com.church.presenter.churchpresentermobile.composables.button.SegmentedButton].
  *
  * @property label the segment's text.
