@@ -1,45 +1,38 @@
 package com.church.presenter.churchpresentermobile.composables.selection
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.Indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.triStateToggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.CheckboxColors
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonColors
+import androidx.compose.material3.Text
+import androidx.compose.material3.TriStateCheckbox
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
 import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
-import com.church.presenter.churchpresentermobile.composables.foundation.collectIsKeyboardFocusedAsState
-import com.church.presenter.churchpresentermobile.composables.foundation.controlState
-import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_remove_outlined
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
 
 /**
- * Pick several, from the Checkbox board: a 20dp box in a 48dp touch circle. With a
- * [label], the label toggles it too.
+ * Pick several, from the Checkbox board: Material3's checkbox, restyled. A 20dp box in a
+ * 48dp touch circle. With a [label], the label toggles it too.
  *
  * @param checked whether it is ticked.
  * @param onCheckedChange called with the new value.
  * @param modifier applied to the control (and its label).
- * @param interactionSource drives the halo and the focus ring.
+ * @param interactionSource drives the ripple and the focus ring.
  * @param label the text after the box.
  * @param enabled whether it can be ticked.
  * @param error reddens the border; put the message under the group.
@@ -71,7 +64,7 @@ fun Checkbox(
  * @param state on, off or indeterminate.
  * @param onClick called when tapped; the caller decides the next state.
  * @param modifier applied to the control (and its label).
- * @param interactionSource drives the halo and the focus ring.
+ * @param interactionSource drives the ripple and the focus ring.
  * @param label the text after the box.
  * @param enabled whether it can be tapped.
  * @param error reddens the border.
@@ -86,38 +79,20 @@ fun TriStateCheckbox(
     enabled: Boolean = true,
     error: Boolean = false,
 ) {
-    val on = state != ToggleableState.Off
-    val colors = AppTheme.colors.checkboxColors(on, enabled, error)
-    val target = modifier.triStateToggleable(state, interactionSource, null, enabled, Role.Checkbox, onClick)
-    MarkRow(label, enabled, interactionSource, target) {
-        val shape = RoundedCornerShape(SelectionDefaults.BoxRadius)
-        Box(
-            Modifier
-                .size(SelectionDefaults.Box)
-                .background(colors.fill, shape)
-                .border(SelectionDefaults.Border, colors.border, shape),
-            contentAlignment = Alignment.Center,
-        ) {
-            val mark = when (state) {
-                ToggleableState.On -> IconsRes.drawable.ic_check
-                ToggleableState.Indeterminate -> IconsRes.drawable.ic_remove_outlined
-                ToggleableState.Off -> null
-            }
-            mark?.let {
-                val painter = rememberVectorPainter(vectorResource(it))
-                TintedIcon(painter, colors.mark, Modifier.size(SelectionDefaults.Mark))
-            }
-        }
+    val target = Modifier.triStateToggleable(state, interactionSource, markRipple(label), enabled, Role.Checkbox, onClick)
+    MarkRow(label, enabled, interactionSource, modifier, target) {
+        TriStateCheckbox(state, onClick = null, enabled = enabled, colors = boardCheckboxColors(error))
     }
 }
 
 /**
- * Pick one, from the Radio board: a 20dp ring with a dot when on, in a 48dp touch circle.
+ * Pick one, from the Radio board: Material3's radio button, restyled. A 20dp ring with a dot
+ * when on, in a 48dp touch circle.
  *
  * @param selected whether it is the one picked.
  * @param onClick called when tapped.
  * @param modifier applied to the control (and its label).
- * @param interactionSource drives the halo and the focus ring.
+ * @param interactionSource drives the ripple and the focus ring.
  * @param label the text after the ring.
  * @param enabled whether it can be picked.
  */
@@ -130,48 +105,84 @@ fun RadioButton(
     label: String? = null,
     enabled: Boolean = true,
 ) {
-    val colors = AppTheme.colors.radioColors(selected, enabled)
-    val target = modifier.selectable(selected, interactionSource, null, enabled, Role.RadioButton, onClick)
-    MarkRow(label, enabled, interactionSource, target) {
-        Box(
-            Modifier
-                .size(SelectionDefaults.Box)
-                .border(SelectionDefaults.Border, colors.border, AppTheme.shapes.full),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (selected) Box(Modifier.size(SelectionDefaults.Dot).background(colors.mark, AppTheme.shapes.full))
-        }
+    val target = Modifier.selectable(selected, interactionSource, markRipple(label), enabled, Role.RadioButton, onClick)
+    MarkRow(label, enabled, interactionSource, modifier, target) {
+        RadioButton(selected = selected, onClick = null, enabled = enabled, colors = boardRadioColors())
     }
 }
 
-/** The 48dp circle a mark sits in, with its halo and focus ring, and the optional label. */
+/** A bare mark ripples in its 48dp circle; with a label, the whole row is the target and ripples. */
+@Composable
+private fun markRipple(label: String?): Indication =
+    if (label == null) ripple(bounded = false, radius = SelectionDefaults.Touch / 2) else ripple()
+
+/**
+ * The mark in its 48dp touch circle, with the focus ring, and the optional label after it.
+ * [target] carries the click; Material's mark inside only draws the value.
+ */
 @Composable
 private fun MarkRow(
     label: String?,
     enabled: Boolean,
     interactionSource: MutableInteractionSource,
     modifier: Modifier,
+    target: Modifier,
     mark: @Composable () -> Unit,
 ) {
-    val hovered by interactionSource.collectIsHoveredAsState()
-    val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsKeyboardFocusedAsState()
-    val state = controlState(enabled, loading = false, hovered = hovered, pressed = pressed, focused = focused)
     val colors = AppTheme.colors
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier
-                .size(SelectionDefaults.Touch)
-                .background(colors.halo(state), AppTheme.shapes.full)
-                .focusRing(state, colors.focusRing, null, inside = true),
-            contentAlignment = Alignment.Center,
-        ) { mark() }
-        label?.let {
-            BasicText(
-                text = it,
-                modifier = Modifier.padding(start = SelectionDefaults.LabelGap),
-                style = AppTheme.typography.bodyLarge.copy(color = if (enabled) colors.text else colors.onDisabled),
-            )
+    WithRipple(colors.text) {
+        Row(modifier.then(target), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .size(SelectionDefaults.Touch)
+                    .then(rememberFocusRing(interactionSource, enabled, null, inside = true)),
+                contentAlignment = Alignment.Center,
+            ) { mark() }
+            label?.let {
+                Text(
+                    text = it,
+                    modifier = Modifier.padding(start = SelectionDefaults.LabelGap, end = SelectionDefaults.LabelEnd),
+                    color = if (enabled) colors.text else colors.onDisabled,
+                    style = AppTheme.typography.bodyLarge,
+                )
+            }
         }
     }
+}
+
+/** The Checkbox board's looks, from [checkboxColors], as Material3's colors. */
+@Composable
+internal fun boardCheckboxColors(error: Boolean): CheckboxColors {
+    val colors = AppTheme.colors
+    val on = colors.checkboxColors(on = true, enabled = true, error = error)
+    val off = colors.checkboxColors(on = false, enabled = true, error = error)
+    val onDisabled = colors.checkboxColors(on = true, enabled = false, error = error)
+    val offDisabled = colors.checkboxColors(on = false, enabled = false, error = error)
+    return CheckboxColors(
+        checkedCheckmarkColor = on.mark,
+        uncheckedCheckmarkColor = off.mark,
+        checkedBoxColor = on.fill,
+        uncheckedBoxColor = off.fill,
+        disabledCheckedBoxColor = onDisabled.fill,
+        disabledUncheckedBoxColor = offDisabled.fill,
+        disabledIndeterminateBoxColor = onDisabled.fill,
+        checkedBorderColor = on.border,
+        uncheckedBorderColor = off.border,
+        disabledBorderColor = onDisabled.border,
+        disabledUncheckedBorderColor = offDisabled.border,
+        disabledIndeterminateBorderColor = onDisabled.border,
+        disabledCheckmarkColor = onDisabled.mark,
+    )
+}
+
+/** The Radio board's looks, from [radioColors], as Material3's colors. */
+@Composable
+internal fun boardRadioColors(): RadioButtonColors {
+    val colors = AppTheme.colors
+    return RadioButtonColors(
+        selectedColor = colors.radioColors(selected = true, enabled = true).border,
+        unselectedColor = colors.radioColors(selected = false, enabled = true).border,
+        disabledSelectedColor = colors.radioColors(selected = true, enabled = false).border,
+        disabledUnselectedColor = colors.radioColors(selected = false, enabled = false).border,
+    )
 }

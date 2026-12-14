@@ -41,13 +41,6 @@ internal fun AppColors.radioColors(selected: Boolean, enabled: Boolean): MarkCol
     else -> MarkColors(Color.Transparent, borderStrong, Color.Transparent)
 }
 
-/** The halo a pointer or a press puts behind a mark: text-primary at 8% or 12%. */
-internal fun AppColors.halo(state: ControlState): Color = when (state) {
-    ControlState.Hovered -> text.copy(alpha = StateAlpha.HOVER)
-    ControlState.Pressed -> text.copy(alpha = StateAlpha.PRESSED)
-    else -> Color.Transparent
-}
-
 /** A choice card's colors in one state. */
 @Immutable
 internal data class ChoiceColors(
@@ -61,18 +54,9 @@ internal data class ChoiceColors(
 )
 
 /** The Choice card board: a card, or the primary container edged in primary when picked. */
-internal fun AppColors.choiceColors(selected: Boolean, state: ControlState): ChoiceColors = when {
-    state == ControlState.Disabled ->
+internal fun AppColors.choiceColors(selected: Boolean, enabled: Boolean): ChoiceColors = when {
+    !enabled ->
         ChoiceColors(disabledContainer, disabledOutline, 1.dp, onDisabled, onDisabled, disabledContainer, onDisabled)
-    selected ->
-        ChoiceColors(
-            fill = stateFill(accentTint, text, state),
-            edge = accent,
-            edgeWidth = SelectionDefaults.CardSelectedEdge,
-            title = text,
-            description = muted,
-            tile = surface,
-            icon = accent,
-        )
-    else -> ChoiceColors(stateFill(surface, text, state), border, 1.dp, text, muted, inputBg, accent)
+    selected -> ChoiceColors(accentTint, accent, SelectionDefaults.CardSelectedEdge, text, muted, surface, accent)
+    else -> ChoiceColors(surface, border, 1.dp, text, muted, inputBg, accent)
 }

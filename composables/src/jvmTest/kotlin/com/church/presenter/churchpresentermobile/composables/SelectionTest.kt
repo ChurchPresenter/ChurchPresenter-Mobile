@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
@@ -185,7 +186,8 @@ class SelectionTest {
         assertEquals(50f, value)
         onNodeWithTag("slider").performTouchInput { swipeRight(startX = centerX, endX = right - 1f) }
         assertEquals(100f, value)
-        onNodeWithTag("slider").performTouchInput { click(centerLeft) }
+        // Material's slider takes no tap on its very edge; a finger lands just inside.
+        onNodeWithTag("slider").performTouchInput { click(Offset(width * 0.05f, centerY)) }
         assertEquals(0f, value)
     }
 
@@ -216,11 +218,16 @@ class SelectionTest {
             )
         }
         onNodeWithTag("slider").performTouchInput {
-            down(centerLeft)
+            down(Offset(width * 0.2f, centerY))
             moveTo(center)
         }
-        onNodeWithText("50%", substring = true).assertExists()
+        // Material's slider applies the drag on the next frame.
+        mainClock.advanceTimeByFrame()
+        // Near the middle: the track is inset by half a thumb at each end.
+        assertEquals(0.5f, value, 0.1f)
+        onNodeWithText("${(value * 100).toInt()}%").assertExists()
         onNodeWithTag("slider").performTouchInput { up() }
+        mainClock.advanceTimeByFrame()
         assertEquals(1, finished)
         onNodeWithText("%", substring = true).assertDoesNotExist()
     }

@@ -1,12 +1,8 @@
 package com.church.presenter.churchpresentermobile.composables.selection
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,31 +12,29 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
-import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
-import com.church.presenter.churchpresentermobile.composables.foundation.collectIsKeyboardFocusedAsState
-import com.church.presenter.churchpresentermobile.composables.foundation.controlState
-import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
 
 /**
- * An option that needs an icon or a line of explanation, from the Choice card board: an
- * icon tile, a title and description, and a radio (or checkbox, when [multi]) at the end.
+ * An option that needs an icon or a line of explanation, from the Choice card board, on
+ * Material3's [OutlinedCard]: an icon tile, a title and description, and a radio (or checkbox, when [multi]) at the end.
  * The whole card is the target.
  *
  * @param title the option's name.
@@ -51,7 +45,7 @@ import org.jetbrains.compose.resources.vectorResource
  * @param icon shown in a 40dp tile at the start.
  * @param multi several can be picked: a checkbox instead of a radio.
  * @param enabled whether it can be picked.
- * @param interactionSource drives the card's pressed and focus looks.
+ * @param interactionSource drives the ripple and the focus ring.
  */
 @Composable
 fun ChoiceCard(
@@ -89,7 +83,7 @@ fun ChoiceCard(
  * @param icon shown in a 40dp tile at the top.
  * @param multi several can be picked.
  * @param enabled whether it can be picked.
- * @param interactionSource drives the tile's pressed and focus looks.
+ * @param interactionSource drives the ripple and the focus ring.
  */
 @Composable
 fun OptionTile(
@@ -114,6 +108,7 @@ fun OptionTile(
     }
 }
 
+/** Material3's [OutlinedCard] in the board's colors; the whole card picks, with the ripple. */
 @Composable
 private fun ChoiceFrame(
     selected: Boolean,
@@ -124,26 +119,26 @@ private fun ChoiceFrame(
     interactionSource: MutableInteractionSource,
     content: @Composable (ChoiceColors) -> Unit,
 ) {
-    val hovered by interactionSource.collectIsHoveredAsState()
-    val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsKeyboardFocusedAsState()
-    val state = controlState(enabled, loading = false, hovered = hovered, pressed = pressed, focused = focused)
-    val colors = AppTheme.colors.choiceColors(selected, state)
-    val fill by animateColorAsState(colors.fill, tween(TRANSITION_MILLIS, easing = EaseOut))
+    val colors = AppTheme.colors.choiceColors(selected, enabled)
     val shape = RoundedCornerShape(SelectionDefaults.CardRadius)
     val target = if (multi) {
-        Modifier.toggleable(selected, interactionSource, null, enabled, Role.Checkbox) { onClick() }
+        Modifier.toggleable(selected, interactionSource, ripple(), enabled, Role.Checkbox) { onClick() }
     } else {
-        Modifier.selectable(selected, interactionSource, null, enabled, Role.RadioButton, onClick)
+        Modifier.selectable(selected, interactionSource, ripple(), enabled, Role.RadioButton, onClick)
     }
-    Box(
-        modifier
-            .focusRing(state, AppTheme.colors.focusRing, SelectionDefaults.CardRadius)
-            .background(fill, shape)
-            .border(colors.edgeWidth, colors.edge, shape)
-            .then(target)
-            .padding(SelectionDefaults.CardPadding),
-    ) { content(colors) }
+    WithRipple(AppTheme.colors.text) {
+        OutlinedCard(
+            modifier = modifier
+                .then(rememberFocusRing(interactionSource, enabled, SelectionDefaults.CardRadius))
+                .clip(shape)
+                .then(target),
+            shape = shape,
+            colors = CardDefaults.outlinedCardColors(containerColor = colors.fill, contentColor = colors.title),
+            border = BorderStroke(colors.edgeWidth, colors.edge),
+        ) {
+            Box(Modifier.padding(SelectionDefaults.CardPadding)) { content(colors) }
+        }
+    }
 }
 
 @Composable
@@ -154,41 +149,22 @@ private fun IconTile(icon: ImageVector, colors: ChoiceColors) {
             .background(colors.tile, RoundedCornerShape(SelectionDefaults.IconTileRadius)),
         contentAlignment = Alignment.Center,
     ) {
-        TintedIcon(rememberVectorPainter(icon), colors.icon, Modifier.size(SelectionDefaults.IconSize))
+        Icon(icon, null, Modifier.size(SelectionDefaults.IconSize), tint = colors.icon)
     }
 }
 
 @Composable
 private fun ChoiceText(title: String, description: String?, colors: ChoiceColors, align: TextAlign) {
-    BasicText(title, style = AppTheme.typography.labelLarge.copy(color = colors.title, textAlign = align))
-    description?.let {
-        BasicText(it, style = AppTheme.typography.caption.copy(color = colors.description, textAlign = align))
-    }
+    Text(title, color = colors.title, style = AppTheme.typography.labelLarge, textAlign = align)
+    description?.let { Text(it, color = colors.description, style = AppTheme.typography.caption, textAlign = align) }
 }
 
-/** The card's radio or checkbox: it only shows the value, since the whole card is the target. */
+/** The card's Material3 radio or checkbox: it only shows the value, since the whole card is the target. */
 @Composable
 private fun ChoiceMark(selected: Boolean, multi: Boolean, enabled: Boolean) {
-    val colors = if (multi) {
-        AppTheme.colors.checkboxColors(selected, enabled, error = false)
+    if (multi) {
+        Checkbox(checked = selected, onCheckedChange = null, enabled = enabled, colors = boardCheckboxColors(error = false))
     } else {
-        AppTheme.colors.radioColors(selected, enabled)
-    }
-    val shape = if (multi) RoundedCornerShape(SelectionDefaults.BoxRadius) else AppTheme.shapes.full
-    Box(
-        Modifier
-            .size(SelectionDefaults.Box)
-            .background(colors.fill, shape)
-            .border(SelectionDefaults.Border, colors.border, shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (selected && !multi) Box(Modifier.size(SelectionDefaults.Dot).background(colors.mark, AppTheme.shapes.full))
-        if (selected && multi) {
-            TintedIcon(
-                rememberVectorPainter(vectorResource(IconsRes.drawable.ic_check)),
-                colors.mark,
-                Modifier.size(SelectionDefaults.Mark),
-            )
-        }
+        RadioButton(selected = selected, onClick = null, enabled = enabled, colors = boardRadioColors())
     }
 }

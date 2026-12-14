@@ -272,6 +272,9 @@ internal object SelectionDefaults {
     val Dot: Dp = 10.dp
     val Touch: Dp = AppSizes.size48
     val LabelGap: Dp = AppSpacing.spacing04
+
+    /** After a mark's label, so a row's ripple doesn't stop at the last letter. */
+    val LabelEnd: Dp = AppSpacing.spacing12
     val CardRadius: Dp = AppRadius.radius16
     val CardPadding: Dp = AppSpacing.spacing16
     val CardGap: Dp = 14.dp
@@ -289,17 +292,12 @@ internal object MobileSliderDefaults {
     val ThumbPressed: Dp = AppSizes.size24
     val ThumbRing: Dp = 2.dp
     val Halo: Dp = AppSpacing.spacing12
-    val FocusRing: Dp = 2.dp
-    val FocusGap: Dp = 3.dp
     val Tick: Dp = AppSpacing.spacing04
     val BubbleRise: Dp = 22.dp
-    val BubbleHalfWidth: Dp = 16.dp
     val BubblePaddingX: Dp = AppSpacing.spacing08
     val BubblePaddingY: Dp = AppSpacing.spacing04
     val RowGap: Dp = 2.dp
     const val TICK_ALPHA = 0.7f
-    const val PAGE_FRACTION = 0.1f
-    const val ARROW_FRACTION = 0.01f
 }
 
 /** Lists and cards board. */
