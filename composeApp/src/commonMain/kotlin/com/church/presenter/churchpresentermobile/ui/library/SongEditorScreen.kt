@@ -407,35 +407,19 @@ internal fun EditorActions(canSave: Boolean, onCancel: () -> Unit, onSave: () ->
             .padding(AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .testTag(LibraryTags.CANCEL)
-                .clip(AppTheme.shapes.radius12)
-                .background(colors.surface)
-                .clickable(onClick = onCancel)
-                .padding(vertical = 13.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(Res.string.editor_cancel), color = colors.text, fontSize = 14.sp)
-        }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .testTag(LibraryTags.SAVE)
-                .clip(AppTheme.shapes.radius12)
-                .background(if (canSave) colors.accent else colors.surface)
-                .clickable(enabled = canSave, onClick = onSave)
-                .padding(vertical = 13.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = stringResource(Res.string.editor_save),
-                color = if (canSave) colors.onAccent else colors.muted,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.editor_cancel),
+            onClick = onCancel,
+            modifier = Modifier.weight(1f).testTag(LibraryTags.CANCEL),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.editor_save),
+            onClick = onSave,
+            modifier = Modifier.weight(1f).testTag(LibraryTags.SAVE),
+            enabled = canSave,
+        )
     }
 }
 

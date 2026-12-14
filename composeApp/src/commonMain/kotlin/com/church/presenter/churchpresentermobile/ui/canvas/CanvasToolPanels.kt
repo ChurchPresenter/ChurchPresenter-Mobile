@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_brush_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_create
@@ -24,6 +26,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_draw_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_edit_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_gesture_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_outlined
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -31,14 +34,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -440,26 +440,15 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
     ToggleRow(stringResource(Res.string.canvas_erase_highlighter_only), eraser.highlighterOnly) {
         onOptions(options.copy(eraser = eraser.copy(highlighterOnly = it)))
     }
-    val shape = RoundedCornerShape(10.dp)
-    Box(
-        modifier = Modifier
-            .padding(top = 12.dp)
-            .fillMaxWidth()
-            .height(40.dp)
-            .clip(shape)
-            .background(colors.dangerTint)
-            .border(1.dp, colors.dangerBorder, shape)
-            .clickable(enabled = canClear, role = Role.Button) { onIntent(CanvasIntent.ClearPage) }
-            .alpha(if (canClear) 1f else DISABLED_ALPHA),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            stringResource(Res.string.canvas_clear_page),
-            color = colors.danger,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.canvas_clear_page),
+        onClick = { onIntent(CanvasIntent.ClearPage) },
+        modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Critical,
+        enabled = canClear,
+        fullWidth = true,
+    )
 }
 
 /** A labelled 0–100% slider over a 0–1 value. */

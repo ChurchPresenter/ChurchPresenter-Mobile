@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -31,7 +30,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
@@ -368,32 +366,15 @@ internal fun QuestionEditor(
 
         Spacer(Modifier.height(20.dp))
         // Full-width delete button
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .clip(RoundedCornerShape(13.dp))
-                .background(colors.danger.copy(alpha = 0.12f))
-                .border(1.dp, colors.danger.copy(alpha = 0.5f), RoundedCornerShape(13.dp))
-                .testTag(UiTags.QA_EDIT_DELETE)
-                .clickable { onDelete() },
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_delete_outlined),
-                contentDescription = null,
-                tint = colors.danger,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(Res.string.qa_delete_question),
-                color = colors.danger,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.qa_delete_question),
+            onClick = onDelete,
+            modifier = Modifier.testTag(UiTags.QA_EDIT_DELETE),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+            icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+            fullWidth = true,
+        )
     }
 }
 

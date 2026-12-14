@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -678,24 +677,14 @@ private fun WarningsActions(onContinue: () -> Unit, onOpenSettings: () -> Unit) 
         fullWidth = true,
     )
     Spacer(Modifier.height(if (m.button.outlineQuiet) 12.dp else 6.dp))
-    val shape = RoundedCornerShape(m.button.radius)
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(m.button.height)
-            .testTag(UiTags.STATUS_OPEN_SETTINGS)
-            .clip(shape)
-            .then(if (m.button.outlineQuiet) Modifier.border(1.dp, colors.borderSubtle, shape) else Modifier)
-            .clickable(onClick = onOpenSettings),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            stringResource(Res.string.status_open_settings),
-            color = if (m.button.outlineQuiet) colors.text else colors.muted,
-            fontSize = m.button.text,
-            fontWeight = FontWeight.Medium,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.status_open_settings),
+        onClick = onOpenSettings,
+        modifier = Modifier.testTag(UiTags.STATUS_OPEN_SETTINGS),
+        hierarchy = if (m.button.outlineQuiet) ButtonHierarchy.Secondary else ButtonHierarchy.Tertiary,
+        intent = ButtonIntent.Neutral,
+        fullWidth = true,
+    )
 }
 
 @Composable

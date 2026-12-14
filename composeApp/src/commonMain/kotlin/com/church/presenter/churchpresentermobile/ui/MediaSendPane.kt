@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -13,6 +12,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
@@ -162,35 +164,22 @@ private fun ColumnScope.MediaSendActions(
             tag = UiTags.MEDIA_ADD_TO_SCHEDULE,
             onClick = onAddToSchedule,
         )
-        SendButton(
-            icon = vectorResource(IconsRes.drawable.ic_play_arrow),
-            label = stringResource(Res.string.media_go_live),
-            background = colors.accent,
-            content = colors.onAccent,
-            iconSize = 20.dp,
-            tag = UiTags.MEDIA_GO_LIVE,
+        StandardButton(
+            text = stringResource(Res.string.media_go_live),
             onClick = onGoLive,
+            modifier = Modifier.weight(1f).testTag(UiTags.MEDIA_GO_LIVE),
+            icon = vectorResource(IconsRes.drawable.ic_play_arrow),
         )
     }
     Spacer(Modifier.height(12.dp))
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(44.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(14.dp))
-            .testTag(UiTags.MEDIA_CLEAR)
-            .clickable(onClick = onClearScreen),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            stringResource(Res.string.media_clear_screen),
-            color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.media_clear_screen),
+        onClick = onClearScreen,
+        modifier = Modifier.testTag(UiTags.MEDIA_CLEAR),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        fullWidth = true,
+    )
 }
 
 /** One of the two filled send buttons; they differ only in color and glyph. */

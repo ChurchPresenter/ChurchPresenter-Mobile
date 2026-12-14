@@ -21,6 +21,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
@@ -181,49 +184,19 @@ private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedul
     val colors = LocalAppColors.current
     // ── Actions (Clear + Project page — matches design) ───────────
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(
-            modifier = Modifier
-        .weight(1f)
-        .height(50.dp)
-        .testTag(UiTags.WEB_CLEAR)
-        .clip(RoundedCornerShape(14.dp))
-        .background(colors.surface)
-        .border(1.dp, colors.border, RoundedCornerShape(14.dp))
-        .clickable { onClear() },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                stringResource(Res.string.action_clear),
-                color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium,
-            )
-        }
-        Row(
-            modifier = Modifier
-        .weight(2f)
-        .height(50.dp)
-        .testTag(UiTags.WEB_GO_LIVE)
-        .clip(RoundedCornerShape(14.dp))
-        .background(colors.accent)
-        .clickable { onGoLive() },
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
-                contentDescription = null,
-                tint = colors.onAccent,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.size(8.dp))
-            Text(
-                stringResource(Res.string.action_go_live),
-                color = colors.onAccent,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.action_clear),
+            onClick = onClear,
+            modifier = Modifier.weight(1f).testTag(UiTags.WEB_CLEAR),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.action_go_live),
+            onClick = onGoLive,
+            modifier = Modifier.weight(2f).testTag(UiTags.WEB_GO_LIVE),
+            icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
+        )
     }
     Spacer(Modifier.height(12.dp))
     // Secondary: add to schedule (queue without going live)

@@ -257,38 +257,20 @@ private fun AddVideoButton(
 
 @Composable
 private fun AddVideoRow(importProgress: Float?, onClick: () -> Unit) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(50.dp)
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.border, shape)
-            .testTag(VideoTags.ADD)
-            .clickable(enabled = importProgress == null, onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_add),
-            contentDescription = null,
-            tint = colors.accent,
-            modifier = Modifier.size(20.dp),
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            if (importProgress != null) {
-                stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
-            } else {
-                stringResource(Res.string.local_media_add_video)
-            },
-            color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-        )
-    }
+    StandardButton(
+        text = if (importProgress != null) {
+            stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
+        } else {
+            stringResource(Res.string.local_media_add_video)
+        },
+        onClick = onClick,
+        modifier = Modifier.testTag(VideoTags.ADD),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = vectorResource(IconsRes.drawable.ic_add),
+        enabled = importProgress == null,
+        fullWidth = true,
+    )
 }
 
 @Composable
