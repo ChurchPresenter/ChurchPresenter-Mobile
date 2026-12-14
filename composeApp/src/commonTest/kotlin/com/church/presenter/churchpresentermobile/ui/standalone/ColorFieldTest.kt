@@ -215,6 +215,32 @@ class ColorFieldTest {
     // ── The picker behind the swatch ─────────────────────────────────────
 
     @Test
+    fun noPickerIsOpenToBeginWith() = runComposeUiTest {
+        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
+
+        assertFalse(exists(COLOR_PICKER))
+    }
+
+    @Test
+    fun theSwatchOpensThePicker() = runComposeUiTest {
+        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
+
+        click("$tag:swatch")
+
+        assertTrue(exists(COLOR_PICKER))
+    }
+
+    @Test
+    fun aFieldWithAnUnreadableValueStillOpensThePicker() = runComposeUiTest {
+        // Black is the fallback; the operator is not stuck with a broken field.
+        showScreen { ColorField(label = "Top", value = "nonsense", onValueChange = {}, tag = tag) }
+
+        click("$tag:swatch")
+
+        assertTrue(exists(COLOR_PICKER))
+    }
+
+    @Test
     fun thePickerOpensOnTheColourAlreadySet() = runComposeUiTest {
         showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
 
@@ -262,5 +288,37 @@ class ColorFieldTest {
         val hex = rgbToHex(42, 29, 94)
         assertNotNull(parseHexColorOrNull(hex))
         assertEquals(hex, normaliseHex(hex))
+    }
+
+    // ── What a picked color is stored as ─────────────────────────────────
+    //
+    // The shared picker hands back a Color; [toRgbHex] turns it into what the
+    // field stores. Opening on a color and saving must give the same hex back,
+    // or every open nudges the theme.
+
+    @Test
+    fun aColourSurvivesTheRoundTripThroughThePicker() {
+        assertEquals("#123456", assertNotNull(parseHexColorOrNull("#123456")).toRgbHex())
+    }
+
+    @Test
+    fun aNearBlackColourIsNotRoundedToBlack() {
+        // Each channel is a whole number 0–255; a rounding slip would flatten dark themes.
+        assertEquals("#010101", assertNotNull(parseHexColorOrNull("#010101")).toRgbHex())
+    }
+
+    @Test
+    fun aNearWhiteColourIsNotRoundedToWhite() {
+        assertEquals("#FEFEFE", assertNotNull(parseHexColorOrNull("#FEFEFE")).toRgbHex())
+    }
+
+    @Test
+    fun aMidGreyIsNotShifted() {
+        assertEquals("#808080", assertNotNull(parseHexColorOrNull("#808080")).toRgbHex())
+    }
+
+    @Test
+    fun aPickedColourIsStoredWithItsHashAndUpperCase() {
+        assertEquals("#2A1D5E", Color(red = 42, green = 29, blue = 94).toRgbHex())
     }
 }

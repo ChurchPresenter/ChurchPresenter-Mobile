@@ -66,3 +66,9 @@ internal fun rgbToHex(red: Int, green: Int, blue: Int): String =
     }
 
 private const val MAX_CHANNEL = 255f
+
+/**
+ * Names the open color picker for UI tests, set on the shared dialog by each caller. Its
+ * labels come from compose-resources, which render empty in the wasmJs test runtime.
+ */
+internal const val COLOR_PICKER = "standaloneColor:picker"

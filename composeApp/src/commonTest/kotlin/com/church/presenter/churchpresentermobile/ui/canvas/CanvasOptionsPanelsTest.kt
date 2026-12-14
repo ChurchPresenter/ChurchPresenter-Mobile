@@ -3,7 +3,6 @@ package com.church.presenter.churchpresentermobile.ui.canvas
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
@@ -18,8 +17,8 @@ import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasFont
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
-import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -62,6 +61,17 @@ class CanvasOptionsPanelsTest {
         assertEquals(SLIDER_AT, pen.opacity)
         assertEquals(SLIDER_AT, pen.smoothing)
         assertEquals(PEN_WIDTH_AT_SLIDER, pen.width)
+    }
+
+    @Test
+    fun theCustomSwatchOpensTheColourPicker() = runComposeUiTest {
+        showCanvas()
+        pick(CanvasTool.PEN)
+        var opened = false
+
+        pressEveryControl { if (exists(COLOR_PICKER)) opened = true }
+
+        assertTrue(opened, "a swatch in the pen panel opened the shared color picker")
     }
 
     @Test

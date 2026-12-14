@@ -68,6 +68,7 @@ internal fun ColorField(
             },
             onCancel = { showPicker = false },
             labels = colorPickerLabels(label),
+            modifier = Modifier.testTag(COLOR_PICKER),
         )
     }
 

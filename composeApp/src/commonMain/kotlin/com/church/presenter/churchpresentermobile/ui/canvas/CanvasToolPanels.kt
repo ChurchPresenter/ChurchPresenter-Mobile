@@ -295,7 +295,10 @@ private fun LassoPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
     val lasso = options.lasso
     PanelSectionLabel(stringResource(Res.string.canvas_section_shape), first = true)
     SegmentedButton(
-        options = listOf(stringResource(Res.string.canvas_freeform), stringResource(Res.string.canvas_rectangle)).map { SegmentedOption(it) },
+        options = listOf(
+            stringResource(Res.string.canvas_freeform),
+            stringResource(Res.string.canvas_rectangle),
+        ).map { SegmentedOption(it) },
         selectedIndex = LassoShape.entries.indexOf(lasso.shape),
         onSelect = { onOptions(options.copy(lasso = lasso.copy(shape = LassoShape.entries[it]))) },
     )
@@ -408,7 +411,9 @@ private fun HighlighterPanel(options: CanvasToolOptions, onOptions: (CanvasToolO
     SliderRow(
         label = stringResource(Res.string.canvas_width),
         value = rangeFraction(marker.width, HIGHLIGHTER_WIDTH),
-        onValueChange = { onOptions(options.copy(highlighter = marker.copy(width = rangeValue(it, HIGHLIGHTER_WIDTH)))) },
+        onValueChange = {
+            onOptions(options.copy(highlighter = marker.copy(width = rangeValue(it, HIGHLIGHTER_WIDTH))))
+        },
         valueText = stringResource(Res.string.canvas_px, marker.width.roundToInt()),
     )
     PercentSlider(Res.string.canvas_opacity, marker.opacity) {

@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_color_custom
 import com.church.presenter.churchpresentermobile.strings.canvas_custom_color_title
+import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER
 import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
 import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
@@ -170,6 +171,7 @@ internal fun CustomColorSwatch(
             },
             onCancel = { picking = false },
             labels = colorPickerLabels(title),
+            modifier = Modifier.testTag(COLOR_PICKER),
         )
     }
 }
