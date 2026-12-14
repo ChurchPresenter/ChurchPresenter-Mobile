@@ -11,9 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasNoClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -34,6 +37,7 @@ import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
 import com.church.presenter.churchpresentermobile.composables.navigation.NavigationDrawer
 import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -102,6 +106,13 @@ class OptionalPartsTest {
         }
         onNodeWithTag(MARK).performClick()
         assertTrue(checked)
+    }
+
+    @Test
+    fun aRadioWithoutAnOnClickOnlyShowsItsValue() = runComposeUiTest {
+        themed { RadioButton(selected = true, onClick = null, modifier = Modifier.testTag(MARK)) }
+        // The card around it takes the tap: the mark is no target of its own.
+        onNodeWithTag(MARK).assertIsSelected().assert(hasNoClickAction())
     }
 
     @Test

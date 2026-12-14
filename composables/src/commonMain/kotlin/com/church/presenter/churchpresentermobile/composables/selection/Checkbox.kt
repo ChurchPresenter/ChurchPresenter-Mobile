@@ -91,8 +91,11 @@ fun TriStateCheckbox(
  * Pick one, from the Radio board: Material3's radio button, restyled. A 20dp ring with a dot
  * when on, in a 48dp touch circle.
  *
+ * With a null [onClick] it only shows the value, 24dp and not a target of its own: for a
+ * card or row that is itself the selectable target, as Material's does.
+ *
  * @param selected whether it is the one picked.
- * @param onClick called when tapped.
+ * @param onClick called when tapped; null when the surrounding card or row takes the tap.
  * @param modifier applied to the control (and its label).
  * @param interactionSource drives the ripple and the focus ring.
  * @param label the text after the ring.
@@ -101,12 +104,22 @@ fun TriStateCheckbox(
 @Composable
 fun RadioButton(
     selected: Boolean,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     label: String? = null,
     enabled: Boolean = true,
 ) {
+    if (onClick == null) {
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            modifier = modifier,
+            enabled = enabled,
+            colors = boardRadioColors(),
+        )
+        return
+    }
     val target = Modifier.selectable(selected, interactionSource, markRipple(label), enabled, Role.RadioButton, onClick)
     MarkRow(label, enabled, interactionSource, modifier, target, markRadius = null) {
         RadioButton(selected = selected, onClick = null, enabled = enabled, colors = boardRadioColors())

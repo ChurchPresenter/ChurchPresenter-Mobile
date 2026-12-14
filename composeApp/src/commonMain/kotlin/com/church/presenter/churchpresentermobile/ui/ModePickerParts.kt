@@ -37,26 +37,6 @@ internal fun cardBrush(selected: Boolean, tint: Color): Brush {
 }
 
 @Composable
-internal fun RadioMark(selected: Boolean, tint: Color) {
-    val look = LocalAppColors.current
-    if (selected) {
-        Box(
-            modifier = Modifier.size(24.dp).clip(CircleShape).background(tint),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_check),
-                contentDescription = null,
-                tint = look.onAccent,
-                modifier = Modifier.size(16.dp),
-            )
-        }
-    } else {
-        Box(modifier = Modifier.size(24.dp).border(2.dp, look.borderStrong, CircleShape))
-    }
-}
-
-@Composable
 internal fun ContinueButton(mode: AppMode, tint: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
     TintButton(
         label = stringResource(Res.string.start_continue_with, stringResource(mode.titleRes())),

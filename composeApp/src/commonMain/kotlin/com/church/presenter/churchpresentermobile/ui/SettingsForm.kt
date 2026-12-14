@@ -20,6 +20,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_info_outlined
@@ -222,7 +223,7 @@ private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
                             modifier = Modifier.padding(top = 4.dp),
                         )
                     }
-                    Box(Modifier.padding(top = 2.dp)) { RadioMark(selected = selected, tint = tint) }
+                    Box(Modifier.padding(top = 2.dp)) { RadioButton(selected = selected, onClick = null) }
                 }
             }
         }
