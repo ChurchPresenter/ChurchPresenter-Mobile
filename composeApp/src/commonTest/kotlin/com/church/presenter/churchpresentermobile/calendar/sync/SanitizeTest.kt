@@ -235,8 +235,9 @@ class SanitizeTest {
         for (c in invisible) {
             assertEquals("ab", Sanitize.text("a${c}b", 10), "U+${c.code.toString(16)}")
         }
-        // Just outside each range, and the joiners scripts need, are text.
-        for (c in listOf('\u2029', '\u206A', '\uFFFC', '\u200C', '\u200D')) {
+        // Just outside each range, and the joiners scripts need, are text. (Not U+2029: JS's `\s`
+        // counts it as whitespace and the JVM's does not, so it is a space on one and text on the other.)
+        for (c in listOf('\u206A', '\uFFFC', '\u200C', '\u200D')) {
             assertEquals("a${c}b", Sanitize.text("a${c}b", 10), "U+${c.code.toString(16)}")
         }
     }
