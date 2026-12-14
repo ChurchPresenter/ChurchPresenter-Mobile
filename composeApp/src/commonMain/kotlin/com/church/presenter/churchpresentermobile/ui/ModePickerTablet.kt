@@ -22,6 +22,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
@@ -171,7 +172,7 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
         ) {
             ModePicture(mode = mode, tint = tint, large = true)
             Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 18.dp)) {
-                RadioMark(selected = selected, tint = tint)
+                RadioButton(selected = selected, onClick = null)
             }
         }
         LookDivider()

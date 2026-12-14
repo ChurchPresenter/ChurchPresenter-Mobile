@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
 import org.jetbrains.compose.resources.vectorResource
@@ -192,7 +193,7 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(stringResource(label), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        if (selected) RadioMark(selected = true, tint = colors.accent)
+                        if (selected) RadioButton(selected = true, onClick = null)
                     }
                 }
             }

@@ -16,7 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
@@ -182,37 +181,3 @@ internal fun ChoiceCard(
     }
 }
 
-/** A tick box row — the copy sheet's "Include" choices. */
-@Composable
-internal fun CheckCard(
-    title: String,
-    subtitle: String,
-    checked: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalAppColors.current
-    CalendarCard(modifier = modifier, onClick = onToggle) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .clip(RoundedCornerShape(6.dp))
-                .background(if (checked) colors.accent else colors.inputBg)
-                .border(1.dp, if (checked) colors.accent else colors.borderStrong, RoundedCornerShape(6.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (checked) {
-                Icon(
-                    vectorResource(IconsRes.drawable.ic_check),
-                    contentDescription = null,
-                    tint = colors.onAccent,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            TitleText(title, size = 14)
-            MutedText(subtitle)
-        }
-    }
-}

@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.selection.Switch
 
 /*
  * The parts every canvas panel is built from — the design's toggle rows, sliders,
@@ -117,29 +118,10 @@ internal fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> U
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
-            CanvasSwitch(checked)
+            // The row is the target; the switch only shows the value.
+            Switch(checked = checked, onCheckedChange = null)
         }
         HorizontalDivider(color = colors.divider)
-    }
-}
-
-/** The design's 40×24 switch: accent when on, a faint track when off, a white knob either way. */
-@Composable
-private fun CanvasSwitch(checked: Boolean) {
-    val colors = canvasColors
-    Box(
-        modifier = Modifier
-            .size(width = 40.dp, height = 24.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (checked) colors.accent else colors.track),
-    ) {
-        Box(
-            modifier = Modifier
-                .offset(x = if (checked) 19.dp else 3.dp, y = 3.dp)
-                .size(18.dp)
-                .shadow(2.dp, CircleShape)
-                .background(Color.White, CircleShape),
-        )
     }
 }
 

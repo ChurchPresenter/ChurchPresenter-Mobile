@@ -20,13 +20,13 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
+import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_info_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_mail_outline
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -223,7 +223,7 @@ private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
                             modifier = Modifier.padding(top = 4.dp),
                         )
                     }
-                    Box(Modifier.padding(top = 2.dp)) { RadioMark(selected = selected, tint = tint) }
+                    Box(Modifier.padding(top = 2.dp)) { RadioButton(selected = selected, onClick = null) }
                 }
             }
         }
@@ -354,10 +354,6 @@ private fun DiagnosticsSection(
                 Switch(
                     checked = telemetryEnabled,
                     onCheckedChange = onTelemetry,
-                    colors = SwitchDefaults.colors(
-                        checkedTrackColor = colors.accent,
-                        checkedThumbColor = colors.onAccent,
-                    ),
                     modifier = Modifier.testTag(UiTags.SETTINGS_TELEMETRY),
                 )
             }

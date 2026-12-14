@@ -20,6 +20,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_calendar_month
@@ -239,7 +240,7 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
-            RadioMark(selected = selected, tint = tint)
+            RadioButton(selected = selected, onClick = null)
         }
         AnimatedVisibility(visible = selected) {
             Column(modifier = Modifier.padding(top = 14.dp)) {
