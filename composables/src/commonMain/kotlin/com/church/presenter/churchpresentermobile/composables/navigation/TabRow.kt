@@ -15,7 +15,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +28,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -35,7 +35,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.TabDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.animatedStateFill
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberControlState
 import com.church.presenter.churchpresentermobile.composables.model.TabItem
@@ -139,8 +138,8 @@ fun Tab(
             horizontalArrangement = Arrangement.spacedBy(TabDefaults.IconGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            icon?.let { TintedIcon(rememberVectorPainter(it), ink, Modifier.size(TabDefaults.IconSize)) }
-            BasicText(
+            icon?.let { Icon(it, null, Modifier.size(TabDefaults.IconSize), tint = ink) }
+            Text(
                 text = label,
                 style = AppTheme.typography.bodyMediumSemiBold.copy(color = ink),
                 maxLines = 1,

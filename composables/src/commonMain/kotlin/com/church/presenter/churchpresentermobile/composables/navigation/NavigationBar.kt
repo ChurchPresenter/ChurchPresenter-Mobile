@@ -17,7 +17,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -25,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -34,7 +34,6 @@ import com.church.presenter.churchpresentermobile.composables.defaults.Navigatio
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
 import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.foundation.collectIsKeyboardFocusedAsState
 import com.church.presenter.churchpresentermobile.composables.foundation.controlState
 import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
@@ -97,13 +96,13 @@ internal fun NavigationBarItem(item: NavigationItem, selected: Boolean, modifier
                 .background(fill, AppTheme.shapes.full),
             contentAlignment = Alignment.Center,
         ) {
-            TintedIcon(rememberVectorPainter(item.icon), colors.content, Modifier.size(NavigationBarDefaults.IconSize))
+            Icon(item.icon, null, Modifier.size(NavigationBarDefaults.IconSize), tint = colors.content)
             Badge(
                 count = item.badge,
                 modifier = Modifier.align(Alignment.TopEnd).offset(x = BadgeDefaults.Offset, y = -BadgeDefaults.Offset),
             )
         }
-        BasicText(
+        Text(
             text = item.label,
             style = AppTheme.typography.labelSmall.copy(color = colors.content),
             maxLines = 1,

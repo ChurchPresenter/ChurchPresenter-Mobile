@@ -8,14 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MessageDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.MessageIntent
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
@@ -45,11 +44,7 @@ fun Banner(text: String, intent: MessageIntent, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(MessageDefaults.BannerIconGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TintedIcon(
-            icon = rememberVectorPainter(vectorResource(messageIcon(intent))),
-            tint = color,
-            modifier = Modifier.size(MessageDefaults.BannerIconSize),
-        )
-        BasicText(text, modifier = Modifier.weight(1f), style = AppTheme.typography.bodyMedium.copy(color = color))
+        Icon(vectorResource(messageIcon(intent)), null, Modifier.size(MessageDefaults.BannerIconSize), tint = color)
+        Text(text, modifier = Modifier.weight(1f), style = AppTheme.typography.bodyMedium.copy(color = color))
     }
 }

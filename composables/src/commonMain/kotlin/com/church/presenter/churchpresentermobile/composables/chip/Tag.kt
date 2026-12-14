@@ -8,15 +8,14 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileChipDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.Spinner
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.ChipColor
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -59,9 +58,9 @@ fun Tag(
     ) {
         when {
             loading -> Spinner(ink, MobileChipDefaults.TagIconSize, description = null)
-            icon != null -> TintedIcon(rememberVectorPainter(icon), ink, Modifier.size(MobileChipDefaults.TagIconSize))
+            icon != null -> Icon(icon, null, Modifier.size(MobileChipDefaults.TagIconSize), tint = ink)
         }
-        BasicText(if (allCaps) text.uppercase() else text, style = style, maxLines = 1)
+        Text(if (allCaps) text.uppercase() else text, style = style, maxLines = 1)
     }
 }
 
@@ -83,7 +82,7 @@ fun NumberPill(count: Int, modifier: Modifier = Modifier, accent: Boolean = fals
             .padding(horizontal = MobileChipDefaults.NumberPillPadding),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(
+        Text(
             text = count.toString(),
             style = AppTheme.typography.labelSmallBold.copy(
                 color = if (accent) colors.onAccent else colors.secondary,

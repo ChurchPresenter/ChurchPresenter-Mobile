@@ -5,15 +5,12 @@ import com.church.presenter.churchpresentermobile.composables.defaults.AdaptiveS
 import com.church.presenter.churchpresentermobile.composables.defaults.CircularProgressDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.DividerDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.ListDefaults
-import com.church.presenter.churchpresentermobile.composables.defaults.PullToRefreshDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.StepperDefaults
 import com.church.presenter.churchpresentermobile.composables.field.SearchTrailing
 import com.church.presenter.churchpresentermobile.composables.field.searchTrailing
 import com.church.presenter.churchpresentermobile.composables.input.holdDelay
 import com.church.presenter.churchpresentermobile.composables.input.stepped
 import com.church.presenter.churchpresentermobile.composables.list.listRowHeight
-import com.church.presenter.churchpresentermobile.composables.list.pullFraction
-import com.church.presenter.churchpresentermobile.composables.list.pulledBy
 import com.church.presenter.churchpresentermobile.composables.model.DividerInset
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.model.NavigationSuiteType
@@ -105,16 +102,6 @@ class LayoutLogicTest {
         assertEquals(StepperDefaults.REPEAT_MILLIS, holdDelay(19))
         assertEquals(StepperDefaults.FAST_REPEAT_MILLIS, holdDelay(20))
         assertEquals(StepperDefaults.FAST_REPEAT_MILLIS, holdDelay(100))
-    }
-
-    @Test
-    fun aPullMeetsResistanceAndFillsTheArcTowardTheThreshold() {
-        assertEquals(50f, pulledBy(0f, 100f))
-        assertEquals(0f, pulledBy(10f, -100f))
-        assertEquals(0f, pullFraction(0f, 200f))
-        assertEquals(PullToRefreshDefaults.ARC_AT_THRESHOLD / 2, pullFraction(100f, 200f))
-        assertEquals(PullToRefreshDefaults.ARC_AT_THRESHOLD, pullFraction(500f, 200f))
-        assertEquals(0f, pullFraction(10f, 0f))
     }
 
     @Test

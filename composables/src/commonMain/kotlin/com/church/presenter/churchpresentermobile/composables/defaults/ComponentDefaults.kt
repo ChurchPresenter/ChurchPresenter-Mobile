@@ -416,16 +416,9 @@ internal object BottomSheetDefaults {
 }
 
 /** Pull to refresh board. */
-internal object PullToRefreshDefaults {
-    val Indicator: Dp = AppSizes.size40
-    val Hairline: Dp = 1.dp
+internal object MobilePullToRefreshDefaults {
+    /** How far to pull before letting go refreshes. */
     val Threshold: Dp = 80.dp
-    /** Where the indicator's bottom sits while refreshing: 16dp under the top, plus itself. */
-    val RefreshingOffset: Dp = AppSpacing.spacing16 + AppSizes.size40
-    val ContentShift: Dp = AppSizes.size56
-    const val RESISTANCE = 0.5f
-    const val ARC_AT_THRESHOLD = 0.85f
-    const val SETTLE_MILLIS = 200
 }
 
 /** Selection bar board. */

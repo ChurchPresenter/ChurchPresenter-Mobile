@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -67,7 +67,7 @@ fun Toast(text: String, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(MessageDefaults.ToastDot).background(colors.accent, AppTheme.shapes.full))
-        BasicText(
+        Text(
             text = text,
             style = AppTheme.typography.bodyMediumMedium.copy(color = colors.accent),
             maxLines = MessageDefaults.TOAST_MAX_LINES,

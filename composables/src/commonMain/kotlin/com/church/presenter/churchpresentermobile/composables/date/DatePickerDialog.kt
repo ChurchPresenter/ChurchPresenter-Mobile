@@ -13,8 +13,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -34,7 +34,6 @@ import com.church.presenter.churchpresentermobile.composables.button.StandardBut
 import com.church.presenter.churchpresentermobile.composables.defaults.DatePickerDefaults
 import com.church.presenter.churchpresentermobile.composables.dialog.DialogCard
 import com.church.presenter.churchpresentermobile.composables.foundation.animatedStateFill
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberControlState
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -105,8 +104,8 @@ internal fun DatePickerContent(
     var choosingYear by remember { mutableStateOf(false) }
     val colors = AppTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(DatePickerDefaults.Gap)) {
-        BasicText(labels.title, style = AppTheme.typography.caption.copy(color = colors.muted))
-        BasicText(labels.format(picked), style = AppTheme.typography.titleLarge.copy(color = colors.text))
+        Text(labels.title, style = AppTheme.typography.caption.copy(color = colors.muted))
+        Text(labels.format(picked), style = AppTheme.typography.titleLarge.copy(color = colors.text))
         Box(Modifier.fillMaxWidth().size(DatePickerDefaults.Hairline).background(colors.border))
         MonthRow(month, labels, choosingYear, onToggleYears = { choosingYear = !choosingYear }) {
             month = shiftMonth(month, it)
@@ -147,15 +146,11 @@ private fun MonthRow(
             horizontalArrangement = Arrangement.spacedBy(DatePickerDefaults.ChevronGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BasicText(
+            Text(
                 text = "${labels.months[month.month.number - 1]} ${month.year}",
                 style = AppTheme.typography.bodyLargeSemiBold.copy(color = colors.text),
             )
-            TintedIcon(
-                rememberVectorPainter(vectorResource(IconsRes.drawable.ic_keyboard_arrow_down)),
-                colors.muted,
-                Modifier.size(DatePickerDefaults.Chevron).rotate(if (choosingYear) HALF_TURN else 0f),
-            )
+            Icon(vectorResource(IconsRes.drawable.ic_keyboard_arrow_down), null, Modifier.size(DatePickerDefaults.Chevron).rotate(if (choosingYear) HALF_TURN else 0f), tint = colors.muted)
         }
         IconButton(vectorResource(IconsRes.drawable.ic_keyboard_arrow_left), labels.previousMonth, { onShift(-1) })
         IconButton(vectorResource(IconsRes.drawable.ic_keyboard_arrow_right), labels.nextMonth, { onShift(1) })
@@ -177,7 +172,7 @@ private fun MonthGrid(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             weekdayHeaders(labels.weekdays, firstDayOfWeek).forEach {
                 Box(Modifier.size(DatePickerDefaults.Day), contentAlignment = Alignment.Center) {
-                    BasicText(it, style = AppTheme.typography.labelSmall.copy(color = colors.muted))
+                    Text(it, style = AppTheme.typography.labelSmall.copy(color = colors.muted))
                 }
             }
         }
@@ -231,7 +226,7 @@ private fun Day(
             .clickable(interactionSource, null, enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(
+        Text(
             text = date.day.toString(),
             style = when {
                 selected -> AppTheme.typography.bodyMediumBold
@@ -264,7 +259,7 @@ private fun YearList(shown: Int, years: IntRange, onPick: (Int) -> Unit) {
                             .clickable(role = Role.Button) { onPick(year) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        BasicText(
+                        Text(
                             text = year.toString(),
                             style = AppTheme.typography.bodyMedium.copy(
                                 color = if (current) colors.onAccent else colors.text,

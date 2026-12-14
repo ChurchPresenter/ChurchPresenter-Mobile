@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,12 +57,12 @@ internal fun AlertDialogContent(
     confirm: @Composable () -> Unit,
     dismiss: (@Composable () -> Unit)?,
 ) {
-    BasicText(
+    Text(
         text = title,
         modifier = Modifier.semantics { heading() },
         style = AppTheme.typography.titleMedium.copy(color = AppTheme.colors.text),
     )
-    text?.let { BasicText(it, style = AppTheme.typography.bodyMedium.copy(color = AppTheme.colors.muted)) }
+    text?.let { Text(it, style = AppTheme.typography.bodyMedium.copy(color = AppTheme.colors.muted)) }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(AlertDialogDefaults.ActionGap, Alignment.End),

@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,14 +31,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.defaults.ColorPickerDefaults
 import com.church.presenter.churchpresentermobile.composables.field.TextField
-import com.church.presenter.churchpresentermobile.composables.model.ColorPickerLabels
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ColorPickerLabels
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 private const val CHANNEL_MAX = 255
@@ -113,7 +113,7 @@ internal fun ColorPickerContent(
                 .background(color, RoundedCornerShape(ColorPickerDefaults.PreviewRadius))
                 .border(1.dp, colors.borderStrong, RoundedCornerShape(ColorPickerDefaults.PreviewRadius)),
         )
-        BasicText(
+        Text(
             text = labels.title,
             modifier = Modifier.semantics { heading() },
             style = AppTheme.typography.titleMedium.copy(color = colors.text),
@@ -162,8 +162,8 @@ private fun ChannelSlider(label: String, value: Float, channel: Color, onChange:
     val colors = AppTheme.colors
     Column {
         Row(Modifier.fillMaxWidth()) {
-            BasicText(label, Modifier.weight(1f), style = AppTheme.typography.labelMedium.copy(color = colors.muted))
-            BasicText(
+            Text(label, Modifier.weight(1f), style = AppTheme.typography.labelMedium.copy(color = colors.muted))
+            Text(
                 text = (value * CHANNEL_MAX).toInt().toString(),
                 style = AppTheme.typography.labelMedium.copy(color = colors.text),
             )

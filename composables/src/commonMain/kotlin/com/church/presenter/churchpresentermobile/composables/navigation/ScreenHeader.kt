@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,7 +75,7 @@ fun ScreenHeader(
             modifier = Modifier.weight(1f).padding(horizontal = ScreenHeaderDefaults.Padding),
             verticalArrangement = Arrangement.Center,
         ) {
-            BasicText(
+            Text(
                 text = title,
                 modifier = Modifier.semantics { heading() },
                 style = AppTheme.typography.titleLarge.copy(color = colors.text),
@@ -83,7 +83,7 @@ fun ScreenHeader(
                 overflow = TextOverflow.Ellipsis,
             )
             subtitle?.let {
-                BasicText(it, style = AppTheme.typography.caption.copy(color = colors.muted), maxLines = 1)
+                Text(it, style = AppTheme.typography.caption.copy(color = colors.muted), maxLines = 1)
             }
         }
         actions()

@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,10 +22,10 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.defaults.AlertDialogDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.ProgressDefaults
-import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
@@ -67,7 +67,7 @@ fun UploadOverlay(
                 .padding(ProgressDefaults.OverlayPadding),
             verticalArrangement = Arrangement.spacedBy(ProgressDefaults.OverlayGap),
         ) {
-            BasicText(
+            Text(
                 text = title,
                 style = AppTheme.typography.bodyLargeSemiBold.copy(
                     color = if (status == ProgressStatus.Failed) colors.danger else colors.text,
@@ -77,8 +77,8 @@ fun UploadOverlay(
             if (detail != null || fileName != null) {
                 Row(Modifier.fillMaxWidth()) {
                     val meta = AppTheme.typography.caption.copy(color = colors.muted)
-                    BasicText(detail.orEmpty(), Modifier.weight(1f), style = meta, maxLines = 1)
-                    BasicText(
+                    Text(detail.orEmpty(), Modifier.weight(1f), style = meta, maxLines = 1)
+                    Text(
                         text = fileName.orEmpty(),
                         modifier = Modifier.weight(1f),
                         style = meta.copy(textAlign = TextAlign.End),

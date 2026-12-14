@@ -26,8 +26,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -186,8 +186,8 @@ internal fun SheetLayout(
             ) {
                 if (title != null || body != null) {
                     Column(Modifier.padding(horizontal = BottomSheetDefaults.TextInset)) {
-                        title?.let { BasicText(it, style = AppTheme.typography.titleMedium.copy(color = colors.text)) }
-                        body?.let { BasicText(it, style = AppTheme.typography.bodyMedium.copy(color = colors.muted)) }
+                        title?.let { Text(it, style = AppTheme.typography.titleMedium.copy(color = colors.text)) }
+                        body?.let { Text(it, style = AppTheme.typography.bodyMedium.copy(color = colors.muted)) }
                     }
                 }
                 content()

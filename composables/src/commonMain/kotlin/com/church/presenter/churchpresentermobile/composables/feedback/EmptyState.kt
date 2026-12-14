@@ -9,15 +9,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.style.TextAlign
 import com.church.presenter.churchpresentermobile.composables.defaults.EmptyStateDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
@@ -52,13 +51,13 @@ fun EmptyState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(EmptyStateDefaults.IconGap),
         ) {
-            TintedIcon(rememberVectorPainter(icon), colors.muted, Modifier.size(EmptyStateDefaults.IconSize))
-            BasicText(
+            Icon(icon, null, Modifier.size(EmptyStateDefaults.IconSize), tint = colors.muted)
+            Text(
                 text = title,
                 style = AppTheme.typography.titleSmall.copy(color = colors.text, textAlign = TextAlign.Center),
             )
             body?.let {
-                BasicText(
+                Text(
                     text = it,
                     style = AppTheme.typography.bodyMedium.copy(color = colors.muted, textAlign = TextAlign.Center),
                 )

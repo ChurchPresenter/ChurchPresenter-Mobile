@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,8 +20,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.defaults.LiveDefaults
-import com.church.presenter.churchpresentermobile.composables.model.LiveBarLabels
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.LiveBarLabels
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_hide_source
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
@@ -83,13 +83,13 @@ fun LiveBar(
             ) { it() }
         }
         Column(Modifier.weight(1f)) {
-            BasicText(
+            Text(
                 text = title,
                 style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.text),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            position?.let { BasicText(it, style = AppTheme.typography.caption.copy(color = colors.muted)) }
+            position?.let { Text(it, style = AppTheme.typography.caption.copy(color = colors.muted)) }
         }
         IconButton(
             icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),

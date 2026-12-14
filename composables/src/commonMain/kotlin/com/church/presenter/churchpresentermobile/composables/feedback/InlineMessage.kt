@@ -3,14 +3,13 @@ package com.church.presenter.churchpresentermobile.composables.feedback
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.church.presenter.churchpresentermobile.composables.defaults.MessageDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.model.MessageIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check_circle
@@ -54,11 +53,7 @@ fun InlineMessage(text: String, intent: MessageIntent, modifier: Modifier = Modi
         horizontalArrangement = Arrangement.spacedBy(MessageDefaults.InlineIconGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TintedIcon(
-            icon = rememberVectorPainter(vectorResource(messageIcon(intent))),
-            tint = color,
-            modifier = Modifier.size(MessageDefaults.InlineIconSize),
-        )
-        BasicText(text = text, style = AppTheme.typography.caption.copy(color = color))
+        Icon(vectorResource(messageIcon(intent)), null, Modifier.size(MessageDefaults.InlineIconSize), tint = color)
+        Text(text = text, style = AppTheme.typography.caption.copy(color = color))
     }
 }

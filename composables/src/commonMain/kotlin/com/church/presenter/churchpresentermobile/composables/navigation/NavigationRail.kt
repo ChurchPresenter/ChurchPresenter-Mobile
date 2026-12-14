@@ -18,13 +18,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,7 +32,6 @@ import com.church.presenter.churchpresentermobile.composables.defaults.Navigatio
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
 import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
 import com.church.presenter.churchpresentermobile.composables.foundation.collectIsKeyboardFocusedAsState
 import com.church.presenter.churchpresentermobile.composables.foundation.controlState
 import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
@@ -95,8 +94,8 @@ internal fun NavigationRailRow(item: NavigationItem, selected: Boolean, onClick:
         horizontalArrangement = Arrangement.spacedBy(NavigationRailDefaults.IconGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TintedIcon(rememberVectorPainter(item.icon), colors.content, Modifier.size(NavigationRailDefaults.IconSize))
-        BasicText(
+        Icon(item.icon, null, Modifier.size(NavigationRailDefaults.IconSize), tint = colors.content)
+        Text(
             text = item.label,
             modifier = Modifier.weight(1f),
             style = (if (selected) AppTheme.typography.bodyLargeBold else AppTheme.typography.bodyLargeMedium).copy(
