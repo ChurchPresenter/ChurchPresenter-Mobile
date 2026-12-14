@@ -18,7 +18,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.defaults.NavigationRailDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileNavigationRailDefaults
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
@@ -63,14 +63,14 @@ fun NavigationDrawer(
         drawerContent = {
             ModalDrawerSheet(
                 drawerState = state,
-                modifier = modifier.width(NavigationRailDefaults.DrawerWidth),
+                modifier = modifier.width(MobileNavigationRailDefaults.DrawerWidth),
                 drawerShape = AppTheme.shapes.radius16End,
                 drawerContainerColor = colors.surface,
                 drawerContentColor = colors.text,
                 drawerTonalElevation = 0.dp,
                 windowInsets = WindowInsets(0),
             ) {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(NavigationRailDefaults.Padding)) {
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(MobileNavigationRailDefaults.Padding)) {
                     header?.invoke()
                     Column(Modifier.selectableGroup()) {
                         items.forEach { item ->

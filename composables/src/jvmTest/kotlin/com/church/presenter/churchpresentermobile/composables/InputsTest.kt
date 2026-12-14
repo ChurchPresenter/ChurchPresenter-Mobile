@@ -8,12 +8,15 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -36,7 +39,6 @@ import kotlinx.datetime.Month
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 class InputsTest {
 
@@ -143,45 +145,51 @@ class InputsTest {
 
     @Test
     fun aDateFieldOpensThePickerAndTakesTheDayPicked() = runComposeUiTest {
-        var date by mutableStateOf<LocalDate?>(null)
+        var date by mutableStateOf<LocalDate?>(SERVICE)
         themed {
-            DateField(date, { date = it }, "Service date", LABELS, TODAY, placeholder = "No date")
+            DateField(date, { date = it }, "Service date", LABELS, placeholder = "No date")
         }
-        onNodeWithText("No date").assertExists()
+        onNodeWithText("13 December 2026").assertExists()
         onNodeWithContentDescription("Choose date").performClick()
         onNodeWithText("Select date").assertExists()
-        onNodeWithText("December 2026").assertExists()
-        onNodeWithContentDescription("20 December 2026").performClick()
+        day(20).performClick()
+        onNodeWithText("20 December 2026").assertExists()
         onNodeWithText("OK").performClick()
         assertEquals(LocalDate(2026, Month.DECEMBER, 20), date)
-        onNodeWithText("20 December 2026").assertExists()
         onNodeWithText("Service date").performClick()
         onNodeWithText("Cancel").performClick()
         onNodeWithText("Select date").assertDoesNotExist()
+        assertEquals(LocalDate(2026, Month.DECEMBER, 20), date)
     }
 
     @Test
-    fun thePickerMovesByMonthAndJumpsByYearAndDimsDaysOutOfRange() = runComposeUiTest {
-        var picked: LocalDate? = null
-        val range = LocalDate(2026, Month.NOVEMBER, 10)..LocalDate(2027, Month.MARCH, 1)
-        themed(dark = true) {
-            DatePickerDialog(TODAY, { picked = it }, {}, LABELS, TODAY, range = range)
-        }
-        onNodeWithContentDescription("13 December 2026").assertIsSelected()
-        onNodeWithContentDescription("Next month").performClick()
-        onNodeWithText("January 2027").assertExists()
-        onNodeWithContentDescription("Previous month").performClick()
-        onNodeWithContentDescription("Previous month").performClick()
-        onNodeWithContentDescription("1 November 2026").assertIsNotEnabled()
-        onNodeWithText("November 2026").performClick()
-        onNodeWithText("2027").performClick()
-        onNodeWithText("November 2027").assertExists()
-        onNodeWithText("OK").performClick()
-        assertTrue(picked == TODAY)
+    fun anEmptyDateFieldShowsItsPlaceholderAndCannotConfirmNothing() = runComposeUiTest {
+        themed { DateField(null, {}, "Service date", LABELS, placeholder = "No date") }
+        onNodeWithText("No date").assertExists()
+        onNodeWithContentDescription("Choose date").performClick()
+        onNodeWithText("OK").assertIsNotEnabled()
     }
 
+    @Test
+    fun daysOutsideTheRangeCannotBePicked() = runComposeUiTest {
+        var picked: LocalDate? = null
+        val range = LocalDate(2026, Month.DECEMBER, 10)..LocalDate(2027, Month.MARCH, 1)
+        themed(dark = true) {
+            DatePickerDialog(SERVICE, { picked = it }, {}, LABELS, range = range)
+        }
+        day(13).assertIsSelected()
+        day(9).assertIsNotEnabled()
+        day(10).assertIsEnabled()
+        onNodeWithText("OK").performClick()
+        assertEquals(SERVICE, picked)
+    }
+
+    /** Material's button for [day] December 2026, named in the test JVM's US English. */
+    private fun ComposeUiTest.day(day: Int) =
+        onNode(hasText("December $day, 2026", substring = true) and hasClickAction())
+
     private companion object {
-        val TODAY = LocalDate(2026, Month.DECEMBER, 13)
+        val SERVICE = LocalDate(2026, Month.DECEMBER, 13)
         val MONTHS = listOf(
             "January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December",
@@ -190,11 +198,7 @@ class InputsTest {
             title = "Select date",
             cancel = "Cancel",
             confirm = "OK",
-            previousMonth = "Previous month",
-            nextMonth = "Next month",
             open = "Choose date",
-            months = MONTHS,
-            weekdays = listOf("M", "T", "W", "T", "F", "S", "S"),
             format = { "${it.day} ${MONTHS[it.month.ordinal]} ${it.year}" },
         )
     }

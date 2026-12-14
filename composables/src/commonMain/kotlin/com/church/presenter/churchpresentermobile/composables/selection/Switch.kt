@@ -18,7 +18,8 @@ import org.jetbrains.compose.resources.vectorResource
 
 /**
  * An instant on/off setting, from the Switch board: Material3's
- * [androidx.compose.material3.Switch], restyled. A 52×32dp track in a 48dp-tall touch area. In a settings list, use [ToggleRow] so the whole row is the target.
+ * [androidx.compose.material3.Switch], restyled. A 52×32dp track in a 48dp-tall touch area. In a
+ * settings list, use [ToggleRow] so the whole row is the target.
  *
  * @param checked whether it is on.
  * @param onCheckedChange called with the new value.

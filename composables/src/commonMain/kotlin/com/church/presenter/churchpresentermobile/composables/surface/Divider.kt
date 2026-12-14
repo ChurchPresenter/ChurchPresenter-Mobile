@@ -13,16 +13,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.defaults.DividerDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileDividerDefaults
 import com.church.presenter.churchpresentermobile.composables.model.DividerInset
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /** The start and end inset for [inset], from the Divider board. */
 internal fun dividerPadding(inset: DividerInset): Pair<Dp, Dp> = when (inset) {
     DividerInset.None -> 0.dp to 0.dp
-    DividerInset.Start -> DividerDefaults.Inset to 0.dp
-    DividerInset.Leading -> DividerDefaults.LeadingInset to 0.dp
-    DividerInset.Middle -> DividerDefaults.Inset to DividerDefaults.Inset
+    DividerInset.Start -> MobileDividerDefaults.Inset to 0.dp
+    DividerInset.Leading -> MobileDividerDefaults.LeadingInset to 0.dp
+    DividerInset.Middle -> MobileDividerDefaults.Inset to MobileDividerDefaults.Inset
 }
 
 /**
@@ -52,7 +52,9 @@ fun VerticalDivider(modifier: Modifier = Modifier, fullHeight: Boolean = false) 
             if (fullHeight) {
                 Modifier.fillMaxHeight()
             } else {
-                Modifier.padding(horizontal = DividerDefaults.VerticalMargin).height(DividerDefaults.VerticalHeight)
+                Modifier
+                    .padding(horizontal = MobileDividerDefaults.VerticalMargin)
+                    .height(MobileDividerDefaults.VerticalHeight)
             },
         ),
         1.dp,
@@ -70,7 +72,7 @@ fun VerticalDivider(modifier: Modifier = Modifier, fullHeight: Boolean = false) 
 fun SectionGap(modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth()) {
         HorizontalDivider()
-        Box(Modifier.fillMaxWidth().height(DividerDefaults.SectionGap).background(AppTheme.colors.background))
+        Box(Modifier.fillMaxWidth().height(MobileDividerDefaults.SectionGap).background(AppTheme.colors.background))
         HorizontalDivider()
     }
 }

@@ -180,7 +180,8 @@ internal fun FieldDecoration(
     val material = materialFieldColors(colors)
     val shape = RoundedCornerShape(MobileFieldDefaults.Radius)
     val vertical = if (multiline) MobileFieldDefaults.StartPadding else MobileFieldDefaults.VerticalPadding
-    Box(Modifier.heightIn(min = if (multiline) MobileFieldDefaults.MultilineMinHeight else MobileFieldDefaults.Height)) {
+    val minHeight = if (multiline) MobileFieldDefaults.MultilineMinHeight else MobileFieldDefaults.Height
+    Box(Modifier.heightIn(min = minHeight)) {
         OutlinedTextFieldDefaults.DecorationBox(
             value = value,
             innerTextField = inner,

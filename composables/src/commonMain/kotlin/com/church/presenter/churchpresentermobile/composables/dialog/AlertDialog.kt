@@ -1,32 +1,32 @@
 package com.church.presenter.churchpresentermobile.composables.dialog
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.church.presenter.churchpresentermobile.composables.defaults.AlertDialogDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileAlertDialogDefaults
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import androidx.compose.material3.AlertDialog as MaterialAlertDialog
 
 /**
  * A question that blocks the screen until it is answered, from the Dialogs board.
  *
- * Built on foundation's Dialog, not Material's. Tapping outside is [onDismissRequest]:
+ * Material3's [MaterialAlertDialog], restyled. Tapping outside is [onDismissRequest]:
  * make that the safe answer.
  *
  * @param title the question, in sentence case.
@@ -46,70 +46,71 @@ fun AlertDialog(
     text: String? = null,
     dismiss: (@Composable () -> Unit)? = null,
 ) {
-    DialogCard(onDismissRequest, modifier) { AlertDialogContent(title, text, confirm, dismiss) }
-}
-
-/** The dialog's content, without the window: what a screenshot captures. */
-@Composable
-internal fun AlertDialogContent(
-    title: String,
-    text: String?,
-    confirm: @Composable () -> Unit,
-    dismiss: (@Composable () -> Unit)?,
-) {
-    Text(
-        text = title,
-        modifier = Modifier.semantics { heading() },
-        style = AppTheme.typography.titleMedium.copy(color = AppTheme.colors.text),
+    val colors = AppTheme.colors
+    val shape = AppTheme.shapes.radius24
+    MaterialAlertDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = confirm,
+        modifier = modifier.dialogCard(shape, MobileAlertDialogDefaults.MaxWidth),
+        dismissButton = dismiss,
+        title = { Text(title, Modifier.semantics { heading() }, style = AppTheme.typography.titleMedium) },
+        text = text?.let { { Text(it, style = AppTheme.typography.bodyMedium) } },
+        shape = shape,
+        containerColor = colors.surface,
+        titleContentColor = colors.text,
+        textContentColor = colors.muted,
+        tonalElevation = 0.dp,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
     )
-    text?.let { Text(it, style = AppTheme.typography.bodyMedium.copy(color = AppTheme.colors.muted)) }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(AlertDialogDefaults.ActionGap, Alignment.End),
-    ) {
-        dismiss?.invoke()
-        confirm()
-    }
 }
 
-/** The Dialogs board's card on its scrim: 24dp radius, 312–400dp wide. */
+/** The Dialogs board's card on its scrim: Material3's [BasicAlertDialog] holding a [DialogSurface]. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DialogCard(
     onDismissRequest: () -> Unit,
     modifier: Modifier,
-    maxWidth: Dp = AlertDialogDefaults.MaxWidth,
+    maxWidth: Dp = MobileAlertDialogDefaults.MaxWidth,
     content: @Composable () -> Unit,
 ) {
-    Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    BasicAlertDialog(onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         DialogSurface(modifier, maxWidth, content)
     }
 }
 
-/** The card itself, without the window: what a screenshot of a dialog captures. */
+/** The card itself, a Material3 [Surface], 24dp radius and 312dp to [maxWidth] wide. */
 @Composable
 internal fun DialogSurface(
     modifier: Modifier,
-    maxWidth: Dp = AlertDialogDefaults.MaxWidth,
+    maxWidth: Dp = MobileAlertDialogDefaults.MaxWidth,
     content: @Composable () -> Unit,
 ) {
-    val colors = AppTheme.colors
-    val shape = RoundedCornerShape(AlertDialogDefaults.Radius)
-    Column(
-        modifier = modifier
-            .padding(horizontal = AlertDialogDefaults.ScreenMargin)
-            .widthIn(max = maxWidth)
-            .fillMaxWidth()
-            .shadow(AppTheme.elevation.level4, shape)
-            .background(colors.surface, shape)
-            .border(1.dp, colors.border, shape)
-            .padding(
-                start = AlertDialogDefaults.Padding,
-                top = AlertDialogDefaults.Padding,
-                end = AlertDialogDefaults.Padding,
-                bottom = AlertDialogDefaults.BottomPadding,
-            ),
-        verticalArrangement = Arrangement.spacedBy(AlertDialogDefaults.Gap),
+    val shape = AppTheme.shapes.radius24
+    Surface(
+        modifier = modifier.dialogCard(shape, maxWidth),
+        shape = shape,
+        color = AppTheme.colors.surface,
+        contentColor = AppTheme.colors.text,
     ) {
-        content()
+        Column(
+            modifier = Modifier.padding(
+                start = MobileAlertDialogDefaults.Padding,
+                top = MobileAlertDialogDefaults.Padding,
+                end = MobileAlertDialogDefaults.Padding,
+                bottom = MobileAlertDialogDefaults.BottomPadding,
+            ),
+            verticalArrangement = Arrangement.spacedBy(MobileAlertDialogDefaults.Gap),
+        ) {
+            content()
+        }
     }
 }
+
+/** A dialog card's margin from the screen edges, width, Level 4 shadow and hairline edge. */
+@Composable
+private fun Modifier.dialogCard(shape: Shape, maxWidth: Dp): Modifier =
+    padding(horizontal = MobileAlertDialogDefaults.ScreenMargin)
+        .widthIn(max = maxWidth)
+        .fillMaxWidth()
+        .shadow(AppTheme.elevation.level4, shape)
+        .border(1.dp, AppTheme.colors.border, shape)

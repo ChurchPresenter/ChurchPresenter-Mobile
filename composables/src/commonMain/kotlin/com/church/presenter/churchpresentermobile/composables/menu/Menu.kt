@@ -185,7 +185,10 @@ fun MenuHeader(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun MenuDivider(modifier: Modifier = Modifier) {
     HorizontalDivider(
-        modifier = modifier.padding(horizontal = MobileMenuDefaults.DividerSide, vertical = MobileMenuDefaults.DividerVertical),
+        modifier = modifier.padding(
+            horizontal = MobileMenuDefaults.DividerSide,
+            vertical = MobileMenuDefaults.DividerVertical,
+        ),
         thickness = MobileMenuDefaults.Hairline,
         color = AppTheme.colors.border,
     )

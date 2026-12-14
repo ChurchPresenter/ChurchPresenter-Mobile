@@ -8,12 +8,12 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.church.presenter.churchpresentermobile.composables.defaults.BadgeDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileBadgeDefaults
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /** "99+" above 99: the badge stays narrow enough to sit on an icon. */
 internal fun badgeText(count: Int): String =
-    if (count > BadgeDefaults.MAX_COUNT) "${BadgeDefaults.MAX_COUNT}+" else count.toString()
+    if (count > MobileBadgeDefaults.MAX_COUNT) "${MobileBadgeDefaults.MAX_COUNT}+" else count.toString()
 
 /**
  * A count on a floating button or a tab, from the Icon and floating buttons board: Material3's
@@ -31,16 +31,18 @@ fun Badge(count: Int, modifier: Modifier = Modifier) {
     val colors = AppTheme.colors
     Badge(
         modifier = modifier
-            .border(BadgeDefaults.Ring, colors.background, AppTheme.shapes.full)
-            .padding(BadgeDefaults.Ring)
-            .height(BadgeDefaults.Height)
-            .defaultMinSize(minWidth = BadgeDefaults.Height),
+            .border(MobileBadgeDefaults.Ring, colors.background, AppTheme.shapes.full)
+            .padding(MobileBadgeDefaults.Ring)
+            .height(MobileBadgeDefaults.Height)
+            .defaultMinSize(minWidth = MobileBadgeDefaults.Height),
         containerColor = colors.dangerStrong,
         contentColor = colors.onDanger,
     ) {
         Text(
             text = badgeText(count),
-            modifier = Modifier.padding(horizontal = BadgeDefaults.SidePadding - BadgeDefaults.MaterialPadding),
+            modifier = Modifier.padding(
+                horizontal = MobileBadgeDefaults.SidePadding - MobileBadgeDefaults.MaterialPadding,
+            ),
             style = AppTheme.typography.overlineSpacing00,
             maxLines = 1,
         )

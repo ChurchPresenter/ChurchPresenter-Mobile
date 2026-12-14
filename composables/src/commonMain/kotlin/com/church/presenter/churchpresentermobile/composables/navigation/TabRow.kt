@@ -64,7 +64,9 @@ fun TabRow(
             shape = RoundedCornerShape(topStart = TabDefaults.Indicator, topEnd = TabDefaults.Indicator),
         )
     }
-    val divider: @Composable () -> Unit = { MaterialHorizontalDivider(thickness = TabDefaults.Hairline, color = colors.border) }
+    val divider: @Composable () -> Unit = {
+        MaterialHorizontalDivider(thickness = TabDefaults.Hairline, color = colors.border)
+    }
     val content: @Composable () -> Unit = {
         tabs.forEach { tab ->
             Tab(
@@ -102,7 +104,8 @@ fun TabRow(
 }
 
 /**
- * One tab, from the Tabs board, on Material3's [MaterialTab]: a 14sp SemiBold label, muted at rest; selected, primary; the
+ * One tab, from the Tabs board, on Material3's [MaterialTab]: a 14sp SemiBold label, muted at rest;
+ * selected, primary; the
  * [TabRow] draws the 3dp indicator the width of the label.
  *
  * @param label the tab's text.
@@ -142,7 +145,12 @@ fun Tab(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 icon?.let { Icon(it, null, Modifier.size(TabDefaults.IconSize)) }
-                Text(label, style = AppTheme.typography.bodyMediumSemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = label,
+                    style = AppTheme.typography.bodyMediumSemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

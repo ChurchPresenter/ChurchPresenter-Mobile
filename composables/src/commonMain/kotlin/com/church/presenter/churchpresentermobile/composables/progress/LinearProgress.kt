@@ -44,6 +44,14 @@ fun LinearProgress(progress: Float?, status: ProgressStatus, modifier: Modifier 
     if (fraction == null) {
         LinearProgressIndicator(bar, fill, colors.inputBg, StrokeCap.Round, gapSize = 0.dp)
     } else {
-        LinearProgressIndicator({ fraction }, bar, fill, colors.inputBg, StrokeCap.Round, gapSize = 0.dp, drawStopIndicator = {})
+        LinearProgressIndicator(
+            progress = { fraction },
+            modifier = bar,
+            color = fill,
+            trackColor = colors.inputBg,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
     }
 }

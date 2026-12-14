@@ -11,8 +11,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import com.church.presenter.churchpresentermobile.composables.defaults.NavigationBarDefaults
-import com.church.presenter.churchpresentermobile.composables.defaults.NavigationRailDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileNavigationBarDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileNavigationRailDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
@@ -43,13 +43,13 @@ fun CompactNavigationRail(
     val edge = colors.border
     MaterialNavigationRail(
         modifier = modifier
-            .width(NavigationRailDefaults.CompactWidth)
+            .width(MobileNavigationRailDefaults.CompactWidth)
             .fillMaxHeight()
             .drawBehind {
-                val x = size.width - NavigationRailDefaults.Hairline.toPx() / 2
-                drawLine(edge, Offset(x, 0f), Offset(x, size.height), NavigationRailDefaults.Hairline.toPx())
+                val x = size.width - MobileNavigationRailDefaults.Hairline.toPx() / 2
+                drawLine(edge, Offset(x, 0f), Offset(x, size.height), MobileNavigationRailDefaults.Hairline.toPx())
             }
-            .padding(vertical = NavigationRailDefaults.CompactPadding),
+            .padding(vertical = MobileNavigationRailDefaults.CompactPadding),
         containerColor = colors.surface,
         contentColor = colors.muted,
         header = header?.let { { it() } },
@@ -62,7 +62,7 @@ fun CompactNavigationRail(
                 NavigationRailItem(
                     selected = item.key == selectedKey,
                     onClick = { onSelect(item.key) },
-                    icon = { NavigationIcon(item, NavigationBarDefaults.IconSize) },
+                    icon = { NavigationIcon(item, MobileNavigationBarDefaults.IconSize) },
                     modifier = rememberFocusRing(source, item.enabled, null, inside = true).badgeCount(item.badge),
                     enabled = item.enabled,
                     label = { NavigationLabel(item.label) },

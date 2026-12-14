@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import com.church.presenter.churchpresentermobile.composables.defaults.NavigationRailDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileNavigationRailDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
@@ -27,7 +27,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
  * The tablet's navigation panel, from the Navigation board: 240dp wide, a 48dp row per
- * destination, each Material3's [NavigationDrawerItem]. The same destinations, in the same order, as the phone's [NavigationBar].
+ * destination, each Material3's [NavigationDrawerItem]. The same destinations, in the same order, as
+ * the phone's [NavigationBar].
  *
  * @param items the destinations, in order.
  * @param selectedKey the [NavigationItem.key] of the destination on screen.
@@ -45,13 +46,13 @@ fun NavigationRail(
 ) {
     val colors = AppTheme.colors
     Surface(
-        modifier = modifier.width(NavigationRailDefaults.Width),
+        modifier = modifier.width(MobileNavigationRailDefaults.Width),
         shape = AppTheme.shapes.radius16,
         color = colors.surface,
         contentColor = colors.text,
-        border = BorderStroke(NavigationRailDefaults.Hairline, colors.border),
+        border = BorderStroke(MobileNavigationRailDefaults.Hairline, colors.border),
     ) {
-        Column(Modifier.padding(NavigationRailDefaults.Padding)) {
+        Column(Modifier.padding(MobileNavigationRailDefaults.Padding)) {
             header?.invoke()
             Column(Modifier.selectableGroup()) {
                 items.forEach { item -> NavigationRailRow(item, item.key == selectedKey) { onSelect(item.key) } }
@@ -80,10 +81,10 @@ internal fun NavigationRailRow(item: NavigationItem, selected: Boolean, onClick:
             selected = selected,
             onClick = { if (item.enabled) onClick() },
             modifier = Modifier
-                .height(NavigationRailDefaults.RowHeight)
-                .then(rememberFocusRing(source, item.enabled, NavigationRailDefaults.RowRadius, inside = true))
+                .height(MobileNavigationRailDefaults.RowHeight)
+                .then(rememberFocusRing(source, item.enabled, MobileNavigationRailDefaults.RowRadius, inside = true))
                 .semantics { if (!item.enabled) disabled() },
-            icon = { Icon(item.icon, null, Modifier.size(NavigationRailDefaults.IconSize)) },
+            icon = { Icon(item.icon, null, Modifier.size(MobileNavigationRailDefaults.IconSize)) },
             badge = { Badge(item.badge) },
             shape = AppTheme.shapes.radius12,
             colors = boardNavigationDrawerItemColors(item.enabled),

@@ -82,7 +82,11 @@ fun StandardButton(
     val edge = (if (active) rest.edge else inactive.edge)?.let { BorderStroke(1.dp, it) }
     val shape = RoundedCornerShape(MobileButtonDefaults.Radius)
     val padding = PaddingValues(
-        horizontal = if (tertiary) MobileButtonDefaults.TertiaryHorizontalPadding else MobileButtonDefaults.HorizontalPadding,
+        horizontal = if (tertiary) {
+            MobileButtonDefaults.TertiaryHorizontalPadding
+        } else {
+            MobileButtonDefaults.HorizontalPadding
+        },
     )
     val frame = modifier
         .then(rememberFocusRing(interactionSource, enabled, MobileButtonDefaults.Radius))
@@ -94,9 +98,12 @@ fun StandardButton(
     }
     WithRipple(rest.layer) {
         when (hierarchy) {
-            ButtonHierarchy.Primary -> Button(onClick, frame, active, shape, colors, null, edge, padding, interactionSource, label)
-            ButtonHierarchy.Secondary -> OutlinedButton(onClick, frame, active, shape, colors, null, edge, padding, interactionSource, label)
-            ButtonHierarchy.Tertiary -> TextButton(onClick, frame, active, shape, colors, null, edge, padding, interactionSource, label)
+            ButtonHierarchy.Primary ->
+                Button(onClick, frame, active, shape, colors, null, edge, padding, interactionSource, label)
+            ButtonHierarchy.Secondary ->
+                OutlinedButton(onClick, frame, active, shape, colors, null, edge, padding, interactionSource, label)
+            ButtonHierarchy.Tertiary ->
+                TextButton(onClick, frame, active, shape, colors, null, edge, padding, interactionSource, label)
         }
     }
 }
@@ -124,7 +131,13 @@ private fun ButtonLabel(
                     Icon(icon, null, Modifier.size(MobileButtonDefaults.IconSize), tint = content)
                 }
             }
-            Text(text, color = content, style = AppTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                text = text,
+                color = content,
+                style = AppTheme.typography.labelLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         if (spinning && icon == null) Spinner(content, MobileButtonDefaults.SpinnerSize, loadingDescription)
     }

@@ -18,7 +18,8 @@ import com.church.presenter.churchpresentermobile.composables.foundation.remembe
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
- * A plain card, from the Lists and cards board: Material3's [OutlinedCard], restyled: radius 16, padding 16, a hairline edge,
+ * A plain card, from the Lists and cards board: Material3's [OutlinedCard], restyled: radius 16,
+ * padding 16, a hairline edge,
  * no shadow. With [onClick] the whole card is the target.
  *
  * @param modifier applied to the card.

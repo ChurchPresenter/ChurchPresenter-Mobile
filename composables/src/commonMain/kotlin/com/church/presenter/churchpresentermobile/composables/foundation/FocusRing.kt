@@ -28,6 +28,3 @@ internal fun Modifier.focusRing(color: Color, radius: Dp?, inside: Boolean = fal
     )
 }
 
-/** The [focusRing], only while [state] is [ControlState.Focused]. */
-internal fun Modifier.focusRing(state: ControlState, color: Color, radius: Dp?, inside: Boolean = false): Modifier =
-    if (state == ControlState.Focused) focusRing(color, radius, inside) else this

@@ -2,12 +2,9 @@ package com.church.presenter.churchpresentermobile.composables.selection
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlState
-import com.church.presenter.churchpresentermobile.composables.foundation.StateAlpha
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.stateFill
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 
 /** A switch's track, its edge (null for none), and its knob. */

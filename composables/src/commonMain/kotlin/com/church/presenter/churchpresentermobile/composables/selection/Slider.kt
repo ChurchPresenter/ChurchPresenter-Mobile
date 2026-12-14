@@ -116,7 +116,10 @@ private fun SliderThumb(
     Box(
         Modifier
             .size(MobileSliderDefaults.ThumbPressed)
-            .indication(interactionSource, ripple(bounded = false, radius = MobileSliderDefaults.Thumb / 2 + MobileSliderDefaults.Halo)),
+            .indication(
+                interactionSource,
+                ripple(bounded = false, radius = MobileSliderDefaults.Thumb / 2 + MobileSliderDefaults.Halo),
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Box(
@@ -134,7 +137,10 @@ private fun SliderThumb(
                     .wrapContentSize(unbounded = true)
                     .offset(y = -MobileSliderDefaults.BubbleRise)
                     .background(colors.accent, AppTheme.shapes.radius08)
-                    .padding(horizontal = MobileSliderDefaults.BubblePaddingX, vertical = MobileSliderDefaults.BubblePaddingY),
+                    .padding(
+                        horizontal = MobileSliderDefaults.BubblePaddingX,
+                        vertical = MobileSliderDefaults.BubblePaddingY,
+                    ),
                 color = colors.onAccent,
                 style = AppTheme.typography.labelSmallBold,
             )
@@ -187,7 +193,11 @@ fun SliderRow(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(MobileSliderDefaults.RowGap)) {
         Row(Modifier.fillMaxWidth()) {
             Text(label, Modifier.weight(1f), color = colors.muted, style = AppTheme.typography.labelMedium)
-            Text(valueText, color = if (enabled) colors.text else colors.onDisabled, style = AppTheme.typography.labelMedium)
+            Text(
+                text = valueText,
+                color = if (enabled) colors.text else colors.onDisabled,
+                style = AppTheme.typography.labelMedium,
+            )
         }
         Slider(value, onValueChange, valueRange = valueRange, steps = steps, enabled = enabled)
     }

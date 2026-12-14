@@ -12,7 +12,6 @@ import com.church.presenter.churchpresentermobile.composables.field.PickerField
 import com.church.presenter.churchpresentermobile.composables.model.DatePickerLabels
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
-import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.vectorResource
 
@@ -24,11 +23,9 @@ import org.jetbrains.compose.resources.vectorResource
  * @param onPick called with the day picked.
  * @param label the field's label.
  * @param labels the picker's words, and the long-form date.
- * @param today drawn with a ring in the picker, and shown first when [date] is null.
  * @param modifier applied to the field.
  * @param placeholder shown when [date] is null.
  * @param range the days that can be picked.
- * @param firstDayOfWeek the locale's first day of the week.
  * @param enabled whether it can be opened.
  * @param interactionSource drives the field's hover look.
  */
@@ -38,11 +35,9 @@ fun DateField(
     onPick: (LocalDate) -> Unit,
     label: String?,
     labels: DatePickerLabels,
-    today: LocalDate,
     modifier: Modifier = Modifier,
     placeholder: String? = null,
     range: ClosedRange<LocalDate>? = null,
-    firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
@@ -67,16 +62,14 @@ fun DateField(
     )
     if (picking) {
         DatePickerDialog(
-            initial = date ?: today,
+            initial = date,
             onPick = {
                 picking = false
                 onPick(it)
             },
             onDismiss = { picking = false },
             labels = labels,
-            today = today,
             range = range,
-            firstDayOfWeek = firstDayOfWeek,
         )
     }
 }

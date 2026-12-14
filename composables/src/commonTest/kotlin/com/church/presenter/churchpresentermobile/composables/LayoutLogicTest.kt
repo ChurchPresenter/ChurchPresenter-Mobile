@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.composables
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.AdaptiveScaffoldDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.CircularProgressDefaults
-import com.church.presenter.churchpresentermobile.composables.defaults.DividerDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileDividerDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.ListDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.StepperDefaults
 import com.church.presenter.churchpresentermobile.composables.field.SearchTrailing
@@ -21,14 +21,11 @@ import com.church.presenter.churchpresentermobile.composables.model.labelOf
 import com.church.presenter.churchpresentermobile.composables.navigation.contentMargin
 import com.church.presenter.churchpresentermobile.composables.progress.spinnerMetrics
 import com.church.presenter.churchpresentermobile.composables.progress.statusMark
-import com.church.presenter.churchpresentermobile.composables.sheet.closesOnRelease
 import com.church.presenter.churchpresentermobile.composables.surface.dividerPadding
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 class LayoutLogicTest {
 
@@ -64,9 +61,9 @@ class LayoutLogicTest {
     @Test
     fun dividerInsetsMatchTheBoard() {
         assertEquals(0.dp to 0.dp, dividerPadding(DividerInset.None))
-        assertEquals(DividerDefaults.Inset to 0.dp, dividerPadding(DividerInset.Start))
+        assertEquals(MobileDividerDefaults.Inset to 0.dp, dividerPadding(DividerInset.Start))
         assertEquals(70.dp to 0.dp, dividerPadding(DividerInset.Leading))
-        assertEquals(DividerDefaults.Inset to DividerDefaults.Inset, dividerPadding(DividerInset.Middle))
+        assertEquals(MobileDividerDefaults.Inset to MobileDividerDefaults.Inset, dividerPadding(DividerInset.Middle))
     }
 
     @Test
@@ -102,13 +99,6 @@ class LayoutLogicTest {
         assertEquals(StepperDefaults.REPEAT_MILLIS, holdDelay(19))
         assertEquals(StepperDefaults.FAST_REPEAT_MILLIS, holdDelay(20))
         assertEquals(StepperDefaults.FAST_REPEAT_MILLIS, holdDelay(100))
-    }
-
-    @Test
-    fun aSheetClosesWhenDraggedPastAThird() {
-        assertFalse(closesOnRelease(100f, 1000))
-        assertTrue(closesOnRelease(400f, 1000))
-        assertFalse(closesOnRelease(400f, 0))
     }
 
     @Test

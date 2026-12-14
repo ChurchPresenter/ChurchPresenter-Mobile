@@ -1,14 +1,10 @@
 package com.church.presenter.churchpresentermobile.composables.foundation
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.FocusInteraction
 import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.RippleConfiguration
 import androidx.compose.runtime.Composable
@@ -21,28 +17,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/** What a clickable control is showing, from the design's States board. */
-internal enum class ControlState { Rest, Hovered, Pressed, Focused, Loading, Disabled }
 
-/** The board's priority: Disabled > Loading > Pressed > Focused > Hovered > Rest. */
-internal fun controlState(
-    enabled: Boolean,
-    loading: Boolean,
-    hovered: Boolean,
-    pressed: Boolean,
-    focused: Boolean,
-): ControlState = when {
-    !enabled -> ControlState.Disabled
-    loading -> ControlState.Loading
-    pressed -> ControlState.Pressed
-    focused -> ControlState.Focused
-    hovered -> ControlState.Hovered
-    else -> ControlState.Rest
-}
 
 /** How strongly the content color is laid over a fill to show an interaction. */
 internal object StateAlpha {
@@ -70,16 +48,6 @@ internal fun rippleFor(color: Color): RippleConfiguration = RippleConfiguration(
         pressedAlpha = StateAlpha.PRESSED,
     ),
 )
-
-/**
- * The fill for [state]: the content color at 8% (hovered) or 12% (pressed) over [fill].
- * Every hover and pressed color on the boards is this mix, worked out.
- */
-internal fun stateFill(fill: Color, content: Color, state: ControlState): Color = when (state) {
-    ControlState.Hovered -> content.copy(alpha = StateAlpha.HOVER).compositeOver(fill)
-    ControlState.Pressed -> content.copy(alpha = StateAlpha.PRESSED).compositeOver(fill)
-    else -> fill
-}
 
 /** The background transition every control uses: 120ms ease-out. */
 internal const val TRANSITION_MILLIS = 120
@@ -126,20 +94,3 @@ internal class KeyboardFocusTracker {
         }
     }
 }
-
-/** The state [interactionSource] puts a control in, by the priority above. */
-@Composable
-internal fun rememberControlState(
-    interactionSource: InteractionSource,
-    enabled: Boolean,
-): ControlState {
-    val hovered = interactionSource.collectIsHoveredAsState().value
-    val pressed = interactionSource.collectIsPressedAsState().value
-    val focused = interactionSource.collectIsKeyboardFocusedAsState().value
-    return controlState(enabled, loading = false, hovered = hovered, pressed = pressed, focused = focused)
-}
-
-/** [stateFill] of [base] for [state], eased between states over [TRANSITION_MILLIS]. */
-@Composable
-internal fun animatedStateFill(base: Color, layer: Color, state: ControlState): Color =
-    animateColorAsState(stateFill(base, layer, state), tween(TRANSITION_MILLIS, easing = EaseOut)).value

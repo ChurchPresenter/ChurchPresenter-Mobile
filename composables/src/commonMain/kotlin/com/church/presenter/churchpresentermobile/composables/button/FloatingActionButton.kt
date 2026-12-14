@@ -71,7 +71,10 @@ fun FloatingActionButton(
                     .then(rememberFocusRing(interactionSource, enabled, MobileFabDefaults.Radius))
                     .size(MobileFabDefaults.Size)
                     .then(if (enabled) Modifier else Modifier.semantics { disabled() })
-                    .then(look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) } ?: Modifier),
+                    .then(
+                        look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) }
+                            ?: Modifier,
+                    ),
                 shape = RoundedCornerShape(MobileFabDefaults.Radius),
                 containerColor = look.container,
                 contentColor = look.content,

@@ -1,69 +1,36 @@
 package com.church.presenter.churchpresentermobile.composables.sheet
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.CubicBezierEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.Velocity
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import com.church.presenter.churchpresentermobile.composables.defaults.BottomSheetDefaults
-import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileBottomSheetDefaults
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import kotlinx.coroutines.launch
-
-/** The Bottom sheet board's close: ease-in. */
-private val EaseIn = CubicBezierEasing(BottomSheetDefaults.EASE_IN_X, 0f, 1f, 1f)
-
-/** Whether a drag that has moved the sheet [dragged] px down (of [height]) closes it on release. */
-internal fun closesOnRelease(dragged: Float, height: Int): Boolean =
-    height > 0 && dragged > height * BottomSheetDefaults.CLOSE_FRACTION
 
 /**
  * Actions for an item, or a short form, sliding up from the bottom, from the Bottom sheet
  * board. Top corners 24, Level 4 over the scrim; full width on phones, 640dp at most on
  * tablets; as tall as its content up to 90% of the screen, then it scrolls. A tap on the
- * scrim, back, or dragging it down closes it. Built on foundation, not Material's sheet.
+ * scrim, back, or dragging it down closes it. Material3's [ModalBottomSheet], restyled.
  *
  * @param onDismiss called once it has closed.
  * @param modifier applied to the sheet.
@@ -72,6 +39,7 @@ internal fun closesOnRelease(dragged: Float, height: Int): Boolean =
  * @param dragHandle shows the handle at the top; the sheet can still be dragged without it.
  * @param content [SheetAction] rows, or a form with full-width buttons at the bottom.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BottomSheet(
     onDismiss: () -> Unit,
@@ -81,129 +49,56 @@ fun BottomSheet(
     dragHandle: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-    ) {
-        SheetLayout(onDismiss, modifier, title, body, dragHandle, content)
-    }
-}
-
-/** The scrim and the sheet, without the window: what a screenshot captures. */
-@Composable
-internal fun SheetLayout(
-    onDismiss: () -> Unit,
-    modifier: Modifier,
-    title: String?,
-    body: String?,
-    dragHandle: Boolean,
-    content: @Composable ColumnScope.() -> Unit,
-) {
     val colors = AppTheme.colors
-    val scope = rememberCoroutineScope()
-    var height by remember { mutableIntStateOf(0) }
-    // 1 is fully down, 0 is open.
-    val offset = remember { Animatable(1f) }
-    LaunchedEffect(Unit) { offset.animateTo(0f, tween(BottomSheetDefaults.OPEN_MILLIS, easing = EaseOut)) }
-    val close: () -> Unit = {
-        scope.launch {
-            offset.animateTo(1f, tween(BottomSheetDefaults.CLOSE_MILLIS, easing = EaseIn))
-            onDismiss()
-        }
-    }
-    val moveBy: (Float) -> Unit = { delta ->
-        if (height > 0) scope.launch { offset.snapTo((offset.value + delta / height).coerceIn(0f, 1f)) }
-    }
-    val settle: suspend () -> Unit = {
-        if (closesOnRelease(offset.value * height, height)) {
-            close()
+    val shape = AppTheme.shapes.radius24Top
+    val window = LocalWindowInfo.current.containerSize.height
+    val maxHeight = with(LocalDensity.current) { (window * MobileBottomSheetDefaults.MAX_HEIGHT_FRACTION).toDp() }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        modifier = modifier.border(MobileBottomSheetDefaults.Hairline, colors.border, shape),
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetMaxWidth = MobileBottomSheetDefaults.MaxWidth,
+        shape = shape,
+        containerColor = colors.surface,
+        contentColor = colors.text,
+        tonalElevation = 0.dp,
+        scrimColor = colors.scrim,
+        dragHandle = if (dragHandle) {
+            { Handle() }
         } else {
-            offset.animateTo(0f, tween(BottomSheetDefaults.CLOSE_MILLIS, easing = EaseOut))
-        }
-    }
-    val drag = rememberDraggableState(moveBy)
-    // Dragging the content: once it cannot scroll further up, the pull moves the sheet.
-    val contentDrag = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (available.y >= 0f || offset.value <= 0f) return Offset.Zero
-                moveBy(available.y)
-                return Offset(0f, available.y)
-            }
-
-            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (available.y <= 0f || source != NestedScrollSource.UserInput) return Offset.Zero
-                moveBy(available.y)
-                return Offset(0f, available.y)
-            }
-
-            override suspend fun onPreFling(available: Velocity): Velocity {
-                if (offset.value > 0f) {
-                    settle()
-                    return available
-                }
-                return Velocity.Zero
-            }
-        }
-    }
-    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-        val maxHeight = maxHeight * BottomSheetDefaults.MAX_HEIGHT_FRACTION
-        Box(
-            Modifier
-                .fillMaxSize()
-                .graphicsLayer { alpha = 1f - offset.value }
-                .background(colors.scrim)
-                .clickable(remember { MutableInteractionSource() }, null, onClickLabel = null, onClick = close),
-        )
-        val shape = AppTheme.shapes.radius24Top
+            { Box(Modifier.height(MobileBottomSheetDefaults.TopPadding)) }
+        },
+    ) {
         Column(
-            modifier = modifier
-                .widthIn(max = BottomSheetDefaults.MaxWidth)
-                .fillMaxWidth()
+            Modifier
                 .heightIn(max = maxHeight)
-                .onSizeChanged { height = it.height }
-                .graphicsLayer { translationY = offset.value * height }
-                .shadow(AppTheme.elevation.level4, shape)
-                .background(colors.surface, shape)
-                .border(BottomSheetDefaults.Hairline, colors.border, shape)
-                .draggable(
-                    state = drag,
-                    orientation = Orientation.Vertical,
-                    onDragStopped = { settle() },
-                )
-                .nestedScroll(contentDrag)
-                .windowInsetsPadding(WindowInsets.navigationBars)
+                .verticalScroll(rememberScrollState())
                 .padding(
-                    start = BottomSheetDefaults.SidePadding,
-                    end = BottomSheetDefaults.SidePadding,
-                    bottom = BottomSheetDefaults.BottomPadding,
+                    start = MobileBottomSheetDefaults.SidePadding,
+                    end = MobileBottomSheetDefaults.SidePadding,
+                    bottom = MobileBottomSheetDefaults.BottomPadding,
                 ),
+            verticalArrangement = Arrangement.spacedBy(MobileBottomSheetDefaults.Gap),
         ) {
-            if (dragHandle) Handle() else Box(Modifier.height(BottomSheetDefaults.TopPadding))
-            Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(BottomSheetDefaults.Gap),
-            ) {
-                if (title != null || body != null) {
-                    Column(Modifier.padding(horizontal = BottomSheetDefaults.TextInset)) {
-                        title?.let { Text(it, style = AppTheme.typography.titleMedium.copy(color = colors.text)) }
-                        body?.let { Text(it, style = AppTheme.typography.bodyMedium.copy(color = colors.muted)) }
-                    }
+            if (title != null || body != null) {
+                Column(Modifier.padding(horizontal = MobileBottomSheetDefaults.TextInset)) {
+                    title?.let { Text(it, style = AppTheme.typography.titleMedium) }
+                    body?.let { Text(it, color = colors.muted, style = AppTheme.typography.bodyMedium) }
                 }
-                content()
             }
+            content()
         }
     }
 }
 
-/** The 32×4dp handle, in a 48dp-tall drag area at the top. */
+/** The board's 32×4dp handle, 4dp under the top; Material's sheet does the dragging. */
 @Composable
 private fun Handle() {
-    Box(Modifier.fillMaxWidth().height(BottomSheetDefaults.HandleArea), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxWidth().height(MobileBottomSheetDefaults.HandleArea), contentAlignment = Alignment.TopCenter) {
         Box(
             Modifier
-                .padding(top = BottomSheetDefaults.HandleTop)
-                .size(BottomSheetDefaults.HandleWidth, BottomSheetDefaults.HandleHeight)
+                .padding(top = MobileBottomSheetDefaults.HandleTop)
+                .size(MobileBottomSheetDefaults.HandleWidth, MobileBottomSheetDefaults.HandleHeight)
                 .background(AppTheme.colors.borderStrong, AppTheme.shapes.full),
         )
     }

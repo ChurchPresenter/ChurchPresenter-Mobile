@@ -8,6 +8,9 @@ import androidx.compose.foundation.interaction.HoverInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -114,24 +117,34 @@ internal fun screenshot(
 }
 
 /**
- * One golden per [Interaction], plus `disabled`: `<subject>__<variant>-rest` and so
- * on, or `<subject>__rest` with no [variant]. [content] gets the source to pass the
- * control, and whether to enable it.
+ * One golden per state, each holding every variant: `<subject>__rest`, `__hovered`,
+ * `__pressed`, `__focused` and `__disabled`, so a reviewer compares a whole family in
+ * one state at once. [item] draws one variant, given its own source in that state and
+ * whether to enable it.
  */
-internal fun interactions(
+internal fun <T> stateSheets(
     subject: String,
-    variant: String? = null,
+    variants: List<T>,
     width: Dp? = null,
     disabled: Boolean = true,
-    content: @Composable (source: MutableInteractionSource, enabled: Boolean) -> Unit,
+    item: @Composable (variant: T, source: MutableInteractionSource, enabled: Boolean) -> Unit,
 ) {
-    val prefix = variant?.let { "$it-" }.orEmpty()
     Interaction.entries.forEach { interaction ->
-        screenshot("${subject}__$prefix${interaction.slug}", width) { content(sourceIn(interaction), true) }
+        screenshot("${subject}__${interaction.slug}", width) {
+            Sheet { variants.forEach { item(it, sourceIn(interaction), true) } }
+        }
     }
     if (disabled) {
-        screenshot("${subject}__${prefix}disabled", width) { content(remember { MutableInteractionSource() }, false) }
+        screenshot("${subject}__disabled", width) {
+            Sheet { variants.forEach { item(it, remember { MutableInteractionSource() }, false) } }
+        }
     }
+}
+
+/** Variants stacked 12dp apart, the layout of every sheet. */
+@Composable
+internal fun Sheet(content: @Composable ColumnScope.() -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12), content = content)
 }
 
 /** Lets a spinner past its 300ms wait, for a loading state. */

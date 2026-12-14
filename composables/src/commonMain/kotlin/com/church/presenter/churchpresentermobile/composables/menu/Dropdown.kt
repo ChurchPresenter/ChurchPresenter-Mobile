@@ -36,7 +36,8 @@ import org.jetbrains.compose.resources.vectorResource
 private const val HALF_TURN = 180f
 
 /**
- * A field that opens a list to pick one from, from the Dropdown menu board: Material3's [ExposedDropdownMenuBox], restyled: read-only, with
+ * A field that opens a list to pick one from, from the Dropdown menu board: Material3's
+ * [ExposedDropdownMenuBox], restyled: read-only, with
  * a chevron that turns while the menu is open. The menu is as wide as the field.
  *
  * @param selectedKey the picked item's key, or null for none.

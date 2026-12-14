@@ -55,11 +55,7 @@ data class UploadOverlayLabels(val retry: String, val cancel: String)
  * @property title the caption over the picked date: "Select date".
  * @property cancel the Cancel button.
  * @property confirm the OK button.
- * @property previousMonth what a screen reader says for the previous-month button.
- * @property nextMonth what a screen reader says for the next-month button.
  * @property open what a screen reader says for the date field's calendar button.
- * @property months the twelve month names, January first.
- * @property weekdays the seven one- or two-letter day names, Monday first.
  * @property format the date in long form: "Sunday, 14 December 2026".
  */
 @Immutable
@@ -67,10 +63,6 @@ data class DatePickerLabels(
     val title: String,
     val cancel: String,
     val confirm: String,
-    val previousMonth: String,
-    val nextMonth: String,
     val open: String,
-    val months: List<String>,
-    val weekdays: List<String>,
     val format: (LocalDate) -> String,
 )

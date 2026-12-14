@@ -1,21 +1,21 @@
 package com.church.presenter.churchpresentermobile.composables.live
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -30,7 +30,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 
 /**
- * The slide on screen, with its controls, from the Live status board. Sits above the tab bar.
+ * The slide on screen, with its controls, from the Live status board, on a Material3
+ * [Surface]. Sits above the tab bar.
  *
  * Whether the screen is blank shows in the [LiveChip], not here: buttons have no on state on
  * mobile, so the blank button is a plain tile either way.
@@ -63,14 +64,25 @@ fun LiveBar(
     floating: Boolean = true,
 ) {
     val colors = AppTheme.colors
-    val shape = RoundedCornerShape(LiveDefaults.BarRadius)
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = AppTheme.shapes.radius16,
+        color = colors.surface,
+        contentColor = colors.text,
+        shadowElevation = if (floating) AppTheme.elevation.level3 else 0.dp,
+        border = BorderStroke(1.dp, colors.border),
+    ) {
+        LiveBarRow(thumbnail) {
+            LiveBarTitle(title, position)
+            LiveBarButtons(labels, onPrevious, onNext, onToggleBlank, hasPrevious, hasNext)
+        }
+    }
+}
+
+@Composable
+private fun LiveBarRow(thumbnail: (@Composable () -> Unit)?, content: @Composable RowScope.() -> Unit) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(if (floating) Modifier.shadow(AppTheme.elevation.level3, shape) else Modifier)
-            .background(colors.surface, shape)
-            .border(1.dp, colors.border, shape)
-            .padding(LiveDefaults.BarPadding),
+        modifier = Modifier.padding(LiveDefaults.BarPadding),
         horizontalArrangement = Arrangement.spacedBy(LiveDefaults.BarGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -78,36 +90,52 @@ fun LiveBar(
             Box(
                 Modifier
                     .size(LiveDefaults.ThumbnailWidth, LiveDefaults.ThumbnailHeight)
-                    .clip(RoundedCornerShape(LiveDefaults.ThumbnailRadius))
-                    .background(colors.inputBg),
+                    .clip(AppTheme.shapes.radius08)
+                    .background(AppTheme.colors.inputBg),
             ) { it() }
         }
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.text),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            position?.let { Text(it, style = AppTheme.typography.caption.copy(color = colors.muted)) }
-        }
-        IconButton(
-            icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
-            contentDescription = labels.previous,
-            onClick = onPrevious,
-            enabled = hasPrevious,
-        )
-        IconButton(
-            icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
-            contentDescription = labels.next,
-            onClick = onNext,
-            enabled = hasNext,
-        )
-        IconButton(
-            icon = vectorResource(IconsRes.drawable.ic_hide_source),
-            contentDescription = labels.blank,
-            onClick = onToggleBlank,
-            style = IconButtonStyle.Tile,
-        )
+        content()
     }
+}
+
+@Composable
+private fun RowScope.LiveBarTitle(title: String, position: String?) {
+    Column(Modifier.weight(1f)) {
+        Text(
+            text = title,
+            style = AppTheme.typography.bodyMediumSemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        position?.let { Text(it, color = AppTheme.colors.muted, style = AppTheme.typography.caption) }
+    }
+}
+
+@Composable
+private fun LiveBarButtons(
+    labels: LiveBarLabels,
+    onPrevious: () -> Unit,
+    onNext: () -> Unit,
+    onToggleBlank: () -> Unit,
+    hasPrevious: Boolean,
+    hasNext: Boolean,
+) {
+    IconButton(
+        icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
+        contentDescription = labels.previous,
+        onClick = onPrevious,
+        enabled = hasPrevious,
+    )
+    IconButton(
+        icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
+        contentDescription = labels.next,
+        onClick = onNext,
+        enabled = hasNext,
+    )
+    IconButton(
+        icon = vectorResource(IconsRes.drawable.ic_hide_source),
+        contentDescription = labels.blank,
+        onClick = onToggleBlank,
+        style = IconButtonStyle.Tile,
+    )
 }

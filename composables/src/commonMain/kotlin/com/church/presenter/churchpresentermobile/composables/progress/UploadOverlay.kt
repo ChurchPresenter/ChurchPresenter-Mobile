@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.defaults.AlertDialogDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileAlertDialogDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.ProgressDefaults
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -58,7 +58,7 @@ fun UploadOverlay(
     Box(modifier.fillMaxSize().background(colors.scrim), contentAlignment = Alignment.Center) {
         Column(
             modifier = Modifier
-                .padding(horizontal = AlertDialogDefaults.ScreenMargin)
+                .padding(horizontal = MobileAlertDialogDefaults.ScreenMargin)
                 .widthIn(max = ProgressDefaults.OverlayMaxWidth)
                 .fillMaxWidth()
                 .shadow(AppTheme.elevation.level4, shape)
@@ -90,7 +90,7 @@ fun UploadOverlay(
             if (status == ProgressStatus.Failed) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(AlertDialogDefaults.ActionGap, Alignment.End),
+                    horizontalArrangement = Arrangement.spacedBy(MobileAlertDialogDefaults.ActionGap, Alignment.End),
                 ) {
                     StandardButton(
                         text = labels.cancel,

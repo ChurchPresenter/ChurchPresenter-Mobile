@@ -195,7 +195,11 @@ private fun RemoveButton(description: String, onRemove: () -> Unit, enabled: Boo
     WithRipple(layer) {
         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
             IconButton(onClick = onRemove, modifier = Modifier.size(MobileChipDefaults.RemoveSize), enabled = enabled) {
-                Icon(vectorResource(IconsRes.drawable.ic_close), description, Modifier.size(MobileChipDefaults.RemoveIconSize))
+                Icon(
+                    vectorResource(IconsRes.drawable.ic_close),
+                    description,
+                    Modifier.size(MobileChipDefaults.RemoveIconSize),
+                )
             }
         }
     }

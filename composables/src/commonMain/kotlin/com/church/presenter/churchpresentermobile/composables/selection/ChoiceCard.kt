@@ -34,7 +34,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
  * An option that needs an icon or a line of explanation, from the Choice card board, on
- * Material3's [OutlinedCard]: an icon tile, a title and description, and a radio (or checkbox, when [multi]) at the end.
+ * Material3's [OutlinedCard]: an icon tile, a title and description, and a radio (or checkbox, when
+ * [multi]) at the end.
  * The whole card is the target.
  *
  * @param title the option's name.
@@ -163,7 +164,12 @@ private fun ChoiceText(title: String, description: String?, colors: ChoiceColors
 @Composable
 private fun ChoiceMark(selected: Boolean, multi: Boolean, enabled: Boolean) {
     if (multi) {
-        Checkbox(checked = selected, onCheckedChange = null, enabled = enabled, colors = boardCheckboxColors(error = false))
+        Checkbox(
+            checked = selected,
+            onCheckedChange = null,
+            enabled = enabled,
+            colors = boardCheckboxColors(error = false),
+        )
     } else {
         RadioButton(selected = selected, onClick = null, enabled = enabled, colors = boardRadioColors())
     }

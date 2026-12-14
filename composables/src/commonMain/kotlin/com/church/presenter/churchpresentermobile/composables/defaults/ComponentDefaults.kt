@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.composables.defaults
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.theme.AppRadius
@@ -22,7 +23,6 @@ internal object FocusRingDefaults {
 /** The loading spinner. */
 internal object SpinnerDefaults {
     val Stroke: Dp = 2.dp
-    const val FULL_TURN = 360f
 }
 
 /** Standard button board. */
@@ -52,11 +52,10 @@ internal object MobileIconButtonDefaults {
 }
 
 /** The count badge floating buttons and tabs share. */
-internal object BadgeDefaults {
+internal object MobileBadgeDefaults {
     val Height: Dp = AppSizes.size20
     val SidePadding: Dp = 6.dp
     val Ring: Dp = 2.dp
-    val Offset: Dp = 6.dp
 
     /** The side padding Material3's large badge already has; the board's 6dp includes it. */
     val MaterialPadding: Dp = 4.dp
@@ -81,11 +80,9 @@ internal object MobileFieldDefaults {
 
     /** Above and below a one-line value: (52dp - its 24dp line) / 2. */
     val VerticalPadding: Dp = 14.dp
-    val EndPadding: Dp = 6.dp
     val LabelGap: Dp = 6.dp
     val IconSize: Dp = AppSizes.size20
     val IconGap: Dp = 10.dp
-    val MessageIconSize: Dp = 14.dp
     val TrailingButtonSize: Dp = AppSizes.size40
     val TrailingButtonRadius: Dp = AppRadius.radius08
     val SwatchSize: Dp = AppSizes.size24
@@ -95,16 +92,14 @@ internal object MobileFieldDefaults {
 }
 
 /** Navigation board: the bottom tab bar. */
-internal object NavigationBarDefaults {
+internal object MobileNavigationBarDefaults {
     val Height: Dp = AppSizes.size72
-    val PillWidth: Dp = AppSizes.size56
-    val PillHeight: Dp = 32.dp
     val IconSize: Dp = AppSizes.size20
     val LabelGap: Dp = AppSpacing.spacing04
 }
 
 /** Navigation board: the tablet nav rail. */
-internal object NavigationRailDefaults {
+internal object MobileNavigationRailDefaults {
     val Width: Dp = AppSizes.size240
     val Padding: Dp = AppSpacing.spacing12
     val Radius: Dp = AppRadius.radius16
@@ -116,10 +111,7 @@ internal object NavigationRailDefaults {
     val Hairline: Dp = 1.dp
     val CompactWidth: Dp = 80.dp
     val CompactPadding: Dp = AppSpacing.spacing12
-    val CompactGap: Dp = AppSpacing.spacing08
-    val CompactItemHeight: Dp = AppSizes.size56
     val DrawerWidth: Dp = 300.dp
-    const val DRAWER_MILLIS = 250
 }
 
 /** Navigation board: the screen header. */
@@ -136,7 +128,6 @@ internal object MessageDefaults {
     val BannerVerticalPadding: Dp = 14.dp
     val BannerIconSize: Dp = 18.dp
     val BannerIconGap: Dp = 10.dp
-    val ToastRadius: Dp = AppRadius.radius16
     val ToastHorizontalPadding: Dp = AppSpacing.spacing16
     val ToastVerticalPadding: Dp = AppSpacing.spacing12
     val ToastDot: Dp = AppSpacing.spacing08
@@ -159,8 +150,7 @@ internal object EmptyStateDefaults {
 }
 
 /** Dialogs board. */
-internal object AlertDialogDefaults {
-    val Radius: Dp = AppRadius.radius24
+internal object MobileAlertDialogDefaults {
     val MaxWidth: Dp = 400.dp
     val ScreenMargin: Dp = AppSpacing.spacing24
     val Padding: Dp = AppSpacing.spacing24
@@ -184,15 +174,12 @@ internal object ColorPickerDefaults {
 /** Live status board. */
 internal object LiveDefaults {
     val ChipHeight: Dp = 32.dp
-    val ChipPadding: Dp = AppSpacing.spacing12
     val ChipGap: Dp = 6.dp
     val Dot: Dp = AppSpacing.spacing08
-    val BarRadius: Dp = AppRadius.radius16
     val BarPadding: Dp = AppSpacing.spacing08
     val BarGap: Dp = AppSpacing.spacing08
     val ThumbnailWidth: Dp = AppSizes.size72
     val ThumbnailHeight: Dp = AppSizes.size40
-    val ThumbnailRadius: Dp = AppRadius.radius08
 }
 
 /** Progress board. */
@@ -207,17 +194,11 @@ internal object ProgressDefaults {
 /** Chips board, and the Tags and badges board. */
 internal object MobileChipDefaults {
     val Height: Dp = 32.dp
-    val TouchHeight: Dp = AppSizes.size48
     val Padding: Dp = AppSpacing.spacing12
-    val IconSidePadding: Dp = AppSpacing.spacing08
-    val LabelExtraPadding: Dp = AppSpacing.spacing04
-    val None: Dp = 0.dp
     val IconSize: Dp = 16.dp
     val IconGap: Dp = 6.dp
     val RemoveSize: Dp = AppSizes.size24
     val RemoveIconSize: Dp = 14.dp
-    val RemoveEndPadding: Dp = AppSpacing.spacing04
-    val GroupGap: Dp = AppSpacing.spacing08
     val TagHeight: Dp = 22.dp
     val TagPadding: Dp = AppSpacing.spacing08
     val TagIconSize: Dp = AppSpacing.spacing12
@@ -226,7 +207,7 @@ internal object MobileChipDefaults {
 }
 
 /** Divider board. */
-internal object DividerDefaults {
+internal object MobileDividerDefaults {
     val Inset: Dp = AppSpacing.spacing16
     val LeadingInset: Dp = 70.dp
     val VerticalHeight: Dp = AppSizes.size24
@@ -246,18 +227,12 @@ internal object CircularProgressDefaults {
     val Ring: Dp = AppSizes.size56
     val RingStroke: Dp = 5.dp
     val MarkSize: Dp = AppSizes.size24
-    const val TWELVE_O_CLOCK = -90f
 }
 
 /** Switch and toggle row board. */
 internal object MobileSwitchDefaults {
-    val TrackWidth: Dp = AppSizes.size52
     val TrackHeight: Dp = 32.dp
-    val TouchHeight: Dp = AppSizes.size48
     val Edge: Dp = 2.dp
-    val KnobOff: Dp = 16.dp
-    val KnobOn: Dp = AppSizes.size24
-    val KnobPressed: Dp = 28.dp
     val Halo: Dp = AppSpacing.spacing08
     val Check: Dp = 14.dp
     val RowHeight: Dp = AppSizes.size56
@@ -268,10 +243,6 @@ internal object MobileSwitchDefaults {
 
 /** Checkbox, radio and choice cards board. */
 internal object SelectionDefaults {
-    val Box: Dp = AppSizes.size20
-    val BoxRadius: Dp = AppRadius.radius04
-    val Border: Dp = 2.dp
-    val Mark: Dp = 14.dp
     val Dot: Dp = 10.dp
     val Touch: Dp = AppSizes.size48
     val LabelGap: Dp = AppSpacing.spacing04
@@ -374,23 +345,17 @@ internal object MobileMenuDefaults {
 }
 
 /** Date picker board. */
-internal object DatePickerDefaults {
-    /** 336dp of card, plus the dialog's screen margin either side. */
-    val Width: Dp = 336.dp + AlertDialogDefaults.ScreenMargin * 2
-    val Gap: Dp = AppSpacing.spacing08
-    val Hairline: Dp = 1.dp
-    val Day: Dp = AppSizes.size40
-    val RowGap: Dp = AppSpacing.spacing04
-    val Chevron: Dp = AppSizes.size20
-    val ChevronGap: Dp = AppSpacing.spacing04
-    val YearListHeight: Dp = 288.dp
-    val YearPadding: Dp = AppSpacing.spacing04
-    const val DAYS_IN_WEEK = 7
-    const val YEARS_PER_ROW = 3
+internal object MobileDatePickerDefaults {
+    /** Material's header padding round the "Select date" caption, which the title slot replaces. */
+    val HeaderPadding: PaddingValues =
+        PaddingValues(start = AppSpacing.spacing24, end = AppSpacing.spacing12, top = AppSpacing.spacing16)
+    /** Material's padding round the picked date, which the headline slot replaces. */
+    val HeadlinePadding: PaddingValues =
+        PaddingValues(start = AppSpacing.spacing24, end = AppSpacing.spacing12, bottom = AppSpacing.spacing12)
 }
 
 /** Bottom sheet board. */
-internal object BottomSheetDefaults {
+internal object MobileBottomSheetDefaults {
     val MaxWidth: Dp = 640.dp
     val Hairline: Dp = 1.dp
     val TopPadding: Dp = AppSpacing.spacing08
@@ -404,14 +369,9 @@ internal object BottomSheetDefaults {
     val HandleWidth: Dp = AppSpacing.spacing32
     val HandleHeight: Dp = AppSpacing.spacing04
     val ActionHeight: Dp = AppSizes.size56
-    val ActionPadding: Dp = AppSpacing.spacing12
     val ActionGap: Dp = AppSpacing.spacing16
     val ActionIcon: Dp = 22.dp
     const val MAX_HEIGHT_FRACTION = 0.9f
-    const val CLOSE_FRACTION = 0.3f
-    const val OPEN_MILLIS = 250
-    const val CLOSE_MILLIS = 200
-    const val EASE_IN_X = 0.4f
 }
 
 /** Pull to refresh board. */

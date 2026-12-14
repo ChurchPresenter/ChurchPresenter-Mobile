@@ -19,7 +19,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.defaults.NavigationBarDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileNavigationBarDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
@@ -50,7 +50,7 @@ fun NavigationBar(
     val edge = colors.border
     MaterialNavigationBar(
         modifier = modifier
-            .height(NavigationBarDefaults.Height)
+            .height(MobileNavigationBarDefaults.Height)
             .drawBehind { drawLine(edge, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) },
         containerColor = colors.surface,
         contentColor = colors.muted,
@@ -64,7 +64,7 @@ fun NavigationBar(
                 NavigationBarItem(
                     selected = item.key == selectedKey,
                     onClick = { onSelect(item.key) },
-                    icon = { NavigationIcon(item, NavigationBarDefaults.IconSize) },
+                    icon = { NavigationIcon(item, MobileNavigationBarDefaults.IconSize) },
                     modifier = rememberFocusRing(source, item.enabled, null, inside = true).badgeCount(item.badge),
                     enabled = item.enabled,
                     label = { NavigationLabel(item.label) },

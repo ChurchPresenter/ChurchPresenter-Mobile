@@ -79,7 +79,8 @@ fun TriStateCheckbox(
     enabled: Boolean = true,
     error: Boolean = false,
 ) {
-    val target = Modifier.triStateToggleable(state, interactionSource, markRipple(label), enabled, Role.Checkbox, onClick)
+    val target =
+        Modifier.triStateToggleable(state, interactionSource, markRipple(label), enabled, Role.Checkbox, onClick)
     MarkRow(label, enabled, interactionSource, modifier, target) {
         TriStateCheckbox(state, onClick = null, enabled = enabled, colors = boardCheckboxColors(error))
     }

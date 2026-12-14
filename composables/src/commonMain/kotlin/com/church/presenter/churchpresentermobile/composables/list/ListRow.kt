@@ -77,7 +77,12 @@ fun ListRow(
     WithRipple(colors.text) {
         ListItem(
             headlineContent = {
-                Text(headline, style = AppTheme.typography.bodyLargeMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = headline,
+                    style = AppTheme.typography.bodyLargeMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             },
             modifier = modifier
                 .fillMaxWidth()
@@ -141,6 +146,11 @@ fun ListIconTile(icon: ImageVector, modifier: Modifier = Modifier, enabled: Bool
         modifier.size(ListDefaults.IconTile).background(colors.inputBg, AppTheme.shapes.radius12),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, null, Modifier.size(ListDefaults.IconSize), tint = if (enabled) colors.secondary else colors.onDisabled)
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.size(ListDefaults.IconSize),
+            tint = if (enabled) colors.secondary else colors.onDisabled,
+        )
     }
 }

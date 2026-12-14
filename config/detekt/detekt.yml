@@ -15,7 +15,7 @@ style:
     active: true
   ForbiddenImport:
     active: true
-    forbiddenPatterns: 'androidx\.compose\.material\.(?!icons)'
+    forbiddenPatterns: 'androidx\.compose\.material\.(?!icons|ripple)'
   MaxLineLength:
     active: true
     maxLineLength: 120
