@@ -16,8 +16,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFabDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
@@ -74,9 +80,22 @@ fun FloatingActionButton(
     } else {
         FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
     }
+    // One node is the button, for a screen reader and a test tag alike: the caller's modifier
+    // lands on the outer box (where a parent's align or padding must act), so the outer box
+    // carries the label, the press, the state and the badge, and Material's button inside
+    // adds none of its own.
     BadgedBox(
         badge = { Badge(badge) },
-        modifier = modifier,
+        modifier = modifier.semantics(mergeDescendants = true) {
+            this.contentDescription = contentDescription
+            role = Role.Button
+            onClick {
+                if (active) onClick()
+                active
+            }
+            if (!active) disabled()
+            if (spinning && loadingDescription != null) stateDescription = loadingDescription
+        },
     ) {
         WithRipple(rest.layer, ripple = active) {
             // Material's FAB has no `enabled`: a disabled or loading one keeps its press to itself.
@@ -85,7 +104,7 @@ fun FloatingActionButton(
                 modifier = Modifier
                     .then(rememberFocusRing(interactionSource, active, MobileFabDefaults.Radius))
                     .size(MobileFabDefaults.Size)
-                    .then(if (active) Modifier else Modifier.semantics { disabled() })
+                    .clearAndSetSemantics {}
                     .then(
                         look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) }
                             ?: Modifier,
@@ -97,13 +116,9 @@ fun FloatingActionButton(
                 interactionSource = interactionSource,
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    // The icon stays, unseen, while the spinner shows: it is the button's only label.
-                    Icon(
-                        icon,
-                        contentDescription,
-                        Modifier.size(MobileFabDefaults.IconSize).alpha(if (spinning) 0f else 1f),
-                    )
-                    if (spinning) Spinner(look.content, MobileFabDefaults.IconSize, loadingDescription)
+                    // Labelled on the outer box: the icon and the spinner only draw.
+                    Icon(icon, null, Modifier.size(MobileFabDefaults.IconSize).alpha(if (spinning) 0f else 1f))
+                    if (spinning) Spinner(look.content, MobileFabDefaults.IconSize, null)
                 }
             }
         }

@@ -7,10 +7,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -105,9 +108,13 @@ class ButtonsTest {
         mainClock.advanceTimeByFrame()
         // Pressable no more the moment it waits; the spinner follows after its delay.
         onNodeWithContentDescription("Add to schedule").assertIsNotEnabled()
-        onNodeWithContentDescription("Waiting for the computer").assertDoesNotExist()
+        onNode(hasStateDescription("Waiting for the computer")).assertDoesNotExist()
         mainClock.advanceTimeBy(SPINNER_DELAY)
-        onNodeWithContentDescription("Waiting for the computer").assertExists()
+        // One node: the label, the waiting state and the badge are all on the button itself.
+        onNodeWithContentDescription("Add to schedule")
+            .assert(hasStateDescription("Waiting for the computer"))
+            .assert(hasText("2"))
+        onNodeWithContentDescription("Add to schedule").performClick()
         assertEquals(0, presses)
     }
 
