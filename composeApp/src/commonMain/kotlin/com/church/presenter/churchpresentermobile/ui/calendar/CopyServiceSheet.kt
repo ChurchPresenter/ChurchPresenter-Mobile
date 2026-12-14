@@ -24,9 +24,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_cancel
@@ -89,16 +91,17 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
     Spacer(Modifier.height(14.dp))
     CalendarOverline(stringResource(Res.string.calendar_repeat))
     Spacer(Modifier.height(6.dp))
-    SegmentRow(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.calendar_repeat_once),
             stringResource(Res.string.calendar_repeat_weekly),
             stringResource(Res.string.calendar_repeat_fortnightly),
             stringResource(Res.string.calendar_repeat_monthly),
-        ),
-        selected = RepeatRule.entries.indexOf(rule),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(SheetTags.repeatRule(segment)))
+        },
+        selectedIndex = RepeatRule.entries.indexOf(rule),
         onSelect = { rule = RepeatRule.entries[it] },
-        tagFor = SheetTags::repeatRule,
     )
     if (rule != RepeatRule.ONCE) {
         Spacer(Modifier.height(12.dp))

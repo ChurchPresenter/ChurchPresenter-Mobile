@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Nowe</string>
     <string name="announcements_no_saved">Brak zapisanych ogłoszeń. Utwórz jedno i stuknij „+ Nowe”.</string>
     <string name="color_picker_title">Wybierz kolor</string>
-    <string name="color_picker_use">Użyj koloru</string>
-    <string name="color_slider_hue">Odcień</string>
-    <string name="color_slider_saturation">Nasycenie</string>
-    <string name="color_slider_brightness">Jasność</string>
     <string name="cd_custom_color">Kolor niestandardowy</string>
     <string name="announcements_preview_placeholder">Twoje ogłoszenie</string>
     <string name="web_bookmarks_label">ZAKŁADKI</string>

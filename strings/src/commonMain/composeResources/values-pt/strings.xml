@@ -380,10 +380,6 @@
     <string name="announcements_add_new">+ Novo</string>
     <string name="announcements_no_saved">Nenhum aviso salvo ainda. Componha um e toque em “+ Novo”.</string>
     <string name="color_picker_title">Escolha uma cor</string>
-    <string name="color_picker_use">Usar cor</string>
-    <string name="color_slider_hue">Matiz</string>
-    <string name="color_slider_saturation">Saturação</string>
-    <string name="color_slider_brightness">Brilho</string>
     <string name="cd_custom_color">Cor personalizada</string>
     <string name="announcements_preview_placeholder">Seu aviso</string>
 

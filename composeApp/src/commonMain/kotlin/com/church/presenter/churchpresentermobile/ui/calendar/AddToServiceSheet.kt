@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.calendar
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -242,10 +243,10 @@ private fun PickerTabRow(tab: PickerTab, onTab: (PickerTab) -> Unit) {
                     PickerTab.PRESETS -> Res.string.calendar_tab_presets
                 },
             )
-            CalendarChip(
-                label,
+            FilterChip(
+                label = label,
                 selected = entry == tab,
-                onClick = { onTab(entry) },
+                onSelectedChange = { onTab(entry) },
                 modifier = Modifier.testTag(PickerTags.tab(entry)),
             )
         }

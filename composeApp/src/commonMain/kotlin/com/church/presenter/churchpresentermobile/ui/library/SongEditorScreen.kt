@@ -15,11 +15,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
@@ -82,7 +84,6 @@ import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -282,11 +283,12 @@ private fun SectionCard(
             .padding(AppTheme.spacing.spacing12),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
-        SegmentedControl(
-            options = SECTION_TYPES.map { it.label() },
+        SegmentedButton(
+            options = SECTION_TYPES.map { it.label() }.mapIndexed { segment, label ->
+                SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.verseType(index, segment)))
+            },
             selectedIndex = SECTION_TYPES.indexOf(type).coerceAtLeast(0),
             onSelect = { onTypeChange(SECTION_TYPES[it]) },
-            optionTag = { LibraryTags.verseType(index, it) },
         )
 
         OutlinedTextField(

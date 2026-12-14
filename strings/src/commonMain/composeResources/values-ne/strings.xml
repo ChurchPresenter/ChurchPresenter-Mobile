@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ नयाँ</string>
     <string name="announcements_no_saved">अझै कुनै सुरक्षित सूचना छैन। एउटा लेख्नुहोस् र “+ नयाँ” थिच्नुहोस्।</string>
     <string name="color_picker_title">रङ छान्नुहोस्</string>
-    <string name="color_picker_use">यो रङ प्रयोग गर्नुहोस्</string>
-    <string name="color_slider_hue">रङ</string>
-    <string name="color_slider_saturation">सन्तृप्ति</string>
-    <string name="color_slider_brightness">चमक</string>
     <string name="cd_custom_color">आफ्नै रङ</string>
     <string name="announcements_preview_placeholder">तपाईंको सूचना</string>
     <string name="web_bookmarks_label">बुकमार्क</string>

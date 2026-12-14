@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_at_end
 import com.church.presenter.churchpresentermobile.strings.calendar_chip_after_prev
@@ -267,12 +268,12 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
 
 @Composable
 private fun TimingChip(label: String, selected: Boolean, enabled: Boolean, tag: String, onClick: () -> Unit) {
-    CalendarChip(
+    FilterChip(
         label = label,
         selected = selected,
-        onClick = { if (enabled) onClick() },
-        dim = true,
+        onSelectedChange = { onClick() },
         modifier = Modifier.testTag(tag),
+        enabled = enabled,
     )
 }
 

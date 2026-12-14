@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Новое</string>
     <string name="announcements_no_saved">Пока нет сохранённых объявлений. Создайте одно и нажмите «+ Новое».</string>
     <string name="color_picker_title">Выберите цвет</string>
-    <string name="color_picker_use">Использовать цвет</string>
-    <string name="color_slider_hue">Оттенок</string>
-    <string name="color_slider_saturation">Насыщенность</string>
-    <string name="color_slider_brightness">Яркость</string>
     <string name="cd_custom_color">Свой цвет</string>
     <string name="announcements_preview_placeholder">Ваше объявление</string>
     <string name="web_bookmarks_label">ЗАКЛАДКИ</string>

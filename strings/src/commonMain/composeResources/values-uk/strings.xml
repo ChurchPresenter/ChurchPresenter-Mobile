@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Нове</string>
     <string name="announcements_no_saved">Ще немає збережених оголошень. Створіть одне та натисніть «+ Нове».</string>
     <string name="color_picker_title">Виберіть колір</string>
-    <string name="color_picker_use">Використати колір</string>
-    <string name="color_slider_hue">Відтінок</string>
-    <string name="color_slider_saturation">Насиченість</string>
-    <string name="color_slider_brightness">Яскравість</string>
     <string name="cd_custom_color">Власний колір</string>
     <string name="announcements_preview_placeholder">Ваше оголошення</string>
     <string name="web_bookmarks_label">ЗАКЛАДКИ</string>

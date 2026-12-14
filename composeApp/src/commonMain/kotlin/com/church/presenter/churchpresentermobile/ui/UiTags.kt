@@ -451,12 +451,6 @@ internal object UiTags {
 
     // ── The color picker ────────────────────────────────────────────────
     const val COLOR_PICKER = "colorPicker"
-    const val COLOR_PICKER_USE = "colorPicker:use"
-    const val COLOR_PICKER_CANCEL = "colorPicker:cancel"
-    const val COLOR_PICKER_HEX = "colorPicker:hex"
-    const val COLOR_PICKER_HUE = "colorPicker:hue"
-    const val COLOR_PICKER_SATURATION = "colorPicker:saturation"
-    const val COLOR_PICKER_BRIGHTNESS = "colorPicker:brightness"
 
     // ── The media player's now-playing panel ─────────────────────────────
     const val MEDIA_TITLE = "media:title"

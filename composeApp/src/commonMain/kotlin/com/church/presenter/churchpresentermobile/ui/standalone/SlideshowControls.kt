@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
@@ -29,7 +31,6 @@ import com.church.presenter.churchpresentermobile.strings.slideshow_start
 import com.church.presenter.churchpresentermobile.strings.slideshow_stop
 import com.church.presenter.churchpresentermobile.present.SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.present.SlideshowState
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -49,11 +50,15 @@ internal fun SlideshowControls(
 ) {
     val colors = LocalAppColors.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SegmentedControl(
-            options = SLIDESHOW_SECONDS.map { stringResource(Res.string.slideshow_seconds, it.toString()) },
+        SegmentedButton(
+            options = SLIDESHOW_SECONDS.map {
+                SegmentedOption(
+                    stringResource(Res.string.slideshow_seconds, it.toString()),
+                    modifier = Modifier.testTag(StandaloneTags.slideshowSeconds(it)),
+                )
+            },
             selectedIndex = SLIDESHOW_SECONDS.indexOf(seconds).coerceAtLeast(0),
             onSelect = { onSeconds(SLIDESHOW_SECONDS[it]) },
-            optionTag = { StandaloneTags.slideshowSeconds(SLIDESHOW_SECONDS[it]) },
         )
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(

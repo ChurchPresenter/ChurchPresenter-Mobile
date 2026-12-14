@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ नई</string>
     <string name="announcements_no_saved">अभी कोई सहेजी गई घोषणा नहीं। एक लिखें और “+ नई” पर टैप करें।</string>
     <string name="color_picker_title">रंग चुनें</string>
-    <string name="color_picker_use">यह रंग उपयोग करें</string>
-    <string name="color_slider_hue">रंगत</string>
-    <string name="color_slider_saturation">संतृप्ति</string>
-    <string name="color_slider_brightness">चमक</string>
     <string name="cd_custom_color">कस्टम रंग</string>
     <string name="announcements_preview_placeholder">आपकी घोषणा</string>
     <string name="web_bookmarks_label">बुकमार्क</string>

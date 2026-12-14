@@ -26,6 +26,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.KeyboardOptions
+import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
 import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
@@ -59,10 +60,15 @@ internal fun ColorField(
 
     if (showPicker) {
         ColorPickerDialog(
-            title = label,
-            initial = draft,
-            onPick = { picked -> draft = picked; onValueChange(picked) },
-            onDismiss = { showPicker = false },
+            initial = parsed ?: Color.Black,
+            onSave = { picked ->
+                draft = picked.toRgbHex()
+                onValueChange(draft)
+                showPicker = false
+            },
+            onCancel = { showPicker = false },
+            labels = colorPickerLabels(label),
+            modifier = Modifier.testTag(COLOR_PICKER),
         )
     }
 

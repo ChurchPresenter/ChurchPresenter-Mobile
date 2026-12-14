@@ -17,8 +17,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.sync_address_section
 import com.church.presenter.churchpresentermobile.strings.sync_section_bible
@@ -29,7 +32,6 @@ import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
@@ -85,14 +87,15 @@ fun SyncSheet(
             )
             DesktopAddressFields(settings = settings)
 
-            SegmentedControl(
+            SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.sync_section_songs),
                     stringResource(Res.string.sync_section_bible),
-                ),
+                ).mapIndexed { segment, label ->
+                    SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.syncSection(segment)))
+                },
                 selectedIndex = if (section == SyncSection.SONGS) 0 else 1,
                 onSelect = { section = if (it == 0) SyncSection.SONGS else SyncSection.BIBLE },
-                optionTag = { LibraryTags.syncSection(it) },
             )
 
             when (section) {

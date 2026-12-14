@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ جدید</string>
     <string name="announcements_no_saved">هنوز اعلان ذخیره‌شده‌ای نیست. یکی بنویسید و «+ جدید» را بزنید.</string>
     <string name="color_picker_title">یک رنگ انتخاب کنید</string>
-    <string name="color_picker_use">استفاده از رنگ</string>
-    <string name="color_slider_hue">فام</string>
-    <string name="color_slider_saturation">اشباع</string>
-    <string name="color_slider_brightness">روشنایی</string>
     <string name="cd_custom_color">رنگ سفارشی</string>
     <string name="announcements_preview_placeholder">اعلان شما</string>
     <string name="web_bookmarks_label">نشانک‌ها</string>

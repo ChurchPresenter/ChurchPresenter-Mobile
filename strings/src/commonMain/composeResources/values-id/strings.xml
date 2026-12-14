@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Baru</string>
     <string name="announcements_no_saved">Belum ada pengumuman tersimpan. Buat satu lalu ketuk “+ Baru”.</string>
     <string name="color_picker_title">Pilih warna</string>
-    <string name="color_picker_use">Gunakan warna</string>
-    <string name="color_slider_hue">Rona</string>
-    <string name="color_slider_saturation">Saturasi</string>
-    <string name="color_slider_brightness">Kecerahan</string>
     <string name="cd_custom_color">Warna khusus</string>
     <string name="announcements_preview_placeholder">Pengumuman Anda</string>
     <string name="web_bookmarks_label">MARKAH</string>

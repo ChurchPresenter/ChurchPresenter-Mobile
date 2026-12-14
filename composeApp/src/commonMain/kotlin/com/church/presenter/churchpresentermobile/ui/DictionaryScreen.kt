@@ -20,13 +20,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -158,12 +161,14 @@ fun DictionaryScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp)
                     .testTag(UiTags.DICT_SEARCH),
             )
-            SegmentedControl(
+            SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.dictionary_filter_all),
                     stringResource(Res.string.dictionary_filter_hebrew),
                     stringResource(Res.string.dictionary_filter_greek),
-                ),
+                ).mapIndexed { segment, label ->
+                    SegmentedOption(label, modifier = Modifier.testTag(UiTags.dictFilter(segment)))
+                },
                 selectedIndex = when (filter) {
                     DictionaryFilter.ALL -> 0
                     DictionaryFilter.HEBREW -> 1
@@ -178,8 +183,9 @@ fun DictionaryScreen(
                         }
                     )
                 },
-                optionTag = { UiTags.dictFilter(it) },
-                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
+                modifier = Modifier
+                    .padding(horizontal = AppTheme.spacing.spacing16)
+                    .padding(bottom = AppTheme.spacing.spacing08),
             )
             ReferenceFilterRow(
                 books = books,
@@ -191,7 +197,9 @@ fun DictionaryScreen(
                 onChapterSelected = { viewModel.setRefChapter(it) },
                 onVerseSelected = { viewModel.setRefVerse(it) },
                 onClear = { viewModel.clearReference() },
-                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
+                modifier = Modifier
+                    .padding(horizontal = AppTheme.spacing.spacing16)
+                    .padding(bottom = AppTheme.spacing.spacing08),
             )
 
             when {

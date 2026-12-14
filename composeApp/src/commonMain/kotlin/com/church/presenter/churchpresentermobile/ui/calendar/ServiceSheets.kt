@@ -2,10 +2,12 @@ package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -182,15 +184,16 @@ internal fun ServiceForm(
         Column(modifier = Modifier.weight(WIDER_COLUMN)) {
             CalendarOverline(stringResource(Res.string.calendar_type))
             Spacer(Modifier.height(6.dp))
-            SegmentRow(
+            SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.calendar_kind_sunday_short),
                     stringResource(Res.string.calendar_kind_midweek_short),
                     stringResource(Res.string.calendar_kind_special_short),
-                ),
-                selected = kindIndex,
+                ).mapIndexed { segment, label ->
+                    SegmentedOption(label, modifier = Modifier.testTag(SheetTags.serviceKind(segment)))
+                },
+                selectedIndex = kindIndex,
                 onSelect = { kindIndex = it },
-                tagFor = SheetTags::serviceKind,
             )
         }
     }

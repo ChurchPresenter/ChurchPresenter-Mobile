@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -145,24 +146,29 @@ internal fun BibleTab(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 shown.forEach { book ->
-                    CalendarChip(
-                        book.name,
+                    FilterChip(
+                        label = book.name,
                         selected = false,
-                        onClick = { onBook(book) },
-                        dim = true,
+                        onSelectedChange = { onBook(book) },
                         modifier = Modifier.testTag(PickerTags.book(book.number)),
                     )
                 }
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                CalendarChip(
-                    book.name,
+                FilterChip(
+                    label = book.name,
                     selected = true,
-                    onClick = { onBook(book) },
+                    onSelectedChange = { onBook(book) },
                     modifier = Modifier.testTag(PickerTags.book(book.number)),
                 )
-                if (chapter != null) CalendarChip(chapter.toString(), selected = true, onClick = { onChapter(chapter) })
+                if (chapter != null) {
+                    FilterChip(
+                        label = chapter.toString(),
+                        selected = true,
+                        onSelectedChange = { onChapter(chapter) },
+                    )
+                }
                 Text(
                     text = stringResource(Res.string.calendar_tap_verse_hint),
                     color = colors.muted,

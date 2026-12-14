@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Jauns</string>
     <string name="announcements_no_saved">Vēl nav saglabātu paziņojumu. Izveidojiet vienu un pieskarieties “+ Jauns”.</string>
     <string name="color_picker_title">Izvēlieties krāsu</string>
-    <string name="color_picker_use">Lietot krāsu</string>
-    <string name="color_slider_hue">Tonis</string>
-    <string name="color_slider_saturation">Piesātinājums</string>
-    <string name="color_slider_brightness">Spilgtums</string>
     <string name="cd_custom_color">Pielāgota krāsa</string>
     <string name="announcements_preview_placeholder">Jūsu paziņojums</string>
     <string name="web_bookmarks_label">GRĀMATZĪMES</string>

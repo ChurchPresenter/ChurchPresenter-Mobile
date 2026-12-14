@@ -13,7 +13,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_right_alt_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_change_history_outlined
@@ -32,7 +39,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_polyline_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_star_border_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_timeline_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -170,38 +176,45 @@ internal fun ShapesPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
         }
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_border))
-    CanvasSegmented(
-        labels = listOf(
+    SegmentedButton(
+        options = listOf(
             stringResource(Res.string.canvas_border_solid),
             stringResource(Res.string.canvas_border_dashed),
             stringResource(Res.string.canvas_border_none),
-        ),
-        selected = { BorderStyle.entries[it] == shapes.border },
+        ).map { SegmentedOption(it) },
+        selectedIndex = BorderStyle.entries.indexOf(shapes.border),
         onSelect = { onOptions(options.copy(shapes = shapes.copy(border = BorderStyle.entries[it]))) },
     )
     Box(Modifier.height(4.dp))
     SliderRow(
-        stringResource(Res.string.canvas_border_width),
-        stringResource(Res.string.canvas_px, shapes.borderWidth.roundToInt()),
-        rangeFraction(shapes.borderWidth, BORDER_WIDTH),
-    ) { onOptions(options.copy(shapes = shapes.copy(borderWidth = rangeValue(it, BORDER_WIDTH)))) }
+        label = stringResource(Res.string.canvas_border_width),
+        value = rangeFraction(shapes.borderWidth, BORDER_WIDTH),
+        onValueChange = { onOptions(options.copy(shapes = shapes.copy(borderWidth = rangeValue(it, BORDER_WIDTH)))) },
+        valueText = stringResource(Res.string.canvas_px, shapes.borderWidth.roundToInt()),
+    )
     PercentSlider(Res.string.canvas_opacity, shapes.opacity) {
         onOptions(options.copy(shapes = shapes.copy(opacity = it)))
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_skew))
     SliderRow(
-        stringResource(Res.string.canvas_skew_horizontal),
-        stringResource(Res.string.canvas_degrees, shapes.skewX.roundToInt()),
-        rangeFraction(shapes.skewX, SKEW),
-    ) { onOptions(options.copy(shapes = shapes.copy(skewX = rangeValue(it, SKEW)))) }
+        label = stringResource(Res.string.canvas_skew_horizontal),
+        value = rangeFraction(shapes.skewX, SKEW),
+        onValueChange = { onOptions(options.copy(shapes = shapes.copy(skewX = rangeValue(it, SKEW)))) },
+        valueText = stringResource(Res.string.canvas_degrees, shapes.skewX.roundToInt()),
+    )
     SliderRow(
-        stringResource(Res.string.canvas_skew_vertical),
-        stringResource(Res.string.canvas_degrees, shapes.skewY.roundToInt()),
-        rangeFraction(shapes.skewY, SKEW),
-    ) { onOptions(options.copy(shapes = shapes.copy(skewY = rangeValue(it, SKEW)))) }
-    ToggleRow(stringResource(Res.string.canvas_snap_shapes), shapes.snap) {
+        label = stringResource(Res.string.canvas_skew_vertical),
+        value = rangeFraction(shapes.skewY, SKEW),
+        onValueChange = { onOptions(options.copy(shapes = shapes.copy(skewY = rangeValue(it, SKEW)))) },
+        valueText = stringResource(Res.string.canvas_degrees, shapes.skewY.roundToInt()),
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_snap_shapes),
+        checked = shapes.snap,
+        onCheckedChange = {
         onOptions(options.copy(shapes = shapes.copy(snap = it)))
-    }
+    },
+    )
 }
 
 private const val SHAPES_PER_ROW = 4
@@ -274,13 +287,18 @@ internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
     )
     Box(Modifier.height(4.dp))
     SliderRow(
-        stringResource(Res.string.canvas_width),
-        stringResource(Res.string.canvas_px, line.width.roundToInt()),
-        rangeFraction(line.width, LINE_WIDTH),
-    ) { onOptions(options.copy(line = line.copy(width = rangeValue(it, LINE_WIDTH)))) }
-    ToggleRow(stringResource(Res.string.canvas_dashed), line.dashed) {
+        label = stringResource(Res.string.canvas_width),
+        value = rangeFraction(line.width, LINE_WIDTH),
+        onValueChange = { onOptions(options.copy(line = line.copy(width = rangeValue(it, LINE_WIDTH)))) },
+        valueText = stringResource(Res.string.canvas_px, line.width.roundToInt()),
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_dashed),
+        checked = line.dashed,
+        onCheckedChange = {
         onOptions(options.copy(line = line.copy(dashed = it)))
-    }
+    },
+    )
 }
 
 /** A diagonal stroke, as the design draws "straight": Material's rule is flat, so it is tipped up. */
@@ -310,12 +328,11 @@ private fun LineEndChoice(
                 ),
                 Triple(LineEnd.DOT, vectorResource(IconsRes.drawable.ic_commit_outlined), Res.string.canvas_end_dot),
             ).forEach { (end, icon, label) ->
-                CanvasChip(
-                    text = null,
-                    onClick = { onPick(end) },
-                    active = value == end,
+                FilterChip(
+                    label = stringResource(label),
+                    selected = value == end,
+                    onSelectedChange = { onPick(end) },
                     icon = icon,
-                    iconDescription = stringResource(label),
                 )
             }
         }
@@ -343,35 +360,33 @@ internal fun TextPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         vectorResource(IconsRes.drawable.ic_format_strikethrough_outlined) to Res.string.canvas_strikethrough,
     )
     val on = listOf(text.bold, text.italic, text.underline, text.strikethrough)
-    CanvasSegmented(
-        labels = styles.map { stringResource(it.second) },
-        selected = { on[it] },
-        onSelect = { index ->
-            set(
-                when (index) {
-                    0 -> text.copy(bold = !text.bold)
-                    1 -> text.copy(italic = !text.italic)
-                    2 -> text.copy(underline = !text.underline)
-                    else -> text.copy(strikethrough = !text.strikethrough)
-                },
+    val toggled: List<(Boolean) -> TextOptions> = listOf(
+        { text.copy(bold = it) },
+        { text.copy(italic = it) },
+        { text.copy(underline = it) },
+        { text.copy(strikethrough = it) },
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+    ) {
+        styles.forEachIndexed { index, (icon, label) ->
+            FilterChip(
+                label = stringResource(label),
+                selected = on[index],
+                onSelectedChange = { set(toggled[index](it)) },
+                icon = icon,
             )
-        },
-    ) { index, active ->
-        Icon(
-            styles[index].first,
-            contentDescription = null,
-            tint = if (active) canvasColors.text else canvasColors.muted,
-            modifier = Modifier.size(16.dp),
-        )
+        }
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_align))
-    CanvasSegmented(
-        labels = listOf(
+    SegmentedButton(
+        options = listOf(
             stringResource(Res.string.canvas_align_left),
             stringResource(Res.string.canvas_align_center),
             stringResource(Res.string.canvas_align_right),
-        ),
-        selected = { CanvasTextAlign.entries[it] == text.align },
+        ).map { SegmentedOption(it) },
+        selectedIndex = CanvasTextAlign.entries.indexOf(text.align),
         onSelect = { set(text.copy(align = CanvasTextAlign.entries[it])) },
     )
     PanelSectionLabel(stringResource(Res.string.canvas_section_color))
@@ -387,10 +402,18 @@ internal fun TextPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         size = PANEL_SWATCH,
     )
     Box(Modifier.height(4.dp))
-    ToggleRow(stringResource(Res.string.canvas_background_highlight), text.highlight) {
+    ToggleRow(
+        label = stringResource(Res.string.canvas_background_highlight),
+        checked = text.highlight,
+        onCheckedChange = {
         set(text.copy(highlight = it))
-    }
-    ToggleRow(stringResource(Res.string.canvas_bulleted_list), text.bulleted) { set(text.copy(bulleted = it)) }
+    },
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_bulleted_list),
+        checked = text.bulleted,
+        onCheckedChange = { set(text.copy(bulleted = it)) },
+    )
 }
 
 @Composable
@@ -413,29 +436,33 @@ internal fun StickyPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
         }
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_size))
-    CanvasSegmented(
-        labels = listOf(
+    SegmentedButton(
+        options = listOf(
             stringResource(Res.string.canvas_sticky_small),
             stringResource(Res.string.canvas_sticky_medium),
             stringResource(Res.string.canvas_sticky_large),
-        ),
-        selected = { StickySize.entries[it] == sticky.size },
+        ).map { SegmentedOption(it) },
+        selectedIndex = StickySize.entries.indexOf(sticky.size),
         onSelect = { onOptions(options.copy(sticky = sticky.copy(size = StickySize.entries[it]))) },
     )
     PanelSectionLabel(stringResource(Res.string.canvas_section_handwriting))
-    CanvasSegmented(
-        labels = listOf(
+    SegmentedButton(
+        options = listOf(
             stringResource(Res.string.canvas_font_marker),
             stringResource(Res.string.canvas_font_neat),
             stringResource(Res.string.canvas_font_plain),
-        ),
-        selected = { StickyFont.entries[it] == sticky.font },
+        ).map { SegmentedOption(it) },
+        selectedIndex = StickyFont.entries.indexOf(sticky.font),
         onSelect = { onOptions(options.copy(sticky = sticky.copy(font = StickyFont.entries[it]))) },
     )
     Box(Modifier.height(4.dp))
-    ToggleRow(stringResource(Res.string.canvas_tilt_notes), sticky.tilt) {
+    ToggleRow(
+        label = stringResource(Res.string.canvas_tilt_notes),
+        checked = sticky.tilt,
+        onCheckedChange = {
         onOptions(options.copy(sticky = sticky.copy(tilt = it)))
-    }
+    },
+    )
 }
 
 /**
@@ -459,10 +486,10 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
             ImageSource.CAMERA to Res.string.canvas_source_camera,
             ImageSource.FILES to Res.string.canvas_source_files,
         ).filter { (source, _) -> source in PickableSources }.forEach { (source, label) ->
-            CanvasChip(
-                text = stringResource(label),
-                active = image.source == source,
-                onClick = {
+            FilterChip(
+                label = stringResource(label),
+                selected = image.source == source,
+                onSelectedChange = {
                     onOptions(options.copy(image = image.copy(source = source)))
                     onIntent(CanvasIntent.InsertImage(source))
                 },
@@ -470,22 +497,30 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
         }
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_when_placed))
-    CanvasSegmented(
-        labels = listOf(
+    SegmentedButton(
+        options = listOf(
             stringResource(Res.string.canvas_place_fit),
             stringResource(Res.string.canvas_place_fill),
             stringResource(Res.string.canvas_place_original),
-        ),
-        selected = { ImagePlacement.entries[it] == image.placement },
+        ).map { SegmentedOption(it) },
+        selectedIndex = ImagePlacement.entries.indexOf(image.placement),
         onSelect = { onOptions(options.copy(image = image.copy(placement = ImagePlacement.entries[it]))) },
     )
     Box(Modifier.height(4.dp))
-    ToggleRow(stringResource(Res.string.canvas_rounded_corners), image.rounded) {
+    ToggleRow(
+        label = stringResource(Res.string.canvas_rounded_corners),
+        checked = image.rounded,
+        onCheckedChange = {
         onOptions(options.copy(image = image.copy(rounded = it)))
-    }
-    ToggleRow(stringResource(Res.string.canvas_drop_shadow), image.shadow) {
+    },
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_drop_shadow),
+        checked = image.shadow,
+        onCheckedChange = {
         onOptions(options.copy(image = image.copy(shadow = it)))
-    }
+    },
+    )
     PercentSlider(Res.string.canvas_opacity, image.opacity) {
         onOptions(options.copy(image = image.copy(opacity = it)))
     }
@@ -497,8 +532,8 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
             ImageAdjust.ROTATE to Res.string.canvas_rotate,
             ImageAdjust.REMOVE_BACKGROUND to Res.string.canvas_remove_background,
         ).forEach { (adjust, label) ->
-            CanvasChip(
-                stringResource(label),
+            ActionChip(
+                label = stringResource(label),
                 onClick = { onIntent(CanvasIntent.AdjustImage(adjust)) },
                 enabled = hasImage,
             )

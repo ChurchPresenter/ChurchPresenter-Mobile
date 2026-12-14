@@ -3,7 +3,6 @@ package com.church.presenter.churchpresentermobile.ui.canvas
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
@@ -18,10 +17,8 @@ import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasFont
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
-import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
-import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER_CANCEL
-import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER_SAVE
+import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -44,7 +41,7 @@ class CanvasOptionsPanelsTest {
 
         SETTINGS.forEach { (tool, section) ->
             pick(tool)
-            pressEveryControl { closeColorPicker() }
+            pressEveryControl()
             assertNotEquals(section(defaults), section(vm.state.value.options), "$tool's panel changed nothing")
             pick(tool)
         }
@@ -67,19 +64,14 @@ class CanvasOptionsPanelsTest {
     }
 
     @Test
-    fun theCustomSwatchMixesAColourInThePicker() = runComposeUiTest {
-        val vm = showCanvas()
+    fun theCustomSwatchOpensTheColourPicker() = runComposeUiTest {
+        showCanvas()
         pick(CanvasTool.PEN)
-        var mixed: String? = null
+        var opened = false
 
-        pressEveryControl {
-            if (exists(COLOR_PICKER_SAVE)) {
-                click(COLOR_PICKER_SAVE)
-                mixed = vm.state.value.options.pen.custom
-            }
-        }
+        pressEveryControl { if (exists(COLOR_PICKER)) opened = true }
 
-        assertNotNull(mixed, "saving the picker set a mixed color on the pen")
+        assertTrue(opened, "a swatch in the pen panel opened the shared color picker")
     }
 
     @Test
@@ -145,10 +137,6 @@ class CanvasOptionsPanelsTest {
         onAllNodes(hasClickAction() and hasAnyAncestor(isPopup())).onLast()
             .performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(LARGEST_TEXT, vm.state.value.options.text.size)
-    }
-
-    private fun ComposeUiTest.closeColorPicker() {
-        if (exists(COLOR_PICKER_CANCEL)) click(COLOR_PICKER_CANCEL)
     }
 
     private companion object {

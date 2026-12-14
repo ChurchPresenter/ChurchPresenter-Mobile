@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ جديد</string>
     <string name="announcements_no_saved">لا توجد إعلانات محفوظة بعد. اكتب واحدًا ثم اضغط «+ جديد».</string>
     <string name="color_picker_title">اختر لونًا</string>
-    <string name="color_picker_use">استخدم اللون</string>
-    <string name="color_slider_hue">درجة اللون</string>
-    <string name="color_slider_saturation">التشبّع</string>
-    <string name="color_slider_brightness">السطوع</string>
     <string name="cd_custom_color">لون مخصّص</string>
     <string name="announcements_preview_placeholder">إعلانك</string>
     <string name="web_bookmarks_label">الإشارات المرجعية</string>

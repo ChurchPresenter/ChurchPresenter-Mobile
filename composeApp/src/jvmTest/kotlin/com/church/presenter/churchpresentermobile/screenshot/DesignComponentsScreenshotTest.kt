@@ -9,7 +9,6 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.LiveToast
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SearchField
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.SettingsField
 import kotlin.test.Test
 
@@ -51,24 +50,6 @@ class DesignComponentsScreenshotTest {
     @Test
     fun overlineRowWithTrailing() = screenshot("overline-row__with-trailing") {
         Padded { OverlineRow(label = "Songbooks", trailing = "3 selected") }
-    }
-
-    @Test
-    fun segmentedControlTwoOptions() = screenshot("segmented-control__two-options") {
-        Padded { SegmentedControl(options = listOf("Songs", "Bible"), selectedIndex = 0, onSelect = {}) }
-    }
-
-    @Test
-    fun segmentedControlLastOfThreeSelected() = screenshot("segmented-control__last-of-three") {
-        // The selection indicator has to travel; the last slot is where a
-        // rounding or padding error in it becomes visible.
-        Padded {
-            SegmentedControl(
-                options = listOf("Light", "Dark", "System"),
-                selectedIndex = 2,
-                onSelect = {},
-            )
-        }
     }
 
     @Test

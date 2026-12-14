@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ 新規</string>
     <string name="announcements_no_saved">保存されたお知らせはまだありません。作成して「+ 新規」をタップしてください。</string>
     <string name="color_picker_title">色を選択</string>
-    <string name="color_picker_use">この色を使う</string>
-    <string name="color_slider_hue">色相</string>
-    <string name="color_slider_saturation">彩度</string>
-    <string name="color_slider_brightness">明度</string>
     <string name="cd_custom_color">カスタムカラー</string>
     <string name="announcements_preview_placeholder">お知らせの内容</string>
     <string name="web_bookmarks_label">ブックマーク</string>
