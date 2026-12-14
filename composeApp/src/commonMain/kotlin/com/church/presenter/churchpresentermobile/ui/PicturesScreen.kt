@@ -19,6 +19,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_photo_alternate
 import com.church.presenter.churchpresentermobile.icons.ic_block
@@ -44,6 +46,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -289,33 +292,22 @@ fun PicturesScreen(
                     modifier           = Modifier.align(Alignment.BottomEnd),
                     extraLeadingContent = {
                         // From Device FAB — picker is live
-                        val neutralShadow = if (colors.isDark) {
-                            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
-                        } else {
-                            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
-                        }
                         if (isUploading) {
-                            Box(
-                                modifier = Modifier
-                                    .size(50.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(colors.surfaceElevated)
-                                    .testTag(UiTags.PICTURES_UPLOADING),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(22.dp),
-                                    color = colors.accent,
-                                    strokeWidth = 2.5.dp,
-                                )
-                            }
-                        } else {
-                            SquareFab(
+                            // Uploading: the same button, waiting, so it cannot start a second upload.
+                            FloatingActionButton(
                                 icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
                                 contentDescription = stringResource(Res.string.pictures_pick_from_device),
-                                containerColor = colors.surfaceElevated,
-                                iconColor = colors.accent,
-                                shadowColor = neutralShadow,
+                                intent = ButtonIntent.Neutral,
+                                onClick = {},
+                                modifier = Modifier.testTag(UiTags.PICTURES_UPLOADING),
+                                loading = true,
+                                loadingDescription = stringResource(Res.string.cd_waiting_for_desktop),
+                            )
+                        } else {
+                            FloatingActionButton(
+                                icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
+                                contentDescription = stringResource(Res.string.pictures_pick_from_device),
+                                intent = ButtonIntent.Neutral,
                                 onClick = { launchPicker() },
                                 modifier = Modifier.testTag(UiTags.PICTURES_PICK),
                             )
@@ -338,14 +330,10 @@ fun PicturesScreen(
                 onAddToSchedule    = { viewModel.addToSchedule() },
                 modifier           = Modifier.align(Alignment.BottomEnd),
                 extraLeadingContent = {
-                    val neutralShadow = if (colors.isDark) androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
-                        else androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
-                    SquareFab(
+                    FloatingActionButton(
                         icon = vectorResource(IconsRes.drawable.ic_block),
                         contentDescription = stringResource(Res.string.pictures_pick_from_device),
-                        containerColor = colors.surfaceElevated,
-                        iconColor = colors.muted,
-                        shadowColor = neutralShadow,
+                        intent = ButtonIntent.Neutral,
                         modifier = Modifier.testTag(UiTags.PICTURES_PICK_BLOCKED),
                         onClick = {
                             coroutineScope.launch {

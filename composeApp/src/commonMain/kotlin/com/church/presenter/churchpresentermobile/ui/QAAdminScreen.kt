@@ -20,6 +20,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
@@ -245,12 +247,10 @@ internal fun QAAdminContent(
         }
 
         // Add-question FAB (accent)
-        SquareFab(
+        FloatingActionButton(
             icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.qa_admin_add_question),
-            containerColor = colors.accent,
-            iconColor = colors.onAccent,
-            shadowColor = colors.accent.copy(alpha = if (colors.isDark) 0.35f else 0.3f),
+            intent = ButtonIntent.Success,
             onClick = { showAddDialog = true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag(UiTags.QA_ADD),
         )

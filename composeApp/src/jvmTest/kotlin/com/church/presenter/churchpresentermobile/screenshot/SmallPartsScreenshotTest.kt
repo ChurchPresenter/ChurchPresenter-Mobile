@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
@@ -13,7 +12,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.IconTileButton
-import com.church.presenter.churchpresentermobile.ui.SquareFab
 import com.church.presenter.churchpresentermobile.ui.UploadProgressOverlay
 import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
 import com.church.presenter.churchpresentermobile.ui.library.SheetButton
@@ -50,20 +48,6 @@ class SmallPartsScreenshotTest {
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_cast),
                 contentDescription = "Cast",
-                onClick = {},
-            )
-        }
-    }
-
-    @Test
-    fun squareFab() = screenshot("square-fab__default", width = null) {
-        Padded {
-            SquareFab(
-                icon = vectorResource(IconsRes.drawable.ic_add),
-                contentDescription = "Add",
-                containerColor = LocalAppColors.current.accent,
-                iconColor = Color.White,
-                shadowColor = LocalAppColors.current.accent,
                 onClick = {},
             )
         }
