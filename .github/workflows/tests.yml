@@ -63,7 +63,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Detekt
-        run: ./gradlew :composeApp:detekt :theme:detekt
+        run: ./gradlew :composeApp:detekt :theme:detekt :composables:detekt
       - name: Upload detekt report
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,6 +91,10 @@ jobs:
       # Skia, so they run on the desktop JVM; the system-mode one on Android's.
       - name: Run :theme tests
         run: ./gradlew :theme:jvmTest :theme:testDebugUnitTest
+      # The components compose on the desktop JVM (Skia); their pure logic also runs
+      # on Android's unit-test JVM.
+      - name: Run :composables tests
+        run: ./gradlew :composables:jvmTest :composables:testDebugUnitTest
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
@@ -127,7 +131,7 @@ jobs:
       # goldens and fails on the first one that differs.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest
+        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest
 
       # What changed, as pictures: <name>_actual.png and a side-by-side
       # <name>_compare.png per failure. Without these the failure is a file name
@@ -137,7 +141,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screenshot-diffs
-          path: composeApp/build/outputs/roborazzi/
+          path: |
+            composeApp/build/outputs/roborazzi/
+            composables/build/outputs/roborazzi/
           if-no-files-found: ignore
 
       # The record path, run by hand from the Actions tab when a change is
@@ -150,13 +156,22 @@ jobs:
       # reviewed, and a bot commit that lands them unread defeats the suite.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@v4
         with:
           name: screenshots-linux
           path: composeApp/screenshots/
+          if-no-files-found: error
+      # The shared components' goldens, one grid per component: unzip over
+      # composables/screenshots/.
+      - name: Upload recorded component goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: composables-screenshots-linux
+          path: composables/screenshots/
           if-no-files-found: error
 
   coverage:
@@ -203,7 +218,7 @@ jobs:
         # coverage block lands on the summary page of the run a reviewer actually opens.
         run: >-
           ./gradlew :composeApp:jacocoTestReport :composeApp:jacocoTestCoverageVerification
-          :theme:jacocoTestCoverageVerification
+          :theme:jacocoTestCoverageVerification :composables:jacocoTestCoverageVerification
           -PstepSummary="$GITHUB_STEP_SUMMARY" --continue
       # Every counter, its floor, and the figure this run measured, as one comment on
       # the pull request — the same table the desktop app posts, read from the same

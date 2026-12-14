@@ -1,0 +1,88 @@
+package com.church.presenter.churchpresentermobile.composables.button
+
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileFabDefaults
+import com.church.presenter.churchpresentermobile.composables.feedback.Badge
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.disabledLook
+import com.church.presenter.churchpresentermobile.composables.foundation.floatingRest
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+
+/**
+ * A 56dp floating button, from the Icon and floating buttons board.
+ *
+ * Floats at level 2; hovered rises to 3, pressed drops to 1, disabled is flat. Stacked
+ * floating buttons sit 12dp apart, 16dp from the screen edge, above the tab bar.
+ *
+ * @param icon the icon, drawn at 24dp.
+ * @param contentDescription what the button does, for a screen reader.
+ * @param onClick called when the button is pressed.
+ * @param modifier applied to the button.
+ * @param interactionSource drives the hover, pressed and focus looks.
+ * @param intent [ButtonIntent.Success] sends to the screen, [ButtonIntent.Warning] adds to the
+ *   schedule, [ButtonIntent.Critical] clears or pauses, [ButtonIntent.Neutral] selects.
+ * @param enabled whether the button can be pressed.
+ * @param badge a count over the top-right corner; 0 shows none.
+ */
+@Composable
+fun FloatingActionButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    intent: ButtonIntent = ButtonIntent.Success,
+    enabled: Boolean = true,
+    badge: Int = 0,
+) {
+    val elevation = AppTheme.elevation
+    val rest = AppTheme.colors.floatingRest(intent)
+    val look = if (enabled) rest else AppTheme.colors.disabledLook(rest, seeThrough = false)
+    val shadow = if (enabled) {
+        FloatingActionButtonDefaults.elevation(elevation.level2, elevation.level1, elevation.level2, elevation.level3)
+    } else {
+        FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
+    }
+    BadgedBox(
+        badge = { Badge(badge) },
+        modifier = modifier,
+    ) {
+        WithRipple(rest.layer, ripple = enabled) {
+            // Material's FAB has no `enabled`: a disabled one keeps its press to itself.
+            FloatingActionButton(
+                onClick = { if (enabled) onClick() },
+                modifier = Modifier
+                    .then(rememberFocusRing(interactionSource, enabled, MobileFabDefaults.Radius))
+                    .size(MobileFabDefaults.Size)
+                    .then(if (enabled) Modifier else Modifier.semantics { disabled() })
+                    .then(
+                        look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) }
+                            ?: Modifier,
+                    ),
+                shape = RoundedCornerShape(MobileFabDefaults.Radius),
+                containerColor = look.container,
+                contentColor = look.content,
+                elevation = shadow,
+                interactionSource = interactionSource,
+            ) {
+                Icon(icon, contentDescription, Modifier.size(MobileFabDefaults.IconSize))
+            }
+        }
+    }
+}

@@ -27,5 +27,6 @@ class AppShapesTest {
     fun aSheetIsSquareWhereItMeetsTheScreenEdge() {
         // Rounded on top only: the bottom corners sit on the screen edge.
         assertEquals(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), AppShapes.radius24Top)
+        assertEquals(RoundedCornerShape(topEnd = 16.dp, bottomEnd = 16.dp), AppShapes.radius16End)
     }
 }

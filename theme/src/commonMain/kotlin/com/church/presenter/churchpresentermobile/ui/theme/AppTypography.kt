@@ -45,6 +45,34 @@ data class AppTypography(
     val caption: TextStyle,
     /** Section header only; the text is set in capitals by the caller. */
     val overline: TextStyle,
+    // The weights the boards set on a base style. Each is its base at another weight,
+    // named base + weight; read one instead of copying a fontWeight onto the base.
+    /** [bodyLarge] at 500: list row title, settings toggle row, sheet action, nav rail item. */
+    val bodyLargeMedium: TextStyle,
+    /** [bodyLarge] at 600: upload title, the date picker's month and year. */
+    val bodyLargeSemiBold: TextStyle,
+    /** [bodyLarge] at 700: the selected nav rail item. */
+    val bodyLargeBold: TextStyle,
+    /** [bodyMedium] at 500: a toast's action. */
+    val bodyMediumMedium: TextStyle,
+    /** [bodyMedium] at 600: tab label, segment label, live bar title, today in the date picker. */
+    val bodyMediumSemiBold: TextStyle,
+    /** [bodyMedium] at 700: the picked day in the date picker. */
+    val bodyMediumBold: TextStyle,
+    /** [labelLarge] at 400: a menu line that is not the selected one, a list group's header. */
+    val labelLargeRegular: TextStyle,
+    /** [labelLarge] at 500: a key–value row's value. */
+    val labelLargeMedium: TextStyle,
+    /** [labelMedium] at 700: the percent inside a progress ring. */
+    val labelMediumBold: TextStyle,
+    /** [labelSmall] at 700: tag, number pill, LIVE / BLANK chip, the slider's value bubble. */
+    val labelSmallBold: TextStyle,
+    /** [titleSmall] at 600: a stepper's value. */
+    val titleSmallSemiBold: TextStyle,
+    /** [overline] spaced 0.04em instead of 0.08em: a tag, set in capitals by the caller. */
+    val overlineSpacing04: TextStyle,
+    /** [overline] with no letter spacing: the count in a badge, which is numbers only. */
+    val overlineSpacing00: TextStyle,
 )
 
 private val AppFontFamily: FontFamily = FontFamily.SansSerif
@@ -56,17 +84,38 @@ private fun style(size: Int, lineHeight: Int, weight: FontWeight) = TextStyle(
     fontWeight = weight,
 )
 
+private val Overline = style(size = 11, lineHeight = 16, weight = FontWeight.Bold).copy(letterSpacing = 0.08.em)
+private val TitleSmall = style(size = 17, lineHeight = 24, weight = FontWeight.Bold)
+private val BodyLarge = style(size = 16, lineHeight = 24, weight = FontWeight.Normal)
+private val BodyMedium = style(size = 14, lineHeight = 20, weight = FontWeight.Normal)
+private val LabelLarge = style(size = 15, lineHeight = 20, weight = FontWeight.SemiBold)
+private val LabelMedium = style(size = 13, lineHeight = 18, weight = FontWeight.SemiBold)
+private val LabelSmall = style(size = 12, lineHeight = 16, weight = FontWeight.SemiBold)
+
 internal val DefaultAppTypography = AppTypography(
     titleLarge = style(size = 22, lineHeight = 28, weight = FontWeight.Bold),
     titleMedium = style(size = 18, lineHeight = 24, weight = FontWeight.Bold),
-    titleSmall = style(size = 17, lineHeight = 24, weight = FontWeight.Bold),
-    bodyLarge = style(size = 16, lineHeight = 24, weight = FontWeight.Normal),
-    bodyMedium = style(size = 14, lineHeight = 20, weight = FontWeight.Normal),
-    labelLarge = style(size = 15, lineHeight = 20, weight = FontWeight.SemiBold),
-    labelMedium = style(size = 13, lineHeight = 18, weight = FontWeight.SemiBold),
-    labelSmall = style(size = 12, lineHeight = 16, weight = FontWeight.SemiBold),
+    titleSmall = TitleSmall,
+    bodyLarge = BodyLarge,
+    bodyMedium = BodyMedium,
+    labelLarge = LabelLarge,
+    labelMedium = LabelMedium,
+    labelSmall = LabelSmall,
     caption = style(size = 13, lineHeight = 18, weight = FontWeight.Normal),
-    overline = style(size = 11, lineHeight = 16, weight = FontWeight.Bold).copy(letterSpacing = 0.08.em),
+    overline = Overline,
+    bodyLargeMedium = BodyLarge.copy(fontWeight = FontWeight.Medium),
+    bodyLargeSemiBold = BodyLarge.copy(fontWeight = FontWeight.SemiBold),
+    bodyLargeBold = BodyLarge.copy(fontWeight = FontWeight.Bold),
+    bodyMediumMedium = BodyMedium.copy(fontWeight = FontWeight.Medium),
+    bodyMediumSemiBold = BodyMedium.copy(fontWeight = FontWeight.SemiBold),
+    bodyMediumBold = BodyMedium.copy(fontWeight = FontWeight.Bold),
+    labelLargeRegular = LabelLarge.copy(fontWeight = FontWeight.Normal),
+    labelLargeMedium = LabelLarge.copy(fontWeight = FontWeight.Medium),
+    labelMediumBold = LabelMedium.copy(fontWeight = FontWeight.Bold),
+    labelSmallBold = LabelSmall.copy(fontWeight = FontWeight.Bold),
+    titleSmallSemiBold = TitleSmall.copy(fontWeight = FontWeight.SemiBold),
+    overlineSpacing04 = Overline.copy(letterSpacing = 0.04.em),
+    overlineSpacing00 = Overline.copy(letterSpacing = 0.em),
 )
 
 /**
