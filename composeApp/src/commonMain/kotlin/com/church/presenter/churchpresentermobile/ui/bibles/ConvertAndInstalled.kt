@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
@@ -66,7 +67,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -541,14 +541,12 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
         )
-        IconButton(onClick = onRemove, modifier = Modifier.testTag(BiblesTags.remove(bible.id)).size(36.dp)) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_delete_outlined),
-                contentDescription = stringResource(Res.string.bibles_remove),
-                tint = colors.muted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+            contentDescription = stringResource(Res.string.bibles_remove),
+            onClick = onRemove,
+            modifier = Modifier.testTag(BiblesTags.remove(bible.id)),
+        )
     }
 }
 

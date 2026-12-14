@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
 import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -17,7 +18,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete_outline
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -153,15 +153,11 @@ internal fun BibleSyncSection(
                         )
                     }
                     IconButton(
+                        icon = vectorResource(IconsRes.drawable.ic_delete_outline),
+                        contentDescription = stringResource(Res.string.bible_sync_remove),
                         onClick = { pendingRemoval = bible.id },
                         modifier = Modifier.testTag(LibraryTags.bibleRemove(bible.id)),
-                    ) {
-                        Icon(
-                            imageVector = vectorResource(IconsRes.drawable.ic_delete_outline),
-                            contentDescription = stringResource(Res.string.bible_sync_remove),
-                            tint = colors.muted,
-                        )
-                    }
+                    )
                 }
             }
         }

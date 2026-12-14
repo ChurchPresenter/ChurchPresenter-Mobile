@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_library_music_outlined
@@ -15,8 +16,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_stop_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -122,15 +121,11 @@ internal fun MusicControls(vm: MusicViewModel) {
                             .testTag(StandaloneTags.track(track.fileName)),
                     )
                     IconButton(
+                        icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                        contentDescription = stringResource(Res.string.action_remove_named, track.title),
                         onClick = { vm.remove(track) },
                         modifier = Modifier.testTag(StandaloneTags.trackRemove(track.fileName)),
-                    ) {
-                        Icon(
-                            vectorResource(IconsRes.drawable.ic_delete_outlined),
-                            contentDescription = stringResource(Res.string.action_remove_named, track.title),
-                            tint = colors.muted,
-                        )
-                    }
+                    )
                 }
             }
         }

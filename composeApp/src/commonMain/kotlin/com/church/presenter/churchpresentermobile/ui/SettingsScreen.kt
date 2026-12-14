@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
@@ -27,7 +28,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -477,21 +477,20 @@ fun ServerStatusDialog(
                             }
                         },
                         navigationIcon = {
-                            IconButton(onClick = onDismiss, modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE)) {
-                                Icon(
-                                    vectorResource(IconsRes.drawable.ic_close),
-                                    contentDescription = stringResource(Res.string.cd_close),
-                                )
-                            }
+                            IconButton(
+                                icon = vectorResource(IconsRes.drawable.ic_close),
+                                contentDescription = stringResource(Res.string.cd_close),
+                                onClick = onDismiss,
+                                modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE),
+                            )
                         },
                         actions = {
                             IconButton(
+                                icon = vectorResource(IconsRes.drawable.ic_refresh),
+                                contentDescription = stringResource(Res.string.settings_status_recheck),
                                 onClick = { statusViewModel.recheck() },
                                 modifier = Modifier.testTag(UiTags.STATUS_DIALOG_RECHECK),
-                            ) {
-                                Icon(vectorResource(IconsRes.drawable.ic_refresh),
-                                    contentDescription = stringResource(Res.string.settings_status_recheck))
-                            }
+                            )
                         },
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor             = MaterialTheme.colorScheme.primaryContainer,
