@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_send
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -116,9 +116,9 @@ fun ContactScreen(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             typeLabels.forEach { (value, label) ->
                 FilterChip(
+                    label = stringResource(label),
                     selected = type == value,
-                    onClick = { vm.setType(value) },
-                    label = { Text(stringResource(label)) },
+                    onSelectedChange = { vm.setType(value) },
                     modifier = Modifier.testTag(UiTags.contactType(value.key)),
                 )
             }

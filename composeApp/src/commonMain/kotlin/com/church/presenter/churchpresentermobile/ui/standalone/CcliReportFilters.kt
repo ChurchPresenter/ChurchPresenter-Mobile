@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
@@ -124,10 +125,10 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             QUICK_PRESETS.forEachIndexed { index, preset ->
-                PresetChip(
+                FilterChip(
                     label = presetLabel(preset, wide),
                     selected = filters.preset == preset,
-                    onClick = { vm.setPreset(preset) },
+                    onSelectedChange = { vm.setPreset(preset) },
                     modifier = Modifier.testTag(ReportTags.preset(index)),
                 )
             }
@@ -187,24 +188,6 @@ private fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (pre
         stringResource(if (wide) Res.string.report_range_last_12_months else Res.string.report_range_12m)
     ReportPreset.ALL_TIME -> stringResource(if (wide) Res.string.report_range_all_time else Res.string.report_range_all)
     ReportPreset.YEAR -> stringResource(Res.string.report_range_year)
-}
-
-@Composable
-private fun PresetChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(9.dp)
-    Text(
-        text = label,
-        color = if (selected) colors.onAccent else colors.secondary,
-        fontSize = 12.sp,
-        fontWeight = FontWeight.SemiBold,
-        modifier = modifier
-            .semantics { this.selected = selected }
-            .clip(shape)
-            .background(if (selected) colors.accent else colors.inputBg)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-    )
 }
 
 /** "Year ▾" — a menu of the years with plays in them. Highlighted while one is the range. */
