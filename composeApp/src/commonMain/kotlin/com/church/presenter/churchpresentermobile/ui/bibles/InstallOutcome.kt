@@ -6,6 +6,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_error_outline_outlined
@@ -172,18 +176,17 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
 @Composable
 internal fun ReadyButtons(onDone: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        BiblesButton(
-            stringResource(Res.string.bibles_done),
-            onDone,
-            Modifier.weight(1f),
-            ButtonKind.QUIET,
-            tag = BiblesTags.INSTALL_DONE,
+        StandardButton(
+            text = stringResource(Res.string.bibles_done),
+            onClick = onDone,
+            modifier = Modifier.weight(1f).testTag(BiblesTags.INSTALL_DONE),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
-        BiblesButton(
-            stringResource(Res.string.bibles_open_in_bible),
-            onOpen,
-            Modifier.weight(PRIMARY_WEIGHT),
-            tag = BiblesTags.INSTALL_OPEN,
+        StandardButton(
+            text = stringResource(Res.string.bibles_open_in_bible),
+            onClick = onOpen,
+            modifier = Modifier.weight(PRIMARY_WEIGHT).testTag(BiblesTags.INSTALL_OPEN),
         )
     }
 }

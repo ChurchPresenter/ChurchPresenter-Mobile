@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,15 +20,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.import_cancel
 import com.church.presenter.churchpresentermobile.strings.import_conflict_count
@@ -94,6 +94,20 @@ fun ShareSheet(
     ) {
         ShareSheetContent(viewModel = viewModel, onMessage = onMessage)
     }
+}
+
+
+/** Opens a file picker to bring songs in: one file, or several at once. */
+@Composable
+private fun ImportButton(text: String, tag: String, onClick: () -> Unit) {
+    StandardButton(
+        text = text,
+        onClick = onClick,
+        modifier = Modifier.testTag(tag),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        fullWidth = true,
+    )
 }
 
 /**
@@ -174,13 +188,12 @@ internal fun ShareSheetContent(
 
                 ShareUiState.Idle -> {
                     TextDocumentExporter(onError = onMessage) { share ->
-                        ActionButton(
-                            label = stringResource(Res.string.share_export),
-                            isPrimary = true,
+                        StandardButton(
+                            text = stringResource(Res.string.share_export),
+                            onClick = { share(viewModel::writeExport, viewModel.exportFileName()) },
                             modifier = Modifier.testTag(LibraryTags.SHARE_EXPORT),
-                        ) {
-                            share(viewModel::writeExport, viewModel.exportFileName())
-                        }
+                            fullWidth = true,
+                        )
                     }
                     TextDocumentPicker(
                         onPicked = { file ->
@@ -188,12 +201,7 @@ internal fun ShareSheetContent(
                         },
                         onError = onMessage,
                     ) { launch ->
-                        ActionButton(
-                            label = stringResource(Res.string.share_import),
-                            isPrimary = false,
-                            onClick = launch,
-                            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT),
-                        )
+                        ImportButton(stringResource(Res.string.share_import), LibraryTags.SHARE_IMPORT, launch)
                     }
                     MultiDocumentPicker(
                         onPicked = { files ->
@@ -203,11 +211,10 @@ internal fun ShareSheetContent(
                         },
                         onError = onMessage,
                     ) { launch ->
-                        ActionButton(
-                            label = stringResource(Res.string.share_import_many),
-                            isPrimary = false,
-                            onClick = launch,
-                            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT_MANY),
+                        ImportButton(
+                            stringResource(Res.string.share_import_many),
+                            LibraryTags.SHARE_IMPORT_MANY,
+                            launch,
                         )
                     }
                 }
@@ -237,11 +244,13 @@ private fun PreviewCard(
     ) {
         if (preview.isEmpty) {
             Text(stringResource(Res.string.import_nothing), color = colors.muted, fontSize = 13.sp)
-            ActionButton(
-                stringResource(Res.string.import_cancel),
-                isPrimary = false,
+            StandardButton(
+                text = stringResource(Res.string.import_cancel),
                 onClick = onCancel,
                 modifier = Modifier.testTag(LibraryTags.SHARE_PREVIEW_CANCEL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                fullWidth = true,
             )
             return@Column
         }
@@ -265,32 +274,37 @@ private fun PreviewCard(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Box(Modifier.weight(1f)) {
-                    ActionButton(
-                        stringResource(Res.string.import_keep_mine),
-                        isPrimary = false,
+                    StandardButton(
+                        text = stringResource(Res.string.import_keep_mine),
+                        onClick = {
+                            onResolve(ConflictResolution.KEEP_MINE)
+                        },
                         modifier = Modifier.testTag(LibraryTags.shareResolve("keepMine")),
-                    ) {
-                        onResolve(ConflictResolution.KEEP_MINE)
-                    }
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                        fullWidth = true,
+                    )
                 }
                 Box(Modifier.weight(1f)) {
-                    ActionButton(
-                        stringResource(Res.string.import_replace),
-                        isPrimary = true,
+                    StandardButton(
+                        text = stringResource(Res.string.import_replace),
+                        onClick = {
+                            onResolve(ConflictResolution.REPLACE)
+                        },
                         modifier = Modifier.testTag(LibraryTags.shareResolve("replace")),
-                    ) {
-                        onResolve(ConflictResolution.REPLACE)
-                    }
+                        fullWidth = true,
+                    )
                 }
             }
         } else {
-            ActionButton(
-                stringResource(Res.string.import_confirm),
-                isPrimary = true,
+            StandardButton(
+                text = stringResource(Res.string.import_confirm),
+                onClick = {
+                    onResolve(ConflictResolution.KEEP_MINE)
+                },
                 modifier = Modifier.testTag(LibraryTags.shareResolve("confirm")),
-            ) {
-                onResolve(ConflictResolution.KEEP_MINE)
-            }
+                fullWidth = true,
+            )
         }
     }
 }
@@ -313,32 +327,6 @@ private fun ResultText(
             .background(colors.surface)
             .padding(AppTheme.spacing.spacing16),
     )
-}
-
-@Composable
-private fun ActionButton(
-    label: String,
-    isPrimary: Boolean,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(AppTheme.shapes.radius12)
-            .background(if (isPrimary) colors.accent else colors.surfaceStrong)
-            .clickable(onClick = onClick)
-            .padding(vertical = 13.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label,
-            color = if (isPrimary) colors.onAccent else colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
 }
 
 /**

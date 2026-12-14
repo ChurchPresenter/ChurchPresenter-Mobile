@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -32,8 +30,6 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal val CardShape = RoundedCornerShape(14.dp)
 internal val ChipShape = RoundedCornerShape(20.dp)
-internal val ButtonShape = RoundedCornerShape(13.dp)
-internal val ButtonHeight: Dp = 48.dp
 internal val PagePadding: Dp = 16.dp
 
 /** A small caps label over a group, optionally with a count on the right. */
@@ -109,72 +105,9 @@ internal fun CalendarCard(
     )
 }
 
-/** The accent-filled bar that is a screen's one primary action. */
-@Composable
-internal fun CalendarPrimaryButton(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    enabled: Boolean = true,
-) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .height(ButtonHeight)
-            .clip(ButtonShape)
-            .background(if (enabled) colors.accent else colors.dim)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = colors.onAccent, modifier = Modifier.size(18.dp))
-        Text(label, color = colors.onAccent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-    }
-}
-
-/** A bordered surface button for the secondary action beside a primary one. */
-private const val DISABLED_ALPHA = 0.45f
 
 /** A tile's corner is a third of its side, which keeps the squircle looking the same at any size. */
 private const val CORNER_OF_SIZE = 3
-
-@Composable
-internal fun CalendarSecondaryButton(
-    label: String?,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    contentDescription: String? = null,
-    enabled: Boolean = true,
-) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .height(ButtonHeight)
-            .clip(ButtonShape)
-            .background(colors.surface)
-            .border(1.dp, colors.border, ButtonShape)
-            .clickable(enabled = enabled, onClick = onClick)
-            .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .padding(horizontal = if (label == null) 15.dp else 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) {
-            Icon(
-                icon,
-                contentDescription = contentDescription,
-                tint = colors.text,
-                modifier = Modifier.size(18.dp),
-            )
-        }
-        if (label != null) {
-            Text(label, color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-        }
-    }
-}
 
 /** A row's kind, as a tinted square icon. */
 @Composable

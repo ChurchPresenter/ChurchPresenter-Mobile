@@ -5,6 +5,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_copyright
@@ -51,7 +54,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,6 +64,24 @@ import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSourc
 import com.church.presenter.churchpresentermobile.bibleimport.BookNames
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+
+
+/** The copyright mark in a tinted tile, over the licence's title. */
+@Composable
+private fun LicenceIcon() {
+    val colors = LocalAppColors.current
+    Box(
+        Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.chosenFill),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            vectorResource(IconsRes.drawable.ic_copyright),
+            contentDescription = null,
+            tint = colors.accent,
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}
 
 /**
  * The copyright confirmation, before anything is downloaded or installed — the desktop's
@@ -98,19 +118,7 @@ internal fun LicenceDialog(
         onDismissRequest = onDismiss,
         containerColor = colors.sheetBackground,
         modifier = Modifier.testTag(BiblesTags.LICENCE),
-        icon = {
-            Box(
-                Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.chosenFill),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    vectorResource(IconsRes.drawable.ic_copyright),
-                    contentDescription = null,
-                    tint = colors.accent,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-        },
+        icon = { LicenceIcon() },
         title = {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -160,25 +168,28 @@ internal fun LicenceDialog(
             }
         },
         confirmButton = {
-            BiblesButton(
-                stringResource(
+            StandardButton(
+                text = stringResource(
                     if (source == null) {
                         Res.string.bibles_licence_accept_file
                     } else {
                         Res.string.bible_catalog_license_accept
                     },
                 ),
-                onConfirm,
+                onClick = onConfirm,
+                modifier = Modifier.testTag(BiblesTags.LICENCE_ACCEPT),
                 icon = vectorResource(IconsRes.drawable.ic_download),
-                height = 44.dp,
                 enabled = readToEnd,
-                tag = BiblesTags.LICENCE_ACCEPT,
             )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(BiblesTags.LICENCE_CANCEL)) {
-                Text(stringResource(Res.string.action_cancel), color = colors.muted)
-            }
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(BiblesTags.LICENCE_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

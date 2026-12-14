@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -204,11 +205,11 @@ internal fun AddToServiceContent(
             item { Spacer(Modifier.height(4.dp)) }
         }
         Spacer(Modifier.height(10.dp))
-        CalendarPrimaryButton(
-            label = addLabel(tab, pending),
+        StandardButton(
+            text = addLabel(tab, pending),
             onClick = { add(pending) },
-            enabled = pending != null,
             modifier = Modifier.fillMaxWidth().testTag(PickerTags.PICKER_ADD),
+            enabled = pending != null,
         )
         Spacer(Modifier.height(12.dp))
         Spacer(Modifier.navigationBarsPadding())

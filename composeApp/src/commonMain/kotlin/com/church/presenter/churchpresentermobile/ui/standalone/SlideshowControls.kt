@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
@@ -26,7 +29,6 @@ import com.church.presenter.churchpresentermobile.strings.slideshow_start
 import com.church.presenter.churchpresentermobile.strings.slideshow_stop
 import com.church.presenter.churchpresentermobile.present.SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.present.SlideshowState
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
@@ -69,32 +71,44 @@ internal fun SlideshowControls(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {
-                SlideshowState.STOPPED -> if (canStart) OutlineActionButton(
-                    stringResource(Res.string.slideshow_start),
-                    vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
-                    onStart,
-                    main,
+                SlideshowState.STOPPED -> if (canStart) StandardButton(
+                    text = stringResource(Res.string.slideshow_start),
+                    onClick = onStart,
+                    modifier = main,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    fullWidth = true,
                 )
                 SlideshowState.PLAYING ->
-                    OutlineActionButton(
-                        stringResource(Res.string.slideshow_pause),
-                        vectorResource(IconsRes.drawable.ic_pause_outlined),
-                        onPause,
-                        main,
+                    StandardButton(
+                        text = stringResource(Res.string.slideshow_pause),
+                        onClick = onPause,
+                        modifier = main,
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                        icon = vectorResource(IconsRes.drawable.ic_pause_outlined),
+                        fullWidth = true,
                     )
-                SlideshowState.PAUSED -> OutlineActionButton(
-                    stringResource(Res.string.slideshow_resume),
-                    vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
-                    onResume,
-                    main,
+                SlideshowState.PAUSED -> StandardButton(
+                    text = stringResource(Res.string.slideshow_resume),
+                    onClick = onResume,
+                    modifier = main,
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                    fullWidth = true,
                 )
             }
             if (state != SlideshowState.STOPPED) {
-                OutlineActionButton(
-                    stringResource(Res.string.slideshow_stop),
-                    vectorResource(IconsRes.drawable.ic_stop_outlined),
-                    onStop,
-                    Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_STOP),
+                StandardButton(
+                    text = stringResource(Res.string.slideshow_stop),
+                    onClick = onStop,
+                    modifier = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_STOP),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_stop_outlined),
+                    fullWidth = true,
                 )
             }
         }

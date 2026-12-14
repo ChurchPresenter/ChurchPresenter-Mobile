@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -26,10 +29,8 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -235,21 +236,13 @@ fun SongEditorScreen(
             }
 
             item {
-                TextButton(
+                StandardButton(
+                    text = stringResource(Res.string.editor_add_section),
                     onClick = { viewModel.addSection() },
                     modifier = Modifier.testTag(LibraryTags.ADD_VERSE),
-                ) {
-                    Icon(
-                        vectorResource(IconsRes.drawable.ic_add),
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Text(
-                        text = stringResource(Res.string.editor_add_section),
-                        modifier = Modifier.padding(start = 6.dp),
-                        fontSize = 13.sp,
-                    )
-                }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    icon = vectorResource(IconsRes.drawable.ic_add),
+                )
             }
             item { Box(Modifier.size(AppTheme.spacing.spacing16)) }
         }
@@ -453,14 +446,22 @@ internal fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
         title = { Text(stringResource(Res.string.editor_discard_title)) },
         text = { ScrollingDialogBody { Text(stringResource(Res.string.editor_discard_body)) } },
         confirmButton = {
-            TextButton(onClick = onDiscard, modifier = Modifier.testTag(LibraryTags.DISCARD)) {
-                Text(stringResource(Res.string.editor_discard_confirm))
-            }
+            StandardButton(
+                text = stringResource(Res.string.editor_discard_confirm),
+                onClick = onDiscard,
+                modifier = Modifier.testTag(LibraryTags.DISCARD),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onKeepEditing, modifier = Modifier.testTag(LibraryTags.KEEP_EDITING)) {
-                Text(stringResource(Res.string.editor_keep_editing))
-            }
+            StandardButton(
+                text = stringResource(Res.string.editor_keep_editing),
+                onClick = onKeepEditing,
+                modifier = Modifier.testTag(LibraryTags.KEEP_EDITING),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

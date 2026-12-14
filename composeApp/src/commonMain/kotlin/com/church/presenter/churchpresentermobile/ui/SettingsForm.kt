@@ -20,6 +20,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -397,8 +400,8 @@ private fun DeveloperTools() {
                         )
                     }
                 }
-                PlainButton(
-                    label = stringResource(Res.string.settings_test_error_send),
+                StandardButton(
+                    text = stringResource(Res.string.settings_test_error_send),
                     onClick = {
                         CrashReporting.recordException(
                             RuntimeException("Test error — ChurchPresenter Mobile v$appVersion"),
@@ -406,6 +409,8 @@ private fun DeveloperTools() {
                         testErrorSent = true
                     },
                     modifier = Modifier.testTag(UiTags.SETTINGS_TEST_ERROR),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
                 )
             }
         }
@@ -456,11 +461,13 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        PlainButton(
-            label = stringResource(Res.string.contact_us_title),
+        StandardButton(
+            text = stringResource(Res.string.contact_us_title),
             onClick = onContact,
-            leading = vectorResource(IconsRes.drawable.ic_mail_outline),
             modifier = Modifier.testTag(UiTags.SETTINGS_CONTACT),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_mail_outline),
         )
         Text(stringResource(Res.string.settings_about_copyright), color = colors.muted, fontSize = 13.sp)
     }

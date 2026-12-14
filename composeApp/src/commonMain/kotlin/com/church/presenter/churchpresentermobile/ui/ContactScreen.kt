@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_send
@@ -145,18 +148,24 @@ fun ContactScreen(
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlineActionButton(
-                label = if (status is SendStatus.Sending) stringResource(Res.string.contact_sending)
+            StandardButton(
+                text = if (status is SendStatus.Sending) stringResource(Res.string.contact_sending)
                         else stringResource(Res.string.contact_send),
-                icon = vectorResource(IconsRes.drawable.ic_send),
                 onClick = { vm.send(errorText, networkText, rateLimitedText) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_SEND),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_send),
+                fullWidth = true,
             )
-            OutlineActionButton(
-                label = stringResource(Res.string.contact_open_browser),
-                icon = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
+            StandardButton(
+                text = stringResource(Res.string.contact_open_browser),
                 onClick = { openUrl(ContactReporter.WEB_CONTACT_URL) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_OPEN_BROWSER),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
+                fullWidth = true,
             )
         }
 

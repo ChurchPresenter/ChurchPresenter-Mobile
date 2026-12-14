@@ -14,7 +14,6 @@ import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.IconTileButton
 import com.church.presenter.churchpresentermobile.ui.UploadProgressOverlay
 import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
-import com.church.presenter.churchpresentermobile.ui.library.SheetButton
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorField
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorSwatch
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -51,23 +50,6 @@ class SmallPartsScreenshotTest {
                 onClick = {},
             )
         }
-    }
-
-    @Test
-    fun sheetButton() = screenshot("sheet-button__default") {
-        Padded { SheetButton(label = "Sync now", onClick = {}) }
-    }
-
-    @Test
-    fun sheetButtonDestructive() = screenshot("sheet-button__destructive") {
-        Padded { SheetButton(label = "Delete everything", isDestructive = true, onClick = {}) }
-    }
-
-    @Test
-    fun sheetButtonDisabled() = screenshot("sheet-button__disabled") {
-        // Disabled is a real state with its own tint, and one a behavioural test
-        // can only read off the semantics tree — never see.
-        Padded { SheetButton(label = "Sync now", enabled = false, onClick = {}) }
     }
 
     @Test

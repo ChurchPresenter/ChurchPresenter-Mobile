@@ -20,8 +20,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
-import com.church.presenter.churchpresentermobile.ui.TintButton
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -463,15 +464,14 @@ private fun LookSaver(lookName: String?, onSave: (String) -> Unit, onReset: () -
         modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing08),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        TintButton(
-            label = stringResource(Res.string.standalone_look_reset),
-            tint = colors.danger,
+        StandardButton(
+            text = stringResource(Res.string.standalone_look_reset),
             onClick = onReset,
             modifier = Modifier.weight(1f).testTag(LookTags.RESET),
+            intent = ButtonIntent.Critical,
         )
-        TintButton(
-            label = stringResource(Res.string.standalone_theme_save_action),
-            tint = colors.accent,
+        StandardButton(
+            text = stringResource(Res.string.standalone_theme_save_action),
             onClick = { onSave(themeName.trim()) },
             modifier = Modifier.weight(1f).testTag(LookTags.THEME_SAVE_CONFIRM),
         )

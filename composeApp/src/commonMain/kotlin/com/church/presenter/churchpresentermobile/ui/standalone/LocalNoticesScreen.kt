@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
@@ -45,7 +48,6 @@ import com.church.presenter.churchpresentermobile.strings.quick_text_save
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.library.EditorField
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
@@ -152,25 +154,34 @@ private fun QuickText(
             modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlineActionButton(
-                label = stringResource(Res.string.quick_text_present),
-                icon = vectorResource(IconsRes.drawable.ic_wifi),
+            StandardButton(
+                text = stringResource(Res.string.quick_text_present),
                 onClick = { onPresent(text) },
                 modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_PRESENT).weight(1f),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_wifi),
+                fullWidth = true,
             )
-            OutlineActionButton(
-                label = stringResource(Res.string.quick_text_save),
-                icon = vectorResource(IconsRes.drawable.ic_campaign),
+            StandardButton(
+                text = stringResource(Res.string.quick_text_save),
                 onClick = { onSave(text) },
                 modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_SAVE).weight(1f),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_campaign),
+                fullWidth = true,
             )
         }
         if (isLive) {
-            OutlineActionButton(
-                label = stringResource(Res.string.action_clear_display),
-                icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+            StandardButton(
+                text = stringResource(Res.string.action_clear_display),
                 onClick = onClear,
                 modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT_CLEAR).fillMaxWidth(),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                fullWidth = true,
             )
         }
     }
@@ -228,18 +239,24 @@ private fun NoticeRow(
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlineActionButton(
-                label = stringResource(Res.string.action_go_live),
-                icon = vectorResource(IconsRes.drawable.ic_wifi),
+            StandardButton(
+                text = stringResource(Res.string.action_go_live),
                 onClick = onProject,
                 modifier = projectModifier.weight(1f),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_wifi),
+                fullWidth = true,
             )
             if (isLive) {
-                OutlineActionButton(
-                    label = stringResource(Res.string.action_clear_display),
-                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                StandardButton(
+                    text = stringResource(Res.string.action_clear_display),
                     onClick = onClear,
                     modifier = clearModifier.weight(1f),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                    fullWidth = true,
                 )
             }
         }

@@ -280,19 +280,19 @@ private fun RunBottomBar(onAdd: () -> Unit, onCopy: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = PagePadding, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        CalendarSecondaryButton(
-            label = null,
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.calendar_add_item),
             onClick = onAdd,
             modifier = Modifier.testTag(CalendarTags.RUN_ADD),
+            style = IconButtonStyle.Tile,
         )
-        CalendarSecondaryButton(
-            label = null,
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_content_copy_outlined),
             contentDescription = stringResource(Res.string.calendar_copy_service),
             onClick = onCopy,
             modifier = Modifier.testTag(CalendarTags.RUN_COPY),
+            style = IconButtonStyle.Tile,
         )
     }
 }

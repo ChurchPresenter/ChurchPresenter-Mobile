@@ -19,6 +19,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.sync_action_all
@@ -309,12 +312,11 @@ internal fun SongSyncSection(
             isFinished = isFinished,
             canStart = viewModel.canSync,
         )
-        SheetButton(
-            modifier = Modifier.testTag(LibraryTags.SYNC_BUTTON),
+        StandardButton(
             // The button names the scope, because it is the last thing read
             // before a copy starts and the only place the choice cannot be
             // scrolled past.
-            label = when (button.action) {
+            text = when (button.action) {
                 SyncButton.Action.CANCEL -> stringResource(Res.string.sync_cancel)
                 SyncButton.Action.CLOSE -> stringResource(Res.string.sync_done_close)
                 SyncButton.Action.START -> when {
@@ -323,8 +325,6 @@ internal fun SongSyncSection(
                     else -> stringResource(Res.string.sync_action_selected, selectedBooks.size)
                 }
             },
-            isDestructive = button.isDestructive,
-            enabled = button.isEnabled,
             onClick = {
                 when (button.action) {
                     SyncButton.Action.CANCEL -> viewModel.cancel()
@@ -332,6 +332,11 @@ internal fun SongSyncSection(
                     SyncButton.Action.START -> viewModel.sync()
                 }
             },
+            modifier = Modifier.testTag(LibraryTags.SYNC_BUTTON),
+            hierarchy = if (button.isDestructive) ButtonHierarchy.Secondary else ButtonHierarchy.Primary,
+            intent = if (button.isDestructive) ButtonIntent.Critical else ButtonIntent.Default,
+            enabled = button.isEnabled,
+            fullWidth = true,
         )
     }
 }

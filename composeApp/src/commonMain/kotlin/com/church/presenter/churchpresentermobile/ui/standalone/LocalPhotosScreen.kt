@@ -17,6 +17,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
@@ -50,7 +53,6 @@ import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.IconTileButton
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.PhotoPickerLauncher
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -95,19 +97,25 @@ fun LocalPhotosScreen(
             PhotoPickerLauncher(
                 onPhotoPicked = vm::addPicked,
             ) { launch ->
-                OutlineActionButton(
-                    label = stringResource(Res.string.pictures_pick_from_device),
-                    icon = vectorResource(IconsRes.drawable.ic_image_outlined),
+                StandardButton(
+                    text = stringResource(Res.string.pictures_pick_from_device),
                     onClick = launch,
                     modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_PICK),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_image_outlined),
+                    fullWidth = true,
                 )
             }
             if (projectingId != null) {
-                OutlineActionButton(
-                    label = stringResource(Res.string.action_clear_display),
-                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                StandardButton(
+                    text = stringResource(Res.string.action_clear_display),
                     onClick = { vm.clearDisplay() },
                     modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_CLEAR),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                    fullWidth = true,
                 )
             }
         }

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
@@ -395,16 +396,15 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
             Modifier.padding(top = 22.dp),
         )
         if (row.status == RowStatus.Available) {
-            BiblesButton(
-                label = if (bible.sizeBytes > 0) {
+            StandardButton(
+                text = if (bible.sizeBytes > 0) {
                     "${stringResource(Res.string.bibles_row_get)} · ${sizeLabel(bible.sizeBytes)}"
                 } else {
                     stringResource(Res.string.bibles_row_get)
                 },
                 onClick = onGet,
+                modifier = Modifier.padding(top = 22.dp).fillMaxWidth().testTag(BiblesTags.rowAction("detail")),
                 icon = vectorResource(IconsRes.drawable.ic_download),
-                tag = BiblesTags.rowAction("detail"),
-                modifier = Modifier.padding(top = 22.dp).fillMaxWidth(),
             )
         }
     }

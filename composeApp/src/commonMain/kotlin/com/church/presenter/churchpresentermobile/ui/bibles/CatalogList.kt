@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_download
@@ -210,12 +213,12 @@ private fun CatalogFailed(snapshot: CatalogSnapshot, onRetry: () -> Unit, modifi
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 8.dp, bottom = 20.dp),
         )
-        BiblesButton(
-            stringResource(Res.string.bibles_try_again),
-            onRetry,
-            kind = ButtonKind.QUIET,
-            tag = BiblesTags.CATALOG_RETRY,
-            height = 46.dp,
+        StandardButton(
+            text = stringResource(Res.string.bibles_try_again),
+            onClick = onRetry,
+            modifier = Modifier.testTag(BiblesTags.CATALOG_RETRY),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
     }
 }

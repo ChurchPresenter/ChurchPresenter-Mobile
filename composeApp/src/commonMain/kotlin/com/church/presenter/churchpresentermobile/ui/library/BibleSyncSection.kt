@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
 import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -20,7 +23,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -190,11 +192,13 @@ internal fun BibleSyncSection(
                 }
                 // Honest label: a multi-megabyte body already on the wire cannot be stopped
                 // without also losing the report of what was copied.
-                SheetButton(
-                    label = stringResource(Res.string.bible_sync_stop),
-                    isDestructive = true,
-                    modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_STOP),
+                StandardButton(
+                    text = stringResource(Res.string.bible_sync_stop),
                     onClick = { viewModel.cancel() },
+                    modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_STOP),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Critical,
+                    fullWidth = true,
                 )
             }
 
@@ -213,10 +217,11 @@ internal fun BibleSyncSection(
                         Modifier.testTag(LibraryTags.BIBLE_SYNC_LOAD_ERROR),
                     )
                 }
-                SheetButton(
-                    label = stringResource(Res.string.bible_sync_find),
-                    modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_FIND),
+                StandardButton(
+                    text = stringResource(Res.string.bible_sync_find),
                     onClick = { viewModel.loadChoices() },
+                    modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_FIND),
+                    fullWidth = true,
                 )
             }
 
@@ -253,11 +258,12 @@ internal fun BibleSyncSection(
                         }
                     }
                 }
-                SheetButton(
-                    label = stringResource(Res.string.bible_sync_download, selection.size.toString()),
-                    enabled = selection.isNotEmpty(),
-                    modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_DOWNLOAD),
+                StandardButton(
+                    text = stringResource(Res.string.bible_sync_download, selection.size.toString()),
                     onClick = { viewModel.sync() },
+                    modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_DOWNLOAD),
+                    enabled = selection.isNotEmpty(),
+                    fullWidth = true,
                 )
             }
         }
@@ -296,20 +302,22 @@ internal fun BibleSyncSection(
             title = { Text(stringResource(Res.string.bible_sync_remove_confirm_title)) },
             text = { ScrollingDialogBody { Text(stringResource(Res.string.bible_sync_remove_confirm_body)) } },
             confirmButton = {
-                TextButton(
+                StandardButton(
+                    text = stringResource(Res.string.bible_sync_remove),
                     onClick = { viewModel.remove(id); pendingRemoval = null },
                     modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_REMOVE_CONFIRM),
-                ) {
-                    Text(stringResource(Res.string.bible_sync_remove))
-                }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Critical,
+                )
             },
             dismissButton = {
-                TextButton(
+                StandardButton(
+                    text = stringResource(Res.string.qa_admin_cancel),
                     onClick = { pendingRemoval = null },
                     modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_REMOVE_DISMISS),
-                ) {
-                    Text(stringResource(Res.string.qa_admin_cancel))
-                }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
             },
         )
     }

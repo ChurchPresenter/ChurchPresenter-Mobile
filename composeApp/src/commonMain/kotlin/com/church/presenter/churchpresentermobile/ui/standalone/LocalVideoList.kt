@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
@@ -30,7 +33,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -414,14 +416,22 @@ private fun DeleteVideoDialog(video: LocalVideo, onConfirm: () -> Unit, onDismis
         title = { Text(stringResource(Res.string.local_media_delete_title)) },
         text = { Text(stringResource(Res.string.local_media_delete_body, video.title)) },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag(VideoTags.DELETE_CONFIRM)) {
-                Text(stringResource(Res.string.library_delete), color = LocalAppColors.current.danger)
-            }
+            StandardButton(
+                text = stringResource(Res.string.library_delete),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(VideoTags.DELETE_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(VideoTags.DELETE_CANCEL)) {
-                Text(stringResource(Res.string.action_cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(VideoTags.DELETE_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

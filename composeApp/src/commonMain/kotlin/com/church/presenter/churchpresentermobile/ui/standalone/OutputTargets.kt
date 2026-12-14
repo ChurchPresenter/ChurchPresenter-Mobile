@@ -7,13 +7,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.icons.ic_cast_connected
 import com.church.presenter.churchpresentermobile.icons.ic_error_outline
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -159,20 +160,12 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
             lineHeight = 17.sp,
         )
         if (canOpenMirroringSettings) {
-            TextButton(onClick = { openMirroringSettings() }) {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_cast),
-                    contentDescription = null,
-                    tint = colors.accent,
-                    modifier = Modifier.size(18.dp),
-                )
-                Text(
-                    text = stringResource(Res.string.outputs_open_cast_settings),
-                    color = colors.accent,
-                    fontSize = 13.sp,
-                    modifier = Modifier.padding(start = AppTheme.spacing.spacing08),
-                )
-            }
+            StandardButton(
+                text = stringResource(Res.string.outputs_open_cast_settings),
+                onClick = { openMirroringSettings() },
+                hierarchy = ButtonHierarchy.Tertiary,
+                icon = vectorResource(IconsRes.drawable.ic_cast),
+            )
         }
     }
 }

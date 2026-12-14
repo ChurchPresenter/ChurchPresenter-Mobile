@@ -6,6 +6,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
@@ -25,7 +28,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -550,14 +552,21 @@ internal fun ModeSwitchDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag(UiTags.MODE_SWITCH_CONFIRM)) {
-                Text(stringResource(Res.string.mode_switch_confirm_action))
-            }
+            StandardButton(
+                text = stringResource(Res.string.mode_switch_confirm_action),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(UiTags.MODE_SWITCH_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(UiTags.MODE_SWITCH_CANCEL)) {
-                Text(stringResource(Res.string.mode_switch_cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.mode_switch_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(UiTags.MODE_SWITCH_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

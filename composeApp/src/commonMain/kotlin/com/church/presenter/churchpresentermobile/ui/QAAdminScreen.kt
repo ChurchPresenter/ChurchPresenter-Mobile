@@ -21,18 +21,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -129,12 +129,11 @@ fun QAAdminScreen(
                         color = colors.danger,
                         modifier = Modifier.testTag(UiTags.QA_ERROR),
                     )
-                    Button(
+                    StandardButton(
+                        text = stringResource(Res.string.qa_admin_error_retry),
                         onClick = { viewModel.loadQuestions() },
                         modifier = Modifier.testTag(UiTags.QA_RETRY),
-                    ) {
-                        Text(stringResource(Res.string.qa_admin_error_retry))
-                    }
+                    )
                 }
             }
             is QAUiState.Admin -> QAAdminContent(
@@ -467,19 +466,21 @@ internal fun AddQuestionDialog(
             }
         },
         confirmButton = {
-            Button(
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_save),
                 onClick = { if (text.isNotBlank()) onConfirm(text.trim(), name.trim()) },
-                enabled = text.isNotBlank(),
                 modifier = Modifier.testTag(UiTags.QA_ADD_CONFIRM),
-            ) {
-                Text(stringResource(Res.string.qa_admin_save))
-            }
+                enabled = text.isNotBlank(),
+            )
         },
         dismissButton = {
-            OutlinedButton(
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_cancel),
                 onClick = onDismiss,
                 modifier = Modifier.testTag(UiTags.QA_ADD_CANCEL),
-            ) { Text(stringResource(Res.string.qa_admin_cancel)) }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }

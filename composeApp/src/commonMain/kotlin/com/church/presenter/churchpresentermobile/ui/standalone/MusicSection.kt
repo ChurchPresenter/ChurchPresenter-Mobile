@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_library_music_outlined
@@ -43,7 +46,6 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.createAudioOutput
 import com.church.presenter.churchpresentermobile.present.createMusicFiles
 import com.church.presenter.churchpresentermobile.present.musicSupported
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.generateUUID
 import com.church.presenter.churchpresentermobile.viewmodel.MusicState
@@ -75,31 +77,40 @@ internal fun MusicControls(vm: MusicViewModel) {
         Text(stringResource(Res.string.music_title), color = colors.muted, fontSize = 12.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             AudioPicker(onPicked = vm::addFiles) { launch ->
-                OutlineActionButton(
-                    stringResource(Res.string.music_add),
-                    vectorResource(IconsRes.drawable.ic_library_music_outlined),
-                    launch,
-                    Modifier.weight(1f).testTag(StandaloneTags.MUSIC_ADD),
+                StandardButton(
+                    text = stringResource(Res.string.music_add),
+                    onClick = launch,
+                    modifier = Modifier.weight(1f).testTag(StandaloneTags.MUSIC_ADD),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_library_music_outlined),
+                    fullWidth = true,
                 )
             }
             if (tracks.isNotEmpty()) {
                 val playing = state == MusicState.PLAYING
-                OutlineActionButton(
-                    stringResource(if (playing) Res.string.music_pause else Res.string.music_play),
-                    vectorResource(
+                StandardButton(
+                    text = stringResource(if (playing) Res.string.music_pause else Res.string.music_play),
+                    onClick = vm::togglePause,
+                    modifier = Modifier.weight(1f).testTag(StandaloneTags.MUSIC_PLAY),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(
                         if (playing) IconsRes.drawable.ic_pause_outlined
                         else IconsRes.drawable.ic_play_arrow_outlined,
                     ),
-                    vm::togglePause,
-                    Modifier.weight(1f).testTag(StandaloneTags.MUSIC_PLAY),
+                    fullWidth = true,
                 )
             }
             if (state != MusicState.STOPPED) {
-                OutlineActionButton(
-                    stringResource(Res.string.music_stop),
-                    vectorResource(IconsRes.drawable.ic_stop_outlined),
-                    vm::stop,
-                    Modifier.weight(1f).testTag(StandaloneTags.MUSIC_STOP),
+                StandardButton(
+                    text = stringResource(Res.string.music_stop),
+                    onClick = vm::stop,
+                    modifier = Modifier.weight(1f).testTag(StandaloneTags.MUSIC_STOP),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_stop_outlined),
+                    fullWidth = true,
                 )
             }
         }

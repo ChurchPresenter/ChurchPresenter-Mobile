@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
@@ -27,7 +30,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -76,7 +78,6 @@ import com.church.presenter.churchpresentermobile.strings.report_tab_songs
 import com.church.presenter.churchpresentermobile.strings.report_to
 import com.church.presenter.churchpresentermobile.model.ReportDates
 import com.church.presenter.churchpresentermobile.model.ReportPreset
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -296,15 +297,22 @@ private fun ReportDatePicker(initial: LocalDate, onPick: (LocalDate) -> Unit, on
     DatePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(
+            StandardButton(
+                text = stringResource(Res.string.report_pick_ok),
                 onClick = {
                     val picked = state.selectedDateMillis
                     if (picked == null) onDismiss() else onPick(ReportDates.dayOf(picked, TimeZone.UTC))
                 },
-            ) { Text(stringResource(Res.string.report_pick_ok)) }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.editor_cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.editor_cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     ) {
         DatePicker(state = state)
@@ -376,19 +384,33 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
     Column(modifier = Modifier.fillMaxWidth().background(colors.surface)) {
         HorizontalDivider(color = colors.borderSubtle)
         val buttons: @Composable (Modifier) -> Unit = { each ->
-            OutlineActionButton(
-                label = stringResource(Res.string.report_export_csv),
-                icon = vectorResource(IconsRes.drawable.ic_description_outlined),
+            StandardButton(
+                text = stringResource(Res.string.report_export_csv),
                 onClick = onExportCsv,
                 modifier = each.testTag(ReportTags.EXPORT_CSV),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_description_outlined),
+                fullWidth = true,
             )
-            OutlineActionButton(
-                label = stringResource(Res.string.report_export_xls),
-                icon = vectorResource(IconsRes.drawable.ic_table_chart_outlined),
+            StandardButton(
+                text = stringResource(Res.string.report_export_xls),
                 onClick = onExportXls,
                 modifier = each.testTag(ReportTags.EXPORT_XLS),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_table_chart_outlined),
+                fullWidth = true,
             )
-            ClearButton(onClear, each.testTag(ReportTags.CLEAR))
+            StandardButton(
+                text = stringResource(Res.string.report_clear),
+                onClick = onClear,
+                modifier = each.testTag(ReportTags.CLEAR),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Critical,
+                icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                fullWidth = true,
+            )
         }
         if (wide) {
             Row(
@@ -404,37 +426,6 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
     }
 }
 
-/** Red-tinted, because it deletes history. */
-@Composable
-private fun ClearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(13.dp)
-    Row(
-        modifier = modifier
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.danger, shape)
-            .clickable(onClick = onClick)
-            .padding(vertical = 13.dp, horizontal = 14.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_delete_outlined),
-            contentDescription = null,
-            tint = colors.danger,
-            modifier = Modifier.size(18.dp),
-        )
-        Text(
-            text = stringResource(Res.string.report_clear),
-            color = colors.danger,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(start = 9.dp),
-        )
-    }
-}
-
 /** Asks before the play history is deleted. There is no undo behind this. */
 @Composable
 internal fun ClearStatisticsDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
@@ -443,14 +434,22 @@ internal fun ClearStatisticsDialog(onConfirm: () -> Unit, onDismiss: () -> Unit)
         title = { Text(stringResource(Res.string.report_clear_title)) },
         text = { ScrollingDialogBody { Text(stringResource(Res.string.report_clear_body)) } },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag(ReportTags.CLEAR_CONFIRM)) {
-                Text(stringResource(Res.string.report_clear_confirm))
-            }
+            StandardButton(
+                text = stringResource(Res.string.report_clear_confirm),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(ReportTags.CLEAR_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(ReportTags.CLEAR_CANCEL)) {
-                Text(stringResource(Res.string.editor_cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.editor_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(ReportTags.CLEAR_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

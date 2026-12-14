@@ -24,6 +24,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_cancel
@@ -129,13 +132,15 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
     }
     Spacer(Modifier.height(18.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        CalendarSecondaryButton(
-            stringResource(Res.string.calendar_cancel),
+        StandardButton(
+            text = stringResource(Res.string.calendar_cancel),
             onClick = onDismiss,
             modifier = Modifier.weight(1f).testTag(SheetTags.COPY_CANCEL),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
-        CalendarPrimaryButton(
-            label = stringResource(Res.string.calendar_create_n, dates.size),
+        StandardButton(
+            text = stringResource(Res.string.calendar_create_n, dates.size),
             onClick = { onCopy(CopyChoice(rule, count, includeRows, includeCues)) },
             modifier = Modifier.weight(CONFIRM_WIDTH).testTag(SheetTags.COPY_CONFIRM),
         )
