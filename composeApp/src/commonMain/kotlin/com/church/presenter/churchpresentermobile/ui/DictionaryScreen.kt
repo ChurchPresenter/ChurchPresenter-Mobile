@@ -19,6 +19,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
 import com.church.presenter.churchpresentermobile.icons.ic_close
@@ -309,20 +312,13 @@ private fun ReferenceFilterRow(
             )
         }
         if (selectedBook != null) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .testTag(UiTags.DICT_REF_CLEAR)
-                    .clickable { onClear() }
-                    .padding(8.dp),
-            ) {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.dictionary_ref_clear),
-                    tint = colors.muted,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.dictionary_ref_clear),
+                onClick = onClear,
+                modifier = Modifier.testTag(UiTags.DICT_REF_CLEAR),
+                size = IconButtonSize.ExtraSmall,
+            )
         }
     }
 }
@@ -571,17 +567,17 @@ internal fun EntryDetail(
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_playlist_add),
                 contentDescription = stringResource(Res.string.label_add_to_schedule),
-                tint = if (scheduleAdded) colors.accent else colors.amber,
                 onClick = onAddToSchedule,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_ADD_TO_SCHEDULE),
+                style = if (scheduleAdded) IconButtonStyle.Accent else IconButtonStyle.Tile,
             )
             Spacer(Modifier.size(8.dp))
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
                 contentDescription = stringResource(Res.string.action_go_live),
-                tint = colors.accent,
                 onClick = onProject,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_PROJECT),
+                style = IconButtonStyle.Accent,
             )
         }
 

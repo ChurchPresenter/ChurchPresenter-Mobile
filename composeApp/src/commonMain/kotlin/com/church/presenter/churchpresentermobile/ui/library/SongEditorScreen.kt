@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
@@ -36,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -344,7 +346,7 @@ private fun SectionCard(
                 icon = vectorResource(IconsRes.drawable.ic_delete),
                 description = stringResource(Res.string.editor_remove_section),
                 onClick = onRemove,
-                tint = colors.danger,
+                style = IconButtonStyle.Critical,
                 modifier = Modifier.testTag(LibraryTags.verseRemove(index)),
             )
         }
@@ -356,20 +358,10 @@ private fun IconAction(
     icon: ImageVector,
     description: String,
     onClick: () -> Unit,
-    tint: Color? = null,
+    style: IconButtonStyle = IconButtonStyle.Plain,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalAppColors.current
-    Icon(
-        imageVector = icon,
-        contentDescription = description,
-        tint = tint ?: colors.muted,
-        modifier = modifier
-            .clip(AppTheme.shapes.radius12)
-            .clickable(onClick = onClick)
-            .padding(6.dp)
-            .size(16.dp),
-    )
+    IconButton(icon, description, onClick, modifier, style = style, size = IconButtonSize.ExtraSmall)
 }
 
 @Composable

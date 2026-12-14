@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_menu
 import org.jetbrains.compose.resources.vectorResource
@@ -38,6 +39,7 @@ import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.cd_schedule
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -87,15 +89,11 @@ fun NavRail(
                 .padding(horizontal = 14.dp, vertical = 22.dp),
         ) {
             if (onMenu != null) {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_menu),
+                IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_menu),
                     contentDescription = stringResource(Res.string.cd_schedule),
-                    tint = colors.text,
-                    modifier = Modifier
-                        .padding(start = 10.dp, bottom = 22.dp)
-                        .size(22.dp)
-                        .testTag(UiTags.HEADER_MENU)
-                        .clickable(onClick = onMenu),
+                    onClick = onMenu,
+                    modifier = Modifier.padding(bottom = AppTheme.spacing.spacing12).testTag(UiTags.HEADER_MENU),
                 )
             }
             BrandMark(modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 22.dp))

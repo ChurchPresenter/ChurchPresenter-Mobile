@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
@@ -363,16 +365,12 @@ private fun VideoRow(
                 )
             }
         }
-        Icon(
-            vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
             contentDescription = stringResource(Res.string.local_media_cd_delete),
-            tint = colors.muted,
-            modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .testTag(VideoTags.delete(video.id))
-                .clickable(onClick = onDelete)
-                .padding(8.dp),
+            onClick = onDelete,
+            modifier = Modifier.testTag(VideoTags.delete(video.id)),
+            size = IconButtonSize.ExtraSmall,
         )
     }
 }

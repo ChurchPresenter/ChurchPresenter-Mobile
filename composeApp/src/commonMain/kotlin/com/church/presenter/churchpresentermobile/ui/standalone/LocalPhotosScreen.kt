@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
@@ -51,6 +52,7 @@ import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.IconTileButton
 import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.PhotoPickerLauncher
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalPhotosViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -224,9 +226,9 @@ private fun PhotoTile(
         IconTileButton(
             icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
             contentDescription = stringResource(Res.string.cd_delete),
-            tint = colors.muted,
             onClick = onRemove,
-            modifier = removeModifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp),
+            modifier = removeModifier.align(Alignment.TopEnd).padding(AppTheme.spacing.spacing04),
+            size = IconButtonSize.ExtraSmall,
         )
 
         if (isProjecting) {

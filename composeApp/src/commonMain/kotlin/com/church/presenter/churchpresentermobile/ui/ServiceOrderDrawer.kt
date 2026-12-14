@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_close
@@ -132,9 +133,9 @@ fun ServiceOrderDrawerContent(
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
-                tint = colors.muted,
                 onClick = onClose,
-                modifier = Modifier.size(32.dp).testTag(UiTags.DRAWER_CLOSE),
+                modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+                size = IconButtonSize.ExtraSmall,
             )
         }
 
@@ -244,26 +245,26 @@ private fun ServiceOrderRow(
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
                 contentDescription = stringResource(Res.string.service_order_move_up),
-                tint = colors.muted,
                 onClick = onMoveUp,
-                modifier = Modifier.size(28.dp).testTag(UiTags.orderMoveUp(index)),
+                modifier = Modifier.testTag(UiTags.orderMoveUp(index)),
+                size = IconButtonSize.ExtraSmall,
             )
         }
         if (!isLast) {
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
                 contentDescription = stringResource(Res.string.service_order_move_down),
-                tint = colors.muted,
                 onClick = onMoveDown,
-                modifier = Modifier.size(28.dp).testTag(UiTags.orderMoveDown(index)),
+                modifier = Modifier.testTag(UiTags.orderMoveDown(index)),
+                size = IconButtonSize.ExtraSmall,
             )
         }
         IconTileButton(
             icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
             contentDescription = stringResource(Res.string.cd_delete),
-            tint = colors.muted,
             onClick = onRemove,
-            modifier = Modifier.size(28.dp).testTag(UiTags.orderRemove(index)),
+            modifier = Modifier.testTag(UiTags.orderRemove(index)),
+            size = IconButtonSize.ExtraSmall,
         )
     }
 }

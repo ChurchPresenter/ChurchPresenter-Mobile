@@ -50,7 +50,6 @@ class SmallPartsScreenshotTest {
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_cast),
                 contentDescription = "Cast",
-                tint = LocalAppColors.current.accent,
                 onClick = {},
             )
         }

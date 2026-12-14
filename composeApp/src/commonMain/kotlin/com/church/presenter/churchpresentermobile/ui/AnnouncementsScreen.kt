@@ -21,6 +21,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
@@ -697,17 +699,13 @@ private fun SavedRow(
             modifier = Modifier.weight(1f),
             maxLines = 1,
         )
-        Box(
-            modifier = deleteModifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onDelete),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.cd_delete),
-                tint = colors.muted,
-                modifier = Modifier.size(16.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.cd_delete),
+            onClick = onDelete,
+            modifier = deleteModifier,
+            size = IconButtonSize.ExtraSmall,
+        )
     }
 }
 

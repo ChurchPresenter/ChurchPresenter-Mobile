@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_close
@@ -146,9 +147,9 @@ fun ScheduleDrawerContent(
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
-                tint = colors.muted,
                 onClick = onClose,
-                modifier = Modifier.size(32.dp).testTag(UiTags.DRAWER_CLOSE)
+                modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+                size = IconButtonSize.ExtraSmall,
             )
         }
 

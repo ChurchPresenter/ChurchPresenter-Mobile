@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_drag_indicator
@@ -26,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -172,19 +174,19 @@ private fun InlineRowActions(actions: RowActions) {
             vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
             stringResource(Res.string.calendar_move_up),
             actions.onMoveUp,
-            colors.muted,
+            IconButtonStyle.Plain,
         )
         SmallIconButton(
             vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
             stringResource(Res.string.calendar_move_down),
             actions.onMoveDown,
-            colors.muted,
+            IconButtonStyle.Plain,
         )
         SmallIconButton(
             vectorResource(IconsRes.drawable.ic_close_outlined),
             stringResource(Res.string.calendar_remove_row),
             actions.onRemove,
-            colors.danger,
+            IconButtonStyle.Critical,
         )
     }
 }
@@ -194,23 +196,17 @@ private fun SmallIconButton(
     icon: ImageVector,
     description: String,
     onClick: (() -> Unit)?,
-    tint: Color,
+    style: IconButtonStyle,
 ) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = Modifier
-            .size(28.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(enabled = onClick != null) { onClick?.invoke() },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            icon,
-            contentDescription = description,
-            tint = if (onClick == null) colors.dim else tint,
-            modifier = Modifier.size(16.dp),
-        )
-    }
+    // No action (the first row cannot move up): shown, but disabled.
+    IconButton(
+        icon,
+        description,
+        onClick = { onClick?.invoke() },
+        style = style,
+        size = IconButtonSize.ExtraSmall,
+        enabled = onClick != null,
+    )
 }
 
 @Composable

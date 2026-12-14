@@ -20,6 +20,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
@@ -429,21 +431,13 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
                 )
             }
         } else {
-            Box(
-                modifier = Modifier
-                    .size(28.dp)
-                    .testTag(UiTags.bookmarkDelete(bookmark.id))
-                    .clip(RoundedCornerShape(8.dp))
-                    .clickable(onClick = onDelete),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    vectorResource(IconsRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.cd_delete),
-                    tint = colors.muted,
-                    modifier = Modifier.size(16.dp),
-                )
-            }
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.cd_delete),
+                onClick = onDelete,
+                modifier = Modifier.testTag(UiTags.bookmarkDelete(bookmark.id)),
+                size = IconButtonSize.ExtraSmall,
+            )
         }
     }
 }

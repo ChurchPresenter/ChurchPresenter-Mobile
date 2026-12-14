@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
@@ -134,14 +137,14 @@ internal fun QuestionCard(
                 IconSquareButton(
                     vectorResource(IconsRes.drawable.ic_edit_outlined),
                     stringResource(Res.string.cd_edit),
-                    colors.muted,
+                    IconButtonStyle.Tile,
                     onClick = onStartEdit,
                     modifier = Modifier.testTag(UiTags.qaEdit(question.id)),
                 )
                 IconSquareButton(
                     vectorResource(IconsRes.drawable.ic_delete_outlined),
                     stringResource(Res.string.cd_delete),
-                    colors.muted,
+                    IconButtonStyle.Tile,
                     onClick = onDelete,
                     modifier = Modifier.testTag(UiTags.qaDelete(question.id)),
                 )
@@ -178,7 +181,9 @@ private fun StatusActions(
         )
         question.status == QuestionStatus.APPROVED -> {
             IconSquareButton(
-                vectorResource(IconsRes.drawable.ic_close), stringResource(Res.string.cd_deny), colors.danger,
+                vectorResource(IconsRes.drawable.ic_close),
+                stringResource(Res.string.cd_deny),
+                IconButtonStyle.Critical,
                 onClick = onDeny,
                 modifier = Modifier.testTag(UiTags.qaDeny(question.id)),
             )
@@ -189,7 +194,9 @@ private fun StatusActions(
         }
         question.status == QuestionStatus.PENDING -> {
             IconSquareButton(
-                vectorResource(IconsRes.drawable.ic_close), stringResource(Res.string.cd_deny), colors.danger,
+                vectorResource(IconsRes.drawable.ic_close),
+                stringResource(Res.string.cd_deny),
+                IconButtonStyle.Critical,
                 onClick = onDeny,
                 modifier = Modifier.testTag(UiTags.qaDeny(question.id)),
             )
@@ -312,19 +319,9 @@ private fun ActionPill(
 private fun IconSquareButton(
     icon: ImageVector,
     desc: String,
-    tint: Color,
+    style: IconButtonStyle,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = modifier
-            .size(30.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.inputBg)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(icon, contentDescription = desc, tint = tint, modifier = Modifier.size(16.dp))
-    }
+    IconButton(icon, desc, onClick, modifier, style = style, size = IconButtonSize.ExtraSmall)
 }
