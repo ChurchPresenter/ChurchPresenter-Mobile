@@ -23,11 +23,11 @@ enum class IconButtonStyle {
     /** A card with a hairline behind the icon: header settings, cast tile. */
     Tile,
 
-    /** Just the icon, in primary: back. */
+    /** Just the icon, in primary: back, and the selection bar's actions. */
     Accent,
 
-    /** A filled ink tile: a toggle that is on, such as blank on the live bar. */
-    Ink,
+    /** Just the icon, in danger: delete on the selection bar, last. */
+    Critical,
 }
 
 /**

@@ -100,7 +100,9 @@ internal data class ControlLook(
 /**
  * The frame every clickable control is drawn in: the state from [interactionSource], its
  * colors, the edge, the focus ring for keyboard focus, and the shadow for floating ones.
- * [content] is drawn in the state's content color.
+ * [content] is drawn in the state's content color. A button has no selected state. With
+ * [clickable] false it draws the look with no click action of its own, for a control whose
+ * target is larger than its look (a chip's 48dp touch area) or a part inside it.
  */
 @Composable
 internal fun ControlFrame(
@@ -111,6 +113,7 @@ internal fun ControlFrame(
     enabled: Boolean,
     loading: Boolean = false,
     role: Role = Role.Button,
+    clickable: Boolean = true,
     content: @Composable (Color) -> Unit,
 ) {
     val hovered by interactionSource.collectIsHoveredAsState()
@@ -140,12 +143,18 @@ internal fun ControlFrame(
             .then(if (elevation > 0.dp) Modifier.shadow(elevation, shape) else Modifier)
             .background(container, shape)
             .then(edge?.let { Modifier.border(1.dp, it, shape) } ?: Modifier)
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                enabled = enabled && !loading,
-                role = role,
-                onClick = onClick,
+            .then(
+                if (clickable) {
+                    Modifier.clickable(
+                        interactionSource = interactionSource,
+                        indication = null,
+                        enabled = enabled && !loading,
+                        role = role,
+                        onClick = onClick,
+                    )
+                } else {
+                    Modifier
+                },
             ),
         contentAlignment = Alignment.Center,
     ) {

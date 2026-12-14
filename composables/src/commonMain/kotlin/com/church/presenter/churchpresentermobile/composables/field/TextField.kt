@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.VisualTransformation
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFieldDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.InlineMessage
@@ -82,6 +83,36 @@ fun TextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
+    FieldLayout(
+        value, onValueChange, modifier, label, placeholder,
+        leading = leadingIcon?.let { icon -> { FieldLeadingIcon(icon) } },
+        trailing, helper, error, warning, readOnly, enabled, multiline,
+        keyboardOptions, visualTransformation, interactionSource,
+    )
+}
+
+/** [TextField]'s body, with the field's leading slot open to any picture and a value font. */
+@Suppress("LongParameterList")
+@Composable
+internal fun FieldLayout(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier,
+    label: String?,
+    placeholder: String?,
+    leading: (@Composable () -> Unit)?,
+    trailing: (@Composable () -> Unit)?,
+    helper: String?,
+    error: String?,
+    warning: String?,
+    readOnly: Boolean,
+    enabled: Boolean,
+    multiline: Boolean,
+    keyboardOptions: KeyboardOptions,
+    visualTransformation: VisualTransformation,
+    interactionSource: MutableInteractionSource,
+    valueFont: FontFamily? = null,
+) {
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val problem = when {
@@ -98,7 +129,7 @@ fun TextField(
             state = state,
             colors = colors,
             multiline = multiline,
-            leadingIcon = leadingIcon,
+            leading = leading,
             trailing = trailing,
             interactionSource = interactionSource,
         ) {
@@ -108,7 +139,9 @@ fun TextField(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = enabled,
                 readOnly = readOnly,
-                textStyle = typography.bodyLarge.copy(color = colors.value),
+                textStyle = typography.bodyLarge.copy(color = colors.value).let { style ->
+                    valueFont?.let { style.copy(fontFamily = it) } ?: style
+                },
                 keyboardOptions = keyboardOptions,
                 singleLine = !multiline,
                 maxLines = if (multiline) MobileFieldDefaults.MULTILINE_MAX_LINES else 1,
@@ -129,20 +162,33 @@ fun TextField(
                 },
             )
         }
-        when {
-            error != null -> InlineMessage(error, MessageIntent.Error)
-            warning != null -> InlineMessage(warning, MessageIntent.Warning)
-            helper != null -> BasicText(helper, style = typography.caption.copy(color = colors.message))
-        }
+        FieldMessage(colors, helper, error, warning)
     }
 }
 
+/** The line under a field: an error, else a warning, else the helper. */
 @Composable
-private fun FieldBox(
+internal fun FieldMessage(colors: FieldColors, helper: String?, error: String?, warning: String?) {
+    when {
+        error != null -> InlineMessage(error, MessageIntent.Error)
+        warning != null -> InlineMessage(warning, MessageIntent.Warning)
+        helper != null -> BasicText(helper, style = AppTheme.typography.caption.copy(color = colors.message))
+    }
+}
+
+/** A 20dp leading icon in text-muted. */
+@Composable
+internal fun FieldLeadingIcon(icon: ImageVector) {
+    TintedIcon(rememberVectorPainter(icon), AppTheme.colors.muted, Modifier.size(MobileFieldDefaults.IconSize))
+}
+
+/** The field's box: fill, border, padding, and the leading and trailing slots around [text]. */
+@Composable
+internal fun FieldBox(
     state: FieldState,
     colors: FieldColors,
     multiline: Boolean,
-    leadingIcon: ImageVector?,
+    leading: (@Composable () -> Unit)?,
     trailing: (@Composable () -> Unit)?,
     interactionSource: MutableInteractionSource,
     text: @Composable () -> Unit,
@@ -167,9 +213,7 @@ private fun FieldBox(
         horizontalArrangement = Arrangement.spacedBy(MobileFieldDefaults.IconGap),
         verticalAlignment = if (multiline) Alignment.Top else Alignment.CenterVertically,
     ) {
-        leadingIcon?.let {
-            TintedIcon(rememberVectorPainter(it), AppTheme.colors.muted, Modifier.size(MobileFieldDefaults.IconSize))
-        }
+        leading?.invoke()
         Box(Modifier.weight(1f)) { text() }
         trailing?.invoke()
     }

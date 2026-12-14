@@ -42,6 +42,7 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
             implementation(libs.compose.material3)
+            implementation(libs.kotlinx.datetime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -54,6 +55,12 @@ kotlin {
             implementation(compose.desktop.currentOs)
         }
     }
+}
+
+// The module draws :icons' glyphs and carries no resources of its own, so it needs no
+// generated Res class (which would otherwise be compiled, and counted, for nothing).
+compose.resources {
+    generateResClass = never
 }
 
 android {

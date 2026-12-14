@@ -34,3 +34,6 @@ internal fun AppColors.fieldColors(state: FieldState): FieldColors {
         )
     }
 }
+
+/** What sits at the end of a search field. */
+internal enum class SearchTrailing { Spinner, Clear, Filter }

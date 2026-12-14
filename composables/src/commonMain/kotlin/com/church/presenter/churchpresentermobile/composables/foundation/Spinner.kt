@@ -27,9 +27,17 @@ import com.church.presenter.churchpresentermobile.composables.defaults.SpinnerDe
  * A 270° arc turning once every 0.8s, in the [color] of the content it replaces.
  *
  * @param description read by a screen reader, such as "Saving…".
+ * @param stroke the arc's width.
+ * @param track the full circle behind the arc; transparent on a fill.
  */
 @Composable
-internal fun Spinner(color: Color, diameter: Dp, description: String?) {
+internal fun Spinner(
+    color: Color,
+    diameter: Dp,
+    description: String?,
+    stroke: Dp = SpinnerDefaults.Stroke,
+    track: Color = Color.Transparent,
+) {
     val turn by rememberInfiniteTransition().animateFloat(
         initialValue = 0f,
         targetValue = SpinnerDefaults.FULL_TURN,
@@ -45,7 +53,11 @@ internal fun Spinner(color: Color, diameter: Dp, description: String?) {
             .then(description?.let { text -> Modifier.semantics { contentDescription = text } } ?: Modifier)
             .rotate(turn),
     ) {
-        val width = SpinnerDefaults.Stroke.toPx()
+        val width = stroke.toPx()
+        if (track.alpha > 0f) {
+            drawArc(track, 0f, SpinnerDefaults.FULL_TURN, false, Offset(width / 2, width / 2),
+                Size(size.width - width, size.height - width), style = Stroke(width))
+        }
         drawArc(
             color = color,
             startAngle = 0f,

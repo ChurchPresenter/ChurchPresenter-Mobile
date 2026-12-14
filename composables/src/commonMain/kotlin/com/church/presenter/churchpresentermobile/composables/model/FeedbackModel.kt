@@ -29,3 +29,15 @@ enum class LiveState {
 
 /** The button at a screen header's start. */
 enum class HeaderNavigation { None, Back, Menu }
+
+/** Which navigation the Adaptive scaffold board's window width class gets. */
+enum class NavigationSuiteType {
+    /** Under 600dp, phones: the bottom tab bar. */
+    NavigationBar,
+
+    /** 600–839dp, small tablets and phones in landscape: the 80dp icon rail. */
+    CompactNavigationRail,
+
+    /** 840dp and up, tablets: the 240dp rail with labels. */
+    NavigationRail,
+}

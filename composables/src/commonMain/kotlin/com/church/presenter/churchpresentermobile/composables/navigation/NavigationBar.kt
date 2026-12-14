@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.BadgeDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.NavigationBarDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlState
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
 import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
 import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
@@ -71,12 +69,15 @@ fun NavigationBar(
             .selectableGroup(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        items.forEach { item -> Tab(item, item.key == selectedKey) { onSelect(item.key) } }
+        items.forEach { item ->
+            NavigationBarItem(item, item.key == selectedKey, Modifier.weight(1f).fillMaxHeight()) { onSelect(item.key) }
+        }
     }
 }
 
+/** One tab-bar destination: the icon in its pill over the label. Also the compact rail's item. */
 @Composable
-private fun RowScope.Tab(item: NavigationItem, selected: Boolean, onClick: () -> Unit) {
+internal fun NavigationBarItem(item: NavigationItem, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val pressed by source.collectIsPressedAsState()
@@ -85,23 +86,14 @@ private fun RowScope.Tab(item: NavigationItem, selected: Boolean, onClick: () ->
     val colors = AppTheme.colors.navigationColors(selected, state, AppTheme.colors.muted)
     val fill by animateColorAsState(colors.fill, tween(TRANSITION_MILLIS, easing = EaseOut))
     Column(
-        modifier = Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .selectable(selected, source, null, item.enabled, Role.Tab, onClick),
+        modifier = modifier.selectable(selected, source, null, item.enabled, Role.Tab, onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(NavigationBarDefaults.LabelGap, Alignment.CenterVertically),
     ) {
         Box(
             modifier = Modifier
                 .size(NavigationBarDefaults.PillWidth, NavigationBarDefaults.PillHeight)
-                .then(
-                    if (state == ControlState.Focused) {
-                        Modifier.focusRing(AppTheme.colors.focusRing, null)
-                    } else {
-                        Modifier
-                    },
-                )
+                .focusRing(state, AppTheme.colors.focusRing, null)
                 .background(fill, AppTheme.shapes.full),
             contentAlignment = Alignment.Center,
         ) {

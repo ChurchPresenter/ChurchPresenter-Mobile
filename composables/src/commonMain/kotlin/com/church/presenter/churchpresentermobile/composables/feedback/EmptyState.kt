@@ -28,7 +28,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  * @param title what is missing: "No songs yet".
  * @param modifier applied to the area, which centers its content.
  * @param body how to fill it.
- * @param action the main way out: a secondary [StandardButton][com.church.presenter.churchpresentermobile.composables.button.StandardButton]
+ * @param action the main way out: a secondary
+ *   [StandardButton][com.church.presenter.churchpresentermobile.composables.button.StandardButton]
  *   with an icon, full width.
  * @param secondaryAction a tertiary button under it.
  */

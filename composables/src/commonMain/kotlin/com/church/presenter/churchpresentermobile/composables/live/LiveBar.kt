@@ -23,7 +23,6 @@ import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.defaults.LiveDefaults
 import com.church.presenter.churchpresentermobile.composables.model.LiveBarLabels
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.model.LiveState
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_hide_source
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
@@ -34,8 +33,10 @@ import org.jetbrains.compose.resources.vectorResource
 /**
  * The slide on screen, with its controls, from the Live status board. Sits above the tab bar.
  *
+ * Whether the screen is blank shows in the [LiveChip], not here: buttons have no on state on
+ * mobile, so the blank button is a plain tile either way.
+ *
  * @param title the item on screen: a song's or passage's name.
- * @param state live or blank; blank fills the blank button.
  * @param labels what a screen reader says for each button.
  * @param onPrevious called by the previous button.
  * @param onNext called by the next button.
@@ -51,7 +52,6 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 fun LiveBar(
     title: String,
-    state: LiveState,
     labels: LiveBarLabels,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
@@ -108,7 +108,7 @@ fun LiveBar(
             icon = vectorResource(IconsRes.drawable.ic_hide_source),
             contentDescription = labels.blank,
             onClick = onToggleBlank,
-            style = if (state == LiveState.Blank) IconButtonStyle.Ink else IconButtonStyle.Tile,
+            style = IconButtonStyle.Tile,
         )
     }
 }

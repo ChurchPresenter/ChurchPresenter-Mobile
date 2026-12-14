@@ -31,7 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.NavigationRailDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlState
 import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
 import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
 import com.church.presenter.churchpresentermobile.composables.foundation.TintedIcon
@@ -70,13 +69,14 @@ fun NavigationRail(
     ) {
         header?.invoke()
         Column(Modifier.selectableGroup()) {
-            items.forEach { item -> RailRow(item, item.key == selectedKey) { onSelect(item.key) } }
+            items.forEach { item -> NavigationRailRow(item, item.key == selectedKey) { onSelect(item.key) } }
         }
     }
 }
 
+/** One 48dp destination row: the rail's, and the drawer's. */
 @Composable
-private fun RailRow(item: NavigationItem, selected: Boolean, onClick: () -> Unit) {
+internal fun NavigationRailRow(item: NavigationItem, selected: Boolean, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val pressed by source.collectIsPressedAsState()
@@ -90,13 +90,7 @@ private fun RailRow(item: NavigationItem, selected: Boolean, onClick: () -> Unit
             .fillMaxWidth()
             .height(NavigationRailDefaults.RowHeight)
             .background(fill, shape)
-            .then(
-                if (state == ControlState.Focused) {
-                    Modifier.focusRing(AppTheme.colors.focusRing, NavigationRailDefaults.RowRadius, inside = true)
-                } else {
-                    Modifier
-                },
-            )
+            .focusRing(state, AppTheme.colors.focusRing, NavigationRailDefaults.RowRadius, inside = true)
             .selectable(selected, source, null, item.enabled, Role.Tab, onClick)
             .padding(horizontal = NavigationRailDefaults.RowPadding),
         horizontalArrangement = Arrangement.spacedBy(NavigationRailDefaults.IconGap),

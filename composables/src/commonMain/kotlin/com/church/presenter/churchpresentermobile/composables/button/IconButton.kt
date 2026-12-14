@@ -20,8 +20,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 internal fun AppColors.iconButtonRest(style: IconButtonStyle): ControlColors = when (style) {
     IconButtonStyle.Plain -> ControlColors(Color.Transparent, secondary, null, layer = text)
     IconButtonStyle.Accent -> ControlColors(Color.Transparent, accent, null)
+    IconButtonStyle.Critical -> ControlColors(Color.Transparent, danger, null)
     IconButtonStyle.Tile -> ControlColors(surface, secondary, border, layer = text)
-    IconButtonStyle.Ink -> ControlColors(text, background, null)
 }
 
 /**
@@ -53,7 +53,7 @@ fun IconButton(
         look = ControlLook(
             rest = AppTheme.colors.iconButtonRest(style),
             radius = MobileIconButtonDefaults.Radius,
-            seeThrough = style == IconButtonStyle.Plain || style == IconButtonStyle.Accent,
+            seeThrough = style != IconButtonStyle.Tile,
         ),
         enabled = enabled,
     ) { content ->

@@ -112,13 +112,7 @@ private fun RowScope.Segment(option: SegmentedOption, selected: Boolean, enabled
             .then(if (selected) Modifier.shadow(AppTheme.elevation.level1, shape) else Modifier)
             .background(fill, shape)
             .then(if (selected && !colors.isDark) Modifier.border(1.dp, colors.border, shape) else Modifier)
-            .then(
-                if (state == ControlState.Focused) {
-                    Modifier.focusRing(colors.focusRing, MobileSegmentedDefaults.SegmentRadius, inside = true)
-                } else {
-                    Modifier
-                },
-            )
+            .focusRing(state, colors.focusRing, MobileSegmentedDefaults.SegmentRadius, inside = true)
             .selectable(selected, source, null, enabled, Role.RadioButton, onClick),
         contentAlignment = Alignment.Center,
     ) {

@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -67,22 +68,27 @@ fun AlertDialog(
 internal fun DialogCard(
     onDismissRequest: () -> Unit,
     modifier: Modifier,
+    maxWidth: Dp = AlertDialogDefaults.MaxWidth,
     content: @Composable () -> Unit,
 ) {
     Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        DialogSurface(modifier, content)
+        DialogSurface(modifier, maxWidth, content)
     }
 }
 
 /** The card itself, without the window: what a screenshot of a dialog captures. */
 @Composable
-internal fun DialogSurface(modifier: Modifier, content: @Composable () -> Unit) {
+internal fun DialogSurface(
+    modifier: Modifier,
+    maxWidth: Dp = AlertDialogDefaults.MaxWidth,
+    content: @Composable () -> Unit,
+) {
     val colors = AppTheme.colors
     val shape = RoundedCornerShape(AlertDialogDefaults.Radius)
     Column(
         modifier = modifier
             .padding(horizontal = AlertDialogDefaults.ScreenMargin)
-            .widthIn(max = AlertDialogDefaults.MaxWidth)
+            .widthIn(max = maxWidth)
             .fillMaxWidth()
             .shadow(AppTheme.elevation.level4, shape)
             .background(colors.surface, shape)

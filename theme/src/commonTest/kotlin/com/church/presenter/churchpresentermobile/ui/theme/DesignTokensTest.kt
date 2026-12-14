@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -56,6 +57,24 @@ class DesignTokensTest {
         "focusRing" to c.focusRing,
         "warning" to c.warning,
         "warningTint" to c.warningTint,
+        "controlOutline" to c.controlOutline,
+        "warningContainer" to c.warningContainer,
+        "dangerContainer" to c.dangerContainer,
+        "onDangerContainer" to c.onDangerContainer,
+        "kindSong" to c.kindSong,
+        "kindSongContainer" to c.kindSongContainer,
+        "kindBible" to c.kindBible,
+        "kindBibleContainer" to c.kindBibleContainer,
+        "kindPresentation" to c.kindPresentation,
+        "kindPresentationContainer" to c.kindPresentationContainer,
+        "kindPictures" to c.kindPictures,
+        "kindPicturesContainer" to c.kindPicturesContainer,
+        "kindMedia" to c.kindMedia,
+        "kindMediaContainer" to c.kindMediaContainer,
+        "kindLowerThird" to c.kindLowerThird,
+        "kindLowerThirdContainer" to c.kindLowerThirdContainer,
+        "kindAnnouncement" to c.kindAnnouncement,
+        "kindAnnouncementContainer" to c.kindAnnouncementContainer,
         "taglineWorship" to c.taglineWorship,
         "taglinePresent" to c.taglinePresent,
         "taglineConnect" to c.taglineConnect,
@@ -68,6 +87,46 @@ class DesignTokensTest {
         "schedulePictureFg" to c.schedulePictureFg,
         "schedulePictureBg" to c.schedulePictureBg,
     )
+
+    /** WCAG relative luminance of an opaque color. */
+    private fun luminance(color: Color): Double {
+        fun channel(v: Float): Double =
+            if (v <= LINEAR_KNEE) v / LINEAR_SCALE else ((v + GAMMA_OFFSET) / GAMMA_SCALE).pow(GAMMA)
+        return LUMA_R * channel(color.red) + LUMA_G * channel(color.green) + LUMA_B * channel(color.blue)
+    }
+
+    private fun contrast(a: Color, b: Color): Double {
+        val (hi, lo) = listOf(luminance(a), luminance(b)).sortedDescending()
+        return (hi + FLARE) / (lo + FLARE)
+    }
+
+    @Test
+    fun everyKindAndTagTextIsLegibleOnItsTint() {
+        listOf(light, dark).forEach { c ->
+            listOf(
+                c.kindSong to c.kindSongContainer,
+                c.kindBible to c.kindBibleContainer,
+                c.kindPresentation to c.kindPresentationContainer,
+                c.kindPictures to c.kindPicturesContainer,
+                c.kindMedia to c.kindMediaContainer,
+                c.kindLowerThird to c.kindLowerThirdContainer,
+                c.kindAnnouncement to c.kindAnnouncementContainer,
+                c.warning to c.warningContainer,
+                c.onDangerContainer to c.dangerContainer,
+            ).forEach { (text, tint) ->
+                assertTrue(contrast(text, tint) >= TEXT_CONTRAST, "dark=${c.isDark}: $text on $tint")
+            }
+        }
+    }
+
+    @Test
+    fun theControlOutlineSitsBetweenTheHairlineAndTheFieldBorder() {
+        listOf(light, dark).forEach { c ->
+            val page = c.background
+            assertTrue(contrast(c.controlOutline, page) > contrast(c.border, page), "dark=${c.isDark}")
+            assertTrue(contrast(c.controlOutline, page) < contrast(c.borderStrong, page), "dark=${c.isDark}")
+        }
+    }
 
     // ── Which palette you get ────────────────────────────────────────────
 
@@ -321,3 +380,14 @@ class DesignTokensTest {
 
 /** Perceived brightness, for asserting a palette is the one it claims to be. */
 private fun Color.luminance(): Float = 0.299f * red + 0.587f * green + 0.114f * blue
+
+private const val TEXT_CONTRAST = 4.5
+private const val FLARE = 0.05
+private const val LINEAR_KNEE = 0.03928f
+private const val LINEAR_SCALE = 12.92
+private const val GAMMA_OFFSET = 0.055
+private const val GAMMA_SCALE = 1.055
+private const val GAMMA = 2.4
+private const val LUMA_R = 0.2126
+private const val LUMA_G = 0.7152
+private const val LUMA_B = 0.0722
