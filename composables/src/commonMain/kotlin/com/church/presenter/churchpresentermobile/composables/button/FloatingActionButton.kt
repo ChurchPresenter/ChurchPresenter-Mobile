@@ -31,7 +31,6 @@ import com.church.presenter.churchpresentermobile.composables.foundation.Spinner
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.disabledLook
 import com.church.presenter.churchpresentermobile.composables.foundation.floatingRest
-import com.church.presenter.churchpresentermobile.composables.foundation.inactiveLook
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberSpinnerVisible
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -72,8 +71,8 @@ fun FloatingActionButton(
     val elevation = AppTheme.elevation
     val rest = AppTheme.colors.floatingRest(intent)
     val active = enabled && !loading
-    val look = if (enabled) AppTheme.colors.inactiveLook(rest, seeThrough = false, loading = loading) else
-        AppTheme.colors.disabledLook(rest, seeThrough = false)
+    // Loading keeps the button's own colors; only disabled greys it out.
+    val look = if (enabled) rest else AppTheme.colors.disabledLook(rest, seeThrough = false)
     val spinning by rememberSpinnerVisible(loading)
     val shadow = if (enabled) {
         FloatingActionButtonDefaults.elevation(elevation.level2, elevation.level1, elevation.level2, elevation.level3)
