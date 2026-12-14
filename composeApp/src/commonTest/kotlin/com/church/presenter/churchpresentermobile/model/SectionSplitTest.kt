@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.model
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 /**
  * Tests [splitToFit]: a song whose import put a whole file into one section is cut into
@@ -46,7 +47,7 @@ class SectionSplitTest {
         val text = (1..40).joinToString("\n\n") { "line $it of the song" }
         val pieces = splitToFit(text, limit = 50)
 
-        assert(pieces.all { it.isNotEmpty() && it.length <= 50 })
+        assertTrue(pieces.all { it.isNotEmpty() && it.length <= 50 })
         assertEquals(text.replace(Regex("\\s+"), ""), pieces.joinToString("").replace(Regex("\\s+"), ""))
     }
 
