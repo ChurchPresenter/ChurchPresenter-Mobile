@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.network.WsMessageType
 import io.ktor.http.HttpStatusCode
@@ -87,7 +90,7 @@ class PicturesActionsTest {
         showPictures(vm)
 
         awaitThat { exists(UiTags.FAB_CAST) }
-        assertFalse(exists(UiTags.FAB_CAST_BADGE))
+        onNodeWithTag(UiTags.FAB_CAST).assert(!hasText("", substring = true))
     }
 
     // ── Cast ─────────────────────────────────────────────────────────────

@@ -45,7 +45,6 @@ internal object UiTags {
     const val FAB_CAST = "fab:cast"
     const val FAB_ADD_TO_SCHEDULE = "fab:addToSchedule"
     const val FAB_SELECT = "fab:select"
-    const val FAB_CAST_BADGE = "fab:castBadge"
     const val FAB_CLEAR_DISPLAY = "fab:clearDisplay"
     const val FAB_HOLD = "fab:hold"
 
