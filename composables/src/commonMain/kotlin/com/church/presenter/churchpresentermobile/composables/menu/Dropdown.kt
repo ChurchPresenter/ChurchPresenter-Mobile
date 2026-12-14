@@ -16,6 +16,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -62,15 +65,23 @@ fun Dropdown(
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
     var open by remember { mutableStateOf(false) }
+    var fieldWidth by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     val turn by animateFloatAsState(if (open) HALF_TURN else 0f, tween(TRANSITION_MILLIS, easing = EaseOut))
-    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = enabled && it }, modifier = modifier) {
+    ExposedDropdownMenuBox(
+        expanded = open,
+        onExpandedChange = { open = enabled && it },
+    ) {
         PickerField(
             label = label,
             text = entries.labelOf(selectedKey),
             placeholder = placeholder,
             open = open,
             onOpen = null,
-            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled),
+            // The caller's modifier sizes the field; Material's box around it only wraps.
+            modifier = modifier
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled)
+                .onSizeChanged { fieldWidth = with(density) { it.width.toDp() } },
             enabled = enabled,
             interactionSource = interactionSource,
             trailing = {
@@ -84,7 +95,11 @@ fun Dropdown(
         ExposedDropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
-            modifier = Modifier.heightIn(max = MobileMenuDefaults.MaxHeight),
+            // The field's width, but never narrower than the board's menu.
+            modifier = Modifier
+                .widthIn(min = maxOf(fieldWidth, MobileMenuDefaults.MinWidth), max = MobileMenuDefaults.MaxWidth)
+                .heightIn(max = MobileMenuDefaults.MaxHeight),
+            matchAnchorWidth = false,
             shape = AppTheme.shapes.radius12,
             containerColor = AppTheme.colors.surface,
             tonalElevation = 0.dp,

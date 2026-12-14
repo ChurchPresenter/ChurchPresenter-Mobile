@@ -39,7 +39,12 @@ fun Switch(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            modifier = modifier.then(rememberFocusRing(interactionSource, enabled, null)),
+            modifier = modifier.then(rememberFocusRing(
+                interactionSource,
+                enabled,
+                null,
+                height = MobileSwitchDefaults.TrackHeight),
+            ),
             thumbContent = if (checked) {
                 { Icon(vectorResource(IconsRes.drawable.ic_check), null, Modifier.size(MobileSwitchDefaults.Check)) }
             } else {

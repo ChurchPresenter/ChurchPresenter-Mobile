@@ -175,13 +175,15 @@ internal fun FieldDecoration(
     placeholder: String?,
     leading: (@Composable () -> Unit)?,
     trailing: (@Composable () -> Unit)?,
+    modifier: Modifier = Modifier,
     inner: @Composable () -> Unit,
 ) {
     val material = materialFieldColors(colors)
     val shape = RoundedCornerShape(MobileFieldDefaults.Radius)
     val vertical = if (multiline) MobileFieldDefaults.StartPadding else MobileFieldDefaults.VerticalPadding
     val minHeight = if (multiline) MobileFieldDefaults.MultilineMinHeight else MobileFieldDefaults.Height
-    Box(Modifier.heightIn(min = minHeight)) {
+    // Passes the field's width down, so a caller's fillMaxWidth reaches Material's box.
+    Box(modifier.heightIn(min = minHeight), propagateMinConstraints = true) {
         OutlinedTextFieldDefaults.DecorationBox(
             value = value,
             innerTextField = inner,

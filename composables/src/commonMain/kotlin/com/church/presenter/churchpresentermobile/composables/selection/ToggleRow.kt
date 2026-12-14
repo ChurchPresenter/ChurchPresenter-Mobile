@@ -56,7 +56,7 @@ fun ToggleRow(
             modifier = modifier
                 .fillMaxWidth()
                 .heightIn(min = toggleRowHeight(description))
-                .then(rememberFocusRing(interactionSource, enabled, null, inside = true))
+                .then(rememberFocusRing(interactionSource, enabled, AppTheme.radius.radius12, inside = true))
                 .toggleable(checked, interactionSource, ripple(), enabled, Role.Switch, onCheckedChange),
             supportingContent = description?.let { { Text(it, style = AppTheme.typography.caption) } },
             // The row is the target: the switch only shows the value.

@@ -245,6 +245,12 @@ internal object MobileSwitchDefaults {
 internal object SelectionDefaults {
     val Dot: Dp = 10.dp
     val Touch: Dp = AppSizes.size48
+
+    /** Material's checkbox and radio as drawn inside the touch circle; the focus ring hugs it. */
+    val Mark: Dp = AppSizes.size20
+
+    /** Material's checkbox corner, which the focus ring follows (plus its gap). */
+    val CheckboxRadius: Dp = 2.dp
     val LabelGap: Dp = AppSpacing.spacing04
 
     /** After a mark's label, so a row's ripple doesn't stop at the last letter. */

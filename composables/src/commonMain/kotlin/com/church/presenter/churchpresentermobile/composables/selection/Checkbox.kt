@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.unit.Dp
 import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
@@ -81,7 +82,7 @@ fun TriStateCheckbox(
 ) {
     val target =
         Modifier.triStateToggleable(state, interactionSource, markRipple(label), enabled, Role.Checkbox, onClick)
-    MarkRow(label, enabled, interactionSource, modifier, target) {
+    MarkRow(label, enabled, interactionSource, modifier, target, SelectionDefaults.CheckboxRadius) {
         TriStateCheckbox(state, onClick = null, enabled = enabled, colors = boardCheckboxColors(error))
     }
 }
@@ -107,7 +108,7 @@ fun RadioButton(
     enabled: Boolean = true,
 ) {
     val target = Modifier.selectable(selected, interactionSource, markRipple(label), enabled, Role.RadioButton, onClick)
-    MarkRow(label, enabled, interactionSource, modifier, target) {
+    MarkRow(label, enabled, interactionSource, modifier, target, markRadius = null) {
         RadioButton(selected = selected, onClick = null, enabled = enabled, colors = boardRadioColors())
     }
 }
@@ -118,8 +119,9 @@ private fun markRipple(label: String?): Indication =
     if (label == null) ripple(bounded = false, radius = SelectionDefaults.Touch / 2) else ripple()
 
 /**
- * The mark in its 48dp touch circle, with the focus ring, and the optional label after it.
- * [target] carries the click; Material's mark inside only draws the value.
+ * The mark in its 48dp touch circle, and the optional label after it. The focus ring
+ * hugs the 20dp mark with [markRadius] (null for the radio's circle), not the touch
+ * circle. [target] carries the click; Material's mark inside only draws the value.
  */
 @Composable
 private fun MarkRow(
@@ -128,6 +130,7 @@ private fun MarkRow(
     interactionSource: MutableInteractionSource,
     modifier: Modifier,
     target: Modifier,
+    markRadius: Dp?,
     mark: @Composable () -> Unit,
 ) {
     val colors = AppTheme.colors
@@ -136,7 +139,15 @@ private fun MarkRow(
             Box(
                 Modifier
                     .size(SelectionDefaults.Touch)
-                    .then(rememberFocusRing(interactionSource, enabled, null, inside = true)),
+                    .then(
+                        rememberFocusRing(
+                            interactionSource,
+                            enabled,
+                            markRadius,
+                            height = SelectionDefaults.Mark,
+                            width = SelectionDefaults.Mark,
+                        ),
+                    ),
                 contentAlignment = Alignment.Center,
             ) { mark() }
             label?.let {

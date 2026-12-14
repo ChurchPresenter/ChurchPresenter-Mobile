@@ -7,22 +7,27 @@ import androidx.compose.foundation.interaction.FocusInteraction
 import androidx.compose.foundation.interaction.HoverInteraction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -81,11 +86,14 @@ internal fun sourceIn(interaction: Interaction): MutableInteractionSource {
  * @param surface the window, for a subject that fills it (a scaffold, an overlay).
  * @param popup photograph the menu open over the subject, not the subject.
  * @param prepare run on the composed subject before the shutter: a press, a drag.
+ * @param crop photograph only the framed subject, in a window of [surface]: a grid wider
+ *   than the default window.
  */
 internal fun screenshot(
     name: String,
     width: Dp? = null,
     surface: DpSize? = null,
+    crop: Boolean = false,
     popup: Boolean = false,
     prepare: (ComposeUiTest.() -> Unit)? = null,
     content: @Composable () -> Unit,
@@ -95,7 +103,12 @@ internal fun screenshot(
         val capture: ComposeUiTest.() -> Unit = {
             setContent {
                 AppTheme(theme) {
-                    Box(Modifier.background(AppTheme.colors.background).padding(AppTheme.spacing.spacing16)) {
+                    Box(
+                        Modifier
+                            .testTag(SUBJECT)
+                            .background(AppTheme.colors.background)
+                            .padding(AppTheme.spacing.spacing16),
+                    ) {
                         Box(if (width != null) Modifier.width(width) else Modifier) { content() }
                     }
                 }
@@ -105,7 +118,11 @@ internal fun screenshot(
                 it()
                 waitForIdle()
             }
-            val root = if (popup) topmostRoot() else onRoot()
+            val root = when {
+                popup -> topmostRoot()
+                crop -> onNodeWithTag(SUBJECT)
+                else -> onRoot()
+            }
             root.captureRoboImage("${path}__${if (theme == ThemeMode.DARK) "dark" else "light"}.png")
         }
         if (surface == null) {
@@ -117,10 +134,12 @@ internal fun screenshot(
 }
 
 /**
- * One golden per state, each holding every variant: `<subject>__rest`, `__hovered`,
- * `__pressed`, `__focused` and `__disabled`, so a reviewer compares a whole family in
- * one state at once. [item] draws one variant, given its own source in that state and
- * whether to enable it.
+ * One golden for a component's every variant in every state: `<subject>__states`, a
+ * column per state (rest, hovered, pressed, focused, then disabled), each headed by its
+ * name and stacking every variant, so one image reviews the whole component. [item]
+ * draws one variant, given its own source in that column's state and whether to enable it.
+ *
+ * @param width one column's width, or null to wrap the variants.
  */
 internal fun <T> stateSheets(
     subject: String,
@@ -129,15 +148,30 @@ internal fun <T> stateSheets(
     disabled: Boolean = true,
     item: @Composable (variant: T, source: MutableInteractionSource, enabled: Boolean) -> Unit,
 ) {
-    Interaction.entries.forEach { interaction ->
-        screenshot("${subject}__${interaction.slug}", width) {
-            Sheet { variants.forEach { item(it, sourceIn(interaction), true) } }
+    screenshot("${subject}__states", surface = GRID_WINDOW, crop = true) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24)) {
+            Interaction.entries.forEach { interaction ->
+                StateColumn(interaction.slug, width) { variants.forEach { item(it, sourceIn(interaction), true) } }
+            }
+            if (disabled) {
+                StateColumn("disabled", width) {
+                    variants.forEach { item(it, remember { MutableInteractionSource() }, false) }
+                }
+            }
         }
     }
-    if (disabled) {
-        screenshot("${subject}__disabled", width) {
-            Sheet { variants.forEach { item(it, remember { MutableInteractionSource() }, false) } }
-        }
+}
+
+/** One state's column in [stateSheets]: its name, then the variants. */
+@Composable
+private fun StateColumn(state: String, width: Dp?, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        // A variant that fills its width gets its column's widest, not the window's.
+        modifier = if (width != null) Modifier.width(width) else Modifier.width(IntrinsicSize.Max),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+    ) {
+        Text(state.uppercase(), color = AppTheme.colors.muted, style = AppTheme.typography.overline)
+        content()
     }
 }
 
@@ -151,6 +185,11 @@ internal fun Sheet(content: @Composable ColumnScope.() -> Unit) {
 internal val spinning: ComposeUiTest.() -> Unit = { mainClock.advanceTimeBy(SPINNER_WAIT_MS) }
 
 private const val SPINNER_WAIT_MS = 400L
+
+private const val SUBJECT = "screenshot-subject"
+
+/** Room for five columns of a phone-wide control; the capture is cropped to the grid. */
+private val GRID_WINDOW = DpSize(2200.dp, 1600.dp)
 
 /** The most recently opened window: a menu open over the subject. */
 private fun ComposeUiTest.topmostRoot(): SemanticsNodeInteraction {

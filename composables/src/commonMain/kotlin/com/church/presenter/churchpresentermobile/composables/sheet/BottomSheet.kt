@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -55,7 +56,7 @@ fun BottomSheet(
     val maxHeight = with(LocalDensity.current) { (window * MobileBottomSheetDefaults.MAX_HEIGHT_FRACTION).toDp() }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        modifier = modifier.border(MobileBottomSheetDefaults.Hairline, colors.border, shape),
+        modifier = modifier,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         sheetMaxWidth = MobileBottomSheetDefaults.MaxWidth,
         shape = shape,
@@ -63,30 +64,34 @@ fun BottomSheet(
         contentColor = colors.text,
         tonalElevation = 0.dp,
         scrimColor = colors.scrim,
-        dragHandle = if (dragHandle) {
-            { Handle() }
-        } else {
-            { Box(Modifier.height(MobileBottomSheetDefaults.TopPadding)) }
-        },
+        // Drawn in the content instead, inside the hairline: Material applies its modifier
+        // before it moves the sheet up, so an edge drawn there stays behind.
+        dragHandle = null,
     ) {
         Column(
             Modifier
-                .heightIn(max = maxHeight)
-                .verticalScroll(rememberScrollState())
+                .border(MobileBottomSheetDefaults.Hairline, colors.border, shape)
                 .padding(
                     start = MobileBottomSheetDefaults.SidePadding,
                     end = MobileBottomSheetDefaults.SidePadding,
                     bottom = MobileBottomSheetDefaults.BottomPadding,
                 ),
-            verticalArrangement = Arrangement.spacedBy(MobileBottomSheetDefaults.Gap),
         ) {
-            if (title != null || body != null) {
-                Column(Modifier.padding(horizontal = MobileBottomSheetDefaults.TextInset)) {
-                    title?.let { Text(it, style = AppTheme.typography.titleMedium) }
-                    body?.let { Text(it, color = colors.muted, style = AppTheme.typography.bodyMedium) }
+            if (dragHandle) Handle() else Spacer(Modifier.height(MobileBottomSheetDefaults.TopPadding))
+            Column(
+                Modifier
+                    .heightIn(max = maxHeight)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(MobileBottomSheetDefaults.Gap),
+            ) {
+                if (title != null || body != null) {
+                    Column(Modifier.padding(horizontal = MobileBottomSheetDefaults.TextInset)) {
+                        title?.let { Text(it, style = AppTheme.typography.titleMedium) }
+                        body?.let { Text(it, color = colors.muted, style = AppTheme.typography.bodyMedium) }
+                    }
                 }
+                content()
             }
-            content()
         }
     }
 }

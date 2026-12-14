@@ -5,6 +5,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -65,6 +66,8 @@ internal fun PickerField(
             placeholder = placeholder,
             leading = leading,
             trailing = trailing,
+            // As wide as the field, like a text field's own box.
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = text.orEmpty(),

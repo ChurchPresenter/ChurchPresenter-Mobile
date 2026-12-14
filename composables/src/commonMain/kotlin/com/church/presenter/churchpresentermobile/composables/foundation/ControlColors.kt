@@ -77,7 +77,8 @@ internal fun AppColors.inactiveLook(rest: ControlColors, seeThrough: Boolean, lo
 
 /**
  * The keyboard focus ring for a Material3 control driven by [source], or no modifier while
- * it is not focused from the keyboard, or is disabled. [radius] is the control's corner.
+ * it is not focused from the keyboard, or is disabled. [radius] is the control's corner;
+ * [height] and [width] are its drawn size inside a larger touch target (see [focusRing]).
  */
 @Composable
 internal fun rememberFocusRing(
@@ -85,9 +86,15 @@ internal fun rememberFocusRing(
     enabled: Boolean,
     radius: Dp?,
     inside: Boolean = false,
+    height: Dp? = null,
+    width: Dp? = null,
 ): Modifier {
     val focused by source.collectIsKeyboardFocusedAsState()
-    return if (enabled && focused) Modifier.focusRing(AppTheme.colors.focusRing, radius, inside) else Modifier
+    return if (enabled && focused) {
+        Modifier.focusRing(AppTheme.colors.focusRing, radius, inside, height, width)
+    } else {
+        Modifier
+    }
 }
 
 /**

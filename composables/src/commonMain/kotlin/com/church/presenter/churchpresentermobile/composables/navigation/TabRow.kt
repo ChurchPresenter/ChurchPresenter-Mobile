@@ -133,7 +133,7 @@ fun Tab(
             onClick = onClick,
             modifier = modifier
                 .height(TabDefaults.Height)
-                .then(rememberFocusRing(interactionSource, enabled, null, inside = true)),
+                .then(rememberFocusRing(interactionSource, enabled, AppTheme.radius.radius08, inside = true)),
             enabled = enabled,
             selectedContentColor = colors.accent,
             unselectedContentColor = if (enabled) colors.muted else colors.onDisabled,

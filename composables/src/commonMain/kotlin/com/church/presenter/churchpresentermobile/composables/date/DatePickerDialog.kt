@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.composables.date
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerColors
@@ -14,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileAlertDialogDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileDatePickerDefaults
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.DatePickerLabels
@@ -61,16 +64,20 @@ fun DatePickerDialog(
     val picked = state.selectedDateMillis?.let(::pickerDate)
     MaterialDatePickerDialog(
         onDismissRequest = onDismiss,
+        // Both answers in one slot, safe one first: Material's desktop dialog orders its two
+        // slots the other way round from its AlertDialog.
         confirmButton = {
-            StandardButton(
-                labels.confirm,
-                { picked?.let(onPick) },
-                hierarchy = ButtonHierarchy.Tertiary,
-                enabled = picked != null,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(MobileAlertDialogDefaults.ActionGap)) {
+                StandardButton(labels.cancel, onDismiss, hierarchy = ButtonHierarchy.Tertiary)
+                StandardButton(
+                    labels.confirm,
+                    { picked?.let(onPick) },
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    enabled = picked != null,
+                )
+            }
         },
         modifier = modifier.border(1.dp, AppTheme.colors.border, AppTheme.shapes.radius24),
-        dismissButton = { StandardButton(labels.cancel, onDismiss, hierarchy = ButtonHierarchy.Tertiary) },
         shape = AppTheme.shapes.radius24,
         tonalElevation = 0.dp,
         colors = colors,
