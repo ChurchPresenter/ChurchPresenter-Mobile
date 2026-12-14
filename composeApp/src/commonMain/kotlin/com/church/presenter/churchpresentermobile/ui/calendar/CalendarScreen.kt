@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
@@ -16,7 +20,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_cloud_done_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_cloud_off_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -42,6 +45,7 @@ import com.church.presenter.churchpresentermobile.strings.calendar_today
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_settings
 import com.church.presenter.churchpresentermobile.ui.GearButton
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
@@ -215,13 +219,13 @@ internal fun MonthHeader(
             .padding(horizontal = PagePadding, vertical = if (compact) 12.dp else 14.dp),
     ) {
         if (onBack != null) {
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_arrow_back),
                 contentDescription = stringResource(Res.string.cd_back),
-                tint = colors.accent,
-                modifier = Modifier.size(22.dp).clickable(onClick = onBack),
+                onClick = onBack,
+                style = IconButtonStyle.Accent,
             )
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing04))
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -240,24 +244,29 @@ internal fun MonthHeader(
 private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: SyncStatus, onSettings: (() -> Unit)?) {
     val synced = status is SyncStatus.Synced || status is SyncStatus.Syncing
     Row(verticalAlignment = Alignment.CenterVertically) {
-        CalendarSecondaryButton(stringResource(Res.string.calendar_today), onClick = onToday)
+        StandardButton(
+            text = stringResource(Res.string.calendar_today),
+            onClick = onToday,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
         Spacer(Modifier.width(8.dp))
-        CalendarSecondaryButton(
-            label = null,
+        IconButton(
             icon = vectorResource(
                 if (synced) IconsRes.drawable.ic_cloud_done_outlined
                 else IconsRes.drawable.ic_cloud_off_outlined,
             ),
             contentDescription = stringResource(Res.string.calendar_sync_cd),
             onClick = onSync,
+            style = IconButtonStyle.Tile,
         )
         if (onSettings != null) {
             Spacer(Modifier.width(8.dp))
-            CalendarSecondaryButton(
-                label = null,
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
                 contentDescription = stringResource(Res.string.cd_settings),
                 onClick = onSettings,
+                style = IconButtonStyle.Tile,
             )
         }
     }
@@ -281,10 +290,10 @@ internal fun DayHeader(
         }
         // An empty day offers Add service in its body; a second one up here is noise.
         if (services.isNotEmpty()) {
-            CalendarPrimaryButton(
-                stringResource(Res.string.calendar_add_service),
-                icon = vectorResource(IconsRes.drawable.ic_add),
+            StandardButton(
+                text = stringResource(Res.string.calendar_add_service),
                 onClick = onAdd,
+                icon = vectorResource(IconsRes.drawable.ic_add),
             )
         }
         // Beside the pane that reaches the window's right edge, the gear sits in the top-right

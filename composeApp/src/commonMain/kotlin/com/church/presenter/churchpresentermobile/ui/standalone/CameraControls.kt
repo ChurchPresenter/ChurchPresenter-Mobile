@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.clickable
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,6 +19,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.camera_bible
@@ -66,9 +68,13 @@ private fun CameraSwitch(label: String, checked: Boolean, tag: String, onChange:
 internal fun CameraFullScreenButton(slide: Slide) {
     var showing by remember { mutableStateOf(false) }
     val open = rememberCameraAccess { showing = true }
-    OutlinedButton(onClick = open, modifier = Modifier.testTag(StandaloneTags.CAMERA_FULL_SCREEN)) {
-        Text(stringResource(Res.string.camera_full_screen))
-    }
+    StandardButton(
+        text = stringResource(Res.string.camera_full_screen),
+        onClick = open,
+        modifier = Modifier.testTag(StandaloneTags.CAMERA_FULL_SCREEN),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+    )
     if (showing) {
         Dialog(
             onDismissRequest = { showing = false },

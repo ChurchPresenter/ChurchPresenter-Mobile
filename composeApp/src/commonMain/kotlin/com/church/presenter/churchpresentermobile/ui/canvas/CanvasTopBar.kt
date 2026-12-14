@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back_ios_outlined
@@ -291,16 +293,7 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
 
 @Composable
 private fun ZoomStep(icon: ImageVector, description: String, tag: String, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .testTag(tag)
-            .size(width = 30.dp, height = 30.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(icon, description, tint = canvasColors.secondary, modifier = Modifier.size(16.dp))
-    }
+    IconButton(icon, description, onClick, Modifier.testTag(tag), size = IconButtonSize.ExtraSmall)
 }
 
 /**

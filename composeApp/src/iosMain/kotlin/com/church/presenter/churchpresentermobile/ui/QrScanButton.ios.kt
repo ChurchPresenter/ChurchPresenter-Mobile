@@ -2,10 +2,11 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
@@ -13,9 +14,7 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -118,11 +117,14 @@ actual fun QrScanButton(
     if (button != null) {
         button(launch)
     } else {
-        OutlinedButton(onClick = launch, modifier = modifier) {
-            Icon(imageVector = vectorResource(IconsRes.drawable.ic_qr_code_scanner), contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(Res.string.qr_scan_button))
-        }
+        StandardButton(
+            text = stringResource(Res.string.qr_scan_button),
+            onClick = launch,
+            modifier = modifier,
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
+        )
     }
 
     if (showDenied) {
@@ -211,19 +213,28 @@ private fun CameraDeniedDialog(onDismiss: () -> Unit) {
         title = { Text(stringResource(Res.string.qr_camera_denied_title)) },
         text = { Text(stringResource(Res.string.qr_camera_denied_body)) },
         confirmButton = {
-            TextButton(onClick = {
-                onDismiss()
-                NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { url ->
-                    UIApplication.sharedApplication.openURL(
-                        url,
-                        options = emptyMap<Any?, Any>(),
-                        completionHandler = null
-                    )
-                }
-            }) { Text(stringResource(Res.string.qr_camera_open_settings)) }
+            StandardButton(
+                text = stringResource(Res.string.qr_camera_open_settings),
+                onClick = {
+                    onDismiss()
+                    NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { url ->
+                        UIApplication.sharedApplication.openURL(
+                            url,
+                            options = emptyMap<Any?, Any>(),
+                            completionHandler = null
+                        )
+                    }
+                },
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }

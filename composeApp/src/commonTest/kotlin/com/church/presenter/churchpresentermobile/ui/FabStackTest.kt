@@ -1,13 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_refresh
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -16,7 +11,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * Tests [FabStack] and [SquareFab] — the floating actions on the content screens.
+ * Tests [FabStack] — the floating actions on the content screens.
  *
  * Each of the three actions is optional. A stack that renders a button without a
  * handler puts an inert control in the operator's reach, mid-service.
@@ -83,43 +78,6 @@ class FabStackTest {
             setContent(themed { FabStack(onCast = {}, castBadgeCount = count) })
             assertEquals(1, fabCount(this))
         }
-    }
-
-    // ── SquareFab ────────────────────────────────────────────────────────
-
-    @Test
-    fun aSquareFabIsLabelledForScreenReaders() = runComposeUiTest {
-        setContent(themed {
-            SquareFab(
-                icon = vectorResource(IconsRes.drawable.ic_refresh),
-                contentDescription = "Refresh",
-                containerColor = Color.Blue,
-                iconColor = Color.White,
-                shadowColor = Color.Black,
-                onClick = {},
-            )
-        })
-
-        onNodeWithContentDescription("Refresh", useUnmergedTree = true).assertExists()
-    }
-
-    @Test
-    fun aSquareFabReportsItsTap() = runComposeUiTest {
-        var clicks = 0
-        setContent(themed {
-            SquareFab(
-                icon = vectorResource(IconsRes.drawable.ic_refresh),
-                contentDescription = "Refresh",
-                containerColor = Color.Blue,
-                iconColor = Color.White,
-                shadowColor = Color.Black,
-                onClick = { clicks++ },
-            )
-        })
-
-        onAllNodes(hasClickAction())[0].performClick()
-
-        assertEquals(1, clicks)
     }
 
     @Test

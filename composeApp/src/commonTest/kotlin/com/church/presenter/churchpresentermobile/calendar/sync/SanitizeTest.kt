@@ -194,4 +194,58 @@ class SanitizeTest {
         )
         assertEquals(listOf("First", "Other"), clean.map { it.name })
     }
+
+    @Test
+    fun everyKindOfRowWithABlankTitleGetsANameAnOperatorCanRead() {
+        val clean = Sanitize.service(
+            service(
+                PlanRow.Section("a", " "),
+                PlanRow.Song("b", "", songbook = " Hymns\u0000 "),
+                PlanRow.Bible("c", "", bookId = 0),
+                PlanRow.Ministry("d", "\u200B", detail = "Welcome   team"),
+                PlanRow.Preset("e", "", presetId = "p-1"),
+                PlanRow.Ref("f", " Website ", subtitle = "\u202Eevil"),
+            ),
+            now = today,
+        )!!
+
+        assertEquals(
+            listOf("Section", "Song", "Reference", "Ministry", "Preset", "Website"),
+            clean.rows.map { it.title },
+        )
+        assertEquals("Hymns", (clean.rows[1] as PlanRow.Song).songbook)
+        assertEquals("Welcome team", (clean.rows[3] as PlanRow.Ministry).detail)
+        assertEquals("p-1", (clean.rows[4] as PlanRow.Preset).presetId)
+        assertEquals("evil", (clean.rows[5] as PlanRow.Ref).subtitle)
+    }
+
+    @Test
+    fun aSectionKeepsAColorThatIsAHexColor() {
+        val clean = Sanitize.service(service(PlanRow.Section("a", "Worship", color = "#12ABef")), now = today)!!
+
+        assertEquals("#12ABef", (clean.rows[0] as PlanRow.Section).color)
+    }
+
+    @Test
+    fun eachInvisibleCharacterIsStrippedOnItsOwn() {
+        val invisible = listOf(
+            '\u200B', '\u200E', '\u200F', '\u061C', '\u180E', '\uFEFF',
+            '\u202A', '\u202C', '\u202E', '\u2060', '\u2064', '\u2069', '\uFFF9', '\uFFFB',
+        )
+        for (c in invisible) {
+            assertEquals("ab", Sanitize.text("a${c}b", 10), "U+${c.code.toString(16)}")
+        }
+        // Just outside each range, and the joiners scripts need, are text. (Not U+2029: JS's `\s`
+        // counts it as whitespace and the JVM's does not, so it is a space on one and text on the other.)
+        for (c in listOf('\u206A', '\uFFFC', '\u200C', '\u200D')) {
+            assertEquals("a${c}b", Sanitize.text("a${c}b", 10), "U+${c.code.toString(16)}")
+        }
+    }
+
+    @Test
+    fun aLoneTagLeadSurrogateIsNotMistakenForATagCharacter() {
+        // DB40 starts the tag block only when a DC00..DC7F follows it.
+        assertEquals("x\uDB40\uDC80y", Sanitize.text("x\uDB40\uDC80y", 10))
+        assertEquals("x", Sanitize.text("x\uDB40", 10).take(1))
+    }
 }

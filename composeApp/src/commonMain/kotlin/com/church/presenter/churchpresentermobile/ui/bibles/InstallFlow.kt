@@ -8,6 +8,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
@@ -302,33 +305,32 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
 private fun InstallButtons(state: InstallState, actions: InstallActions) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         if (state is InstallState.Failed) {
-            BiblesButton(
-                stringResource(Res.string.action_cancel),
-                actions.onCancel,
-                Modifier.weight(1f),
-                ButtonKind.QUIET,
-                tag = BiblesTags.INSTALL_CANCEL,
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = actions.onCancel,
+                modifier = Modifier.weight(1f).testTag(BiblesTags.INSTALL_CANCEL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
             )
-            BiblesButton(
-                stringResource(Res.string.bibles_row_retry),
-                actions.onRetry,
-                Modifier.weight(PRIMARY_WEIGHT),
-                tag = BiblesTags.INSTALL_RETRY,
+            StandardButton(
+                text = stringResource(Res.string.bibles_row_retry),
+                onClick = actions.onRetry,
+                modifier = Modifier.weight(PRIMARY_WEIGHT).testTag(BiblesTags.INSTALL_RETRY),
             )
         } else {
-            BiblesButton(
-                stringResource(Res.string.bibles_run_in_background),
-                actions.onBackground,
-                Modifier.weight(1f),
-                ButtonKind.QUIET,
-                tag = BiblesTags.INSTALL_BACKGROUND,
+            StandardButton(
+                text = stringResource(Res.string.bibles_run_in_background),
+                onClick = actions.onBackground,
+                modifier = Modifier.weight(1f).testTag(BiblesTags.INSTALL_BACKGROUND),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
             )
-            BiblesButton(
-                stringResource(Res.string.action_cancel),
-                actions.onCancel,
-                Modifier.width(110.dp),
-                ButtonKind.DANGER,
-                tag = BiblesTags.INSTALL_CANCEL,
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = actions.onCancel,
+                modifier = Modifier.width(110.dp).testTag(BiblesTags.INSTALL_CANCEL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Critical,
             )
         }
     }

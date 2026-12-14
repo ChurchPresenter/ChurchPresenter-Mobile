@@ -1,6 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -219,27 +224,29 @@ internal fun ServiceForm(
     Spacer(Modifier.height(18.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         if (onDelete != null) {
-            CalendarSecondaryButton(
-                label = null,
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
                 contentDescription = stringResource(Res.string.calendar_delete_service),
                 onClick = onDelete,
                 modifier = Modifier.testTag(SheetTags.SERVICE_DELETE),
+                style = IconButtonStyle.Tile,
             )
         }
-        CalendarSecondaryButton(
-            stringResource(Res.string.calendar_cancel),
+        StandardButton(
+            text = stringResource(Res.string.calendar_cancel),
             onClick = onDismiss,
             modifier = Modifier.weight(1f).testTag(SheetTags.SERVICE_CANCEL),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
-        CalendarPrimaryButton(
-            label = confirmLabel,
-            enabled = valid,
+        StandardButton(
+            text = confirmLabel,
             onClick = {
-                val start = parsedStart ?: return@CalendarPrimaryButton
+                val start = parsedStart ?: return@StandardButton
                 onConfirm(ServiceDraft(name.trim(), storedTime(start), ServiceKind.entries[kindIndex].id, templateId))
             },
             modifier = Modifier.weight(WIDER_COLUMN).testTag(SheetTags.SERVICE_CONFIRM),
+            enabled = valid,
         )
     }
 }

@@ -14,23 +14,23 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -127,12 +127,11 @@ fun QAAdminScreen(
                         color = colors.danger,
                         modifier = Modifier.testTag(UiTags.QA_ERROR),
                     )
-                    Button(
+                    StandardButton(
+                        text = stringResource(Res.string.qa_admin_error_retry),
                         onClick = { viewModel.loadQuestions() },
                         modifier = Modifier.testTag(UiTags.QA_RETRY),
-                    ) {
-                        Text(stringResource(Res.string.qa_admin_error_retry))
-                    }
+                    )
                 }
             }
             is QAUiState.Admin -> QAAdminContent(
@@ -245,12 +244,10 @@ internal fun QAAdminContent(
         }
 
         // Add-question FAB (accent)
-        SquareFab(
+        FloatingActionButton(
             icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.qa_admin_add_question),
-            containerColor = colors.accent,
-            iconColor = colors.onAccent,
-            shadowColor = colors.accent.copy(alpha = if (colors.isDark) 0.35f else 0.3f),
+            intent = ButtonIntent.Success,
             onClick = { showAddDialog = true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag(UiTags.QA_ADD),
         )
@@ -369,32 +366,15 @@ internal fun QuestionEditor(
 
         Spacer(Modifier.height(20.dp))
         // Full-width delete button
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .clip(RoundedCornerShape(13.dp))
-                .background(colors.danger.copy(alpha = 0.12f))
-                .border(1.dp, colors.danger.copy(alpha = 0.5f), RoundedCornerShape(13.dp))
-                .testTag(UiTags.QA_EDIT_DELETE)
-                .clickable { onDelete() },
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_delete_outlined),
-                contentDescription = null,
-                tint = colors.danger,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                stringResource(Res.string.qa_delete_question),
-                color = colors.danger,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.qa_delete_question),
+            onClick = onDelete,
+            modifier = Modifier.testTag(UiTags.QA_EDIT_DELETE),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+            icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+            fullWidth = true,
+        )
     }
 }
 
@@ -467,19 +447,21 @@ internal fun AddQuestionDialog(
             }
         },
         confirmButton = {
-            Button(
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_save),
                 onClick = { if (text.isNotBlank()) onConfirm(text.trim(), name.trim()) },
-                enabled = text.isNotBlank(),
                 modifier = Modifier.testTag(UiTags.QA_ADD_CONFIRM),
-            ) {
-                Text(stringResource(Res.string.qa_admin_save))
-            }
+                enabled = text.isNotBlank(),
+            )
         },
         dismissButton = {
-            OutlinedButton(
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_cancel),
                 onClick = onDismiss,
                 modifier = Modifier.testTag(UiTags.QA_ADD_CANCEL),
-            ) { Text(stringResource(Res.string.qa_admin_cancel)) }
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     )
 }

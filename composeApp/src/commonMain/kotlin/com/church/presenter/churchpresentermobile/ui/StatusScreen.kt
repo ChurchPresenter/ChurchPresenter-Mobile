@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,20 +21,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_check_circle
 import com.church.presenter.churchpresentermobile.icons.ic_info
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -246,12 +245,12 @@ private fun LoadingContent(onOpenSettings: () -> Unit) {
         Text(stringResource(Res.string.status_connecting), style = MaterialTheme.typography.bodyLarge)
         if (showEscapeHatch) {
             Spacer(Modifier.height(24.dp))
-            TextButton(
+            StandardButton(
+                text = stringResource(Res.string.status_open_settings),
                 onClick = onOpenSettings,
                 modifier = Modifier.testTag(UiTags.STATUS_OPEN_SETTINGS),
-            ) {
-                Text(stringResource(Res.string.status_open_settings))
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         }
     }
 }
@@ -370,11 +369,12 @@ private fun AllGoodContent(
                 Spacer(Modifier.height(22.dp))
                 // The design's tablet Continue is the accent-filled bar the warnings
                 // screen already uses, rather than the phone's outlined one.
-                PrimaryButton(
-                    label = stringResource(Res.string.status_continue),
-                    icon = vectorResource(IconsRes.drawable.ic_check_circle),
+                StandardButton(
+                    text = stringResource(Res.string.status_continue),
                     onClick = onContinue,
                     modifier = Modifier.widthIn(max = StatusSummaryMaxWidth).testTag(UiTags.STATUS_CONTINUE),
+                    icon = vectorResource(IconsRes.drawable.ic_check_circle),
+                    fullWidth = true,
                 )
             } else {
                 PermissionsSummaryCard(permissions)
@@ -383,11 +383,14 @@ private fun AllGoodContent(
                     ContentSummaryCard(bibles = bibles, songbooks = songbooks)
                 }
                 Spacer(Modifier.height(20.dp))
-                OutlineActionButton(
-                    modifier = Modifier.testTag(UiTags.STATUS_CONTINUE),
-                    label = stringResource(Res.string.status_continue),
-                    icon = vectorResource(IconsRes.drawable.ic_check_circle),
+                StandardButton(
+                    text = stringResource(Res.string.status_continue),
                     onClick = onContinue,
+                    modifier = Modifier.testTag(UiTags.STATUS_CONTINUE),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                    icon = vectorResource(IconsRes.drawable.ic_check_circle),
+                    fullWidth = true,
                 )
             }
             Spacer(Modifier.height(24.dp))
@@ -499,22 +502,20 @@ private fun ErrorContent(
         )
         Spacer(Modifier.height(24.dp))
         val retry: @Composable (Modifier) -> Unit = { modifier ->
-            Button(
+            StandardButton(
+                text = stringResource(Res.string.status_retry),
                 onClick = onRetry,
-                shape = RoundedCornerShape(m.button.radius),
-                modifier = modifier.height(m.button.height).testTag(UiTags.STATUS_RETRY),
-            ) {
-                Text(stringResource(Res.string.status_retry), fontSize = m.button.text)
-            }
+                modifier = modifier.testTag(UiTags.STATUS_RETRY),
+            )
         }
         val openSettings: @Composable (Modifier) -> Unit = { modifier ->
-            OutlinedButton(
+            StandardButton(
+                text = stringResource(Res.string.status_open_settings),
                 onClick = onOpenSettings,
-                shape = RoundedCornerShape(m.button.radius),
-                modifier = modifier.height(m.button.height).testTag(UiTags.STATUS_OPEN_SETTINGS),
-            ) {
-                Text(stringResource(Res.string.status_open_settings), fontSize = m.button.text)
-            }
+                modifier = modifier.testTag(UiTags.STATUS_OPEN_SETTINGS),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
         if (sideBySide) {
             Row(
@@ -530,12 +531,12 @@ private fun ErrorContent(
             openSettings(Modifier.fillMaxWidth())
         }
         Spacer(Modifier.height(8.dp))
-        TextButton(
+        StandardButton(
+            text = stringResource(Res.string.status_continue_anyway),
             onClick = onContinue,
             modifier = Modifier.testTag(UiTags.STATUS_CONTINUE),
-        ) {
-            Text(stringResource(Res.string.status_continue_anyway), fontSize = m.button.text)
-        }
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
     }
 }
 
@@ -669,57 +670,21 @@ private fun WarningsList(
 private fun WarningsActions(onContinue: () -> Unit, onOpenSettings: () -> Unit) {
     val colors = LocalAppColors.current
     val m = LocalStatusMetrics.current
-    PrimaryButton(
-        label = stringResource(Res.string.status_continue),
+    StandardButton(
+        text = stringResource(Res.string.status_continue),
         onClick = onContinue,
         modifier = Modifier.testTag(UiTags.STATUS_CONTINUE),
+        fullWidth = true,
     )
     Spacer(Modifier.height(if (m.button.outlineQuiet) 12.dp else 6.dp))
-    val shape = RoundedCornerShape(m.button.radius)
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(m.button.height)
-            .testTag(UiTags.STATUS_OPEN_SETTINGS)
-            .clip(shape)
-            .then(if (m.button.outlineQuiet) Modifier.border(1.dp, colors.borderSubtle, shape) else Modifier)
-            .clickable(onClick = onOpenSettings),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            stringResource(Res.string.status_open_settings),
-            color = if (m.button.outlineQuiet) colors.text else colors.muted,
-            fontSize = m.button.text,
-            fontWeight = FontWeight.Medium,
-        )
-    }
-}
-
-/** The accent-filled bar that is this screen's primary action. */
-@Composable
-private fun PrimaryButton(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-) {
-    val colors = LocalAppColors.current
-    val m = LocalStatusMetrics.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(m.button.height)
-            .clip(RoundedCornerShape(m.button.radius))
-            .background(colors.accent)
-            .clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = colors.onAccent, modifier = Modifier.size(m.row.icon))
-        }
-        Text(label, color = colors.onAccent, fontSize = m.button.text, fontWeight = FontWeight.SemiBold)
-    }
+    StandardButton(
+        text = stringResource(Res.string.status_open_settings),
+        onClick = onOpenSettings,
+        modifier = Modifier.testTag(UiTags.STATUS_OPEN_SETTINGS),
+        hierarchy = if (m.button.outlineQuiet) ButtonHierarchy.Secondary else ButtonHierarchy.Tertiary,
+        intent = ButtonIntent.Neutral,
+        fullWidth = true,
+    )
 }
 
 @Composable

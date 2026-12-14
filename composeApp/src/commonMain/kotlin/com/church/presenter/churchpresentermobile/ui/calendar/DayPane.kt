@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
@@ -152,17 +155,19 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(18.dp))
-        CalendarPrimaryButton(
-            stringResource(Res.string.calendar_add_service),
+        StandardButton(
+            text = stringResource(Res.string.calendar_add_service),
             onClick = onAdd,
             modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_ADD),
         )
         if (onCopyLast != null) {
             Spacer(Modifier.height(8.dp))
-            CalendarSecondaryButton(
-                label = stringResource(Res.string.calendar_copy_last, dayName(date.dayOfWeek)),
+            StandardButton(
+                text = stringResource(Res.string.calendar_copy_last, dayName(date.dayOfWeek)),
                 onClick = onCopyLast,
                 modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_COPY_LAST),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
             )
         }
         Spacer(Modifier.height(20.dp))
@@ -172,10 +177,10 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
 /** The bottom "Add service" bar of the phone's month screen. */
 @Composable
 internal fun AddServiceBar(onAdd: () -> Unit, modifier: Modifier = Modifier) {
-    CalendarPrimaryButton(
-        label = stringResource(Res.string.calendar_add_service),
-        icon = vectorResource(IconsRes.drawable.ic_add),
+    StandardButton(
+        text = stringResource(Res.string.calendar_add_service),
         onClick = onAdd,
         modifier = modifier.fillMaxWidth().testTag(CalendarTags.DAY_ADD),
+        icon = vectorResource(IconsRes.drawable.ic_add),
     )
 }

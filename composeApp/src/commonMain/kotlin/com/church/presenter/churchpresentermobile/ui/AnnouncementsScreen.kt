@@ -21,6 +21,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
@@ -314,49 +319,19 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(20.dp))
             // ── Actions (Clear + Show on screen — matches design) ─────────
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(50.dp)
-                        .clip(RoundedCornerShape(13.dp))
-                        .background(colors.surface)
-                        .border(1.dp, colors.border, RoundedCornerShape(13.dp))
-                        .testTag(UiTags.ANNOUNCE_CLEAR)
-                        .clickable { viewModel.clearScreen() },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        stringResource(Res.string.action_clear),
-                        color = colors.text,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .weight(SHOW_BUTTON_WEIGHT)
-                        .height(50.dp)
-                        .clip(RoundedCornerShape(13.dp))
-                        .background(colors.accent)
-                        .testTag(UiTags.ANNOUNCE_GO_LIVE)
-                        .clickable { viewModel.showOnScreen() },
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        vectorResource(IconsRes.drawable.ic_play_arrow),
-                        contentDescription = null,
-                        tint = colors.onAccent,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(Modifier.size(8.dp))
-                    Text(
-                        stringResource(Res.string.action_go_live),
-                        color = colors.onAccent,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+                StandardButton(
+                    text = stringResource(Res.string.action_clear),
+                    onClick = { viewModel.clearScreen() },
+                    modifier = Modifier.weight(1f).testTag(UiTags.ANNOUNCE_CLEAR),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.action_go_live),
+                    onClick = { viewModel.showOnScreen() },
+                    modifier = Modifier.weight(SHOW_BUTTON_WEIGHT).testTag(UiTags.ANNOUNCE_GO_LIVE),
+                    icon = vectorResource(IconsRes.drawable.ic_play_arrow),
+                )
             }
             Spacer(Modifier.height(12.dp))
             // Secondary: add to schedule (queue without going live)
@@ -594,26 +569,18 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
 
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(
-                    Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(12.dp)).background(colors.surface)
-                        .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                        .testTag(UiTags.COLOR_PICKER_CANCEL)
-                        .clickable(onClick = onDismiss),
-                    contentAlignment = Alignment.Center,
-                ) { Text(stringResource(Res.string.action_cancel), color = colors.text, fontSize = 14.sp) }
-                Box(
-                    Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(12.dp)).background(colors.accent)
-                        .testTag(UiTags.COLOR_PICKER_USE)
-                        .clickable { onPick(hex) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        stringResource(Res.string.color_picker_use),
-                        color = colors.onAccent,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
+                StandardButton(
+                    text = stringResource(Res.string.action_cancel),
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f).testTag(UiTags.COLOR_PICKER_CANCEL),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.color_picker_use),
+                    onClick = { onPick(hex) },
+                    modifier = Modifier.weight(1f).testTag(UiTags.COLOR_PICKER_USE),
+                )
             }
         }
     }
@@ -697,17 +664,13 @@ private fun SavedRow(
             modifier = Modifier.weight(1f),
             maxLines = 1,
         )
-        Box(
-            modifier = deleteModifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onDelete),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.cd_delete),
-                tint = colors.muted,
-                modifier = Modifier.size(16.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.cd_delete),
+            onClick = onDelete,
+            modifier = deleteModifier,
+            size = IconButtonSize.ExtraSmall,
+        )
     }
 }
 

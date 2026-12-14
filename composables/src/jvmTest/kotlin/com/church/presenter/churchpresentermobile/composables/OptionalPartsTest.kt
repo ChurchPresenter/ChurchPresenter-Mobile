@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.hasNoClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
 import com.church.presenter.churchpresentermobile.composables.chip.InputChip
@@ -32,6 +34,7 @@ import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
 import com.church.presenter.churchpresentermobile.composables.menu.OverflowMenu
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ChipColor
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
 import com.church.presenter.churchpresentermobile.composables.navigation.NavigationDrawer
@@ -234,6 +237,31 @@ class OptionalPartsTest {
         waitForIdle()
         onNodeWithText("ChurchPresenter").assertIsDisplayed()
         onNodeWithText("Bible").assertIsDisplayed()
+    }
+
+    @Test
+    fun everyIconButtonSizeKeepsAtLeastA48dpTouchAreaAndPresses() = runComposeUiTest {
+        val pressed = mutableListOf<IconButtonSize>()
+        themed {
+            Column {
+                IconButtonSize.entries.forEach { size ->
+                    IconButton(
+                        icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
+                        contentDescription = "Settings ${size.name}",
+                        onClick = { pressed += size },
+                        size = size,
+                    )
+                }
+            }
+        }
+        IconButtonSize.entries.forEach { size ->
+            // Smaller sizes draw inside 48dp; Medium is its own 56dp.
+            val touch = if (size == IconButtonSize.Medium) 56.dp else 48.dp
+            onNodeWithContentDescription("Settings ${size.name}")
+                .assertTouchHeightIsEqualTo(touch)
+                .performClick()
+        }
+        assertEquals(IconButtonSize.entries.toList(), pressed.toList())
     }
 
     private fun ComposeUiTest.onAllNodesWithTextCount(text: String): Int =

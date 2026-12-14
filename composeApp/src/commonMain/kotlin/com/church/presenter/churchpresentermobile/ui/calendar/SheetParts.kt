@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -53,22 +55,14 @@ internal fun SheetTitle(title: String, onClose: () -> Unit, modifier: Modifier =
             )
             if (subtitle != null) MutedText(subtitle)
         }
-        Box(
-            modifier = Modifier
-                .size(30.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(colors.surfaceStrong)
-                .testTag(SheetTags.SHEET_CLOSE)
-                .clickable(onClick = onClose),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_close_outlined),
-                contentDescription = stringResource(Res.string.calendar_close),
-                tint = colors.secondary,
-                modifier = Modifier.size(16.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_close_outlined),
+            contentDescription = stringResource(Res.string.calendar_close),
+            onClick = onClose,
+            modifier = Modifier.testTag(SheetTags.SHEET_CLOSE),
+            style = IconButtonStyle.Tile,
+            size = IconButtonSize.ExtraSmall,
+        )
     }
 }
 

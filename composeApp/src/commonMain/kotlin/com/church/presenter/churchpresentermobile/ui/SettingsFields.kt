@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,11 +14,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_visibility
 import com.church.presenter.churchpresentermobile.icons.ic_visibility_off
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -115,20 +114,16 @@ internal fun LabelledField(
                 )
             }
             if (password && onTogglePasswordVisible != null) {
-                Icon(
-                    imageVector = vectorResource(
+                IconButton(
+                    icon = vectorResource(
                         if (passwordVisible) IconsRes.drawable.ic_visibility_off
                         else IconsRes.drawable.ic_visibility,
                     ),
                     contentDescription = stringResource(
                         if (passwordVisible) Res.string.cd_hide_key else Res.string.cd_show_key,
                     ),
-                    tint = look.muted,
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button, onClick = onTogglePasswordVisible)
-                        .padding(4.dp),
+                    onClick = onTogglePasswordVisible,
+                    size = IconButtonSize.ExtraSmall,
                 )
             }
         }

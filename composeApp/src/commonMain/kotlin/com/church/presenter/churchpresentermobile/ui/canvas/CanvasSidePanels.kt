@@ -16,6 +16,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_camera_alt_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_content_paste_outlined
@@ -218,16 +220,7 @@ private fun LayerRow(
 
 @Composable
 private fun LayerFlag(icon: ImageVector, description: StringResource, tag: String, onClick: () -> Unit) {
-    Icon(
-        imageVector = icon,
-        contentDescription = stringResource(description),
-        tint = canvasColors.muted,
-        modifier = Modifier
-            .testTag(tag)
-            .clip(RoundedCornerShape(6.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .size(18.dp),
-    )
+    IconButton(icon, stringResource(description), onClick, Modifier.testTag(tag), size = IconButtonSize.ExtraSmall)
 }
 
 /** What a layer row calls [this]: its own name, a picture's file name, or the name of its kind. */

@@ -46,8 +46,7 @@ internal object MobileFabDefaults {
 
 /** Icon and floating buttons board: the icon button. */
 internal object MobileIconButtonDefaults {
-    val Size: Dp = AppSizes.size48
-    val IconSize: Dp = AppSizes.size24
+    // Sizes are Material 3's (IconButtonDefaults), by IconButtonSize.
     val Radius: Dp = AppRadius.radius12
 }
 

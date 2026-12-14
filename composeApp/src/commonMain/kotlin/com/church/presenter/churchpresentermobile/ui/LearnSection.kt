@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.model.blogPage
 import com.church.presenter.churchpresentermobile.model.BlogIndex
 import com.church.presenter.churchpresentermobile.model.BlogCategory
@@ -171,19 +174,23 @@ internal fun LearnContent(
         if (failed && !isLoading) LoadFailed(onRetry)
         if (!showsBlog) {
             tutorials.forEach { category -> TutorialGroup(category, onOpen) }
-            PlainButton(
-                label = stringResource(Res.string.learn_all_videos),
+            StandardButton(
+                text = stringResource(Res.string.learn_all_videos),
                 onClick = { onOpen(ApiConstants.YOUTUBE_CHANNEL_URL) },
-                leading = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
                 modifier = Modifier.testTag(UiTags.LEARN_ALL_VIDEOS),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
             )
         } else {
             BlogList(blog, blogCategory, blogShown, onBlogCategory, onLoadMore, onOpen)
-            PlainButton(
-                label = stringResource(Res.string.learn_all_posts),
+            StandardButton(
+                text = stringResource(Res.string.learn_all_posts),
                 onClick = { onOpen(blogUrl) },
-                leading = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
                 modifier = Modifier.testTag(UiTags.LEARN_ALL_POSTS),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
             )
         }
     }
@@ -203,11 +210,13 @@ private fun LoadFailed(onRetry: () -> Unit) {
             fontSize = 13.sp,
             modifier = Modifier.weight(1f),
         )
-        PlainButton(
-            label = stringResource(Res.string.learn_retry),
+        StandardButton(
+            text = stringResource(Res.string.learn_retry),
             onClick = onRetry,
-            leading = vectorResource(IconsRes.drawable.ic_refresh_outlined),
             modifier = Modifier.testTag(UiTags.LEARN_RETRY),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_refresh_outlined),
         )
     }
 }
@@ -288,11 +297,13 @@ private fun BlogList(
             }
         }
         if (hasMore) {
-            PlainButton(
-                label = stringResource(Res.string.learn_load_more),
+            StandardButton(
+                text = stringResource(Res.string.learn_load_more),
                 onClick = onLoadMore,
-                leading = vectorResource(IconsRes.drawable.ic_expand_more_outlined),
                 modifier = Modifier.align(Alignment.CenterHorizontally).testTag(UiTags.LEARN_LOAD_MORE),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_expand_more_outlined),
             )
         }
     }

@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_download
@@ -289,13 +290,11 @@ internal fun TranslationList(
             )
         }
         if (onGetMore != null) {
-            BiblesButton(
-                label = stringResource(Res.string.bibles_get_more),
+            StandardButton(
+                text = stringResource(Res.string.bibles_get_more),
                 onClick = onGetMore,
+                modifier = Modifier.fillMaxWidth().testTag(BiblesTags.GET_MORE),
                 icon = vectorResource(IconsRes.drawable.ic_download),
-                height = if (compact) 46.dp else 48.dp,
-                tag = BiblesTags.GET_MORE,
-                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -424,13 +423,11 @@ internal fun NoBibleInstalled(
         )
         Spacer(Modifier.height(28.dp))
         if (onGetBibles != null) {
-            BiblesButton(
-                label = stringResource(Res.string.bibles_get),
+            StandardButton(
+                text = stringResource(Res.string.bibles_get),
                 onClick = onGetBibles,
+                modifier = Modifier.fillMaxWidth().widthIn360().testTag(BiblesTags.EMPTY_GET),
                 icon = vectorResource(IconsRes.drawable.ic_download),
-                height = 52.dp,
-                tag = BiblesTags.EMPTY_GET,
-                modifier = Modifier.fillMaxWidth().widthIn360(),
             )
         } else {
             fallbackAction?.invoke()

@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check_circle
 import com.church.presenter.churchpresentermobile.icons.ic_lock
@@ -21,7 +24,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -292,11 +294,14 @@ private fun StatusPermissionRow(label: String, granted: Boolean) {
 
 @Composable
 private fun StatusRecheckButton(onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Icon(vectorResource(IconsRes.drawable.ic_refresh), null, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.size(6.dp))
-        Text(stringResource(Res.string.settings_status_recheck))
-    }
+    StandardButton(
+        text = stringResource(Res.string.settings_status_recheck),
+        onClick = onClick,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = vectorResource(IconsRes.drawable.ic_refresh),
+        fullWidth = true,
+    )
 }
 
 

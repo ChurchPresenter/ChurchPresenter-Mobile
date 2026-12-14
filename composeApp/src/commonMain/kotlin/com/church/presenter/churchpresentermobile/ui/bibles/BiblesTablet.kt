@@ -2,6 +2,9 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
@@ -53,7 +56,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -120,14 +122,13 @@ private fun TabletNav(
     Column(Modifier.width(TABLET_NAV_WIDTH).fillMaxHeight()) {
         Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                IconButton(onClick = onClose, modifier = Modifier.testTag(BiblesTags.CATALOG_BACK).size(28.dp)) {
-                    Icon(
-                        vectorResource(IconsRes.drawable.ic_arrow_back),
-                        stringResource(Res.string.cd_back),
-                        tint = colors.accent,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
+                IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_arrow_back),
+                    contentDescription = stringResource(Res.string.cd_back),
+                    onClick = onClose,
+                    modifier = Modifier.testTag(BiblesTags.CATALOG_BACK),
+                    style = IconButtonStyle.Accent,
+                )
                 Text(
                     stringResource(Res.string.bibles_title),
                     color = colors.text,
@@ -395,16 +396,15 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
             Modifier.padding(top = 22.dp),
         )
         if (row.status == RowStatus.Available) {
-            BiblesButton(
-                label = if (bible.sizeBytes > 0) {
+            StandardButton(
+                text = if (bible.sizeBytes > 0) {
                     "${stringResource(Res.string.bibles_row_get)} · ${sizeLabel(bible.sizeBytes)}"
                 } else {
                     stringResource(Res.string.bibles_row_get)
                 },
                 onClick = onGet,
+                modifier = Modifier.padding(top = 22.dp).fillMaxWidth().testTag(BiblesTags.rowAction("detail")),
                 icon = vectorResource(IconsRes.drawable.ic_download),
-                tag = BiblesTags.rowAction("detail"),
-                modifier = Modifier.padding(top = 22.dp).fillMaxWidth(),
             )
         }
     }

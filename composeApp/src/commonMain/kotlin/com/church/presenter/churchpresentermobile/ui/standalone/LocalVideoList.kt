@@ -15,6 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
@@ -28,7 +33,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -253,38 +257,20 @@ private fun AddVideoButton(
 
 @Composable
 private fun AddVideoRow(importProgress: Float?, onClick: () -> Unit) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(50.dp)
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.border, shape)
-            .testTag(VideoTags.ADD)
-            .clickable(enabled = importProgress == null, onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_add),
-            contentDescription = null,
-            tint = colors.accent,
-            modifier = Modifier.size(20.dp),
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            if (importProgress != null) {
-                stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
-            } else {
-                stringResource(Res.string.local_media_add_video)
-            },
-            color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-        )
-    }
+    StandardButton(
+        text = if (importProgress != null) {
+            stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
+        } else {
+            stringResource(Res.string.local_media_add_video)
+        },
+        onClick = onClick,
+        modifier = Modifier.testTag(VideoTags.ADD),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = vectorResource(IconsRes.drawable.ic_add),
+        enabled = importProgress == null,
+        fullWidth = true,
+    )
 }
 
 @Composable
@@ -363,16 +349,12 @@ private fun VideoRow(
                 )
             }
         }
-        Icon(
-            vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
             contentDescription = stringResource(Res.string.local_media_cd_delete),
-            tint = colors.muted,
-            modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .testTag(VideoTags.delete(video.id))
-                .clickable(onClick = onDelete)
-                .padding(8.dp),
+            onClick = onDelete,
+            modifier = Modifier.testTag(VideoTags.delete(video.id)),
+            size = IconButtonSize.ExtraSmall,
         )
     }
 }
@@ -416,14 +398,22 @@ private fun DeleteVideoDialog(video: LocalVideo, onConfirm: () -> Unit, onDismis
         title = { Text(stringResource(Res.string.local_media_delete_title)) },
         text = { Text(stringResource(Res.string.local_media_delete_body, video.title)) },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag(VideoTags.DELETE_CONFIRM)) {
-                Text(stringResource(Res.string.library_delete), color = LocalAppColors.current.danger)
-            }
+            StandardButton(
+                text = stringResource(Res.string.library_delete),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(VideoTags.DELETE_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(VideoTags.DELETE_CANCEL)) {
-                Text(stringResource(Res.string.action_cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(VideoTags.DELETE_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

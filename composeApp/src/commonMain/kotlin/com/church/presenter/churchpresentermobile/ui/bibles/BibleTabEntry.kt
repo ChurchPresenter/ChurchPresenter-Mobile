@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,13 +34,16 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun CopyFromDesktopButton() {
-    OutlineActionButton(
-        label = stringResource(Res.string.empty_action_get_bible),
-        icon = vectorResource(IconsRes.drawable.ic_cloud_download),
+    StandardButton(
+        text = stringResource(Res.string.empty_action_get_bible),
         onClick = {
             SyncRequestHandler.request(SyncSection.BIBLE)
             TabNavigationHandler.navigateTo(AppTab.LIBRARY)
         },
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = vectorResource(IconsRes.drawable.ic_cloud_download),
+        fullWidth = true,
     )
 }
 

@@ -2,7 +2,10 @@ package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,7 +17,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,7 +27,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_content_copy_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -213,13 +214,14 @@ private fun RunHeader(
             .padding(horizontal = PagePadding, vertical = 12.dp),
     ) {
         if (onBack != null) {
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_arrow_back),
                 contentDescription = stringResource(Res.string.cd_back),
-                tint = colors.accent,
-                modifier = Modifier.size(22.dp).testTag(CalendarTags.RUN_BACK).clickable(onClick = onBack),
+                onClick = onBack,
+                modifier = Modifier.testTag(CalendarTags.RUN_BACK),
+                style = IconButtonStyle.Accent,
             )
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing04))
         }
         Column(modifier = Modifier.weight(1f).clickable(onClick = onEdit)) {
             Text(
@@ -278,19 +280,19 @@ private fun RunBottomBar(onAdd: () -> Unit, onCopy: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = PagePadding, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        CalendarSecondaryButton(
-            label = null,
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.calendar_add_item),
             onClick = onAdd,
             modifier = Modifier.testTag(CalendarTags.RUN_ADD),
+            style = IconButtonStyle.Tile,
         )
-        CalendarSecondaryButton(
-            label = null,
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_content_copy_outlined),
             contentDescription = stringResource(Res.string.calendar_copy_service),
             onClick = onCopy,
             modifier = Modifier.testTag(CalendarTags.RUN_COPY),
+            style = IconButtonStyle.Tile,
         )
     }
 }

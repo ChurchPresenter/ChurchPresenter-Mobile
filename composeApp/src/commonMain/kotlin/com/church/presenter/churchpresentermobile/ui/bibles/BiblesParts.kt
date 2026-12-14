@@ -1,12 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -19,13 +17,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,53 +63,6 @@ internal fun Overline(text: String, modifier: Modifier = Modifier, color: Color 
         modifier = modifier,
     )
 }
-
-/**
- * The design's full-width buttons: accent (primary), quiet (neutral card) and danger.
- * 13 radius, bold 14, a leading icon where one is given.
- */
-internal enum class ButtonKind { PRIMARY, QUIET, DANGER }
-
-@Composable
-internal fun BiblesButton(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    kind: ButtonKind = ButtonKind.PRIMARY,
-    icon: ImageVector? = null,
-    height: Dp = 50.dp,
-    enabled: Boolean = true,
-    tag: String? = null,
-) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(13.dp)
-    val (fill, ink, edge) = when (kind) {
-        ButtonKind.PRIMARY -> Triple(colors.accent, colors.onAccentButton, Color.Transparent)
-        ButtonKind.QUIET -> Triple(colors.quietFill, colors.text, colors.cardEdge)
-        ButtonKind.DANGER -> Triple(
-            colors.danger.copy(alpha = if (colors.isDark) 0.12f else 0.06f),
-            colors.danger,
-            colors.danger.copy(alpha = 0.3f),
-        )
-    }
-    Row(
-        modifier = modifier
-            .then(if (tag != null) Modifier.testTag(tag) else Modifier)
-            .height(height)
-            .clip(shape)
-            .background(if (enabled) fill else fill.copy(alpha = fill.alpha * DISABLED_ALPHA))
-            .border(1.dp, edge, shape)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(16.dp))
-        Text(label, color = ink, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-    }
-}
-
-private const val DISABLED_ALPHA = 0.4f
 
 /** A card: faint fill, hairline, 14 radius — every grouped block in the design. */
 @Composable

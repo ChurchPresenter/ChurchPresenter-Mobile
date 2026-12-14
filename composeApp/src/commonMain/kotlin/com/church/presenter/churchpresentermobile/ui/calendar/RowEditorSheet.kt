@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
@@ -134,8 +137,8 @@ internal fun RowEditorContent(
             onMove = onMove,
             onRemove = onRemove,
         )
-        CalendarPrimaryButton(
-            label = stringResource(Res.string.calendar_save_row),
+        StandardButton(
+            text = stringResource(Res.string.calendar_save_row),
             onClick = {
                 val edited = when (row) {
                     is PlanRow.Section -> row.copy(title = title.trim().ifEmpty { row.title }, color = color)
@@ -189,25 +192,25 @@ private fun RowPlaceButtons(
     onMove: (delta: Int) -> Unit,
     onRemove: () -> Unit,
 ) {
-    CalendarSecondaryButton(
-        label = null,
+    IconButton(
         icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
         contentDescription = stringResource(Res.string.calendar_move_up),
         onClick = { if (canMoveUp) onMove(-1) },
         modifier = Modifier.testTag(CalendarTags.ROW_UP),
+        style = IconButtonStyle.Tile,
     )
-    CalendarSecondaryButton(
-        label = null,
+    IconButton(
         icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
         contentDescription = stringResource(Res.string.calendar_move_down),
         onClick = { if (canMoveDown) onMove(1) },
         modifier = Modifier.testTag(CalendarTags.ROW_DOWN),
+        style = IconButtonStyle.Tile,
     )
-    CalendarSecondaryButton(
-        label = null,
+    IconButton(
         icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
         contentDescription = stringResource(Res.string.calendar_remove_row),
         onClick = onRemove,
         modifier = Modifier.testTag(CalendarTags.ROW_REMOVE),
+        style = IconButtonStyle.Tile,
     )
 }

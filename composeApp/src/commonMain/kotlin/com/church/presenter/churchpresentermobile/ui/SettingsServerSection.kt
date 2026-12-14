@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_close
@@ -284,7 +287,13 @@ private fun StatusCard(
         if (verdict.tone == ConnectionTone.BAD) {
             TintButton(label = label, tint = tone, onClick = onRecheck, modifier = tag)
         } else {
-            PlainButton(label = label, onClick = onRecheck, modifier = tag)
+            StandardButton(
+                text = label,
+                onClick = onRecheck,
+                modifier = tag,
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
         }
     }
     val container = Modifier

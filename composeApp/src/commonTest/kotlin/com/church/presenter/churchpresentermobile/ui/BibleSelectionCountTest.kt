@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -47,15 +50,15 @@ class BibleSelectionCountTest {
         // are about to project.
         showBibleDetail(selectedVerseIndices = setOf(0, 1, 2))
 
-        assertTrue(exists(UiTags.FAB_CAST_BADGE))
-        assertTrue(isShowing("3"))
+        // The count is the cast button's own badge, read with the button.
+        onNodeWithTag(UiTags.FAB_CAST).assert(hasText("3"))
     }
 
     @Test
     fun noBadgeWhenNothingIsSelected() = runComposeUiTest {
         showBibleDetail(selectedVerseIndices = emptySet())
 
-        assertFalse(exists(UiTags.FAB_CAST_BADGE))
+        onNodeWithTag(UiTags.FAB_CAST).assert(!hasText("", substring = true))
     }
 
     // ── The action buttons ───────────────────────────────────────────────

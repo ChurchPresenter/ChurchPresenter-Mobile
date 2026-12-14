@@ -171,29 +171,3 @@ internal fun TintButton(
     }
 }
 
-@Composable
-internal fun PlainButton(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    height: Dp = 42.dp,
-    fontSize: TextUnit = 14.5.sp,
-    leading: ImageVector? = null,
-) {
-    val look = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
-    Row(
-        modifier = modifier
-            .height(height)
-            .clip(shape)
-            .background(look.surface)
-            .border(1.dp, look.border, shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (leading != null) Icon(leading, contentDescription = null, tint = look.text, modifier = Modifier.size(18.dp))
-        Text(label, color = look.text, fontSize = fontSize, fontWeight = FontWeight.Bold)
-    }
-}

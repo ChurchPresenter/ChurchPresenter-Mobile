@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.composables.button
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BadgedBox
@@ -9,18 +10,29 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFabDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
+import com.church.presenter.churchpresentermobile.composables.foundation.Spinner
 import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
 import com.church.presenter.churchpresentermobile.composables.foundation.disabledLook
 import com.church.presenter.churchpresentermobile.composables.foundation.floatingRest
 import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberSpinnerVisible
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
@@ -39,6 +51,9 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  *   schedule, [ButtonIntent.Critical] clears or pauses, [ButtonIntent.Neutral] selects.
  * @param enabled whether the button can be pressed.
  * @param badge a count over the top-right corner; 0 shows none.
+ * @param loading the request this button sent is still waiting: it stops taking presses at
+ *   once, keeps its colors, and shows the spinner in place of the icon (States board timing).
+ * @param loadingDescription what the spinner means, for a screen reader.
  */
 @Composable
 fun FloatingActionButton(
@@ -50,27 +65,45 @@ fun FloatingActionButton(
     intent: ButtonIntent = ButtonIntent.Success,
     enabled: Boolean = true,
     badge: Int = 0,
+    loading: Boolean = false,
+    loadingDescription: String? = null,
 ) {
     val elevation = AppTheme.elevation
     val rest = AppTheme.colors.floatingRest(intent)
+    val active = enabled && !loading
+    // Loading keeps the button's own colors; only disabled greys it out.
     val look = if (enabled) rest else AppTheme.colors.disabledLook(rest, seeThrough = false)
+    val spinning by rememberSpinnerVisible(loading)
     val shadow = if (enabled) {
         FloatingActionButtonDefaults.elevation(elevation.level2, elevation.level1, elevation.level2, elevation.level3)
     } else {
         FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
     }
+    // One node is the button, for a screen reader and a test tag alike: the caller's modifier
+    // lands on the outer box (where a parent's align or padding must act), so the outer box
+    // carries the label, the press, the state and the badge, and Material's button inside
+    // adds none of its own.
     BadgedBox(
         badge = { Badge(badge) },
-        modifier = modifier,
+        modifier = modifier.semantics(mergeDescendants = true) {
+            this.contentDescription = contentDescription
+            role = Role.Button
+            onClick {
+                if (active) onClick()
+                active
+            }
+            if (!active) disabled()
+            if (spinning && loadingDescription != null) stateDescription = loadingDescription
+        },
     ) {
-        WithRipple(rest.layer, ripple = enabled) {
-            // Material's FAB has no `enabled`: a disabled one keeps its press to itself.
+        WithRipple(rest.layer, ripple = active) {
+            // Material's FAB has no `enabled`: a disabled or loading one keeps its press to itself.
             FloatingActionButton(
-                onClick = { if (enabled) onClick() },
+                onClick = { if (active) onClick() },
                 modifier = Modifier
-                    .then(rememberFocusRing(interactionSource, enabled, MobileFabDefaults.Radius))
+                    .then(rememberFocusRing(interactionSource, active, MobileFabDefaults.Radius))
                     .size(MobileFabDefaults.Size)
-                    .then(if (enabled) Modifier else Modifier.semantics { disabled() })
+                    .clearAndSetSemantics {}
                     .then(
                         look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) }
                             ?: Modifier,
@@ -81,7 +114,11 @@ fun FloatingActionButton(
                 elevation = shadow,
                 interactionSource = interactionSource,
             ) {
-                Icon(icon, contentDescription, Modifier.size(MobileFabDefaults.IconSize))
+                Box(contentAlignment = Alignment.Center) {
+                    // Labelled on the outer box: the icon and the spinner only draw.
+                    Icon(icon, null, Modifier.size(MobileFabDefaults.IconSize).alpha(if (spinning) 0f else 1f))
+                    if (spinning) Spinner(look.content, MobileFabDefaults.IconSize, null)
+                }
             }
         }
     }

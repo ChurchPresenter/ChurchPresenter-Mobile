@@ -14,6 +14,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
@@ -23,10 +29,8 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -36,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -233,21 +236,13 @@ fun SongEditorScreen(
             }
 
             item {
-                TextButton(
+                StandardButton(
+                    text = stringResource(Res.string.editor_add_section),
                     onClick = { viewModel.addSection() },
                     modifier = Modifier.testTag(LibraryTags.ADD_VERSE),
-                ) {
-                    Icon(
-                        vectorResource(IconsRes.drawable.ic_add),
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Text(
-                        text = stringResource(Res.string.editor_add_section),
-                        modifier = Modifier.padding(start = 6.dp),
-                        fontSize = 13.sp,
-                    )
-                }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    icon = vectorResource(IconsRes.drawable.ic_add),
+                )
             }
             item { Box(Modifier.size(AppTheme.spacing.spacing16)) }
         }
@@ -344,7 +339,7 @@ private fun SectionCard(
                 icon = vectorResource(IconsRes.drawable.ic_delete),
                 description = stringResource(Res.string.editor_remove_section),
                 onClick = onRemove,
-                tint = colors.danger,
+                style = IconButtonStyle.Critical,
                 modifier = Modifier.testTag(LibraryTags.verseRemove(index)),
             )
         }
@@ -356,20 +351,10 @@ private fun IconAction(
     icon: ImageVector,
     description: String,
     onClick: () -> Unit,
-    tint: Color? = null,
+    style: IconButtonStyle = IconButtonStyle.Plain,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalAppColors.current
-    Icon(
-        imageVector = icon,
-        contentDescription = description,
-        tint = tint ?: colors.muted,
-        modifier = modifier
-            .clip(AppTheme.shapes.radius12)
-            .clickable(onClick = onClick)
-            .padding(6.dp)
-            .size(16.dp),
-    )
+    IconButton(icon, description, onClick, modifier, style = style, size = IconButtonSize.ExtraSmall)
 }
 
 @Composable
@@ -422,35 +407,19 @@ internal fun EditorActions(canSave: Boolean, onCancel: () -> Unit, onSave: () ->
             .padding(AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .testTag(LibraryTags.CANCEL)
-                .clip(AppTheme.shapes.radius12)
-                .background(colors.surface)
-                .clickable(onClick = onCancel)
-                .padding(vertical = 13.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(Res.string.editor_cancel), color = colors.text, fontSize = 14.sp)
-        }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .testTag(LibraryTags.SAVE)
-                .clip(AppTheme.shapes.radius12)
-                .background(if (canSave) colors.accent else colors.surface)
-                .clickable(enabled = canSave, onClick = onSave)
-                .padding(vertical = 13.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = stringResource(Res.string.editor_save),
-                color = if (canSave) colors.onAccent else colors.muted,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.editor_cancel),
+            onClick = onCancel,
+            modifier = Modifier.weight(1f).testTag(LibraryTags.CANCEL),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.editor_save),
+            onClick = onSave,
+            modifier = Modifier.weight(1f).testTag(LibraryTags.SAVE),
+            enabled = canSave,
+        )
     }
 }
 
@@ -461,14 +430,22 @@ internal fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
         title = { Text(stringResource(Res.string.editor_discard_title)) },
         text = { ScrollingDialogBody { Text(stringResource(Res.string.editor_discard_body)) } },
         confirmButton = {
-            TextButton(onClick = onDiscard, modifier = Modifier.testTag(LibraryTags.DISCARD)) {
-                Text(stringResource(Res.string.editor_discard_confirm))
-            }
+            StandardButton(
+                text = stringResource(Res.string.editor_discard_confirm),
+                onClick = onDiscard,
+                modifier = Modifier.testTag(LibraryTags.DISCARD),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onKeepEditing, modifier = Modifier.testTag(LibraryTags.KEEP_EDITING)) {
-                Text(stringResource(Res.string.editor_keep_editing))
-            }
+            StandardButton(
+                text = stringResource(Res.string.editor_keep_editing),
+                onClick = onKeepEditing,
+                modifier = Modifier.testTag(LibraryTags.KEEP_EDITING),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

@@ -18,13 +18,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_block
 import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_upload_file
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
@@ -46,6 +47,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -311,33 +313,22 @@ fun PresentationScreen(
                     modifier        = Modifier.align(Alignment.BottomEnd),
                     extraLeadingContent = {
                         // Upload Presentation FAB — picker is live
-                        val neutralShadow = if (colors.isDark) {
-                            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
-                        } else {
-                            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
-                        }
                         if (isUploading) {
-                            Box(
-                                modifier = Modifier
-                                    .size(50.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(colors.surfaceElevated)
-                                    .testTag(UiTags.PRESENTATION_UPLOADING),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(22.dp),
-                                    color = colors.accent,
-                                    strokeWidth = 2.5.dp,
-                                )
-                            }
-                        } else {
-                            SquareFab(
+                            // Uploading: the same button, waiting, so it cannot start a second upload.
+                            FloatingActionButton(
                                 icon = vectorResource(IconsRes.drawable.ic_upload_file),
                                 contentDescription = stringResource(Res.string.presentation_upload_file),
-                                containerColor = colors.surfaceElevated,
-                                iconColor = colors.accent,
-                                shadowColor = neutralShadow,
+                                intent = ButtonIntent.Neutral,
+                                onClick = {},
+                                modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOADING),
+                                loading = true,
+                                loadingDescription = stringResource(Res.string.cd_waiting_for_desktop),
+                            )
+                        } else {
+                            FloatingActionButton(
+                                icon = vectorResource(IconsRes.drawable.ic_upload_file),
+                                contentDescription = stringResource(Res.string.presentation_upload_file),
+                                intent = ButtonIntent.Neutral,
                                 onClick = { launchPicker() },
                                 modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD),
                             )
@@ -364,14 +355,10 @@ fun PresentationScreen(
                 onAddToSchedule = { viewModel.addToSchedule() },
                 modifier        = Modifier.align(Alignment.BottomEnd),
                 extraLeadingContent = {
-                    val neutralShadow = if (colors.isDark) androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.5f)
-                        else androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f)
-                    SquareFab(
+                    FloatingActionButton(
                         icon = vectorResource(IconsRes.drawable.ic_block),
                         contentDescription = stringResource(Res.string.presentation_upload_file),
-                        containerColor = colors.surfaceElevated,
-                        iconColor = colors.muted,
-                        shadowColor = neutralShadow,
+                        intent = ButtonIntent.Neutral,
                         modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD_BLOCKED),
                         onClick = {
                             coroutineScope.launch {

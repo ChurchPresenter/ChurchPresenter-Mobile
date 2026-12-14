@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
@@ -13,10 +12,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.IconTileButton
-import com.church.presenter.churchpresentermobile.ui.SquareFab
 import com.church.presenter.churchpresentermobile.ui.UploadProgressOverlay
 import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
-import com.church.presenter.churchpresentermobile.ui.library.SheetButton
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorField
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorSwatch
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -50,41 +47,9 @@ class SmallPartsScreenshotTest {
             IconTileButton(
                 icon = vectorResource(IconsRes.drawable.ic_cast),
                 contentDescription = "Cast",
-                tint = LocalAppColors.current.accent,
                 onClick = {},
             )
         }
-    }
-
-    @Test
-    fun squareFab() = screenshot("square-fab__default", width = null) {
-        Padded {
-            SquareFab(
-                icon = vectorResource(IconsRes.drawable.ic_add),
-                contentDescription = "Add",
-                containerColor = LocalAppColors.current.accent,
-                iconColor = Color.White,
-                shadowColor = LocalAppColors.current.accent,
-                onClick = {},
-            )
-        }
-    }
-
-    @Test
-    fun sheetButton() = screenshot("sheet-button__default") {
-        Padded { SheetButton(label = "Sync now", onClick = {}) }
-    }
-
-    @Test
-    fun sheetButtonDestructive() = screenshot("sheet-button__destructive") {
-        Padded { SheetButton(label = "Delete everything", isDestructive = true, onClick = {}) }
-    }
-
-    @Test
-    fun sheetButtonDisabled() = screenshot("sheet-button__disabled") {
-        // Disabled is a real state with its own tint, and one a behavioural test
-        // can only read off the semantics tree — never see.
-        Padded { SheetButton(label = "Sync now", enabled = false, onClick = {}) }
     }
 
     @Test

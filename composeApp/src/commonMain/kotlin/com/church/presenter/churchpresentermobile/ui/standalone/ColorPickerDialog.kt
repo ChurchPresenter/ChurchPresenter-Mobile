@@ -15,7 +15,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +29,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.color_blue
 import com.church.presenter.churchpresentermobile.strings.color_green
@@ -116,18 +118,21 @@ internal fun ColorPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            StandardButton(
+                text = stringResource(Res.string.settings_save),
                 onClick = { onPick(hex); onDismiss() },
                 modifier = Modifier.testTag(COLOR_PICKER_SAVE),
-            ) {
-                Text(stringResource(Res.string.settings_save))
-            }
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            TextButton(
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_cancel),
                 onClick = onDismiss,
                 modifier = Modifier.testTag(COLOR_PICKER_CANCEL),
-            ) { Text(stringResource(Res.string.qa_admin_cancel)) }
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

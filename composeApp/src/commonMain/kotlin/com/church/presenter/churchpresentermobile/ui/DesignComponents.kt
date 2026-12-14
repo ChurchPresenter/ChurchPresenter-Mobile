@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -259,33 +257,6 @@ fun SettingsField(
             Spacer(Modifier.height(4.dp))
             Text(error, color = colors.danger, fontSize = 11.sp)
         }
-    }
-}
-
-/** Full-width bordered surface button (Settings "Scan QR Code" / "Check Server Status"). */
-@Composable
-fun OutlineActionButton(
-    label: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(48.dp)
-            .clip(RoundedCornerShape(13.dp))
-            .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(13.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Icon(icon, contentDescription = null, tint = colors.text, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(9.dp))
-        Text(label, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }
 

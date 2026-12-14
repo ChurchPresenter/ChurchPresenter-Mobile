@@ -2,6 +2,10 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
@@ -66,9 +70,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -121,27 +123,25 @@ internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modif
                 .navigationBarsPadding(),
         ) {
             when (ui.phase) {
-                is ConvertPhase.Unreadable -> BiblesButton(
-                    stringResource(Res.string.bibles_convert_choose_another),
-                    actions.onPick,
-                    Modifier.fillMaxWidth(),
-                    ButtonKind.QUIET,
-                    tag = BiblesTags.CONVERT_PICK,
+                is ConvertPhase.Unreadable -> StandardButton(
+                    text = stringResource(Res.string.bibles_convert_choose_another),
+                    onClick = actions.onPick,
+                    modifier = Modifier.fillMaxWidth().testTag(BiblesTags.CONVERT_PICK),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
                 )
                 is ConvertPhase.Installed -> ReadyButtons(actions.onDone, actions.onOpen)
-                ConvertPhase.Empty -> BiblesButton(
-                    stringResource(Res.string.bibles_convert_choose),
-                    actions.onPick,
-                    Modifier.fillMaxWidth(),
+                ConvertPhase.Empty -> StandardButton(
+                    text = stringResource(Res.string.bibles_convert_choose),
+                    onClick = actions.onPick,
+                    modifier = Modifier.fillMaxWidth().testTag(BiblesTags.CONVERT_PICK),
                     icon = vectorResource(IconsRes.drawable.ic_file_open_outlined),
-                    tag = BiblesTags.CONVERT_PICK,
                 )
-                else -> BiblesButton(
-                    stringResource(Res.string.bibles_convert_install),
-                    actions.onConvert,
-                    Modifier.fillMaxWidth(),
+                else -> StandardButton(
+                    text = stringResource(Res.string.bibles_convert_install),
+                    onClick = actions.onConvert,
+                    modifier = Modifier.fillMaxWidth().testTag(BiblesTags.CONVERT_INSTALL),
                     enabled = ui.phase is ConvertPhase.Ready && ui.title.isNotBlank(),
-                    tag = BiblesTags.CONVERT_INSTALL,
                 )
             }
         }
@@ -472,15 +472,21 @@ internal fun InstalledList(
                 ScrollingDialogBody { Text(stringResource(Res.string.bibles_remove_body), color = colors.secondary) }
             },
             confirmButton = {
-                TextButton(
+                StandardButton(
+                    text = stringResource(Res.string.bibles_remove),
                     onClick = { onRemove(bible.id); confirming = null },
                     modifier = Modifier.testTag(BiblesTags.REMOVE_CONFIRM),
-                ) { Text(stringResource(Res.string.bibles_remove), color = colors.danger) }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Critical,
+                )
             },
             dismissButton = {
-                TextButton(
+                StandardButton(
+                    text = stringResource(Res.string.action_cancel),
                     onClick = { confirming = null },
-                ) { Text(stringResource(Res.string.action_cancel), color = colors.muted) }
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
+                )
             },
         )
     }
@@ -541,14 +547,12 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
         )
-        IconButton(onClick = onRemove, modifier = Modifier.testTag(BiblesTags.remove(bible.id)).size(36.dp)) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_delete_outlined),
-                contentDescription = stringResource(Res.string.bibles_remove),
-                tint = colors.muted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+            contentDescription = stringResource(Res.string.bibles_remove),
+            onClick = onRemove,
+            modifier = Modifier.testTag(BiblesTags.remove(bible.id)),
+        )
     }
 }
 

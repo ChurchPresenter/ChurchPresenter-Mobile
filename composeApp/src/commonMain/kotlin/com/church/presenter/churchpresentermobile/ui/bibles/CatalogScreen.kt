@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_search_outlined
@@ -35,7 +37,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -109,14 +110,13 @@ internal fun BackHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconButton(onClick = onBack, modifier = Modifier.testTag(backTag).size(28.dp)) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_arrow_back),
-                contentDescription = stringResource(Res.string.cd_back),
-                tint = colors.accent,
-                modifier = Modifier.size(20.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_arrow_back),
+            contentDescription = stringResource(Res.string.cd_back),
+            onClick = onBack,
+            modifier = Modifier.testTag(backTag),
+            style = IconButtonStyle.Accent,
+        )
         Column(Modifier.weight(1f)) {
             Text(title, color = colors.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em)
             Text(

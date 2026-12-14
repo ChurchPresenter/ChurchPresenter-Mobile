@@ -16,22 +16,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_wifi
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -151,15 +150,13 @@ fun ConnectSetupScreen(
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ),
                 actions = {
-                    TextButton(
-                        modifier = Modifier.testTag(UiTags.CONNECT_SKIP_TOP),
+                    StandardButton(
+                        text = stringResource(Res.string.connect_setup_skip_button),
                         onClick = onSkip,
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    ) {
-                        Text(stringResource(Res.string.connect_setup_skip_button))
-                    }
+                        modifier = Modifier.testTag(UiTags.CONNECT_SKIP_TOP),
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
+                    )
                 }
             )
         }
@@ -243,9 +240,11 @@ fun ConnectSetupScreen(
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(Modifier.height(6.dp))
-                    TextButton(onClick = { showManualEntry = true }) {
-                        Text(stringResource(Res.string.connect_setup_manual_entry_toggle))
-                    }
+                    StandardButton(
+                        text = stringResource(Res.string.connect_setup_manual_entry_toggle),
+                        onClick = { showManualEntry = true },
+                        hierarchy = ButtonHierarchy.Tertiary,
+                    )
                 } else {
                     if (!cameraAvailable) {
                         Text(
@@ -301,16 +300,17 @@ fun ConnectSetupScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Button(
+                        StandardButton(
+                            text = stringResource(Res.string.connect_setup_manual_apply_button),
                             onClick = { applyManualEntry() },
                             modifier = Modifier.testTag(UiTags.CONNECT_APPLY),
-                        ) {
-                            Text(stringResource(Res.string.connect_setup_manual_apply_button))
-                        }
+                        )
                         if (cameraAvailable) {
-                            TextButton(onClick = { showManualEntry = false }) {
-                                Text(stringResource(Res.string.connect_setup_scan_instead_toggle))
-                            }
+                            StandardButton(
+                                text = stringResource(Res.string.connect_setup_scan_instead_toggle),
+                                onClick = { showManualEntry = false },
+                                hierarchy = ButtonHierarchy.Tertiary,
+                            )
                         }
                     }
                 }
@@ -352,29 +352,22 @@ fun ConnectSetupScreen(
             HorizontalDivider()
 
             // ── Done / Skip buttons ────────────────────────────────────────────
-            Button(
+            StandardButton(
+                text = stringResource(Res.string.connect_setup_done_button),
                 onClick = onDone,
-                modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_DONE),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-            ) {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_check),
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(Modifier.size(8.dp))
-                Text(
-                    text = stringResource(Res.string.connect_setup_done_button),
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
+                modifier = Modifier.testTag(UiTags.CONNECT_DONE),
+                icon = vectorResource(IconsRes.drawable.ic_check),
+                fullWidth = true,
+            )
 
-            OutlinedButton(
+            StandardButton(
+                text = stringResource(Res.string.connect_setup_skip_button),
                 onClick = onSkip,
-                modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_SKIP),
-            ) {
-                Text(stringResource(Res.string.connect_setup_skip_button))
-            }
+                modifier = Modifier.testTag(UiTags.CONNECT_SKIP),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                fullWidth = true,
+            )
 
             Text(
                 text = stringResource(Res.string.connect_setup_skip_note),

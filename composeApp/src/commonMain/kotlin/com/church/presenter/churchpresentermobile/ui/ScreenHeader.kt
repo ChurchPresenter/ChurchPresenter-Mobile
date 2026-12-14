@@ -1,9 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,20 +9,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_menu
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -37,6 +34,7 @@ import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_schedule
 import com.church.presenter.churchpresentermobile.strings.cd_settings
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -80,28 +78,23 @@ fun ScreenHeader(
     ) {
         when {
             onBack != null -> {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),
+                IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_arrow_back),
                     contentDescription = stringResource(Res.string.cd_back),
-                    tint = colors.accent,
-                    modifier = Modifier
-                        .size(24.dp)
-                        .testTag(UiTags.HEADER_BACK)
-                        .clickable(onClick = onBack),
+                    onClick = onBack,
+                    modifier = Modifier.testTag(UiTags.HEADER_BACK),
+                    style = IconButtonStyle.Accent,
                 )
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(AppTheme.spacing.spacing04))
             }
             onMenu != null -> {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_menu),
+                IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_menu),
                     contentDescription = stringResource(Res.string.cd_schedule),
-                    tint = colors.text,
-                    modifier = Modifier
-                        .size(22.dp)
-                        .testTag(UiTags.HEADER_MENU)
-                        .clickable(onClick = onMenu),
+                    onClick = onMenu,
+                    modifier = Modifier.testTag(UiTags.HEADER_MENU),
                 )
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(AppTheme.spacing.spacing04))
             }
         }
 
@@ -141,43 +134,36 @@ fun ScreenHeader(
     }
 }
 
-/** 34×34 rounded-square settings gear button (surface + hairline border). */
+/** The header's settings gear: a Tile icon button. */
 @Composable
 fun GearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
     IconTileButton(
         icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
         contentDescription = stringResource(Res.string.cd_settings),
-        tint = colors.muted,
         onClick = onClick,
         modifier = modifier,
     )
 }
 
-/** Generic 34×34 rounded-square icon button with surface bg + hairline border. */
+/**
+ * An icon button for headers, drawers and rows: the shared [IconButton], a Tile (surface
+ * and hairline) unless [style] says otherwise, at one of Material 3's [size]s.
+ */
 @Composable
 fun IconTileButton(
     icon: ImageVector,
     contentDescription: String,
-    tint: androidx.compose.ui.graphics.Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    style: IconButtonStyle = IconButtonStyle.Tile,
+    size: IconButtonSize = IconButtonSize.Small,
 ) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = modifier
-            .size(34.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = tint,
-            modifier = Modifier.size(18.dp),
-        )
-    }
+    IconButton(
+        icon = icon,
+        contentDescription = contentDescription,
+        onClick = onClick,
+        modifier = modifier,
+        style = style,
+        size = size,
+    )
 }

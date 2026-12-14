@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.rememberScrollState
@@ -12,7 +15,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -164,12 +166,21 @@ private fun ClearCanvasDialog(onClear: () -> Unit, onDismiss: () -> Unit) {
         title = { Text(stringResource(Res.string.canvas_clear_canvas_title)) },
         text = { Text(stringResource(Res.string.canvas_clear_canvas_body)) },
         confirmButton = {
-            TextButton(onClick = onClear, modifier = Modifier.testTag(CanvasTags.CLEAR_CANVAS_CONFIRM)) {
-                Text(stringResource(Res.string.canvas_clear), color = colors.danger)
-            }
+            StandardButton(
+                text = stringResource(Res.string.canvas_clear),
+                onClick = onClear,
+                modifier = Modifier.testTag(CanvasTags.CLEAR_CANVAS_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.canvas_cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.canvas_cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }
@@ -191,12 +202,20 @@ private fun RenameDialog(current: String, onSave: (String) -> Unit, onDismiss: (
             )
         },
         confirmButton = {
-            TextButton(onClick = { onSave(name) }, modifier = Modifier.testTag(CanvasTags.RENAME_SAVE)) {
-                Text(stringResource(Res.string.canvas_save))
-            }
+            StandardButton(
+                text = stringResource(Res.string.canvas_save),
+                onClick = { onSave(name) },
+                modifier = Modifier.testTag(CanvasTags.RENAME_SAVE),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.canvas_cancel)) }
+            StandardButton(
+                text = stringResource(Res.string.canvas_cancel),
+                onClick = onDismiss,
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }

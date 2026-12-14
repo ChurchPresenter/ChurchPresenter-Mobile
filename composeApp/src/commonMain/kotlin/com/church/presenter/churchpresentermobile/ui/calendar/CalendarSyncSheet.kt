@@ -16,6 +16,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_cancel
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_denied
@@ -92,6 +95,20 @@ internal fun CalendarSyncSheetContent(
     Spacer(Modifier.height(8.dp))
 }
 
+
+/** Backs out of a pairing in progress: waiting for approval, or scanning an invite. */
+@Composable
+private fun SyncCancelButton(onReset: () -> Unit) {
+    StandardButton(
+        text = stringResource(Res.string.calendar_cancel),
+        onClick = onReset,
+        modifier = Modifier.testTag(SheetTags.SYNC_CANCEL),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        fullWidth = true,
+    )
+}
+
 @Composable
 private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: Boolean, actions: SyncActions) {
     val colors = LocalAppColors.current
@@ -135,13 +152,15 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
             HintText(stringResource(Res.string.calendar_sync_or_ask))
             if (!canReachDesktop) HintText(stringResource(Res.string.calendar_sync_enroll_needs_desktop))
             Spacer(Modifier.height(6.dp))
-            CalendarSecondaryButton(
-                label = stringResource(
+            StandardButton(
+                text = stringResource(
                     if (flow == EnrollFlow.Idle) Res.string.calendar_sync_enroll else Res.string.calendar_try_again,
                 ),
                 onClick = actions.onEnroll,
-                enabled = canReachDesktop,
                 modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_ENROLL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                enabled = canReachDesktop,
             )
         }
         is EnrollFlow.WaitingForApproval -> {
@@ -160,11 +179,7 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(16.dp))
-            CalendarSecondaryButton(
-                stringResource(Res.string.calendar_cancel),
-                onClick = actions.onReset,
-                modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_CANCEL),
-            )
+            SyncCancelButton(actions.onReset)
         }
         EnrollFlow.ScanQr -> {
             TitleText(stringResource(Res.string.calendar_sync_scan_title), size = 16)
@@ -176,11 +191,7 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN),
             )
             Spacer(Modifier.height(8.dp))
-            CalendarSecondaryButton(
-                stringResource(Res.string.calendar_cancel),
-                onClick = actions.onReset,
-                modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_CANCEL),
-            )
+            SyncCancelButton(actions.onReset)
         }
         EnrollFlow.Done -> {
             Text(
@@ -208,15 +219,17 @@ private fun EnrolledPanel(status: SyncStatus, actions: SyncActions) {
     Text(line, color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     Spacer(Modifier.height(14.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-        CalendarPrimaryButton(
-            stringResource(Res.string.calendar_sync_now),
+        StandardButton(
+            text = stringResource(Res.string.calendar_sync_now),
             onClick = actions.onSyncNow,
             modifier = Modifier.weight(1f).testTag(SheetTags.SYNC_NOW),
         )
-        CalendarSecondaryButton(
-            stringResource(Res.string.calendar_sync_leave),
+        StandardButton(
+            text = stringResource(Res.string.calendar_sync_leave),
             onClick = actions.onLeave,
             modifier = Modifier.testTag(SheetTags.SYNC_LEAVE),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
         )
     }
 }

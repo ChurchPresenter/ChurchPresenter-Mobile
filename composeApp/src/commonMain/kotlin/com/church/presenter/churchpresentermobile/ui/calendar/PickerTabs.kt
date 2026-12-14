@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -67,21 +69,13 @@ internal fun PickerCard(
             TitleText(title, size = 14)
             if (subtitle.isNotEmpty()) MutedText(subtitle)
         }
-        Box(
-            modifier = Modifier
-                .size(28.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(colors.accentTint)
-                .clickable(onClick = onAdd),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_add),
-                contentDescription = stringResource(Res.string.calendar_tap_add),
-                tint = colors.accent,
-                modifier = Modifier.size(16.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_add),
+            contentDescription = stringResource(Res.string.calendar_tap_add),
+            onClick = onAdd,
+            style = IconButtonStyle.Accent,
+            size = IconButtonSize.ExtraSmall,
+        )
     }
 }
 

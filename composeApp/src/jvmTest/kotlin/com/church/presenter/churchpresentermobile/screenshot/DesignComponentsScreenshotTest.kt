@@ -3,14 +3,10 @@ package com.church.presenter.churchpresentermobile.screenshot
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_cast
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.LiveToast
-import com.church.presenter.churchpresentermobile.ui.OutlineActionButton
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SearchField
 import com.church.presenter.churchpresentermobile.ui.SegmentedControl
@@ -131,17 +127,6 @@ class DesignComponentsScreenshotTest {
                 passwordVisible = true,
                 onTogglePasswordVisible = {},
                 mono = true,
-            )
-        }
-    }
-
-    @Test
-    fun outlineActionButton() = screenshot("outline-action-button__default") {
-        Padded {
-            OutlineActionButton(
-                label = "Cast to computer",
-                icon = vectorResource(IconsRes.drawable.ic_cast),
-                onClick = {},
             )
         }
     }

@@ -11,7 +11,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +25,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.library_clear_action
@@ -220,12 +222,14 @@ private fun ClearRow(
 ) {
     val colors = LocalAppColors.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        SheetButton(
-            label = label,
-            isDestructive = true,
-            enabled = enabled,
+        StandardButton(
+            text = label,
             onClick = onClick,
             modifier = Modifier.testTag(tag),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
+            enabled = enabled,
+            fullWidth = true,
         )
         Text(text = detail, color = colors.muted, fontSize = 11.sp)
     }
@@ -243,14 +247,22 @@ private fun ClearConfirmDialog(
         title = { Text(title) },
         text = { ScrollingDialogBody { Text(body) } },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag(LibraryTags.CLEAR_CONFIRM)) {
-                Text(stringResource(Res.string.library_clear_action))
-            }
+            StandardButton(
+                text = stringResource(Res.string.library_clear_action),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(LibraryTags.CLEAR_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(LibraryTags.CLEAR_CANCEL)) {
-                Text(stringResource(Res.string.editor_cancel))
-            }
+            StandardButton(
+                text = stringResource(Res.string.editor_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(LibraryTags.CLEAR_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
         },
     )
 }
