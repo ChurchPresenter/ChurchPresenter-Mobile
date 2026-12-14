@@ -1,48 +1,36 @@
 package com.church.presenter.churchpresentermobile.composables.navigation
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.defaults.BadgeDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.NavigationBarDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
-import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
-import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.collectIsKeyboardFocusedAsState
-import com.church.presenter.churchpresentermobile.composables.foundation.controlState
-import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import androidx.compose.material3.NavigationBar as MaterialNavigationBar
 
 /**
  * The phone's bottom tab bar, from the Navigation board: at most five destinations of
- * equal width, each an icon in a 56×32dp pill over its label.
+ * equal width, each an icon in a pill over its label: Material3's [MaterialNavigationBar] and
+ * [NavigationBarItem], restyled.
  *
  * A tablet (600dp and wider) shows the same destinations in a [NavigationRail].
  *
@@ -59,54 +47,52 @@ fun NavigationBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = AppTheme.colors
-    Row(
+    val edge = colors.border
+    MaterialNavigationBar(
         modifier = modifier
-            .fillMaxWidth()
             .height(NavigationBarDefaults.Height)
-            .background(colors.surface)
-            .drawBehind { drawLine(colors.border, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
-            .selectableGroup(),
-        verticalAlignment = Alignment.CenterVertically,
+            .drawBehind { drawLine(edge, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) },
+        containerColor = colors.surface,
+        contentColor = colors.muted,
+        tonalElevation = 0.dp,
+        windowInsets = WindowInsets(0),
     ) {
+        val itemColors = boardNavigationBarItemColors()
         items.forEach { item ->
-            NavigationBarItem(item, item.key == selectedKey, Modifier.weight(1f).fillMaxHeight()) { onSelect(item.key) }
+            val source = remember { MutableInteractionSource() }
+            WithRipple(colors.text, ripple = item.enabled) {
+                NavigationBarItem(
+                    selected = item.key == selectedKey,
+                    onClick = { onSelect(item.key) },
+                    icon = { NavigationIcon(item, NavigationBarDefaults.IconSize) },
+                    modifier = rememberFocusRing(source, item.enabled, null, inside = true).badgeCount(item.badge),
+                    enabled = item.enabled,
+                    label = { NavigationLabel(item.label) },
+                    colors = itemColors,
+                    interactionSource = source,
+                )
+            }
         }
     }
 }
 
-/** One tab-bar destination: the icon in its pill over the label. Also the compact rail's item. */
+/** A destination's icon with its count badge: the tab bar's and the compact rail's. */
 @Composable
-internal fun NavigationBarItem(item: NavigationItem, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val source = remember { MutableInteractionSource() }
-    val hovered by source.collectIsHoveredAsState()
-    val pressed by source.collectIsPressedAsState()
-    val focused by source.collectIsKeyboardFocusedAsState()
-    val state = controlState(item.enabled, loading = false, hovered = hovered, pressed = pressed, focused = focused)
-    val colors = AppTheme.colors.navigationColors(selected, state, AppTheme.colors.muted)
-    val fill by animateColorAsState(colors.fill, tween(TRANSITION_MILLIS, easing = EaseOut))
-    Column(
-        modifier = modifier.selectable(selected, source, null, item.enabled, Role.Tab, onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(NavigationBarDefaults.LabelGap, Alignment.CenterVertically),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(NavigationBarDefaults.PillWidth, NavigationBarDefaults.PillHeight)
-                .focusRing(state, AppTheme.colors.focusRing, null)
-                .background(fill, AppTheme.shapes.full),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(item.icon, null, Modifier.size(NavigationBarDefaults.IconSize), tint = colors.content)
-            Badge(
-                count = item.badge,
-                modifier = Modifier.align(Alignment.TopEnd).offset(x = BadgeDefaults.Offset, y = -BadgeDefaults.Offset),
-            )
-        }
-        Text(
-            text = item.label,
-            style = AppTheme.typography.labelSmall.copy(color = colors.content),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+internal fun NavigationIcon(item: NavigationItem, size: Dp) {
+    BadgedBox(badge = { Badge(item.badge) }) {
+        Icon(item.icon, null, Modifier.size(size))
     }
+}
+
+/**
+ * Puts a destination's [count] back in what a screen reader says: Material clears the icon
+ * slot's semantics when there is a label, and the badge sits in that slot.
+ */
+internal fun Modifier.badgeCount(count: Int): Modifier =
+    if (count > 0) semantics { text = AnnotatedString(count.toString()) } else this
+
+/** A destination's one-line label under its pill. */
+@Composable
+internal fun NavigationLabel(label: String) {
+    Text(label, style = AppTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }

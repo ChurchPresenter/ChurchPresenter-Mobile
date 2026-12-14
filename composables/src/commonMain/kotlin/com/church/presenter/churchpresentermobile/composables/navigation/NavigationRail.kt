@@ -1,46 +1,33 @@
 package com.church.presenter.churchpresentermobile.composables.navigation
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.NavigationRailDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.Badge
-import com.church.presenter.churchpresentermobile.composables.foundation.EaseOut
-import com.church.presenter.churchpresentermobile.composables.foundation.TRANSITION_MILLIS
-import com.church.presenter.churchpresentermobile.composables.foundation.collectIsKeyboardFocusedAsState
-import com.church.presenter.churchpresentermobile.composables.foundation.controlState
-import com.church.presenter.churchpresentermobile.composables.foundation.focusRing
+import com.church.presenter.churchpresentermobile.composables.foundation.WithRipple
+import com.church.presenter.churchpresentermobile.composables.foundation.rememberFocusRing
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
  * The tablet's navigation panel, from the Navigation board: 240dp wide, a 48dp row per
- * destination. The same destinations, in the same order, as the phone's [NavigationBar].
+ * destination, each Material3's [NavigationDrawerItem]. The same destinations, in the same order, as the phone's [NavigationBar].
  *
  * @param items the destinations, in order.
  * @param selectedKey the [NavigationItem.key] of the destination on screen.
@@ -57,53 +44,50 @@ fun NavigationRail(
     header: (@Composable () -> Unit)? = null,
 ) {
     val colors = AppTheme.colors
-    val shape = RoundedCornerShape(NavigationRailDefaults.Radius)
-    Column(
-        modifier = modifier
-            .width(NavigationRailDefaults.Width)
-            .background(colors.surface, shape)
-            .border(1.dp, colors.border, shape)
-            .padding(NavigationRailDefaults.Padding),
+    Surface(
+        modifier = modifier.width(NavigationRailDefaults.Width),
+        shape = AppTheme.shapes.radius16,
+        color = colors.surface,
+        contentColor = colors.text,
+        border = BorderStroke(NavigationRailDefaults.Hairline, colors.border),
     ) {
-        header?.invoke()
-        Column(Modifier.selectableGroup()) {
-            items.forEach { item -> NavigationRailRow(item, item.key == selectedKey) { onSelect(item.key) } }
+        Column(Modifier.padding(NavigationRailDefaults.Padding)) {
+            header?.invoke()
+            Column(Modifier.selectableGroup()) {
+                items.forEach { item -> NavigationRailRow(item, item.key == selectedKey) { onSelect(item.key) } }
+            }
         }
     }
 }
 
-/** One 48dp destination row: the rail's, and the drawer's. */
+/**
+ * One 48dp destination row: the rail's, and the drawer's. Material's drawer item has no
+ * `enabled`, so a disabled row says so to a screen reader, takes no tap and draws no ripple.
+ */
 @Composable
 internal fun NavigationRailRow(item: NavigationItem, selected: Boolean, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
-    val hovered by source.collectIsHoveredAsState()
-    val pressed by source.collectIsPressedAsState()
-    val focused by source.collectIsKeyboardFocusedAsState()
-    val state = controlState(item.enabled, loading = false, hovered = hovered, pressed = pressed, focused = focused)
-    val colors = AppTheme.colors.navigationColors(selected, state, AppTheme.colors.secondary)
-    val fill by animateColorAsState(colors.fill, tween(TRANSITION_MILLIS, easing = EaseOut))
-    val shape = RoundedCornerShape(NavigationRailDefaults.RowRadius)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(NavigationRailDefaults.RowHeight)
-            .background(fill, shape)
-            .focusRing(state, AppTheme.colors.focusRing, NavigationRailDefaults.RowRadius, inside = true)
-            .selectable(selected, source, null, item.enabled, Role.Tab, onClick)
-            .padding(horizontal = NavigationRailDefaults.RowPadding),
-        horizontalArrangement = Arrangement.spacedBy(NavigationRailDefaults.IconGap),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(item.icon, null, Modifier.size(NavigationRailDefaults.IconSize), tint = colors.content)
-        Text(
-            text = item.label,
-            modifier = Modifier.weight(1f),
-            style = (if (selected) AppTheme.typography.bodyLargeBold else AppTheme.typography.bodyLargeMedium).copy(
-                color = colors.content,
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+    WithRipple(AppTheme.colors.text, ripple = item.enabled) {
+        NavigationDrawerItem(
+            label = {
+                Text(
+                    text = item.label,
+                    style = if (selected) AppTheme.typography.bodyLargeBold else AppTheme.typography.bodyLargeMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
+            selected = selected,
+            onClick = { if (item.enabled) onClick() },
+            modifier = Modifier
+                .height(NavigationRailDefaults.RowHeight)
+                .then(rememberFocusRing(source, item.enabled, NavigationRailDefaults.RowRadius, inside = true))
+                .semantics { if (!item.enabled) disabled() },
+            icon = { Icon(item.icon, null, Modifier.size(NavigationRailDefaults.IconSize)) },
+            badge = { Badge(item.badge) },
+            shape = AppTheme.shapes.radius12,
+            colors = boardNavigationDrawerItemColors(item.enabled),
+            interactionSource = source,
         )
-        Badge(item.badge)
     }
 }

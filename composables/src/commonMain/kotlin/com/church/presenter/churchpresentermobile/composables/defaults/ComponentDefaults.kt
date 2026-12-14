@@ -335,7 +335,6 @@ internal object TabDefaults {
     val IconSize: Dp = AppSizes.size20
     val IconGap: Dp = AppSpacing.spacing08
     val Indicator: Dp = 3.dp
-    val LayerRadius: Dp = AppRadius.radius12
 }
 
 /** Stepper board. */

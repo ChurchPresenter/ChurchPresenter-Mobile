@@ -7,7 +7,6 @@ import com.church.presenter.churchpresentermobile.composables.dialog.toHex
 import com.church.presenter.churchpresentermobile.composables.feedback.badgeText
 import com.church.presenter.churchpresentermobile.composables.feedback.messageColor
 import com.church.presenter.churchpresentermobile.composables.feedback.messageIcon
-import com.church.presenter.churchpresentermobile.composables.foundation.ControlState
 import com.church.presenter.churchpresentermobile.composables.model.MessageIntent
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.model.NavigationSuiteType
@@ -20,7 +19,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-private const val PRESSED = 0.12f
 
 class LogicTest {
 
@@ -73,18 +71,15 @@ class LogicTest {
 
     @Test
     fun selectedDestinationsAreTintedAndDisabledOnesGray() {
-        val selected = light.navigationColors(selected = true, state = ControlState.Rest, restContent = light.muted)
+        val selected = light.navigationColors(selected = true, enabled = true, restContent = light.muted)
         assertEquals(light.accentTint, selected.fill)
         assertEquals(light.accent, selected.content)
-        val rest = light.navigationColors(selected = false, state = ControlState.Rest, restContent = light.muted)
+        val rest = light.navigationColors(selected = false, enabled = true, restContent = light.muted)
         assertEquals(Color.Transparent, rest.fill)
         assertEquals(light.muted, rest.content)
-        val disabled =
-            light.navigationColors(selected = false, state = ControlState.Disabled, restContent = light.muted)
+        val disabled = light.navigationColors(selected = true, enabled = false, restContent = light.muted)
         assertEquals(light.onDisabled, disabled.content)
         assertEquals(Color.Transparent, disabled.fill)
-        val pressed = light.navigationColors(selected = false, state = ControlState.Pressed, restContent = light.muted)
-        assertColorNear(light.text.copy(alpha = PRESSED), pressed.fill)
     }
 
     @Test

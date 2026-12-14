@@ -19,6 +19,8 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -181,14 +183,14 @@ class SurfacesTest {
                 )
             }
         }
-        onNodeWithText("Brand").assertExists()
+        onNodeWithText("Brand").assertIsDisplayed()
         onNodeWithText("Bible").performClick()
         assertEquals("bible", selected)
         assertEquals(false, open)
         waitForIdle()
-        onNodeWithText("Brand").assertDoesNotExist()
+        onNodeWithText("Brand").assertIsNotDisplayed()
         open = true
         waitForIdle()
-        onNodeWithText("Brand").assertExists()
+        onNodeWithText("Brand").assertIsDisplayed()
     }
 }

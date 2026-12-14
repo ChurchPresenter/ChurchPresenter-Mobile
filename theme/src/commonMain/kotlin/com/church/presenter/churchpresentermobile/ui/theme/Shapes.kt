@@ -14,7 +14,8 @@ import androidx.compose.ui.unit.dp
  *   outer = inner + padding: a segmented track is [radius08] + 4 = [radius12].
  * - Buttons and fields side by side share one radius.
  * - A tab bar or sheet that touches the screen edge is square on that side:
- *   a bottom sheet rounds its top corners only ([AppShapes.radius24Top]).
+ *   a bottom sheet rounds its top corners only ([AppShapes.radius24Top]), the drawer its end
+ *   corners only ([AppShapes.radius16End]).
  *
  * Read it through [AppTheme.radius], or as a ready shape through [AppTheme.shapes].
  */
@@ -47,4 +48,7 @@ object AppShapes {
 
     /** A bottom sheet: 24dp on top, square where it meets the screen edge. */
     val radius24Top: Shape = RoundedCornerShape(topStart = AppRadius.radius24, topEnd = AppRadius.radius24)
+
+    /** The phone's navigation drawer: 16dp on the side away from the screen edge it slides from. */
+    val radius16End: Shape = RoundedCornerShape(topEnd = AppRadius.radius16, bottomEnd = AppRadius.radius16)
 }
