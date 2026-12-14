@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
@@ -240,14 +242,15 @@ private fun ColumnScope.MediaSourcePicker(
         letterSpacing = 0.05.em,
     )
     Spacer(Modifier.height(8.dp))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.media_source_network_url),
             stringResource(Res.string.media_source_upload),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(UiTags.mediaSource(segment)))
+        },
         selectedIndex = if (source == MediaSource.URL) 0 else 1,
         onSelect = { onSourceChange(if (it == 0) MediaSource.URL else MediaSource.UPLOAD) },
-        optionTag = { UiTags.mediaSource(it) },
     )
     Spacer(Modifier.height(12.dp))
     when {

@@ -19,9 +19,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.sync_action_all
@@ -55,7 +57,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.SyncOutcome
 import com.church.presenter.churchpresentermobile.network.SongService
 import com.church.presenter.churchpresentermobile.network.WsSender
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LibrarySyncViewModel
@@ -117,14 +118,15 @@ internal fun SongSyncSection(
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
             )
-            SegmentedControl(
+            SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.sync_scope_all),
                     stringResource(Res.string.sync_books_choose),
-                ),
+                ).mapIndexed { segment, label ->
+                    SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.syncScope(segment)))
+                },
                 selectedIndex = if (chooseBooks) 1 else 0,
                 onSelect = { viewModel.setChooseBooks(it == 1) },
-                optionTag = { LibraryTags.syncScope(it) },
             )
         }
 

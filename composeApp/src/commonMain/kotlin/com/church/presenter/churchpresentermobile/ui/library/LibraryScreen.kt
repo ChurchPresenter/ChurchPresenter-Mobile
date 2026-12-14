@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
@@ -105,7 +107,6 @@ import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.SearchField
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.EmptyState
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
@@ -258,15 +259,16 @@ fun LibraryScreen(
                 )
             }
 
-            SegmentedControl(
+            SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.library_filter_all),
                     stringResource(Res.string.library_filter_songs),
                     stringResource(Res.string.library_filter_notices),
-                ),
+                ).mapIndexed { segment, label ->
+                    SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.filter(segment)))
+                },
                 selectedIndex = FILTERS.indexOf(filter).coerceAtLeast(0),
                 onSelect = { viewModel.setFilter(FILTERS[it]) },
-                optionTag = { LibraryTags.filter(it) },
             )
 
             if (filter != LibraryFilter.ANNOUNCEMENTS) {

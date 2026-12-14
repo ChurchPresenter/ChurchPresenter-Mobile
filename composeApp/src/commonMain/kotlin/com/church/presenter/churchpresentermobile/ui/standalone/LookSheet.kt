@@ -20,8 +20,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -93,7 +95,6 @@ import com.church.presenter.churchpresentermobile.model.SlideTransition
 import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.SettingsField
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -204,42 +205,45 @@ internal fun LookSheetContent(
 @Composable
 private fun LookTransition(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
     OverlineRow(stringResource(Res.string.standalone_transition))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_transition_none),
             stringResource(Res.string.standalone_transition_fade),
             stringResource(Res.string.standalone_transition_slide),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.Motion.transition(segment)))
+        },
         selectedIndex = TRANSITIONS.indexOf(theme.transition).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(transition = TRANSITIONS[index]) } },
-        optionTag = { LookTags.Motion.transition(it) },
     )
 }
 
 @Composable
 private fun LookPhoto(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
     OverlineRow(stringResource(Res.string.standalone_photo_dim))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_dim_none),
             stringResource(Res.string.standalone_dim_light),
             stringResource(Res.string.standalone_dim_medium),
             stringResource(Res.string.standalone_dim_heavy),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.Photo.dim(segment)))
+        },
         selectedIndex = BACKDROP_DIMS.indexOf(theme.backdropDim).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(backdropDim = BACKDROP_DIMS[index]) } },
-        optionTag = { LookTags.Photo.dim(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_photo_fit))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_fit_fill),
             stringResource(Res.string.standalone_fit_whole),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.Photo.fit(segment)))
+        },
         selectedIndex = BACKDROP_FITS.indexOf(theme.backdropFit).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(backdropFit = BACKDROP_FITS[index]) } },
-        optionTag = { LookTags.Photo.fit(it) },
     )
 }
 
@@ -290,74 +294,80 @@ private fun LookLayout(
     onTextSizeChange: (SlideTextSize) -> Unit,
 ) {
     OverlineRow(stringResource(Res.string.standalone_text_size))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_size_small),
             stringResource(Res.string.standalone_size_medium),
             stringResource(Res.string.standalone_size_large),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.textSize(segment)))
+        },
         selectedIndex = TEXT_SIZES.indexOf(textSize).coerceAtLeast(0),
         onSelect = { index -> onTextSizeChange(TEXT_SIZES[index]) },
-        optionTag = { LookTags.textSize(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_reference_size))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_size_small),
             stringResource(Res.string.standalone_size_medium),
             stringResource(Res.string.standalone_size_large),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.referenceSize(segment)))
+        },
         selectedIndex = REFERENCE_SIZES.indexOf(theme.referenceSize).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(referenceSize = REFERENCE_SIZES[index]) } },
-        optionTag = { LookTags.referenceSize(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_font))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_font_serif),
             stringResource(Res.string.standalone_font_sans),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.font(segment)))
+        },
         selectedIndex = FONTS.indexOf(theme.font).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(font = FONTS[index]) } },
-        optionTag = { LookTags.font(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_align))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_align_left),
             stringResource(Res.string.standalone_align_center),
             stringResource(Res.string.standalone_align_right),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.align(segment)))
+        },
         selectedIndex = TEXT_ALIGNS.indexOf(theme.textAlign).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(textAlign = TEXT_ALIGNS[index]) } },
-        optionTag = { LookTags.align(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_margin))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_margin_thin),
             stringResource(Res.string.standalone_margin_medium),
             stringResource(Res.string.standalone_margin_thick),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.margin(segment)))
+        },
         selectedIndex = MARGINS.indexOf(theme.margin).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(margin = MARGINS[index]) } },
-        optionTag = { LookTags.margin(it) },
     )
 
     OverlineRow(stringResource(Res.string.standalone_valign))
-    SegmentedControl(
+    SegmentedButton(
         options = listOf(
             stringResource(Res.string.standalone_valign_top),
             stringResource(Res.string.standalone_valign_middle),
             stringResource(Res.string.standalone_valign_bottom),
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LookTags.verticalAlign(segment)))
+        },
         selectedIndex = VERTICAL_ALIGNS.indexOf(theme.verticalAlign).coerceAtLeast(0),
         onSelect = { index -> onThemeChange { it.copy(verticalAlign = VERTICAL_ALIGNS[index]) } },
-        optionTag = { LookTags.verticalAlign(it) },
     )
 }
 

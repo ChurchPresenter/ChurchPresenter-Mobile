@@ -20,12 +20,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -191,15 +194,19 @@ internal fun QAAdminContent(
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             // ── Segmented filter (Incoming / Answered) ────────────────────
-            SegmentedControl(
+            SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.qa_admin_incoming_tab, incoming.size),
                     stringResource(Res.string.qa_admin_finished_tab, finished.size),
-                ),
+                ).mapIndexed { segment, label ->
+                    SegmentedOption(label, modifier = Modifier.testTag(UiTags.qaTab(segment)))
+                },
                 selectedIndex = selectedTab,
                 onSelect = { selectedTab = it },
-                optionTag = { UiTags.qaTab(it) },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+                modifier = Modifier.padding(
+                    horizontal = AppTheme.spacing.spacing16,
+                    vertical = AppTheme.spacing.spacing12,
+                ),
             )
 
             val displayedList = if (selectedTab == 0) incoming else finished

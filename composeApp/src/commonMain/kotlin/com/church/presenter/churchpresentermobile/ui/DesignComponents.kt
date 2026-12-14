@@ -128,55 +128,6 @@ fun OverlineRow(
 }
 
 /**
- * iOS-style segmented control (used by Q&A filter + Settings appearance).
- * Track radius 10, padding 3; active segment sits in an elevated pill (radius 7).
- *
- * @param optionTag names each segment for a UI test. The labels come from
- *   compose-resources, which renders empty in the wasmJs test runtime, so a
- *   caller whose segments a test must press supplies tags instead.
- */
-@Composable
-fun SegmentedControl(
-    options: List<String>,
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    optionTag: ((Int) -> String)? = null,
-) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(colors.inputBg)
-            .padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        options.forEachIndexed { index, label ->
-            val active = index == selectedIndex
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .then(optionTag?.let { Modifier.testTag(it(index)) } ?: Modifier)
-                    .semantics { selected = active }
-                    .clip(RoundedCornerShape(7.dp))
-                    .background(if (active) colors.surfaceElevated else androidx.compose.ui.graphics.Color.Transparent)
-                    .clickable { onSelect(index) }
-                    .padding(vertical = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = label,
-                    color = if (active) colors.text else colors.muted,
-                    fontSize = 12.sp,
-                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                )
-            }
-        }
-    }
-}
-
-/**
  * Settings field card: input-fill card with an overline label + inline value editor.
  * Matches the redesign's Settings "field cards".
  */

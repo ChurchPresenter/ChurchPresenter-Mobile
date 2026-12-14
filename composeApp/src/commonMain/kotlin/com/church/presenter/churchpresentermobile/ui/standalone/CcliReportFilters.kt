@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
@@ -79,7 +81,6 @@ import com.church.presenter.churchpresentermobile.strings.report_to
 import com.church.presenter.churchpresentermobile.model.ReportDates
 import com.church.presenter.churchpresentermobile.model.ReportPreset
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.CcliReportViewModel
@@ -145,15 +146,16 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
         }
         val songsTab = stringResource(Res.string.report_tab_songs)
         val bibleTab = stringResource(Res.string.report_tab_bible)
-        SegmentedControl(
+        SegmentedButton(
             options = listOf(
                 stringResource(Res.string.report_tab_count, songsTab, report.songs.size),
                 stringResource(Res.string.report_tab_count, bibleTab, report.verses.size),
                 stringResource(Res.string.report_tab_activity),
-            ),
+            ).mapIndexed { segment, label ->
+                SegmentedOption(label, modifier = Modifier.testTag(ReportTags.tab(segment)))
+            },
             selectedIndex = ReportTab.entries.indexOf(filters.tab),
             onSelect = { vm.setTab(ReportTab.entries[it]) },
-            optionTag = ReportTags::tab,
         )
         when (filters.tab) {
             ReportTab.SONGS -> ContentFilterMenu(

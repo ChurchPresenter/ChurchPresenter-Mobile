@@ -30,6 +30,8 @@ import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.standalone_advanced
 import com.church.presenter.churchpresentermobile.strings.standalone_theme_default_name
@@ -55,7 +57,6 @@ import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
-import com.church.presenter.churchpresentermobile.ui.SegmentedControl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
@@ -205,17 +206,18 @@ private fun ColumnScope.BackdropControls(
 ) {
     val chooseCamera = rememberCameraAccess { onBackdropChange(SlideBackdrop.CAMERA) }
     OverlineRow(stringResource(Res.string.standalone_backdrop))
-    SegmentedControl(
+    SegmentedButton(
         options = listOfNotNull(
             stringResource(Res.string.standalone_backdrop_gradient),
             stringResource(Res.string.standalone_backdrop_image),
             stringResource(Res.string.standalone_backdrop_motion),
             stringResource(Res.string.standalone_backdrop_black),
             stringResource(Res.string.standalone_backdrop_camera).takeIf { cameraFeedSupported },
-        ),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(StandaloneTags.backdrop(segment)))
+        },
         selectedIndex = BACKDROPS.indexOf(backdrop).coerceAtLeast(0),
         onSelect = { if (BACKDROPS[it] == SlideBackdrop.CAMERA) chooseCamera() else onBackdropChange(BACKDROPS[it]) },
-        optionTag = { StandaloneTags.backdrop(it) },
     )
 
     // Choosing IMAGE is only half the instruction — it needs a photo, and

@@ -205,7 +205,7 @@ internal fun CanvasSlider(fraction: Float, onFraction: (Float) -> Unit, modifier
 
 /**
  * A segmented control in the canvas's colors. Not the app's
- * [com.church.presenter.churchpresentermobile.ui.SegmentedControl], whose track
+ * [com.church.presenter.churchpresentermobile.composables.button.SegmentedButton], whose track
  * and pill are the app's surfaces and disappear on a canvas panel.
  *
  * @param labels One per segment; [content] may draw something richer in its place.
