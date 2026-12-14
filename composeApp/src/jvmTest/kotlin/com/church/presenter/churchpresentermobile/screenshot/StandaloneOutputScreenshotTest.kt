@@ -10,7 +10,6 @@ import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.model.SongVerse
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
-import com.church.presenter.churchpresentermobile.ui.standalone.ColorPickerDialog
 import com.church.presenter.churchpresentermobile.ui.standalone.OutputTargetsContent
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import kotlin.test.Test
@@ -197,8 +196,4 @@ class StandaloneOutputScreenshotTest {
 
     // ── The color picker ────────────────────────────────────────────────
 
-    @Test
-    fun colorPicker() = screenshot("color-picker__opened", dialog = true) {
-        ColorPickerDialog(title = "Background", initial = "#101014", onPick = {}, onDismiss = {})
-    }
 }

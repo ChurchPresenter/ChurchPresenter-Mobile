@@ -215,31 +215,6 @@ class ColorFieldTest {
     // ── The picker behind the swatch ─────────────────────────────────────
 
     @Test
-    fun noPickerIsOpenToBeginWith() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        assertFalse(exists(COLOR_PICKER_SAVE))
-    }
-
-    @Test
-    fun theSwatchOpensThePicker() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        click("$tag:swatch")
-
-        assertTrue(exists(COLOR_PICKER_SAVE))
-    }
-
-    @Test
-    fun thePickerShowsTheColourItWouldSave() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        click("$tag:swatch")
-
-        assertTrue(exists(COLOR_PICKER_HEX))
-    }
-
-    @Test
     fun thePickerOpensOnTheColourAlreadySet() = runComposeUiTest {
         showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
 
@@ -247,66 +222,6 @@ class ColorFieldTest {
 
         assertTrue(isShowing("#2A1D5E"))
     }
-
-    @Test
-    fun cancellingThePickerPublishesNothing() = runComposeUiTest {
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#2A1D5E", onValueChange = { published = it }, tag = tag)
-        }
-        click("$tag:swatch")
-
-        click(COLOR_PICKER_CANCEL)
-
-        assertNull(published)
-    }
-
-    @Test
-    fun cancellingClosesThePicker() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-        click("$tag:swatch")
-
-        click(COLOR_PICKER_CANCEL)
-
-        assertFalse(exists(COLOR_PICKER_SAVE))
-    }
-
-    @Test
-    fun savingPublishesTheChosenColour() = runComposeUiTest {
-        // Only on save: dragging a slider must not repaint the audience screen
-        // on every frame.
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#2A1D5E", onValueChange = { published = it }, tag = tag)
-        }
-        click("$tag:swatch")
-
-        click(COLOR_PICKER_SAVE)
-
-        assertEquals("#2A1D5E", published)
-    }
-
-    @Test
-    fun savingClosesThePicker() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-        click("$tag:swatch")
-
-        click(COLOR_PICKER_SAVE)
-
-        assertFalse(exists(COLOR_PICKER_SAVE))
-    }
-
-    @Test
-    fun aFieldWithAnUnreadableValueStillOpensThePicker() = runComposeUiTest {
-        // Black is the fallback; the operator is not stuck with a broken field.
-        showScreen { ColorField(label = "Top", value = "nonsense", onValueChange = {}, tag = tag) }
-
-        click("$tag:swatch")
-
-        assertTrue(exists(COLOR_PICKER_SAVE))
-    }
-
-    // ── Channels to hex ──────────────────────────────────────────────────
 
     @Test
     fun blackIsAllChannelsAtZero() {

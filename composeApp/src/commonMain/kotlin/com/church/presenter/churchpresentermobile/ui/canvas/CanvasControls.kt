@@ -5,29 +5,21 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -41,15 +33,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.composables.selection.Switch
 
 /*
@@ -152,54 +141,9 @@ internal fun SliderRow(label: String, value: String, fraction: Float, onFraction
                     fontFamily = FontFamily.Monospace,
                 )
             }
-            CanvasSlider(fraction = fraction, onFraction = onFraction, modifier = Modifier.fillMaxWidth())
+            Slider(value = fraction.coerceIn(0f, 1f), onValueChange = onFraction)
         }
         HorizontalDivider(color = colors.divider)
-    }
-}
-
-/**
- * The design's slider: a 5dp track filled with accent up to an 18dp white knob.
- * Touched anywhere along its height, so the knob is easy to catch on a tablet.
- */
-@Composable
-internal fun CanvasSlider(fraction: Float, onFraction: (Float) -> Unit, modifier: Modifier = Modifier) {
-    val colors = canvasColors
-    val clamped = fraction.coerceIn(0f, 1f)
-    // The gestures outlive a recomposition, so they read the latest callback rather
-    // than the one they started with — which would put back whatever the options
-    // were when the slider first appeared.
-    val latest by rememberUpdatedState(onFraction)
-    BoxWithConstraints(
-        modifier = modifier
-            .height(18.dp)
-            .semantics {
-                progressBarRangeInfo = ProgressBarRangeInfo(clamped, 0f..1f)
-                setProgress { latest(it.coerceIn(0f, 1f)); true }
-            }
-            .pointerInput(Unit) {
-                detectTapGestures { latest((it.x / size.width).coerceIn(0f, 1f)) }
-            }
-            .pointerInput(Unit) {
-                detectHorizontalDragGestures(
-                    onDragStart = { latest((it.x / size.width).coerceIn(0f, 1f)) },
-                ) { change, _ ->
-                    change.consume()
-                    latest((change.position.x / size.width).coerceIn(0f, 1f))
-                }
-            },
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        val knob: Dp = 18.dp
-        Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)).background(colors.track))
-        Box(Modifier.width(maxWidth * clamped).height(5.dp).clip(RoundedCornerShape(3.dp)).background(colors.accent))
-        Box(
-            modifier = Modifier
-                .offset(x = maxWidth * clamped - knob / 2)
-                .size(knob)
-                .shadow(3.dp, CircleShape)
-                .background(Color.White, CircleShape),
-        )
     }
 }
 

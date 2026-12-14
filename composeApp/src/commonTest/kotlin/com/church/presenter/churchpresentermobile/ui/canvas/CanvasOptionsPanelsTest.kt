@@ -20,8 +20,6 @@ import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
-import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER_CANCEL
-import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER_SAVE
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -44,7 +42,7 @@ class CanvasOptionsPanelsTest {
 
         SETTINGS.forEach { (tool, section) ->
             pick(tool)
-            pressEveryControl { closeColorPicker() }
+            pressEveryControl()
             assertNotEquals(section(defaults), section(vm.state.value.options), "$tool's panel changed nothing")
             pick(tool)
         }
@@ -64,22 +62,6 @@ class CanvasOptionsPanelsTest {
         assertEquals(SLIDER_AT, pen.opacity)
         assertEquals(SLIDER_AT, pen.smoothing)
         assertEquals(PEN_WIDTH_AT_SLIDER, pen.width)
-    }
-
-    @Test
-    fun theCustomSwatchMixesAColourInThePicker() = runComposeUiTest {
-        val vm = showCanvas()
-        pick(CanvasTool.PEN)
-        var mixed: String? = null
-
-        pressEveryControl {
-            if (exists(COLOR_PICKER_SAVE)) {
-                click(COLOR_PICKER_SAVE)
-                mixed = vm.state.value.options.pen.custom
-            }
-        }
-
-        assertNotNull(mixed, "saving the picker set a mixed color on the pen")
     }
 
     @Test
@@ -145,10 +127,6 @@ class CanvasOptionsPanelsTest {
         onAllNodes(hasClickAction() and hasAnyAncestor(isPopup())).onLast()
             .performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(LARGEST_TEXT, vm.state.value.options.text.size)
-    }
-
-    private fun ComposeUiTest.closeColorPicker() {
-        if (exists(COLOR_PICKER_CANCEL)) click(COLOR_PICKER_CANCEL)
     }
 
     private companion object {

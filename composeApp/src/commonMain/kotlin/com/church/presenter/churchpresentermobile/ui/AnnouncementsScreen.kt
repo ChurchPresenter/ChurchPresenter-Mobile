@@ -21,9 +21,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
@@ -34,6 +37,8 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
+import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
@@ -45,10 +50,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -61,7 +64,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.announce_anim_fade
 import com.church.presenter.churchpresentermobile.strings.announce_anim_none
@@ -74,7 +76,6 @@ import com.church.presenter.churchpresentermobile.strings.announce_type_count_up
 import com.church.presenter.churchpresentermobile.strings.announce_type_countdown
 import com.church.presenter.churchpresentermobile.strings.announce_type_countdown_to_time
 import com.church.presenter.churchpresentermobile.strings.announce_type_text
-import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.action_go_live
 import com.church.presenter.churchpresentermobile.strings.announce_duration_seconds
@@ -89,10 +90,6 @@ import com.church.presenter.churchpresentermobile.strings.announcements_text_pla
 import com.church.presenter.churchpresentermobile.strings.cd_custom_color
 import com.church.presenter.churchpresentermobile.strings.cd_delete
 import com.church.presenter.churchpresentermobile.strings.color_picker_title
-import com.church.presenter.churchpresentermobile.strings.color_picker_use
-import com.church.presenter.churchpresentermobile.strings.color_slider_brightness
-import com.church.presenter.churchpresentermobile.strings.color_slider_hue
-import com.church.presenter.churchpresentermobile.strings.color_slider_saturation
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
 import com.church.presenter.churchpresentermobile.strings.overline_animation
 import com.church.presenter.churchpresentermobile.strings.overline_duration
@@ -116,7 +113,6 @@ import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewMod
 private const val LAST_HOUR = 23
 private const val LAST_MINUTE = 59
 private const val LAST_SECOND = 59
-private const val DEGREES_IN_CIRCLE = 360f
 
 // Font size stepper bounds, in the desktop's points.
 private const val MIN_FONT_SIZE = 16
@@ -406,13 +402,16 @@ fun AnnouncementsScreen(
     if (pickerTarget != null) {
         val initial = if (pickerTarget == "text") form.textColor else form.backgroundColor
         ColorPickerDialog(
-            initialHex = initial,
-            onPick = { hex ->
+            initial = parseHex(initial),
+            onSave = { picked ->
+                val hex = picked.toRgbHex()
                 if (pickerTarget == "text") viewModel.update { it.copy(textColor = hex) }
                 else viewModel.update { it.copy(backgroundColor = hex) }
                 pickerTarget = null
             },
-            onDismiss = { pickerTarget = null },
+            onCancel = { pickerTarget = null },
+            labels = colorPickerLabels(stringResource(Res.string.color_picker_title)),
+            modifier = Modifier.testTag(UiTags.COLOR_PICKER),
         )
     }
 }
@@ -484,118 +483,6 @@ private fun SwatchGroup(
             }
         }
     }
-}
-
-@Composable
-private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDismiss: () -> Unit) {
-    val colors = LocalAppColors.current
-    val initHsv = remember(initialHex) { rgbToHsv(parseHex(initialHex)) }
-    var hue by remember { mutableStateOf(initHsv[0]) }
-    var sat by remember { mutableStateOf(initHsv[1]) }
-    var value by remember { mutableStateOf(initHsv[2]) }
-    val current = Color.hsv(hue, sat, value)
-    val hex = "#" + listOf(current.red, current.green, current.blue).joinToString("") {
-        (it * 255).toInt().coerceIn(0, 255).toString(16).padStart(2, '0').uppercase()
-    }
-
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier
-                .clip(RoundedCornerShape(20.dp))
-                .background(colors.sheetBackground)
-                .verticalScrollWithScrollbar(rememberScrollState())
-                .padding(20.dp),
-        ) {
-            Text(
-                stringResource(Res.string.color_picker_title),
-                color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.testTag(UiTags.COLOR_PICKER),
-            )
-            Spacer(Modifier.height(14.dp))
-            Box(
-                Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(12.dp)).background(current)
-                    .border(1.dp, colors.border, RoundedCornerShape(12.dp)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    hex,
-                    color = if (value > 0.6f && sat < 0.5f) Color.Black else Color.White,
-                    fontSize = 13.sp, fontWeight = FontWeight.Medium,
-                    modifier = Modifier.testTag(UiTags.COLOR_PICKER_HEX),
-                )
-            }
-
-            ColorSlider(
-                stringResource(Res.string.color_slider_hue),
-                hue / DEGREES_IN_CIRCLE,
-                UiTags.COLOR_PICKER_HUE,
-            ) { hue = it * DEGREES_IN_CIRCLE }
-            ColorSlider(
-                stringResource(Res.string.color_slider_saturation),
-                sat,
-                UiTags.COLOR_PICKER_SATURATION,
-            ) { sat = it }
-            ColorSlider(
-                stringResource(Res.string.color_slider_brightness),
-                value,
-                UiTags.COLOR_PICKER_BRIGHTNESS,
-            ) { value = it }
-
-            Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StandardButton(
-                    text = stringResource(Res.string.action_cancel),
-                    onClick = onDismiss,
-                    modifier = Modifier.weight(1f).testTag(UiTags.COLOR_PICKER_CANCEL),
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
-                )
-                StandardButton(
-                    text = stringResource(Res.string.color_picker_use),
-                    onClick = { onPick(hex) },
-                    modifier = Modifier.weight(1f).testTag(UiTags.COLOR_PICKER_USE),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ColorSlider(label: String, value: Float, tag: String, onChange: (Float) -> Unit) {
-    val colors = LocalAppColors.current
-    Spacer(Modifier.height(6.dp))
-    Text(
-        label.uppercase(),
-        color = colors.muted,
-        fontSize = 9.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.05.em,
-    )
-    Slider(
-        value = value,
-        onValueChange = onChange,
-        modifier = Modifier.testTag(tag),
-    )
-}
-
-/** Converts a [Color] to [hue(0..360), saturation(0..1), value(0..1)]. */
-/**
- * Hue (0–360), saturation and value (0–1) of [c] — the wheel's coordinates.
- * `internal` so the six sectors of the hue arithmetic can be pinned down as
- * numbers rather than by dragging a swatch.
- */
-internal fun rgbToHsv(c: Color): FloatArray {
-    val r = c.red; val g = c.green; val b = c.blue
-    val max = maxOf(r, g, b); val min = minOf(r, g, b); val d = max - min
-    var h = when {
-        d == 0f -> 0f
-        max == r -> 60f * (((g - b) / d) % 6f)
-        max == g -> 60f * (((b - r) / d) + 2f)
-        else -> 60f * (((r - g) / d) + 4f)
-    }
-    if (h < 0f) h += DEGREES_IN_CIRCLE
-    val s = if (max == 0f) 0f else d / max
-    return floatArrayOf(h, s, max)
 }
 
 @Composable

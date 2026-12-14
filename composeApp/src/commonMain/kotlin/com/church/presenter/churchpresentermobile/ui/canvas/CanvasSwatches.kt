@@ -3,6 +3,9 @@ package com.church.presenter.churchpresentermobile.ui.canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
 import com.church.presenter.churchpresentermobile.strings.canvas_color_mixed
 import com.church.presenter.churchpresentermobile.model.CanvasInk
 import com.church.presenter.churchpresentermobile.model.inkPalette
@@ -15,15 +18,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_color_custom
 import com.church.presenter.churchpresentermobile.strings.canvas_custom_color_title
-import com.church.presenter.churchpresentermobile.ui.standalone.ColorPickerDialog
+import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
+import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
@@ -161,13 +163,13 @@ internal fun CustomColorSwatch(
     }
     if (picking) {
         ColorPickerDialog(
-            title = title,
-            initial = startFrom ?: DEFAULT_CUSTOM,
-            onPick = {
-                onPick(it)
+            initial = parseHexColorOrNull(startFrom ?: DEFAULT_CUSTOM) ?: Color.Black,
+            onSave = {
+                onPick(it.toRgbHex())
                 picking = false
             },
-            onDismiss = { picking = false },
+            onCancel = { picking = false },
+            labels = colorPickerLabels(title),
         )
     }
 }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
 import org.jetbrains.compose.resources.vectorResource
@@ -123,7 +124,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
             )
-            CanvasSlider(fraction = opacity, onFraction = setOpacity, modifier = Modifier.width(110.dp))
+            Slider(value = opacity, onValueChange = setOpacity, modifier = Modifier.width(110.dp))
             Text(
                 text = stringResource(Res.string.canvas_percent, (opacity * PERCENT).roundToInt()),
                 color = colors.text,
