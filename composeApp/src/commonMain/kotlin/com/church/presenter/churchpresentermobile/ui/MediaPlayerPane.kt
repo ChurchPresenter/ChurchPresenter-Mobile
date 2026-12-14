@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_forward10
 import com.church.presenter.churchpresentermobile.icons.ic_pause
@@ -28,9 +29,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_volume_off
 import com.church.presenter.churchpresentermobile.icons.ic_volume_up
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderColors
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -300,7 +298,6 @@ internal fun MediaSeekBar(
         enabled = enabled && durationMs > 0L,
         onValueChange = onScrub,
         onValueChangeFinished = onScrubFinished,
-        colors = mediaSliderColors(),
     )
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         val shownPos = if (scrubbing) (scrubValue * durationMs).toLong() else positionMs
@@ -447,7 +444,6 @@ internal fun MediaVolume(
             enabled = enabled,
             onValueChange = onVolume,
             modifier = Modifier.weight(1f).testTag(UiTags.MEDIA_VOLUME),
-            colors = mediaSliderColors(),
         )
         if (showPercent) {
             Text(
@@ -460,20 +456,6 @@ internal fun MediaVolume(
             )
         }
     }
-}
-
-/** One palette for both sliders, so seek and volume cannot drift apart. */
-@Composable
-private fun mediaSliderColors(): SliderColors {
-    val colors = LocalAppColors.current
-    return SliderDefaults.colors(
-        thumbColor = colors.accent,
-        activeTrackColor = colors.accent,
-        inactiveTrackColor = colors.inputBg,
-        disabledThumbColor = colors.dim,
-        disabledActiveTrackColor = colors.dim,
-        disabledInactiveTrackColor = colors.inputBg,
-    )
 }
 
 /**

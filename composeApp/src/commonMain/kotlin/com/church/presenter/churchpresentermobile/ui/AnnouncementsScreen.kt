@@ -27,6 +27,7 @@ import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
@@ -38,8 +39,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -312,11 +311,6 @@ fun AnnouncementsScreen(
                 onValueChange = { v -> viewModel.update { it.copy(animationDuration = (v * 2).roundToInt() * 500) } },
                 valueRange = 0f..MAX_ANIMATION_SECONDS,
                 steps = 59, // 0–30 s in 0.5 s increments
-                colors = SliderDefaults.colors(
-                    thumbColor = colors.accent,
-                    activeTrackColor = colors.accent,
-                    inactiveTrackColor = colors.inputBg,
-                ),
             )
 
             Spacer(Modifier.height(20.dp))
@@ -534,19 +528,16 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
             ColorSlider(
                 stringResource(Res.string.color_slider_hue),
                 hue / DEGREES_IN_CIRCLE,
-                colors.accent,
                 UiTags.COLOR_PICKER_HUE,
             ) { hue = it * DEGREES_IN_CIRCLE }
             ColorSlider(
                 stringResource(Res.string.color_slider_saturation),
                 sat,
-                colors.accent,
                 UiTags.COLOR_PICKER_SATURATION,
             ) { sat = it }
             ColorSlider(
                 stringResource(Res.string.color_slider_brightness),
                 value,
-                colors.accent,
                 UiTags.COLOR_PICKER_BRIGHTNESS,
             ) { value = it }
 
@@ -570,7 +561,7 @@ private fun ColorPickerDialog(initialHex: String, onPick: (String) -> Unit, onDi
 }
 
 @Composable
-private fun ColorSlider(label: String, value: Float, accent: Color, tag: String, onChange: (Float) -> Unit) {
+private fun ColorSlider(label: String, value: Float, tag: String, onChange: (Float) -> Unit) {
     val colors = LocalAppColors.current
     Spacer(Modifier.height(6.dp))
     Text(
@@ -584,11 +575,6 @@ private fun ColorSlider(label: String, value: Float, accent: Color, tag: String,
         value = value,
         onValueChange = onChange,
         modifier = Modifier.testTag(tag),
-        colors = SliderDefaults.colors(
-            thumbColor = accent,
-            activeTrackColor = accent,
-            inactiveTrackColor = colors.inputBg,
-        ),
     )
 }
 
