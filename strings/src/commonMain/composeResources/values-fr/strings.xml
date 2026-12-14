@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Nouvelle</string>
     <string name="announcements_no_saved">Aucune annonce enregistrée pour l'instant. Composez-en une et appuyez sur « + Nouvelle ».</string>
     <string name="color_picker_title">Choisir une couleur</string>
-    <string name="color_picker_use">Utiliser la couleur</string>
-    <string name="color_slider_hue">Teinte</string>
-    <string name="color_slider_saturation">Saturation</string>
-    <string name="color_slider_brightness">Luminosité</string>
     <string name="cd_custom_color">Couleur personnalisée</string>
     <string name="announcements_preview_placeholder">Votre annonce</string>
     <string name="web_bookmarks_label">FAVORIS</string>

@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Mpya</string>
     <string name="announcements_no_saved">Bado hakuna matangazo yaliyohifadhiwa. Tunga moja kisha gusa “+ Mpya”.</string>
     <string name="color_picker_title">Chagua rangi</string>
-    <string name="color_picker_use">Tumia rangi</string>
-    <string name="color_slider_hue">Kivuli</string>
-    <string name="color_slider_saturation">Ukolezi</string>
-    <string name="color_slider_brightness">Mng'ao</string>
     <string name="cd_custom_color">Rangi maalum</string>
     <string name="announcements_preview_placeholder">Tangazo lako</string>
     <string name="web_bookmarks_label">ALAMISHO</string>

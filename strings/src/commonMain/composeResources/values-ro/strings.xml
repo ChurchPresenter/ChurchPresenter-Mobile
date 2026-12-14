@@ -380,10 +380,6 @@
     <string name="announcements_add_new">+ Nou</string>
     <string name="announcements_no_saved">Niciun anunț salvat încă. Compune unul și apasă „+ Nou”.</string>
     <string name="color_picker_title">Alege o culoare</string>
-    <string name="color_picker_use">Folosește culoarea</string>
-    <string name="color_slider_hue">Nuanță</string>
-    <string name="color_slider_saturation">Saturație</string>
-    <string name="color_slider_brightness">Luminozitate</string>
     <string name="cd_custom_color">Culoare personalizată</string>
     <string name="announcements_preview_placeholder">Anunțul tău</string>
 

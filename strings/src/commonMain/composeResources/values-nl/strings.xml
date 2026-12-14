@@ -380,10 +380,6 @@
     <string name="announcements_add_new">+ Nieuw</string>
     <string name="announcements_no_saved">Nog geen opgeslagen mededelingen. Stel er een op en tik op “+ Nieuw”.</string>
     <string name="color_picker_title">Kies een kleur</string>
-    <string name="color_picker_use">Kleur gebruiken</string>
-    <string name="color_slider_hue">Tint</string>
-    <string name="color_slider_saturation">Verzadiging</string>
-    <string name="color_slider_brightness">Helderheid</string>
     <string name="cd_custom_color">Aangepaste kleur</string>
     <string name="announcements_preview_placeholder">Je mededeling</string>
 

@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Nové</string>
     <string name="announcements_no_saved">Zatím žádná uložená oznámení. Vytvořte jedno a klepněte na „+ Nové“.</string>
     <string name="color_picker_title">Vyberte barvu</string>
-    <string name="color_picker_use">Použít barvu</string>
-    <string name="color_slider_hue">Odstín</string>
-    <string name="color_slider_saturation">Sytost</string>
-    <string name="color_slider_brightness">Jas</string>
     <string name="cd_custom_color">Vlastní barva</string>
     <string name="announcements_preview_placeholder">Vaše oznámení</string>
     <string name="web_bookmarks_label">ZÁLOŽKY</string>

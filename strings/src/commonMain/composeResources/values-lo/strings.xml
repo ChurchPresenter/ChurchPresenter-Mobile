@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ ໃໝ່</string>
     <string name="announcements_no_saved">ຍັງບໍ່ມີປະກາດທີ່ບັນທຶກໄວ້. ຂຽນອັນໜຶ່ງແລ້ວແຕະ “+ ໃໝ່”.</string>
     <string name="color_picker_title">ເລືອກສີ</string>
-    <string name="color_picker_use">ໃຊ້ສີນີ້</string>
-    <string name="color_slider_hue">ເຉດສີ</string>
-    <string name="color_slider_saturation">ຄວາມອີ່ມຕົວ</string>
-    <string name="color_slider_brightness">ຄວາມສະຫວ່າງ</string>
     <string name="cd_custom_color">ສີກຳນົດເອງ</string>
     <string name="announcements_preview_placeholder">ປະກາດຂອງທ່ານ</string>
     <string name="web_bookmarks_label">ບຸກມາກ</string>

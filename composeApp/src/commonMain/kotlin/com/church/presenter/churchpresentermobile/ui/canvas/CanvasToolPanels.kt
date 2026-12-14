@@ -15,9 +15,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_brush_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_create
@@ -235,15 +240,27 @@ private fun SelectPanel(
     val grouped = count > 0 && groups.size == 1 && groups.single() != null
     val arrange: (ArrangeAction) -> Unit = { onIntent(CanvasIntent.Arrange(it, measureSelection())) }
     PanelSectionLabel(stringResource(Res.string.canvas_section_selection), first = true)
-    ToggleRow(stringResource(Res.string.canvas_snap_to_grid), select.snapToGrid) {
+    ToggleRow(
+        label = stringResource(Res.string.canvas_snap_to_grid),
+        checked = select.snapToGrid,
+        onCheckedChange = {
         onOptions(options.copy(select = select.copy(snapToGrid = it)))
-    }
-    ToggleRow(stringResource(Res.string.canvas_smart_guides), select.smartGuides) {
+    },
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_smart_guides),
+        checked = select.smartGuides,
+        onCheckedChange = {
         onOptions(options.copy(select = select.copy(smartGuides = it)))
-    }
-    ToggleRow(stringResource(Res.string.canvas_select_locked), select.selectLocked) {
+    },
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_select_locked),
+        checked = select.selectLocked,
+        onCheckedChange = {
         onOptions(options.copy(select = select.copy(selectLocked = it)))
-    }
+    },
+    )
     PanelSectionLabel(stringResource(Res.string.canvas_section_arrange))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(
@@ -257,7 +274,7 @@ private fun SelectPanel(
             Triple(ArrangeAction.FRONT, Res.string.canvas_front, count >= 1),
             Triple(ArrangeAction.BACK, Res.string.canvas_back, count >= 1),
         ).forEach { (action, label, enabled) ->
-            CanvasChip(stringResource(label), onClick = { arrange(action) }, enabled = enabled)
+            ActionChip(label = stringResource(label), onClick = { arrange(action) }, enabled = enabled)
         }
     }
     // Exact numbers for one item; a locked one stays where it is.
@@ -277,25 +294,29 @@ private fun SelectPanel(
 private fun LassoPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) -> Unit) {
     val lasso = options.lasso
     PanelSectionLabel(stringResource(Res.string.canvas_section_shape), first = true)
-    CanvasSegmented(
-        labels = listOf(stringResource(Res.string.canvas_freeform), stringResource(Res.string.canvas_rectangle)),
-        selected = { LassoShape.entries[it] == lasso.shape },
+    SegmentedButton(
+        options = listOf(stringResource(Res.string.canvas_freeform), stringResource(Res.string.canvas_rectangle)).map { SegmentedOption(it) },
+        selectedIndex = LassoShape.entries.indexOf(lasso.shape),
         onSelect = { onOptions(options.copy(lasso = lasso.copy(shape = LassoShape.entries[it]))) },
     )
     PanelSectionLabel(stringResource(Res.string.canvas_section_picks_up))
-    CanvasSegmented(
-        labels = listOf(
+    SegmentedButton(
+        options = listOf(
             stringResource(Res.string.canvas_everything),
             stringResource(Res.string.canvas_ink_only),
             stringResource(Res.string.canvas_objects),
-        ),
-        selected = { LassoPicks.entries[it] == lasso.picks },
+        ).map { SegmentedOption(it) },
+        selectedIndex = LassoPicks.entries.indexOf(lasso.picks),
         onSelect = { onOptions(options.copy(lasso = lasso.copy(picks = LassoPicks.entries[it]))) },
     )
     Box(Modifier.padding(top = 4.dp)) {
-        ToggleRow(stringResource(Res.string.canvas_include_partial), lasso.partial) {
+        ToggleRow(
+            label = stringResource(Res.string.canvas_include_partial),
+            checked = lasso.partial,
+            onCheckedChange = {
             onOptions(options.copy(lasso = lasso.copy(partial = it)))
-        }
+        },
+        )
     }
 }
 
@@ -339,17 +360,22 @@ private fun PenPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) 
     )
     Box(Modifier.height(4.dp))
     SliderRow(
-        stringResource(Res.string.canvas_width),
-        stringResource(Res.string.canvas_px, pen.width.roundToInt()),
-        rangeFraction(pen.width, PEN_WIDTH),
-    ) { onOptions(options.copy(pen = pen.copy(width = rangeValue(it, PEN_WIDTH)))) }
+        label = stringResource(Res.string.canvas_width),
+        value = rangeFraction(pen.width, PEN_WIDTH),
+        onValueChange = { onOptions(options.copy(pen = pen.copy(width = rangeValue(it, PEN_WIDTH)))) },
+        valueText = stringResource(Res.string.canvas_px, pen.width.roundToInt()),
+    )
     PercentSlider(Res.string.canvas_opacity, pen.opacity) { onOptions(options.copy(pen = pen.copy(opacity = it))) }
     PercentSlider(Res.string.canvas_smoothing, pen.smoothing) {
         onOptions(options.copy(pen = pen.copy(smoothing = it)))
     }
-    ToggleRow(stringResource(Res.string.canvas_pressure), pen.pressure) {
+    ToggleRow(
+        label = stringResource(Res.string.canvas_pressure),
+        checked = pen.pressure,
+        onCheckedChange = {
         onOptions(options.copy(pen = pen.copy(pressure = it)))
-    }
+    },
+    )
 }
 
 @Composable
@@ -380,19 +406,28 @@ private fun HighlighterPanel(options: CanvasToolOptions, onOptions: (CanvasToolO
     }
     Box(Modifier.height(4.dp))
     SliderRow(
-        stringResource(Res.string.canvas_width),
-        stringResource(Res.string.canvas_px, marker.width.roundToInt()),
-        rangeFraction(marker.width, HIGHLIGHTER_WIDTH),
-    ) { onOptions(options.copy(highlighter = marker.copy(width = rangeValue(it, HIGHLIGHTER_WIDTH)))) }
+        label = stringResource(Res.string.canvas_width),
+        value = rangeFraction(marker.width, HIGHLIGHTER_WIDTH),
+        onValueChange = { onOptions(options.copy(highlighter = marker.copy(width = rangeValue(it, HIGHLIGHTER_WIDTH)))) },
+        valueText = stringResource(Res.string.canvas_px, marker.width.roundToInt()),
+    )
     PercentSlider(Res.string.canvas_opacity, marker.opacity) {
         onOptions(options.copy(highlighter = marker.copy(opacity = it)))
     }
-    ToggleRow(stringResource(Res.string.canvas_straight_only), marker.straightOnly) {
+    ToggleRow(
+        label = stringResource(Res.string.canvas_straight_only),
+        checked = marker.straightOnly,
+        onCheckedChange = {
         onOptions(options.copy(highlighter = marker.copy(straightOnly = it)))
-    }
-    ToggleRow(stringResource(Res.string.canvas_draw_behind), marker.behindInk) {
+    },
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_draw_behind),
+        checked = marker.behindInk,
+        onCheckedChange = {
         onOptions(options.copy(highlighter = marker.copy(behindInk = it)))
-    }
+    },
+    )
 }
 
 /** Eraser, with Clear page at the foot — pressable while the page has anything on it. */
@@ -433,13 +468,18 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
     }
     Box(Modifier.height(4.dp))
     SliderRow(
-        stringResource(Res.string.canvas_size),
-        stringResource(Res.string.canvas_px, eraser.size.roundToInt()),
-        rangeFraction(eraser.size, ERASER_SIZE),
-    ) { onOptions(options.copy(eraser = eraser.copy(size = rangeValue(it, ERASER_SIZE)))) }
-    ToggleRow(stringResource(Res.string.canvas_erase_highlighter_only), eraser.highlighterOnly) {
+        label = stringResource(Res.string.canvas_size),
+        value = rangeFraction(eraser.size, ERASER_SIZE),
+        onValueChange = { onOptions(options.copy(eraser = eraser.copy(size = rangeValue(it, ERASER_SIZE)))) },
+        valueText = stringResource(Res.string.canvas_px, eraser.size.roundToInt()),
+    )
+    ToggleRow(
+        label = stringResource(Res.string.canvas_erase_highlighter_only),
+        checked = eraser.highlighterOnly,
+        onCheckedChange = {
         onOptions(options.copy(eraser = eraser.copy(highlighterOnly = it)))
-    }
+    },
+    )
     StandardButton(
         text = stringResource(Res.string.canvas_clear_page),
         onClick = { onIntent(CanvasIntent.ClearPage) },
@@ -459,10 +499,10 @@ internal fun PercentSlider(
     onValue: (Float) -> Unit,
 ) {
     SliderRow(
-        stringResource(label),
-        stringResource(Res.string.canvas_percent, (value * PERCENT).roundToInt()),
-        value,
-        onValue,
+        label = stringResource(label),
+        value = value,
+        onValueChange = onValue,
+        valueText = stringResource(Res.string.canvas_percent, (value * PERCENT).roundToInt()),
     )
 }
 

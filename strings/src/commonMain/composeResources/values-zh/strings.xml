@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ 新建</string>
     <string name="announcements_no_saved">还没有保存的公告。撰写一条后点按“+ 新建”。</string>
     <string name="color_picker_title">选择颜色</string>
-    <string name="color_picker_use">使用此颜色</string>
-    <string name="color_slider_hue">色相</string>
-    <string name="color_slider_saturation">饱和度</string>
-    <string name="color_slider_brightness">明度</string>
     <string name="cd_custom_color">自定义颜色</string>
     <string name="announcements_preview_placeholder">您的公告</string>
     <string name="web_bookmarks_label">书签</string>

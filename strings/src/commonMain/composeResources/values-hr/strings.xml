@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Nova</string>
     <string name="announcements_no_saved">Još nema spremljenih obavijesti. Sastavite jednu i dodirnite „+ Nova”.</string>
     <string name="color_picker_title">Odaberite boju</string>
-    <string name="color_picker_use">Upotrijebi boju</string>
-    <string name="color_slider_hue">Nijansa</string>
-    <string name="color_slider_saturation">Zasićenje</string>
-    <string name="color_slider_brightness">Svjetlina</string>
     <string name="cd_custom_color">Prilagođena boja</string>
     <string name="announcements_preview_placeholder">Vaša obavijest</string>
     <string name="web_bookmarks_label">OZNAKE</string>

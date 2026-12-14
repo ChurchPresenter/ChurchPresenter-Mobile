@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Новая</string>
     <string name="announcements_no_saved">Пакуль няма захаваных аб'яў. Складзіце адну і націсніце «+ Новая».</string>
     <string name="color_picker_title">Выберыце колер</string>
-    <string name="color_picker_use">Выкарыстаць колер</string>
-    <string name="color_slider_hue">Адценне</string>
-    <string name="color_slider_saturation">Насычанасць</string>
-    <string name="color_slider_brightness">Яркасць</string>
     <string name="cd_custom_color">Уласны колер</string>
     <string name="announcements_preview_placeholder">Ваша аб'ява</string>
     <string name="web_bookmarks_label">ЗАКЛАДКІ</string>

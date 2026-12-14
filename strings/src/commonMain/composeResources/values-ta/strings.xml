@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ புதிது</string>
     <string name="announcements_no_saved">இதுவரை சேமித்த அறிவிப்புகள் இல்லை. ஒன்றை உருவாக்கி “+ புதிது” தட்டவும்.</string>
     <string name="color_picker_title">நிறத்தைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="color_picker_use">இந்த நிறத்தைப் பயன்படுத்து</string>
-    <string name="color_slider_hue">வண்ணச்சாயல்</string>
-    <string name="color_slider_saturation">நிறச்செறிவு</string>
-    <string name="color_slider_brightness">பிரகாசம்</string>
     <string name="cd_custom_color">தனிப்பயன் நிறம்</string>
     <string name="announcements_preview_placeholder">உங்கள் அறிவிப்பு</string>
     <string name="web_bookmarks_label">புக்மார்க்குகள்</string>

@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Nuevo</string>
     <string name="announcements_no_saved">Aún no hay anuncios guardados. Redacte uno y toque “+ Nuevo”.</string>
     <string name="color_picker_title">Elija un color</string>
-    <string name="color_picker_use">Usar color</string>
-    <string name="color_slider_hue">Matiz</string>
-    <string name="color_slider_saturation">Saturación</string>
-    <string name="color_slider_brightness">Brillo</string>
     <string name="cd_custom_color">Color personalizado</string>
     <string name="announcements_preview_placeholder">Su anuncio</string>
     <string name="web_bookmarks_label">MARCADORES</string>

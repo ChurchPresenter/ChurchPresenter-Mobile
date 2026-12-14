@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Жаңа</string>
     <string name="announcements_no_saved">Әзірге сақталған хабарландырулар жоқ. Біреуін жазып «+ Жаңа» түймесін басыңыз.</string>
     <string name="color_picker_title">Түс таңдаңыз</string>
-    <string name="color_picker_use">Түсті қолдану</string>
-    <string name="color_slider_hue">Реңк</string>
-    <string name="color_slider_saturation">Қанықтық</string>
-    <string name="color_slider_brightness">Жарықтық</string>
     <string name="cd_custom_color">Реттелетін түс</string>
     <string name="announcements_preview_placeholder">Сіздің хабарландыруыңыз</string>
     <string name="web_bookmarks_label">БЕТБЕЛГІЛЕР</string>

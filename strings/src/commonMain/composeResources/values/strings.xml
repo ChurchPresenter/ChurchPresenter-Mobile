@@ -491,12 +491,8 @@
     <string name="announcements_add_new">+ New</string>
     <string name="announcements_no_saved">No saved announcements yet. Compose one and tap “+ New”.</string>
     <string name="color_picker_title">Pick a color</string>
-    <string name="color_picker_use">Use color</string>
     <string name="color_picker_hex">Hex</string>
     <string name="color_picker_invalid_hex">Enter a color like #1A2B3C</string>
-    <string name="color_slider_hue">Hue</string>
-    <string name="color_slider_saturation">Saturation</string>
-    <string name="color_slider_brightness">Brightness</string>
     <string name="cd_custom_color">Custom color</string>
     <string name="announcements_preview_placeholder">Your announcement</string>
 
@@ -806,6 +802,7 @@
 
     <string name="sync_title">Get songs from your computer</string>
     <string name="sync_action">Sync from computer</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Never synced</string>
     <string name="sync_just_now">Synced just now</string>
     <string name="sync_minutes_ago">Synced %1$s min ago</string>

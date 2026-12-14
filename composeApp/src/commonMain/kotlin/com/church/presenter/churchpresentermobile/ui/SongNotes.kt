@@ -7,13 +7,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_comment_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.song_notes_tag
-import com.church.presenter.churchpresentermobile.strings.song_section_cue
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -86,29 +85,11 @@ internal fun SongNotesCard(notes: String, modifier: Modifier = Modifier) {
 /** A section's cue from the desktop, beside its label on the verse card. */
 @Composable
 internal fun SectionCueChip(cue: String, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .widthIn(max = 200.dp)
-            .clip(TagShape)
-            .background(colors.accentTint)
-            .padding(start = 6.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_comment_outlined),
-            contentDescription = stringResource(Res.string.song_section_cue),
-            tint = colors.accent,
-            modifier = Modifier.size(11.dp),
-        )
-        Text(
-            text = cue,
-            color = colors.accent,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
+    Tag(
+        text = cue,
+        modifier = modifier.widthIn(max = 200.dp),
+        intent = TagIntent.Success,
+        icon = vectorResource(IconsRes.drawable.ic_comment_outlined),
+        allCaps = false,
+    )
 }

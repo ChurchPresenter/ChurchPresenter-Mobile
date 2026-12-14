@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Uusi</string>
     <string name="announcements_no_saved">Ei tallennettuja tiedotteita vielä. Kirjoita yksi ja napauta ”+ Uusi”.</string>
     <string name="color_picker_title">Valitse väri</string>
-    <string name="color_picker_use">Käytä väriä</string>
-    <string name="color_slider_hue">Sävy</string>
-    <string name="color_slider_saturation">Kylläisyys</string>
-    <string name="color_slider_brightness">Kirkkaus</string>
     <string name="cd_custom_color">Oma väri</string>
     <string name="announcements_preview_placeholder">Tiedotteesi</string>
     <string name="web_bookmarks_label">KIRJANMERKIT</string>

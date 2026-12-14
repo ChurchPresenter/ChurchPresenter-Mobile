@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Nytt</string>
     <string name="announcements_no_saved">Inga sparade meddelanden än. Skriv ett och tryck på ”+ Nytt”.</string>
     <string name="color_picker_title">Välj en färg</string>
-    <string name="color_picker_use">Använd färgen</string>
-    <string name="color_slider_hue">Nyans</string>
-    <string name="color_slider_saturation">Mättnad</string>
-    <string name="color_slider_brightness">Ljusstyrka</string>
     <string name="cd_custom_color">Egen färg</string>
     <string name="announcements_preview_placeholder">Ditt meddelande</string>
     <string name="web_bookmarks_label">BOKMÄRKEN</string>

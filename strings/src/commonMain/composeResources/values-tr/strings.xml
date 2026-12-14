@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Yeni</string>
     <string name="announcements_no_saved">Henüz kayıtlı duyuru yok. Bir tane oluşturup “+ Yeni”ye dokunun.</string>
     <string name="color_picker_title">Bir renk seçin</string>
-    <string name="color_picker_use">Rengi kullan</string>
-    <string name="color_slider_hue">Ton</string>
-    <string name="color_slider_saturation">Doygunluk</string>
-    <string name="color_slider_brightness">Parlaklık</string>
     <string name="cd_custom_color">Özel renk</string>
     <string name="announcements_preview_placeholder">Duyurunuz</string>
     <string name="web_bookmarks_label">YER İMLERİ</string>

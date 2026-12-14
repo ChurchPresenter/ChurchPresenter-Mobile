@@ -17,12 +17,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
 import com.church.presenter.churchpresentermobile.icons.ic_campaign
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
@@ -30,6 +30,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete_sweep
 import com.church.presenter.churchpresentermobile.icons.ic_ios_share
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
+import com.church.presenter.churchpresentermobile.strings.library_sync_chip
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -629,36 +630,12 @@ private fun BibleChip(
     if (installed.isEmpty()) return
 
     Box {
-        Row(
-            modifier = modifier
-                .clip(AppTheme.shapes.full)
-                .background(colors.surface)
-                .clickable { expanded = true }
-                .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_menu_book),
-                contentDescription = null,
-                tint = colors.muted,
-                modifier = Modifier.size(14.dp),
-            )
-            Text(
-                text = active?.title ?: stringResource(Res.string.library_bible_none),
-                color = colors.text,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
-                contentDescription = null,
-                tint = colors.muted,
-                modifier = Modifier.size(14.dp),
-            )
-        }
+        ActionChip(
+            label = active?.title ?: stringResource(Res.string.library_bible_none),
+            onClick = { expanded = true },
+            modifier = modifier,
+            icon = vectorResource(IconsRes.drawable.ic_menu_book),
+        )
 
         val menuScroll = rememberScrollState()
         DropdownMenu(
@@ -737,7 +714,6 @@ private fun BibleChip(
  */
 @Composable
 private fun SyncChip(settings: AppSettings, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
     val state = remember(settings) { readSyncState(settings.librarySyncStateJson) }
 
     val age = syncAgeFor(state, Clock.System.now().toEpochMilliseconds())
@@ -749,57 +725,23 @@ private fun SyncChip(settings: AppSettings, onClick: () -> Unit, modifier: Modif
         SyncAge.Bucket.DAYS -> stringResource(Res.string.sync_days_ago, age.count.toString())
     }
 
-    Row(
-        modifier = modifier
-            .clip(AppTheme.shapes.full)
-            .background(colors.surface)
-            .clickable(onClick = onClick)
-            .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_cloud_download),
-            contentDescription = null,
-            tint = colors.muted,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(label, color = colors.muted, fontSize = 11.sp)
-        Text(
-            text = stringResource(Res.string.sync_action),
-            color = colors.accent,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
+    ActionChip(
+        label = stringResource(Res.string.library_sync_chip, label, stringResource(Res.string.sync_action)),
+        onClick = onClick,
+        modifier = modifier,
+        icon = vectorResource(IconsRes.drawable.ic_cloud_download),
+    )
 }
 
 /** Opens the import/export sheet. */
 @Composable
 private fun ShareChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .clip(AppTheme.shapes.full)
-            .background(colors.surface)
-            .clickable(onClick = onClick)
-            .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_ios_share),
-            contentDescription = null,
-            tint = colors.muted,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(
-            text = stringResource(Res.string.share_title),
-            color = colors.accent,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
+    ActionChip(
+        label = stringResource(Res.string.share_title),
+        onClick = onClick,
+        modifier = modifier,
+        icon = vectorResource(IconsRes.drawable.ic_ios_share),
+    )
 }
 
 /**
@@ -816,32 +758,15 @@ private fun StorageChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalAppColors.current
     val bibleIndex by bibles.index.collectAsState()
     if (!hasContent && bibleIndex.bibles.isEmpty()) return
 
-    Row(
-        modifier = modifier
-            .clip(AppTheme.shapes.full)
-            .background(colors.surface)
-            .clickable(onClick = onClick)
-            .padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_delete_sweep),
-            contentDescription = null,
-            tint = colors.muted,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(
-            text = stringResource(Res.string.library_clear_chip),
-            color = colors.accent,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
+    ActionChip(
+        label = stringResource(Res.string.library_clear_chip),
+        onClick = onClick,
+        modifier = modifier,
+        icon = vectorResource(IconsRes.drawable.ic_delete_sweep),
+    )
 }
 
 /** Declaration order must match the segmented-control label order above. */

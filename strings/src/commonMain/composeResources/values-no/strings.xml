@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Ny</string>
     <string name="announcements_no_saved">Ingen lagrede kunngjøringer ennå. Lag en og trykk «+ Ny».</string>
     <string name="color_picker_title">Velg en farge</string>
-    <string name="color_picker_use">Bruk fargen</string>
-    <string name="color_slider_hue">Fargetone</string>
-    <string name="color_slider_saturation">Metning</string>
-    <string name="color_slider_brightness">Lysstyrke</string>
     <string name="cd_custom_color">Egen farge</string>
     <string name="announcements_preview_placeholder">Kunngjøringen din</string>
     <string name="web_bookmarks_label">BOKMERKER</string>

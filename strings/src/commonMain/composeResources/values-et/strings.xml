@@ -380,10 +380,6 @@
     <string name="announcements_add_new">+ Uus</string>
     <string name="announcements_no_saved">Salvestatud teateid veel pole. Koosta üks ja vajuta “+ Uus”.</string>
     <string name="color_picker_title">Vali värv</string>
-    <string name="color_picker_use">Kasuta värvi</string>
-    <string name="color_slider_hue">Toon</string>
-    <string name="color_slider_saturation">Küllastus</string>
-    <string name="color_slider_brightness">Heledus</string>
     <string name="cd_custom_color">Kohandatud värv</string>
     <string name="announcements_preview_placeholder">Sinu teade</string>
 

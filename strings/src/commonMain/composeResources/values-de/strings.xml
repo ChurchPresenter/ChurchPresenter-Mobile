@@ -363,10 +363,6 @@
     <string name="announcements_add_new">+ Neu</string>
     <string name="announcements_no_saved">Noch keine gespeicherten Ankündigungen. Erstellen Sie eine und tippen Sie auf „+ Neu“.</string>
     <string name="color_picker_title">Farbe wählen</string>
-    <string name="color_picker_use">Farbe verwenden</string>
-    <string name="color_slider_hue">Farbton</string>
-    <string name="color_slider_saturation">Sättigung</string>
-    <string name="color_slider_brightness">Helligkeit</string>
     <string name="cd_custom_color">Benutzerdefinierte Farbe</string>
     <string name="announcements_preview_placeholder">Ihre Ankündigung</string>
     <string name="web_bookmarks_label">LESEZEICHEN</string>

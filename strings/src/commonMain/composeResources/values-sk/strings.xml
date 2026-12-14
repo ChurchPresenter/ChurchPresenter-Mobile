@@ -380,10 +380,6 @@
     <string name="announcements_add_new">+ Nový</string>
     <string name="announcements_no_saved">Zatiaľ žiadne uložené oznamy. Vytvorte jeden a ťuknite na „+ Nový“.</string>
     <string name="color_picker_title">Vyberte farbu</string>
-    <string name="color_picker_use">Použiť farbu</string>
-    <string name="color_slider_hue">Odtieň</string>
-    <string name="color_slider_saturation">Sýtosť</string>
-    <string name="color_slider_brightness">Jas</string>
     <string name="cd_custom_color">Vlastná farba</string>
     <string name="announcements_preview_placeholder">Váš oznam</string>
 
