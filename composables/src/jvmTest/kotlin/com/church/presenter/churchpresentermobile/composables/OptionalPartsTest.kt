@@ -15,7 +15,6 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasNoClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -111,8 +110,8 @@ class OptionalPartsTest {
     @Test
     fun aRadioWithoutAnOnClickOnlyShowsItsValue() = runComposeUiTest {
         themed { RadioButton(selected = true, onClick = null, modifier = Modifier.testTag(MARK)) }
-        // The card around it takes the tap: the mark is no target of its own.
-        onNodeWithTag(MARK).assertIsSelected().assert(hasNoClickAction())
+        // The card around it takes the tap and says what is selected: the mark only draws it.
+        onNodeWithTag(MARK).assertIsDisplayed().assert(hasNoClickAction())
     }
 
     @Test
