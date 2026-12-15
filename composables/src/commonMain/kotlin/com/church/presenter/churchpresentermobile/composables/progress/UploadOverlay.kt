@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,7 +56,19 @@ fun UploadOverlay(
 ) {
     val colors = AppTheme.colors
     val shape = RoundedCornerShape(ProgressDefaults.OverlayRadius)
-    Box(modifier.fillMaxSize().background(colors.scrim), contentAlignment = Alignment.Center) {
+    Box(
+        modifier
+            .fillMaxSize()
+            .background(colors.scrim)
+            // The screen underneath stays drawn but must not be pressed mid-transfer: take every touch
+            // the card's own buttons leave, so none reaches what is behind the scrim.
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
         Column(
             modifier = Modifier
                 .padding(horizontal = MobileAlertDialogDefaults.ScreenMargin)
