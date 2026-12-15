@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -179,7 +179,7 @@ class TabletSetupScreenshotTest {
             Box(Modifier.weight(1f).fillMaxSize()) {
                 Row(Modifier.fillMaxSize()) {
                     Column(Modifier.width(380.dp).fillMaxHeight()) { ScreenHeader(title = "Songs") }
-                    VerticalDivider(color = colors.borderSubtle)
+                    VerticalDivider(fullHeight = true)
                     Column(Modifier.weight(1f).fillMaxHeight()) {
                         ScreenHeader(title = "Amazing Grace", subtitle = "Hymns", largeTitle = false)
                     }

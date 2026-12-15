@@ -1,13 +1,15 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -51,18 +53,13 @@ internal fun CanvasToolRail(
     Column(
         modifier = modifier
             .floatingPanel(colors, RoundedCornerShape(18.dp))
+            .width(IntrinsicSize.Min)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         CanvasToolGroups.forEachIndexed { index, group ->
             if (index > 0) {
-                Box(
-                    Modifier
-                        .padding(horizontal = 6.dp, vertical = 4.dp)
-                        .width(32.dp)
-                        .height(1.dp)
-                        .background(colors.divider),
-                )
+                HorizontalDivider(Modifier.padding(horizontal = AppTheme.spacing.spacing04, vertical = AppTheme.spacing.spacing04))
             }
             group.forEach { tool ->
                 RailButton(

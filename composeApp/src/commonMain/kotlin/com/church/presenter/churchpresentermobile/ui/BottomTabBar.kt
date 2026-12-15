@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -53,9 +54,7 @@ fun BottomTabBar(
 
     Column(modifier = modifier.fillMaxWidth().background(barBg)) {
         // Top hairline
-        Box(
-            Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle)
-        )
+        HorizontalDivider()
         Row(
             modifier = Modifier
                 .fillMaxWidth()

@@ -36,10 +36,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -679,7 +679,7 @@ private fun BibleChip(
                     modifier = Modifier.testTag(LibraryTags.bibleMenuItem(bible.id)),
                 )
             }
-            HorizontalDivider(color = colors.borderSubtle)
+            HorizontalDivider()
             DropdownMenuItem(
                 text = {
                     Text(
@@ -853,7 +853,7 @@ fun LibraryTwoPane(
             Box(modifier = Modifier.weight(1f)) { list() }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
             if (editor != null) {

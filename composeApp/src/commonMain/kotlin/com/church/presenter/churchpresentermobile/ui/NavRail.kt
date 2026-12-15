@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -109,7 +109,7 @@ fun NavRail(
             }
         }
         // Hairline against the content, matching the bottom strip's top hairline.
-        Spacer(Modifier.fillMaxHeight().width(1.dp).background(colors.borderSubtle))
+        VerticalDivider(fullHeight = true)
     }
 }
 

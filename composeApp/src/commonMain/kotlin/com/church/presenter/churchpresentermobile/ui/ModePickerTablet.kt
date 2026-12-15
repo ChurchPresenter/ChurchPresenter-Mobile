@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -175,7 +176,7 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
                 RadioButton(selected = selected, onClick = null)
             }
         }
-        LookDivider()
+        HorizontalDivider()
         TabletModeBody(mode = mode, tint = tint, modifier = Modifier.weight(1f))
     }
 }
@@ -201,7 +202,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             lineHeight = 25.sp,
             modifier = Modifier.padding(top = 16.dp),
         )
-        Box(Modifier.padding(top = 20.dp, bottom = 16.dp)) { LookDivider() }
+        Box(Modifier.padding(top = 20.dp, bottom = 16.dp)) { HorizontalDivider() }
         Eyebrow(stringResource(Res.string.start_great_for), tint)
         Column(modifier = Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             mode.greatFor().forEach { line ->

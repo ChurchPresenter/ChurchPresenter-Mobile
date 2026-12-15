@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -28,7 +28,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_redo_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_remove_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_undo_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -99,7 +99,7 @@ internal fun CanvasTopBar(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             BackLink(onBack)
-            Box(Modifier.width(1.dp).height(26.dp).background(colors.border))
+            VerticalDivider()
             Column(
                 modifier = Modifier.padding(start = 6.dp).widthIn(max = 360.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -189,7 +189,7 @@ internal fun CanvasTopBar(
                 }
             }
         }
-        HorizontalDivider(color = colors.border)
+        HorizontalDivider()
     }
 }
 

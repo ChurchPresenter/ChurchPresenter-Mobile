@@ -22,7 +22,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_sensors
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -219,7 +219,7 @@ internal fun VideoOptionsCard(
             tag = VideoTags.END_ACTION,
             onSelect = onEndAction,
         )
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         OptionRow(
             label = stringResource(Res.string.local_media_sound_on),
             options = if (phoneSoundAvailable) VideoSound.entries else VideoSound.entries - VideoSound.PHONE,

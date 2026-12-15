@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -99,7 +101,7 @@ internal fun BiblesTablet(
     val ui = catalogUi(getVm)
     Row(Modifier.fillMaxSize().statusBarsPadding()) {
         TabletNav(page, onPage, ui, getVm, choiceVm, onClose)
-        Box(Modifier.width(1.dp).fillMaxHeight().background(colors.cardEdge))
+        VerticalDivider(fullHeight = true)
         when (page) {
             BiblesPage.GET -> TabletCatalog(ui, getVm, onOpenedBible)
             BiblesPage.CONVERT -> Box(Modifier.weight(1f)) { ConvertPane(convertVm, onClose, onOpenedBible) }
@@ -144,7 +146,7 @@ private fun TabletNav(
                 modifier = Modifier.padding(top = 9.dp),
             )
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+        HorizontalDivider()
         Column(
             Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -324,7 +326,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                     }
                 }
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+            HorizontalDivider()
             CatalogList(
                 ui,
                 CatalogActions(
@@ -337,7 +339,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                 horizontalPadding = 22,
             )
         }
-        Box(Modifier.width(1.dp).fillMaxHeight().background(colors.cardEdge))
+        VerticalDivider(fullHeight = true)
         Box(Modifier.weight(1f).fillMaxHeight()) {
             val install = shownKey?.let { installs[it] }
             val row = shownKey?.let { key -> ui.view.rows.firstOrNull { it.bible.key == key } }

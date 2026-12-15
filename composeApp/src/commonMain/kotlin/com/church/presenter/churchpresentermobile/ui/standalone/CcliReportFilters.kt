@@ -30,7 +30,7 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
@@ -366,7 +366,7 @@ private fun ContentFilterMenu(
 internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls: () -> Unit, onClear: () -> Unit) {
     val colors = LocalAppColors.current
     Column(modifier = Modifier.fillMaxWidth().background(colors.surface)) {
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         val buttons: @Composable (Modifier) -> Unit = { each ->
             StandardButton(
                 text = stringResource(Res.string.report_export_csv),

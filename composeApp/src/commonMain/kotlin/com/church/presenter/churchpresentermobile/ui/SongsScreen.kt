@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -276,12 +276,12 @@ internal fun SongsTwoPane(
             Box(modifier = Modifier.weight(1f)) { listPane() }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             if (showDetail && detailTitle != null) {
                 ScreenHeader(title = detailTitle, subtitle = detailSubtitle)
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
                 Box(modifier = Modifier.weight(1f)) { detailPane() }
             } else {
                 // Not an error, and not worth a spinner: the operator simply has

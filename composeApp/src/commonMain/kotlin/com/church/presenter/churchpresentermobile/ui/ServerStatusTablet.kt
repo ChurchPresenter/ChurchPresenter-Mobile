@@ -28,7 +28,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_refresh
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -242,9 +242,9 @@ private fun Permissions(permissions: DevicePermissions, modifier: Modifier = Mod
             color = colors.text, fontSize = m.card.title, fontWeight = FontWeight.Bold,
         )
         PermissionLine(stringResource(Res.string.status_permission_present), permissions.canPresent)
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         PermissionLine(stringResource(Res.string.status_permission_schedule), permissions.canAddToSchedule)
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         PermissionLine(stringResource(Res.string.status_permission_upload), permissions.canUploadFiles, last = true)
     }
 }

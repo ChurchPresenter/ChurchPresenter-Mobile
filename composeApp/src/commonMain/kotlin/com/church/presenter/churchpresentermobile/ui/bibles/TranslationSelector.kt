@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_download
@@ -283,10 +285,8 @@ internal fun TranslationList(
                     TranslationRow(bible, bible.id == activeId, compact) { onChoose(bible.id) }
                 }
             }
-            Box(
-                Modifier.padding(
-                    vertical = if (compact) 11.dp else 16.dp,
-                ).fillMaxWidth().height(1.dp).background(colors.borderSubtle),
+            HorizontalDivider(
+                Modifier.padding(vertical = if (compact) AppTheme.spacing.spacing12 else AppTheme.spacing.spacing16),
             )
         }
         if (onGetMore != null) {

@@ -28,7 +28,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outline
 import com.church.presenter.churchpresentermobile.icons.ic_visibility_off_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_visibility_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -122,7 +122,7 @@ internal fun LayersPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit,
                     .clickable(role = Role.Button) { onIntent(CanvasIntent.ShowPanel(CanvasPanel.NONE)) },
             )
         }
-        HorizontalDivider(color = colors.divider)
+        HorizontalDivider()
         val list = rememberLazyListState()
         val drag = remember { LayerDrag() }
         LazyColumn(

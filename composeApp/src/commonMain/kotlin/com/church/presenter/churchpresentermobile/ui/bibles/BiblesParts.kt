@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.foundation.border
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -84,7 +85,7 @@ internal fun FactRows(rows: List<Pair<String, @Composable RowScope.() -> Unit>>,
     BiblesCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
             rows.forEachIndexed { index, (label, value) ->
-                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+                if (index > 0) HorizontalDivider()
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,

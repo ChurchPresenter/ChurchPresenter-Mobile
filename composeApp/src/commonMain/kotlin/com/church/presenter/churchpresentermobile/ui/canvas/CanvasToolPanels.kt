@@ -33,7 +33,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_gesture_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_outlined
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -164,7 +164,7 @@ internal fun ToolOptionsPanel(
             }
             // Minimized, the panel is its title bar: still there to reopen, out of the way of the board.
             if (!minimized) {
-                HorizontalDivider(color = colors.divider)
+                HorizontalDivider()
                 Column(modifier = Modifier.padding(top = 12.dp)) {
                     ToolOptionsBody(state, onIntent, measureSelection, measureBox)
                 }

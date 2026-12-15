@@ -34,10 +34,10 @@ import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_star_outline_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -456,14 +456,14 @@ fun MoreTwoPane(
             }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             if (selected != null) {
                 // No gear here: the launcher's header beside it already carries
                 // one, and two gears on one screen open the same settings.
                 ScreenHeader(title = moreDestinationTitle(selected))
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
                 Box(modifier = Modifier.weight(1f)) { tool() }
             } else {
                 EmptyState(

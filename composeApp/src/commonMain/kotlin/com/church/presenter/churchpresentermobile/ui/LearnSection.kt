@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -228,7 +229,7 @@ private fun TutorialGroup(category: TutorialCategory, onOpen: (String) -> Unit) 
         GroupLabel(category.title)
         LookCard {
             category.videos.forEachIndexed { i, video ->
-                if (i > 0) LookDivider()
+                if (i > 0) HorizontalDivider()
                 VideoRow(video, onOpen)
             }
         }
@@ -293,7 +294,7 @@ private fun BlogList(
         if (blog.categories.isNotEmpty()) CategoryChips(blog.categories, category, onCategory)
         LookCard {
             page.forEachIndexed { i, post ->
-                if (i > 0) LookDivider()
+                if (i > 0) HorizontalDivider()
                 PostRow(post, post.tags.mapNotNull(labels::get), onOpen)
             }
         }

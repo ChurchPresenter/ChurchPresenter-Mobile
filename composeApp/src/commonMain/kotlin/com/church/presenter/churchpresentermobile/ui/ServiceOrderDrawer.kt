@@ -30,7 +30,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -139,7 +139,7 @@ fun ServiceOrderDrawerContent(
             )
         }
 
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
 
         if (entries.isEmpty()) {
             Box(

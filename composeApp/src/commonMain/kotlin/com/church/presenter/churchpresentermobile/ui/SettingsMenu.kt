@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -156,7 +157,7 @@ internal fun SettingsMenu(
             )
             LookCard(padding = PaddingValues(0.dp)) {
                 rows.forEachIndexed { index, section ->
-                    if (index > 0) LookDivider()
+                    if (index > 0) HorizontalDivider()
                     MenuRow(
                         section = section,
                         tint = colors.groupTint(group, appMode),

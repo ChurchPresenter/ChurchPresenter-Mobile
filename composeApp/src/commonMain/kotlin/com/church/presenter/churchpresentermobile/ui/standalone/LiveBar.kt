@@ -23,7 +23,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_hide_source
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -123,7 +123,7 @@ fun LiveBar(
 
     val colors = LocalAppColors.current
     Column(modifier = modifier.fillMaxWidth().background(colors.background).testTag(StandaloneTags.LIVE_BAR)) {
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         // A handle rather than a sixth button: a phone's width is already spent
         // on the thumbnail, the title and the four controls that matter.
         Box(

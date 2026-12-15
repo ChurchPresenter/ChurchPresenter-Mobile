@@ -1,9 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.collectAsState
@@ -17,7 +17,6 @@ import kotlinx.coroutines.cancel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -195,7 +194,7 @@ private fun SubPage(title: String, subtitle: String, onBack: () -> Unit, content
         ) {
             BackHeader(title, subtitle, onBack, BiblesTags.CATALOG_BACK)
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.cardEdge))
+        HorizontalDivider()
         Box(Modifier.weight(1f)) { content() }
     }
 }

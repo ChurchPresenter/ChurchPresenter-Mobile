@@ -28,7 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -289,7 +289,7 @@ internal fun MediaTwoPane(
                 }
             }
 
-            VerticalDivider(color = colors.borderSubtle)
+            VerticalDivider(fullHeight = true)
 
             Column(
                 modifier = Modifier

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -412,9 +413,9 @@ internal fun QrCard(
 private fun OrTypeIt() {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.weight(1f).height(1.dp).background(colors.border))
+        HorizontalDivider(Modifier.weight(1f))
         Eyebrow(stringResource(Res.string.settings_or_type_it), colors.muted, size = 12.sp)
-        Box(Modifier.weight(1f).height(1.dp).background(colors.border))
+        HorizontalDivider(Modifier.weight(1f))
     }
 }
 
@@ -424,9 +425,9 @@ private fun PermissionsCard(status: ServerStatus) {
         GroupLabel(stringResource(Res.string.settings_device_can))
         LookCard {
             PermissionRow(stringResource(Res.string.status_permission_present), status.permissions.canPresent)
-            LookDivider()
+            HorizontalDivider()
             PermissionRow(stringResource(Res.string.status_permission_schedule), status.permissions.canAddToSchedule)
-            LookDivider()
+            HorizontalDivider()
             PermissionRow(stringResource(Res.string.status_permission_upload), status.permissions.canUploadFiles)
         }
     }
@@ -471,7 +472,7 @@ private fun LibraryCard(status: ServerStatus) {
         GroupLabel(stringResource(Res.string.settings_on_the_computer))
         LookCard {
             LibraryRow(stringResource(Res.string.settings_status_bibles), status.bibles)
-            LookDivider()
+            HorizontalDivider()
             LibraryRow(stringResource(Res.string.settings_status_songbooks), status.songbooks)
         }
     }

@@ -21,7 +21,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -381,7 +381,7 @@ fun BibleBooksScreen(
                 ) {
                     items(books) { book ->
                         BibleBookRow(book = book, onSelect = { onBookSelect(book) })
-                        HorizontalDivider(color = colors.borderSubtle)
+                        HorizontalDivider()
                     }
                 }
             }

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -105,7 +106,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         DockSwatches(state, onIntent)
-        DockDivider()
+        VerticalDivider()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             presets.forEachIndexed { index, preset ->
                 WidthPreset(
@@ -116,7 +117,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
                 )
             }
         }
-        DockDivider()
+        VerticalDivider()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 stringResource(Res.string.canvas_opacity),
@@ -134,7 +135,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
                 modifier = Modifier.widthIn(min = 34.dp),
             )
         }
-        DockDivider()
+        VerticalDivider()
         ChromeToggle(
             CanvasChrome.DOCK,
             minimized = false,
@@ -250,11 +251,6 @@ private fun WidthPreset(dot: Dp, label: StringResource, active: Boolean, onClick
     ) {
         Box(Modifier.size(dot).background(if (active) colors.accent else colors.secondary, CircleShape))
     }
-}
-
-@Composable
-private fun DockDivider() {
-    Box(Modifier.width(1.dp).height(30.dp).background(canvasColors.divider))
 }
 
 /** The page thumbnails at the board's bottom-right, with Add page on the end. */

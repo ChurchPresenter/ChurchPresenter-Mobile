@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -178,7 +179,7 @@ private fun SelectionBar(state: CanvasUiState, x: Float, y: Float, onIntent: (Ca
         }
         BarAction(SelectionAction.BRING_TO_FRONT, Res.string.canvas_bring_to_front, onIntent)
         BarAction(SelectionAction.DUPLICATE, Res.string.canvas_duplicate, onIntent)
-        Box(Modifier.width(1.dp).height(22.dp).background(colors.divider))
+        VerticalDivider()
         BarAction(
             SelectionAction.LOCK,
             if (state.selection.all { it.locked }) Res.string.canvas_unlock else Res.string.canvas_lock,

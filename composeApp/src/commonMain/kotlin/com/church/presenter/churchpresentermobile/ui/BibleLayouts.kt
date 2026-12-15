@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -148,7 +148,7 @@ internal fun BibleThreePane(
             Box(modifier = Modifier.weight(1f)) { booksPane() }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         // Kept in place, empty, rather than appearing when a book is picked:
         // a pane that materialises mid-tap shifts the verses out from under the
@@ -169,14 +169,14 @@ internal fun BibleThreePane(
             }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             if (book != null && chapter != null) {
                 ScreenHeader(
                     title = "${book.displayName} · ${stringResource(Res.string.bible_chapter_label)} $chapter",
                 )
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
                 Box(modifier = Modifier.weight(1f)) { versesPane(book, chapter) }
             } else {
                 EmptyState(

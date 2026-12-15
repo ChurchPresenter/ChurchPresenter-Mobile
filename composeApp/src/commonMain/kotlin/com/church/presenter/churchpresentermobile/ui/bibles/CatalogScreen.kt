@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
@@ -87,7 +88,7 @@ internal fun CatalogScreen(ui: CatalogUi, actions: CatalogActions, onBack: () ->
             Box(Modifier.height(10.dp))
             LanguageButton(ui.view, ui.filter.language, open = picking) { picking = true }
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.cardEdge))
+        HorizontalDivider()
         CatalogList(ui, actions, Modifier.weight(1f))
     }
     if (picking) {
