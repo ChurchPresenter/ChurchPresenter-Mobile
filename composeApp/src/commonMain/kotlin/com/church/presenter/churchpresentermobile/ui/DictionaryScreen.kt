@@ -1,6 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.model.ChipColor
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -31,7 +35,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outli
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,7 +58,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
@@ -212,9 +214,9 @@ fun DictionaryScreen(
                     )
                 }
                 isLoading && entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    CircularProgressIndicator(
-                        color = colors.accent,
+                    ProgressSpinner(
                         modifier = Modifier.testTag(UiTags.DICT_LOADING),
+                        size = SpinnerSize.Large,
                     )
                 }
                 entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
@@ -400,30 +402,6 @@ private fun RefDropdown(
 }
 
 @Composable
-private fun NumberPill(number: String, solid: Boolean = false) {
-    val colors = LocalAppColors.current
-    // Greek numbers (G####) use a blue accent; Hebrew (H####) keeps the green accent.
-    val isGreek = number.startsWith("G")
-    val fg = if (isGreek) colors.greekAccent else colors.accent
-    val tint = if (isGreek) colors.greekAccentTint else colors.accentTint
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (solid) fg else tint)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = number,
-            color = if (solid) colors.onAccent else fg,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
-        )
-    }
-}
-
-@Composable
 private fun EntryRow(
     entry: StrongsEntry,
     isLive: Boolean,
@@ -443,7 +421,11 @@ private fun EntryRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        NumberPill(entry.number)
+        Tag(
+            text = entry.number,
+            color = if (entry.number.startsWith("G")) ChipColor.Song else ChipColor.Bible,
+            allCaps = false,
+        )
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -557,7 +539,11 @@ internal fun EntryDetail(
     ) {
         // Header: solid number pill + language + actions
         Row(verticalAlignment = Alignment.CenterVertically) {
-            NumberPill(entry.number, solid = true)
+            Tag(
+                text = entry.number,
+                color = if (entry.number.startsWith("G")) ChipColor.Song else ChipColor.Bible,
+                allCaps = false,
+            )
             Spacer(Modifier.size(10.dp))
             Text(
                 text = if (entry.isHebrew) {
@@ -572,20 +558,22 @@ internal fun EntryDetail(
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_LANGUAGE),
             )
             Spacer(Modifier.weight(1f))
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_playlist_add),
                 contentDescription = stringResource(Res.string.label_add_to_schedule),
                 onClick = onAddToSchedule,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_ADD_TO_SCHEDULE),
                 style = if (scheduleAdded) IconButtonStyle.Accent else IconButtonStyle.Tile,
+                size = IconButtonSize.Small,
             )
             Spacer(Modifier.size(8.dp))
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
                 contentDescription = stringResource(Res.string.action_go_live),
                 onClick = onProject,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_PROJECT),
                 style = IconButtonStyle.Accent,
+                size = IconButtonSize.Small,
             )
         }
 
@@ -650,9 +638,9 @@ internal fun EntryDetail(
         if (appearsInLoading && verses.isEmpty()) {
             SectionLabel(stringResource(Res.string.dictionary_appears_in))
             Spacer(Modifier.height(4.dp))
-            CircularProgressIndicator(
-                color = colors.accent,
-                modifier = Modifier.size(20.dp).testTag(UiTags.DICT_SHEET_APPEARS_LOADING),
+            ProgressSpinner(
+                modifier = Modifier.testTag(UiTags.DICT_SHEET_APPEARS_LOADING),
+                size = SpinnerSize.Inline,
             )
         } else if (verses.isNotEmpty()) {
             val shown = verses.size

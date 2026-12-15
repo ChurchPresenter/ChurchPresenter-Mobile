@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -182,15 +184,11 @@ private fun TvRow(
             }
         }
         if (showing) {
-            Text(
+            StandardButton(
                 text = stringResource(Res.string.tv_picker_stop),
-                color = colors.accent,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier
-                    .testTag(StandaloneTags.tvStop(tv.name))
-                    .clickable(onClick = onStop)
-                    .padding(horizontal = AppTheme.spacing.spacing08, vertical = 4.dp),
+                onClick = onStop,
+                modifier = Modifier.testTag(StandaloneTags.tvStop(tv.name)),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     }

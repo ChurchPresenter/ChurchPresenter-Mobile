@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Ipakita sa screen</string>
     <string name="action_stop_projecting">Itigil ang pagpapakita</string>
     <string name="pictures_uploading">Ina-upload…</string>
-    <string name="upload_overlay_subtitle">Maghintay, huwag isara ang app</string>
     <string name="upload_overlay_photo_counter">Larawan %1$d ng %2$d</string>
     <string name="toast_pictures_added_to_schedule">Naidagdag ang larawan sa iskedyul</string>
     <string name="toast_pictures_failed_to_add_schedule">Nabigong idagdag ang larawan sa iskedyul: %1$s</string>

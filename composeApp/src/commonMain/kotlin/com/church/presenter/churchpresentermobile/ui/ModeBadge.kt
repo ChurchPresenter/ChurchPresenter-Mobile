@@ -1,23 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_calendar_title
 import com.church.presenter.churchpresentermobile.strings.mode_remote_title
 import com.church.presenter.churchpresentermobile.strings.mode_standalone_title
 import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -29,8 +20,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun ModeBadge(mode: AppMode, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    Text(
+    Tag(
         text = stringResource(
             when (mode) {
                 AppMode.REMOTE -> Res.string.mode_remote_title
@@ -38,15 +28,6 @@ fun ModeBadge(mode: AppMode, modifier: Modifier = Modifier) {
                 AppMode.CALENDAR -> Res.string.mode_calendar_title
             }
         ),
-        color = colors.muted,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.Medium,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier
-            .testTag(UiTags.HEADER_MODE)
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.surface)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+        modifier = modifier.testTag(UiTags.HEADER_MODE),
     )
 }

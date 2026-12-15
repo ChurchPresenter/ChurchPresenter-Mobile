@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -68,7 +71,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -198,7 +200,9 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            CircularProgressIndicator(color = colors.accent, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            ProgressSpinner(
+                size = SpinnerSize.Inline,
+            )
             Text(stringResource(Res.string.bibles_convert_reading), color = colors.muted, fontSize = 13.sp)
         }
         is ConvertPhase.Ready, ConvertPhase.Installing -> {
@@ -210,7 +214,9 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
                 )
                 FactRows(
                     listOf(
-                        stringResource(Res.string.bibles_field_format) to { FormatBadge(detected.format) },
+                        stringResource(Res.string.bibles_field_format) to {
+                            Tag(detected.format.label, allCaps = false)
+                        },
                         stringResource(Res.string.bibles_field_language) to { FactValue(detected.languageName) },
                         stringResource(Res.string.bibles_field_books) to { FactValue(grouped(detected.books)) },
                         stringResource(Res.string.bibles_field_verses) to { FactValue(grouped(detected.verses)) },
@@ -267,12 +273,10 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
-            Text(
-                stringResource(Res.string.bibles_convert_change),
-                color = colors.accent,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.clickable(onClick = onChange),
+            StandardButton(
+                text = stringResource(Res.string.bibles_convert_change),
+                onClick = onChange,
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     }

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -137,7 +137,7 @@ private fun ReportTable(
                 )
             }
         }
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             itemsIndexed(List(rowCount) { it }) { index, _ ->
                 Row(modifier = Modifier.testTag(tagFor(index + 1)).padding(horizontal = 16.dp, vertical = 10.dp)) {
@@ -156,7 +156,7 @@ private fun ReportTable(
                         )
                     }
                 }
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
             }
         }
     }

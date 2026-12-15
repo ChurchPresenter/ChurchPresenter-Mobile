@@ -28,7 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -55,8 +54,6 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.normalizeUrl
 import org.jetbrains.compose.resources.stringResource
-
-internal val ON_AMBER = Color(0xFF3A2A08)
 
 /**
  * A position or duration as `m:ss`.
@@ -105,7 +102,6 @@ fun MediaScreen(
     val isPlaying = playback?.isPlaying == true
     val durationMs = playback?.durationMs ?: 0L
     val positionMs = playback?.positionMs ?: 0L
-
 
     // Local scrub state so the seek bar doesn't jump while the user is dragging it.
     var scrubbing by remember { mutableStateOf(false) }
@@ -289,7 +285,7 @@ internal fun MediaTwoPane(
                 }
             }
 
-            VerticalDivider(color = colors.borderSubtle)
+            VerticalDivider(fullHeight = true)
 
             Column(
                 modifier = Modifier

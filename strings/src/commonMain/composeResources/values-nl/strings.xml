@@ -145,7 +145,6 @@
     <string name="action_multi_select">Meerdere selecteren</string>
     <string name="bible_multi_select_count">%1$d geselecteerd</string>
     <string name="pictures_uploading">Uploaden…</string>
-    <string name="upload_overlay_subtitle">Even geduld, sluit de app niet</string>
     <string name="upload_overlay_photo_counter">Foto %1$d van %2$d</string>
     <string name="toast_pictures_added_to_schedule">Afbeelding toegevoegd aan schema</string>
     <string name="toast_pictures_failed_to_add_schedule">Toevoegen van afbeelding aan schema mislukt: %1$s</string>

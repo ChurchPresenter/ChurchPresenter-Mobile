@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -29,7 +32,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -167,9 +169,9 @@ internal fun LearnContent(
         }
         val shownEmpty = if (showsBlog) blog.posts.isEmpty() else tutorials.isEmpty()
         if (isLoading && shownEmpty) {
-            CircularProgressIndicator(
-                color = LocalAppColors.current.accent,
+            ProgressSpinner(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
+                size = SpinnerSize.Regular,
             )
         }
         if (failed && !isLoading) LoadFailed(onRetry)
@@ -228,7 +230,7 @@ private fun TutorialGroup(category: TutorialCategory, onOpen: (String) -> Unit) 
         GroupLabel(category.title)
         LookCard {
             category.videos.forEachIndexed { i, video ->
-                if (i > 0) LookDivider()
+                if (i > 0) HorizontalDivider()
                 VideoRow(video, onOpen)
             }
         }
@@ -293,7 +295,7 @@ private fun BlogList(
         if (blog.categories.isNotEmpty()) CategoryChips(blog.categories, category, onCategory)
         LookCard {
             page.forEachIndexed { i, post ->
-                if (i > 0) LookDivider()
+                if (i > 0) HorizontalDivider()
                 PostRow(post, post.tags.mapNotNull(labels::get), onOpen)
             }
         }

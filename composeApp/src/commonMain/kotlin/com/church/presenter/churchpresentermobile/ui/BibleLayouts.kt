@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Box
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -9,9 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -22,7 +22,6 @@ import com.church.presenter.churchpresentermobile.strings.bible_pane_empty_body
 import com.church.presenter.churchpresentermobile.strings.bible_pane_empty_title
 import com.church.presenter.churchpresentermobile.strings.tab_bible
 import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -93,8 +92,8 @@ private fun BibleOnePane(
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         errorBanner()
-        PullToRefreshBox(
-            isRefreshing = isRefreshing,
+        PullToRefresh(
+            refreshing = isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -136,7 +135,6 @@ internal fun BibleThreePane(
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
 ) {
-    val colors = LocalAppColors.current
     Row(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.width(BibleBooksPaneWidth).fillMaxHeight()) {
             ScreenHeader(
@@ -148,7 +146,7 @@ internal fun BibleThreePane(
             Box(modifier = Modifier.weight(1f)) { booksPane() }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         // Kept in place, empty, rather than appearing when a book is picked:
         // a pane that materialises mid-tap shifts the verses out from under the
@@ -169,14 +167,14 @@ internal fun BibleThreePane(
             }
         }
 
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
 
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             if (book != null && chapter != null) {
                 ScreenHeader(
                     title = "${book.displayName} · ${stringResource(Res.string.bible_chapter_label)} $chapter",
                 )
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
                 Box(modifier = Modifier.weight(1f)) { versesPane(book, chapter) }
             } else {
                 EmptyState(

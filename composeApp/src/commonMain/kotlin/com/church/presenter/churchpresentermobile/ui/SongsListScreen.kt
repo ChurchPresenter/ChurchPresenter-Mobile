@@ -1,6 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -27,7 +31,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -121,8 +124,8 @@ fun SongsListScreen(
 
         // ── List body ─────────────────────────────────────────────────────
         val listState = rememberLazyListState()
-        PullToRefreshBox(
-            isRefreshing = isLoading,
+        PullToRefresh(
+            refreshing = isLoading,
             onRefresh = onRefresh,
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -206,15 +209,12 @@ private fun ErrorBanner(error: String, onRefresh: () -> Unit) {
             fontSize = 13.sp,
             modifier = Modifier.weight(1f)
         )
-        Text(
+        StandardButton(
             text = stringResource(Res.string.songs_table_retry),
-            color = colors.danger,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier
-                .testTag(UiTags.SONGS_RETRY)
-                .padding(start = 12.dp)
-                .clickable { onRefresh() }
+            onClick = onRefresh,
+            modifier = Modifier.testTag(UiTags.SONGS_RETRY),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
         )
     }
 }

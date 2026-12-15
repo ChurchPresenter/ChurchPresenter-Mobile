@@ -11,6 +11,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
@@ -98,7 +99,9 @@ class LocalMediaPanesTest {
     fun aLoadedVideoShowsItsTitleAndClock() = runComposeUiTest {
         player()
         onNodeWithTag(VideoTags.TITLE).assertTextEquals("Welcome video")
-        onNodeWithTag(VideoTags.TIME).assertTextEquals("0:42 / 3:00")
+        // The clock is a Tag, which keeps its words on a child node rather than merging them up.
+        onNode(hasText("0:42 / 3:00") and hasAnyAncestor(hasTestTag(VideoTags.TIME)), useUnmergedTree = true)
+            .assertExists()
     }
 
     @Test

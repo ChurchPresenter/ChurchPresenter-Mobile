@@ -24,10 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.song_notes_tag
@@ -36,7 +34,6 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val NOTES_RING_ALPHA = 0.35f
 private val NotesShape = RoundedCornerShape(12.dp)
-private val TagShape = RoundedCornerShape(5.dp)
 
 /**
  * The song's notes from the desktop, above its verses: one line until tapped, then all of them.
@@ -58,17 +55,9 @@ internal fun SongNotesCard(notes: String, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        Text(
-            text = stringResource(Res.string.song_notes_tag).uppercase(),
-            color = colors.accent,
-            fontSize = 9.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.09.em,
-            modifier = Modifier
-                .padding(top = 2.dp)
-                .clip(TagShape)
-                .background(colors.accent.copy(alpha = 0.18f))
-                .padding(horizontal = 6.dp, vertical = 2.dp),
+        Tag(
+            text = stringResource(Res.string.song_notes_tag),
+            intent = TagIntent.Success,
         )
         Text(
             text = notes,

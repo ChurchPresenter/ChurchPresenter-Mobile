@@ -14,7 +14,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
 import com.church.presenter.churchpresentermobile.icons.ic_refresh
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -28,7 +28,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -310,7 +310,7 @@ internal fun SettingsSheet(
                         address = address,
                         modifier = Modifier.width(SettingsSectionPaneWidth),
                     )
-                    VerticalDivider(color = colors.border)
+                    VerticalDivider(fullHeight = true)
                 }
                 Column(modifier = Modifier.weight(1f).fillMaxSize()) {
                     if (open != null) {
@@ -352,17 +352,11 @@ private fun SettingsHeader(
     val colors = LocalAppColors.current
     val save: @Composable () -> Unit = {
         if (onSave != null) {
-            Text(
+            StandardButton(
                 text = stringResource(Res.string.settings_save),
-                color = colors.onAccent,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(colors.accent)
-                    .testTag(UiTags.SETTINGS_SAVE)
-                    .clickable(role = Role.Button, onClick = onSave)
-                    .padding(horizontal = if (twoPane) 20.dp else 16.dp, vertical = if (twoPane) 11.dp else 9.dp),
+                onClick = onSave,
+                modifier = Modifier.testTag(UiTags.SETTINGS_SAVE),
+                hierarchy = ButtonHierarchy.Primary,
             )
         }
     }
@@ -382,7 +376,7 @@ private fun SettingsHeader(
                 )
                 save()
             }
-            HorizontalDivider(color = colors.border)
+            HorizontalDivider()
         }
         return
     }

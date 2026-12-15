@@ -1,13 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
 import androidx.compose.foundation.Image
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.Slide
@@ -21,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -33,8 +33,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_connecting
 import com.church.presenter.churchpresentermobile.strings.tv_ended
@@ -153,16 +151,12 @@ private fun ReconnectingBadge(sourceName: String, modifier: Modifier = Modifier)
         visible = true
     }
     if (!visible) return
-    Text(
+    Tag(
         text = stringResource(Res.string.tv_reconnecting, sourceName),
-        color = Color.White,
-        fontSize = 16.sp,
-        modifier = modifier
-            .padding(24.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color.Black.copy(alpha = 0.6f))
-            .padding(horizontal = 16.dp, vertical = 10.dp)
-            .testTag(TvTags.STATUS),
+        modifier = modifier.padding(AppTheme.spacing.spacing24).testTag(TvTags.STATUS),
+        intent = TagIntent.Warning,
+        loading = true,
+        allCaps = false,
     )
 }
 

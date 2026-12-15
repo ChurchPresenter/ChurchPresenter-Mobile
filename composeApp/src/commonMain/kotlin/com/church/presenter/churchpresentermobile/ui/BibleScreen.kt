@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,7 +24,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -277,12 +280,11 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
             fontSize = 13.sp,
             modifier = Modifier.weight(1f)
         )
-        Text(
+        StandardButton(
             text = stringResource(Res.string.bible_retry),
-            color = colors.danger,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(start = 12.dp).clickable { onRetry() }
+            onClick = onRetry,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
         )
     }
 }
@@ -381,7 +383,7 @@ fun BibleBooksScreen(
                 ) {
                     items(books) { book ->
                         BibleBookRow(book = book, onSelect = { onBookSelect(book) })
-                        HorizontalDivider(color = colors.borderSubtle)
+                        HorizontalDivider()
                     }
                 }
             }

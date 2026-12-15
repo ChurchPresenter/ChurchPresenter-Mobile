@@ -1,6 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.foundation.border
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -136,7 +140,7 @@ private fun InstallHeader(bible: CatalogBible) {
                     color = colors.muted,
                     fontSize = 12.sp,
                 )
-                FormatBadge(bible.source.format)
+                Tag(bible.source.format.label, allCaps = false)
             }
         }
     }
@@ -296,7 +300,9 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                 lineHeight = 17.sp,
                 modifier = Modifier.padding(top = 5.dp),
             )
-            if (fraction != null) ProgressTrack(fraction, Modifier.padding(top = 10.dp))
+            if (fraction != null) {
+                LinearProgress(fraction, ProgressStatus.Running, Modifier.padding(top = AppTheme.spacing.spacing08))
+            }
         }
     }
 }

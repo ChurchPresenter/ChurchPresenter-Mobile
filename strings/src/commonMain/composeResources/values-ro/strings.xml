@@ -145,7 +145,6 @@
     <string name="action_multi_select">Selectează mai multe</string>
     <string name="bible_multi_select_count">%1$d selectate</string>
     <string name="pictures_uploading">Se încarcă…</string>
-    <string name="upload_overlay_subtitle">Te rugăm să aștepți, nu închide aplicația</string>
     <string name="upload_overlay_photo_counter">Fotografia %1$d din %2$d</string>
     <string name="toast_pictures_added_to_schedule">Imagine adăugată în program</string>
     <string name="toast_pictures_failed_to_add_schedule">Adăugarea imaginii în program a eșuat: %1$s</string>

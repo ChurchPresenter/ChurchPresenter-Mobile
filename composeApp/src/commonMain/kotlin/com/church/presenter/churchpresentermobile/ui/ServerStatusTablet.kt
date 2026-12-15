@@ -1,8 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,8 +31,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_lock
 import com.church.presenter.churchpresentermobile.icons.ic_refresh
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -117,7 +120,10 @@ internal fun ServerStatusTablet(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                     ) {
-                        CircularProgressIndicator(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING))
+                        ProgressSpinner(
+                            modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING),
+                            size = SpinnerSize.Large,
+                        )
                         Text(
                             stringResource(Res.string.status_connecting),
                             color = LocalAppColors.current.muted, fontSize = 18.sp,
@@ -242,9 +248,9 @@ private fun Permissions(permissions: DevicePermissions, modifier: Modifier = Mod
             color = colors.text, fontSize = m.card.title, fontWeight = FontWeight.Bold,
         )
         PermissionLine(stringResource(Res.string.status_permission_present), permissions.canPresent)
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         PermissionLine(stringResource(Res.string.status_permission_schedule), permissions.canAddToSchedule)
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         PermissionLine(stringResource(Res.string.status_permission_upload), permissions.canUploadFiles, last = true)
     }
 }
@@ -437,29 +443,14 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
 
 @Composable
 private fun RecheckBar(onRecheck: () -> Unit) {
-    val colors = LocalAppColors.current
     val shape = RoundedCornerShape(18.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(62.dp)
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.borderSubtle, shape)
-            .clickable(onClick = onRecheck)
-            .testTag(UiTags.STATUS_DIALOG_RECHECK),
-        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_refresh),
-            contentDescription = null,
-            tint = colors.text,
-            modifier = Modifier.size(21.dp),
-        )
-        Text(
-            stringResource(Res.string.settings_status_recheck),
-            color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.settings_status_recheck),
+        onClick = onRecheck,
+        modifier = Modifier.testTag(UiTags.STATUS_DIALOG_RECHECK),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = vectorResource(IconsRes.drawable.ic_refresh),
+        fullWidth = true,
+    )
 }

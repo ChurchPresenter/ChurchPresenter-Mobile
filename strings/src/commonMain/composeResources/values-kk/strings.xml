@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Экранға шығару</string>
     <string name="action_stop_projecting">Трансляцияны тоқтату</string>
     <string name="pictures_uploading">Жүктелуде…</string>
-    <string name="upload_overlay_subtitle">Күте тұрыңыз, қолданбаны жаппаңыз</string>
     <string name="upload_overlay_photo_counter">%2$d ішінен %1$d фото</string>
     <string name="toast_pictures_added_to_schedule">Сурет бағдарламаға қосылды</string>
     <string name="toast_pictures_failed_to_add_schedule">Суретті бағдарламаға қосу сәтсіз аяқталды: %1$s</string>

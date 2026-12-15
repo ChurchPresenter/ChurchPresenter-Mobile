@@ -26,7 +26,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_content_copy_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -99,7 +99,7 @@ internal fun RunOfShowScreen(
             onArmed = actions.onArmed,
             sync = sync?.let { SyncLineSlot(it, onSync) },
         )
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         if (service.rows.isEmpty()) {
             EmptyState(
                 title = stringResource(Res.string.calendar_run_empty_title),
@@ -149,7 +149,7 @@ internal fun RunOfShowScreen(
                 }
             }
         }
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         RunBottomBar(
             onAdd = { sheet = OpenSheet.ADD },
             onCopy = { sheet = OpenSheet.COPY },

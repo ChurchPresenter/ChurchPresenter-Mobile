@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -86,7 +86,7 @@ internal fun CalendarTwoPane(
                 Spacer(Modifier.height(8.dp))
             }
         }
-        VerticalDivider(color = LocalAppColors.current.borderSubtle)
+        VerticalDivider(fullHeight = true)
         Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
             DayHeader(state.selectedDate, state.dayServices, onAdd = onAddService, onSettings = header.onSettings)
             val shown = openService?.takeIf { it.date == storedDate(state.selectedDate) }
@@ -107,7 +107,7 @@ internal fun CalendarTwoPane(
                     }
                 }
             }
-            HorizontalDivider(color = LocalAppColors.current.borderSubtle)
+            HorizontalDivider()
             if (shown != null) {
                 RunOfShowScreen(
                     shown,
@@ -176,7 +176,7 @@ internal fun CalendarMonthPane(
         }
         // An empty day already offers Add service in its body; a second one under it is noise.
         if (state.dayServices.isNotEmpty()) {
-            HorizontalDivider(color = LocalAppColors.current.borderSubtle)
+            HorizontalDivider()
             // The tab bar under this already clears the system navigation bar.
             AddServiceBar(
                 onAdd = onAddService,

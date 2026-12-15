@@ -1,7 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -220,17 +222,7 @@ private fun LicenceFacts(
                     redistributable -> stringResource(Res.string.bible_catalog_license_badge_redistributable)
                     else -> stringResource(Res.string.bible_catalog_license_badge_unverified)
                 }
-                val tint = if (redistributable) colors.accent else colors.warning
-                Text(
-                    badge.uppercase(),
-                    color = tint,
-                    fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(tint.copy(alpha = 0.12f)).padding(
-                        horizontal = 6.dp,
-                        vertical = 2.dp,
-                    ),
-                )
+                Tag(text = badge, intent = if (redistributable) TagIntent.Success else TagIntent.Warning)
             }
             Box(Modifier.height(8.dp))
             if (source != null) FactLine(stringResource(Res.string.bible_catalog_license_field_source), source.label)

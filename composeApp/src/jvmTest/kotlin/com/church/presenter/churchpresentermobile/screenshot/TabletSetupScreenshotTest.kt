@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +32,6 @@ import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.healthyDesktop
 import com.church.presenter.churchpresentermobile.ui.restrictedDesktop
 import com.church.presenter.churchpresentermobile.ui.statusVm
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 
@@ -173,13 +172,12 @@ class TabletSetupScreenshotTest {
     fun shellCorners() = tablet("shell-tablet__corners") {
         // Where the hamburger and the gear live beside a rail: the rail's
         // top-left and the window's top-right, not each pane's header.
-        val colors = LocalAppColors.current
         Row(Modifier.fillMaxSize()) {
             NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = {})
             Box(Modifier.weight(1f).fillMaxSize()) {
                 Row(Modifier.fillMaxSize()) {
                     Column(Modifier.width(380.dp).fillMaxHeight()) { ScreenHeader(title = "Songs") }
-                    VerticalDivider(color = colors.borderSubtle)
+                    VerticalDivider(fullHeight = true)
                     Column(Modifier.weight(1f).fillMaxHeight()) {
                         ScreenHeader(title = "Amazing Grace", subtitle = "Hymns", largeTitle = false)
                     }

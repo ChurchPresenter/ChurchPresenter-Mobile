@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.clickable
@@ -10,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -66,7 +68,6 @@ import com.church.presenter.churchpresentermobile.present.sink.WEB_PAGE_SINK_ID
 import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.tv.parseAddress
 import org.jetbrains.compose.resources.stringResource
-
 
 /**
  * Settings → Display: which screens the phone is projecting onto, and how the
@@ -170,11 +171,11 @@ private fun LookHeader(onOpenAdvanced: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         OverlineRow(stringResource(Res.string.standalone_themes), modifier = Modifier.weight(1f))
-        Text(
+        StandardButton(
             text = stringResource(Res.string.standalone_advanced),
-            color = LocalAppColors.current.accent,
-            fontSize = 12.sp,
-            modifier = Modifier.testTag(StandaloneTags.LOOK).clickable { onOpenAdvanced() },
+            onClick = onOpenAdvanced,
+            modifier = Modifier.testTag(StandaloneTags.LOOK),
+            hierarchy = ButtonHierarchy.Tertiary,
         )
     }
 }
@@ -278,22 +279,11 @@ private fun BackdropVideoStrip(
             ) {
                 items(videos, key = { it.id }) { video ->
                     val isSelected = selectedUrl?.endsWith("/${video.fileName}") == true
-                    Text(
-                        text = video.title,
-                        color = if (isSelected) colors.accent else colors.text,
-                        fontSize = 13.sp,
-                        maxLines = 1,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(colors.surface)
-                            .border(
-                                width = if (isSelected) 2.dp else 1.dp,
-                                color = if (isSelected) colors.accent else colors.borderSubtle,
-                                shape = RoundedCornerShape(10.dp),
-                            )
-                            .testTag(StandaloneTags.backdropVideo(video.id))
-                            .clickable { onPick(video) }
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                    FilterChip(
+                        label = video.title,
+                        selected = isSelected,
+                        onSelectedChange = { onPick(video) },
+                        modifier = Modifier.testTag(StandaloneTags.backdropVideo(video.id)),
                     )
                 }
             }

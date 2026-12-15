@@ -30,9 +30,9 @@ import com.church.presenter.churchpresentermobile.composables.model.SegmentedOpt
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
-import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import org.jetbrains.compose.resources.vectorResource
 
 class ButtonsTest {
 
@@ -196,6 +196,28 @@ class ButtonsTest {
     fun floatingButtonWithoutACountHasNoBadge() = runComposeUiTest {
         themed { FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Show", {}, badge = 0) }
         onNodeWithText("0").assertDoesNotExist()
+    }
+
+    @Test
+    fun anExtendedFloatingButtonShowsItsWordAndPresses() = runComposeUiTest {
+        var presses = 0
+        themed {
+            FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Add a song", { presses++ }, text = "Add")
+        }
+        onNodeWithText("Add", useUnmergedTree = true).assertExists()
+        // The word draws; the description is still the one label a screen reader gets.
+        onNodeWithContentDescription("Add a song").performClick()
+        assertEquals(1, presses)
+    }
+
+    @Test
+    fun aCircularFloatingButtonStillPresses() = runComposeUiTest {
+        var presses = 0
+        themed {
+            FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Play", { presses++ }, circular = true)
+        }
+        onNodeWithContentDescription("Play").performClick()
+        assertEquals(1, presses)
     }
 
     @Test

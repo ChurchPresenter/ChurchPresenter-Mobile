@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,11 +76,10 @@ fun EmptyState(
                 }
             }
             if (secondaryLabel != null && onSecondary != null) {
-                Text(
+                StandardButton(
                     text = secondaryLabel,
-                    color = colors.accent,
-                    fontSize = 13.sp,
-                    modifier = Modifier.clickable(onClick = onSecondary),
+                    onClick = onSecondary,
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
         }

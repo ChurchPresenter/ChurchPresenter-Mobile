@@ -1,6 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.layout.height
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
 import org.jetbrains.compose.resources.vectorResource
@@ -9,8 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.start_continue_with
 import com.church.presenter.churchpresentermobile.model.AppMode
@@ -28,15 +26,11 @@ internal fun cardBrush(selected: Boolean, tint: Color): Brush {
 }
 
 @Composable
-internal fun ContinueButton(mode: AppMode, tint: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    TintButton(
-        label = stringResource(Res.string.start_continue_with, stringResource(mode.titleRes())),
-        tint = tint,
+internal fun ContinueButton(mode: AppMode, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    StandardButton(
+        text = stringResource(Res.string.start_continue_with, stringResource(mode.titleRes())),
         onClick = onClick,
-        height = 56.dp,
-        fontSize = 17.sp,
-        radius = 16.dp,
-        trailing = vectorResource(IconsRes.drawable.ic_arrow_forward),
         modifier = modifier.testTag(UiTags.MODE_CONTINUE),
+        icon = vectorResource(IconsRes.drawable.ic_arrow_forward),
     )
 }

@@ -1,11 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.layout.Arrangement
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -181,20 +182,21 @@ internal fun SongSyncSection(
                         )
                         // A long book list is tedious to untick one at a time,
                         // and picking one of forty starts from "none".
-                        Text(
+                        StandardButton(
                             text = if (selectedBooks.size == books.size) {
                                 stringResource(Res.string.sync_books_select_none)
                             } else {
                                 stringResource(Res.string.sync_books_select_all)
                             },
-                            color = colors.accent,
-                            fontSize = 12.sp,
-                            modifier = Modifier
-                                .testTag(LibraryTags.SYNC_BOOKS_TOGGLE_ALL)
-                                .clickable {
-                                    if (selectedBooks.size == books.size) viewModel.clearBooks()
-                                    else viewModel.selectAllBooks()
-                                },
+                            onClick = {
+                                if (selectedBooks.size == books.size) {
+                                    viewModel.clearBooks()
+                                } else {
+                                    viewModel.selectAllBooks()
+                                }
+                            },
+                            modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_TOGGLE_ALL),
+                            hierarchy = ButtonHierarchy.Tertiary,
                         )
                     }
                     books.forEach { book ->
@@ -243,18 +245,11 @@ internal fun SongSyncSection(
 
         if (progress.isRunning) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (progress.isPreparing) {
-                    LinearProgressIndicator(
-                        modifier = Modifier.fillMaxWidth().testTag(LibraryTags.SYNC_PROGRESS),
-                        color = colors.accent,
-                    )
-                } else {
-                    LinearProgressIndicator(
-                        progress = { progress.fraction },
-                        modifier = Modifier.fillMaxWidth().testTag(LibraryTags.SYNC_PROGRESS),
-                        color = colors.accent,
-                    )
-                }
+                LinearProgress(
+                    progress = if (progress.isPreparing) null else progress.fraction,
+                    status = ProgressStatus.Running,
+                    modifier = Modifier.testTag(LibraryTags.SYNC_PROGRESS),
+                )
                 Text(
                     text = if (progress.isPreparing) {
                         // Before the catalogue answers there is no total, and "Copying 0 of 0…"

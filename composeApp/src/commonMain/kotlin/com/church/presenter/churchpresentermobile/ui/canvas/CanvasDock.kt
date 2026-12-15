@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -20,7 +23,6 @@ import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -105,7 +107,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         DockSwatches(state, onIntent)
-        DockDivider()
+        VerticalDivider()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             presets.forEachIndexed { index, preset ->
                 WidthPreset(
@@ -116,7 +118,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
                 )
             }
         }
-        DockDivider()
+        VerticalDivider()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 stringResource(Res.string.canvas_opacity),
@@ -134,7 +136,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
                 modifier = Modifier.widthIn(min = 34.dp),
             )
         }
-        DockDivider()
+        VerticalDivider()
         ChromeToggle(
             CanvasChrome.DOCK,
             minimized = false,
@@ -252,11 +254,6 @@ private fun WidthPreset(dot: Dp, label: StringResource, active: Boolean, onClick
     }
 }
 
-@Composable
-private fun DockDivider() {
-    Box(Modifier.width(1.dp).height(30.dp).background(canvasColors.divider))
-}
-
 /** The page thumbnails at the board's bottom-right, with Add page on the end. */
 @Composable
 internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, modifier: Modifier = Modifier) {
@@ -294,22 +291,13 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
                 )
             }
         }
-        Box(
-            modifier = Modifier
-                .testTag(CanvasTags.ADD_PAGE)
-                .size(40.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(colors.control)
-                .clickable(role = Role.Button) { onIntent(CanvasIntent.AddPage) },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_add_outlined),
-                contentDescription = stringResource(Res.string.canvas_add_page),
-                tint = colors.secondary,
-                modifier = Modifier.size(18.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_add_outlined),
+            contentDescription = stringResource(Res.string.canvas_add_page),
+            onClick = { onIntent(CanvasIntent.AddPage) },
+            modifier = Modifier.testTag(CanvasTags.ADD_PAGE),
+            style = IconButtonStyle.Tile,
+        )
     }
 }
 

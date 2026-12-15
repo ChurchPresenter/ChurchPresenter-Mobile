@@ -17,17 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.composables.selection.Slider
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_forward10
-import com.church.presenter.churchpresentermobile.icons.ic_pause
-import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
-import com.church.presenter.churchpresentermobile.icons.ic_play_circle
-import com.church.presenter.churchpresentermobile.icons.ic_replay10
-import com.church.presenter.churchpresentermobile.icons.ic_stop
-import com.church.presenter.churchpresentermobile.icons.ic_volume_off
-import com.church.presenter.churchpresentermobile.icons.ic_volume_up
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,8 +32,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_forward10
+import com.church.presenter.churchpresentermobile.icons.ic_pause
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle
+import com.church.presenter.churchpresentermobile.icons.ic_replay10
+import com.church.presenter.churchpresentermobile.icons.ic_stop
+import com.church.presenter.churchpresentermobile.icons.ic_volume_off
+import com.church.presenter.churchpresentermobile.icons.ic_volume_up
+import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_cd_back10
 import com.church.presenter.churchpresentermobile.strings.media_cd_forward10
@@ -60,14 +62,15 @@ import com.church.presenter.churchpresentermobile.strings.media_playing
 import com.church.presenter.churchpresentermobile.strings.media_playing_on_desktop
 import com.church.presenter.churchpresentermobile.strings.media_subtitle_empty
 import com.church.presenter.churchpresentermobile.strings.media_subtitle_url
-import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
 import com.church.presenter.churchpresentermobile.viewmodel.mediaKindFrom
 import com.church.presenter.churchpresentermobile.viewmodel.mediaTitleFrom
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** The artwork box's shape. Metadata only — the video itself never comes here. */
 private const val ARTWORK_ASPECT = 16f / 9f
@@ -192,32 +195,16 @@ internal fun MediaArtwork(
                 modifier = Modifier.size(60.dp),
             )
         }
-        if (isLive) OnScreenPill(Modifier.align(Alignment.TopStart))
-    }
-}
-
-/** The red "on screen" badge — the one thing here that says the room can see it. */
-@Composable
-internal fun OnScreenPill(modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .padding(12.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.danger.copy(alpha = 0.9f))
-            .padding(horizontal = 11.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Box(Modifier.size(6.dp).clip(CircleShape).background(Color.White))
-        Text(
-            stringResource(Res.string.media_on_screen),
-            color = Color.White,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.04.em,
-            modifier = Modifier.testTag(UiTags.MEDIA_ON_SCREEN),
-        )
+        if (isLive) {
+            Tag(
+                text = stringResource(Res.string.media_on_screen),
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(AppTheme.spacing.spacing12)
+                    .testTag(UiTags.MEDIA_ON_SCREEN),
+                intent = TagIntent.Danger,
+            )
+        }
     }
 }
 
@@ -363,7 +350,6 @@ internal fun MediaTransportRow(
     onForward10: () -> Unit,
     trailing: @Composable () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
@@ -386,24 +372,14 @@ internal fun MediaTransportRow(
             onClick = onBack10,
         )
         // Big play/pause — the one control reached for without looking.
-        Box(
-            modifier = Modifier
-                .size(70.dp)
-                .clip(CircleShape)
-                .background(if (loaded) colors.accent else colors.surfaceElevated)
-                .testTag(UiTags.MEDIA_PLAY_PAUSE)
-                .clickable(enabled = loaded, onClick = onPlayPause),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
-                contentDescription = stringResource(
-                    if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play,
-                ),
-                tint = if (loaded) colors.onAccent else colors.dim,
-                modifier = Modifier.size(30.dp),
-            )
-        }
+        FloatingActionButton(
+            icon = vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
+            contentDescription = stringResource(if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play),
+            onClick = onPlayPause,
+            modifier = Modifier.testTag(UiTags.MEDIA_PLAY_PAUSE),
+            enabled = loaded,
+            circular = true,
+        )
         CircleControl(
             vectorResource(IconsRes.drawable.ic_forward10),
             stringResource(Res.string.media_cd_forward10),

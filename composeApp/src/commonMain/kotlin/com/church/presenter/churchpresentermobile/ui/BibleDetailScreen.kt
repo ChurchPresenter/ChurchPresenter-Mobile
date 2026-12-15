@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -23,8 +25,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -200,7 +201,9 @@ internal fun BibleVersesPane(
                         modifier         = Modifier.fillMaxSize().background(colors.background),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = colors.accent)
+                        ProgressSpinner(
+                            size = SpinnerSize.Large,
+                        )
                     }
                 }
             }
@@ -222,7 +225,6 @@ internal fun BibleVersesPane(
         }
     }
 }
-
 
 /**
  * The chapter numbers of [book].
@@ -350,7 +352,7 @@ private fun VersesList(
                     onToggle = { onVerseToggle(index) },
                     onHalfTap = { half -> onVerseHalfTap(index, half) },
                 )
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
             }
         }
     }
@@ -412,7 +414,7 @@ private fun VerseRow(
         } else {
             Column(modifier = Modifier.weight(1f)) {
                 halves.forEachIndexed { half, text ->
-                    if (half > 0) HorizontalDivider(color = colors.accent.copy(alpha = HALF_RULE_ALPHA))
+                    if (half > 0) HorizontalDivider()
                     val live = liveHalf == half
                     Box(
                         modifier = Modifier
@@ -434,6 +436,3 @@ private fun VerseRow(
 private fun VerseText(text: String, color: Color) {
     Text(text = text, fontSize = 14.sp, lineHeight = (14 * 1.7).sp, color = color)
 }
-
-/** The rule between the halves of a long verse: there, but quieter than the row dividers' job. */
-private const val HALF_RULE_ALPHA = 0.45f

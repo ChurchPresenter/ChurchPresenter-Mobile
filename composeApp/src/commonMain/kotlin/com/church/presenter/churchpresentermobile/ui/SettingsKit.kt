@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +27,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
@@ -131,43 +128,5 @@ internal fun LookCard(
             .padding(padding),
         content = content,
     )
-}
-
-@Composable
-internal fun LookDivider() {
-    HorizontalDivider(color = LocalAppColors.current.border)
-}
-
-@Composable
-internal fun TintButton(
-    label: String,
-    tint: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    height: Dp = 42.dp,
-    fontSize: TextUnit = 14.5.sp,
-    leading: ImageVector? = null,
-    trailing: ImageVector? = null,
-    radius: Dp = 12.dp,
-) {
-    val look = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .height(height)
-            .clip(RoundedCornerShape(radius))
-            .background(tint)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (leading != null) {
-            Icon(leading, contentDescription = null, tint = look.onAccent, modifier = Modifier.size(18.dp))
-        }
-        Text(label, color = look.onAccent, fontSize = fontSize, fontWeight = FontWeight.ExtraBold)
-        if (trailing != null) {
-            Icon(trailing, contentDescription = null, tint = look.onAccent, modifier = Modifier.size(18.dp))
-        }
-    }
 }
 

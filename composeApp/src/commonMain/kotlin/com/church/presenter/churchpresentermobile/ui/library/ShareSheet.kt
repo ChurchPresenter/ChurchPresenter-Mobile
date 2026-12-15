@@ -54,6 +54,7 @@ import com.church.presenter.churchpresentermobile.model.ConflictResolution
 import com.church.presenter.churchpresentermobile.model.CpsetError
 import com.church.presenter.churchpresentermobile.model.ImportPreview
 import com.church.presenter.churchpresentermobile.ui.TextDocumentExporter
+import com.church.presenter.churchpresentermobile.ui.TextDocumentWriter
 import com.church.presenter.churchpresentermobile.ui.MultiDocumentPicker
 import com.church.presenter.churchpresentermobile.ui.TextDocumentPicker
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -94,20 +95,6 @@ fun ShareSheet(
     ) {
         ShareSheetContent(viewModel = viewModel, onMessage = onMessage)
     }
-}
-
-
-/** Opens a file picker to bring songs in: one file, or several at once. */
-@Composable
-private fun ImportButton(text: String, tag: String, onClick: () -> Unit) {
-    StandardButton(
-        text = text,
-        onClick = onClick,
-        modifier = Modifier.testTag(tag),
-        hierarchy = ButtonHierarchy.Secondary,
-        intent = ButtonIntent.Neutral,
-        fullWidth = true,
-    )
 }
 
 /**
@@ -186,43 +173,70 @@ internal fun ShareSheetContent(
                     modifier = Modifier.testTag(LibraryTags.SHARE_RESULT),
                 )
 
-                ShareUiState.Idle -> {
-                    TextDocumentExporter(onError = onMessage) { share ->
-                        StandardButton(
-                            text = stringResource(Res.string.share_export),
-                            onClick = { share(viewModel::writeExport, viewModel.exportFileName()) },
-                            modifier = Modifier.testTag(LibraryTags.SHARE_EXPORT),
-                            fullWidth = true,
-                        )
-                    }
-                    TextDocumentPicker(
-                        onPicked = { file ->
-                            file?.let { offMain { viewModel.onFilePicked(it.text, it.fileName) } }
-                        },
-                        onError = onMessage,
-                    ) { launch ->
-                        ImportButton(stringResource(Res.string.share_import), LibraryTags.SHARE_IMPORT, launch)
-                    }
-                    MultiDocumentPicker(
-                        onPicked = { files ->
-                            if (files.isNotEmpty()) {
-                                offMain { viewModel.onFilesPicked(files.map { it.fileName to it.bytes }) }
-                            }
-                        },
-                        onError = onMessage,
-                    ) { launch ->
-                        ImportButton(
-                            stringResource(Res.string.share_import_many),
-                            LibraryTags.SHARE_IMPORT_MANY,
-                            launch,
-                        )
-                    }
-                }
+                ShareUiState.Idle -> ShareActions(
+                    writer = viewModel::writeExport,
+                    exportName = viewModel.exportFileName(),
+                    onFilePicked = { text, name -> offMain { viewModel.onFilePicked(text, name) } },
+                    onFilesPicked = { files -> offMain { viewModel.onFilesPicked(files) } },
+                    onMessage = onMessage,
+                )
             }
 
             Box(Modifier.padding(bottom = AppTheme.spacing.spacing16))
         }
     }
+}
+
+/** Nothing in hand yet: export the library, or import one file or several. */
+@Composable
+private fun ShareActions(
+    writer: TextDocumentWriter,
+    exportName: String,
+    onFilePicked: (text: String, fileName: String) -> Unit,
+    onFilesPicked: (List<Pair<String, ByteArray>>) -> Unit,
+    onMessage: (String) -> Unit,
+) {
+    TextDocumentExporter(onError = onMessage) { share ->
+        StandardButton(
+            text = stringResource(Res.string.share_export),
+            onClick = { share(writer, exportName) },
+            modifier = Modifier.testTag(LibraryTags.SHARE_EXPORT),
+            fullWidth = true,
+        )
+    }
+    TextDocumentPicker(
+        onPicked = { file ->
+            file?.let { onFilePicked(it.text, it.fileName) }
+        },
+        onError = onMessage,
+    ) { launch ->
+        StandardButton(
+            text = stringResource(Res.string.share_import),
+            onClick = launch,
+            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            fullWidth = true,
+        )
+    }
+    MultiDocumentPicker(
+        onPicked = { files ->
+            if (files.isNotEmpty()) {
+                onFilesPicked(files.map { it.fileName to it.bytes })
+            }
+        },
+        onError = onMessage,
+    ) { launch ->
+        StandardButton(
+            text = stringResource(Res.string.share_import_many),
+            onClick = launch,
+            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT_MANY),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            fullWidth = true,
+        )
+    }
+
 }
 
 @Composable

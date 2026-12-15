@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Vis på skjermen</string>
     <string name="action_stop_projecting">Slutt å vise</string>
     <string name="pictures_uploading">Laster opp…</string>
-    <string name="upload_overlay_subtitle">Vent litt, ikke lukk appen</string>
     <string name="upload_overlay_photo_counter">Bilde %1$d av %2$d</string>
     <string name="toast_pictures_added_to_schedule">Bildet ble lagt til i planen</string>
     <string name="toast_pictures_failed_to_add_schedule">Kunne ikke legge bildet til i planen: %1$s</string>

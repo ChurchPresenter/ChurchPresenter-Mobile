@@ -1,6 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +27,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_hide_source
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -123,23 +127,16 @@ fun LiveBar(
 
     val colors = LocalAppColors.current
     Column(modifier = modifier.fillMaxWidth().background(colors.background).testTag(StandaloneTags.LIVE_BAR)) {
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         // A handle rather than a sixth button: a phone's width is already spent
         // on the thumbnail, the title and the four controls that matter.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(StandaloneTags.LIVE_BAR_COLLAPSE)
-                .clickable(onClick = onCollapse),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
-                contentDescription = stringResource(Res.string.cd_live_collapse),
-                tint = colors.muted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
+            contentDescription = stringResource(Res.string.cd_live_collapse),
+            onClick = onCollapse,
+            modifier = Modifier.align(Alignment.CenterHorizontally).testTag(StandaloneTags.LIVE_BAR_COLLAPSE),
+            size = IconButtonSize.ExtraSmall,
+        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -346,16 +343,12 @@ private fun Thumbnail(slide: Slide, width: Dp, modifier: Modifier = Modifier) {
 /** LIVE, BLANK or OFF — what the room is seeing, in one word and a colour. */
 @Composable
 private fun StateLabel(isLive: Boolean, isBlank: Boolean) {
-    val colors = LocalAppColors.current
-    val (text, tint) = when {
-        !isLive -> stringResource(Res.string.live_state_off) to colors.muted
-        isBlank -> stringResource(Res.string.live_state_blank) to colors.text
-        else -> stringResource(Res.string.live_state_live) to colors.danger
+    val (text, intent) = when {
+        !isLive -> stringResource(Res.string.live_state_off) to TagIntent.Neutral
+        isBlank -> stringResource(Res.string.live_state_blank) to TagIntent.Neutral
+        else -> stringResource(Res.string.live_state_live) to TagIntent.Danger
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(tint))
-        Text(text = text, color = tint, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
-    }
+    Tag(text = text, intent = intent)
 }
 
 /**

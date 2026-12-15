@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Ekranda ko'rsatish</string>
     <string name="action_stop_projecting">Ko'rsatishni to'xtatish</string>
     <string name="pictures_uploading">Yuklanmoqda…</string>
-    <string name="upload_overlay_subtitle">Kuting, ilovani yopmang</string>
     <string name="upload_overlay_photo_counter">Surat %1$d / %2$d</string>
     <string name="toast_pictures_added_to_schedule">Rasm jadvalga qo'shildi</string>
     <string name="toast_pictures_failed_to_add_schedule">Rasmni jadvalga qo'shib bo'lmadi: %1$s</string>

@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -95,11 +98,10 @@ internal fun BiblesTablet(
     onClose: () -> Unit,
     onOpenedBible: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     val ui = catalogUi(getVm)
     Row(Modifier.fillMaxSize().statusBarsPadding()) {
         TabletNav(page, onPage, ui, getVm, choiceVm, onClose)
-        Box(Modifier.width(1.dp).fillMaxHeight().background(colors.cardEdge))
+        VerticalDivider(fullHeight = true)
         when (page) {
             BiblesPage.GET -> TabletCatalog(ui, getVm, onOpenedBible)
             BiblesPage.CONVERT -> Box(Modifier.weight(1f)) { ConvertPane(convertVm, onClose, onOpenedBible) }
@@ -144,7 +146,7 @@ private fun TabletNav(
                 modifier = Modifier.padding(top = 9.dp),
             )
         }
-        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+        HorizontalDivider()
         Column(
             Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -295,7 +297,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.width(TABLET_CATALOG_WIDTH).fillMaxHeight()) {
             Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 20.dp, bottom = 14.dp)) {
-                SourceTabs(ui.filter.source, vm::setSource, fontSize = 12)
+                SourceTabs(ui.filter.source, vm::setSource)
                 Box(Modifier.height(12.dp))
                 CatalogSearch(ui.filter.query, vm::setQuery, countedSearchPlaceholder(ui.view), height = 44)
                 Box(Modifier.height(12.dp))
@@ -324,7 +326,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                     }
                 }
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+            HorizontalDivider()
             CatalogList(
                 ui,
                 CatalogActions(
@@ -337,7 +339,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                 horizontalPadding = 22,
             )
         }
-        Box(Modifier.width(1.dp).fillMaxHeight().background(colors.cardEdge))
+        VerticalDivider(fullHeight = true)
         Box(Modifier.weight(1f).fillMaxHeight()) {
             val install = shownKey?.let { installs[it] }
             val row = shownKey?.let { key -> ui.view.rows.firstOrNull { it.bible.key == key } }
@@ -380,7 +382,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
                     Text(bible.languageLabel, color = colors.muted, fontSize = 12.sp)
-                    FormatBadge(bible.source.format)
+                    Tag(bible.source.format.label, allCaps = false)
                 }
             }
         }
@@ -388,7 +390,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
             listOf(
                 stringResource(Res.string.bibles_field_language) to { FactValue(bible.languageLabel) },
                 stringResource(Res.string.bibles_field_source) to { FactValue(bible.source.label) },
-                stringResource(Res.string.bibles_field_format) to { FormatBadge(bible.source.format) },
+                stringResource(Res.string.bibles_field_format) to { Tag(bible.source.format.label, allCaps = false) },
                 stringResource(Res.string.bible_catalog_license_field_copyright) to {
                     FactValue(bible.copyright.ifBlank { stringResource(Res.string.bible_catalog_license_unknown) })
                 },

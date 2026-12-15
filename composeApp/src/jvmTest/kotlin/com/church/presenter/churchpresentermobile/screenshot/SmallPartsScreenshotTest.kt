@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
 import androidx.compose.foundation.layout.Arrangement
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -11,8 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.GearButton
-import com.church.presenter.churchpresentermobile.ui.IconTileButton
-import com.church.presenter.churchpresentermobile.ui.UploadProgressOverlay
 import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorField
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorSwatch
@@ -44,10 +45,12 @@ class SmallPartsScreenshotTest {
     @Test
     fun iconTileButton() = screenshot("icon-tile-button__default", width = null) {
         Padded {
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_cast),
                 contentDescription = "Cast",
                 onClick = {},
+                style = IconButtonStyle.Tile,
+                size = IconButtonSize.Small,
             )
         }
     }
@@ -86,30 +89,5 @@ class SmallPartsScreenshotTest {
     fun colorSwatchEmpty() = screenshot("color-swatch__empty", width = null) {
         // A null color is "not set" and draws as an empty outline, not black.
         Padded { ColorSwatch(color = null, onClick = {}) }
-    }
-
-    @Test
-    fun uploadIndeterminate() = screenshot("upload-overlay__indeterminate", dialog = true) {
-        UploadProgressOverlay(title = "Sending to your computer", progress = null)
-    }
-
-    @Test
-    fun uploadHalfway() = screenshot("upload-overlay__halfway", dialog = true) {
-        UploadProgressOverlay(
-            title = "Sending to your computer",
-            progress = 0.5f,
-            subtitle = "sermon-slides.pdf",
-            detail = "4.2 MB of 8.4 MB",
-        )
-    }
-
-    @Test
-    fun uploadComplete() = screenshot("upload-overlay__complete", dialog = true) {
-        UploadProgressOverlay(
-            title = "Sending to your computer",
-            progress = 1f,
-            subtitle = "sermon-slides.pdf",
-            detail = "8.4 MB of 8.4 MB",
-        )
     }
 }

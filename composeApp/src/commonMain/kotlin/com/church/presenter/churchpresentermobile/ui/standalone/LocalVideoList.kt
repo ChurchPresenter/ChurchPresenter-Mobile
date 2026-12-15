@@ -1,6 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +35,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -45,7 +48,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -86,7 +88,6 @@ import org.jetbrains.compose.resources.stringResource
 private const val PERCENT = 100
 private const val SELECTED_FILL_ALPHA = 0.06f
 private const val SELECTED_BORDER_ALPHA = 0.45f
-private const val BADGE_ALPHA = 0.65f
 
 /** Collects the list half's state and hands it to [LocalVideoListPane]. */
 @Composable
@@ -199,7 +200,6 @@ private fun AddVideoButton(
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     val onFile: (PickedMediaFile?) -> Unit = { file -> if (file != null) onPicked(file) }
     MediaFilePicker(
         onFilePicked = onFile,
@@ -246,11 +246,9 @@ private fun AddVideoButton(
     }
     if (importProgress != null) {
         Spacer(Modifier.height(8.dp))
-        LinearProgressIndicator(
-            progress = { importProgress },
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(3.dp)),
-            color = colors.accent,
-            trackColor = colors.inputBg,
+        LinearProgress(
+            progress = importProgress,
+            status = ProgressStatus.Running,
         )
     }
 }
@@ -375,18 +373,10 @@ private fun VideoThumb(path: String?, duration: String) {
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        Text(
-            duration,
-            color = Color.White,
-            fontSize = 9.5.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = FontFamily.Monospace,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(4.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(Color.Black.copy(alpha = BADGE_ALPHA))
-                .padding(horizontal = 4.dp, vertical = 2.dp),
+        Tag(
+            text = duration,
+            modifier = Modifier.align(Alignment.BottomEnd).padding(AppTheme.spacing.spacing04),
+            allCaps = false,
         )
     }
 }

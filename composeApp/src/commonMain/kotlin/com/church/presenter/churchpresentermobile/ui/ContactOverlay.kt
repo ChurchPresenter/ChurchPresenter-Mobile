@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -34,7 +34,7 @@ internal fun ContactOverlay(
             .testTag(UiTags.CONTACT_OVERLAY),
     ) {
         ScreenHeader(title = stringResource(Res.string.contact_us_title), onBack = onClose)
-        HorizontalDivider(color = LocalAppColors.current.borderSubtle)
+        HorizontalDivider()
         form(Modifier.weight(1f))
     }
 }

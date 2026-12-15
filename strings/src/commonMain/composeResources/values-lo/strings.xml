@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">ສະແດງເທິງຈໍ</string>
     <string name="action_stop_projecting">ຢຸດການສະແດງ</string>
     <string name="pictures_uploading">ກຳລັງອັບໂຫຼດ…</string>
-    <string name="upload_overlay_subtitle">ກະລຸນາລໍຖ້າ, ຢ່າປິດແອັບ</string>
     <string name="upload_overlay_photo_counter">ຮູບ %1$d ຈາກ %2$d</string>
     <string name="toast_pictures_added_to_schedule">ເພີ່ມຮູບໃສ່ກຳນົດການແລ້ວ</string>
     <string name="toast_pictures_failed_to_add_schedule">ເພີ່ມຮູບໃສ່ກຳນົດການບໍ່ສຳເລັດ: %1$s</string>

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,12 +54,11 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun TabletStart(selected: AppMode, tint: Color, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
+internal fun TabletStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
     FitToHeight(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) { overflows ->
         val scroll = rememberScrollState()
         TabletStartContent(
             selected = selected,
-            tint = tint,
             onSelect = onSelect,
             onContinue = onContinue,
             modifier = if (overflows) Modifier.verticalScrollbar(scroll).verticalScroll(scroll) else Modifier,
@@ -70,7 +70,6 @@ internal fun TabletStart(selected: AppMode, tint: Color, onSelect: (AppMode) -> 
 @Composable
 private fun TabletStartContent(
     selected: AppMode,
-    tint: Color,
     onSelect: (AppMode) -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
@@ -138,12 +137,7 @@ private fun TabletStartContent(
                 )
                 Text(stringResource(Res.string.start_switch_hint), color = look.muted, fontSize = 15.sp)
             }
-            ContinueButton(
-                mode = selected,
-                tint = tint,
-                onClick = onContinue,
-                modifier = Modifier.widthIn(min = 340.dp),
-            )
+            ContinueButton(mode = selected, onClick = onContinue, modifier = Modifier.widthIn(min = 340.dp))
         }
     }
 }
@@ -175,7 +169,7 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
                 RadioButton(selected = selected, onClick = null)
             }
         }
-        LookDivider()
+        HorizontalDivider()
         TabletModeBody(mode = mode, tint = tint, modifier = Modifier.weight(1f))
     }
 }
@@ -201,7 +195,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             lineHeight = 25.sp,
             modifier = Modifier.padding(top = 16.dp),
         )
-        Box(Modifier.padding(top = 20.dp, bottom = 16.dp)) { LookDivider() }
+        Box(Modifier.padding(top = 20.dp, bottom = 16.dp)) { HorizontalDivider() }
         Eyebrow(stringResource(Res.string.start_great_for), tint)
         Column(modifier = Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             mode.greatFor().forEach { line ->
@@ -209,8 +203,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
                     Icon(
                         vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
-                        tint = tint,
-                        modifier = Modifier.padding(top = 2.dp).size(16.dp),
+                                    modifier = Modifier.padding(top = 2.dp).size(16.dp),
                     )
                     Text(
                         stringResource(line),

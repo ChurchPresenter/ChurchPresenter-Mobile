@@ -12,9 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -85,7 +85,7 @@ fun CcliReportScreen(
             val wide = maxWidth >= ReportTwoPaneMinWidth
             Column(modifier = Modifier.fillMaxSize()) {
                 ReportFilters(vm = vm, report = report, wide = wide, modifier = Modifier.fillMaxWidth())
-                HorizontalDivider(color = colors.borderSubtle)
+                HorizontalDivider()
                 Box(modifier = Modifier.weight(1f)) {
                     if (wide) ReportTwoPane(report) else ReportStacked(report)
                 }
@@ -171,7 +171,7 @@ private fun ReportTwoPane(report: ReportData) {
         ) {
             if (report.filters.tab == ReportTab.SONGS) SongRankings(report) else BookRankings(report)
         }
-        VerticalDivider(color = colors.borderSubtle)
+        VerticalDivider(fullHeight = true)
         Box(modifier = Modifier.weight(1f).fillMaxSize()) {
             when {
                 report.filters.tab == ReportTab.SONGS && report.songs.isEmpty() -> EmptyRange(Modifier.padding(20.dp))

@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +27,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_desktop_access_disabl
 import com.church.presenter.churchpresentermobile.icons.ic_hide_source
 import com.church.presenter.churchpresentermobile.icons.ic_sensors
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +38,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -196,19 +197,23 @@ internal fun TransportRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
-        ControlButton(
-            label = stringResource(Res.string.standalone_prev),
-            icon = vectorResource(IconsRes.drawable.ic_arrow_back),
-            enabled = canStepBack,
+        StandardButton(
+            text = stringResource(Res.string.standalone_prev),
             onClick = onPrevious,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.PREV),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_arrow_back),
+            enabled = canStepBack,
         )
-        ControlButton(
-            label = stringResource(Res.string.standalone_next),
-            icon = vectorResource(IconsRes.drawable.ic_arrow_forward),
-            enabled = canStepForward,
+        StandardButton(
+            text = stringResource(Res.string.standalone_next),
             onClick = onNext,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.NEXT),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_arrow_forward),
+            enabled = canStepForward,
         )
     }
 }
@@ -222,78 +227,40 @@ internal fun StateRow(
     onClear: () -> Unit,
     onToggleLive: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     Row(
         modifier = Modifier.fillMaxWidth().padding(bottom = AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
-        ControlButton(
-            label = stringResource(Res.string.standalone_blank),
-            icon = vectorResource(IconsRes.drawable.ic_hide_source),
+        StandardButton(
+            text = stringResource(Res.string.standalone_blank),
             onClick = onToggleBlank,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.BLANK),
-            background = if (isBlank) Color.Black else colors.surface,
-            contentColor = if (isBlank) Color.White else colors.text,
+            hierarchy = if (isBlank) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_hide_source),
         )
         // Blank and Clear are not the same act, and the difference matters
         // mid-service: Blank hides the words and keeps the song, so the next
         // press brings it straight back. Clear puts the deck down — the screen
         // is empty and the song has to be opened again. Disabled with nothing
         // loaded, where it would only look like a button that does nothing.
-        ControlButton(
-            label = stringResource(Res.string.standalone_clear),
-            icon = vectorResource(IconsRes.drawable.ic_desktop_access_disabled),
-            enabled = hasContent,
+        StandardButton(
+            text = stringResource(Res.string.standalone_clear),
             onClick = onClear,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.CLEAR),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_desktop_access_disabled),
+            enabled = hasContent,
         )
-        ControlButton(
-            label = stringResource(Res.string.standalone_live),
-            icon = vectorResource(IconsRes.drawable.ic_sensors),
+        StandardButton(
+            text = stringResource(Res.string.standalone_live),
             onClick = onToggleLive,
             modifier = Modifier.weight(1f).testTag(StandaloneTags.LIVE),
-            background = if (isLive) colors.danger else colors.surface,
-            contentColor = if (isLive) Color.White else colors.text,
+            hierarchy = if (isLive) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (isLive) ButtonIntent.Critical else ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_sensors),
         )
     }
 }
 
-@Composable
-internal fun ControlButton(
-    label: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    background: Color? = null,
-    contentColor: Color? = null,
-) {
-    val colors = LocalAppColors.current
-    val bg = background ?: colors.surface
-    val fg = (contentColor ?: colors.text).copy(alpha = if (enabled) 1f else 0.35f)
-
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(11.dp))
-            .background(bg)
-            .border(1.dp, colors.border, RoundedCornerShape(11.dp))
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(vertical = 11.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = fg,
-            modifier = Modifier.size(16.dp),
-        )
-        Text(
-            text = label,
-            color = fg,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(start = 6.dp),
-        )
-    }
-}

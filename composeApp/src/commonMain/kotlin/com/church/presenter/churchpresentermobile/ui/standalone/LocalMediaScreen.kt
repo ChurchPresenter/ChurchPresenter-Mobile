@@ -1,7 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -10,19 +12,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -33,14 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
@@ -70,8 +63,6 @@ import org.jetbrains.compose.resources.stringResource
 
 /** How strongly the paused preview is dimmed under its play button. */
 private const val PAUSED_SCRIM_ALPHA = 0.25f
-private const val PLAY_OVERLAY_ALPHA = 0.92f
-private const val BADGE_ALPHA = 0.6f
 
 /**
  * The standalone Media tab: videos stored on this phone, and a player that puts
@@ -305,48 +296,25 @@ private fun BoxScope.VideoPreview(
     }
     if (!state.isLoaded) return
     if (!state.playing) PlayOverlay(onPlay)
-    TimeBadge(
+    Tag(
         text = "${formatTime(positionMs)} / ${formatTime(state.durationMs)}",
-        modifier = Modifier.align(Alignment.BottomEnd),
+        modifier = Modifier
+            .align(Alignment.BottomEnd)
+            .padding(AppTheme.spacing.spacing08)
+            .testTag(VideoTags.TIME),
+        allCaps = false,
     )
 }
 
 @Composable
 private fun BoxScope.PlayOverlay(onPlay: () -> Unit) {
-    val colors = LocalAppColors.current
     Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = PAUSED_SCRIM_ALPHA)))
-    Box(
-        modifier = Modifier
-            .align(Alignment.Center)
-            .size(56.dp)
-            .clip(CircleShape)
-            .background(colors.accent.copy(alpha = PLAY_OVERLAY_ALPHA))
-            .testTag(VideoTags.PLAY_OVERLAY)
-            .clickable(onClick = onPlay),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_play_arrow),
-            contentDescription = stringResource(Res.string.media_cd_play),
-            tint = colors.onAccent,
-            modifier = Modifier.size(28.dp),
-        )
-    }
-}
-
-@Composable
-private fun TimeBadge(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text,
-        color = Color.White,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.SemiBold,
-        fontFamily = FontFamily.Monospace,
-        modifier = modifier
-            .padding(10.dp)
-            .clip(RoundedCornerShape(6.dp))
-            .background(Color.Black.copy(alpha = BADGE_ALPHA))
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-            .testTag(VideoTags.TIME),
+    FloatingActionButton(
+        icon = vectorResource(IconsRes.drawable.ic_play_arrow),
+        contentDescription = stringResource(Res.string.media_cd_play),
+        onClick = onPlay,
+        modifier = Modifier.align(Alignment.Center).testTag(VideoTags.PLAY_OVERLAY),
+        circular = true,
     )
 }
+

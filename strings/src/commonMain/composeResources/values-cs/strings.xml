@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Promítnout na obrazovku</string>
     <string name="action_stop_projecting">Zastavit promítání</string>
     <string name="pictures_uploading">Nahrávání…</string>
-    <string name="upload_overlay_subtitle">Čekejte prosím, nezavírejte aplikaci</string>
     <string name="upload_overlay_photo_counter">Fotka %1$d z %2$d</string>
     <string name="toast_pictures_added_to_schedule">Obrázek přidán do programu</string>
     <string name="toast_pictures_failed_to_add_schedule">Nepodařilo se přidat obrázek do programu: %1$s</string>

@@ -142,14 +142,11 @@ fun WebScreen(
                     letterSpacing = 0.05.em,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
+                StandardButton(
                     text = stringResource(Res.string.web_add_bookmark),
-                    color = colors.accent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .testTag(UiTags.WEB_ADD_BOOKMARK)
-                        .clickable { viewModel.addBookmark() },
+                    onClick = { viewModel.addBookmark() },
+                    modifier = Modifier.testTag(UiTags.WEB_ADD_BOOKMARK),
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
             Spacer(Modifier.height(10.dp))
@@ -181,7 +178,6 @@ fun WebScreen(
 /** Clear, Go live, and the quieter "add to the running order". */
 @Composable
 private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedule: () -> Unit) {
-    val colors = LocalAppColors.current
     // ── Actions (Clear + Project page — matches design) ───────────
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         StandardButton(
@@ -200,31 +196,15 @@ private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedul
     }
     Spacer(Modifier.height(12.dp))
     // Secondary: add to schedule (queue without going live)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(46.dp)
-            .testTag(UiTags.WEB_ADD_TO_SCHEDULE)
-            .clip(RoundedCornerShape(14.dp))
-            .background(colors.amber.copy(alpha = 0.16f))
-            .clickable { onAddToSchedule() },
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_playlist_add),
-            contentDescription = null,
-            tint = colors.amber,
-            modifier = Modifier.size(18.dp),
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            stringResource(Res.string.label_add_to_schedule),
-            color = colors.amber,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.label_add_to_schedule),
+        onClick = onAddToSchedule,
+        modifier = Modifier.testTag(UiTags.WEB_ADD_TO_SCHEDULE),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Warning,
+        icon = vectorResource(IconsRes.drawable.ic_playlist_add),
+        fullWidth = true,
+    )
 
 }
 

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -113,13 +114,11 @@ fun DesktopAddressFields(
                 modifier = Modifier.testTag(UiTags.ADDRESS_API_KEY),
             )
         } else {
-            Text(
+            StandardButton(
                 text = stringResource(Res.string.sync_address_needs_key),
-                color = colors.accent,
-                fontSize = 12.sp,
-                modifier = Modifier
-                    .testTag(UiTags.ADDRESS_REVEAL_KEY)
-                    .clickable { viewModel.revealKeyField() },
+                onClick = { viewModel.revealKeyField() },
+                modifier = Modifier.testTag(UiTags.ADDRESS_REVEAL_KEY),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
 

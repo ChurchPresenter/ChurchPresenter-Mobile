@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -321,11 +322,11 @@ private fun DiagnosticsSection(
                         modifier = Modifier.testTag(UiTags.SETTINGS_CONNECTION),
                     )
                 }
-                LookDivider()
+                HorizontalDivider()
                 KeyValueRow(stringResource(Res.string.settings_status_address_label), address)
                 val serverVersion = (status as? StatusUiState.Success)?.status?.appVersion
                 if (serverVersion != null) {
-                    LookDivider()
+                    HorizontalDivider()
                     KeyValueRow(stringResource(Res.string.settings_server_version), serverVersion)
                 }
             }
@@ -452,7 +453,7 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
         KeyValueRow(stringResource(Res.string.settings_app_version), appVersion)
         val serverVersion = (status as? StatusUiState.Success)?.status?.appVersion
         if (serverVersion != null) {
-            LookDivider()
+            HorizontalDivider()
             KeyValueRow(stringResource(Res.string.settings_server_version), serverVersion)
         }
     }

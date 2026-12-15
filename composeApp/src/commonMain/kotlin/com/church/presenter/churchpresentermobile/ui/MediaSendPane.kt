@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,17 +23,13 @@ import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.icons.ic_upload_file
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -155,16 +151,13 @@ private fun ColumnScope.MediaSendActions(
     onGoLive: () -> Unit,
     onClearScreen: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        SendButton(
-            icon = vectorResource(IconsRes.drawable.ic_playlist_add),
-            label = stringResource(Res.string.media_add_to_schedule),
-            background = colors.amber,
-            content = ON_AMBER,
-            iconSize = 18.dp,
-            tag = UiTags.MEDIA_ADD_TO_SCHEDULE,
+        StandardButton(
+            text = stringResource(Res.string.media_add_to_schedule),
             onClick = onAddToSchedule,
+            modifier = Modifier.weight(1f).testTag(UiTags.MEDIA_ADD_TO_SCHEDULE),
+            intent = ButtonIntent.Warning,
+            icon = vectorResource(IconsRes.drawable.ic_playlist_add),
         )
         StandardButton(
             text = stringResource(Res.string.media_go_live),
@@ -182,34 +175,6 @@ private fun ColumnScope.MediaSendActions(
         intent = ButtonIntent.Neutral,
         fullWidth = true,
     )
-}
-
-/** One of the two filled send buttons; they differ only in color and glyph. */
-@Composable
-private fun RowScope.SendButton(
-    icon: ImageVector,
-    label: String,
-    background: Color,
-    content: Color,
-    iconSize: androidx.compose.ui.unit.Dp,
-    tag: String,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .weight(1f)
-            .height(50.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(background)
-            .testTag(tag)
-            .clickable(onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(iconSize))
-        Spacer(Modifier.size(7.dp))
-        Text(label, color = content, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-    }
 }
 
 /**
@@ -305,7 +270,6 @@ private fun ColumnScope.UploadPicker(
     onFilePicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     MediaFilePicker(
         onFilePicked = { file -> if (file != null) onFilePicked(file) },
         onError = onPickError,
@@ -314,50 +278,26 @@ private fun ColumnScope.UploadPicker(
         val uploadingLabel =
             stringResource(Res.string.media_uploading_percent, (uploadProgress * PERCENT).toInt())
         val chooseLabel = stringResource(Res.string.media_choose_file)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(colors.surface)
-                .border(
-                    width = 1.dp,
-                    color = if (uploaded != null) colors.accent else colors.border,
-                    shape = RoundedCornerShape(12.dp),
-                )
-                .testTag(UiTags.MEDIA_UPLOAD)
-                .clickable(enabled = !uploading) { launchPicker() },
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_upload_file),
-                contentDescription = null,
-                tint = colors.accent,
-                modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.size(8.dp))
-            Text(
-                text = when {
-                    uploading -> uploadingLabel
-                    uploaded != null -> uploaded.title
-                    else -> chooseLabel
-                },
-                color = colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        StandardButton(
+            text = when {
+            uploading -> uploadingLabel
+            uploaded != null -> uploaded.title
+            else -> chooseLabel
+            },
+            onClick = { launchPicker() },
+            modifier = Modifier.testTag(UiTags.MEDIA_UPLOAD),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
+            icon = vectorResource(IconsRes.drawable.ic_upload_file),
+            enabled = !uploading,
+            fullWidth = true,
+        )
     }
     if (uploading) {
         Spacer(Modifier.height(8.dp))
-        LinearProgressIndicator(
-            progress = { uploadProgress },
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(3.dp)),
-            color = colors.accent,
-            trackColor = colors.inputBg,
+        LinearProgress(
+            progress = uploadProgress,
+            status = ProgressStatus.Running,
         )
     }
 }

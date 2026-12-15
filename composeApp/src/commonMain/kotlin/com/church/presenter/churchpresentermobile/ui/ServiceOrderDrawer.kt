@@ -1,6 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,7 +35,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -120,26 +125,25 @@ fun ServiceOrderDrawerContent(
                 )
             }
             if (entries.isNotEmpty()) {
-                Text(
+                StandardButton(
                     text = stringResource(Res.string.action_clear),
-                    fontSize = 12.sp,
-                    color = colors.muted,
-                    modifier = Modifier
-                        .testTag(UiTags.DRAWER_CLEAR)
-                        .clickable(onClick = onClear)
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                    onClick = onClear,
+                    modifier = Modifier.testTag(UiTags.DRAWER_CLEAR),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Neutral,
                 )
             }
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
                 onClick = onClose,
                 modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+                style = IconButtonStyle.Tile,
                 size = IconButtonSize.ExtraSmall,
             )
         }
 
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
 
         if (entries.isEmpty()) {
             Box(
@@ -242,28 +246,31 @@ private fun ServiceOrderRow(
         // hurry, often one-handed, and a mis-drop during a service costs more
         // than the extra tap.
         if (!isFirst) {
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
                 contentDescription = stringResource(Res.string.service_order_move_up),
                 onClick = onMoveUp,
                 modifier = Modifier.testTag(UiTags.orderMoveUp(index)),
+                style = IconButtonStyle.Tile,
                 size = IconButtonSize.ExtraSmall,
             )
         }
         if (!isLast) {
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
                 contentDescription = stringResource(Res.string.service_order_move_down),
                 onClick = onMoveDown,
                 modifier = Modifier.testTag(UiTags.orderMoveDown(index)),
+                style = IconButtonStyle.Tile,
                 size = IconButtonSize.ExtraSmall,
             )
         }
-        IconTileButton(
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
             contentDescription = stringResource(Res.string.cd_delete),
             onClick = onRemove,
             modifier = Modifier.testTag(UiTags.orderRemove(index)),
+            style = IconButtonStyle.Tile,
             size = IconButtonSize.ExtraSmall,
         )
     }

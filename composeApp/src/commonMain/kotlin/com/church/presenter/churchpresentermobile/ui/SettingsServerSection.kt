@@ -1,10 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -172,12 +172,11 @@ internal fun ServerSection(
             stringResource(Res.string.settings_status_address_label),
             modifier = Modifier.testTag(UiTags.SETTINGS_SERVER_SECTION),
         ) {
-            Text(
-                stringResource(Res.string.settings_reset_to_default),
-                color = colors.accent,
-                fontSize = 13.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.testTag(UiTags.SETTINGS_RESET).clickable { edits.onReset() },
+            StandardButton(
+                text = stringResource(Res.string.settings_reset_to_default),
+                onClick = { edits.onReset() },
+                modifier = Modifier.testTag(UiTags.SETTINGS_RESET),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
         LookCard(padding = PaddingValues(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
@@ -285,7 +284,12 @@ private fun StatusCard(
         )
         val tag = Modifier.testTag(UiTags.SETTINGS_CHECK_STATUS)
         if (verdict.tone == ConnectionTone.BAD) {
-            TintButton(label = label, tint = tone, onClick = onRecheck, modifier = tag)
+            StandardButton(
+                text = label,
+                onClick = onRecheck,
+                modifier = tag,
+                intent = ButtonIntent.Critical,
+            )
         } else {
             StandardButton(
                 text = label,
@@ -377,14 +381,11 @@ internal fun QrCard(
     }
     val scan: @Composable (Modifier) -> Unit = { modifier ->
         QrScanButton(onScanned = onScanned) { launch ->
-            TintButton(
-                label = stringResource(Res.string.qr_scan_button),
-                tint = tint,
+            StandardButton(
+                text = stringResource(Res.string.qr_scan_button),
                 onClick = launch,
-                height = 44.dp,
-                fontSize = 15.sp,
-                leading = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
                 modifier = modifier,
+                icon = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
             )
         }
     }
@@ -412,9 +413,9 @@ internal fun QrCard(
 private fun OrTypeIt() {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.weight(1f).height(1.dp).background(colors.border))
+        HorizontalDivider(Modifier.weight(1f))
         Eyebrow(stringResource(Res.string.settings_or_type_it), colors.muted, size = 12.sp)
-        Box(Modifier.weight(1f).height(1.dp).background(colors.border))
+        HorizontalDivider(Modifier.weight(1f))
     }
 }
 
@@ -424,9 +425,9 @@ private fun PermissionsCard(status: ServerStatus) {
         GroupLabel(stringResource(Res.string.settings_device_can))
         LookCard {
             PermissionRow(stringResource(Res.string.status_permission_present), status.permissions.canPresent)
-            LookDivider()
+            HorizontalDivider()
             PermissionRow(stringResource(Res.string.status_permission_schedule), status.permissions.canAddToSchedule)
-            LookDivider()
+            HorizontalDivider()
             PermissionRow(stringResource(Res.string.status_permission_upload), status.permissions.canUploadFiles)
         }
     }
@@ -471,7 +472,7 @@ private fun LibraryCard(status: ServerStatus) {
         GroupLabel(stringResource(Res.string.settings_on_the_computer))
         LookCard {
             LibraryRow(stringResource(Res.string.settings_status_bibles), status.bibles)
-            LookDivider()
+            HorizontalDivider()
             LibraryRow(stringResource(Res.string.settings_status_songbooks), status.songbooks)
         }
     }

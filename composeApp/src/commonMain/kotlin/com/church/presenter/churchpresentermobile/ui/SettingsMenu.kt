@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -156,7 +159,7 @@ internal fun SettingsMenu(
             )
             LookCard(padding = PaddingValues(0.dp)) {
                 rows.forEachIndexed { index, section ->
-                    if (index > 0) LookDivider()
+                    if (index > 0) HorizontalDivider()
                     MenuRow(
                         section = section,
                         tint = colors.groupTint(group, appMode),
@@ -184,16 +187,11 @@ private fun MenuTitle(size: Int, onDone: () -> Unit, modifier: Modifier = Modifi
             fontWeight = FontWeight.ExtraBold,
             letterSpacing = (-0.035).em,
         )
-        Text(
-            stringResource(Res.string.settings_done),
-            color = colors.accent,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
-                .testTag(UiTags.SETTINGS_CANCEL)
-                .clickable(role = Role.Button, onClick = onDone)
-                .padding(horizontal = 4.dp, vertical = 6.dp),
+        StandardButton(
+            text = stringResource(Res.string.settings_done),
+            onClick = onDone,
+            modifier = Modifier.testTag(UiTags.SETTINGS_CANCEL),
+            hierarchy = ButtonHierarchy.Tertiary,
         )
     }
 }

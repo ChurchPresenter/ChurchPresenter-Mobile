@@ -1,5 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -31,6 +38,22 @@ class AnnouncementStylingTest {
 
     private fun ComposeUiTest.showComposer(viewModel: AnnouncementsViewModel) = showScreen {
         AnnouncementsScreen(viewModel = viewModel)
+    }
+
+    /**
+     * Presses one end of the stepper tagged [tag]: the plus when [up], else the minus.
+     *
+     * The shared Stepper tags neither button, and on wasm their content descriptions resolve
+     * to empty strings, so the two ends are told apart the way the operator tells them apart:
+     * the minus sits left of the number and the plus right of it.
+     */
+    private fun ComposeUiTest.step(tag: String, up: Boolean) {
+        tagged(tag).performScrollTo()
+        val ends = onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag(tag))).fetchSemanticsNodes()
+        // Unclipped: a stepper below the fold has an empty clipped box, so both ends would tie.
+        val end = if (up) ends.maxBy { it.positionInRoot.x } else ends.minBy { it.positionInRoot.x }
+        onNode(SemanticsMatcher("stepper end ${end.id}") { it.id == end.id })
+            .performSemanticsAction(SemanticsActions.OnClick)
     }
 
     private fun ComposeUiTest.chooseType(type: AnnouncementType) =
@@ -182,7 +205,7 @@ class AnnouncementStylingTest {
         chooseType(AnnouncementType.COUNTDOWN)
 
         val before = viewModel.form.value.minutes
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES))
+        step(UiTags.ANNOUNCE_MINUTES, up = true)
 
         assertEquals(before + 1, viewModel.form.value.minutes)
     }
@@ -194,8 +217,8 @@ class AnnouncementStylingTest {
         chooseType(AnnouncementType.COUNTDOWN)
 
         val before = viewModel.form.value.minutes
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES))
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES))
+        step(UiTags.ANNOUNCE_MINUTES, up = true)
+        step(UiTags.ANNOUNCE_MINUTES, up = true)
 
         assertEquals(before + 2, viewModel.form.value.minutes)
     }
@@ -206,10 +229,10 @@ class AnnouncementStylingTest {
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         val before = viewModel.form.value.minutes
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES))
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES))
+        step(UiTags.ANNOUNCE_MINUTES, up = true)
+        step(UiTags.ANNOUNCE_MINUTES, up = true)
 
-        click(UiTags.stepperDown(UiTags.ANNOUNCE_MINUTES))
+        step(UiTags.ANNOUNCE_MINUTES, up = false)
 
         assertEquals(before + 1, viewModel.form.value.minutes)
     }
@@ -220,7 +243,7 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
-        repeat(10) { click(UiTags.stepperDown(UiTags.ANNOUNCE_MINUTES)) }
+        repeat(10) { step(UiTags.ANNOUNCE_MINUTES, up = false) }
 
         assertEquals(0, viewModel.form.value.minutes)
     }
@@ -230,7 +253,7 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
-        repeat(62) { click(UiTags.stepperUp(UiTags.ANNOUNCE_SECONDS)) }
+        repeat(62) { step(UiTags.ANNOUNCE_SECONDS, up = true) }
 
         assertEquals(59, viewModel.form.value.seconds)
     }
@@ -240,7 +263,7 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
-        repeat(26) { click(UiTags.stepperUp(UiTags.ANNOUNCE_HOURS)) }
+        repeat(26) { step(UiTags.ANNOUNCE_HOURS, up = true) }
 
         assertEquals(23, viewModel.form.value.hours)
     }
@@ -251,9 +274,9 @@ class AnnouncementStylingTest {
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
-        repeat(3) { click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES)) }
+        repeat(3) { step(UiTags.ANNOUNCE_MINUTES, up = true) }
 
-        assertTrue(exists(UiTags.stepperValue(UiTags.ANNOUNCE_MINUTES)))
+        assertTrue(exists(UiTags.ANNOUNCE_MINUTES))
         assertTrue(isShowing(viewModel.form.value.minutes.toString()))
     }
 
@@ -265,7 +288,7 @@ class AnnouncementStylingTest {
 
         val minutes = viewModel.form.value.minutes
         val seconds = viewModel.form.value.seconds
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_HOURS))
+        step(UiTags.ANNOUNCE_HOURS, up = true)
 
         assertEquals(1, viewModel.form.value.hours)
         assertEquals(minutes, viewModel.form.value.minutes)
@@ -277,7 +300,7 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
-        repeat(30) { click(UiTags.stepperUp(UiTags.ANNOUNCE_TARGET_HOUR)) }
+        repeat(30) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = true) }
 
         assertEquals(23, viewModel.form.value.targetHour)
     }
@@ -287,7 +310,7 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
-        repeat(65) { click(UiTags.stepperUp(UiTags.ANNOUNCE_TARGET_MINUTE)) }
+        repeat(65) { step(UiTags.ANNOUNCE_TARGET_MINUTE, up = true) }
 
         assertEquals(59, viewModel.form.value.targetMinute)
     }
@@ -297,7 +320,7 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
-        repeat(20) { click(UiTags.stepperDown(UiTags.ANNOUNCE_TARGET_HOUR)) }
+        repeat(20) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = false) }
 
         assertEquals(0, viewModel.form.value.targetHour)
     }
@@ -318,7 +341,7 @@ class AnnouncementStylingTest {
         showComposer(viewModel)
         val before = viewModel.form.value.fontSize
 
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_FONT_SIZE))
+        step(UiTags.ANNOUNCE_FONT_SIZE, up = true)
 
         assertEquals(before + 4, viewModel.form.value.fontSize)
     }
@@ -329,7 +352,7 @@ class AnnouncementStylingTest {
         showComposer(viewModel)
         val before = viewModel.form.value.fontSize
 
-        click(UiTags.stepperDown(UiTags.ANNOUNCE_FONT_SIZE))
+        step(UiTags.ANNOUNCE_FONT_SIZE, up = false)
 
         assertEquals(before - 4, viewModel.form.value.fontSize)
     }
@@ -338,7 +361,7 @@ class AnnouncementStylingTest {
     fun theFontSizeStopsAtOneSixty() = runComposeUiTest {
         val viewModel = vm()
         showComposer(viewModel)
-        repeat(60) { click(UiTags.stepperUp(UiTags.ANNOUNCE_FONT_SIZE)) }
+        repeat(60) { step(UiTags.ANNOUNCE_FONT_SIZE, up = true) }
 
         assertEquals(160, viewModel.form.value.fontSize)
     }
@@ -348,7 +371,7 @@ class AnnouncementStylingTest {
         // Below this nobody at the back can read it.
         val viewModel = vm()
         showComposer(viewModel)
-        repeat(60) { click(UiTags.stepperDown(UiTags.ANNOUNCE_FONT_SIZE)) }
+        repeat(60) { step(UiTags.ANNOUNCE_FONT_SIZE, up = false) }
 
         assertEquals(16, viewModel.form.value.fontSize)
     }
@@ -505,9 +528,9 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
-        repeat(20) { click(UiTags.stepperDown(UiTags.ANNOUNCE_MINUTES)) }
+        repeat(20) { step(UiTags.ANNOUNCE_MINUTES, up = false) }
 
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_MINUTES))
+        step(UiTags.ANNOUNCE_MINUTES, up = true)
 
         assertTrue(isShowing("00:01:00"))
     }
@@ -517,9 +540,9 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
-        repeat(20) { click(UiTags.stepperDown(UiTags.ANNOUNCE_MINUTES)) }
+        repeat(20) { step(UiTags.ANNOUNCE_MINUTES, up = false) }
 
-        click(UiTags.stepperUp(UiTags.ANNOUNCE_HOURS))
+        step(UiTags.ANNOUNCE_HOURS, up = true)
 
         assertTrue(isShowing("01:00:00"))
     }
@@ -547,9 +570,9 @@ class AnnouncementStylingTest {
         val viewModel = vm()
         showComposer(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
-        repeat(20) { click(UiTags.stepperDown(UiTags.ANNOUNCE_TARGET_HOUR)) }
+        repeat(20) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = false) }
 
-        repeat(10) { click(UiTags.stepperUp(UiTags.ANNOUNCE_TARGET_HOUR)) }
+        repeat(10) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = true) }
 
         assertTrue(isShowing("10:00"))
     }

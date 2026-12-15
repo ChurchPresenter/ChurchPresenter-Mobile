@@ -1,19 +1,20 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_hide_source
@@ -22,7 +23,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_sensors
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,8 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,10 +66,6 @@ import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-
-/** The "on screen" button's tint, matching the red frame round the preview. */
-private const val ON_SCREEN_FILL_ALPHA = 0.14f
-private const val ON_SCREEN_BORDER_ALPHA = 0.55f
 
 /** What is loaded, and what the hall screen is doing with it. */
 @Composable
@@ -114,78 +109,34 @@ internal fun VideoScreenActions(
     blank: Boolean,
     onAction: (VideoAction) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     val live = onScreen && !blank
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ActionButton(
-            label = stringResource(Res.string.standalone_blank),
+        StandardButton(
+            text = stringResource(Res.string.standalone_blank),
+            onClick = { onAction(VideoAction.ToggleBlank) },
+            modifier = Modifier.weight(1f).testTag(VideoTags.BLANK),
+            hierarchy = if (blank && onScreen) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
             icon = vectorResource(IconsRes.drawable.ic_hide_source),
             enabled = loaded && onScreen,
-            background = if (blank && onScreen) Color.Black else colors.surface,
-            content = if (blank && onScreen) Color.White else colors.text,
-            border = colors.border,
-            tag = VideoTags.BLANK,
-            onClick = { onAction(VideoAction.ToggleBlank) },
         )
-        ActionButton(
-            label = stringResource(Res.string.standalone_clear),
-            icon = null,
-            enabled = loaded,
-            background = colors.surface,
-            content = colors.text,
-            border = colors.border,
-            tag = VideoTags.CLEAR,
+        StandardButton(
+            text = stringResource(Res.string.standalone_clear),
             onClick = { onAction(VideoAction.Clear) },
-        )
-        ActionButton(
-            label = stringResource(if (live) Res.string.local_media_on_screen else Res.string.standalone_live),
-            icon = if (live) null else vectorResource(IconsRes.drawable.ic_sensors),
-            dot = live,
+            modifier = Modifier.weight(1f).testTag(VideoTags.CLEAR),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Neutral,
             enabled = loaded,
-            background = if (live) colors.danger.copy(alpha = ON_SCREEN_FILL_ALPHA) else colors.danger,
-            content = if (live) colors.danger else Color.White,
-            border = if (live) colors.danger.copy(alpha = ON_SCREEN_BORDER_ALPHA) else colors.danger,
-            tag = VideoTags.LIVE,
-            onClick = { onAction(VideoAction.ToggleLive) },
         )
-    }
-}
-
-@Composable
-private fun RowScope.ActionButton(
-    label: String,
-    icon: ImageVector?,
-    enabled: Boolean,
-    background: Color,
-    content: Color,
-    border: Color,
-    tag: String,
-    onClick: () -> Unit,
-    dot: Boolean = false,
-) {
-    val shape = RoundedCornerShape(14.dp)
-    val tint = if (enabled) content else content.copy(alpha = 0.4f)
-    Row(
-        modifier = Modifier
-            .weight(1f)
-            .height(50.dp)
-            .clip(shape)
-            .background(if (enabled) background else background.copy(alpha = 0.5f))
-            .border(1.dp, border, shape)
-            .testTag(tag)
-            .clickable(enabled = enabled, onClick = onClick),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (dot) {
-            Box(Modifier.size(8.dp).clip(CircleShape).background(tint))
-            Spacer(Modifier.size(7.dp))
-        }
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.size(7.dp))
-        }
-        Text(label, color = tint, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        StandardButton(
+            text = stringResource(if (live) Res.string.local_media_on_screen else Res.string.standalone_live),
+            onClick = { onAction(VideoAction.ToggleLive) },
+            modifier = Modifier.weight(1f).testTag(VideoTags.LIVE),
+            hierarchy = if (live) ButtonHierarchy.Secondary else ButtonHierarchy.Primary,
+            intent = ButtonIntent.Critical,
+            icon = if (live) null else vectorResource(IconsRes.drawable.ic_sensors),
+            enabled = loaded,
+        )
     }
 }
 
@@ -219,7 +170,7 @@ internal fun VideoOptionsCard(
             tag = VideoTags.END_ACTION,
             onSelect = onEndAction,
         )
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
         OptionRow(
             label = stringResource(Res.string.local_media_sound_on),
             options = if (phoneSoundAvailable) VideoSound.entries else VideoSound.entries - VideoSound.PHONE,
@@ -242,7 +193,6 @@ internal fun VideoOptionsCard(
         )
     }
 }
-
 
 @Composable
 private fun <T> OptionRow(

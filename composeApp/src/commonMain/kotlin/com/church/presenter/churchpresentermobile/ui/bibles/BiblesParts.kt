@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.foundation.border
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,29 +28,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
-import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.Testament
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal val MonoFamily: FontFamily = FontFamily.Monospace
-
-/** "USFX", "Zefania XML", "Beblia XML" in their archive's hue. */
-@Composable
-internal fun FormatBadge(format: BibleXmlFormat, modifier: Modifier = Modifier) {
-    val hue = LocalAppColors.current.hueOf(format)
-    Text(
-        text = format.label,
-        color = hue.fg,
-        fontSize = 9.sp,
-        fontWeight = FontWeight.Bold,
-        maxLines = 1,
-        modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(hue.tint)
-            .border(1.dp, hue.edge, RoundedCornerShape(6.dp))
-            .padding(horizontal = 7.dp, vertical = 3.dp),
-    )
-}
 
 /** The small caps overline the design uses above every group: "ON THIS DEVICE", "1 · SOURCE FILE". */
 @Composable
@@ -84,7 +66,7 @@ internal fun FactRows(rows: List<Pair<String, @Composable RowScope.() -> Unit>>,
     BiblesCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
             rows.forEachIndexed { index, (label, value) ->
-                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+                if (index > 0) HorizontalDivider()
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -110,16 +92,6 @@ internal fun FactValue(text: String) {
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.padding(start = 16.dp),
     )
-}
-
-/** A thin rounded progress track: [fraction] of it filled in the accent. */
-@Composable
-internal fun ProgressTrack(fraction: Float, modifier: Modifier = Modifier, height: Dp = 6.dp) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(height / 2)
-    Box(modifier.fillMaxWidth().height(height).clip(shape).background(colors.cardEdge)) {
-        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(height).clip(shape).background(colors.accent))
-    }
 }
 
 /** The testament mark in a 36×36 tile, as each catalogue row leads with. */

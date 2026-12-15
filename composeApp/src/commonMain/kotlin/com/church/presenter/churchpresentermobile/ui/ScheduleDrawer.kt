@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,10 +39,9 @@ import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_translate_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -144,16 +146,17 @@ fun ScheduleDrawerContent(
                     modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
                 )
             }
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
                 onClick = onClose,
                 modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+                style = IconButtonStyle.Tile,
                 size = IconButtonSize.ExtraSmall,
             )
         }
 
-        HorizontalDivider(color = colors.borderSubtle)
+        HorizontalDivider()
 
         // ── Error banner ──────────────────────────────────────────────────
         val currentError = error
@@ -170,8 +173,8 @@ fun ScheduleDrawerContent(
         }
 
         // ── Body ──────────────────────────────────────────────────────────
-        PullToRefreshBox(
-            isRefreshing = isLoading,
+        PullToRefresh(
+            refreshing = isLoading,
             onRefresh = { viewModel.loadSchedule() },
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
