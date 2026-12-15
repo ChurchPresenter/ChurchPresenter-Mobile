@@ -320,6 +320,8 @@ class PresentationsViewModel(
         if (isDemoMode) return
         viewModelScope.launch {
             _isUploading.value = true
+            // Published only once the spinner is down, so whoever sees the toast sees the upload over.
+            var outcome: ToastEvent? = null
             _uploadProgress.value = null   // indeterminate — byte-level tracking not available cross-platform
             _error.value = null
             presentationService.uploadPresentation(file.bytes, file.fileName)
@@ -363,7 +365,7 @@ class PresentationsViewModel(
                         presentationService.getPresentations()
                             .onSuccess { _presentations.value = it }
                             .onFailure { e ->
-                                _toastEvent.value = ToastEvent.UploadReloadFailed(
+                                outcome = ToastEvent.UploadReloadFailed(
                                     e.recordNetworkError(TAG, "uploadPresentationFile/reload")
                                 )
                             }
@@ -371,7 +373,7 @@ class PresentationsViewModel(
                 }
                 .onFailure { e ->
                     Logger.e(TAG, "uploadPresentationFile — FAILED: ${e.message}", e)
-                    _toastEvent.value = when ((e as? ApiException)?.httpStatus) {
+                    outcome = when ((e as? ApiException)?.httpStatus) {
                         HttpStatusCode.NotFound.value -> ToastEvent.UploadUnsupported
                         HttpStatusCode.PayloadTooLarge.value -> ToastEvent.UploadFileTooLarge
                         in 400..599 -> ToastEvent.UploadServerError(e.message ?: "")
@@ -380,6 +382,7 @@ class PresentationsViewModel(
                 }
             _uploadProgress.value = null
             _isUploading.value = false
+            outcome?.let { _toastEvent.value = it }
         }
     }
 
