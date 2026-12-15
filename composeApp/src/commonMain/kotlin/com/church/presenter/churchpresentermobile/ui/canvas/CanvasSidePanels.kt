@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -111,15 +113,11 @@ internal fun LayersPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.weight(1f),
             )
-            Text(
-                stringResource(Res.string.canvas_layers_done),
-                color = colors.accent,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .testTag(CanvasTags.LAYERS_DONE)
-                    .clip(RoundedCornerShape(6.dp))
-                    .clickable(role = Role.Button) { onIntent(CanvasIntent.ShowPanel(CanvasPanel.NONE)) },
+            StandardButton(
+                text = stringResource(Res.string.canvas_layers_done),
+                onClick = { onIntent(CanvasIntent.ShowPanel(CanvasPanel.NONE)) },
+                modifier = Modifier.testTag(CanvasTags.LAYERS_DONE),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
         HorizontalDivider()
@@ -199,28 +197,25 @@ private fun LayerRow(
             modifier = Modifier.weight(1f),
         )
         if (element.locked) {
-            LayerFlag(
-                vectorResource(IconsRes.drawable.ic_lock_outlined),
-                Res.string.canvas_unlock,
-                CanvasTags.layerLock(element.id),
-            ){
-                onIntent(CanvasIntent.ToggleLock(element.id))
-            }
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_lock_outlined),
+                contentDescription = stringResource(Res.string.canvas_unlock),
+                onClick = { onIntent(CanvasIntent.ToggleLock(element.id)) },
+                modifier = Modifier.testTag(CanvasTags.layerLock(element.id)),
+                size = IconButtonSize.ExtraSmall,
+            )
         }
-        LayerFlag(
+        IconButton(
             icon = vectorResource(
                 if (element.hidden) IconsRes.drawable.ic_visibility_off_outlined
                 else IconsRes.drawable.ic_visibility_outlined,
             ),
-            description = if (element.hidden) Res.string.canvas_show else Res.string.canvas_hide,
-            tag = CanvasTags.layerVisibility(element.id),
-        ) { onIntent(CanvasIntent.ToggleHidden(element.id)) }
+            contentDescription = stringResource(if (element.hidden) Res.string.canvas_show else Res.string.canvas_hide),
+            onClick = { onIntent(CanvasIntent.ToggleHidden(element.id)) },
+            modifier = Modifier.testTag(CanvasTags.layerVisibility(element.id)),
+            size = IconButtonSize.ExtraSmall,
+        )
     }
-}
-
-@Composable
-private fun LayerFlag(icon: ImageVector, description: StringResource, tag: String, onClick: () -> Unit) {
-    IconButton(icon, stringResource(description), onClick, Modifier.testTag(tag), size = IconButtonSize.ExtraSmall)
 }
 
 /** What a layer row calls [this]: its own name, a picture's file name, or the name of its kind. */

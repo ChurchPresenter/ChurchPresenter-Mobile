@@ -27,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -77,11 +76,13 @@ internal fun MonthGrid(
     val byDate = services.groupBy { it.date }
     Column(modifier = modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            NavButton(
-                vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
-                stringResource(Res.string.calendar_prev_month),
-                onPrevious,
-                Modifier.testTag(CalendarTags.MONTH_PREVIOUS),
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
+                contentDescription = stringResource(Res.string.calendar_prev_month),
+                onClick = onPrevious,
+                modifier = Modifier.testTag(CalendarTags.MONTH_PREVIOUS),
+                style = IconButtonStyle.Tile,
+                size = IconButtonSize.ExtraSmall,
             )
             Text(
                 text = monthTitle(month),
@@ -91,11 +92,13 @@ internal fun MonthGrid(
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Center,
             )
-            NavButton(
-                vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
-                stringResource(Res.string.calendar_next_month),
-                onNext,
-                Modifier.testTag(CalendarTags.MONTH_NEXT),
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
+                contentDescription = stringResource(Res.string.calendar_next_month),
+                onClick = onNext,
+                modifier = Modifier.testTag(CalendarTags.MONTH_NEXT),
+                style = IconButtonStyle.Tile,
+                size = IconButtonSize.ExtraSmall,
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -131,16 +134,6 @@ internal fun MonthGrid(
             }
         }
     }
-}
-
-@Composable
-private fun NavButton(
-    icon: ImageVector,
-    description: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    IconButton(icon, description, onClick, modifier, style = IconButtonStyle.Tile, size = IconButtonSize.ExtraSmall)
 }
 
 @Composable

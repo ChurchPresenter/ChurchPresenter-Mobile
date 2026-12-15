@@ -95,20 +95,6 @@ internal fun CalendarSyncSheetContent(
     Spacer(Modifier.height(8.dp))
 }
 
-
-/** Backs out of a pairing in progress: waiting for approval, or scanning an invite. */
-@Composable
-private fun SyncCancelButton(onReset: () -> Unit) {
-    StandardButton(
-        text = stringResource(Res.string.calendar_cancel),
-        onClick = onReset,
-        modifier = Modifier.testTag(SheetTags.SYNC_CANCEL),
-        hierarchy = ButtonHierarchy.Secondary,
-        intent = ButtonIntent.Neutral,
-        fullWidth = true,
-    )
-}
-
 @Composable
 private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: Boolean, actions: SyncActions) {
     val colors = LocalAppColors.current
@@ -179,7 +165,14 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(16.dp))
-            SyncCancelButton(actions.onReset)
+            StandardButton(
+                text = stringResource(Res.string.calendar_cancel),
+                onClick = actions.onReset,
+                modifier = Modifier.testTag(SheetTags.SYNC_CANCEL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                fullWidth = true,
+            )
         }
         EnrollFlow.ScanQr -> {
             TitleText(stringResource(Res.string.calendar_sync_scan_title), size = 16)
@@ -191,7 +184,14 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN),
             )
             Spacer(Modifier.height(8.dp))
-            SyncCancelButton(actions.onReset)
+            StandardButton(
+                text = stringResource(Res.string.calendar_cancel),
+                onClick = actions.onReset,
+                modifier = Modifier.testTag(SheetTags.SYNC_CANCEL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                fullWidth = true,
+            )
         }
         EnrollFlow.Done -> {
             Text(

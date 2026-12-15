@@ -268,12 +268,10 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
-            Text(
-                stringResource(Res.string.bibles_convert_change),
-                color = colors.accent,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.clickable(onClick = onChange),
+            StandardButton(
+                text = stringResource(Res.string.bibles_convert_change),
+                onClick = onChange,
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     }

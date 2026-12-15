@@ -96,20 +96,6 @@ fun ShareSheet(
     }
 }
 
-
-/** Opens a file picker to bring songs in: one file, or several at once. */
-@Composable
-private fun ImportButton(text: String, tag: String, onClick: () -> Unit) {
-    StandardButton(
-        text = text,
-        onClick = onClick,
-        modifier = Modifier.testTag(tag),
-        hierarchy = ButtonHierarchy.Secondary,
-        intent = ButtonIntent.Neutral,
-        fullWidth = true,
-    )
-}
-
 /**
  * The sheet's body, without the sheet around it.
  *
@@ -201,7 +187,14 @@ internal fun ShareSheetContent(
                         },
                         onError = onMessage,
                     ) { launch ->
-                        ImportButton(stringResource(Res.string.share_import), LibraryTags.SHARE_IMPORT, launch)
+                        StandardButton(
+                            text = stringResource(Res.string.share_import),
+                            onClick = launch,
+                            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT),
+                            hierarchy = ButtonHierarchy.Secondary,
+                            intent = ButtonIntent.Neutral,
+                            fullWidth = true,
+                        )
                     }
                     MultiDocumentPicker(
                         onPicked = { files ->
@@ -211,10 +204,13 @@ internal fun ShareSheetContent(
                         },
                         onError = onMessage,
                     ) { launch ->
-                        ImportButton(
-                            stringResource(Res.string.share_import_many),
-                            LibraryTags.SHARE_IMPORT_MANY,
-                            launch,
+                        StandardButton(
+                            text = stringResource(Res.string.share_import_many),
+                            onClick = launch,
+                            modifier = Modifier.testTag(LibraryTags.SHARE_IMPORT_MANY),
+                            hierarchy = ButtonHierarchy.Secondary,
+                            intent = ButtonIntent.Neutral,
+                            fullWidth = true,
                         )
                     }
                 }

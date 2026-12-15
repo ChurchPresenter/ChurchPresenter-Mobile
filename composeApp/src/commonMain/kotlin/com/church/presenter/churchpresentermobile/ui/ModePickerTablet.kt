@@ -139,12 +139,7 @@ private fun TabletStartContent(
                 )
                 Text(stringResource(Res.string.start_switch_hint), color = look.muted, fontSize = 15.sp)
             }
-            ContinueButton(
-                mode = selected,
-                tint = tint,
-                onClick = onContinue,
-                modifier = Modifier.widthIn(min = 340.dp),
-            )
+            ContinueButton(mode = selected, onClick = onContinue, modifier = Modifier.widthIn(min = 340.dp))
         }
     }
 }

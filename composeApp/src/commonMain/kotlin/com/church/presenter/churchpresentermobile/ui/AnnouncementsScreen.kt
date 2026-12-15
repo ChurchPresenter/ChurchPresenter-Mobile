@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.input.Stepper
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -88,6 +89,8 @@ import com.church.presenter.churchpresentermobile.strings.announcements_preview_
 import com.church.presenter.churchpresentermobile.strings.announcements_saved_label
 import com.church.presenter.churchpresentermobile.strings.announcements_text_placeholder
 import com.church.presenter.churchpresentermobile.strings.cd_custom_color
+import com.church.presenter.churchpresentermobile.strings.cd_decrease
+import com.church.presenter.churchpresentermobile.strings.cd_increase
 import com.church.presenter.churchpresentermobile.strings.cd_delete
 import com.church.presenter.churchpresentermobile.strings.color_picker_title
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
@@ -196,7 +199,7 @@ fun AnnouncementsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.testTag(UiTags.ANNOUNCE_COUNTDOWN_FIELDS),
                     ) {
-                        Stepper(
+                        LabelledStepper(
                             stringResource(Res.string.stepper_hrs),
                             form.hours,
                             0,
@@ -204,7 +207,7 @@ fun AnnouncementsScreen(
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_HOURS,
                         ) { v -> viewModel.update { it.copy(hours = v) } }
-                        Stepper(
+                        LabelledStepper(
                             stringResource(Res.string.stepper_min),
                             form.minutes,
                             0,
@@ -212,7 +215,7 @@ fun AnnouncementsScreen(
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_MINUTES,
                         ) { v -> viewModel.update { it.copy(minutes = v) } }
-                        Stepper(
+                        LabelledStepper(
                             stringResource(Res.string.stepper_sec),
                             form.seconds,
                             0,
@@ -228,7 +231,7 @@ fun AnnouncementsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.testTag(UiTags.ANNOUNCE_UNTIL_FIELDS),
                     ) {
-                        Stepper(
+                        LabelledStepper(
                             stringResource(Res.string.stepper_hour),
                             form.targetHour,
                             0,
@@ -236,7 +239,7 @@ fun AnnouncementsScreen(
                             Modifier.weight(1f),
                             tag = UiTags.ANNOUNCE_TARGET_HOUR,
                         ) { v -> viewModel.update { it.copy(targetHour = v) } }
-                        Stepper(
+                        LabelledStepper(
                             stringResource(Res.string.stepper_min),
                             form.targetMinute,
                             0,
@@ -267,7 +270,7 @@ fun AnnouncementsScreen(
 
             Spacer(Modifier.height(18.dp))
             // ── Style extras (font size / animation) ──────────────────────
-            Stepper(
+            LabelledStepper(
                 stringResource(Res.string.stepper_font_size),
                 form.fontSize,
                 MIN_FONT_SIZE,
@@ -328,31 +331,15 @@ fun AnnouncementsScreen(
             }
             Spacer(Modifier.height(12.dp))
             // Secondary: add to schedule (queue without going live)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(46.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(colors.amber.copy(alpha = 0.16f))
-                    .testTag(UiTags.ANNOUNCE_ADD_TO_SCHEDULE)
-                    .clickable { viewModel.addToSchedule() },
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    vectorResource(IconsRes.drawable.ic_playlist_add),
-                    contentDescription = null,
-                    tint = colors.amber,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.size(8.dp))
-                Text(
-                    stringResource(Res.string.label_add_to_schedule),
-                    color = colors.amber,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
+            StandardButton(
+                text = stringResource(Res.string.label_add_to_schedule),
+                onClick = { viewModel.addToSchedule() },
+                modifier = Modifier.testTag(UiTags.ANNOUNCE_ADD_TO_SCHEDULE),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Warning,
+                icon = vectorResource(IconsRes.drawable.ic_playlist_add),
+                fullWidth = true,
+            )
 
             Spacer(Modifier.height(24.dp))
             // ── Saved (matches design) ────────────────────────────────────
@@ -365,12 +352,11 @@ fun AnnouncementsScreen(
                     letterSpacing = 0.05.em,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    stringResource(Res.string.announcements_add_new),
-                    color = colors.accent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.testTag(UiTags.ANNOUNCE_SAVE).clickable { viewModel.saveCurrent() },
+                StandardButton(
+                    text = stringResource(Res.string.announcements_add_new),
+                    onClick = { viewModel.saveCurrent() },
+                    modifier = Modifier.testTag(UiTags.ANNOUNCE_SAVE),
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
             Spacer(Modifier.height(10.dp))
@@ -590,7 +576,7 @@ private fun TextArea(
 }
 
 @Composable
-private fun Stepper(
+private fun LabelledStepper(
     label: String,
     value: Int,
     min: Int,
@@ -601,43 +587,18 @@ private fun Stepper(
     tag: String,
     onChange: (Int) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     Column(modifier.testTag(tag)) {
         Overline(label)
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(colors.inputBg)
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-        ) {
-            StepBtn("−", UiTags.stepperDown(tag)) { onChange((value - step).coerceAtLeast(min)) }
-            Text(
-                value.toString(),
-                color = colors.text,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.weight(1f).testTag(UiTags.stepperValue(tag)),
-            )
-            StepBtn("+", UiTags.stepperUp(tag)) { onChange((value + step).coerceAtMost(max)) }
-        }
+        Stepper(
+            value = value,
+            onValueChange = onChange,
+            range = min..max,
+            decreaseContentDescription = stringResource(Res.string.cd_decrease, label),
+            increaseContentDescription = stringResource(Res.string.cd_increase, label),
+            modifier = Modifier.fillMaxWidth(),
+            step = step,
+        )
     }
-}
-
-@Composable
-private fun StepBtn(sym: String, tag: String, onClick: () -> Unit) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = Modifier
-            .size(32.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.surface)
-            .testTag(tag)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Text(sym, color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
 }
 
 @Composable

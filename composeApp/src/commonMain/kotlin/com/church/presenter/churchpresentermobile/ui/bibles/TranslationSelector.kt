@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -256,12 +258,12 @@ internal fun TranslationList(
                     letterSpacing = (-0.025).em,
                 )
                 if (onManage != null) {
-                    Text(
+                    StandardButton(
                         text = stringResource(Res.string.bibles_manage),
-                        color = colors.selectorSubtle,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.testTag(BiblesTags.MANAGE).clickable(onClick = onManage),
+                        onClick = onManage,
+                        modifier = Modifier.testTag(BiblesTags.MANAGE),
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
                     )
                 }
             }

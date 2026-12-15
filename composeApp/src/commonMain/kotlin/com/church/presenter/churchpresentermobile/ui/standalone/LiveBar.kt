@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
@@ -128,20 +130,13 @@ fun LiveBar(
         HorizontalDivider()
         // A handle rather than a sixth button: a phone's width is already spent
         // on the thumbnail, the title and the four controls that matter.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(StandaloneTags.LIVE_BAR_COLLAPSE)
-                .clickable(onClick = onCollapse),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
-                contentDescription = stringResource(Res.string.cd_live_collapse),
-                tint = colors.muted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
+            contentDescription = stringResource(Res.string.cd_live_collapse),
+            onClick = onCollapse,
+            modifier = Modifier.align(Alignment.CenterHorizontally).testTag(StandaloneTags.LIVE_BAR_COLLAPSE),
+            size = IconButtonSize.ExtraSmall,
+        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()

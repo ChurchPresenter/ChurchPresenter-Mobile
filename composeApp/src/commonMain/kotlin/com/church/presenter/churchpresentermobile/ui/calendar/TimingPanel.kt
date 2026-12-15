@@ -130,35 +130,36 @@ internal fun TimingPanel(
 private fun StartsRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enabled: Boolean) {
     TimingRow(stringResource(Res.string.calendar_starts)) {
         val cued = draft.startOffsetMinutes == null && !draft.followsPrevious
-        TimingChip(stringResource(Res.string.calendar_chip_cued), cued, enabled, PickerTags.TIMING_CUED) {
-            onChange(draft.copy(startOffsetMinutes = null, followsPrevious = false))
-        }
-        TimingChip(
-            stringResource(Res.string.calendar_chip_after_prev),
-            draft.followsPrevious,
-            enabled,
-            PickerTags.TIMING_AFTER_PREVIOUS,
-        ) {
-            onChange(draft.copy(startOffsetMinutes = null, followsPrevious = true))
-        }
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_cued),
+            selected = cued,
+            onSelectedChange = { onChange(draft.copy(startOffsetMinutes = null, followsPrevious = false)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_CUED),
+            enabled = enabled,
+        )
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_after_prev),
+            selected = draft.followsPrevious,
+            onSelectedChange = { onChange(draft.copy(startOffsetMinutes = null, followsPrevious = true)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_AFTER_PREVIOUS),
+            enabled = enabled,
+        )
         START_OFFSETS_MINUTES.forEach { minutes ->
-            TimingChip(
-                stringResource(Res.string.calendar_chip_minus_minutes, minutes),
-                draft.startOffsetMinutes == -minutes,
-                enabled,
-                PickerTags.timingEarly(minutes),
-            ) {
-                onChange(draft.copy(startOffsetMinutes = -minutes, followsPrevious = false))
-            }
+            FilterChip(
+                label = stringResource(Res.string.calendar_chip_minus_minutes, minutes),
+                selected = draft.startOffsetMinutes == -minutes,
+                onSelectedChange = { onChange(draft.copy(startOffsetMinutes = -minutes, followsPrevious = false)) },
+                modifier = Modifier.testTag(PickerTags.timingEarly(minutes)),
+                enabled = enabled,
+            )
         }
-        TimingChip(
-            stringResource(Res.string.calendar_chip_on_time),
-            draft.startOffsetMinutes == 0,
-            enabled,
-            PickerTags.TIMING_ON_TIME,
-        ) {
-            onChange(draft.copy(startOffsetMinutes = 0, followsPrevious = false))
-        }
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_on_time),
+            selected = draft.startOffsetMinutes == 0,
+            onSelectedChange = { onChange(draft.copy(startOffsetMinutes = 0, followsPrevious = false)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_ON_TIME),
+            enabled = enabled,
+        )
     }
 }
 
@@ -166,28 +167,26 @@ private fun StartsRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enabl
 @Composable
 private fun RunsRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enabled: Boolean) {
     TimingRow(stringResource(Res.string.calendar_runs)) {
-        TimingChip(
-            stringResource(Res.string.calendar_chip_its_own),
-            draft.runSeconds == null,
-            enabled,
-            PickerTags.TIMING_OWN_LENGTH,
-        ) {
-            onChange(draft.copy(runSeconds = null))
-        }
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_its_own),
+            selected = draft.runSeconds == null,
+            onSelectedChange = { onChange(draft.copy(runSeconds = null)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_OWN_LENGTH),
+            enabled = enabled,
+        )
         RUN_CHOICES_MINUTES.forEach { minutes ->
             val label = if (minutes == SECONDS_PER_MINUTE) {
                 stringResource(Res.string.calendar_chip_hour)
             } else {
                 stringResource(Res.string.calendar_chip_minutes, minutes)
             }
-            TimingChip(
-                label,
-                draft.runSeconds == minutes * SECONDS_PER_MINUTE,
-                enabled,
-                PickerTags.timingRuns(minutes),
-            ) {
-                onChange(draft.copy(runSeconds = minutes * SECONDS_PER_MINUTE))
-            }
+            FilterChip(
+                label = label,
+                selected = draft.runSeconds == minutes * SECONDS_PER_MINUTE,
+                onSelectedChange = { onChange(draft.copy(runSeconds = minutes * SECONDS_PER_MINUTE)) },
+                modifier = Modifier.testTag(PickerTags.timingRuns(minutes)),
+                enabled = enabled,
+            )
         }
     }
 }
@@ -196,22 +195,28 @@ private fun RunsRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enabled
 @Composable
 private fun RepeatsRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enabled: Boolean) {
     TimingRow(stringResource(Res.string.calendar_repeats)) {
-        TimingChip(
-            stringResource(Res.string.calendar_chip_once),
-            draft.repeats == 1,
-            enabled,
-            PickerTags.TIMING_ONCE,
-        ) { onChange(draft.copy(repeats = 1)) }
-        TimingChip(
-            stringResource(Res.string.calendar_chip_loop),
-            draft.repeats == 0,
-            enabled,
-            PickerTags.TIMING_LOOP,
-        ) { onChange(draft.copy(repeats = 0)) }
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_once),
+            selected = draft.repeats == 1,
+            onSelectedChange = { onChange(draft.copy(repeats = 1)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_ONCE),
+            enabled = enabled,
+        )
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_loop),
+            selected = draft.repeats == 0,
+            onSelectedChange = { onChange(draft.copy(repeats = 0)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_LOOP),
+            enabled = enabled,
+        )
         REPEAT_CHOICES.forEach { n ->
-            TimingChip(n.toString(), draft.repeats == n, enabled, PickerTags.timingRepeats(n)) {
-                onChange(draft.copy(repeats = n))
-            }
+            FilterChip(
+                label = n.toString(),
+                selected = draft.repeats == n,
+                onSelectedChange = { onChange(draft.copy(repeats = n)) },
+                modifier = Modifier.testTag(PickerTags.timingRepeats(n)),
+                enabled = enabled,
+            )
         }
     }
 }
@@ -220,30 +225,27 @@ private fun RepeatsRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enab
 @Composable
 private fun AtEndRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit, enabled: Boolean) {
     TimingRow(stringResource(Res.string.calendar_at_end)) {
-        TimingChip(
-            stringResource(Res.string.calendar_chip_hold),
-            draft.atEnd == RowEnd.HOLD,
-            enabled,
-            PickerTags.TIMING_HOLD,
-        ) {
-            onChange(draft.copy(atEnd = RowEnd.HOLD))
-        }
-        TimingChip(
-            stringResource(Res.string.calendar_chip_next_item),
-            draft.atEnd == RowEnd.NEXT,
-            enabled,
-            PickerTags.TIMING_NEXT,
-        ) {
-            onChange(draft.copy(atEnd = RowEnd.NEXT))
-        }
-        TimingChip(
-            stringResource(Res.string.calendar_chip_blank),
-            draft.atEnd == RowEnd.BLANK,
-            enabled,
-            PickerTags.TIMING_BLANK,
-        ) {
-            onChange(draft.copy(atEnd = RowEnd.BLANK))
-        }
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_hold),
+            selected = draft.atEnd == RowEnd.HOLD,
+            onSelectedChange = { onChange(draft.copy(atEnd = RowEnd.HOLD)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_HOLD),
+            enabled = enabled,
+        )
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_next_item),
+            selected = draft.atEnd == RowEnd.NEXT,
+            onSelectedChange = { onChange(draft.copy(atEnd = RowEnd.NEXT)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_NEXT),
+            enabled = enabled,
+        )
+        FilterChip(
+            label = stringResource(Res.string.calendar_chip_blank),
+            selected = draft.atEnd == RowEnd.BLANK,
+            onSelectedChange = { onChange(draft.copy(atEnd = RowEnd.BLANK)) },
+            modifier = Modifier.testTag(PickerTags.TIMING_BLANK),
+            enabled = enabled,
+        )
     }
 }
 
@@ -264,17 +266,6 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) { chips() }
     }
-}
-
-@Composable
-private fun TimingChip(label: String, selected: Boolean, enabled: Boolean, tag: String, onClick: () -> Unit) {
-    FilterChip(
-        label = label,
-        selected = selected,
-        onSelectedChange = { onClick() },
-        modifier = Modifier.testTag(tag),
-        enabled = enabled,
-    )
 }
 
 /** `Starts when cued · uses the item’s own length · then holds`. */

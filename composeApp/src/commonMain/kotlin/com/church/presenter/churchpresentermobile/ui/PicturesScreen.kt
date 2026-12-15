@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +45,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
@@ -194,15 +195,12 @@ fun PicturesScreen(
                     fontSize = 13.sp,
                     modifier = Modifier.weight(1f).testTag(UiTags.PICTURES_ERROR)
                 )
-                Text(
+                StandardButton(
                     text = stringResource(Res.string.pictures_retry),
-                    color = colors.danger,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .padding(start = 12.dp)
-                        .testTag(UiTags.PICTURES_RETRY)
-                        .clickable { viewModel.loadPictures() }
+                    onClick = { viewModel.loadPictures() },
+                    modifier = Modifier.testTag(UiTags.PICTURES_RETRY),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Critical,
                 )
             }
         }

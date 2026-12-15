@@ -24,7 +24,6 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -137,33 +136,13 @@ fun ScreenHeader(
 /** The header's settings gear: a Tile icon button. */
 @Composable
 fun GearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    IconTileButton(
+    IconButton(
         icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
         contentDescription = stringResource(Res.string.cd_settings),
         onClick = onClick,
         modifier = modifier,
+        style = IconButtonStyle.Tile,
+        size = IconButtonSize.Small,
     )
 }
 
-/**
- * An icon button for headers, drawers and rows: the shared [IconButton], a Tile (surface
- * and hairline) unless [style] says otherwise, at one of Material 3's [size]s.
- */
-@Composable
-fun IconTileButton(
-    icon: ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    style: IconButtonStyle = IconButtonStyle.Tile,
-    size: IconButtonSize = IconButtonSize.Small,
-) {
-    IconButton(
-        icon = icon,
-        contentDescription = contentDescription,
-        onClick = onClick,
-        modifier = modifier,
-        style = style,
-        size = size,
-    )
-}

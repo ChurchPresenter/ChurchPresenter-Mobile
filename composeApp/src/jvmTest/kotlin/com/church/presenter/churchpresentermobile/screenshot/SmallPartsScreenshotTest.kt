@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
 import androidx.compose.foundation.layout.Arrangement
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -11,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.GearButton
-import com.church.presenter.churchpresentermobile.ui.IconTileButton
 import com.church.presenter.churchpresentermobile.ui.UploadProgressOverlay
 import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorField
@@ -44,10 +46,12 @@ class SmallPartsScreenshotTest {
     @Test
     fun iconTileButton() = screenshot("icon-tile-button__default", width = null) {
         Padded {
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_cast),
                 contentDescription = "Cast",
                 onClick = {},
+                style = IconButtonStyle.Tile,
+                size = IconButtonSize.Small,
             )
         }
     }

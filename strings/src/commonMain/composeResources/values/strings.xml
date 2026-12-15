@@ -494,6 +494,8 @@
     <string name="color_picker_hex">Hex</string>
     <string name="color_picker_invalid_hex">Enter a color like #1A2B3C</string>
     <string name="cd_custom_color">Custom color</string>
+    <string name="cd_decrease">Decrease %1$s</string>
+    <string name="cd_increase">Increase %1$s</string>
     <string name="announcements_preview_placeholder">Your announcement</string>
 
     <!-- Web Screen -->

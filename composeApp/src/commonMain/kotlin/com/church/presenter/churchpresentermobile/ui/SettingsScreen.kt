@@ -352,17 +352,11 @@ private fun SettingsHeader(
     val colors = LocalAppColors.current
     val save: @Composable () -> Unit = {
         if (onSave != null) {
-            Text(
+            StandardButton(
                 text = stringResource(Res.string.settings_save),
-                color = colors.onAccent,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(colors.accent)
-                    .testTag(UiTags.SETTINGS_SAVE)
-                    .clickable(role = Role.Button, onClick = onSave)
-                    .padding(horizontal = if (twoPane) 20.dp else 16.dp, vertical = if (twoPane) 11.dp else 9.dp),
+                onClick = onSave,
+                modifier = Modifier.testTag(UiTags.SETTINGS_SAVE),
+                hierarchy = ButtonHierarchy.Primary,
             )
         }
     }

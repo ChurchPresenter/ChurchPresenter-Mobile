@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -144,11 +146,12 @@ fun ScheduleDrawerContent(
                     modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
                 )
             }
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_close),
                 contentDescription = stringResource(Res.string.cd_close),
                 onClick = onClose,
                 modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+                style = IconButtonStyle.Tile,
                 size = IconButtonSize.ExtraSmall,
             )
         }

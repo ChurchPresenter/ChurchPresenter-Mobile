@@ -181,20 +181,15 @@ internal fun SongSyncSection(
                         )
                         // A long book list is tedious to untick one at a time,
                         // and picking one of forty starts from "none".
-                        Text(
+                        StandardButton(
                             text = if (selectedBooks.size == books.size) {
                                 stringResource(Res.string.sync_books_select_none)
                             } else {
                                 stringResource(Res.string.sync_books_select_all)
                             },
-                            color = colors.accent,
-                            fontSize = 12.sp,
-                            modifier = Modifier
-                                .testTag(LibraryTags.SYNC_BOOKS_TOGGLE_ALL)
-                                .clickable {
-                                    if (selectedBooks.size == books.size) viewModel.clearBooks()
-                                    else viewModel.selectAllBooks()
-                                },
+                            onClick = { if (selectedBooks.size == books.size) viewModel.clearBooks() else viewModel.selectAllBooks() },
+                            modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_TOGGLE_ALL),
+                            hierarchy = ButtonHierarchy.Tertiary,
                         )
                     }
                     books.forEach { book ->

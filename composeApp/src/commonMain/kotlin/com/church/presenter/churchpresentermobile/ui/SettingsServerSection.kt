@@ -5,7 +5,6 @@ import com.church.presenter.churchpresentermobile.composables.surface.Horizontal
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -173,12 +172,11 @@ internal fun ServerSection(
             stringResource(Res.string.settings_status_address_label),
             modifier = Modifier.testTag(UiTags.SETTINGS_SERVER_SECTION),
         ) {
-            Text(
-                stringResource(Res.string.settings_reset_to_default),
-                color = colors.accent,
-                fontSize = 13.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.testTag(UiTags.SETTINGS_RESET).clickable { edits.onReset() },
+            StandardButton(
+                text = stringResource(Res.string.settings_reset_to_default),
+                onClick = { edits.onReset() },
+                modifier = Modifier.testTag(UiTags.SETTINGS_RESET),
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
         LookCard(padding = PaddingValues(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
@@ -286,7 +284,12 @@ private fun StatusCard(
         )
         val tag = Modifier.testTag(UiTags.SETTINGS_CHECK_STATUS)
         if (verdict.tone == ConnectionTone.BAD) {
-            TintButton(label = label, tint = tone, onClick = onRecheck, modifier = tag)
+            StandardButton(
+                text = label,
+                onClick = onRecheck,
+                modifier = tag,
+                intent = ButtonIntent.Critical,
+            )
         } else {
             StandardButton(
                 text = label,
@@ -378,14 +381,11 @@ internal fun QrCard(
     }
     val scan: @Composable (Modifier) -> Unit = { modifier ->
         QrScanButton(onScanned = onScanned) { launch ->
-            TintButton(
-                label = stringResource(Res.string.qr_scan_button),
-                tint = tint,
+            StandardButton(
+                text = stringResource(Res.string.qr_scan_button),
                 onClick = launch,
-                height = 44.dp,
-                fontSize = 15.sp,
-                leading = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
                 modifier = modifier,
+                icon = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
             )
         }
     }

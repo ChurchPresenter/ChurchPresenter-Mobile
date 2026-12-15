@@ -297,7 +297,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.width(TABLET_CATALOG_WIDTH).fillMaxHeight()) {
             Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 20.dp, bottom = 14.dp)) {
-                SourceTabs(ui.filter.source, vm::setSource, fontSize = 12)
+                SourceTabs(ui.filter.source, vm::setSource)
                 Box(Modifier.height(12.dp))
                 CatalogSearch(ui.filter.query, vm::setQuery, countedSearchPlaceholder(ui.view), height = 44)
                 Box(Modifier.height(12.dp))

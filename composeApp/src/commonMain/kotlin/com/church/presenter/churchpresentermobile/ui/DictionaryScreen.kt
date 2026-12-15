@@ -557,20 +557,22 @@ internal fun EntryDetail(
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_LANGUAGE),
             )
             Spacer(Modifier.weight(1f))
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_playlist_add),
                 contentDescription = stringResource(Res.string.label_add_to_schedule),
                 onClick = onAddToSchedule,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_ADD_TO_SCHEDULE),
                 style = if (scheduleAdded) IconButtonStyle.Accent else IconButtonStyle.Tile,
+                size = IconButtonSize.Small,
             )
             Spacer(Modifier.size(8.dp))
-            IconTileButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
                 contentDescription = stringResource(Res.string.action_go_live),
                 onClick = onProject,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_PROJECT),
                 style = IconButtonStyle.Accent,
+                size = IconButtonSize.Small,
             )
         }
 

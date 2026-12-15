@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.clickable
@@ -37,7 +38,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -340,23 +340,16 @@ fun LibraryScreen(
             )
         }
 
-        ExtendedFloatingActionButton(
+        FloatingActionButton(
+            icon = vectorResource(IconsRes.drawable.ic_add),
+            contentDescription = stringResource(Res.string.library_add),
             onClick = { showAddChoices = true },
-            containerColor = colors.accent,
-            contentColor = colors.onAccent,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(AppTheme.spacing.spacing16)
                 .testTag(LibraryTags.ADD),
-        ) {
-            Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
-            Text(
-                text = stringResource(Res.string.library_add),
-                modifier = Modifier.padding(start = 8.dp),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+            intent = ButtonIntent.Default,
+        )
     }
 }
 
@@ -451,38 +444,21 @@ private fun LibraryRow(
                 }
             }
         }
-        RowAction(
-            label = stringResource(Res.string.library_delete),
-            color = colors.danger,
+        StandardButton(
+            text = stringResource(Res.string.library_delete),
             onClick = onDelete,
             modifier = Modifier.testTag(LibraryTags.rowDelete(id)),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
         )
-        RowAction(
-            label = stringResource(Res.string.editor_song_edit_label),
-            color = colors.accent,
+        StandardButton(
+            text = stringResource(Res.string.editor_song_edit_label),
             onClick = onEdit,
             modifier = Modifier.testTag(LibraryTags.rowEdit(id)),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Default,
         )
     }
-}
-
-@Composable
-private fun RowAction(
-    label: String,
-    color: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = label,
-        color = color,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.SemiBold,
-        modifier = modifier
-            .clip(AppTheme.shapes.radius12)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-    )
 }
 
 /**

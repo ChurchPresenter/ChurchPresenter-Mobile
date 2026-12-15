@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -82,7 +82,7 @@ internal fun CatalogScreen(ui: CatalogUi, actions: CatalogActions, onBack: () ->
                 backTag = BiblesTags.CATALOG_BACK,
             )
             Box(Modifier.height(12.dp))
-            SourceTabs(ui.filter.source, actions.onSource, fontSize = 11)
+            SourceTabs(ui.filter.source, actions.onSource)
             Box(Modifier.height(10.dp))
             CatalogSearch(ui.filter.query, actions.onQuery, stringResource(Res.string.bibles_search_catalog))
             Box(Modifier.height(10.dp))
@@ -130,55 +130,22 @@ internal fun BackHeader(
     }
 }
 
-/** All · eBible.org · Zefania · Holy Bible — a segmented track with an elevated pill. */
+/** All · eBible.org · Zefania · Holy Bible. */
 @Composable
-internal fun SourceTabs(selected: BibleSource?, onSelect: (BibleSource?) -> Unit, fontSize: Int) {
-    val colors = LocalAppColors.current
+internal fun SourceTabs(selected: BibleSource?, onSelect: (BibleSource?) -> Unit) {
     val options: List<Pair<BibleSource?, String>> = listOf(
         null to stringResource(Res.string.bibles_source_all),
         BibleSource.EBIBLE to BibleSource.EBIBLE.label,
         BibleSource.ZEFANIA to BibleSource.ZEFANIA.label,
         BibleSource.BEBLIA to stringResource(Res.string.bibles_source_holy_short),
     )
-    val track = RoundedCornerShape(12.dp)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(track)
-            .background(colors.trackFill)
-            .border(1.dp, colors.cardEdge, track)
-            .padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        options.forEach { (source, label) ->
-            val active = source == selected
-            Box(
-                Modifier
-                    .weight(1f)
-                    .testTag(BiblesTags.source(source?.name ?: "ALL"))
-                    .semantics { this.selected = active }
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(
-                        when {
-                            !active -> Color.Transparent
-                            colors.isDark -> colors.segmentActiveFill
-                            else -> Color.White
-                        },
-                    )
-                    .clickable { onSelect(source) }
-                    .padding(vertical = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    label,
-                    color = if (active) colors.text else if (colors.isDark) colors.muted else colors.dim,
-                    fontSize = fontSize.sp,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                    maxLines = 1,
-                )
-            }
-        }
-    }
+    SegmentedButton(
+        options = options.map { (source, label) ->
+            SegmentedOption(label, modifier = Modifier.testTag(BiblesTags.source(source?.name ?: "ALL")))
+        },
+        selectedIndex = options.indexOfFirst { it.first == selected },
+        onSelect = { onSelect(options[it].first) },
+    )
 }
 
 @Composable

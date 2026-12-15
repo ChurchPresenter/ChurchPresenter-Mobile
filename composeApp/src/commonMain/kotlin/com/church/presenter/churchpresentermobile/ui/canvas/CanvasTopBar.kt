@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -249,7 +251,6 @@ internal fun BarIcon(
     }
 }
 
-
 /** − 100% +, in one rounded well. */
 @Composable
 private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
@@ -265,13 +266,13 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        ZoomStep(
-            vectorResource(IconsRes.drawable.ic_remove_outlined),
-            stringResource(Res.string.canvas_zoom_out),
-            CanvasTags.ZOOM_OUT,
-        ){
-            onIntent(CanvasIntent.SetZoom(zoomedOut(zoom)))
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_remove_outlined),
+            contentDescription = stringResource(Res.string.canvas_zoom_out),
+            onClick = { onIntent(CanvasIntent.SetZoom(zoomedOut(zoom))) },
+            modifier = Modifier.testTag(CanvasTags.ZOOM_OUT),
+            size = IconButtonSize.ExtraSmall,
+        )
         Text(
             text = stringResource(Res.string.canvas_zoom_value, zoom),
             color = colors.text,
@@ -281,19 +282,14 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(min = 46.dp).testTag(CanvasTags.ZOOM_VALUE),
         )
-        ZoomStep(
-            vectorResource(IconsRes.drawable.ic_add_outlined),
-            stringResource(Res.string.canvas_zoom_in),
-            CanvasTags.ZOOM_IN,
-        ){
-            onIntent(CanvasIntent.SetZoom(zoomedIn(zoom)))
-        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_add_outlined),
+            contentDescription = stringResource(Res.string.canvas_zoom_in),
+            onClick = { onIntent(CanvasIntent.SetZoom(zoomedIn(zoom))) },
+            modifier = Modifier.testTag(CanvasTags.ZOOM_IN),
+            size = IconButtonSize.ExtraSmall,
+        )
     }
-}
-
-@Composable
-private fun ZoomStep(icon: ImageVector, description: String, tag: String, onClick: () -> Unit) {
-    IconButton(icon, description, onClick, Modifier.testTag(tag), size = IconButtonSize.ExtraSmall)
 }
 
 /**
@@ -305,39 +301,20 @@ private fun ZoomStep(icon: ImageVector, description: String, tag: String, onClic
 private fun GoLiveButton(live: Boolean, waiting: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val colors = canvasColors
     val content = if (live) Color.White else colors.onAccent
-    Row(
-        modifier = Modifier
-            .testTag(CanvasTags.GO_LIVE)
-            .height(40.dp)
-            .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (live) colors.danger else colors.accent)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        // The words beside it say what it does; the icon is decoration.
-        Icon(
-            vectorResource(
-                if (live) IconsRes.drawable.ic_cast_connected_outlined
-                else IconsRes.drawable.ic_cast_outlined,
-            ),
-            contentDescription = null,
-            tint = content,
-            modifier = Modifier.size(18.dp),
-        )
-        Text(
-            stringResource(
-                when {
-                    waiting -> Res.string.canvas_waiting_approval
-                    live -> Res.string.canvas_end_live
-                    else -> Res.string.canvas_go_live
-                },
-            ),
-            color = content,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.ExtraBold,
-        )
-    }
+    StandardButton(
+        text = stringResource(
+            when {
+                waiting -> Res.string.canvas_waiting_approval
+                live -> Res.string.canvas_end_live
+                else -> Res.string.canvas_go_live
+            },
+        ),
+        onClick = onClick,
+        modifier = Modifier.testTag(CanvasTags.GO_LIVE),
+        intent = if (live) ButtonIntent.Critical else ButtonIntent.Default,
+        icon = vectorResource(
+            if (live) IconsRes.drawable.ic_cast_connected_outlined else IconsRes.drawable.ic_cast_outlined,
+        ),
+        enabled = enabled,
+    )
 }

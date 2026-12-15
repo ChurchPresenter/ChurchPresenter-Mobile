@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +54,6 @@ import com.church.presenter.churchpresentermobile.present.SlideshowState
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
-import com.church.presenter.churchpresentermobile.ui.IconTileButton
 import com.church.presenter.churchpresentermobile.ui.PhotoPickerLauncher
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -231,11 +232,12 @@ private fun PhotoTile(
             )
         }
 
-        IconTileButton(
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
             contentDescription = stringResource(Res.string.cd_delete),
             onClick = onRemove,
             modifier = removeModifier.align(Alignment.TopEnd).padding(AppTheme.spacing.spacing04),
+            style = IconButtonStyle.Tile,
             size = IconButtonSize.ExtraSmall,
         )
 

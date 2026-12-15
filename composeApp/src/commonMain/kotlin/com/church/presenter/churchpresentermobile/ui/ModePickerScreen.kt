@@ -203,7 +203,7 @@ private fun PhoneStart(selected: AppMode, tint: Color, onSelect: (AppMode) -> Un
                 }
             }
         }
-        ContinueButton(mode = selected, tint = tint, onClick = onContinue, modifier = Modifier.fillMaxWidth())
+        ContinueButton(mode = selected, onClick = onContinue, modifier = Modifier.fillMaxWidth())
     }
 }
 

@@ -1,9 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,11 +25,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_bring_to_front
 import com.church.presenter.churchpresentermobile.strings.canvas_crop
@@ -196,16 +194,11 @@ private fun BarAction(
     onIntent: (CanvasIntent) -> Unit,
     danger: Boolean = false,
 ) {
-    val colors = canvasColors
-    Text(
+    StandardButton(
         text = stringResource(label),
-        color = if (danger) colors.danger else colors.text,
-        fontSize = 13.sp,
-        fontWeight = FontWeight.SemiBold,
-        modifier = Modifier
-            .testTag(CanvasTags.selection(action))
-            .clip(RoundedCornerShape(9.dp))
-            .clickable(role = Role.Button) { onIntent(CanvasIntent.OnSelection(action)) }
-            .padding(horizontal = 13.dp, vertical = 9.dp),
+        onClick = { onIntent(CanvasIntent.OnSelection(action)) },
+        modifier = Modifier.testTag(CanvasTags.selection(action)),
+        hierarchy = ButtonHierarchy.Tertiary,
+        intent = if (danger) ButtonIntent.Critical else ButtonIntent.Neutral,
     )
 }

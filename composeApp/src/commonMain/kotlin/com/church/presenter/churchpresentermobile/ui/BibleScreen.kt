@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -277,12 +280,11 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
             fontSize = 13.sp,
             modifier = Modifier.weight(1f)
         )
-        Text(
+        StandardButton(
             text = stringResource(Res.string.bible_retry),
-            color = colors.danger,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(start = 12.dp).clickable { onRetry() }
+            onClick = onRetry,
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
         )
     }
 }

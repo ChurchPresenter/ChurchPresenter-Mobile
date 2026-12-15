@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -390,31 +389,24 @@ internal fun QuestionEditor(
 private fun QuestionEditorHeader(onSave: () -> Unit, onDismiss: () -> Unit) {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            stringResource(Res.string.qa_admin_cancel),
-            color = colors.muted, fontSize = 15.sp,
-            modifier = Modifier.testTag(UiTags.QA_EDIT_CANCEL).clickable { onDismiss() },
+        StandardButton(
+            text = stringResource(Res.string.qa_admin_cancel),
+            onClick = onDismiss,
+            modifier = Modifier.testTag(UiTags.QA_EDIT_CANCEL),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Neutral,
         )
         Text(
             stringResource(Res.string.qa_edit_question_title),
             color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
         )
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(20.dp))
-                .background(colors.accent)
-                .testTag(UiTags.QA_EDIT_SAVE)
-                .clickable(onClick = onSave)
-                .padding(horizontal = 18.dp, vertical = 8.dp),
-        ) {
-            Text(
-                stringResource(Res.string.qa_admin_save),
-                color = colors.onAccent,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        StandardButton(
+            text = stringResource(Res.string.qa_admin_save),
+            onClick = onSave,
+            modifier = Modifier.testTag(UiTags.QA_EDIT_SAVE),
+            hierarchy = ButtonHierarchy.Primary,
+        )
     }
 }
 

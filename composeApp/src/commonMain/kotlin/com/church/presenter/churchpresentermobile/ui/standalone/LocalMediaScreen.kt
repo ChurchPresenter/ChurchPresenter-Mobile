@@ -1,9 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -14,13 +16,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -67,7 +67,6 @@ import org.jetbrains.compose.resources.stringResource
 
 /** How strongly the paused preview is dimmed under its play button. */
 private const val PAUSED_SCRIM_ALPHA = 0.25f
-private const val PLAY_OVERLAY_ALPHA = 0.92f
 
 /**
  * The standalone Media tab: videos stored on this phone, and a player that puts
@@ -313,24 +312,14 @@ private fun BoxScope.VideoPreview(
 
 @Composable
 private fun BoxScope.PlayOverlay(onPlay: () -> Unit) {
-    val colors = LocalAppColors.current
     Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = PAUSED_SCRIM_ALPHA)))
-    Box(
-        modifier = Modifier
-            .align(Alignment.Center)
-            .size(56.dp)
-            .clip(CircleShape)
-            .background(colors.accent.copy(alpha = PLAY_OVERLAY_ALPHA))
-            .testTag(VideoTags.PLAY_OVERLAY)
-            .clickable(onClick = onPlay),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_play_arrow),
-            contentDescription = stringResource(Res.string.media_cd_play),
-            tint = colors.onAccent,
-            modifier = Modifier.size(28.dp),
-        )
-    }
+    IconButton(
+        icon = vectorResource(IconsRes.drawable.ic_play_arrow),
+        contentDescription = stringResource(Res.string.media_cd_play),
+        onClick = onPlay,
+        modifier = Modifier.align(Alignment.Center).testTag(VideoTags.PLAY_OVERLAY),
+        style = IconButtonStyle.Tile,
+        size = IconButtonSize.Medium,
+    )
 }
 

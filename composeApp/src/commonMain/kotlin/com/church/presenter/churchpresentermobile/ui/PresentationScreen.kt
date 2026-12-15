@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
@@ -211,15 +213,12 @@ fun PresentationScreen(
                     fontSize = 13.sp,
                     modifier = Modifier.weight(1f).testTag(UiTags.PRESENTATION_ERROR)
                 )
-                Text(
+                StandardButton(
                     text = stringResource(Res.string.presentation_retry),
-                    color = colors.danger,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .padding(start = 12.dp)
-                        .testTag(UiTags.PRESENTATION_RETRY)
-                        .clickable { viewModel.loadPresentations() }
+                    onClick = { viewModel.loadPresentations() },
+                    modifier = Modifier.testTag(UiTags.PRESENTATION_RETRY),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                    intent = ButtonIntent.Critical,
                 )
             }
         }

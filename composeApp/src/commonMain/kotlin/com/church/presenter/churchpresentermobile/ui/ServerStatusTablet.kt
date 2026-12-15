@@ -1,8 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -437,29 +439,14 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
 
 @Composable
 private fun RecheckBar(onRecheck: () -> Unit) {
-    val colors = LocalAppColors.current
     val shape = RoundedCornerShape(18.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(62.dp)
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.borderSubtle, shape)
-            .clickable(onClick = onRecheck)
-            .testTag(UiTags.STATUS_DIALOG_RECHECK),
-        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_refresh),
-            contentDescription = null,
-            tint = colors.text,
-            modifier = Modifier.size(21.dp),
-        )
-        Text(
-            stringResource(Res.string.settings_status_recheck),
-            color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold,
-        )
-    }
+    StandardButton(
+        text = stringResource(Res.string.settings_status_recheck),
+        onClick = onRecheck,
+        modifier = Modifier.testTag(UiTags.STATUS_DIALOG_RECHECK),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        icon = vectorResource(IconsRes.drawable.ic_refresh),
+        fullWidth = true,
+    )
 }

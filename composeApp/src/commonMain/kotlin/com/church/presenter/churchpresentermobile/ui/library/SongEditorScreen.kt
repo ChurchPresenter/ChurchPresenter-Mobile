@@ -44,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -313,50 +312,43 @@ private fun SectionCard(
                 modifier = Modifier.padding(end = AppTheme.spacing.spacing08),
             )
             if (canSplit) {
-                IconAction(
+                IconButton(
                     icon = vectorResource(IconsRes.drawable.ic_call_split),
-                    description = stringResource(Res.string.editor_split_section),
+                    contentDescription = stringResource(Res.string.editor_split_section),
                     onClick = onSplit,
                     modifier = Modifier.testTag(LibraryTags.verseSplit(index)),
+                    size = IconButtonSize.ExtraSmall,
                 )
             }
             if (!isFirst) {
-                IconAction(
+                IconButton(
                     icon = vectorResource(IconsRes.drawable.ic_arrow_upward),
-                    description = stringResource(Res.string.editor_move_up),
+                    contentDescription = stringResource(Res.string.editor_move_up),
                     onClick = onMoveUp,
                     modifier = Modifier.testTag(LibraryTags.verseUp(index)),
+                    size = IconButtonSize.ExtraSmall,
                 )
             }
             if (!isLast) {
-                IconAction(
+                IconButton(
                     icon = vectorResource(IconsRes.drawable.ic_arrow_downward),
-                    description = stringResource(Res.string.editor_move_down),
+                    contentDescription = stringResource(Res.string.editor_move_down),
                     onClick = onMoveDown,
                     modifier = Modifier.testTag(LibraryTags.verseDown(index)),
+                    size = IconButtonSize.ExtraSmall,
                 )
             }
             Box(Modifier.weight(1f))
-            IconAction(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_delete),
-                description = stringResource(Res.string.editor_remove_section),
+                contentDescription = stringResource(Res.string.editor_remove_section),
                 onClick = onRemove,
-                style = IconButtonStyle.Critical,
                 modifier = Modifier.testTag(LibraryTags.verseRemove(index)),
+                style = IconButtonStyle.Critical,
+                size = IconButtonSize.ExtraSmall,
             )
         }
     }
-}
-
-@Composable
-private fun IconAction(
-    icon: ImageVector,
-    description: String,
-    onClick: () -> Unit,
-    style: IconButtonStyle = IconButtonStyle.Plain,
-    modifier: Modifier = Modifier,
-) {
-    IconButton(icon, description, onClick, modifier, style = style, size = IconButtonSize.ExtraSmall)
 }
 
 @Composable

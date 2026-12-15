@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +21,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up_out
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_left_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_right_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,24 +76,15 @@ private fun CanvasChrome.buttons(): ChromeButtons = when (this) {
  * a small round icon button in the panel's own quiet ink.
  */
 @Composable
-internal fun ChromeToggle(part: CanvasChrome, minimized: Boolean, onToggle: (Boolean) -> Unit, size: Int = 32) {
-    val colors = canvasColors
+internal fun ChromeToggle(part: CanvasChrome, minimized: Boolean, onToggle: (Boolean) -> Unit) {
     val buttons = part.buttons()
-    Box(
-        modifier = Modifier
-            .testTag(CanvasTags.chrome(part, minimized))
-            .size(size.dp)
-            .clip(CircleShape)
-            .clickable(role = Role.Button) { onToggle(!minimized) },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = vectorResource(if (minimized) buttons.showIcon else buttons.hideIcon),
-            contentDescription = stringResource(if (minimized) buttons.show else buttons.hide),
-            tint = colors.secondary,
-            modifier = Modifier.size(18.dp),
-        )
-    }
+    IconButton(
+        icon = vectorResource(if (minimized) buttons.showIcon else buttons.hideIcon),
+        contentDescription = stringResource(if (minimized) buttons.show else buttons.hide),
+        onClick = { onToggle(!minimized) },
+        modifier = Modifier.testTag(CanvasTags.chrome(part, minimized)),
+        size = IconButtonSize.ExtraSmall,
+    )
 }
 
 /**
@@ -134,7 +126,7 @@ internal fun MinimizedDock(ink: Color, onRestore: () -> Unit, modifier: Modifier
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.size(DOCK_DOT).clip(CircleShape).background(ink))
-        ChromeToggle(CanvasChrome.DOCK, minimized = true, onToggle = { onRestore() }, size = 28)
+        ChromeToggle(CanvasChrome.DOCK, minimized = true, onToggle = { onRestore() })
     }
 }
 

@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -179,12 +182,11 @@ internal fun LanguagePicker(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.025).em,
                 )
-                Text(
-                    stringResource(Res.string.bibles_done),
-                    color = colors.accent,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.testTag(BiblesTags.LANGUAGE_DONE).clickable(onClick = onDone),
+                StandardButton(
+                    text = stringResource(Res.string.bibles_done),
+                    onClick = onDone,
+                    modifier = Modifier.testTag(BiblesTags.LANGUAGE_DONE),
+                    hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
         }
@@ -201,19 +203,7 @@ internal fun LanguagePicker(
             )
             Row(Modifier.padding(horizontal = 4.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 view.deviceLanguages.forEach { option ->
-                    val shape = RoundedCornerShape(18.dp)
-                    Text(
-                        option.name,
-                        color = colors.secondary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier
-                            .clip(shape)
-                            .background(colors.cardFill)
-                            .border(1.dp, colors.cardEdge, shape)
-                            .clickable { onPick(option.code) }
-                            .padding(horizontal = 12.dp, vertical = 7.dp),
-                    )
+                    ActionChip(label = option.name, onClick = { onPick(option.code) })
                 }
             }
             Overline(

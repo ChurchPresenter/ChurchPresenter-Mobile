@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
@@ -346,7 +349,6 @@ internal fun MediaTransportRow(
     onForward10: () -> Unit,
     trailing: @Composable () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
@@ -369,24 +371,15 @@ internal fun MediaTransportRow(
             onClick = onBack10,
         )
         // Big play/pause — the one control reached for without looking.
-        Box(
-            modifier = Modifier
-                .size(70.dp)
-                .clip(CircleShape)
-                .background(if (loaded) colors.accent else colors.surfaceElevated)
-                .testTag(UiTags.MEDIA_PLAY_PAUSE)
-                .clickable(enabled = loaded, onClick = onPlayPause),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
-                contentDescription = stringResource(
-                    if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play,
-                ),
-                tint = if (loaded) colors.onAccent else colors.dim,
-                modifier = Modifier.size(30.dp),
-            )
-        }
+        IconButton(
+            icon = vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
+            contentDescription = stringResource(if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play),
+            onClick = onPlayPause,
+            modifier = Modifier.testTag(UiTags.MEDIA_PLAY_PAUSE),
+            style = IconButtonStyle.Tile,
+            size = IconButtonSize.Medium,
+            enabled = loaded,
+        )
         CircleControl(
             vectorResource(IconsRes.drawable.ic_forward10),
             stringResource(Res.string.media_cd_forward10),
