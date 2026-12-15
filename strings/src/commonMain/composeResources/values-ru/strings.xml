@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Показать на экране</string>
     <string name="action_stop_projecting">Остановить показ</string>
     <string name="pictures_uploading">Загрузка…</string>
-    <string name="upload_overlay_subtitle">Пожалуйста, подождите, не закрывайте приложение</string>
     <string name="upload_overlay_photo_counter">Фото %1$d из %2$d</string>
     <string name="toast_pictures_added_to_schedule">Изображение добавлено в программу</string>
     <string name="toast_pictures_failed_to_add_schedule">Не удалось добавить изображение в программу: %1$s</string>

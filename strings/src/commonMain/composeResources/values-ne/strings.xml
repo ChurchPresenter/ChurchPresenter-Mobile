@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">पर्दामा देखाउनुहोस्</string>
     <string name="action_stop_projecting">देखाउन बन्द गर्नुहोस्</string>
     <string name="pictures_uploading">अपलोड हुँदै…</string>
-    <string name="upload_overlay_subtitle">कृपया पर्खनुहोस्, एप बन्द नगर्नुहोस्</string>
     <string name="upload_overlay_photo_counter">तस्बिर %1$d / %2$d</string>
     <string name="toast_pictures_added_to_schedule">तस्बिर कार्यक्रममा थपियो</string>
     <string name="toast_pictures_failed_to_add_schedule">तस्बिर कार्यक्रममा थप्न सकिएन: %1$s</string>

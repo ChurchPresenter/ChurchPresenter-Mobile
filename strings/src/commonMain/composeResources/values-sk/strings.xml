@@ -145,7 +145,6 @@
     <string name="action_multi_select">Vybrať viacero</string>
     <string name="bible_multi_select_count">%1$d vybraných</string>
     <string name="pictures_uploading">Nahráva sa…</string>
-    <string name="upload_overlay_subtitle">Počkajte prosím, nezatvárajte aplikáciu</string>
     <string name="upload_overlay_photo_counter">Fotka %1$d z %2$d</string>
     <string name="toast_pictures_added_to_schedule">Obrázok pridaný do programu</string>
     <string name="toast_pictures_failed_to_add_schedule">Pridanie obrázka do programu zlyhalo: %1$s</string>

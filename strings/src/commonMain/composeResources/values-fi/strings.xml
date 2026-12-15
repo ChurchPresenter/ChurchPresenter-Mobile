@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Näytä näytöllä</string>
     <string name="action_stop_projecting">Lopeta näyttäminen</string>
     <string name="pictures_uploading">Lähetetään…</string>
-    <string name="upload_overlay_subtitle">Odota, älä sulje sovellusta</string>
     <string name="upload_overlay_photo_counter">Kuva %1$d / %2$d</string>
     <string name="toast_pictures_added_to_schedule">Kuva lisättiin ohjelmaan</string>
     <string name="toast_pictures_failed_to_add_schedule">Kuvan lisääminen ohjelmaan epäonnistui: %1$s</string>

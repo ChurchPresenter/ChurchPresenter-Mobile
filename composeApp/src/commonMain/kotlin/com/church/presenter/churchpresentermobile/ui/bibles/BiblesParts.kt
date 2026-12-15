@@ -94,16 +94,6 @@ internal fun FactValue(text: String) {
     )
 }
 
-/** A thin rounded progress track: [fraction] of it filled in the accent. */
-@Composable
-internal fun ProgressTrack(fraction: Float, modifier: Modifier = Modifier, height: Dp = 6.dp) {
-    val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(height / 2)
-    Box(modifier.fillMaxWidth().height(height).clip(shape).background(colors.cardEdge)) {
-        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(height).clip(shape).background(colors.accent))
-    }
-}
-
 /** The testament mark in a 36×36 tile, as each catalogue row leads with. */
 @Composable
 internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {

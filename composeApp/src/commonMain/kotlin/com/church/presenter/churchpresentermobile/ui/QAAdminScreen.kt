@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,7 +32,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -110,9 +111,9 @@ fun QAAdminScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(
-                    color = colors.accent,
+                ProgressSpinner(
                     modifier = Modifier.testTag(UiTags.QA_LOADING),
+                    size = SpinnerSize.Large,
                 )
             }
             is QAUiState.Error -> Box(

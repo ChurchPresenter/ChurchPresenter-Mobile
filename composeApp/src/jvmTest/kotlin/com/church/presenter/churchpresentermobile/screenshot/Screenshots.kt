@@ -266,7 +266,7 @@ internal fun screenshot(
 /**
  * The root to photograph.
  *
- * A composable that puts its content in a `Dialog` — [UploadProgressOverlay],
+ * A composable that puts its content in a `Dialog` — the settings dialog,
  * the color picker, the confirmation sheets — composes into a window of its
  * own, so the tree has TWO roots and `onRoot()` fails outright with "expected
  * exactly 1 node but found 2". The parent root is the one left holding nothing:

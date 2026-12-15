@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Rādīt uz ekrāna</string>
     <string name="action_stop_projecting">Pārtraukt rādīšanu</string>
     <string name="pictures_uploading">Notiek augšupielāde…</string>
-    <string name="upload_overlay_subtitle">Lūdzu, uzgaidiet un neaizveriet lietotni</string>
     <string name="upload_overlay_photo_counter">Attēls %1$d no %2$d</string>
     <string name="toast_pictures_added_to_schedule">Attēls pievienots grafikam</string>
     <string name="toast_pictures_failed_to_add_schedule">Neizdevās pievienot attēlu grafikam: %1$s</string>

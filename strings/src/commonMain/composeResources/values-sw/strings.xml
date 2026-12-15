@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Onyesha skrini</string>
     <string name="action_stop_projecting">Simamisha kuonyesha</string>
     <string name="pictures_uploading">Inapakia…</string>
-    <string name="upload_overlay_subtitle">Tafadhali subiri, usifunge programu</string>
     <string name="upload_overlay_photo_counter">Picha %1$d kati ya %2$d</string>
     <string name="toast_pictures_added_to_schedule">Picha imeongezwa kwenye ratiba</string>
     <string name="toast_pictures_failed_to_add_schedule">Imeshindwa kuongeza picha kwenye ratiba: %1$s</string>

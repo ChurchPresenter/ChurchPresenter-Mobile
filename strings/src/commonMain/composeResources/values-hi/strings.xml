@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">स्क्रीन पर दिखाएँ</string>
     <string name="action_stop_projecting">दिखाना बंद करें</string>
     <string name="pictures_uploading">अपलोड हो रहा है…</string>
-    <string name="upload_overlay_subtitle">कृपया प्रतीक्षा करें, ऐप बंद न करें</string>
     <string name="upload_overlay_photo_counter">तस्वीर %1$d / %2$d</string>
     <string name="toast_pictures_added_to_schedule">चित्र कार्यक्रम में जोड़ा गया</string>
     <string name="toast_pictures_failed_to_add_schedule">चित्र कार्यक्रम में नहीं जोड़ा जा सका: %1$s</string>

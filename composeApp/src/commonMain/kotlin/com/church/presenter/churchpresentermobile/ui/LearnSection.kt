@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
@@ -30,7 +32,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -168,9 +169,9 @@ internal fun LearnContent(
         }
         val shownEmpty = if (showsBlog) blog.posts.isEmpty() else tutorials.isEmpty()
         if (isLoading && shownEmpty) {
-            CircularProgressIndicator(
-                color = LocalAppColors.current.accent,
+            ProgressSpinner(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
+                size = SpinnerSize.Regular,
             )
         }
         if (failed && !isLoading) LoadFailed(onRetry)

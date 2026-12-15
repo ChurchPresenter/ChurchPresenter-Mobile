@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,7 +23,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -108,7 +109,10 @@ private fun PhoneLoading() {
         verticalArrangement   = Arrangement.spacedBy(16.dp),
         horizontalAlignment   = Alignment.CenterHorizontally,
     ) {
-        CircularProgressIndicator(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING))
+        ProgressSpinner(
+            modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING),
+            size = SpinnerSize.Large,
+        )
         Text(stringResource(Res.string.status_connecting),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -227,7 +231,6 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         )
     }
 
-
     // Warnings
     if (warnings.isNotEmpty()) {
         StatusCard(
@@ -303,7 +306,6 @@ private fun StatusRecheckButton(onClick: () -> Unit) {
         fullWidth = true,
     )
 }
-
 
 /**
  * Confirms a mode switch before it takes effect.

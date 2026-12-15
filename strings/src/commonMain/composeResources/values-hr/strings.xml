@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Prikaži na zaslonu</string>
     <string name="action_stop_projecting">Prekini prikaz</string>
     <string name="pictures_uploading">Prenosi se…</string>
-    <string name="upload_overlay_subtitle">Pričekajte, nemojte zatvarati aplikaciju</string>
     <string name="upload_overlay_photo_counter">Slika %1$d od %2$d</string>
     <string name="toast_pictures_added_to_schedule">Slika je dodana u raspored</string>
     <string name="toast_pictures_failed_to_add_schedule">Dodavanje slike u raspored nije uspjelo: %1$s</string>

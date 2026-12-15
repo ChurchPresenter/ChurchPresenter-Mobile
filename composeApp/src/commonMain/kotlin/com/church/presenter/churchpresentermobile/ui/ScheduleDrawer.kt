@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
@@ -41,7 +42,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -173,8 +173,8 @@ fun ScheduleDrawerContent(
         }
 
         // ── Body ──────────────────────────────────────────────────────────
-        PullToRefreshBox(
-            isRefreshing = isLoading,
+        PullToRefresh(
+            refreshing = isLoading,
             onRefresh = { viewModel.loadSchedule() },
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {

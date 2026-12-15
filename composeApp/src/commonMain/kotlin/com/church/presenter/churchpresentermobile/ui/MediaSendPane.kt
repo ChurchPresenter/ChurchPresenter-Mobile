@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
@@ -21,7 +23,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.icons.ic_upload_file
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -269,7 +270,6 @@ private fun ColumnScope.UploadPicker(
     onFilePicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     MediaFilePicker(
         onFilePicked = { file -> if (file != null) onFilePicked(file) },
         onError = onPickError,
@@ -295,11 +295,9 @@ private fun ColumnScope.UploadPicker(
     }
     if (uploading) {
         Spacer(Modifier.height(8.dp))
-        LinearProgressIndicator(
-            progress = { uploadProgress },
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(3.dp)),
-            color = colors.accent,
-            trackColor = colors.inputBg,
+        LinearProgress(
+            progress = uploadProgress,
+            status = ProgressStatus.Running,
         )
     }
 }

@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">投放到屏幕</string>
     <string name="action_stop_projecting">停止投放</string>
     <string name="pictures_uploading">上传中…</string>
-    <string name="upload_overlay_subtitle">请稍候，不要关闭应用</string>
     <string name="upload_overlay_photo_counter">第 %1$d 张，共 %2$d 张</string>
     <string name="toast_pictures_added_to_schedule">图片已加入程序单</string>
     <string name="toast_pictures_failed_to_add_schedule">无法将图片加入程序单：%1$s</string>

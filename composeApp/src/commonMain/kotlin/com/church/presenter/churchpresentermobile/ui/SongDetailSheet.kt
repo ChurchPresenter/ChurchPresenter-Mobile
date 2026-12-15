@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
@@ -26,7 +28,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -102,7 +103,9 @@ fun SongDetailScreen(
                     modifier = Modifier.fillMaxSize().testTag(UiTags.SONG_DETAIL_LOADING),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(44.dp), color = colors.accent)
+                    ProgressSpinner(
+                        size = SpinnerSize.Large,
+                    )
                 }
 
                 error != null -> Box(

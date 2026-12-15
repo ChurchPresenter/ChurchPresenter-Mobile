@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Box
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -22,7 +22,6 @@ import com.church.presenter.churchpresentermobile.strings.bible_pane_empty_body
 import com.church.presenter.churchpresentermobile.strings.bible_pane_empty_title
 import com.church.presenter.churchpresentermobile.strings.tab_bible
 import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -93,8 +92,8 @@ private fun BibleOnePane(
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         errorBanner()
-        PullToRefreshBox(
-            isRefreshing = isRefreshing,
+        PullToRefresh(
+            refreshing = isRefreshing,
             onRefresh = onRefresh,
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -136,7 +135,6 @@ internal fun BibleThreePane(
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
 ) {
-    val colors = LocalAppColors.current
     Row(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.width(BibleBooksPaneWidth).fillMaxHeight()) {
             ScreenHeader(

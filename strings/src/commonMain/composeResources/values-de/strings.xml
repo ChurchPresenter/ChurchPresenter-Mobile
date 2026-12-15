@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Auf Bildschirm projizieren</string>
     <string name="action_stop_projecting">Projektion stoppen</string>
     <string name="pictures_uploading">Wird hochgeladen…</string>
-    <string name="upload_overlay_subtitle">Bitte warten, App nicht schließen</string>
     <string name="upload_overlay_photo_counter">Foto %1$d von %2$d</string>
     <string name="toast_pictures_added_to_schedule">Bild zum Programm hinzugefügt</string>
     <string name="toast_pictures_failed_to_add_schedule">Fehler beim Hinzufügen des Bildes zum Programm: %1$s</string>

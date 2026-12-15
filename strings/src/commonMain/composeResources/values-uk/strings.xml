@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Показати на екрані</string>
     <string name="action_stop_projecting">Зупинити показ</string>
     <string name="pictures_uploading">Завантаження…</string>
-    <string name="upload_overlay_subtitle">Будь ласка, зачекайте, не закривайте додаток</string>
     <string name="upload_overlay_photo_counter">Фото %1$d з %2$d</string>
     <string name="toast_pictures_added_to_schedule">Зображення додано до програми</string>
     <string name="toast_pictures_failed_to_add_schedule">Не вдалося додати зображення до програми: %1$s</string>

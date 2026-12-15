@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -29,7 +31,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_lock
 import com.church.presenter.churchpresentermobile.icons.ic_refresh
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.CircularProgressIndicator
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -119,7 +120,10 @@ internal fun ServerStatusTablet(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(20.dp),
                     ) {
-                        CircularProgressIndicator(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING))
+                        ProgressSpinner(
+                            modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING),
+                            size = SpinnerSize.Large,
+                        )
                         Text(
                             stringResource(Res.string.status_connecting),
                             color = LocalAppColors.current.muted, fontSize = 18.sp,

@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.model.ChipColor
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
@@ -33,7 +35,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outli
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -213,9 +214,9 @@ fun DictionaryScreen(
                     )
                 }
                 isLoading && entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    CircularProgressIndicator(
-                        color = colors.accent,
+                    ProgressSpinner(
                         modifier = Modifier.testTag(UiTags.DICT_LOADING),
+                        size = SpinnerSize.Large,
                     )
                 }
                 entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
@@ -637,9 +638,9 @@ internal fun EntryDetail(
         if (appearsInLoading && verses.isEmpty()) {
             SectionLabel(stringResource(Res.string.dictionary_appears_in))
             Spacer(Modifier.height(4.dp))
-            CircularProgressIndicator(
-                color = colors.accent,
-                modifier = Modifier.size(20.dp).testTag(UiTags.DICT_SHEET_APPEARS_LOADING),
+            ProgressSpinner(
+                modifier = Modifier.testTag(UiTags.DICT_SHEET_APPEARS_LOADING),
+                size = SpinnerSize.Inline,
             )
         } else if (verses.isNotEmpty()) {
             val shown = verses.size

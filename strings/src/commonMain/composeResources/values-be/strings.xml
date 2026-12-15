@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Паказаць на экране</string>
     <string name="action_stop_projecting">Спыніць паказ</string>
     <string name="pictures_uploading">Загрузка…</string>
-    <string name="upload_overlay_subtitle">Калі ласка, пачакайце, не зачыняйце праграму</string>
     <string name="upload_overlay_photo_counter">Фота %1$d з %2$d</string>
     <string name="toast_pictures_added_to_schedule">Выява дададзена ў праграму</string>
     <string name="toast_pictures_failed_to_add_schedule">Не ўдалося дадаць выяву ў праграму: %1$s</string>

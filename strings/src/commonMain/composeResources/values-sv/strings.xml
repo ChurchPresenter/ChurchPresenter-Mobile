@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Visa på skärmen</string>
     <string name="action_stop_projecting">Sluta visa</string>
     <string name="pictures_uploading">Laddar upp…</string>
-    <string name="upload_overlay_subtitle">Vänta, stäng inte appen</string>
     <string name="upload_overlay_photo_counter">Foto %1$d av %2$d</string>
     <string name="toast_pictures_added_to_schedule">Bilden lades till i schemat</string>
     <string name="toast_pictures_failed_to_add_schedule">Kunde inte lägga till bilden i schemat: %1$s</string>

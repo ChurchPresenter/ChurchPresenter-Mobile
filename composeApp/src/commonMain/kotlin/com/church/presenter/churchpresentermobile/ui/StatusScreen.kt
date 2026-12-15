@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,7 +32,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_check_circle
 import com.church.presenter.churchpresentermobile.icons.ic_info
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -240,7 +241,9 @@ private fun LoadingContent(onOpenSettings: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.testTag(UiTags.STATUS_LOADING),
     ) {
-        CircularProgressIndicator()
+        ProgressSpinner(
+            size = SpinnerSize.Large,
+        )
         Spacer(Modifier.height(16.dp))
         Text(stringResource(Res.string.status_connecting), style = MaterialTheme.typography.bodyLarge)
         if (showEscapeHatch) {
@@ -668,7 +671,6 @@ private fun WarningsList(
 /** Primary Continue + subtle Open Settings, in the redesign palette. */
 @Composable
 private fun WarningsActions(onContinue: () -> Unit, onOpenSettings: () -> Unit) {
-    val colors = LocalAppColors.current
     val m = LocalStatusMetrics.current
     StandardButton(
         text = stringResource(Res.string.status_continue),

@@ -1,6 +1,13 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import kotlin.math.roundToInt
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
+import com.church.presenter.churchpresentermobile.composables.progress.UploadOverlay
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
@@ -27,12 +34,10 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_photo_alternate
 import com.church.presenter.churchpresentermobile.icons.ic_block
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,6 +56,7 @@ import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.pictures_loading_error
 import com.church.presenter.churchpresentermobile.strings.pictures_no_items
 import com.church.presenter.churchpresentermobile.strings.pictures_photos
@@ -206,8 +212,8 @@ fun PicturesScreen(
         }
 
         // ── Content ───────────────────────────────────────────────────
-        PullToRefreshBox(
-            isRefreshing = isLoading,
+        PullToRefresh(
+            refreshing = isLoading,
             onRefresh = { viewModel.loadPictures(folder?.folderId) },
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -353,10 +359,19 @@ fun PicturesScreen(
             val detail = if (uploadPhotoTotal > 1) {
                 stringResource(Res.string.upload_overlay_photo_counter, uploadPhotoIndex, uploadPhotoTotal)
             } else null
-            UploadProgressOverlay(
-                title    = stringResource(Res.string.pictures_uploading),
+            UploadOverlay(
+                title = stringResource(Res.string.pictures_uploading),
                 progress = uploadProgress,
-                detail   = detail,
+                status = ProgressStatus.Running,
+                labels = UploadOverlayLabels(
+                    retry = stringResource(Res.string.pictures_retry),
+                    cancel = stringResource(Res.string.action_cancel),
+                ),
+                onRetry = {},
+                onCancel = {},
+                detail = listOfNotNull(uploadProgress?.let { "${(it * PERCENT).roundToInt()}%" }, detail)
+                    .joinToString(" · ")
+                    .ifEmpty { null },
             )
         }
     }   // end Box
@@ -422,10 +437,8 @@ private fun PictureCell(
                         .background(colors.surface),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                        color = colors.accent
+                    ProgressSpinner(
+                        size = SpinnerSize.Inline,
                     )
                 }
             }
@@ -440,3 +453,5 @@ private fun PictureCell(
         }
     }
 }
+
+private const val PERCENT = 100

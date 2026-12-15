@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Ekranda göster</string>
     <string name="action_stop_projecting">Göstermeyi durdur</string>
     <string name="pictures_uploading">Yükleniyor…</string>
-    <string name="upload_overlay_subtitle">Lütfen bekleyin, uygulamayı kapatmayın</string>
     <string name="upload_overlay_photo_counter">Fotoğraf %1$d / %2$d</string>
     <string name="toast_pictures_added_to_schedule">Resim programa eklendi</string>
     <string name="toast_pictures_failed_to_add_schedule">Resim programa eklenemedi: %1$s</string>

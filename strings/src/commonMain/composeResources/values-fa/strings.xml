@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">نمایش روی صفحه</string>
     <string name="action_stop_projecting">توقف نمایش</string>
     <string name="pictures_uploading">در حال بارگذاری…</string>
-    <string name="upload_overlay_subtitle">لطفاً صبر کنید، برنامه را نبندید</string>
     <string name="upload_overlay_photo_counter">عکس %1$d از %2$d</string>
     <string name="toast_pictures_added_to_schedule">تصویر به برنامه افزوده شد</string>
     <string name="toast_pictures_failed_to_add_schedule">افزودن تصویر به برنامه ناموفق بود: %1$s</string>

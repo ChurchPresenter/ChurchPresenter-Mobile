@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.clickable
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,7 +23,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete_outline
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -167,18 +168,11 @@ internal fun BibleSyncSection(
         when {
             progress.isRunning -> {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (progress.isPreparing) {
-                        LinearProgressIndicator(
-                            modifier = Modifier.fillMaxWidth().testTag(LibraryTags.BIBLE_SYNC_PROGRESS),
-                            color = colors.accent,
-                        )
-                    } else {
-                        LinearProgressIndicator(
-                            progress = { progress.fraction },
-                            modifier = Modifier.fillMaxWidth().testTag(LibraryTags.BIBLE_SYNC_PROGRESS),
-                            color = colors.accent,
-                        )
-                    }
+                    LinearProgress(
+                        progress = if (progress.isPreparing) null else progress.fraction,
+                        status = ProgressStatus.Running,
+                        modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_PROGRESS),
+                    )
                     Text(
                         text = stringResource(
                             Res.string.bible_sync_downloading,

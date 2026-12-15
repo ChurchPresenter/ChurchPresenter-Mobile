@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">திரையில் காட்டு</string>
     <string name="action_stop_projecting">காட்டுவதை நிறுத்து</string>
     <string name="pictures_uploading">பதிவேற்றுகிறது…</string>
-    <string name="upload_overlay_subtitle">காத்திருக்கவும், செயலியை மூட வேண்டாம்</string>
     <string name="upload_overlay_photo_counter">படம் %1$d / %2$d</string>
     <string name="toast_pictures_added_to_schedule">படம் நிரலில் சேர்க்கப்பட்டது</string>
     <string name="toast_pictures_failed_to_add_schedule">படத்தை நிரலில் சேர்க்க முடியவில்லை: %1$s</string>

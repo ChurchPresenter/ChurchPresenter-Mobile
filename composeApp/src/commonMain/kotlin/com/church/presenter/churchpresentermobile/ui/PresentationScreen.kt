@@ -1,6 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import kotlin.math.roundToInt
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
+import com.church.presenter.churchpresentermobile.composables.progress.UploadOverlay
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -36,7 +41,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -57,6 +61,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.presentation_loading_error
 import com.church.presenter.churchpresentermobile.strings.presentation_no_items
 import com.church.presenter.churchpresentermobile.strings.presentation_retry
@@ -224,8 +229,8 @@ fun PresentationScreen(
         }
 
         // ── Content ───────────────────────────────────────────────────
-        PullToRefreshBox(
-            isRefreshing = isLoading,
+        PullToRefresh(
+            refreshing = isLoading,
             onRefresh = { viewModel.loadPresentations() },
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
@@ -379,9 +384,17 @@ fun PresentationScreen(
 
         // Non-dismissible upload overlay — shown until the upload completes
         if (isUploading) {
-            UploadProgressOverlay(
-                title    = stringResource(Res.string.presentation_uploading),
+            UploadOverlay(
+                title = stringResource(Res.string.presentation_uploading),
                 progress = uploadProgress,
+                status = ProgressStatus.Running,
+                labels = UploadOverlayLabels(
+                    retry = stringResource(Res.string.presentation_retry),
+                    cancel = stringResource(Res.string.action_cancel),
+                ),
+                onRetry = {},
+                onCancel = {},
+                detail = uploadProgress?.let { "${(it * PERCENT).roundToInt()}%" },
             )
         }
     }   // end Box
@@ -545,3 +558,5 @@ private fun SlideRow(
         }
     }
 }
+
+private const val PERCENT = 100

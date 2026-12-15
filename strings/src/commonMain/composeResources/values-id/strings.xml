@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">Tampilkan di layar</string>
     <string name="action_stop_projecting">Hentikan tampilan</string>
     <string name="pictures_uploading">Mengunggah…</string>
-    <string name="upload_overlay_subtitle">Harap tunggu, jangan tutup aplikasi</string>
     <string name="upload_overlay_photo_counter">Foto %1$d dari %2$d</string>
     <string name="toast_pictures_added_to_schedule">Gambar ditambahkan ke jadwal</string>
     <string name="toast_pictures_failed_to_add_schedule">Gagal menambahkan gambar ke jadwal: %1$s</string>

@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
@@ -33,7 +35,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -199,7 +200,6 @@ private fun AddVideoButton(
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     val onFile: (PickedMediaFile?) -> Unit = { file -> if (file != null) onPicked(file) }
     MediaFilePicker(
         onFilePicked = onFile,
@@ -246,11 +246,9 @@ private fun AddVideoButton(
     }
     if (importProgress != null) {
         Spacer(Modifier.height(8.dp))
-        LinearProgressIndicator(
-            progress = { importProgress },
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(3.dp)),
-            color = colors.accent,
-            trackColor = colors.inputBg,
+        LinearProgress(
+            progress = importProgress,
+            status = ProgressStatus.Running,
         )
     }
 }

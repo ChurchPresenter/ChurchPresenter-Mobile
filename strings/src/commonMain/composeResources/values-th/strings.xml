@@ -113,7 +113,6 @@
     <string name="action_project_to_screen">แสดงบนจอ</string>
     <string name="action_stop_projecting">หยุดแสดง</string>
     <string name="pictures_uploading">กำลังอัปโหลด…</string>
-    <string name="upload_overlay_subtitle">โปรดรอ อย่าปิดแอป</string>
     <string name="upload_overlay_photo_counter">รูปที่ %1$d จาก %2$d</string>
     <string name="toast_pictures_added_to_schedule">เพิ่มรูปภาพลงกำหนดการแล้ว</string>
     <string name="toast_pictures_failed_to_add_schedule">เพิ่มรูปภาพลงกำหนดการไม่สำเร็จ: %1$s</string>
