@@ -2,19 +2,26 @@ package com.church.presenter.churchpresentermobile.composables.button
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -37,7 +44,8 @@ import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
- * A 56dp floating button, from the Icon and floating buttons board.
+ * A 56dp floating button, from the Icon and floating buttons board: a square with the icon, or,
+ * given [text], an extended one that widens to the icon and the word.
  *
  * Floats at level 2; hovered rises to 3, pressed drops to 1, disabled is flat. Stacked
  * floating buttons sit 12dp apart, 16dp from the screen edge, above the tab bar.
@@ -54,6 +62,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  * @param loading the request this button sent is still waiting: it stops taking presses at
  *   once, keeps its colors, and shows the spinner in place of the icon (States board timing).
  * @param loadingDescription what the spinner means, for a screen reader.
+ * @param text the word beside the icon, such as "Add"; null keeps the square. A screen reader
+ *   still reads [contentDescription].
  */
 @Composable
 fun FloatingActionButton(
@@ -67,6 +77,7 @@ fun FloatingActionButton(
     badge: Int = 0,
     loading: Boolean = false,
     loadingDescription: String? = null,
+    text: String? = null,
 ) {
     val elevation = AppTheme.elevation
     val rest = AppTheme.colors.floatingRest(intent)
@@ -102,7 +113,13 @@ fun FloatingActionButton(
                 onClick = { if (active) onClick() },
                 modifier = Modifier
                     .then(rememberFocusRing(interactionSource, active, MobileFabDefaults.Radius))
-                    .size(MobileFabDefaults.Size)
+                    .then(
+                        if (text == null) {
+                            Modifier.size(MobileFabDefaults.Size)
+                        } else {
+                            Modifier.height(MobileFabDefaults.Size).defaultMinSize(minWidth = MobileFabDefaults.Size)
+                        },
+                    )
                     .clearAndSetSemantics {}
                     .then(
                         look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) }
@@ -114,12 +131,29 @@ fun FloatingActionButton(
                 elevation = shadow,
                 interactionSource = interactionSource,
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    // Labelled on the outer box: the icon and the spinner only draw.
-                    Icon(icon, null, Modifier.size(MobileFabDefaults.IconSize).alpha(if (spinning) 0f else 1f))
-                    if (spinning) Spinner(look.content, MobileFabDefaults.IconSize, null)
+                // Labelled on the outer box: the icon, the spinner and the word only draw.
+                if (text == null) {
+                    FabIcon(icon, spinning, look.content)
+                } else {
+                    Row(
+                        modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing16),
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FabIcon(icon, spinning, look.content)
+                        Text(text, style = AppTheme.typography.labelLarge, maxLines = 1)
+                    }
                 }
             }
         }
+    }
+}
+
+/** The button's icon, with the spinner over it while [spinning]; the icon keeps its room meanwhile. */
+@Composable
+private fun FabIcon(icon: ImageVector, spinning: Boolean, color: Color) {
+    Box(contentAlignment = Alignment.Center) {
+        Icon(icon, null, Modifier.size(MobileFabDefaults.IconSize).alpha(if (spinning) 0f else 1f))
+        if (spinning) Spinner(color, MobileFabDefaults.IconSize, null)
     }
 }

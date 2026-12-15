@@ -188,7 +188,13 @@ internal fun SongSyncSection(
                             } else {
                                 stringResource(Res.string.sync_books_select_all)
                             },
-                            onClick = { if (selectedBooks.size == books.size) viewModel.clearBooks() else viewModel.selectAllBooks() },
+                            onClick = {
+                                if (selectedBooks.size == books.size) {
+                                    viewModel.clearBooks()
+                                } else {
+                                    viewModel.selectAllBooks()
+                                }
+                            },
                             modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_TOGGLE_ALL),
                             hierarchy = ButtonHierarchy.Tertiary,
                         )

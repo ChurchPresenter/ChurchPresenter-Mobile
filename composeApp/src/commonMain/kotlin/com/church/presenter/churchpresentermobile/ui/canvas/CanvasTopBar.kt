@@ -299,8 +299,6 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
  */
 @Composable
 private fun GoLiveButton(live: Boolean, waiting: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val colors = canvasColors
-    val content = if (live) Color.White else colors.onAccent
     StandardButton(
         text = stringResource(
             when {

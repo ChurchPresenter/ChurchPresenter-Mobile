@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -349,6 +348,7 @@ fun LibraryScreen(
                 .padding(AppTheme.spacing.spacing16)
                 .testTag(LibraryTags.ADD),
             intent = ButtonIntent.Default,
+            text = stringResource(Res.string.library_add),
         )
     }
 }

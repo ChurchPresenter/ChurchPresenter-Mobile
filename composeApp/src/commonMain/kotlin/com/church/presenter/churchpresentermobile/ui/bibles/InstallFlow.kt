@@ -300,7 +300,9 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                 lineHeight = 17.sp,
                 modifier = Modifier.padding(top = 5.dp),
             )
-            if (fraction != null) LinearProgress(fraction, ProgressStatus.Running, Modifier.padding(top = AppTheme.spacing.spacing08))
+            if (fraction != null) {
+                LinearProgress(fraction, ProgressStatus.Running, Modifier.padding(top = AppTheme.spacing.spacing08))
+            }
         }
     }
 }

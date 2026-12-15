@@ -214,7 +214,9 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
                 )
                 FactRows(
                     listOf(
-                        stringResource(Res.string.bibles_field_format) to { Tag(detected.format.label, allCaps = false) },
+                        stringResource(Res.string.bibles_field_format) to {
+                            Tag(detected.format.label, allCaps = false)
+                        },
                         stringResource(Res.string.bibles_field_language) to { FactValue(detected.languageName) },
                         stringResource(Res.string.bibles_field_books) to { FactValue(grouped(detected.books)) },
                         stringResource(Res.string.bibles_field_verses) to { FactValue(grouped(detected.verses)) },

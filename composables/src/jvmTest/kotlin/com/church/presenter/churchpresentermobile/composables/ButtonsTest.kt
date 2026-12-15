@@ -199,6 +199,18 @@ class ButtonsTest {
     }
 
     @Test
+    fun anExtendedFloatingButtonShowsItsWordAndPresses() = runComposeUiTest {
+        var presses = 0
+        themed {
+            FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Add a song", { presses++ }, text = "Add")
+        }
+        onNodeWithText("Add", useUnmergedTree = true).assertExists()
+        // The word draws; the description is still the one label a screen reader gets.
+        onNodeWithContentDescription("Add a song").performClick()
+        assertEquals(1, presses)
+    }
+
+    @Test
     fun floatingButtonRisesWhenHovered() = runComposeUiTest {
         val source = MutableInteractionSource()
         themed {

@@ -59,7 +59,7 @@ internal fun CanvasToolRail(
     ) {
         CanvasToolGroups.forEachIndexed { index, group ->
             if (index > 0) {
-                HorizontalDivider(Modifier.padding(horizontal = AppTheme.spacing.spacing04, vertical = AppTheme.spacing.spacing04))
+                HorizontalDivider(Modifier.padding(AppTheme.spacing.spacing04))
             }
             group.forEach { tool ->
                 RailButton(

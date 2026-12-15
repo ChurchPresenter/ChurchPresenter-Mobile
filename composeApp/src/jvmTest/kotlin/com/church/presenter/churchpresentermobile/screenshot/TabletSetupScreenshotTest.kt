@@ -32,7 +32,6 @@ import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.healthyDesktop
 import com.church.presenter.churchpresentermobile.ui.restrictedDesktop
 import com.church.presenter.churchpresentermobile.ui.statusVm
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 
@@ -173,7 +172,6 @@ class TabletSetupScreenshotTest {
     fun shellCorners() = tablet("shell-tablet__corners") {
         // Where the hamburger and the gear live beside a rail: the rail's
         // top-left and the window's top-right, not each pane's header.
-        val colors = LocalAppColors.current
         Row(Modifier.fillMaxSize()) {
             NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = {})
             Box(Modifier.weight(1f).fillMaxSize()) {

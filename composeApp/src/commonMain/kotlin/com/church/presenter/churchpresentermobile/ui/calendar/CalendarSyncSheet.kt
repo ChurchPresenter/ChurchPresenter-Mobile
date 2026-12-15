@@ -99,56 +99,8 @@ internal fun CalendarSyncSheetContent(
 private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: Boolean, actions: SyncActions) {
     val colors = LocalAppColors.current
     when (flow) {
-        EnrollFlow.Idle, EnrollFlow.Denied, EnrollFlow.SyncOff, is EnrollFlow.Failed -> {
-            if (status is SyncStatus.Unauthorized || status is SyncStatus.CodeExpired) {
-                Text(
-                    stringResource(
-                        if (status is SyncStatus.CodeExpired) {
-                            Res.string.calendar_sync_status_code_expired
-                        } else {
-                            Res.string.calendar_sync_status_unauthorized
-                        },
-                    ),
-                    color = colors.danger,
-                    fontSize = 13.sp,
-                )
-                Spacer(Modifier.height(8.dp))
-            }
-            Text(stringResource(Res.string.calendar_sync_intro), color = colors.secondary, fontSize = 13.sp)
-            Spacer(Modifier.height(12.dp))
-            when (flow) {
-                EnrollFlow.Denied -> HintText(stringResource(Res.string.calendar_sync_denied))
-                EnrollFlow.SyncOff -> HintText(stringResource(Res.string.calendar_sync_desktop_off))
-                is EnrollFlow.Failed -> HintText(
-                    if (flow.message.isEmpty()) {
-                        stringResource(Res.string.calendar_sync_qr_invalid)
-                    } else {
-                        stringResource(Res.string.calendar_sync_failed, flow.message)
-                    },
-                )
-                else -> Unit
-            }
-            Spacer(Modifier.height(8.dp))
-            // The usual way in: an invite the church computer shows, scanned from anywhere.
-            QrScanButton(
-                onScanned = actions.onScanned,
-                modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN),
-            )
-            Spacer(Modifier.height(10.dp))
-            HintText(stringResource(Res.string.calendar_sync_or_ask))
-            if (!canReachDesktop) HintText(stringResource(Res.string.calendar_sync_enroll_needs_desktop))
-            Spacer(Modifier.height(6.dp))
-            StandardButton(
-                text = stringResource(
-                    if (flow == EnrollFlow.Idle) Res.string.calendar_sync_enroll else Res.string.calendar_try_again,
-                ),
-                onClick = actions.onEnroll,
-                modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_ENROLL),
-                hierarchy = ButtonHierarchy.Secondary,
-                intent = ButtonIntent.Neutral,
-                enabled = canReachDesktop,
-            )
-        }
+        EnrollFlow.Idle, EnrollFlow.Denied, EnrollFlow.SyncOff, is EnrollFlow.Failed ->
+            EnrollStart(status, flow, canReachDesktop, actions)
         is EnrollFlow.WaitingForApproval -> {
             TitleText(stringResource(Res.string.calendar_sync_waiting_title), size = 16)
             Spacer(Modifier.height(6.dp))
@@ -202,6 +154,60 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
             )
         }
     }
+}
+
+/** Before an enrolment, or after one that did not finish: why, and the two ways to (re)start it. */
+@Composable
+private fun EnrollStart(status: SyncStatus, flow: EnrollFlow, canReachDesktop: Boolean, actions: SyncActions) {
+    val colors = LocalAppColors.current
+    if (status is SyncStatus.Unauthorized || status is SyncStatus.CodeExpired) {
+        Text(
+            stringResource(
+                if (status is SyncStatus.CodeExpired) {
+                    Res.string.calendar_sync_status_code_expired
+                } else {
+                    Res.string.calendar_sync_status_unauthorized
+                },
+            ),
+            color = colors.danger,
+            fontSize = 13.sp,
+        )
+        Spacer(Modifier.height(8.dp))
+    }
+    Text(stringResource(Res.string.calendar_sync_intro), color = colors.secondary, fontSize = 13.sp)
+    Spacer(Modifier.height(12.dp))
+    when (flow) {
+        EnrollFlow.Denied -> HintText(stringResource(Res.string.calendar_sync_denied))
+        EnrollFlow.SyncOff -> HintText(stringResource(Res.string.calendar_sync_desktop_off))
+        is EnrollFlow.Failed -> HintText(
+            if (flow.message.isEmpty()) {
+                stringResource(Res.string.calendar_sync_qr_invalid)
+            } else {
+                stringResource(Res.string.calendar_sync_failed, flow.message)
+            },
+        )
+        else -> Unit
+    }
+    Spacer(Modifier.height(8.dp))
+    // The usual way in: an invite the church computer shows, scanned from anywhere.
+    QrScanButton(
+        onScanned = actions.onScanned,
+        modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN),
+    )
+    Spacer(Modifier.height(10.dp))
+    HintText(stringResource(Res.string.calendar_sync_or_ask))
+    if (!canReachDesktop) HintText(stringResource(Res.string.calendar_sync_enroll_needs_desktop))
+    Spacer(Modifier.height(6.dp))
+    StandardButton(
+        text = stringResource(
+            if (flow == EnrollFlow.Idle) Res.string.calendar_sync_enroll else Res.string.calendar_try_again,
+        ),
+        onClick = actions.onEnroll,
+        modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_ENROLL),
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
+        enabled = canReachDesktop,
+    )
 }
 
 @Composable

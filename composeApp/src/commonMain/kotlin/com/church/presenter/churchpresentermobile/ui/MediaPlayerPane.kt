@@ -1,9 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
@@ -200,7 +198,10 @@ internal fun MediaArtwork(
         if (isLive) {
             Tag(
                 text = stringResource(Res.string.media_on_screen),
-                modifier = Modifier.align(Alignment.TopStart).padding(AppTheme.spacing.spacing12).testTag(UiTags.MEDIA_ON_SCREEN),
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(AppTheme.spacing.spacing12)
+                    .testTag(UiTags.MEDIA_ON_SCREEN),
                 intent = TagIntent.Danger,
             )
         }
@@ -371,13 +372,11 @@ internal fun MediaTransportRow(
             onClick = onBack10,
         )
         // Big play/pause — the one control reached for without looking.
-        IconButton(
+        FloatingActionButton(
             icon = vectorResource(if (isPlaying) IconsRes.drawable.ic_pause else IconsRes.drawable.ic_play_arrow),
             contentDescription = stringResource(if (isPlaying) Res.string.media_cd_pause else Res.string.media_cd_play),
             onClick = onPlayPause,
             modifier = Modifier.testTag(UiTags.MEDIA_PLAY_PAUSE),
-            style = IconButtonStyle.Tile,
-            size = IconButtonSize.Medium,
             enabled = loaded,
         )
         CircleControl(

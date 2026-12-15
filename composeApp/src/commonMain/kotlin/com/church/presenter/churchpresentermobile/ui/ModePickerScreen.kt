@@ -103,9 +103,9 @@ fun ModePickerScreen(
                 ),
         )
         if (twoPane) {
-            TabletStart(selected = selected, tint = tint, onSelect = { selected = it }) { onModeChosen(selected) }
+            TabletStart(selected = selected, onSelect = { selected = it }) { onModeChosen(selected) }
         } else {
-            PhoneStart(selected = selected, tint = tint, onSelect = { selected = it }) { onModeChosen(selected) }
+            PhoneStart(selected = selected, onSelect = { selected = it }) { onModeChosen(selected) }
         }
     }
 }
@@ -149,7 +149,7 @@ internal fun AppMode.greatFor(): List<StringResource> = when (this) {
 }
 
 @Composable
-private fun PhoneStart(selected: AppMode, tint: Color, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
+private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
     val look = LocalAppColors.current
     Column(
         modifier = Modifier

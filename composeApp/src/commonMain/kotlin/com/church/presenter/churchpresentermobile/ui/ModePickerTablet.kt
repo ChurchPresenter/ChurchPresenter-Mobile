@@ -54,12 +54,11 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun TabletStart(selected: AppMode, tint: Color, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
+internal fun TabletStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
     FitToHeight(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) { overflows ->
         val scroll = rememberScrollState()
         TabletStartContent(
             selected = selected,
-            tint = tint,
             onSelect = onSelect,
             onContinue = onContinue,
             modifier = if (overflows) Modifier.verticalScrollbar(scroll).verticalScroll(scroll) else Modifier,
@@ -71,7 +70,6 @@ internal fun TabletStart(selected: AppMode, tint: Color, onSelect: (AppMode) -> 
 @Composable
 private fun TabletStartContent(
     selected: AppMode,
-    tint: Color,
     onSelect: (AppMode) -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
@@ -205,8 +203,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
                     Icon(
                         vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
-                        tint = tint,
-                        modifier = Modifier.padding(top = 2.dp).size(16.dp),
+                                    modifier = Modifier.padding(top = 2.dp).size(16.dp),
                     )
                     Text(
                         stringResource(line),

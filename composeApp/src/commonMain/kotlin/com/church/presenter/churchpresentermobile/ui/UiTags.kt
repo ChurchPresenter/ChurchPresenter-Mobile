@@ -433,12 +433,6 @@ internal object UiTags {
     const val ANNOUNCE_TARGET_HOUR = "announce:targetHour"
     const val ANNOUNCE_TARGET_MINUTE = "announce:targetMinute"
 
-    /** The two ends of a stepper, and the number between them. */
-    fun stepperDown(tag: String) = "$tag:down"
-
-    fun stepperUp(tag: String) = "$tag:up"
-
-    fun stepperValue(tag: String) = "$tag:value"
 
     /** One preset color, by the swatch group it belongs to and its hex. */
     fun announceSwatch(group: String, hex: String) = "announce:swatch:$group:$hex"
