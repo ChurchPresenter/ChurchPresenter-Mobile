@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -490,22 +492,12 @@ private fun RowAction(
 @Composable
 private fun OriginBadge(origin: ContentOrigin, modifier: Modifier = Modifier) {
     if (origin == ContentOrigin.LOCAL) return
-    val colors = LocalAppColors.current
-    val (label, tint) = when (origin) {
-        ContentOrigin.DESKTOP -> stringResource(Res.string.library_origin_desktop) to colors.muted
-        ContentOrigin.LOCAL_OVERRIDE -> stringResource(Res.string.library_origin_edited) to colors.amber
+    val (label, intent) = when (origin) {
+        ContentOrigin.DESKTOP -> stringResource(Res.string.library_origin_desktop) to TagIntent.Neutral
+        ContentOrigin.LOCAL_OVERRIDE -> stringResource(Res.string.library_origin_edited) to TagIntent.Warning
         ContentOrigin.LOCAL -> return
     }
-    Text(
-        text = label,
-        color = tint,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.Medium,
-        modifier = modifier
-            .clip(AppTheme.shapes.radius12)
-            .background(colors.surfaceStrong)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-    )
+    Tag(text = label, modifier = modifier, intent = intent, allCaps = false)
 }
 
 @Composable

@@ -1,10 +1,13 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
@@ -33,8 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -134,19 +134,21 @@ internal fun QuestionCard(
             Spacer(Modifier.weight(1f))
 
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconSquareButton(
+                IconButton(
                     vectorResource(IconsRes.drawable.ic_edit_outlined),
                     stringResource(Res.string.cd_edit),
-                    IconButtonStyle.Tile,
                     onClick = onStartEdit,
                     modifier = Modifier.testTag(UiTags.qaEdit(question.id)),
+                    style = IconButtonStyle.Tile,
+                    size = IconButtonSize.ExtraSmall,
                 )
-                IconSquareButton(
+                IconButton(
                     vectorResource(IconsRes.drawable.ic_delete_outlined),
                     stringResource(Res.string.cd_delete),
-                    IconButtonStyle.Tile,
                     onClick = onDelete,
                     modifier = Modifier.testTag(UiTags.qaDelete(question.id)),
+                    style = IconButtonStyle.Tile,
+                    size = IconButtonSize.ExtraSmall,
                 )
                 StatusActions(
                     question = question,
@@ -173,46 +175,58 @@ private fun StatusActions(
     onApproveAndDisplay: () -> Unit,
     onStop: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     when {
-        isLive -> ActionPill(
-            stringResource(Res.string.qa_action_stop), PillStyle.RED_TINT, onStop,
+        isLive -> StandardButton(
+            text = stringResource(Res.string.qa_action_stop),
+            onClick = onStop,
             modifier = Modifier.testTag(UiTags.qaStop(question.id)),
+            hierarchy = ButtonHierarchy.Secondary,
+            intent = ButtonIntent.Critical,
         )
         question.status == QuestionStatus.APPROVED -> {
-            IconSquareButton(
+            IconButton(
                 vectorResource(IconsRes.drawable.ic_close),
                 stringResource(Res.string.cd_deny),
-                IconButtonStyle.Critical,
                 onClick = onDeny,
                 modifier = Modifier.testTag(UiTags.qaDeny(question.id)),
+                style = IconButtonStyle.Critical,
+                size = IconButtonSize.ExtraSmall,
             )
-            ActionPill(
-                stringResource(Res.string.action_go_live), PillStyle.ACCENT_FILL, onDisplay,
+            StandardButton(
+                text = stringResource(Res.string.action_go_live),
+                onClick = onDisplay,
                 modifier = Modifier.testTag(UiTags.qaGoLive(question.id)),
+                hierarchy = ButtonHierarchy.Primary,
             )
         }
         question.status == QuestionStatus.PENDING -> {
-            IconSquareButton(
+            IconButton(
                 vectorResource(IconsRes.drawable.ic_close),
                 stringResource(Res.string.cd_deny),
-                IconButtonStyle.Critical,
                 onClick = onDeny,
                 modifier = Modifier.testTag(UiTags.qaDeny(question.id)),
+                style = IconButtonStyle.Critical,
+                size = IconButtonSize.ExtraSmall,
             )
-            ActionPill(
-                stringResource(Res.string.qa_action_approve), PillStyle.ACCENT_TINT, onApprove,
+            StandardButton(
+                text = stringResource(Res.string.qa_action_approve),
+                onClick = onApprove,
                 modifier = Modifier.testTag(UiTags.qaApprove(question.id)),
+                hierarchy = ButtonHierarchy.Secondary,
             )
         }
         else -> { // DONE / DENIED (finished tab)
-            ActionPill(
-                stringResource(Res.string.qa_action_approve), PillStyle.ACCENT_TINT, onApprove,
+            StandardButton(
+                text = stringResource(Res.string.qa_action_approve),
+                onClick = onApprove,
                 modifier = Modifier.testTag(UiTags.qaApprove(question.id)),
+                hierarchy = ButtonHierarchy.Secondary,
             )
-            ActionPill(
-                stringResource(Res.string.action_go_live), PillStyle.ACCENT_FILL, onApproveAndDisplay,
+            StandardButton(
+                text = stringResource(Res.string.action_go_live),
+                onClick = onApproveAndDisplay,
                 modifier = Modifier.testTag(UiTags.qaGoLive(question.id)),
+                hierarchy = ButtonHierarchy.Primary,
             )
         }
     }
@@ -220,34 +234,27 @@ private fun StatusActions(
 
 @Composable
 private fun StatusBadge(question: Question, isLive: Boolean) {
-    val colors = LocalAppColors.current
     val id = question.id
     when {
-        isLive -> Badge(
+        isLive -> Tag(
             text = stringResource(Res.string.qa_badge_live),
-            fg = colors.accent,
-            bg = colors.accentTint,
-            dot = true,
             modifier = Modifier.testTag(UiTags.qaBadge(id, QaBadge.LIVE)),
+            intent = TagIntent.Success,
         )
-        question.status == QuestionStatus.APPROVED -> Badge(
+        question.status == QuestionStatus.APPROVED -> Tag(
             text = stringResource(Res.string.qa_badge_approved),
-            fg = colors.muted,
-            bg = colors.surfaceStrong.copy(alpha = 0f),
-            border = true,
             modifier = Modifier.testTag(UiTags.qaBadge(id, QaBadge.APPROVED)),
+            intent = TagIntent.Neutral,
         )
-        question.status == QuestionStatus.DENIED -> Badge(
+        question.status == QuestionStatus.DENIED -> Tag(
             text = stringResource(Res.string.qa_badge_denied),
-            fg = colors.danger,
-            bg = colors.danger.copy(alpha = 0.12f),
             modifier = Modifier.testTag(UiTags.qaBadge(id, QaBadge.DENIED)),
+            intent = TagIntent.Danger,
         )
-        question.status == QuestionStatus.DONE -> Badge(
+        question.status == QuestionStatus.DONE -> Tag(
             text = stringResource(Res.string.qa_badge_answered),
-            fg = colors.muted,
-            bg = colors.inputBg,
             modifier = Modifier.testTag(UiTags.qaBadge(id, QaBadge.ANSWERED)),
+            intent = TagIntent.Neutral,
         )
         else -> {} // pending: no badge (muted text conveys it)
     }
@@ -261,67 +268,3 @@ internal object QaBadge {
     const val ANSWERED = "answered"
 }
 
-@Composable
-private fun Badge(
-    text: String,
-    fg: Color,
-    bg: Color,
-    dot: Boolean = false,
-    border: Boolean = false,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(bg)
-            .then(if (border) Modifier.border(1.dp, colors.border, RoundedCornerShape(20.dp)) else Modifier)
-            .padding(horizontal = 10.dp, vertical = 3.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
-    ) {
-        if (dot) {
-            Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(fg))
-        }
-        Text(text, color = fg, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
-    }
-}
-
-private enum class PillStyle { ACCENT_TINT, ACCENT_FILL, RED_TINT }
-
-@Composable
-private fun ActionPill(
-    label: String,
-    style: PillStyle,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalAppColors.current
-    val (bg, fg) = when (style) {
-        PillStyle.ACCENT_TINT -> colors.accentTint to colors.accent
-        PillStyle.ACCENT_FILL -> colors.accent to colors.onAccent
-        PillStyle.RED_TINT -> colors.danger.copy(alpha = 0.12f) to colors.danger
-    }
-    Box(
-        modifier = modifier
-            .height(30.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(bg)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(label, color = fg, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-    }
-}
-
-@Composable
-private fun IconSquareButton(
-    icon: ImageVector,
-    desc: String,
-    style: IconButtonStyle,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    IconButton(icon, desc, onClick, modifier, style = style, size = IconButtonSize.ExtraSmall)
-}

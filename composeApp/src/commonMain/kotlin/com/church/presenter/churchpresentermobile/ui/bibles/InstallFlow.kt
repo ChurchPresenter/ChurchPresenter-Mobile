@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.foundation.border
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -136,7 +137,7 @@ private fun InstallHeader(bible: CatalogBible) {
                     color = colors.muted,
                     fontSize = 12.sp,
                 )
-                FormatBadge(bible.source.format)
+                Tag(bible.source.format.label, allCaps = false)
             }
         }
     }

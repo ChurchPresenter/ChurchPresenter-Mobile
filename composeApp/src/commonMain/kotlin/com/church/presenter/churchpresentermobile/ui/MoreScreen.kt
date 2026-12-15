@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -88,7 +90,6 @@ import com.church.presenter.churchpresentermobile.strings.more_calendar_title
 import com.church.presenter.churchpresentermobile.strings.more_canvas_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_canvas_title
 import com.church.presenter.churchpresentermobile.strings.more_new_badge
-import androidx.compose.ui.unit.em
 import org.jetbrains.compose.resources.stringResource
 
 private data class MoreEntry(
@@ -351,17 +352,7 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 if (entry.badge != null) {
-                    Text(
-                        text = entry.badge.uppercase(),
-                        color = colors.accent,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.08.em,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(colors.accentTint)
-                            .padding(horizontal = 6.dp, vertical = 2.dp),
-                    )
+                    Tag(text = entry.badge, intent = TagIntent.Success)
                 }
             }
             // Two lines at most: the row is as tall as its tallest tile, so a

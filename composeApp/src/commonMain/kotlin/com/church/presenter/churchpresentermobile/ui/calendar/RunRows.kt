@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -158,7 +159,7 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 MutedText(rowSubtitle(row), modifier = Modifier.weight(1f, fill = false))
-                timingBadges(clocked.timing, serviceStart).forEach { TimingBadge(it) }
+                timingBadges(clocked.timing, serviceStart).forEach { Tag(it, allCaps = false) }
             }
         }
         InlineRowActions(actions)
@@ -167,7 +168,6 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
 
 @Composable
 private fun InlineRowActions(actions: RowActions) {
-    val colors = LocalAppColors.current
     if (actions.onMoveUp == null && actions.onMoveDown == null && actions.onRemove == null) return
     Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
         SmallIconButton(
@@ -207,20 +207,6 @@ private fun SmallIconButton(
         size = IconButtonSize.ExtraSmall,
         enabled = onClick != null,
     )
-}
-
-@Composable
-private fun TimingBadge(label: String) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(colors.surfaceStrong)
-            .border(1.dp, colors.borderSubtle, RoundedCornerShape(6.dp))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-    ) {
-        Text(label, color = colors.secondary, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
-    }
 }
 
 /** The second line under a title: the songbook, the passage's first words, who is ministering. */

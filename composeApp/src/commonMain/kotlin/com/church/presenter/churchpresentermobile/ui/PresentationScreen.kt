@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -529,17 +532,10 @@ private fun SlideRow(
                 }
                 // ── "▶ LIVE" chip on the selected slide ──────────────────
                 if (isSlideSelected) {
-                    Text(
+                    Tag(
                         text = stringResource(Res.string.presentation_slide_live),
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = colors.onAccent,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(6.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(colors.accent)
-                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                        modifier = Modifier.align(Alignment.TopEnd).padding(AppTheme.spacing.spacing04),
+                        intent = TagIntent.Success,
                     )
                 }
             }

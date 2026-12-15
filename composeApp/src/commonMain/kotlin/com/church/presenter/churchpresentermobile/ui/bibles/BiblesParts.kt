@@ -28,29 +28,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
-import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.Testament
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal val MonoFamily: FontFamily = FontFamily.Monospace
-
-/** "USFX", "Zefania XML", "Beblia XML" in their archive's hue. */
-@Composable
-internal fun FormatBadge(format: BibleXmlFormat, modifier: Modifier = Modifier) {
-    val hue = LocalAppColors.current.hueOf(format)
-    Text(
-        text = format.label,
-        color = hue.fg,
-        fontSize = 9.sp,
-        fontWeight = FontWeight.Bold,
-        maxLines = 1,
-        modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(hue.tint)
-            .border(1.dp, hue.edge, RoundedCornerShape(6.dp))
-            .padding(horizontal = 7.dp, vertical = 3.dp),
-    )
-}
 
 /** The small caps overline the design uses above every group: "ON THIS DEVICE", "1 · SOURCE FILE". */
 @Composable

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -210,7 +211,7 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
                 )
                 FactRows(
                     listOf(
-                        stringResource(Res.string.bibles_field_format) to { FormatBadge(detected.format) },
+                        stringResource(Res.string.bibles_field_format) to { Tag(detected.format.label, allCaps = false) },
                         stringResource(Res.string.bibles_field_language) to { FactValue(detected.languageName) },
                         stringResource(Res.string.bibles_field_books) to { FactValue(grouped(detected.books)) },
                         stringResource(Res.string.bibles_field_verses) to { FactValue(grouped(detected.verses)) },

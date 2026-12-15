@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +46,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_cd_back10
@@ -192,32 +194,13 @@ internal fun MediaArtwork(
                 modifier = Modifier.size(60.dp),
             )
         }
-        if (isLive) OnScreenPill(Modifier.align(Alignment.TopStart))
-    }
-}
-
-/** The red "on screen" badge — the one thing here that says the room can see it. */
-@Composable
-internal fun OnScreenPill(modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .padding(12.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.danger.copy(alpha = 0.9f))
-            .padding(horizontal = 11.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Box(Modifier.size(6.dp).clip(CircleShape).background(Color.White))
-        Text(
-            stringResource(Res.string.media_on_screen),
-            color = Color.White,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.04.em,
-            modifier = Modifier.testTag(UiTags.MEDIA_ON_SCREEN),
-        )
+        if (isLive) {
+            Tag(
+                text = stringResource(Res.string.media_on_screen),
+                modifier = Modifier.align(Alignment.TopStart).padding(AppTheme.spacing.spacing12).testTag(UiTags.MEDIA_ON_SCREEN),
+                intent = TagIntent.Danger,
+            )
+        }
     }
 }
 

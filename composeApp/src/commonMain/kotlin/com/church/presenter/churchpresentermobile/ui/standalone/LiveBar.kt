@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -346,16 +348,12 @@ private fun Thumbnail(slide: Slide, width: Dp, modifier: Modifier = Modifier) {
 /** LIVE, BLANK or OFF — what the room is seeing, in one word and a colour. */
 @Composable
 private fun StateLabel(isLive: Boolean, isBlank: Boolean) {
-    val colors = LocalAppColors.current
-    val (text, tint) = when {
-        !isLive -> stringResource(Res.string.live_state_off) to colors.muted
-        isBlank -> stringResource(Res.string.live_state_blank) to colors.text
-        else -> stringResource(Res.string.live_state_live) to colors.danger
+    val (text, intent) = when {
+        !isLive -> stringResource(Res.string.live_state_off) to TagIntent.Neutral
+        isBlank -> stringResource(Res.string.live_state_blank) to TagIntent.Neutral
+        else -> stringResource(Res.string.live_state_live) to TagIntent.Danger
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Box(Modifier.size(7.dp).clip(CircleShape).background(tint))
-        Text(text = text, color = tint, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp)
-    }
+    Tag(text = text, intent = intent)
 }
 
 /**

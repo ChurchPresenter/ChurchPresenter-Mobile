@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.selection.selectable
@@ -23,7 +25,6 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -309,7 +310,11 @@ private fun VerseCard(
             )
             if (cue != null) SectionCueChip(cue, Modifier.weight(1f, fill = false).testTag(UiTags.verseCue(index)))
             Spacer(modifier = Modifier.weight(1f))
-            if (isSelected) LivePill(modifier = Modifier.testTag(UiTags.verseLivePill(index)))
+            if (isSelected) Tag(
+                text = stringResource(Res.string.label_live),
+                modifier = Modifier.testTag(UiTags.verseLivePill(index)),
+                intent = TagIntent.Success,
+            )
         }
         Spacer(modifier = Modifier.height(8.dp))
         // Songs copied from the computer still carry their chord markup, so the
@@ -364,29 +369,3 @@ private fun ChordChart(text: String) {
     }
 }
 
-/** Accent-tint "• Live" pill shown on the projected verse card. */
-@Composable
-private fun LivePill(modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.accentTint)
-            .padding(horizontal = 10.dp, vertical = 3.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(colors.accent)
-        )
-        Text(
-            text = stringResource(Res.string.label_live),
-            color = colors.accent,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-    }
-}

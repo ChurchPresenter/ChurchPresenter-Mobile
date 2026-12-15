@@ -1,6 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -46,12 +48,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -266,7 +266,7 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                FormatBadge(bible.source.format)
+                Tag(bible.source.format.label, allCaps = false)
             }
         }
         RowAction(row)
@@ -278,20 +278,12 @@ private fun RowAction(row: CatalogRow) {
     val colors = LocalAppColors.current
     val tag = BiblesTags.rowAction(row.bible.key)
     when (val status = row.status) {
-        RowStatus.Installed -> Pill(tag, colors.chosenFill, null) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_check),
-                contentDescription = null,
-                tint = colors.accent,
-                modifier = Modifier.size(14.dp),
-            )
-            Text(
-                stringResource(Res.string.bibles_row_installed),
-                color = colors.accent,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
+        RowStatus.Installed -> Tag(
+            text = stringResource(Res.string.bibles_row_installed),
+            modifier = Modifier.testTag(tag),
+            intent = TagIntent.Success,
+            icon = vectorResource(IconsRes.drawable.ic_check),
+        )
         is RowStatus.Installing -> Column(Modifier.testTag(tag).width(72.dp)) {
             Text(
                 "${(status.fraction * PERCENT).toInt()}%",
@@ -302,56 +294,27 @@ private fun RowAction(row: CatalogRow) {
             )
             ProgressTrack(status.fraction, height = 5.dp)
         }
-        RowStatus.Queued -> Pill(tag, colors.chosenFill, null) {
-            Text(
-                stringResource(Res.string.bibles_row_queued),
-                color = colors.accent,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-        RowStatus.Failed -> Pill(tag, colors.danger.copy(alpha = 0.12f), colors.danger.copy(alpha = 0.3f)) {
-            Text(
-                stringResource(Res.string.bibles_row_retry),
-                color = colors.danger,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
-        RowStatus.Available -> Pill(tag, colors.quietFill, colors.cardEdge) {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_download),
-                contentDescription = null,
-                tint = colors.accent,
-                modifier = Modifier.size(16.dp),
-            )
-            Text(
-                // eBible's catalogue publishes no sizes, so those rows say what the button does.
-                if (row.bible.sizeBytes > 0) sizeLabel(row.bible.sizeBytes) else stringResource(
-                    Res.string.bibles_row_get,
-                ),
-                color = colors.text,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-            )
-        }
+        RowStatus.Queued -> Tag(
+            text = stringResource(Res.string.bibles_row_queued),
+            modifier = Modifier.testTag(tag),
+        )
+        RowStatus.Failed -> Tag(
+            text = stringResource(Res.string.bibles_row_retry),
+            modifier = Modifier.testTag(tag),
+            intent = TagIntent.Danger,
+        )
+        RowStatus.Available -> Tag(
+            // eBible's catalogue publishes no sizes, so those rows say what the button does.
+            text = if (row.bible.sizeBytes > 0) {
+                sizeLabel(row.bible.sizeBytes)
+            } else {
+                stringResource(Res.string.bibles_row_get)
+            },
+            modifier = Modifier.testTag(tag),
+            icon = vectorResource(IconsRes.drawable.ic_download),
+            allCaps = false,
+        )
     }
-}
-
-@Composable
-private fun Pill(tag: String, fill: Color, edge: Color?, content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(10.dp)
-    Row(
-        Modifier
-            .testTag(tag)
-            .height(32.dp)
-            .clip(shape)
-            .background(fill)
-            .then(if (edge != null) Modifier.border(1.dp, edge, shape) else Modifier)
-            .padding(horizontal = 11.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) { content() }
 }
 
 private const val MS_PER_DAY = 24L * 60 * 60 * 1000

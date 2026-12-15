@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.getValue
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
@@ -97,7 +98,6 @@ internal fun BiblesTablet(
     onClose: () -> Unit,
     onOpenedBible: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     val ui = catalogUi(getVm)
     Row(Modifier.fillMaxSize().statusBarsPadding()) {
         TabletNav(page, onPage, ui, getVm, choiceVm, onClose)
@@ -382,7 +382,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
                     Text(bible.languageLabel, color = colors.muted, fontSize = 12.sp)
-                    FormatBadge(bible.source.format)
+                    Tag(bible.source.format.label, allCaps = false)
                 }
             }
         }
@@ -390,7 +390,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
             listOf(
                 stringResource(Res.string.bibles_field_language) to { FactValue(bible.languageLabel) },
                 stringResource(Res.string.bibles_field_source) to { FactValue(bible.source.label) },
-                stringResource(Res.string.bibles_field_format) to { FormatBadge(bible.source.format) },
+                stringResource(Res.string.bibles_field_format) to { Tag(bible.source.format.label, allCaps = false) },
                 stringResource(Res.string.bible_catalog_license_field_copyright) to {
                     FactValue(bible.copyright.ifBlank { stringResource(Res.string.bible_catalog_license_unknown) })
                 },
