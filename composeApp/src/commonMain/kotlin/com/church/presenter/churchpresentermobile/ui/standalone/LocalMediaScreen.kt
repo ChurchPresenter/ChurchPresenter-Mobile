@@ -314,6 +314,7 @@ private fun BoxScope.PlayOverlay(onPlay: () -> Unit) {
         contentDescription = stringResource(Res.string.media_cd_play),
         onClick = onPlay,
         modifier = Modifier.align(Alignment.Center).testTag(VideoTags.PLAY_OVERLAY),
+        circular = true,
     )
 }
 

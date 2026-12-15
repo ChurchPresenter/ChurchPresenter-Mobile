@@ -62,6 +62,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  * @param loading the request this button sent is still waiting: it stops taking presses at
  *   once, keeps its colors, and shows the spinner in place of the icon (States board timing).
  * @param loadingDescription what the spinner means, for a screen reader.
+ * @param circular a circle instead of the rounded square: the player's play and pause, where
+ *   the button sits among round transport controls. With [text] the ends are fully rounded.
  * @param text the word beside the icon, such as "Add"; null keeps the square. A screen reader
  *   still reads [contentDescription].
  */
@@ -78,8 +80,11 @@ fun FloatingActionButton(
     loading: Boolean = false,
     loadingDescription: String? = null,
     text: String? = null,
+    circular: Boolean = false,
 ) {
     val elevation = AppTheme.elevation
+    // Half the height rounds the ends fully: a circle when square.
+    val radius = if (circular) MobileFabDefaults.Size / 2 else MobileFabDefaults.Radius
     val rest = AppTheme.colors.floatingRest(intent)
     val active = enabled && !loading
     // Loading keeps the button's own colors; only disabled greys it out.
@@ -112,7 +117,7 @@ fun FloatingActionButton(
             FloatingActionButton(
                 onClick = { if (active) onClick() },
                 modifier = Modifier
-                    .then(rememberFocusRing(interactionSource, active, MobileFabDefaults.Radius))
+                    .then(rememberFocusRing(interactionSource, active, radius))
                     .then(
                         if (text == null) {
                             Modifier.size(MobileFabDefaults.Size)
@@ -122,10 +127,10 @@ fun FloatingActionButton(
                     )
                     .clearAndSetSemantics {}
                     .then(
-                        look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(MobileFabDefaults.Radius)) }
+                        look.edge?.let { Modifier.border(1.dp, it, RoundedCornerShape(radius)) }
                             ?: Modifier,
                     ),
-                shape = RoundedCornerShape(MobileFabDefaults.Radius),
+                shape = RoundedCornerShape(radius),
                 containerColor = look.container,
                 contentColor = look.content,
                 elevation = shadow,

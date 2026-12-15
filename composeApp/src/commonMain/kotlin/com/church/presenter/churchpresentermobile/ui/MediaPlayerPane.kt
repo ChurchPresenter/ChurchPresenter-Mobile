@@ -1,10 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.model.TagIntent
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,17 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.composables.selection.Slider
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_forward10
-import com.church.presenter.churchpresentermobile.icons.ic_pause
-import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
-import com.church.presenter.churchpresentermobile.icons.ic_play_circle
-import com.church.presenter.churchpresentermobile.icons.ic_replay10
-import com.church.presenter.churchpresentermobile.icons.ic_stop
-import com.church.presenter.churchpresentermobile.icons.ic_volume_off
-import com.church.presenter.churchpresentermobile.icons.ic_volume_up
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,6 +33,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_forward10
+import com.church.presenter.churchpresentermobile.icons.ic_pause
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle
+import com.church.presenter.churchpresentermobile.icons.ic_replay10
+import com.church.presenter.churchpresentermobile.icons.ic_stop
+import com.church.presenter.churchpresentermobile.icons.ic_volume_off
+import com.church.presenter.churchpresentermobile.icons.ic_volume_up
+import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_cd_back10
 import com.church.presenter.churchpresentermobile.strings.media_cd_forward10
@@ -63,14 +62,15 @@ import com.church.presenter.churchpresentermobile.strings.media_playing
 import com.church.presenter.churchpresentermobile.strings.media_playing_on_desktop
 import com.church.presenter.churchpresentermobile.strings.media_subtitle_empty
 import com.church.presenter.churchpresentermobile.strings.media_subtitle_url
-import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
 import com.church.presenter.churchpresentermobile.viewmodel.mediaKindFrom
 import com.church.presenter.churchpresentermobile.viewmodel.mediaTitleFrom
-import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** The artwork box's shape. Metadata only — the video itself never comes here. */
 private const val ARTWORK_ASPECT = 16f / 9f
@@ -378,6 +378,7 @@ internal fun MediaTransportRow(
             onClick = onPlayPause,
             modifier = Modifier.testTag(UiTags.MEDIA_PLAY_PAUSE),
             enabled = loaded,
+            circular = true,
         )
         CircleControl(
             vectorResource(IconsRes.drawable.ic_forward10),
