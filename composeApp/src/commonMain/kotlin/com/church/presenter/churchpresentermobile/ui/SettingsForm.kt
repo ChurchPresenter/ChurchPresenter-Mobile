@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
 import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import androidx.compose.runtime.setValue
@@ -304,7 +305,8 @@ private fun DiagnosticsSection(
     }
     Column {
         GroupLabel(stringResource(Res.string.settings_privacy_section))
-        LookCard {
+        // The row brings its own side padding; the card's would indent it past the cards around it.
+        LookCard(padding = PaddingValues(vertical = AppTheme.spacing.spacing04)) {
             ToggleRow(
                 label = stringResource(Res.string.settings_telemetry_label),
                 checked = telemetryEnabled,
