@@ -1,11 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -233,7 +233,6 @@ private fun SongsOverline(
     val colors = LocalAppColors.current
     var expanded by remember { mutableStateOf(false) }
     val allBooksLabel = stringResource(Res.string.book_filter_all_books)
-    val label = (selectedBook ?: allBooksLabel).uppercase()
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -241,22 +240,14 @@ private fun SongsOverline(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Box {
-            Row(
-                modifier = Modifier
-                    .testTag(UiTags.SONGS_BOOK_FILTER)
-                    .clickable(enabled = availableBooks.isNotEmpty()) { expanded = true },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = label,
-                    color = if (selectedBook != null) colors.accent else colors.muted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.05.em,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            FilterChip(
+                label = selectedBook ?: allBooksLabel,
+                selected = selectedBook != null,
+                onSelectedChange = { expanded = true },
+                modifier = Modifier.testTag(UiTags.SONGS_BOOK_FILTER),
+                enabled = availableBooks.isNotEmpty(),
+                dropdown = true,
+            )
             Menu(expanded = expanded, onDismiss = { expanded = false }) {
                 MenuItem(
                     text = allBooksLabel,
