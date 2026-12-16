@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -110,7 +111,7 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
     val colors = LocalAppColors.current
     val filters by vm.filters.collectAsState()
     Column(
-        modifier = modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
@@ -370,12 +371,18 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
         }
         if (wide) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                modifier = Modifier.padding(
+                    horizontal = AppTheme.spacing.spacing16,
+                    vertical = AppTheme.spacing.spacing12,
+                ),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) { buttons(Modifier.weight(1f)) }
         } else {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                modifier = Modifier.padding(
+                    horizontal = AppTheme.spacing.spacing16,
+                    vertical = AppTheme.spacing.spacing12,
+                ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) { buttons(Modifier.fillMaxWidth()) }
         }
