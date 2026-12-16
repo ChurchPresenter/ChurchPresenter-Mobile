@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import androidx.compose.foundation.text.KeyboardOptions
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
@@ -79,39 +81,34 @@ fun DesktopAddressFields(
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
-            SettingsField(
-                label = stringResource(Res.string.settings_host_label),
+            TextField(
                 value = host,
                 onValueChange = { viewModel.setHost(it) },
-                placeholder = stringResource(Res.string.settings_host_placeholder),
-                mono = true,
-                keyboardType = KeyboardType.Uri,
-                imeAction = ImeAction.Next,
-                error = if (hostError) stringResource(Res.string.settings_invalid_host) else null,
                 modifier = Modifier.weight(1f).testTag(UiTags.ADDRESS_HOST),
+                label = stringResource(Res.string.settings_host_label),
+                placeholder = stringResource(Res.string.settings_host_placeholder),
+                error = if (hostError) stringResource(Res.string.settings_invalid_host) else null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
             )
-            SettingsField(
-                label = stringResource(Res.string.settings_port_label),
+            TextField(
                 value = port,
                 onValueChange = { viewModel.setPort(it) },
-                placeholder = stringResource(Res.string.settings_port_placeholder),
-                mono = true,
-                keyboardType = KeyboardType.Number,
-                imeAction = ImeAction.Done,
-                error = if (portError) stringResource(Res.string.settings_invalid_port) else null,
                 modifier = Modifier.width(112.dp).testTag(UiTags.ADDRESS_PORT),
+                label = stringResource(Res.string.settings_port_label),
+                placeholder = stringResource(Res.string.settings_port_placeholder),
+                error = if (portError) stringResource(Res.string.settings_invalid_port) else null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
             )
         }
 
         if (keyRequired) {
-            SettingsField(
-                label = stringResource(Res.string.settings_api_key_label),
+            TextField(
                 value = apiKey,
                 onValueChange = { viewModel.setApiKey(it) },
-                placeholder = stringResource(Res.string.settings_api_key_placeholder),
-                keyboardType = KeyboardType.Password,
-                imeAction = ImeAction.Done,
                 modifier = Modifier.testTag(UiTags.ADDRESS_API_KEY),
+                label = stringResource(Res.string.settings_api_key_label),
+                placeholder = stringResource(Res.string.settings_api_key_placeholder),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
             )
         } else {
             StandardButton(

@@ -7,12 +7,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
@@ -24,16 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_close
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -61,45 +53,6 @@ internal fun SheetTitle(title: String, onClose: () -> Unit, modifier: Modifier =
             style = IconButtonStyle.Tile,
             size = IconButtonSize.ExtraSmall,
         )
-    }
-}
-
-/** A compact one-line field with its label above it — the planner's forms are dense. */
-@Composable
-internal fun CompactField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    placeholder: String = "",
-    keyboardType: KeyboardType = KeyboardType.Text,
-    highlighted: Boolean = false,
-) {
-    val colors = LocalAppColors.current
-    Column(modifier = modifier) {
-        CalendarOverline(label)
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp)
-                .height(42.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(colors.inputBg)
-                .border(1.dp, if (highlighted) colors.accent else colors.border, RoundedCornerShape(11.dp))
-                .padding(horizontal = 12.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            if (value.isEmpty()) Text(placeholder, color = colors.muted, fontSize = 14.sp, maxLines = 1)
-            BasicTextField(
-                value = value.layoutSafe(),
-                onValueChange = { onValueChange(it.layoutSafe()) },
-                singleLine = true,
-                textStyle = TextStyle(color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium),
-                cursorBrush = SolidColor(colors.accent),
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
     }
 }
 

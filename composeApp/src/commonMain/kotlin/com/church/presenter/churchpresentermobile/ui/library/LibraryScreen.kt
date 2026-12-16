@@ -1,9 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
-import com.church.presenter.churchpresentermobile.composables.model.TagIntent
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,59 +11,69 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
-import com.church.presenter.churchpresentermobile.icons.ic_campaign
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
-import com.church.presenter.churchpresentermobile.icons.ic_delete_sweep
-import com.church.presenter.churchpresentermobile.icons.ic_ios_share
-import com.church.presenter.churchpresentermobile.icons.ic_menu_book
-import com.church.presenter.churchpresentermobile.icons.ic_music_note
-import com.church.presenter.churchpresentermobile.strings.library_sync_chip
-import org.jetbrains.compose.resources.vectorResource
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.SyncRequestHandler
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuDivider
+import com.church.presenter.churchpresentermobile.composables.menu.MenuHeader
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_campaign
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
+import com.church.presenter.churchpresentermobile.icons.ic_delete_sweep
+import com.church.presenter.churchpresentermobile.icons.ic_ios_share
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book
+import com.church.presenter.churchpresentermobile.icons.ic_music_note
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.ContentOrigin
+import com.church.presenter.churchpresentermobile.model.LibrarySyncState
+import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.model.LocalSong
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.editor_cancel
+import com.church.presenter.churchpresentermobile.strings.editor_song_edit_label
+import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
+import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
 import com.church.presenter.churchpresentermobile.strings.library_add
-import com.church.presenter.churchpresentermobile.strings.library_pane_empty_body
-import com.church.presenter.churchpresentermobile.strings.library_pane_empty_title
-import com.church.presenter.churchpresentermobile.strings.tab_library
 import com.church.presenter.churchpresentermobile.strings.library_bible_menu_title
 import com.church.presenter.churchpresentermobile.strings.library_bible_none
 import com.church.presenter.churchpresentermobile.strings.library_clear_chip
@@ -71,6 +81,7 @@ import com.church.presenter.churchpresentermobile.strings.library_delete
 import com.church.presenter.churchpresentermobile.strings.library_delete_confirm_body
 import com.church.presenter.churchpresentermobile.strings.library_delete_confirm_title
 import com.church.presenter.churchpresentermobile.strings.library_empty_body
+import com.church.presenter.churchpresentermobile.strings.library_empty_body_standalone
 import com.church.presenter.churchpresentermobile.strings.library_empty_title
 import com.church.presenter.churchpresentermobile.strings.library_filter_all
 import com.church.presenter.churchpresentermobile.strings.library_filter_notices
@@ -80,47 +91,35 @@ import com.church.presenter.churchpresentermobile.strings.library_new_song
 import com.church.presenter.churchpresentermobile.strings.library_no_results
 import com.church.presenter.churchpresentermobile.strings.library_origin_desktop
 import com.church.presenter.churchpresentermobile.strings.library_origin_edited
+import com.church.presenter.churchpresentermobile.strings.library_pane_empty_body
+import com.church.presenter.churchpresentermobile.strings.library_pane_empty_title
 import com.church.presenter.churchpresentermobile.strings.library_search_placeholder
 import com.church.presenter.churchpresentermobile.strings.library_section_notices
 import com.church.presenter.churchpresentermobile.strings.library_section_songs
-import com.church.presenter.churchpresentermobile.strings.editor_cancel
-import com.church.presenter.churchpresentermobile.strings.editor_song_edit_label
+import com.church.presenter.churchpresentermobile.strings.library_sync_chip
+import com.church.presenter.churchpresentermobile.strings.share_title
 import com.church.presenter.churchpresentermobile.strings.sync_action
 import com.church.presenter.churchpresentermobile.strings.sync_days_ago
-import com.church.presenter.churchpresentermobile.strings.sync_section_bible
 import com.church.presenter.churchpresentermobile.strings.sync_hours_ago
 import com.church.presenter.churchpresentermobile.strings.sync_just_now
 import com.church.presenter.churchpresentermobile.strings.sync_minutes_ago
 import com.church.presenter.churchpresentermobile.strings.sync_never
-import com.church.presenter.churchpresentermobile.strings.share_title
-import com.church.presenter.churchpresentermobile.SyncRequestHandler
-import com.church.presenter.churchpresentermobile.library.LibraryRepository
-import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
-import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.LibrarySyncState
-import com.church.presenter.churchpresentermobile.network.WsSender
-import kotlinx.serialization.json.Json
-import kotlin.time.Clock
-import com.church.presenter.churchpresentermobile.model.ContentOrigin
-import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
-import com.church.presenter.churchpresentermobile.model.LocalSong
-import com.church.presenter.churchpresentermobile.ui.OverlineRow
-import com.church.presenter.churchpresentermobile.ui.SearchField
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.ui.EmptyState
-import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
-import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
-import com.church.presenter.churchpresentermobile.strings.library_empty_body_standalone
+import com.church.presenter.churchpresentermobile.strings.sync_section_bible
+import com.church.presenter.churchpresentermobile.strings.tab_library
 import com.church.presenter.churchpresentermobile.ui.EmptyState
 import com.church.presenter.churchpresentermobile.ui.LibraryListPaneWidth
+import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
+import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryFilter
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryViewModel
+import kotlin.time.Clock
+import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Browses the content that lives on this device.
@@ -219,9 +218,10 @@ fun LibraryScreen(
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             SearchField(
-                value = query,
-                onValueChange = viewModel::setQuery,
+                query = query,
+                onQueryChange = viewModel::setQuery,
                 placeholder = stringResource(Res.string.library_search_placeholder),
+                clearContentDescription = stringResource(Res.string.action_clear),
                 modifier = Modifier.testTag(LibraryTags.SEARCH),
             )
 
@@ -587,7 +587,6 @@ private fun BibleChip(
     onCopyBible: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalAppColors.current
     val viewModel: BibleChoiceViewModel = viewModel(key = "library_bible_choice") {
         BibleChoiceViewModel(bibles)
     }
@@ -603,72 +602,31 @@ private fun BibleChip(
             onClick = { expanded = true },
             modifier = modifier,
             icon = vectorResource(IconsRes.drawable.ic_menu_book),
+            dropdown = true,
         )
 
-        val menuScroll = rememberScrollState()
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.verticalScrollbar(menuScroll),
-            scrollState = menuScroll,
-            containerColor = colors.sheetBackground,
-        ) {
-            Text(
-                text = stringResource(Res.string.library_bible_menu_title),
-                color = colors.muted,
-                fontSize = 11.sp,
-                modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing12, vertical = 6.dp),
-            )
+        Menu(expanded = expanded, onDismiss = { expanded = false }) {
+            MenuHeader(stringResource(Res.string.library_bible_menu_title))
             installed.forEach { bible ->
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = bible.title,
-                            color = colors.text,
-                            fontSize = 13.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    leadingIcon = {
-                        // A tick on the live one rather than a radio: this is a
-                        // menu, and the row itself is the press.
-                        Icon(
-                            imageVector = vectorResource(IconsRes.drawable.ic_check),
-                            contentDescription = null,
-                            tint = if (bible.id == active?.id) colors.accent else Color.Transparent,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    },
+                MenuItem(
+                    text = bible.title,
                     onClick = {
                         viewModel.setActive(bible.id)
                         expanded = false
                     },
                     modifier = Modifier.testTag(LibraryTags.bibleMenuItem(bible.id)),
+                    selected = bible.id == active?.id,
                 )
             }
-            HorizontalDivider()
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = stringResource(Res.string.sync_section_bible),
-                        color = colors.accent,
-                        fontSize = 13.sp,
-                    )
-                },
-                leadingIcon = {
-                    Icon(
-                        imageVector = vectorResource(IconsRes.drawable.ic_cloud_download),
-                        contentDescription = null,
-                        tint = colors.accent,
-                        modifier = Modifier.size(16.dp),
-                    )
-                },
+            MenuDivider()
+            MenuItem(
+                text = stringResource(Res.string.sync_section_bible),
                 onClick = {
                     expanded = false
                     onCopyBible()
                 },
                 modifier = Modifier.testTag(LibraryTags.BIBLE_MENU_COPY),
+                icon = vectorResource(IconsRes.drawable.ic_cloud_download),
             )
         }
     }

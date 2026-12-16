@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.composables.field
 
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -56,6 +59,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
  * @param enabled whether the field takes input at all.
  * @param multiline lets the value wrap onto more lines.
  * @param keyboardOptions the keyboard to show: numbers for a number field.
+ * @param keyboardActions what the keyboard's action key does: Go in an address bar, Done in a number field.
  * @param visualTransformation how the value is drawn: dots for a password.
  * @param interactionSource drives the hover and focus looks..
  */
@@ -75,6 +79,7 @@ fun TextField(
     enabled: Boolean = true,
     multiline: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
@@ -83,6 +88,7 @@ fun TextField(
         leading = leadingIcon?.let { icon -> { FieldLeadingIcon(icon) } },
         trailing, helper, error, warning, readOnly, enabled, multiline,
         keyboardOptions, visualTransformation, interactionSource,
+        keyboardActions = keyboardActions,
     )
 }
 
@@ -107,7 +113,10 @@ internal fun FieldLayout(
     visualTransformation: VisualTransformation,
     interactionSource: MutableInteractionSource,
     valueFont: FontFamily? = null,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
+    // Pasted or synced text can carry paragraph separators Android's text layout crashes on.
+    val safeValue = value.layoutSafe()
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val problem = when {
@@ -121,17 +130,20 @@ internal fun FieldLayout(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(MobileFieldDefaults.LabelGap)) {
         label?.let { Text(it, color = colors.label, style = typography.labelMedium) }
         BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
+            value = safeValue,
+            onValueChange = { onValueChange(it.layoutSafe()) },
             modifier = Modifier
                 .fillMaxWidth()
-                .hoverable(interactionSource, enabled),
+                .hoverable(interactionSource, enabled)
+                // Read aloud with the field, as Material's own fields do: a red border alone says nothing.
+                .semantics { if (error != null) error(error) },
             enabled = enabled,
             readOnly = readOnly,
             textStyle = typography.bodyLarge.copy(color = colors.value).let { style ->
                 valueFont?.let { style.copy(fontFamily = it) } ?: style
             },
             keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
             singleLine = !multiline,
             maxLines = if (multiline) MobileFieldDefaults.MULTILINE_MAX_LINES else 1,
             visualTransformation = visualTransformation,
@@ -139,7 +151,7 @@ internal fun FieldLayout(
             cursorBrush = SolidColor(AppTheme.colors.accent),
             decorationBox = { inner ->
                 FieldDecoration(
-                    value = value,
+                    value = safeValue,
                     colors = colors,
                     multiline = multiline,
                     enabled = enabled,

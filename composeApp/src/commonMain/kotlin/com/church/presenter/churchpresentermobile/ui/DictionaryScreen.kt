@@ -1,10 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
-import com.church.presenter.churchpresentermobile.composables.model.ChipColor
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -23,22 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
-import com.church.presenter.churchpresentermobile.icons.ic_close
-import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -65,6 +48,26 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ChipColor
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.model.BibleBook
+import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
+import com.church.presenter.churchpresentermobile.model.StrongsEntry
+import com.church.presenter.churchpresentermobile.network.DictionaryFilter
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_go_live
 import com.church.presenter.churchpresentermobile.strings.dictionary_appears_in
@@ -84,13 +87,11 @@ import com.church.presenter.churchpresentermobile.strings.dictionary_ref_verse
 import com.church.presenter.churchpresentermobile.strings.dictionary_search_placeholder
 import com.church.presenter.churchpresentermobile.strings.dictionary_uses
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
-import org.jetbrains.compose.resources.stringResource
-import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
-import com.church.presenter.churchpresentermobile.model.StrongsEntry
-import com.church.presenter.churchpresentermobile.network.DictionaryFilter
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.DictionaryViewModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private val strongsRefRegex = Regex("[HG]\\d{1,5}")
 
@@ -156,11 +157,12 @@ fun DictionaryScreen(
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(Modifier.fillMaxSize()) {
             SearchField(
-                value = query,
-                onValueChange = { viewModel.setSearchQuery(it) },
+                query = query,
+                onQueryChange = { viewModel.setSearchQuery(it) },
                 placeholder = stringResource(Res.string.dictionary_search_placeholder),
+                clearContentDescription = stringResource(Res.string.action_clear),
                 modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
                     .testTag(UiTags.DICT_SEARCH),
             )
             SegmentedButton(
@@ -334,7 +336,7 @@ private fun ReferenceFilterRow(
 }
 
 /**
- * A single pill-style dropdown used by [ReferenceFilterRow]. [onSelect] receives
+ * A filter chip that opens its options, used by [ReferenceFilterRow]. [onSelect] receives
  * the chosen index; [tag] names the pill, and each menu entry under it, for a
  * UI test — the placeholders are `stringResource`s and render empty in the
  * wasmJs test runtime.
@@ -347,54 +349,22 @@ private fun RefDropdown(
     onSelect: (Int) -> Unit,
     tag: String,
 ) {
-    val colors = LocalAppColors.current
     var expanded by remember { mutableStateOf(false) }
-    val active = selectedLabel != null
-    val shape = RoundedCornerShape(10.dp)
     Box {
-        Row(
-            modifier = Modifier
-                .clip(shape)
-                .background(if (active) colors.accentTint else colors.surface)
-                .border(1.dp, if (active) colors.accent else colors.borderSubtle, shape)
-                .testTag(tag)
-                .clickable { expanded = true }
-                .padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Text(
-                text = selectedLabel ?: placeholder,
-                color = if (active) colors.accent else colors.muted,
-                fontSize = 13.sp,
-                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
-                contentDescription = null,
-                tint = if (active) colors.accent else colors.muted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
-        val menuScroll = rememberScrollState()
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.verticalScrollbar(menuScroll),
-            scrollState = menuScroll,
-        ) {
+        FilterChip(
+            label = selectedLabel ?: placeholder,
+            selected = selectedLabel != null,
+            onSelectedChange = { expanded = true },
+            modifier = Modifier.testTag(tag),
+            dropdown = true,
+        )
+        Menu(expanded = expanded, onDismiss = { expanded = false }) {
             options.forEachIndexed { idx, opt ->
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            opt,
-                            fontWeight = if (opt == selectedLabel) FontWeight.Bold else FontWeight.Normal,
-                        )
-                    },
+                MenuItem(
+                    text = opt,
                     onClick = { onSelect(idx); expanded = false },
                     modifier = Modifier.testTag(UiTags.refOption(tag, idx)),
+                    selected = opt == selectedLabel,
                 )
             }
         }

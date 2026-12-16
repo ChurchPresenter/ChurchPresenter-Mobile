@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
-import com.church.presenter.churchpresentermobile.ui.standalone.ColorField
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorSwatch
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlin.test.Test
@@ -70,15 +69,7 @@ class SmallPartsScreenshotTest {
         }
     }
 
-    @Test
-    fun colorFieldWithValue() = screenshot("color-field__with-value") {
-        Padded { ColorField(label = "Background", value = "#101014", onValueChange = {}) }
-    }
 
-    @Test
-    fun colorFieldEmpty() = screenshot("color-field__empty") {
-        Padded { ColorField(label = "Background", value = "", onValueChange = {}) }
-    }
 
     @Test
     fun colorSwatch() = screenshot("color-swatch__filled", width = null) {

@@ -1,19 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
-import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
-import androidx.compose.foundation.rememberScrollState
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.layout.Box
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_more_horiz_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +11,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_more_horiz_outlined
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_cancel
 import com.church.presenter.churchpresentermobile.strings.canvas_clear
@@ -38,8 +34,8 @@ import com.church.presenter.churchpresentermobile.strings.canvas_rename_title
 import com.church.presenter.churchpresentermobile.strings.canvas_save
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The bar's "more" button and the menu it opens: rename the canvas; duplicate,
@@ -49,7 +45,6 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun CanvasMoreMenu(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) {
-    val colors = canvasColors
     var open by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
     var clearing by remember { mutableStateOf(false) }
@@ -61,50 +56,54 @@ internal fun CanvasMoreMenu(state: CanvasUiState, onIntent: (CanvasIntent) -> Un
             active = open,
             onClick = { open = true },
         )
-        val menuScroll = rememberScrollState()
-        DropdownMenu(
-            expanded = open,
-            onDismissRequest = { open = false },
-            containerColor = colors.panel,
-            modifier = Modifier.verticalScrollbar(menuScroll),
-            scrollState = menuScroll,
-        ) {
-            MenuItem(Res.string.canvas_rename, CanvasTags.MENU_RENAME) {
-                open = false
-                renaming = true
-            }
-            MenuItem(Res.string.canvas_duplicate_page, CanvasTags.MENU_DUPLICATE_PAGE) {
-                open = false
-                onIntent(CanvasIntent.DuplicatePage)
-            }
+        Menu(expanded = open, onDismiss = { open = false }) {
             MenuItem(
-                Res.string.canvas_delete_page,
-                CanvasTags.MENU_DELETE_PAGE,
+                text = stringResource(Res.string.canvas_rename),
+                onClick = {
+                    open = false
+                    renaming = true
+                },
+                modifier = Modifier.testTag(CanvasTags.MENU_RENAME),
+            )
+            MenuItem(
+                text = stringResource(Res.string.canvas_duplicate_page),
+                onClick = {
+                    open = false
+                    onIntent(CanvasIntent.DuplicatePage)
+                },
+                modifier = Modifier.testTag(CanvasTags.MENU_DUPLICATE_PAGE),
+            )
+            MenuItem(
+                text = stringResource(Res.string.canvas_delete_page),
+                onClick = {
+                    open = false
+                    onIntent(CanvasIntent.DeletePage)
+                },
+                modifier = Modifier.testTag(CanvasTags.MENU_DELETE_PAGE),
+                danger = true,
                 enabled = state.document.pages.size > 1,
-                danger = true,
-            ) {
-                open = false
-                onIntent(CanvasIntent.DeletePage)
-            }
+            )
             MenuItem(
-                Res.string.canvas_clear_page,
-                CanvasTags.MENU_CLEAR_PAGE,
+                text = stringResource(Res.string.canvas_clear_page),
+                onClick = {
+                    open = false
+                    onIntent(CanvasIntent.ClearPage)
+                },
+                modifier = Modifier.testTag(CanvasTags.MENU_CLEAR_PAGE),
+                danger = true,
                 enabled = state.page.elements.isNotEmpty(),
-                danger = true,
-            ) {
-                open = false
-                onIntent(CanvasIntent.ClearPage)
-            }
+            )
             MenuItem(
-                Res.string.canvas_clear_canvas,
-                CanvasTags.MENU_CLEAR_CANVAS,
+                text = stringResource(Res.string.canvas_clear_canvas),
+                onClick = {
+                    open = false
+                    clearing = true
+                },
+                modifier = Modifier.testTag(CanvasTags.MENU_CLEAR_CANVAS),
+                danger = true,
                 enabled = state.document.pages.size > 1 || state.page.elements.isNotEmpty() ||
                     state.document.title != null,
-                danger = true,
-            ) {
-                open = false
-                clearing = true
-            }
+            )
         }
     }
     if (clearing) {
@@ -128,39 +127,12 @@ internal fun CanvasMoreMenu(state: CanvasUiState, onIntent: (CanvasIntent) -> Un
     }
 }
 
-@Composable
-private fun MenuItem(
-    label: StringResource,
-    tag: String,
-    enabled: Boolean = true,
-    danger: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val colors = canvasColors
-    DropdownMenuItem(
-        text = {
-            Text(
-                stringResource(label),
-                color = when {
-                    !enabled -> colors.muted
-                    danger -> colors.danger
-                    else -> colors.text
-                },
-            )
-        },
-        enabled = enabled,
-        onClick = onClick,
-        modifier = Modifier.testTag(tag),
-    )
-}
-
 /**
  * Asks before clearing the whole canvas — every page goes, which is too much to
  * lose to a slip of the finger, even though Undo would bring it back.
  */
 @Composable
 private fun ClearCanvasDialog(onClear: () -> Unit, onDismiss: () -> Unit) {
-    val colors = canvasColors
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.canvas_clear_canvas_title)) },
@@ -193,12 +165,11 @@ private fun RenameDialog(current: String, onSave: (String) -> Unit, onDismiss: (
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.canvas_rename_title)) },
         text = {
-            OutlinedTextField(
-                value = name.layoutSafe(),
-                onValueChange = { name = it.layoutSafe() },
-                label = { Text(stringResource(Res.string.canvas_rename_label)) },
-                singleLine = true,
+            TextField(
+                value = name,
+                onValueChange = { name = it },
                 modifier = Modifier.testTag(CanvasTags.RENAME_FIELD),
+                label = stringResource(Res.string.canvas_rename_label),
             )
         },
         confirmButton = {

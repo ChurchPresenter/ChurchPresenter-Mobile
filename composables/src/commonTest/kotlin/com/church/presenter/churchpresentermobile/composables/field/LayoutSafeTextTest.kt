@@ -1,4 +1,4 @@
-package com.church.presenter.churchpresentermobile.ui
+package com.church.presenter.churchpresentermobile.composables.field
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

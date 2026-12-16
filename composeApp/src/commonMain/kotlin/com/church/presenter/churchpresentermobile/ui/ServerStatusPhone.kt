@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.layout.Arrangement
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
@@ -73,7 +74,7 @@ internal fun ServerStatusPhone(
         modifier = modifier
             .fillMaxSize()
             .verticalScrollWithScrollbar(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         when (state) {

@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -46,8 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -111,11 +109,14 @@ fun WebScreen(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             // ── URL bar ───────────────────────────────────────────────────
-            UrlBar(
+            TextField(
                 value = url,
                 onValueChange = viewModel::setUrl,
-                onGo = { viewModel.projectPage() },
                 modifier = Modifier.testTag(UiTags.WEB_URL),
+                placeholder = stringResource(Res.string.web_url_placeholder),
+                leadingIcon = vectorResource(IconsRes.drawable.ic_lock_outlined),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+                keyboardActions = KeyboardActions(onGo = { viewModel.projectPage() }),
             )
 
             Spacer(Modifier.height(18.dp))
@@ -219,54 +220,6 @@ private fun Overline(label: String) {
         letterSpacing = 0.05.em,
     )
     Spacer(Modifier.height(8.dp))
-}
-
-@Composable
-private fun UrlBar(
-    value: String,
-    onValueChange: (String) -> Unit,
-    onGo: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(44.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(colors.inputBg)
-            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
-    ) {
-        Icon(
-            vectorResource(IconsRes.drawable.ic_lock_outlined),
-            contentDescription = null,
-            tint = colors.accent,
-            modifier = Modifier.size(15.dp),
-        )
-        Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) {
-                Text(
-                    stringResource(Res.string.web_url_placeholder),
-                    color = colors.muted,
-                    fontSize = 13.sp,
-                    fontFamily = FontFamily.Monospace,
-                )
-            }
-            BasicTextField(
-                value = value.layoutSafe(),
-                onValueChange = { onValueChange(it.layoutSafe()) },
-                singleLine = true,
-                textStyle = TextStyle(color = colors.text, fontSize = 13.sp, fontFamily = FontFamily.Monospace),
-                cursorBrush = SolidColor(colors.accent),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
-                keyboardActions = KeyboardActions(onGo = { onGo() }),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
 }
 
 @Composable

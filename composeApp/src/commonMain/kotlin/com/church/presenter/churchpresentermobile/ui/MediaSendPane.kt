@@ -1,5 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.strings.media_url_placeholder
+import com.church.presenter.churchpresentermobile.icons.ic_link_outlined
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
@@ -220,7 +226,14 @@ private fun ColumnScope.MediaSourcePicker(
     Spacer(Modifier.height(12.dp))
     when {
         source == MediaSource.URL ->
-            UrlField(value = url, onValueChange = onUrlChange, modifier = Modifier.testTag(UiTags.MEDIA_URL))
+            TextField(
+                value = url,
+                onValueChange = onUrlChange,
+                modifier = Modifier.testTag(UiTags.MEDIA_URL),
+                placeholder = stringResource(Res.string.media_url_placeholder),
+                leadingIcon = vectorResource(IconsRes.drawable.ic_link_outlined),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+            )
         !canUploadFiles -> UploadsDisabled()
         else -> UploadPicker(
             uploaded = uploaded,

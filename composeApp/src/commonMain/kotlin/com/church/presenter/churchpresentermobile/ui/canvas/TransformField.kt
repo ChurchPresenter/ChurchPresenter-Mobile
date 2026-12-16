@@ -1,14 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
@@ -17,20 +13,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_section_transform
 import com.church.presenter.churchpresentermobile.strings.canvas_skew_horizontal
@@ -40,7 +28,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_transform_rotat
 import com.church.presenter.churchpresentermobile.strings.canvas_transform_width
 import com.church.presenter.churchpresentermobile.strings.canvas_transform_x
 import com.church.presenter.churchpresentermobile.strings.canvas_transform_y
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.model.CanvasBounds
 import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
@@ -174,40 +161,20 @@ private fun RowScope.NumberField(
         typed.trim().toFloatOrNull()?.takeIf { typed.trim() != shown }?.let(onCommit)
         typed = shown
     }
-    val shape = RoundedCornerShape(9.dp)
-    Row(
+    TextField(
+        value = typed,
+        onValueChange = { typed = it },
         modifier = Modifier
             .weight(1f)
-            .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .clip(shape)
-            .background(colors.control)
-            .border(1.dp, colors.border, shape)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(label, color = colors.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-        BasicTextField(
-            value = typed.layoutSafe(),
-            onValueChange = { typed = it.layoutSafe() },
-            enabled = enabled,
-            singleLine = true,
-            textStyle = TextStyle(
-                color = colors.text,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Monospace,
-            ),
-            cursorBrush = SolidColor(colors.accent),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { send() }),
-            modifier = Modifier
-                .weight(1f)
-                .testTag(tag)
-                .onFocusChanged { if (!it.isFocused && typed != shown) send() },
-        )
-        if (suffix.isNotEmpty()) Text(suffix, color = colors.muted, fontSize = 12.sp)
-    }
+            .testTag(tag)
+            // Left, not merely unfocused: the field reports through its column.
+            .onFocusChanged { if (!it.hasFocus && typed != shown) send() },
+        label = label,
+        trailing = if (suffix.isEmpty()) null else { { Text(suffix, color = colors.muted) } },
+        enabled = enabled,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { send() }),
+    )
 }
 
 private val FIELD_GAP = 8.dp

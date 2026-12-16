@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.runtime.getValue
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.setValue
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.bibles_convert_subtitle
 import com.church.presenter.churchpresentermobile.strings.bibles_convert_title
 import com.church.presenter.churchpresentermobile.strings.bibles_installed_downloading
@@ -190,7 +190,10 @@ private fun SubPage(title: String, subtitle: String, onBack: () -> Unit, content
     val colors = LocalAppColors.current
     Column(Modifier.fillMaxSize()) {
         Column(
-            Modifier.background(colors.background).statusBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier
+                .background(colors.background)
+                .statusBarsPadding()
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         ) {
             BackHeader(title, subtitle, onBack, BiblesTags.CATALOG_BACK)
         }

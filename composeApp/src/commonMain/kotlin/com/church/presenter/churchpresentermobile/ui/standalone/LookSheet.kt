@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.field.ColorField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -94,7 +97,6 @@ import com.church.presenter.churchpresentermobile.model.SlideTransition
 import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
-import com.church.presenter.churchpresentermobile.ui.SettingsField
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
@@ -251,35 +253,47 @@ private fun LookPhoto(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTh
 private fun LookColours(theme: SlideTheme, onThemeChange: ((SlideTheme) -> SlideTheme) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         ColorField(
+            color = parseHexColorOrNull(theme.gradientTop),
+            onColorChange = { picked ->
+                val hex = picked.toRgbHex()
+                onThemeChange { it.copy(gradientTop = hex) }
+            },
             label = stringResource(Res.string.standalone_gradient_top),
-            value = theme.gradientTop,
-            onValueChange = { hex -> onThemeChange { it.copy(gradientTop = hex) } },
-            modifier = Modifier.weight(1f),
-            tag = LookTags.GRADIENT_TOP,
+            labels = colorPickerLabels(stringResource(Res.string.standalone_gradient_top)),
+            modifier = Modifier.weight(1f).testTag(LookTags.GRADIENT_TOP),
         )
         ColorField(
+            color = parseHexColorOrNull(theme.gradientBottom),
+            onColorChange = { picked ->
+                val hex = picked.toRgbHex()
+                onThemeChange { it.copy(gradientBottom = hex) }
+            },
             label = stringResource(Res.string.standalone_gradient_bottom),
-            value = theme.gradientBottom,
-            onValueChange = { hex -> onThemeChange { it.copy(gradientBottom = hex) } },
-            modifier = Modifier.weight(1f),
-            tag = LookTags.GRADIENT_BOTTOM,
+            labels = colorPickerLabels(stringResource(Res.string.standalone_gradient_bottom)),
+            modifier = Modifier.weight(1f).testTag(LookTags.GRADIENT_BOTTOM),
         )
     }
 
     Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         ColorField(
+            color = parseHexColorOrNull(theme.textColor),
+            onColorChange = { picked ->
+                val hex = picked.toRgbHex()
+                onThemeChange { it.copy(textColor = hex) }
+            },
             label = stringResource(Res.string.standalone_text_colour),
-            value = theme.textColor,
-            onValueChange = { hex -> onThemeChange { it.copy(textColor = hex) } },
-            modifier = Modifier.weight(1f),
-            tag = LookTags.TEXT_COLOUR,
+            labels = colorPickerLabels(stringResource(Res.string.standalone_text_colour)),
+            modifier = Modifier.weight(1f).testTag(LookTags.TEXT_COLOUR),
         )
         ColorField(
+            color = parseHexColorOrNull(theme.accentColor),
+            onColorChange = { picked ->
+                val hex = picked.toRgbHex()
+                onThemeChange { it.copy(accentColor = hex) }
+            },
             label = stringResource(Res.string.standalone_accent_colour),
-            value = theme.accentColor,
-            onValueChange = { hex -> onThemeChange { it.copy(accentColor = hex) } },
-            modifier = Modifier.weight(1f),
-            tag = LookTags.ACCENT_COLOUR,
+            labels = colorPickerLabels(stringResource(Res.string.standalone_accent_colour)),
+            modifier = Modifier.weight(1f).testTag(LookTags.ACCENT_COLOUR),
         )
     }
 }
@@ -378,17 +392,16 @@ private fun LookExtras(
     showChords: Boolean,
     onShowChordsChange: (Boolean) -> Unit,
 ) {
-    SettingsField(
-        modifier = Modifier.testTag(LookTags.BRAND_LINE),
-        label = stringResource(Res.string.standalone_brand_line),
+    TextField(
         value = theme.brandLine.orEmpty(),
         onValueChange = { typed ->
             // Blank means "no corner line" rather than an empty one taking up space.
             onThemeChange { it.copy(brandLine = typed.takeIf { line -> line.isNotBlank() }) }
         },
+        modifier = Modifier.testTag(LookTags.BRAND_LINE),
+        label = stringResource(Res.string.standalone_brand_line),
         placeholder = stringResource(Res.string.standalone_brand_line_hint),
-        keyboardType = KeyboardType.Text,
-        imeAction = ImeAction.Done,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Done),
     )
 
     // Asked separately: a church that wants no heading over a hymn
@@ -460,14 +473,12 @@ private fun LookExtras(
 private fun LookSaver(lookName: String?, onSave: (String) -> Unit, onReset: () -> Unit) {
     var themeName by remember(lookName) { mutableStateOf(lookName.orEmpty()) }
     val colors = LocalAppColors.current
-    SettingsField(
-        label = stringResource(Res.string.standalone_theme_name),
-        modifier = Modifier.testTag(LookTags.THEME_NAME),
+    TextField(
         value = themeName,
         onValueChange = { themeName = it },
-        placeholder = "",
-        keyboardType = KeyboardType.Text,
-        imeAction = ImeAction.Done,
+        modifier = Modifier.testTag(LookTags.THEME_NAME),
+        label = stringResource(Res.string.standalone_theme_name),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Done),
     )
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing08),

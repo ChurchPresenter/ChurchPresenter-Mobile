@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -94,21 +95,20 @@ internal fun RowEditorContent(
     }
     Spacer(Modifier.height(14.dp))
     if (editable) {
-        CompactField(
-            stringResource(Res.string.calendar_name),
-            title,
-            { title = it },
-            highlighted = true,
+        TextField(
+            value = title,
+            onValueChange = { title = it },
             modifier = Modifier.testTag(CalendarTags.ROW_NAME),
+            label = stringResource(Res.string.calendar_name),
         )
         Spacer(Modifier.height(12.dp))
     }
     if (row is PlanRow.Ministry) {
-        CompactField(
-            stringResource(Res.string.calendar_who_or_note),
-            detail,
-            { detail = it },
+        TextField(
+            value = detail,
+            onValueChange = { detail = it },
             modifier = Modifier.testTag(CalendarTags.ROW_DETAIL),
+            label = stringResource(Res.string.calendar_who_or_note),
         )
         Spacer(Modifier.height(12.dp))
     }
@@ -169,12 +169,12 @@ private fun RowTiming(
     onTiming: (TimingDraft) -> Unit,
     serviceStart: String,
 ) {
-    CompactField(
-        stringResource(Res.string.calendar_duration),
-        durationText,
-        onDuration,
-        placeholder = "4:30",
+    TextField(
+        value = durationText,
+        onValueChange = onDuration,
         modifier = Modifier.testTag(CalendarTags.ROW_DURATION),
+        label = stringResource(Res.string.calendar_duration),
+        placeholder = "4:30",
     )
     Spacer(Modifier.height(12.dp))
     TimingPanel(

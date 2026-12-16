@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -77,6 +80,47 @@ class ContactScreenTest {
         type(UiTags.CONTACT_EMAIL, "someone@example.org")
 
         assertEquals("someone@example.org", vm.email.value)
+    }
+
+    /** Whether the email field is showing an error, as a screen reader would announce it. */
+    private fun ComposeUiTest.emailIsFlagged(): Boolean =
+        SemanticsProperties.Error in textField(UiTags.CONTACT_EMAIL).fetchSemanticsNode().config
+
+    private fun ComposeUiTest.focus(tag: String) {
+        textField(tag).performSemanticsAction(SemanticsActions.RequestFocus)
+        waitForIdle()
+    }
+
+    @Test
+    fun aMistypedEmailIsNotFlaggedWhileItIsBeingTyped() = runComposeUiTest {
+        showContact(ContactViewModel())
+
+        focus(UiTags.CONTACT_EMAIL)
+        type(UiTags.CONTACT_EMAIL, "someone@")
+
+        assertFalse(emailIsFlagged())
+    }
+
+    @Test
+    fun aMistypedEmailIsFlaggedOnceTheFieldIsLeft() = runComposeUiTest {
+        showContact(ContactViewModel())
+
+        focus(UiTags.CONTACT_EMAIL)
+        type(UiTags.CONTACT_EMAIL, "someone@")
+        focus(UiTags.CONTACT_NAME)
+
+        assertTrue(emailIsFlagged())
+    }
+
+    @Test
+    fun aGoodEmailIsNotFlaggedWhenTheFieldIsLeft() = runComposeUiTest {
+        showContact(ContactViewModel())
+
+        focus(UiTags.CONTACT_EMAIL)
+        type(UiTags.CONTACT_EMAIL, "someone@example.org")
+        focus(UiTags.CONTACT_NAME)
+
+        assertFalse(emailIsFlagged())
     }
 
     @Test

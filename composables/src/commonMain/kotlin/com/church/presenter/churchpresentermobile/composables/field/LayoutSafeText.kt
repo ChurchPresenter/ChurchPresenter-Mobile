@@ -1,4 +1,4 @@
-package com.church.presenter.churchpresentermobile.ui
+package com.church.presenter.churchpresentermobile.composables.field
 
 /**
  * Rewrites every paragraph separator other than `\n` as `\n`, so the text can be laid out in a
@@ -14,7 +14,7 @@ package com.church.presenter.churchpresentermobile.ui
  * The rewrite keeps the length, so cursor and selection offsets stay valid. A `\r` that comes
  * before `\n` is left alone, because ICU treats CRLF as a single separator.
  */
-internal fun String.layoutSafe(): String {
+fun String.layoutSafe(): String {
     if (none { it.isStrayParagraphSeparator() }) return this
     val chars = toCharArray()
     for (i in chars.indices) {

@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,7 +18,6 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_send
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -124,27 +123,15 @@ fun ContactScreen(
             }
         }
 
-        OutlinedTextField(
-            value = name.layoutSafe(),
-            onValueChange = { vm.setName(it.layoutSafe()) },
-            label = { Text(stringResource(Res.string.contact_name_label)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_NAME),
-        )
-        EmailField(
+        ContactFields(
+            name = name,
             email = email,
-            showError = showEmailError && !isAcceptableContactEmail(email),
-            onChange = vm::setEmail,
-            onLeft = vm::onEmailFieldLeft,
-        )
-        OutlinedTextField(
-            value = message.layoutSafe(),
-            onValueChange = { vm.setMessage(it.layoutSafe()) },
-            label = { Text(stringResource(Res.string.contact_message_label)) },
-            // Scrolls inside itself past this: a pasted log grown to fit would outgrow what
-            // Compose can measure and crash the form (see EditorField).
-            maxLines = CONTACT_MESSAGE_MAX_LINES,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 140.dp).testTag(UiTags.CONTACT_MESSAGE),
+            message = message,
+            showEmailError = showEmailError && !isAcceptableContactEmail(email),
+            onName = vm::setName,
+            onEmail = vm::setEmail,
+            onEmailLeft = vm::onEmailFieldLeft,
+            onMessage = vm::setMessage,
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -187,38 +174,47 @@ fun ContactScreen(
     }
 }
 
-/**
- * The optional reply address, which says so when what was typed is not one.
- *
- * @param showError Whether to mark the field invalid — only once the user has
- *   left it or pressed Send, never mid-word.
- * @param onLeft Called when the field loses focus.
- */
+/** The four kinds the server accepts, paired with their localized labels. */
+
+/** Who is writing, how to answer them, and what they want to say. */
 @Composable
-private fun EmailField(email: String, showError: Boolean, onChange: (String) -> Unit, onLeft: () -> Unit) {
-    OutlinedTextField(
-        value = email.layoutSafe(),
-        onValueChange = { onChange(it.layoutSafe()) },
-        label = { Text(stringResource(Res.string.contact_email_label)) },
-        singleLine = true,
-        isError = showError,
-        supportingText = if (showError) {
-            {
-                Text(
-                    text = stringResource(Res.string.contact_email_invalid),
-                    modifier = Modifier.testTag(UiTags.CONTACT_EMAIL_ERROR),
-                )
-            }
-        } else null,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+private fun ContactFields(
+    name: String,
+    email: String,
+    message: String,
+    showEmailError: Boolean,
+    onName: (String) -> Unit,
+    onEmail: (String) -> Unit,
+    onEmailLeft: () -> Unit,
+    onMessage: (String) -> Unit,
+) {
+    TextField(
+        value = name,
+        onValueChange = onName,
+        modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_NAME),
+        label = stringResource(Res.string.contact_name_label),
+    )
+    TextField(
+        value = email,
+        onValueChange = onEmail,
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.CONTACT_EMAIL)
-            .onFocusChanged { if (!it.isFocused) onLeft() },
+            // Left, not merely unfocused: the field reports through its column.
+            .onFocusChanged { if (!it.hasFocus) onEmailLeft() },
+        label = stringResource(Res.string.contact_email_label),
+        error = stringResource(Res.string.contact_email_invalid).takeIf { showEmailError },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+    )
+    TextField(
+        value = message,
+        onValueChange = onMessage,
+        modifier = Modifier.fillMaxWidth().testTag(UiTags.CONTACT_MESSAGE),
+        label = stringResource(Res.string.contact_message_label),
+        multiline = true,
     )
 }
 
-/** The four kinds the server accepts, paired with their localized labels. */
 private val typeLabels: List<Pair<ContactType, StringResource>> = listOf(
     ContactType.FEATURE to Res.string.contact_type_feature,
     ContactType.FEEDBACK to Res.string.contact_type_feedback,
@@ -226,5 +222,3 @@ private val typeLabels: List<Pair<ContactType, StringResource>> = listOf(
     ContactType.BUG to Res.string.contact_type_bug,
 )
 
-/** Room for any real message; a longer one scrolls within the field. */
-private const val CONTACT_MESSAGE_MAX_LINES = 12

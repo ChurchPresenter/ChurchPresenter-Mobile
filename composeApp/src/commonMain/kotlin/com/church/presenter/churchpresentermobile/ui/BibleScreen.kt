@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -346,12 +349,13 @@ fun BibleBooksScreen(
     Column(modifier = modifier.fillMaxSize().background(colors.background)) {
         header()
         SearchField(
-            value = searchQuery,
-            onValueChange = onSearchQueryChange,
+            query = searchQuery,
+            onQueryChange = onSearchQueryChange,
             placeholder = stringResource(Res.string.bible_search_placeholder),
+            clearContentDescription = stringResource(Res.string.action_clear),
             modifier = Modifier
                 .testTag(UiTags.BIBLE_SEARCH)
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         )
 
         when {

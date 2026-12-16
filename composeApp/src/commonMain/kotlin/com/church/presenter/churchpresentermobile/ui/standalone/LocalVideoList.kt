@@ -1,10 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
-import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,21 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_folder_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_video_library_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,6 +35,29 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_folder_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_video_library_outlined
+import com.church.presenter.churchpresentermobile.model.LocalVideo
+import com.church.presenter.churchpresentermobile.model.VideoEndAction
+import com.church.presenter.churchpresentermobile.network.PickedMediaFile
+import com.church.presenter.churchpresentermobile.present.MAX_VIDEO_IMPORT_BYTES
+import com.church.presenter.churchpresentermobile.present.VIDEO_IMPORT_EXTENSIONS
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.library_delete
@@ -70,20 +75,15 @@ import com.church.presenter.churchpresentermobile.strings.local_media_loops
 import com.church.presenter.churchpresentermobile.strings.local_media_unsupported
 import com.church.presenter.churchpresentermobile.strings.local_media_videos
 import com.church.presenter.churchpresentermobile.strings.local_media_videos_summary
-import coil3.compose.AsyncImage
-import com.church.presenter.churchpresentermobile.model.LocalVideo
-import com.church.presenter.churchpresentermobile.model.VideoEndAction
-import com.church.presenter.churchpresentermobile.network.PickedMediaFile
-import com.church.presenter.churchpresentermobile.present.MAX_VIDEO_IMPORT_BYTES
-import com.church.presenter.churchpresentermobile.present.VIDEO_IMPORT_EXTENSIONS
-import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.ui.MediaFilePicker
 import com.church.presenter.churchpresentermobile.ui.PhotosVideoPicker
 import com.church.presenter.churchpresentermobile.ui.formatTime
 import com.church.presenter.churchpresentermobile.ui.photosLibraryIsSeparate
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val PERCENT = 100
 private const val SELECTED_FILL_ALPHA = 0.06f
@@ -217,28 +217,24 @@ private fun AddVideoButton(
                 AddVideoRow(importProgress) {
                     if (photosLibraryIsSeparate) choosing = true else openFiles()
                 }
-                DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.local_media_from_photos)) },
-                        leadingIcon = {
-                            Icon(vectorResource(IconsRes.drawable.ic_photo_library_outlined), contentDescription = null)
-                        },
+                Menu(expanded = choosing, onDismiss = { choosing = false }) {
+                    MenuItem(
+                        text = stringResource(Res.string.local_media_from_photos),
                         onClick = {
                             choosing = false
                             openPhotos()
                         },
                         modifier = Modifier.testTag(VideoTags.ADD_FROM_PHOTOS),
+                        icon = vectorResource(IconsRes.drawable.ic_photo_library_outlined),
                     )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.local_media_from_files)) },
-                        leadingIcon = {
-                            Icon(vectorResource(IconsRes.drawable.ic_folder_outlined), contentDescription = null)
-                        },
+                    MenuItem(
+                        text = stringResource(Res.string.local_media_from_files),
                         onClick = {
                             choosing = false
                             openFiles()
                         },
                         modifier = Modifier.testTag(VideoTags.ADD_FROM_FILES),
+                        icon = vectorResource(IconsRes.drawable.ic_folder_outlined),
                     )
                 }
             }

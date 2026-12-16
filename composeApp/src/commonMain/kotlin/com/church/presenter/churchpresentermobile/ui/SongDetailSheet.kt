@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
@@ -295,7 +296,7 @@ private fun VerseCard(
                 color = if (isSelected) colors.accent else colors.borderSubtle,
                 shape = shape
             )
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
             // A section the song's order leaves out is still listed, faded, so it can be called for.
             .alpha(if (verse.skipped && !isSelected) SKIPPED_VERSE_ALPHA else 1f)
     ) {

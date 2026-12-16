@@ -8,8 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.LiveToast
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
-import com.church.presenter.churchpresentermobile.ui.SearchField
-import com.church.presenter.churchpresentermobile.ui.SettingsField
 import kotlin.test.Test
 
 /**
@@ -32,15 +30,7 @@ class DesignComponentsScreenshotTest {
         ) { content() }
     }
 
-    @Test
-    fun searchFieldEmpty() = screenshot("search-field__empty") {
-        Padded { SearchField(value = "", onValueChange = {}, placeholder = "Search songs") }
-    }
 
-    @Test
-    fun searchFieldWithQuery() = screenshot("search-field__with-query") {
-        Padded { SearchField(value = "Amazing Grace", onValueChange = {}, placeholder = "Search songs") }
-    }
 
     @Test
     fun overlineRowLabelOnly() = screenshot("overline-row__label-only") {
@@ -52,65 +42,10 @@ class DesignComponentsScreenshotTest {
         Padded { OverlineRow(label = "Songbooks", trailing = "3 selected") }
     }
 
-    @Test
-    fun settingsFieldEmpty() = screenshot("settings-field__empty") {
-        Padded {
-            SettingsField(
-                label = "Computer address",
-                value = "",
-                onValueChange = {},
-                placeholder = "192.168.1.10",
-            )
-        }
-    }
 
-    @Test
-    fun settingsFieldWithValue() = screenshot("settings-field__with-value") {
-        Padded {
-            SettingsField(label = "Computer address", value = "192.168.1.10", onValueChange = {})
-        }
-    }
 
-    @Test
-    fun settingsFieldWithError() = screenshot("settings-field__with-error") {
-        Padded {
-            SettingsField(
-                label = "Port",
-                value = "87650",
-                onValueChange = {},
-                error = "Enter a port between 1 and 65535",
-            )
-        }
-    }
 
-    @Test
-    fun settingsFieldPasswordHidden() = screenshot("settings-field__password-hidden") {
-        Padded {
-            SettingsField(
-                label = "API key",
-                value = "s3cret-key-value",
-                onValueChange = {},
-                password = true,
-                passwordVisible = false,
-                onTogglePasswordVisible = {},
-            )
-        }
-    }
 
-    @Test
-    fun settingsFieldPasswordVisible() = screenshot("settings-field__password-visible") {
-        Padded {
-            SettingsField(
-                label = "API key",
-                value = "s3cret-key-value",
-                onValueChange = {},
-                password = true,
-                passwordVisible = true,
-                onTogglePasswordVisible = {},
-                mono = true,
-            )
-        }
-    }
 
     @Test
     fun liveToast() = screenshot("live-toast__short", width = null) {

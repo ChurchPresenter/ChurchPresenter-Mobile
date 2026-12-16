@@ -143,7 +143,6 @@ internal object UiTags {
     // ── The contact form ─────────────────────────────────────────────────
     const val CONTACT_NAME = "contact:name"
     const val CONTACT_EMAIL = "contact:email"
-    const val CONTACT_EMAIL_ERROR = "contact:email-error"
     const val CONTACT_MESSAGE = "contact:message"
     const val CONTACT_SEND = "contact:send"
     const val CONTACT_OPEN_BROWSER = "contact:openBrowser"
