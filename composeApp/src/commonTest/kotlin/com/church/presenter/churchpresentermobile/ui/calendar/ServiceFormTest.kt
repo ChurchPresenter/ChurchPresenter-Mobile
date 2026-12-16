@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.ui.tagged
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -186,6 +189,32 @@ class ServiceFormTest {
         confirm()
 
         assertEquals("t1", confirmed?.templateId)
+    }
+
+    @Test
+    fun goingBackToBlankDropsTheTemplate() = runComposeUiTest {
+        show(templates = templates)
+
+        click(SheetTags.template("t1"))
+        waitForIdle()
+        click(SheetTags.SERVICE_BLANK)
+        waitForIdle()
+        confirm()
+
+        assertNull(confirmed?.templateId)
+    }
+
+    @Test
+    fun onlyTheChosenStartIsSelected() = runComposeUiTest {
+        show(templates = templates)
+        tagged(SheetTags.SERVICE_BLANK).assertIsSelected()
+        tagged(SheetTags.template("t1")).assertIsNotSelected()
+
+        click(SheetTags.template("t1"))
+        waitForIdle()
+
+        tagged(SheetTags.template("t1")).assertIsSelected()
+        tagged(SheetTags.SERVICE_BLANK).assertIsNotSelected()
     }
 
     @Test
