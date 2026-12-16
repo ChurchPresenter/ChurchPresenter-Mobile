@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -83,20 +84,20 @@ fun AnnouncementEditorScreen(
                 .padding(horizontal = AppTheme.spacing.spacing16),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
-            EditorField(
-                label = stringResource(Res.string.editor_field_title),
-                value = announcement.title,
-                onValueChange = viewModel::setAnnouncementTitle,
+            TextField(
+                value = announcement.title.take(MAX_FIELD_CHARS),
+                onValueChange = { viewModel.setAnnouncementTitle(it.take(MAX_FIELD_CHARS)) },
                 modifier = Modifier.testTag(LibraryTags.FIELD_TITLE),
+                label = stringResource(Res.string.editor_field_title),
             )
-            EditorField(
+            TextField(
+                value = announcement.body.take(MAX_FIELD_CHARS),
+                onValueChange = { viewModel.setAnnouncementBody(it.take(MAX_FIELD_CHARS)) },
+                modifier = Modifier.testTag(LibraryTags.FIELD_BODY),
                 label = stringResource(Res.string.editor_field_body),
-                value = announcement.body,
-                onValueChange = viewModel::setAnnouncementBody,
                 error = validation.errors[LibraryField.BODY],
                 warning = validation.warnings[LibraryField.BODY],
-                minLines = 5,
-                modifier = Modifier.testTag(LibraryTags.FIELD_BODY),
+                multiline = true,
             )
 
         }

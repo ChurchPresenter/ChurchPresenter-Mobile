@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.ui.textField
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -23,8 +23,8 @@ import kotlin.test.assertTrue
 class CanvasTransformAndMinimizeTest {
 
     private fun ComposeUiTest.type(tag: String, value: String) {
-        onNodeWithTag(tag).performTextReplacement(value)
-        onNodeWithTag(tag).performImeAction()
+        textField(tag).performTextReplacement(value)
+        textField(tag).performImeAction()
         waitForIdle()
     }
 

@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
+import com.church.presenter.churchpresentermobile.ui.type
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.tv.DesktopOutput
 import com.church.presenter.churchpresentermobile.tv.SourceKind
@@ -12,7 +12,6 @@ import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
-import com.church.presenter.churchpresentermobile.ui.tagged
 import kotlinx.coroutines.awaitCancellation
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,7 +69,7 @@ class TvOutputPickerTest {
         showPicker(onPick = { picked = it }) { listOf(DesktopOutput(1, needsKey = true)) }
         awaitThat { exists(TvTags.OUTPUT_KEY) }
 
-        tagged(TvTags.OUTPUT_KEY).performTextReplacement("secret")
+        type(TvTags.OUTPUT_KEY, "secret")
         click(TvTags.output(1))
 
         awaitThat { picked != null }

@@ -1,19 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runComposeUiTest
-import com.church.presenter.churchpresentermobile.ui.click
-import com.church.presenter.churchpresentermobile.ui.exists
-import com.church.presenter.churchpresentermobile.ui.showScreen
-import com.church.presenter.churchpresentermobile.ui.isShowing
-import com.church.presenter.churchpresentermobile.ui.type
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 /**
  * Choosing a color for the audience screen.
@@ -23,10 +14,7 @@ import kotlin.test.assertTrue
  * while they get there is that a half-typed value is *kept on screen but not
  * published*: "#2A1D" is on the way to something, not a color to project.
  */
-@OptIn(ExperimentalTestApi::class)
 class ColorFieldTest {
-
-    private val tag = "look:gradientTop"
 
     // ── Reading what was typed ───────────────────────────────────────────
 
@@ -101,154 +89,6 @@ class ColorFieldTest {
         assertEquals(Color.White, parseHexColorOrNull("#FFFFFF"))
     }
 
-    // ── What gets stored ─────────────────────────────────────────────────
-
-    @Test
-    fun aStoredColourAlwaysCarriesItsHash() {
-        assertEquals("#2A1D5E", normaliseHex("2A1D5E"))
-    }
-
-    @Test
-    fun aStoredColourIsUpperCase() {
-        // Every renderer sees the same shape, so two equal colors compare equal.
-        assertEquals("#2A1D5E", normaliseHex("#2a1d5e"))
-    }
-
-    @Test
-    fun aShortFormIsStoredInFull() {
-        assertEquals("#00AAFF", normaliseHex("#0AF"))
-    }
-
-    @Test
-    fun surroundingSpaceIsNotStored() {
-        assertEquals("#2A1D5E", normaliseHex("  #2A1D5E  "))
-    }
-
-    // ── The field on screen ──────────────────────────────────────────────
-
-    @Test
-    fun theFieldShowsTheColourItWasGiven() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        assertTrue(exists(tag))
-    }
-
-    @Test
-    fun theFieldOffersASwatchToOpenThePicker() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        assertTrue(exists("$tag:swatch"))
-    }
-
-    @Test
-    fun typingACompleteColourPublishesIt() = runComposeUiTest {
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#000000", onValueChange = { published = it }, tag = tag)
-        }
-
-        type(tag, "#2A1D5E")
-
-        assertEquals("#2A1D5E", published)
-    }
-
-    @Test
-    fun typingPublishesTheStoredShape() = runComposeUiTest {
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#000000", onValueChange = { published = it }, tag = tag)
-        }
-
-        type(tag, "2a1d5e")
-
-        assertEquals("#2A1D5E", published)
-    }
-
-    @Test
-    fun aHalfTypedColourIsNotPublished() = runComposeUiTest {
-        // Publishing it would repaint the audience screen with whatever "#2A1D"
-        // happened to parse as.
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#000000", onValueChange = { published = it }, tag = tag)
-        }
-
-        type(tag, "#2A1D")
-
-        assertNull(published)
-    }
-
-    @Test
-    fun aHalfTypedColourStaysOnScreen() = runComposeUiTest {
-        // Kept so the operator can carry on typing it.
-        showScreen { ColorField(label = "Top", value = "#000000", onValueChange = {}, tag = tag) }
-
-        type(tag, "#2A1D")
-
-        assertTrue(isShowing("#2A1D"))
-    }
-
-    @Test
-    fun clearingTheFieldPublishesNothing() = runComposeUiTest {
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#2A1D5E", onValueChange = { published = it }, tag = tag)
-        }
-
-        type(tag, "")
-
-        assertNull(published)
-    }
-
-    @Test
-    fun aThreeDigitColourIsPublishedInFull() = runComposeUiTest {
-        var published: String? = null
-        showScreen {
-            ColorField(label = "Top", value = "#000000", onValueChange = { published = it }, tag = tag)
-        }
-
-        type(tag, "#0AF")
-
-        assertEquals("#00AAFF", published)
-    }
-
-    // ── The picker behind the swatch ─────────────────────────────────────
-
-    @Test
-    fun noPickerIsOpenToBeginWith() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        assertFalse(exists(COLOR_PICKER))
-    }
-
-    @Test
-    fun theSwatchOpensThePicker() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        click("$tag:swatch")
-
-        assertTrue(exists(COLOR_PICKER))
-    }
-
-    @Test
-    fun aFieldWithAnUnreadableValueStillOpensThePicker() = runComposeUiTest {
-        // Black is the fallback; the operator is not stuck with a broken field.
-        showScreen { ColorField(label = "Top", value = "nonsense", onValueChange = {}, tag = tag) }
-
-        click("$tag:swatch")
-
-        assertTrue(exists(COLOR_PICKER))
-    }
-
-    @Test
-    fun thePickerOpensOnTheColourAlreadySet() = runComposeUiTest {
-        showScreen { ColorField(label = "Top", value = "#2A1D5E", onValueChange = {}, tag = tag) }
-
-        click("$tag:swatch")
-
-        assertTrue(isShowing("#2A1D5E"))
-    }
-
     @Test
     fun blackIsAllChannelsAtZero() {
         assertEquals("#000000", rgbToHex(0, 0, 0))
@@ -287,7 +127,7 @@ class ColorFieldTest {
         // back as a half-typed value.
         val hex = rgbToHex(42, 29, 94)
         assertNotNull(parseHexColorOrNull(hex))
-        assertEquals(hex, normaliseHex(hex))
+        assertEquals(hex, parseHexColorOrNull(hex)?.toRgbHex())
     }
 
     // ── What a picked color is stored as ─────────────────────────────────

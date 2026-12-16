@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,7 +19,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -59,7 +59,6 @@ import com.church.presenter.churchpresentermobile.strings.tv_pick_title
 import com.church.presenter.churchpresentermobile.strings.tv_signage_body
 import com.church.presenter.churchpresentermobile.strings.tv_signage_soon
 import com.church.presenter.churchpresentermobile.strings.tv_signage_title
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.FoundService
@@ -91,7 +90,6 @@ private sealed interface TvPage {
     data class Outputs(val desktop: TvSource) : TvPage
     data class Live(val source: TvSource) : TvPage
 }
-
 
 /**
  * ChurchPresenter on a TV: not the phone app on a big screen, but a screen.
@@ -333,27 +331,18 @@ private fun AddressEntry(
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
         )
-        OutlinedTextField(
-            value = text.layoutSafe(),
-            onValueChange = { text = it.layoutSafe(); invalid = false },
-            singleLine = true,
-            placeholder = { Text(stringResource(Res.string.tv_address_hint)) },
-            isError = invalid,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
-            keyboardActions = KeyboardActions(onGo = { connect() }),
+        TextField(
+            value = text,
+            onValueChange = { text = it; invalid = false },
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (focus != null) Modifier.focusRequester(focus) else Modifier)
                 .testTag(TvTags.ADDRESS),
+            placeholder = stringResource(Res.string.tv_address_hint),
+            error = if (invalid) stringResource(Res.string.tv_address_invalid) else null,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+            keyboardActions = KeyboardActions(onGo = { connect() }),
         )
-        if (invalid) {
-            Text(
-                stringResource(Res.string.tv_address_invalid),
-                color = colors.danger,
-                fontSize = 14.sp,
-                modifier = Modifier.testTag(TvTags.ADDRESS_INVALID),
-            )
-        }
         TvCard(
             title = stringResource(Res.string.tv_connect),
             body = null,
@@ -409,7 +398,6 @@ internal object TvTags {
     const val HOME_SIGNAGE = "tv:home:signage"
     const val HOME_BOOT = "tv:home:boot"
     const val ADDRESS = "tv:pick:address"
-    const val ADDRESS_INVALID = "tv:pick:addressInvalid"
     const val CONNECT = "tv:pick:connect"
     const val NO_OUTPUTS = "tv:outputs:none"
     const val OUTPUTS_RETRY = "tv:outputs:retry"

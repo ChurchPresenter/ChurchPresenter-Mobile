@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +32,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_rename
 import com.church.presenter.churchpresentermobile.strings.canvas_rename_label
 import com.church.presenter.churchpresentermobile.strings.canvas_rename_title
 import com.church.presenter.churchpresentermobile.strings.canvas_save
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import org.jetbrains.compose.resources.stringResource
@@ -166,12 +165,11 @@ private fun RenameDialog(current: String, onSave: (String) -> Unit, onDismiss: (
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.canvas_rename_title)) },
         text = {
-            OutlinedTextField(
-                value = name.layoutSafe(),
-                onValueChange = { name = it.layoutSafe() },
-                label = { Text(stringResource(Res.string.canvas_rename_label)) },
-                singleLine = true,
+            TextField(
+                value = name,
+                onValueChange = { name = it },
                 modifier = Modifier.testTag(CanvasTags.RENAME_FIELD),
+                label = stringResource(Res.string.canvas_rename_label),
             )
         },
         confirmButton = {

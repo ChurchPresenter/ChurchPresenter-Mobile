@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -62,21 +63,21 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
     Column {
         GroupLabel(stringResource(Res.string.settings_this_device))
         LookCard(padding = PaddingValues(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
-            LabelledField(
-                label = stringResource(Res.string.settings_device_name_label),
+            TextField(
                 value = draft.customDeviceName,
                 onValueChange = edits.onCustomDeviceName,
+                modifier = Modifier.testTag(UiTags.SETTINGS_DEVICE_NAME),
+                label = stringResource(Res.string.settings_device_name_label),
                 placeholder = deviceName().ifBlank { stringResource(Res.string.settings_device_name_placeholder) },
-                hint = stringResource(Res.string.settings_device_name_hint),
-                fieldModifier = Modifier.testTag(UiTags.SETTINGS_DEVICE_NAME),
+                helper = stringResource(Res.string.settings_device_name_hint),
             )
-            LabelledField(
-                label = stringResource(Res.string.settings_display_name_label),
+            TextField(
                 value = draft.displayName,
                 onValueChange = edits.onDisplayName,
+                modifier = Modifier.testTag(UiTags.SETTINGS_DISPLAY_NAME),
+                label = stringResource(Res.string.settings_display_name_label),
                 placeholder = stringResource(Res.string.settings_display_name_placeholder),
-                hint = stringResource(Res.string.settings_display_name_hint),
-                fieldModifier = Modifier.testTag(UiTags.SETTINGS_DISPLAY_NAME),
+                helper = stringResource(Res.string.settings_display_name_hint),
             )
         }
     }

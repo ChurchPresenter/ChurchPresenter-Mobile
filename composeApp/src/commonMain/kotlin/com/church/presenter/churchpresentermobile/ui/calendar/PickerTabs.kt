@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -233,26 +235,25 @@ internal fun MinistryTab(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        CompactField(
-            stringResource(Res.string.calendar_what_happens),
-            what,
-            onWhat,
-            highlighted = true,
+        TextField(
+            value = what,
+            onValueChange = onWhat,
             modifier = Modifier.testTag(PickerTags.MINISTRY_WHAT),
+            label = stringResource(Res.string.calendar_what_happens),
         )
-        CompactField(
-            stringResource(Res.string.calendar_who_or_note),
-            who,
-            onWho,
+        TextField(
+            value = who,
+            onValueChange = onWho,
             modifier = Modifier.testTag(PickerTags.MINISTRY_WHO),
+            label = stringResource(Res.string.calendar_who_or_note),
         )
-        CompactField(
-            stringResource(Res.string.calendar_duration),
-            duration,
-            onDuration,
-            placeholder = "3:30",
-            keyboardType = KeyboardType.Number,
+        TextField(
+            value = duration,
+            onValueChange = onDuration,
             modifier = Modifier.testTag(PickerTags.MINISTRY_DURATION),
+            label = stringResource(Res.string.calendar_duration),
+            placeholder = "3:30",
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
         if (what.isNotBlank()) {
             CalendarCard {

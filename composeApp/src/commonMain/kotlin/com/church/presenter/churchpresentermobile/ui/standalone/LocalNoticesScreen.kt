@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.ui.library.MAX_FIELD_CHARS
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,7 +50,6 @@ import com.church.presenter.churchpresentermobile.strings.quick_text_save
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
-import com.church.presenter.churchpresentermobile.ui.library.EditorField
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.QUICK_TEXT_ID
@@ -146,12 +147,12 @@ private fun QuickText(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        EditorField(
-            label = stringResource(Res.string.quick_text_label),
-            value = text,
-            onValueChange = { text = it },
-            minLines = 2,
+        TextField(
+            value = text.take(MAX_FIELD_CHARS),
+            onValueChange = { text = it.take(MAX_FIELD_CHARS) },
             modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT),
+            label = stringResource(Res.string.quick_text_label),
+            multiline = true,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             StandardButton(

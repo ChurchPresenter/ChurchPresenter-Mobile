@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.runtime.getValue
 import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -190,11 +192,12 @@ internal fun LanguagePicker(
                 )
             }
         }
-        CatalogSearch(
-            filter,
-            { filter = it },
-            stringResource(Res.string.bibles_search_languages, languages.size),
-            height = 38,
+        SearchField(
+            query = filter,
+            onQueryChange = { filter = it },
+            placeholder = stringResource(Res.string.bibles_search_languages, languages.size),
+            clearContentDescription = stringResource(Res.string.action_clear),
+            modifier = Modifier.testTag(BiblesTags.CATALOG_SEARCH),
         )
         if (onDone != null && view.deviceLanguages.isNotEmpty() && filter.isBlank()) {
             Overline(

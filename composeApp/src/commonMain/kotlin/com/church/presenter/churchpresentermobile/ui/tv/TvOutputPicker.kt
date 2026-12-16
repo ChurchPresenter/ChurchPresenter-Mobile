@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -27,7 +27,6 @@ import com.church.presenter.churchpresentermobile.strings.tv_output_number
 import com.church.presenter.churchpresentermobile.strings.tv_outputs_checking
 import com.church.presenter.churchpresentermobile.strings.tv_outputs_none
 import com.church.presenter.churchpresentermobile.strings.tv_outputs_retry
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.network.createActionHttpClient
 import com.church.presenter.churchpresentermobile.tv.DesktopOutput
 import com.church.presenter.churchpresentermobile.tv.TvSource
@@ -104,12 +103,11 @@ private fun OutputList(
         )
     }
     if (outputs.any { it.needsKey }) {
-        OutlinedTextField(
-            value = key.layoutSafe(),
-            onValueChange = { onKey(it.layoutSafe()) },
-            singleLine = true,
-            label = { Text(stringResource(Res.string.tv_output_key)) },
+        TextField(
+            value = key,
+            onValueChange = onKey,
             modifier = Modifier.width(380.dp).testTag(TvTags.OUTPUT_KEY),
+            label = stringResource(Res.string.tv_output_key),
         )
     }
 }

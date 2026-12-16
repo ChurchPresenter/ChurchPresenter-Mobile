@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -163,12 +165,12 @@ private fun HowManyTimesRow(countText: String, onCount: (String) -> Unit) {
             fontWeight = FontWeight.Medium,
             modifier = Modifier.weight(1f),
         )
-        CompactField(
-            label = "",
+        TextField(
             value = countText,
             onValueChange = { onCount(it.filter { c -> c.isDigit() }.take(COUNT_DIGITS)) },
-            keyboardType = KeyboardType.Number,
             modifier = Modifier.width(COUNT_FIELD_WIDTH).testTag(SheetTags.COPY_COUNT),
+            label = "",
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
     }
 }

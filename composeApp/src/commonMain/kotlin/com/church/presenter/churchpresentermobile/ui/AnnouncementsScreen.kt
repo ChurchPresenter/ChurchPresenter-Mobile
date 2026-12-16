@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,12 +15,10 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
@@ -36,9 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -161,7 +158,7 @@ fun AnnouncementsScreen(
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         ) {
             // ── Type (extra — not in the base design) ─────────────────────
             FlowRow(
@@ -186,11 +183,12 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(14.dp))
             // ── Text / timer inputs ───────────────────────────────────────
             when (form.type) {
-                AnnouncementType.TEXT -> TextArea(
-                    modifier = Modifier.testTag(UiTags.ANNOUNCE_TEXT),
+                AnnouncementType.TEXT -> TextField(
                     value = form.text,
                     onValueChange = { v -> viewModel.update { it.copy(text = v) } },
+                    modifier = Modifier.testTag(UiTags.ANNOUNCE_TEXT),
                     placeholder = stringResource(Res.string.announcements_text_placeholder),
+                    multiline = true,
                 )
                 AnnouncementType.COUNTDOWN -> {
                     Overline(stringResource(Res.string.overline_duration))
@@ -547,34 +545,6 @@ private fun PreviewCard(form: AnnouncementForm, modifier: Modifier = Modifier) {
             fontSize = (form.fontSize * PREVIEW_FONT_SCALE).coerceIn(PREVIEW_MIN_FONT_SP, PREVIEW_MAX_FONT_SP).sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-        )
-    }
-}
-
-@Composable
-private fun TextArea(
-    value: String,
-    onValueChange: (String) -> Unit,
-    placeholder: String,
-    modifier: Modifier = Modifier,
-) {
-    val colors = LocalAppColors.current
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 90.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(colors.inputBg)
-            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-    ) {
-        if (value.isEmpty()) Text(placeholder, color = colors.muted, fontSize = 15.sp)
-        BasicTextField(
-            value = value.layoutSafe(),
-            onValueChange = { onValueChange(it.layoutSafe()) },
-            textStyle = TextStyle(color = colors.text, fontSize = 15.sp),
-            cursorBrush = SolidColor(colors.accent),
-            modifier = Modifier.fillMaxWidth(),
         )
     }
 }

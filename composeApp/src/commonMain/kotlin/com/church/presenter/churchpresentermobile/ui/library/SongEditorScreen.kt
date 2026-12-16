@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +32,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_delete
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,7 +79,6 @@ import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.model.SectionType
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
@@ -143,45 +142,45 @@ fun SongEditorScreen(
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             item {
-                EditorField(
-                    label = stringResource(Res.string.editor_field_title),
-                    value = song.title,
-                    onValueChange = viewModel::setSongTitle,
-                    error = validation.errors[LibraryField.TITLE],
+                TextField(
+                    value = song.title.take(MAX_FIELD_CHARS),
+                    onValueChange = { viewModel.setSongTitle(it.take(MAX_FIELD_CHARS)) },
                     modifier = Modifier.testTag(LibraryTags.FIELD_TITLE),
+                    label = stringResource(Res.string.editor_field_title),
+                    error = validation.errors[LibraryField.TITLE],
                 )
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
-                    EditorField(
-                        label = stringResource(Res.string.editor_field_number),
-                        value = song.number,
-                        onValueChange = viewModel::setSongNumber,
-                        warning = validation.warnings[LibraryField.NUMBER],
+                    TextField(
+                        value = song.number.take(MAX_FIELD_CHARS),
+                        onValueChange = { viewModel.setSongNumber(it.take(MAX_FIELD_CHARS)) },
                         modifier = Modifier.weight(1f).testTag(LibraryTags.FIELD_NUMBER),
+                        label = stringResource(Res.string.editor_field_number),
+                        warning = validation.warnings[LibraryField.NUMBER],
                     )
-                    EditorField(
-                        label = stringResource(Res.string.editor_field_book),
-                        value = song.bookName.orEmpty(),
-                        onValueChange = viewModel::setSongBook,
+                    TextField(
+                        value = (song.bookName.orEmpty()).take(MAX_FIELD_CHARS),
+                        onValueChange = { viewModel.setSongBook(it.take(MAX_FIELD_CHARS)) },
                         modifier = Modifier.weight(2f).testTag(LibraryTags.FIELD_BOOK),
+                        label = stringResource(Res.string.editor_field_book),
                     )
                 }
             }
             item {
-                EditorField(
-                    label = stringResource(Res.string.editor_field_author),
-                    value = song.author.orEmpty(),
-                    onValueChange = viewModel::setSongAuthor,
+                TextField(
+                    value = (song.author.orEmpty()).take(MAX_FIELD_CHARS),
+                    onValueChange = { viewModel.setSongAuthor(it.take(MAX_FIELD_CHARS)) },
                     modifier = Modifier.testTag(LibraryTags.FIELD_AUTHOR),
+                    label = stringResource(Res.string.editor_field_author),
                 )
             }
             item {
-                EditorField(
-                    label = stringResource(Res.string.editor_field_copyright),
-                    value = song.copyright.orEmpty(),
-                    onValueChange = viewModel::setSongCopyright,
+                TextField(
+                    value = (song.copyright.orEmpty()).take(MAX_FIELD_CHARS),
+                    onValueChange = { viewModel.setSongCopyright(it.take(MAX_FIELD_CHARS)) },
                     modifier = Modifier.testTag(LibraryTags.FIELD_COPYRIGHT),
+                    label = stringResource(Res.string.editor_field_copyright),
                 )
             }
 
@@ -290,18 +289,15 @@ private fun SectionCard(
             onSelect = { onTypeChange(SECTION_TYPES[it]) },
         )
 
-        OutlinedTextField(
-            value = text.take(MAX_FIELD_CHARS).layoutSafe(),
-            onValueChange = { onTextChange(it.take(MAX_FIELD_CHARS).layoutSafe()) },
-            placeholder = { Text(stringResource(Res.string.editor_section_text_placeholder), fontSize = 13.sp) },
-            minLines = 3,
-            // Past this the field scrolls inside itself. Grown to fit, a section that is really a
-            // whole file outgrows what Compose can measure, and opening the song crashes.
-            maxLines = SECTION_MAX_LINES,
+        TextField(
+            value = text.take(MAX_FIELD_CHARS),
+            onValueChange = { onTextChange(it.take(MAX_FIELD_CHARS)) },
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(LibraryTags.verse(index))
                 .clickable(onClick = onFocus),
+            placeholder = stringResource(Res.string.editor_section_text_placeholder),
+            multiline = true,
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -348,36 +344,6 @@ private fun SectionCard(
                 size = IconButtonSize.ExtraSmall,
             )
         }
-    }
-}
-
-@Composable
-internal fun EditorField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    error: String? = null,
-    warning: String? = null,
-    minLines: Int = 1,
-) {
-    val colors = LocalAppColors.current
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, color = colors.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-        OutlinedTextField(
-            value = value.take(MAX_FIELD_CHARS).layoutSafe(),
-            onValueChange = { onValueChange(it.take(MAX_FIELD_CHARS).layoutSafe()) },
-            isError = error != null,
-            minLines = minLines,
-            // Capped for the reason the section fields are: a value that is really a whole
-            // file — an imported song whose copyright is its lyrics, a notice pasted from a
-            // document — grown to fit outgrows what Compose's Constraints can hold, and
-            // measuring the editor throws. Past the cap the field scrolls inside itself.
-            maxLines = SECTION_MAX_LINES.coerceAtLeast(minLines),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        error?.let { ProblemText(it, isError = true) }
-        if (error == null) warning?.let { ProblemText(it, isError = false) }
     }
 }
 
@@ -455,8 +421,6 @@ private fun SectionType.label(): String = when (this) {
 
 private val SECTION_TYPES = SectionType.entries
 
-/** Taller than any real verse, chorus or notice, so an ordinary one never has to scroll. */
-private const val SECTION_MAX_LINES = 12
 
 /**
  * The most text an editor field will hold. A text field lays out all of its text, not just
@@ -464,4 +428,4 @@ private const val SECTION_MAX_LINES = 12
  * long enough for an ANR. Five times the longest section that can be saved still leaves
  * room to paste a long block and split it.
  */
-private const val MAX_FIELD_CHARS = LibraryValidation.MAX_SECTION_CHARS * 5
+internal const val MAX_FIELD_CHARS = LibraryValidation.MAX_SECTION_CHARS * 5

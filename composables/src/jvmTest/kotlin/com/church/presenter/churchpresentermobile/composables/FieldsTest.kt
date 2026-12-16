@@ -2,6 +2,10 @@
 
 package com.church.presenter.churchpresentermobile.composables
 
+import kotlin.test.assertTrue
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.getValue
@@ -72,6 +76,40 @@ class FieldsTest {
         warning = null
         waitForIdle()
         onNodeWithText("Help").assertExists()
+    }
+
+    @Test
+    fun anErrorIsReadOutWithTheField() = runComposeUiTest {
+        var error by mutableStateOf<String?>("Required")
+        themed { TextField("", {}, label = "Title", error = error) }
+        onNode(hasSetTextAction()).assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, "Required"))
+        error = null
+        waitForIdle()
+        onNode(hasSetTextAction()).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+    }
+
+    @Test
+    fun theKeyboardActionKeyReachesTheCaller() = runComposeUiTest {
+        var went = false
+        themed {
+            TextField(
+                "example.com",
+                {},
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
+                keyboardActions = KeyboardActions(onGo = { went = true }),
+            )
+        }
+        onNode(hasSetTextAction()).performImeAction()
+        assertTrue(went)
+    }
+
+    @Test
+    fun aParagraphSeparatorNeitherShowsNorReachesTheCaller() = runComposeUiTest {
+        var text by mutableStateOf("Amazing\u2029Grace")
+        themed { TextField(text, { text = it }) }
+        onNode(hasSetTextAction()).assert(hasText("Amazing\nGrace"))
+        onNode(hasSetTextAction()).performTextReplacement("How\u2029Great")
+        assertEquals("How\nGreat", text)
     }
 
     @Test

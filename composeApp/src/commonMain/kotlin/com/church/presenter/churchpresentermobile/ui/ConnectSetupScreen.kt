@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +29,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -166,7 +167,7 @@ fun ConnectSetupScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
@@ -255,41 +256,35 @@ fun ConnectSetupScreen(
                         )
                         Spacer(Modifier.height(8.dp))
                     }
-                    OutlinedTextField(
-                        value = hostInput.layoutSafe(), onValueChange = { hostInput = it.layoutSafe() },
+                    TextField(
+                        value = hostInput,
+                        onValueChange = { hostInput = it },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_HOST),
-                        label = { Text(stringResource(Res.string.settings_host_label)) },
-                        placeholder = { Text(stringResource(Res.string.settings_host_placeholder)) },
-                        isError = manualHostError != null,
-                        supportingText = manualHostError?.let { msg ->
-                            { Text(msg, color = MaterialTheme.colorScheme.error) }
-                        },
-                        singleLine = true,
+                        label = stringResource(Res.string.settings_host_label),
+                        placeholder = stringResource(Res.string.settings_host_placeholder),
+                        error = manualHostError,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                     )
                     Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = portInput.layoutSafe(), onValueChange = { portInput = it.layoutSafe() },
+                    TextField(
+                        value = portInput,
+                        onValueChange = { portInput = it },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_PORT),
-                        label = { Text(stringResource(Res.string.settings_port_label)) },
-                        placeholder = { Text(stringResource(Res.string.settings_port_placeholder)) },
-                        isError = manualPortError != null,
-                        supportingText = manualPortError?.let { msg ->
-                            { Text(msg, color = MaterialTheme.colorScheme.error) }
-                        },
-                        singleLine = true,
+                        label = stringResource(Res.string.settings_port_label),
+                        placeholder = stringResource(Res.string.settings_port_placeholder),
+                        error = manualPortError,
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
                             imeAction = ImeAction.Next,
                         ),
                     )
                     Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = apiKeyInput.layoutSafe(), onValueChange = { apiKeyInput = it.layoutSafe() },
+                    TextField(
+                        value = apiKeyInput,
+                        onValueChange = { apiKeyInput = it },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_API_KEY),
-                        label = { Text(stringResource(Res.string.settings_api_key_label)) },
-                        placeholder = { Text(stringResource(Res.string.settings_api_key_placeholder)) },
-                        singleLine = true,
+                        label = stringResource(Res.string.settings_api_key_label),
+                        placeholder = stringResource(Res.string.settings_api_key_placeholder),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Password,
                             imeAction = ImeAction.Done,

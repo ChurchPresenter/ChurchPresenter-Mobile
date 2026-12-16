@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -109,7 +111,6 @@ import com.church.presenter.churchpresentermobile.ui.LibraryListPaneWidth
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
-import com.church.presenter.churchpresentermobile.ui.SearchField
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
@@ -217,9 +218,10 @@ fun LibraryScreen(
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             SearchField(
-                value = query,
-                onValueChange = viewModel::setQuery,
+                query = query,
+                onQueryChange = viewModel::setQuery,
                 placeholder = stringResource(Res.string.library_search_placeholder),
+                clearContentDescription = stringResource(Res.string.action_clear),
                 modifier = Modifier.testTag(LibraryTags.SEARCH),
             )
 

@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -104,12 +107,13 @@ fun SongsListScreen(
 
         // ── Search ────────────────────────────────────────────────────────
         SearchField(
-            value = searchQuery,
-            onValueChange = onSearchQueryChange,
+            query = searchQuery,
+            onQueryChange = onSearchQueryChange,
             placeholder = stringResource(Res.string.songs_table_search_placeholder),
+            clearContentDescription = stringResource(Res.string.action_clear),
             modifier = Modifier
                 .testTag(UiTags.SONGS_SEARCH)
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         )
 
         // ── Overline: ALL SONGS / book filter  ·  N songs ────────────────

@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.runtime.getValue
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
@@ -299,7 +301,13 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
             Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 20.dp, bottom = 14.dp)) {
                 SourceTabs(ui.filter.source, vm::setSource)
                 Box(Modifier.height(12.dp))
-                CatalogSearch(ui.filter.query, vm::setQuery, countedSearchPlaceholder(ui.view), height = 44)
+                SearchField(
+                    query = ui.filter.query,
+                    onQueryChange = vm::setQuery,
+                    placeholder = countedSearchPlaceholder(ui.view),
+                    clearContentDescription = stringResource(Res.string.action_clear),
+                    modifier = Modifier.testTag(BiblesTags.CATALOG_SEARCH),
+                )
                 Box(Modifier.height(12.dp))
                 Box {
                     LanguageButton(ui.view, ui.filter.language, open = picking, height = 44) { picking = !picking }

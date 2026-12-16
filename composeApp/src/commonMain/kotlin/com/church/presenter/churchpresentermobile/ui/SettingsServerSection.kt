@@ -1,5 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.strings.cd_show_key
+import com.church.presenter.churchpresentermobile.strings.cd_hide_key
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.field.PasswordField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.getValue
@@ -26,8 +31,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,7 +44,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -53,7 +55,6 @@ import com.church.presenter.churchpresentermobile.strings.settings_allowed
 import com.church.presenter.churchpresentermobile.strings.settings_api_key_hint
 import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
 import com.church.presenter.churchpresentermobile.strings.settings_api_key_not_accepted
-import com.church.presenter.churchpresentermobile.strings.settings_api_key_placeholder
 import com.church.presenter.churchpresentermobile.strings.settings_device_can
 import com.church.presenter.churchpresentermobile.strings.settings_draft_url_label
 import com.church.presenter.churchpresentermobile.strings.settings_host_label
@@ -132,7 +133,6 @@ internal fun ServerSection(
     twoPane: Boolean,
 ) {
     val colors = LocalAppColors.current
-    var apiKeyVisible by remember { mutableStateOf(false) }
     val verdict = status?.let { serverVerdict(it) }
     val saved = "${appSettings.host}:${appSettings.port}"
     val address = draft.address(saved = appSettings)
@@ -181,43 +181,35 @@ internal fun ServerSection(
         }
         LookCard(padding = PaddingValues(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                LabelledField(
-                    label = stringResource(Res.string.settings_host_label),
+                TextField(
                     value = draft.host,
                     onValueChange = edits.onHost,
+                    modifier = Modifier.weight(2f).testTag(UiTags.SETTINGS_HOST),
+                    label = stringResource(Res.string.settings_host_label),
                     placeholder = stringResource(Res.string.settings_host_placeholder),
-                    mono = true,
-                    keyboardType = KeyboardType.Uri,
                     error = draft.hostError
                         ?: noAnswer.takeIf { verdict?.blame == FieldBlame.HOST },
-                    fieldModifier = Modifier.testTag(UiTags.SETTINGS_HOST),
-                    modifier = Modifier.weight(2f),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
-                LabelledField(
-                    label = stringResource(Res.string.settings_port_label),
+                TextField(
                     value = draft.port,
                     onValueChange = edits.onPort,
+                    modifier = Modifier.weight(1f).testTag(UiTags.SETTINGS_PORT),
+                    label = stringResource(Res.string.settings_port_label),
                     placeholder = stringResource(Res.string.settings_port_placeholder),
-                    mono = true,
-                    keyboardType = KeyboardType.Number,
                     error = draft.portError,
-                    fieldModifier = Modifier.testTag(UiTags.SETTINGS_PORT),
-                    modifier = Modifier.weight(1f),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
             }
-            LabelledField(
-                label = stringResource(Res.string.settings_api_key_label),
+            PasswordField(
                 value = draft.apiKey,
                 onValueChange = edits.onApiKey,
-                placeholder = stringResource(Res.string.settings_api_key_placeholder),
-                password = true,
-                passwordVisible = apiKeyVisible,
-                onTogglePasswordVisible = { apiKeyVisible = !apiKeyVisible },
-                keyboardType = KeyboardType.Password,
-                imeAction = ImeAction.Done,
-                hint = stringResource(Res.string.settings_api_key_hint),
+                label = stringResource(Res.string.settings_api_key_label),
+                showContentDescription = stringResource(Res.string.cd_show_key),
+                hideContentDescription = stringResource(Res.string.cd_hide_key),
+                modifier = Modifier.testTag(UiTags.SETTINGS_API_KEY),
+                helper = stringResource(Res.string.settings_api_key_hint),
                 error = keyRefused.takeIf { verdict?.blame == FieldBlame.KEY },
-                fieldModifier = Modifier.testTag(UiTags.SETTINGS_API_KEY),
             )
         }
         if (draftUrl != null) DraftUrlPreview(draftUrl)

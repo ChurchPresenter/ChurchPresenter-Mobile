@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -55,7 +57,6 @@ import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.model.SectionPalette
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDurations
-import com.church.presenter.churchpresentermobile.ui.SearchField
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ChapterPreview
 import org.jetbrains.compose.resources.stringResource
@@ -148,9 +149,8 @@ internal fun AddToServiceContent(
         SheetTitle(stringResource(Res.string.calendar_add_to, serviceName), onClose = onDismiss)
         Spacer(Modifier.height(12.dp))
         SearchField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier.testTag(PickerTags.PICKER_SEARCH),
+            query = query,
+            onQueryChange = { query = it },
             placeholder = stringResource(
                 when (tab) {
                     PickerTab.BIBLE -> Res.string.calendar_filter_books_or_reference
@@ -159,6 +159,8 @@ internal fun AddToServiceContent(
                     else -> Res.string.calendar_search_songs_or_reference
                 },
             ),
+            clearContentDescription = stringResource(Res.string.action_clear),
+            modifier = Modifier.testTag(PickerTags.PICKER_SEARCH),
         )
         Spacer(Modifier.height(10.dp))
         PickerTabRow(tab, onTab = { tab = it; query = ""; picker.clearSelection() })

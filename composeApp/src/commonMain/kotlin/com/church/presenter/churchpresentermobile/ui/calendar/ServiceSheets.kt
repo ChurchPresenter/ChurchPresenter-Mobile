@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
@@ -165,21 +166,19 @@ internal fun ServiceForm(
 
     SheetTitle(title, onClose = onDismiss, subtitle = subtitle)
     Spacer(Modifier.height(14.dp))
-    CompactField(
-        stringResource(Res.string.calendar_name),
-        name,
-        { name = it },
-        highlighted = true,
+    TextField(
+        value = name,
+        onValueChange = { name = it },
         modifier = Modifier.testTag(SheetTags.SERVICE_NAME),
+        label = stringResource(Res.string.calendar_name),
     )
     Spacer(Modifier.height(12.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        CompactField(
-            label = stringResource(Res.string.calendar_start_time),
+        TextField(
             value = startText,
             onValueChange = { startText = it },
             modifier = Modifier.weight(1f).testTag(SheetTags.SERVICE_START),
-            highlighted = parsedStart == null,
+            label = stringResource(Res.string.calendar_start_time),
         )
         Column(modifier = Modifier.weight(WIDER_COLUMN)) {
             CalendarOverline(stringResource(Res.string.calendar_type))

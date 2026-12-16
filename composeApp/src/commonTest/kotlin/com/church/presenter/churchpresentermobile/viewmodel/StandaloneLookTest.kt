@@ -20,9 +20,9 @@ import io.ktor.utils.io.writeFully
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
-import com.church.presenter.churchpresentermobile.ui.standalone.normaliseHex
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
 import com.church.presenter.churchpresentermobile.ui.standalone.rgbToHex
+import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -174,9 +174,9 @@ class StandaloneLookTest {
     fun whatIsStoredIsAlwaysTheSameShape() {
         // Every renderer reads these, so "abc", "#ABC" and "aabbcc" must not reach them as
         // three different things.
-        assertEquals("#AABBCC", normaliseHex("abc"))
-        assertEquals("#AABBCC", normaliseHex("#AABBCC"))
-        assertEquals("#2A1D5E", normaliseHex(" 2a1d5e "))
+        assertEquals("#AABBCC", parseHexColorOrNull("abc")?.toRgbHex())
+        assertEquals("#AABBCC", parseHexColorOrNull("#AABBCC")?.toRgbHex())
+        assertEquals("#2A1D5E", parseHexColorOrNull(" 2a1d5e ")?.toRgbHex())
     }
 
     // ── Image backdrop ───────────────────────────────────────────────────────

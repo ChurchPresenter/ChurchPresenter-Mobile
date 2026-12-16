@@ -1,9 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,14 +12,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -34,7 +31,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -47,10 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -331,26 +324,13 @@ internal fun QuestionEditor(
 
         Spacer(Modifier.height(16.dp))
         // Editable text field with accent focus ring
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 110.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(colors.inputBg)
-                .border(1.5.dp, colors.accent, RoundedCornerShape(14.dp))
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-        ) {
-            if (text.isEmpty()) {
-                Text(stringResource(Res.string.qa_admin_edit_hint), color = colors.muted, fontSize = 15.sp)
-            }
-            BasicTextField(
-                value = text.layoutSafe(),
-                onValueChange = { if (it.length <= 200) text = it.layoutSafe() },
-                textStyle = TextStyle(color = colors.text, fontSize = 15.sp, lineHeight = (15 * 1.5).sp),
-                cursorBrush = SolidColor(colors.accent),
-                modifier = Modifier.fillMaxWidth().testTag(UiTags.QA_EDIT_TEXT),
-            )
-        }
+        TextField(
+            value = text,
+            onValueChange = { if (it.length <= QUESTION_MAX_CHARS) text = it },
+            modifier = Modifier.fillMaxWidth().testTag(UiTags.QA_EDIT_TEXT),
+            placeholder = stringResource(Res.string.qa_admin_edit_hint),
+            multiline = true,
+        )
 
         Spacer(Modifier.height(8.dp))
         // Meta: submitter + char counter
@@ -424,24 +404,22 @@ internal fun AddQuestionDialog(
         title = { Text(stringResource(Res.string.qa_admin_add_question)) },
         text = {
             ScrollingDialogBody(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = text.layoutSafe(),
-                    onValueChange = { text = it.layoutSafe() },
-                    placeholder = { Text(stringResource(Res.string.qa_admin_add_question_hint)) },
+                TextField(
+                    value = text,
+                    onValueChange = { text = it },
                     modifier = Modifier.fillMaxWidth().testTag(UiTags.QA_ADD_TEXT),
-                    singleLine = false,
-                    maxLines = 5
+                    placeholder = stringResource(Res.string.qa_admin_add_question_hint),
+                    multiline = true,
                 )
                 // Only while nobody has said who they are — once given, the name is
                 // remembered in Settings and this field stops appearing.
                 if (askForName) {
-                    OutlinedTextField(
-                        value = name.layoutSafe(),
-                        onValueChange = { name = it.layoutSafe() },
-                        label = { Text(stringResource(Res.string.qa_admin_add_question_name)) },
-                        placeholder = { Text(stringResource(Res.string.qa_admin_add_question_name_hint)) },
+                    TextField(
+                        value = name,
+                        onValueChange = { name = it },
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.QA_ADD_NAME),
-                        singleLine = true
+                        label = stringResource(Res.string.qa_admin_add_question_name),
+                        placeholder = stringResource(Res.string.qa_admin_add_question_name_hint),
                     )
                 }
             }
@@ -465,3 +443,6 @@ internal fun AddQuestionDialog(
         }
     )
 }
+
+/** The longest question the editor lets the operator type. */
+private const val QUESTION_MAX_CHARS = 200

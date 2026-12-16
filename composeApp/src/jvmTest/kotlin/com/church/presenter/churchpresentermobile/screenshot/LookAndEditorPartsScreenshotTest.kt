@@ -10,7 +10,6 @@ import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.ui.library.DiscardDialog
 import com.church.presenter.churchpresentermobile.ui.library.EditorActions
-import com.church.presenter.churchpresentermobile.ui.library.EditorField
 import com.church.presenter.churchpresentermobile.ui.library.ProblemText
 import com.church.presenter.churchpresentermobile.ui.standalone.LookSheetContent
 import kotlin.test.Test
@@ -64,53 +63,10 @@ class LookAndEditorPartsScreenshotTest {
 
     // ── Editor parts ─────────────────────────────────────────────────────
 
-    @Test
-    fun editorField() = screenshot("editor-field__plain") {
-        Padded { EditorField(label = "Title", value = "Amazing Grace", onValueChange = {}) }
-    }
 
-    @Test
-    fun editorFieldEmpty() = screenshot("editor-field__empty") {
-        Padded { EditorField(label = "Title", value = "", onValueChange = {}) }
-    }
 
-    @Test
-    fun editorFieldWithError() = screenshot("editor-field__error") {
-        Padded {
-            EditorField(
-                label = "Number",
-                value = "",
-                onValueChange = {},
-                error = "A song needs a number",
-            )
-        }
-    }
 
-    @Test
-    fun editorFieldWithWarning() = screenshot("editor-field__warning") {
-        // Amber rather than red, and nothing else about the field changes —
-        // a difference only a picture can hold on to.
-        Padded {
-            EditorField(
-                label = "Number",
-                value = "42",
-                onValueChange = {},
-                warning = "Another song already uses this number",
-            )
-        }
-    }
 
-    @Test
-    fun editorFieldMultiline() = screenshot("editor-field__multiline") {
-        Padded {
-            EditorField(
-                label = "Verse 1",
-                value = "Amazing grace! how sweet the sound\nThat saved a wretch like me!",
-                onValueChange = {},
-                minLines = 4,
-            )
-        }
-    }
 
     @Test
     fun problemTextError() = screenshot("problem-text__error") {

@@ -1,10 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import com.church.presenter.churchpresentermobile.ui.textField
+import com.church.presenter.churchpresentermobile.ui.type
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
@@ -15,7 +17,6 @@ import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.showScreen
-import com.church.presenter.churchpresentermobile.ui.tagged
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -103,10 +104,10 @@ class TvScreensTest {
         click(TvTags.HOME_LIVE)
         awaitThat { exists(TvTags.ADDRESS) }
 
-        tagged(TvTags.ADDRESS).performTextReplacement("192.168.1.20:port")
+        type(TvTags.ADDRESS, "192.168.1.20:port")
         click(TvTags.CONNECT)
 
-        awaitThat { exists(TvTags.ADDRESS_INVALID) }
+        awaitThat { SemanticsProperties.Error in textField(TvTags.ADDRESS).fetchSemanticsNode().config }
         assertNull(settings.tvLastSource)
     }
 
@@ -117,7 +118,7 @@ class TvScreensTest {
         click(TvTags.HOME_LIVE)
         awaitThat { exists(TvTags.ADDRESS) }
 
-        tagged(TvTags.ADDRESS).performTextReplacement("192.168.1.20")
+        type(TvTags.ADDRESS, "192.168.1.20")
         click(TvTags.CONNECT)
 
         awaitThat { exists(TvTags.LIVE) }

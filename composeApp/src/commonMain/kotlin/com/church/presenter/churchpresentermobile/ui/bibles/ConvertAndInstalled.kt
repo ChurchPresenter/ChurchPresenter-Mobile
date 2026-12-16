@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.runtime.getValue
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
@@ -17,7 +18,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_file_open_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_lock_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
@@ -69,7 +69,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -78,14 +77,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.ui.layoutSafe
 import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.library.InstallDetails
 import com.church.presenter.churchpresentermobile.model.InstalledBible
@@ -328,19 +324,17 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
         Modifier.padding(start = 4.dp, top = 22.dp, bottom = 10.dp),
     )
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        FormField(
-            stringResource(Res.string.bibles_convert_field_title),
-            ui.title,
-            actions.onTitle,
-            BiblesTags.CONVERT_TITLE,
-            mono = false,
+        TextField(
+            value = ui.title,
+            onValueChange = actions.onTitle,
+            modifier = Modifier.testTag(BiblesTags.CONVERT_TITLE),
+            label = stringResource(Res.string.bibles_convert_field_title),
         )
-        FormField(
-            stringResource(Res.string.bibles_convert_field_abbreviation),
-            ui.abbreviation,
-            actions.onAbbreviation,
-            BiblesTags.CONVERT_ABBREVIATION,
-            mono = true,
+        TextField(
+            value = ui.abbreviation,
+            onValueChange = actions.onAbbreviation,
+            modifier = Modifier.testTag(BiblesTags.CONVERT_ABBREVIATION),
+            label = stringResource(Res.string.bibles_convert_field_abbreviation),
         )
         Row(
             Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),
@@ -372,42 +366,6 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
                 modifier = Modifier.testTag(BiblesTags.CONVERT_REPLACES).padding(horizontal = 4.dp),
             )
         }
-    }
-}
-
-/** A labelled text field: overline above, the value in a card, accent outline while focused. */
-@Composable
-private fun FormField(label: String, value: String, onValue: (String) -> Unit, tag: String, mono: Boolean) {
-    val colors = LocalAppColors.current
-    var focused by remember { mutableStateOf(false) }
-    Column(Modifier.testTag(tag)) {
-        Text(
-            label.uppercase(),
-            color = colors.muted,
-            fontSize = 9.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.09.em,
-            modifier = Modifier.padding(start = 4.dp, bottom = 7.dp),
-        )
-        BasicTextField(
-            value = value.layoutSafe(),
-            onValueChange = { onValue(it.layoutSafe()) },
-            singleLine = true,
-            textStyle = TextStyle(
-                color = colors.text,
-                fontSize = if (mono) 14.sp else 15.sp,
-                fontWeight = if (mono) FontWeight.SemiBold else FontWeight.Medium,
-                fontFamily = if (mono) MonoFamily else null,
-            ),
-            cursorBrush = SolidColor(colors.accent),
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(colors.cardFill)
-                .border(1.dp, if (focused) colors.accent else colors.cardEdge, RoundedCornerShape(12.dp))
-                .padding(horizontal = 14.dp, vertical = 13.dp)
-                .onFocusChanged { focused = it.isFocused },
-        )
     }
 }
 
