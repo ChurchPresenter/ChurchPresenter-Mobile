@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -15,11 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
 import org.jetbrains.compose.resources.vectorResource
@@ -119,23 +119,13 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
             }
         }
         VerticalDivider()
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                stringResource(Res.string.canvas_opacity),
-                color = colors.muted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-            )
-            Slider(value = opacity, onValueChange = setOpacity, modifier = Modifier.width(110.dp))
-            Text(
-                text = stringResource(Res.string.canvas_percent, (opacity * PERCENT).roundToInt()),
-                color = colors.text,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Monospace,
-                modifier = Modifier.widthIn(min = 34.dp),
-            )
-        }
+        SliderRow(
+            label = stringResource(Res.string.canvas_opacity),
+            value = opacity,
+            onValueChange = setOpacity,
+            valueText = stringResource(Res.string.canvas_percent, (opacity * PERCENT).roundToInt()),
+            modifier = Modifier.width(AppTheme.sizes.size112),
+        )
         VerticalDivider()
         ChromeToggle(
             CanvasChrome.DOCK,
