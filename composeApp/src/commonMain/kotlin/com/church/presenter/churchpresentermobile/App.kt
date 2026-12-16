@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHost
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
@@ -11,9 +13,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.runtime.collectAsState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
@@ -221,7 +220,7 @@ fun App(
         onLaunchPing(pingDeviceId(appSettings.isTelemetryEnabled, appSettings.deviceId))
     }
 
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
     // ── Deep link / QR code: churchpresenter://connect?host=…&port=…&apikey=… ──
     // DeepLinkHandler.appliedCount increments each time a valid URL is applied.
@@ -605,10 +604,7 @@ fun App(
             if (deepLinkOpensSettings(showConnectSetup)) {
                 showSettings = true
             }
-            snackbarHostState.showSnackbar(
-                message  = deepLinkConnectedMsg,
-                duration = SnackbarDuration.Short
-            )
+            toastState.show(deepLinkConnectedMsg)
         }
     }
     // Incremented when a song is added to the schedule; triggers drawer reload
@@ -1097,7 +1093,7 @@ fun App(
 
             Scaffold(
                 containerColor = MaterialTheme.colorScheme.background,
-                snackbarHost = { SnackbarHost(snackbarHostState) },
+                snackbarHost = { ToastHost(toastState) },
                 topBar = { if (!useRail) appHeader() },
                 bottomBar = {
                     Column {

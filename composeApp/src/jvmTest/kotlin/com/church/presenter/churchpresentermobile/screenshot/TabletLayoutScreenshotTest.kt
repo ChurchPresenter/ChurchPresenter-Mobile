@@ -1,11 +1,11 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -352,7 +352,7 @@ class TabletLayoutScreenshotTest {
                     onPickError = {},
                 )
             },
-            snackbarHostState = SnackbarHostState(),
+            toastState = ToastHostState(),
             onMenu = {},
             onSettings = {},
         )

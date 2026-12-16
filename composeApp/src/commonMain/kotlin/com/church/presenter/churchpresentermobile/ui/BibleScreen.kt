@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.composables.field.SearchField
@@ -29,8 +30,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -140,10 +139,10 @@ fun BibleScreen(
     val scheduleAdded       by vm.scheduleAdded.collectAsState()
     val scheduleRefreshTrigger by vm.scheduleRefreshTrigger.collectAsState()
     val toastEvent          by vm.toastEvent.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
     LaunchedEffect(scheduleRefreshTrigger) { if (scheduleRefreshTrigger > 0) onScheduleRefresh() }
-    BibleToasts(toastEvent, snackbarHostState, vm::toastShown)
+    BibleToasts(toastEvent, toastState, vm::toastShown)
 
     ReportBibleNavigation(
         selectedBook, selectedChapter, onNavigationChanged, onRegisterBackAction, vm::navigateBack,
@@ -209,7 +208,7 @@ fun BibleScreen(
             twoPane, selectedBook, selectedChapter, isLoading, vm::refresh,
             errorBanner, booksPane, chaptersPane, versesPane, onMenu, onSettings,
         )
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }
 
@@ -217,13 +216,13 @@ fun BibleScreen(
 @Composable
 private fun BibleToasts(
     toastEvent: ToastEvent?,
-    hostState: SnackbarHostState,
+    hostState: ToastHostState,
     onShown: () -> Unit,
 ) {
     val message = toastEvent?.bibleToastMessage()
     LaunchedEffect(toastEvent) {
         if (message != null) {
-            hostState.showSnackbar(message = message, duration = SnackbarDuration.Short)
+            hostState.show(message)
             onShown()
         }
     }

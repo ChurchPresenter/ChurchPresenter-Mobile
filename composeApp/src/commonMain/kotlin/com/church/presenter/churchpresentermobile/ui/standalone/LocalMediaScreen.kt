@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.ui.TopToastHost
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -18,8 +20,6 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,7 +52,6 @@ import com.church.presenter.churchpresentermobile.ui.MediaSeekBar
 import com.church.presenter.churchpresentermobile.ui.MediaTransportRow
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
 import com.church.presenter.churchpresentermobile.ui.MediaVolume
-import com.church.presenter.churchpresentermobile.ui.ToastHost
 import com.church.presenter.churchpresentermobile.ui.formatTime
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
@@ -99,10 +98,10 @@ fun LocalMediaScreen(
         ?: viewModel(key = "local-media") { LocalMediaViewModel(library, transport, engine) }
     val colors = LocalAppColors.current
     val message by viewModel.message.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
     LaunchedEffect(message) {
         message?.let {
-            snackbarHostState.showSnackbar(it, duration = SnackbarDuration.Short)
+            toastState.show(it)
             viewModel.clearMessage()
         }
     }
@@ -114,7 +113,7 @@ fun LocalMediaScreen(
         MediaTwoPane(
             player = player,
             send = list,
-            snackbarHostState = snackbarHostState,
+            toastState = toastState,
             modifier = modifier,
             onMenu = onMenu,
             onSettings = onSettings,
@@ -131,7 +130,7 @@ fun LocalMediaScreen(
             list()
             Spacer(Modifier.height(24.dp))
         }
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }
 

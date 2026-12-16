@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
@@ -22,8 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -145,12 +144,12 @@ fun AnnouncementsScreen(
     val form by viewModel.form.collectAsState()
     val message by viewModel.message.collectAsState()
     val saved by viewModel.saved.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
     var pickerTarget by remember { mutableStateOf<String?>(null) } // "text" | "background" | null
 
     LaunchedEffect(message) {
-        if (message != null) {
-            snackbarHostState.showSnackbar(message!!, duration = SnackbarDuration.Short)
+        message?.let {
+            toastState.show(it)
             viewModel.clearMessage()
         }
     }
@@ -370,7 +369,7 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(24.dp))
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 
     if (pickerTarget != null) {

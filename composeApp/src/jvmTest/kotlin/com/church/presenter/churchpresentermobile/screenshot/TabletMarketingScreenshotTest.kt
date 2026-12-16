@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -202,7 +202,7 @@ class TabletMarketingScreenshotTest {
                     onPickError = {},
                 )
             },
-            snackbarHostState = SnackbarHostState(),
+            toastState = ToastHostState(),
         )
     }
 

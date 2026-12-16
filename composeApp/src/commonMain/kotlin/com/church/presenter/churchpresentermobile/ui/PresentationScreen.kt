@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import kotlin.math.roundToInt
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
@@ -38,8 +39,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -158,14 +157,14 @@ fun PresentationScreen(
     val scheduleRefreshTrigger by viewModel.scheduleRefreshTrigger.collectAsState()
     val toastEvent by viewModel.toastEvent.collectAsState()
 
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
     val coroutineScope = rememberCoroutineScope()
     val uploadBlockedMsg = stringResource(Res.string.upload_blocked_toast)
 
     val toastMessage = toastEvent?.presentationToastMessage()
     LaunchedEffect(toastEvent) {
         if (toastMessage != null) {
-            snackbarHostState.showSnackbar(message = toastMessage, duration = SnackbarDuration.Short)
+            toastState.show(toastMessage)
             viewModel.toastShown()
         }
     }
@@ -369,10 +368,7 @@ fun PresentationScreen(
                         modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD_BLOCKED),
                         onClick = {
                             coroutineScope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message  = uploadBlockedMsg,
-                                    duration = SnackbarDuration.Long,
-                                )
+                                toastState.show(uploadBlockedMsg)
                             }
                         },
                     )
@@ -380,7 +376,7 @@ fun PresentationScreen(
             )
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
 
         // Non-dismissible upload overlay — shown until the upload completes
         if (isUploading) {
