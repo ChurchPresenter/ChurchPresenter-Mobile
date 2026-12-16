@@ -2,6 +2,7 @@
 
 package com.church.presenter.churchpresentermobile.composables
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,9 +25,9 @@ import com.church.presenter.churchpresentermobile.composables.model.ChipColor
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
-import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import org.jetbrains.compose.resources.vectorResource
 
 class ChipsTest {
 
@@ -56,6 +57,22 @@ class ChipsTest {
         themed(dark = true) { ActionChip("John 3:16", { inserted++ }, color = ChipColor.Bible) }
         onNodeWithText("John 3:16").performClick()
         assertEquals(1, inserted)
+    }
+
+    @Test
+    fun aChipThatOpensAMenuStillTaps() = runComposeUiTest {
+        var opened = 0
+        var toggled = 0
+        themed {
+            Column {
+                ActionChip("KJV", { opened++ }, dropdown = true)
+                FilterChip("Year", selected = true, onSelectedChange = { toggled++ }, dropdown = true)
+            }
+        }
+        onNodeWithText("KJV").performClick()
+        onNodeWithText("Year").performClick()
+        assertEquals(1, opened)
+        assertEquals(1, toggled)
     }
 
     @Test

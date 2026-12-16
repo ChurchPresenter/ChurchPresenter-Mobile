@@ -29,6 +29,7 @@ import com.church.presenter.churchpresentermobile.composables.model.ChipColor
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 
@@ -46,6 +47,7 @@ import org.jetbrains.compose.resources.vectorResource
  * @param icon a 16dp icon before the label; the check takes its place when on.
  * @param color a content-type tint, for a kind chip.
  * @param enabled whether it can be tapped.
+ * @param dropdown draws a trailing chevron: tapping opens a menu to pick from.
  */
 @Composable
 fun FilterChip(
@@ -57,6 +59,7 @@ fun FilterChip(
     icon: ImageVector? = null,
     color: ChipColor = ChipColor.Neutral,
     enabled: Boolean = true,
+    dropdown: Boolean = false,
 ) {
     val rest = AppTheme.colors.chipRest(selected, color)
     val off = AppTheme.colors.chipRest(false, color)
@@ -75,6 +78,7 @@ fun FilterChip(
             ),
             enabled = enabled,
             leadingIcon = (if (selected) vectorResource(IconsRes.drawable.ic_check) else icon)?.let { chipIcon(it) },
+            trailingIcon = dropdownChevron(dropdown),
             shape = AppTheme.shapes.full,
             colors = SelectableChipColors(
                 containerColor = off.container,
@@ -108,6 +112,7 @@ fun FilterChip(
  * @param icon a 16dp icon before the label.
  * @param color a content-type tint, for a kind chip.
  * @param enabled whether it can be tapped.
+ * @param dropdown draws a trailing chevron: tapping opens a menu to pick from.
  */
 @Composable
 fun ActionChip(
@@ -118,6 +123,7 @@ fun ActionChip(
     icon: ImageVector? = null,
     color: ChipColor = ChipColor.Neutral,
     enabled: Boolean = true,
+    dropdown: Boolean = false,
 ) {
     val rest = AppTheme.colors.chipRest(false, color)
     WithRipple(rest.layer) {
@@ -132,6 +138,7 @@ fun ActionChip(
             ),
             enabled = enabled,
             leadingIcon = icon?.let { chipIcon(it) },
+            trailingIcon = dropdownChevron(dropdown),
             shape = AppTheme.shapes.full,
             colors = chipColors(rest),
             border = chipEdge(rest, enabled),
@@ -256,3 +263,8 @@ private fun chipColors(rest: ControlColors): ChipColors {
 @Composable
 private fun chipEdge(rest: ControlColors, enabled: Boolean): BorderStroke? =
     (if (enabled) rest.edge else disabledChip().edge)?.let { BorderStroke(1.dp, it) }
+
+/** The ▾ after a chip's label when tapping it opens a menu, or nothing. */
+@Composable
+private fun dropdownChevron(dropdown: Boolean): (@Composable () -> Unit)? =
+    if (dropdown) chipIcon(vectorResource(IconsRes.drawable.ic_keyboard_arrow_down)) else null

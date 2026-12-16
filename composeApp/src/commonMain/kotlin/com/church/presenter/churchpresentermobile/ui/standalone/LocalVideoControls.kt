@@ -1,9 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,14 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_hide_source
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
-import com.church.presenter.churchpresentermobile.icons.ic_sensors
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +28,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_hide_source
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_sensors
+import com.church.presenter.churchpresentermobile.model.VideoEndAction
+import com.church.presenter.churchpresentermobile.model.VideoSound
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_end_black
 import com.church.presenter.churchpresentermobile.strings.local_media_end_hold
@@ -59,13 +60,12 @@ import com.church.presenter.churchpresentermobile.strings.local_media_when_ends
 import com.church.presenter.churchpresentermobile.strings.standalone_blank
 import com.church.presenter.churchpresentermobile.strings.standalone_clear
 import com.church.presenter.churchpresentermobile.strings.standalone_live
-import com.church.presenter.churchpresentermobile.model.VideoEndAction
-import com.church.presenter.churchpresentermobile.model.VideoSound
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** What is loaded, and what the hall screen is doing with it. */
 @Composable
@@ -237,15 +237,16 @@ private fun <T> OptionRow(
                     modifier = Modifier.size(18.dp),
                 )
             }
-            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            Menu(expanded = expanded, onDismiss = { expanded = false }) {
                 options.forEach { option ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(optionLabel(option))) },
+                    MenuItem(
+                        text = stringResource(optionLabel(option)),
                         onClick = {
                             onSelect(option)
                             expanded = false
                         },
                         modifier = Modifier.testTag(VideoTags.option(tag, option.toString())),
+                        selected = option == selected,
                     )
                 }
             }

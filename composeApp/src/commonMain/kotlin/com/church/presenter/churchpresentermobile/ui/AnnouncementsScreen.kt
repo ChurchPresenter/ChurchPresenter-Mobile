@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.input.Stepper
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,28 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.selection.Slider
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_close
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
-import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
-import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
-import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
-import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -51,35 +28,55 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
+import com.church.presenter.churchpresentermobile.composables.input.Stepper
+import com.church.presenter.churchpresentermobile.composables.menu.Dropdown
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
+import com.church.presenter.churchpresentermobile.composables.selection.Slider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.model.AnnouncementAnimation
+import com.church.presenter.churchpresentermobile.model.AnnouncementType
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.strings.action_go_live
 import com.church.presenter.churchpresentermobile.strings.announce_anim_fade
 import com.church.presenter.churchpresentermobile.strings.announce_anim_none
 import com.church.presenter.churchpresentermobile.strings.announce_anim_slide_down
 import com.church.presenter.churchpresentermobile.strings.announce_anim_slide_left
 import com.church.presenter.churchpresentermobile.strings.announce_anim_slide_right
 import com.church.presenter.churchpresentermobile.strings.announce_anim_slide_up
+import com.church.presenter.churchpresentermobile.strings.announce_duration_seconds
 import com.church.presenter.churchpresentermobile.strings.announce_type_clock
 import com.church.presenter.churchpresentermobile.strings.announce_type_count_up
 import com.church.presenter.churchpresentermobile.strings.announce_type_countdown
 import com.church.presenter.churchpresentermobile.strings.announce_type_countdown_to_time
 import com.church.presenter.churchpresentermobile.strings.announce_type_text
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.strings.action_go_live
-import com.church.presenter.churchpresentermobile.strings.announce_duration_seconds
 import com.church.presenter.churchpresentermobile.strings.announcements_add_new
 import com.church.presenter.churchpresentermobile.strings.announcements_animation_duration_label
 import com.church.presenter.churchpresentermobile.strings.announcements_clock_desc
@@ -90,8 +87,8 @@ import com.church.presenter.churchpresentermobile.strings.announcements_saved_la
 import com.church.presenter.churchpresentermobile.strings.announcements_text_placeholder
 import com.church.presenter.churchpresentermobile.strings.cd_custom_color
 import com.church.presenter.churchpresentermobile.strings.cd_decrease
-import com.church.presenter.churchpresentermobile.strings.cd_increase
 import com.church.presenter.churchpresentermobile.strings.cd_delete
+import com.church.presenter.churchpresentermobile.strings.cd_increase
 import com.church.presenter.churchpresentermobile.strings.color_picker_title
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
 import com.church.presenter.churchpresentermobile.strings.overline_animation
@@ -105,13 +102,15 @@ import com.church.presenter.churchpresentermobile.strings.stepper_min
 import com.church.presenter.churchpresentermobile.strings.stepper_sec
 import com.church.presenter.churchpresentermobile.strings.swatch_background
 import com.church.presenter.churchpresentermobile.strings.swatch_text
-import kotlin.math.roundToInt
-import org.jetbrains.compose.resources.stringResource
-import com.church.presenter.churchpresentermobile.model.AnnouncementAnimation
-import com.church.presenter.churchpresentermobile.model.AnnouncementType
+import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
+import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementForm
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
+import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val LAST_HOUR = 23
 private const val LAST_MINUTE = 59
@@ -280,10 +279,15 @@ fun AnnouncementsScreen(
             ) { v -> viewModel.update { it.copy(fontSize = v) } }
             Spacer(Modifier.height(14.dp))
             Overline(stringResource(Res.string.overline_animation))
-            AnimationDropdown(
-                form.animation,
-                Modifier.testTag(UiTags.ANNOUNCE_ANIMATION),
-            ) { a -> viewModel.update { it.copy(animation = a) } }
+            Dropdown(
+                selectedKey = form.animation.name,
+                entries = AnnouncementAnimation.entries.map {
+                    MenuEntry.Item(it.name, announcementAnimationLabel(it), testTag = UiTags.announceAnimation(it.name))
+                },
+                onSelect = { key -> viewModel.update { it.copy(animation = AnnouncementAnimation.valueOf(key)) } },
+                label = null,
+                modifier = Modifier.fillMaxWidth().testTag(UiTags.ANNOUNCE_ANIMATION),
+            )
             Spacer(Modifier.height(14.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -598,50 +602,6 @@ private fun LabelledStepper(
             modifier = Modifier.fillMaxWidth(),
             step = step,
         )
-    }
-}
-
-@Composable
-private fun AnimationDropdown(
-    selected: AnnouncementAnimation,
-    modifier: Modifier = Modifier,
-    onSelect: (AnnouncementAnimation) -> Unit,
-) {
-    val colors = LocalAppColors.current
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        Row(
-            modifier = modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(colors.inputBg)
-                .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                .clickable { expanded = true }
-                .padding(horizontal = 14.dp, vertical = 13.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                announcementAnimationLabel(selected),
-                color = colors.text,
-                fontSize = 15.sp,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
-                contentDescription = null,
-                tint = colors.muted,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            AnnouncementAnimation.entries.forEach { a ->
-                DropdownMenuItem(
-                    text = { Text(announcementAnimationLabel(a)) },
-                    onClick = { onSelect(a); expanded = false },
-                    modifier = Modifier.testTag(UiTags.announceAnimation(a.name)),
-                )
-            }
-        }
     }
 }
 

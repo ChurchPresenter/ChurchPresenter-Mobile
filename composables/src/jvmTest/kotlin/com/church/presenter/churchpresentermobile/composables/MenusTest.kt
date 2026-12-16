@@ -11,10 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
@@ -27,10 +28,10 @@ import com.church.presenter.churchpresentermobile.composables.menu.OverflowMenu
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete
-import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import org.jetbrains.compose.resources.vectorResource
 
 class MenusTest {
 
@@ -59,6 +60,21 @@ class MenusTest {
         assertEquals("psalms", picked)
         onNodeWithText("SONGBOOKS").assertDoesNotExist()
         onNodeWithText("Psalms").assertExists()
+    }
+
+    @Test
+    fun aDropdownLineCarriesItsTestTag() = runComposeUiTest {
+        var picked by mutableStateOf<String?>(null)
+        val tagged = listOf(MenuEntry.Item("fade", "Fade", testTag = "anim:fade"), MenuEntry.Item("none", "None"))
+        themed {
+            Box(Modifier.size(400.dp, 600.dp)) {
+                Dropdown(picked, tagged, { picked = it }, label = null, placeholder = "Pick")
+            }
+        }
+        onNodeWithText("Pick").performClick()
+        // A caller whose labels do not resolve in its test runtime picks by tag instead.
+        onNodeWithTag("anim:fade").performClick()
+        assertEquals("fade", picked)
     }
 
     @Test

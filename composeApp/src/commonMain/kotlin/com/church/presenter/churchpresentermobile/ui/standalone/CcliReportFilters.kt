@@ -10,27 +10,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_table_chart_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
@@ -49,6 +33,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_table_chart_outlined
+import com.church.presenter.churchpresentermobile.model.ReportDates
+import com.church.presenter.churchpresentermobile.model.ReportPreset
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.report_all_bibles
@@ -78,19 +78,17 @@ import com.church.presenter.churchpresentermobile.strings.report_tab_bible
 import com.church.presenter.churchpresentermobile.strings.report_tab_count
 import com.church.presenter.churchpresentermobile.strings.report_tab_songs
 import com.church.presenter.churchpresentermobile.strings.report_to
-import com.church.presenter.churchpresentermobile.model.ReportDates
-import com.church.presenter.churchpresentermobile.model.ReportPreset
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.CcliReportViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ReportData
 import com.church.presenter.churchpresentermobile.viewmodel.ReportTab
+import kotlin.time.ExperimentalTime
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import org.jetbrains.compose.resources.stringResource
-import kotlin.time.ExperimentalTime
+import org.jetbrains.compose.resources.vectorResource
 
 /** The quick ranges in chip order. Year is a menu, not a chip, so it is not here. */
 private val QUICK_PRESETS = listOf(
@@ -192,41 +190,20 @@ private fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (pre
 /** "Year ▾" — a menu of the years with plays in them. Highlighted while one is the range. */
 @Composable
 private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val colors = LocalAppColors.current
     var expanded by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
-        Row(
-            modifier = Modifier
-                .testTag(ReportTags.YEAR)
-                .clip(RoundedCornerShape(9.dp))
-                .background(if (selected) colors.accent else colors.inputBg)
-                .clickable(enabled = years.isNotEmpty()) { expanded = true }
-                .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(Res.string.report_range_year),
-                color = if (selected) colors.onAccent else colors.secondary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
-                contentDescription = null,
-                tint = if (selected) colors.onAccent else colors.muted,
-                modifier = Modifier.size(18.dp),
-            )
-        }
-        val menuScroll = rememberScrollState()
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.verticalScrollbar(menuScroll),
-            scrollState = menuScroll,
-        ) {
+        FilterChip(
+            label = stringResource(Res.string.report_range_year),
+            selected = selected,
+            onSelectedChange = { expanded = true },
+            modifier = Modifier.testTag(ReportTags.YEAR),
+            enabled = years.isNotEmpty(),
+            dropdown = true,
+        )
+        Menu(expanded = expanded, onDismiss = { expanded = false }) {
             years.forEach { year ->
-                DropdownMenuItem(
-                    text = { Text(year.toString()) },
+                MenuItem(
+                    text = year.toString(),
                     onClick = { onPick(year); expanded = false },
                     modifier = Modifier.testTag(ReportTags.year(year)),
                 )
@@ -337,24 +314,19 @@ private fun ContentFilterMenu(
                 modifier = Modifier.size(18.dp),
             )
         }
-        val menuScroll = rememberScrollState()
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.verticalScrollbar(menuScroll),
-            scrollState = menuScroll,
-        ) {
-            DropdownMenuItem(
-                text = { Text(allLabel, fontWeight = if (selected == null) FontWeight.Bold else FontWeight.Normal) },
+        Menu(expanded = expanded, onDismiss = { expanded = false }) {
+            MenuItem(
+                text = allLabel,
                 onClick = { onPick(null); expanded = false },
                 modifier = Modifier.testTag(ReportTags.filterOption(null)),
+                selected = selected == null,
             )
             options.forEach { option ->
-                val weight = if (option == selected) FontWeight.Bold else FontWeight.Normal
-                DropdownMenuItem(
-                    text = { Text(nameOf(option), fontWeight = weight) },
+                MenuItem(
+                    text = nameOf(option),
                     onClick = { onPick(option); expanded = false },
                     modifier = Modifier.testTag(ReportTags.filterOption(option)),
+                    selected = option == selected,
                 )
             }
         }

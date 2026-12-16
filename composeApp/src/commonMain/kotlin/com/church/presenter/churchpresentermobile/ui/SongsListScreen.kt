@@ -1,14 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,13 +15,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -38,32 +27,42 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.SyncRequestHandler
+import com.church.presenter.churchpresentermobile.TabNavigationHandler
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.songs_count
 import com.church.presenter.churchpresentermobile.strings.book_filter_all_books
-import com.church.presenter.churchpresentermobile.strings.songs_table_no_match
+import com.church.presenter.churchpresentermobile.strings.empty_action_get_songs
+import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
+import com.church.presenter.churchpresentermobile.strings.songs_count
 import com.church.presenter.churchpresentermobile.strings.songs_empty_local_library
 import com.church.presenter.churchpresentermobile.strings.songs_empty_local_library_body
+import com.church.presenter.churchpresentermobile.strings.songs_table_no_match
 import com.church.presenter.churchpresentermobile.strings.songs_table_no_songs
 import com.church.presenter.churchpresentermobile.strings.songs_table_retry
 import com.church.presenter.churchpresentermobile.strings.songs_table_search_placeholder
-import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.SyncRequestHandler
-import com.church.presenter.churchpresentermobile.TabNavigationHandler
-import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.library.SyncSection
-import com.church.presenter.churchpresentermobile.strings.empty_action_get_songs
-import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Redesigned song list: search field + "ALL SONGS / N songs" overline + song cards
@@ -254,30 +253,19 @@ private fun SongsOverline(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            val menuScroll = rememberScrollState()
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = { expanded = false },
-                modifier = Modifier.verticalScrollbar(menuScroll),
-                scrollState = menuScroll,
-            ) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            allBooksLabel,
-                            fontWeight = if (selectedBook == null) FontWeight.Bold else FontWeight.Normal,
-                        )
-                    },
+            Menu(expanded = expanded, onDismiss = { expanded = false }) {
+                MenuItem(
+                    text = allBooksLabel,
                     onClick = { onBookSelected(null); expanded = false },
                     modifier = Modifier.testTag(UiTags.bookOption(null)),
+                    selected = selectedBook == null,
                 )
                 availableBooks.forEach { book ->
-                    DropdownMenuItem(
-                        text = {
-                            Text(book, fontWeight = if (book == selectedBook) FontWeight.Bold else FontWeight.Normal)
-                        },
+                    MenuItem(
+                        text = book,
                         onClick = { onBookSelected(book); expanded = false },
                         modifier = Modifier.testTag(UiTags.bookOption(book)),
+                        selected = book == selectedBook,
                     )
                 }
             }

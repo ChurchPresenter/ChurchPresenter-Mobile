@@ -16,6 +16,7 @@ sealed interface MenuEntry {
      * @property icon a 20dp icon before the label.
      * @property enabled whether the line can be picked.
      * @property danger draws it in the danger color: delete, disconnect. Put it last.
+     * @property testTag names the line for a UI test, where its label may not resolve.
      */
     @Immutable
     data class Item(
@@ -24,6 +25,7 @@ sealed interface MenuEntry {
         val icon: ImageVector? = null,
         val enabled: Boolean = true,
         val danger: Boolean = false,
+        val testTag: String? = null,
     ) : MenuEntry
 
     /** A title over a group of items. */
