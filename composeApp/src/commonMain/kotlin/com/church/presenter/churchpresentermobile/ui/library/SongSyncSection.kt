@@ -3,7 +3,6 @@ package com.church.presenter.churchpresentermobile.ui.library
 import androidx.compose.foundation.layout.Arrangement
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -200,29 +199,16 @@ internal fun SongSyncSection(
                         )
                     }
                     books.forEach { book ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag(LibraryTags.syncBook(book))
-                                .clickable { viewModel.toggleBook(book) },
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Checkbox(
-                                checked = book in selectedBooks,
-                                onCheckedChange = { viewModel.toggleBook(book) },
-                            )
-                            // With the size of each book stated, "do I want this
-                            // one?" is a question the operator can actually answer.
-                            Text(
-                                text = bookCounts[book]?.let {
-                                    stringResource(Res.string.sync_books_row_count, book, it)
-                                } ?: book,
-                                color = colors.text,
-                                fontSize = 13.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                        Checkbox(
+                            checked = book in selectedBooks,
+                            onCheckedChange = { viewModel.toggleBook(book) },
+                            modifier = Modifier.fillMaxWidth().testTag(LibraryTags.syncBook(book)),
+                            // With the size of each book stated, "do I want this one?" is a
+                            // question the operator can actually answer.
+                            label = bookCounts[book]
+                                ?.let { stringResource(Res.string.sync_books_row_count, book, it) }
+                                ?: book,
+                        )
                     }
                     if (selectedBooks.isEmpty()) {
                         Text(

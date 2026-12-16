@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -203,7 +204,7 @@ internal fun ServiceForm(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ChoiceCard(
                 title = stringResource(Res.string.calendar_blank_service),
-                subtitle = stringResource(Res.string.calendar_blank_service_hint),
+                description = stringResource(Res.string.calendar_blank_service_hint),
                 selected = templateId == null,
                 onClick = { templateId = null },
                 modifier = Modifier.testTag(SheetTags.SERVICE_BLANK),
@@ -211,7 +212,7 @@ internal fun ServiceForm(
             templates.forEach { template ->
                 ChoiceCard(
                     title = template.name,
-                    subtitle = stringResource(
+                    description = stringResource(
                         Res.string.calendar_template_hint,
                         clockText(template.startTime),
                         itemCountText(template.rows),

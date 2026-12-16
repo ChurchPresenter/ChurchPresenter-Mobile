@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.getValue
@@ -17,15 +19,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
-import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_info_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_mail_outline
@@ -192,43 +191,14 @@ private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
         Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             settingsModes.forEachIndexed { index, mode ->
                 val selected = mode == appMode
-                val tint = colors.modeTint(mode)
-                val shape = RoundedCornerShape(18.dp)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (selected) Modifier.halo(tint.copy(alpha = 0.12f), 18.dp) else Modifier)
-                        .clip(shape)
-                        .background(if (selected) tint.copy(alpha = 0.09f) else colors.surface)
-                        .border(1.5.dp, if (selected) tint else colors.border, shape)
-                        .selectable(
-                            selected = selected,
-                            role = Role.RadioButton,
-                            onClick = { if (!selected) onModeTapped(mode) },
-                        )
-                        .testTag(UiTags.settingsMode(index))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    IconTile(vectorResource(mode.icon()), tint, size = 44.dp, radius = 13.dp, iconSize = 22.dp)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            stringResource(mode.titleRes()),
-                            color = colors.text,
-                            fontSize = 16.5.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            letterSpacing = (-0.02).em,
-                        )
-                        Text(
-                            stringResource(modeBody(mode)),
-                            color = colors.muted,
-                            fontSize = 14.sp,
-                            lineHeight = 20.sp,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
-                    }
-                    Box(Modifier.padding(top = 2.dp)) { RadioButton(selected = selected, onClick = null) }
-                }
+                ChoiceCard(
+                    title = stringResource(mode.titleRes()),
+                    selected = selected,
+                    onClick = { if (!selected) onModeTapped(mode) },
+                    modifier = Modifier.testTag(UiTags.settingsMode(index)),
+                    description = stringResource(modeBody(mode)),
+                    icon = vectorResource(mode.icon()),
+                )
             }
         }
         Footnote(stringResource(Res.string.settings_mode_footnote), modifier = Modifier.padding(top = 12.dp))
@@ -335,32 +305,13 @@ private fun DiagnosticsSection(
     Column {
         GroupLabel(stringResource(Res.string.settings_privacy_section))
         LookCard {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        stringResource(Res.string.settings_telemetry_label),
-                        color = colors.text,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Text(
-                        stringResource(Res.string.settings_telemetry_description),
-                        color = colors.muted,
-                        fontSize = 13.5.sp,
-                        lineHeight = 19.5.sp,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-                Switch(
-                    checked = telemetryEnabled,
-                    onCheckedChange = onTelemetry,
-                    modifier = Modifier.testTag(UiTags.SETTINGS_TELEMETRY),
-                )
-            }
+            ToggleRow(
+                label = stringResource(Res.string.settings_telemetry_label),
+                checked = telemetryEnabled,
+                onCheckedChange = onTelemetry,
+                modifier = Modifier.testTag(UiTags.SETTINGS_TELEMETRY),
+                description = stringResource(Res.string.settings_telemetry_description),
+            )
         }
     }
     if (isDebugBuild) DeveloperTools()
