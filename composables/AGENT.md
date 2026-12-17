@@ -17,10 +17,10 @@ and `../CODING_STANDARDS.md` still apply; this file adds what is particular to t
 | `menu/` | `Dropdown`, `OverflowMenu`, `Menu` with `MenuItem` / `MenuHeader` / `MenuDivider` |
 | `list/` | `ListRow`, `ListIconTile`, `ListGroup`, `KeyValueRow`, `PullToRefresh`, `SelectionBar` |
 | `surface/` | `Card` (`CardTitle`, `CardBody`), `HorizontalDivider`, `VerticalDivider`, `SectionGap` |
-| `sheet/` | `BottomSheet`, `SheetAction` |
+| `sheet/` | `BottomSheet` (a `body` slot for anything), `SheetColumn` (the board's padding for actions and forms), `SheetAction` |
 | `navigation/` | `AdaptiveScaffold` (tab bar under 600dp, `CompactNavigationRail` to 839dp, `NavigationRail` from 840dp), `NavigationBar`, `NavigationDrawer`, `TabRow` / `Tab`, `ScreenHeader` |
 | `feedback/` | `Banner`, `Toast` + `ToastHost`, `InlineMessage`, `SectionHeader`, `EmptyState`, `Badge` |
-| `dialog/` | `AlertDialog`, `ColorPickerDialog` |
+| `dialog/` | `AlertDialog` (a string body, or a content slot), `FullScreenDialog`, `ColorPickerDialog` |
 | `live/` | `LiveChip`, `LiveBar` |
 | `progress/` | `LinearProgress`, `ProgressSpinner`, `CircularProgress`, `UploadOverlay` |
 | `model/` | the enums and small classes callers pass in (`ButtonHierarchy`, `ButtonIntent`, `ChipColor`, `TagIntent`, `MenuEntry`, `TabItem`, `NavigationItem`, `SegmentedOption`, the `*Labels` classes…) |

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
@@ -21,10 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -113,7 +111,6 @@ internal fun Int.grouped(): String {
  * Search + Hebrew/Greek filter, entry rows with occurrence counts, and a detail
  * bottom sheet with occurrences / root / definition (tappable links) / KJV usage.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DictionaryScreen(
     viewModel: DictionaryViewModel,
@@ -159,28 +156,9 @@ fun DictionaryScreen(
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
                     .testTag(UiTags.DICT_SEARCH),
             )
-            SegmentedButton(
-                options = listOf(
-                    stringResource(Res.string.dictionary_filter_all),
-                    stringResource(Res.string.dictionary_filter_hebrew),
-                    stringResource(Res.string.dictionary_filter_greek),
-                ).mapIndexed { segment, label ->
-                    SegmentedOption(label, modifier = Modifier.testTag(UiTags.dictFilter(segment)))
-                },
-                selectedIndex = when (filter) {
-                    DictionaryFilter.ALL -> 0
-                    DictionaryFilter.HEBREW -> 1
-                    DictionaryFilter.GREEK -> 2
-                },
-                onSelect = {
-                    viewModel.setFilter(
-                        when (it) {
-                            1 -> DictionaryFilter.HEBREW
-                            2 -> DictionaryFilter.GREEK
-                            else -> DictionaryFilter.ALL
-                        }
-                    )
-                },
+            DictionaryFilterTabs(
+                filter = filter,
+                onSelect = { viewModel.setFilter(it) },
                 modifier = Modifier
                     .padding(horizontal = AppTheme.spacing.spacing16)
                     .padding(bottom = AppTheme.spacing.spacing08),
@@ -200,56 +178,21 @@ fun DictionaryScreen(
                     .padding(bottom = AppTheme.spacing.spacing08),
             )
 
-            when {
-                error != null -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Text(
-                        error!!,
-                        color = colors.danger,
-                        style = AppTheme.typography.bodyMedium,
-                        modifier = Modifier.testTag(UiTags.DICT_ERROR),
-                    )
-                }
-                isLoading && entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    ProgressSpinner(
-                        modifier = Modifier.testTag(UiTags.DICT_LOADING),
-                        size = SpinnerSize.Large,
-                    )
-                }
-                entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Text(
-                        stringResource(Res.string.dictionary_no_entries),
-                        color = colors.muted,
-                        style = AppTheme.typography.labelLargeRegular,
-                        modifier = Modifier.testTag(UiTags.DICT_EMPTY),
-                    )
-                }
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        start = AppTheme.spacing.spacing16,
-                        end = AppTheme.spacing.spacing16,
-                        bottom = AppTheme.spacing.spacing24,
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-                ) {
-                    items(entries, key = { it.number }) { entry ->
-                        EntryRow(
-                            entry = entry,
-                            isLive = projectedNumber == entry.number,
-                            onClick = { viewModel.selectEntry(entry) },
-                            modifier = Modifier.testTag(UiTags.dictEntry(entry.number)),
-                        )
-                    }
-                }
-            }
+            DictionaryResults(
+                error = error,
+                isLoading = isLoading,
+                entries = entries,
+                projectedNumber = projectedNumber,
+                onSelect = { viewModel.selectEntry(it) },
+            )
         }
 
         TopToastHost(toastState)
     }
 
-    if (selectedEntry != null) {
+    selectedEntry?.let { entry ->
         EntryDetailSheet(
-            entry = selectedEntry!!,
+            entry = entry,
             scheduleAdded = scheduleAdded,
             appearsIn = appearsIn,
             appearsInLoading = appearsInLoading,
@@ -258,6 +201,93 @@ fun DictionaryScreen(
             onOpenNumber = { viewModel.selectByNumber(it) },
             onDismiss = { viewModel.clearSelection() },
         )
+    }
+}
+
+/** All / Hebrew / Greek: which testament's lexicon the list draws from. */
+@Composable
+private fun DictionaryFilterTabs(
+    filter: DictionaryFilter,
+    onSelect: (DictionaryFilter) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SegmentedButton(
+        options = listOf(
+            stringResource(Res.string.dictionary_filter_all),
+            stringResource(Res.string.dictionary_filter_hebrew),
+            stringResource(Res.string.dictionary_filter_greek),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(UiTags.dictFilter(segment)))
+        },
+        selectedIndex = when (filter) {
+            DictionaryFilter.ALL -> 0
+            DictionaryFilter.HEBREW -> 1
+            DictionaryFilter.GREEK -> 2
+        },
+        onSelect = {
+            onSelect(
+                when (it) {
+                    1 -> DictionaryFilter.HEBREW
+                    2 -> DictionaryFilter.GREEK
+                    else -> DictionaryFilter.ALL
+                }
+            )
+        },
+        modifier = modifier,
+    )
+}
+
+/** The entry list, or what stands in for it: the error, the first load, or no matches. */
+@Composable
+private fun DictionaryResults(
+    error: String?,
+    isLoading: Boolean,
+    entries: List<StrongsEntry>,
+    projectedNumber: String?,
+    onSelect: (StrongsEntry) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    when {
+        error != null -> Box(Modifier.fillMaxSize(), Alignment.Center) {
+            Text(
+                error,
+                color = colors.danger,
+                style = AppTheme.typography.bodyMedium,
+                modifier = Modifier.testTag(UiTags.DICT_ERROR),
+            )
+        }
+        isLoading && entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
+            ProgressSpinner(
+                modifier = Modifier.testTag(UiTags.DICT_LOADING),
+                size = SpinnerSize.Large,
+            )
+        }
+        entries.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
+            Text(
+                stringResource(Res.string.dictionary_no_entries),
+                color = colors.muted,
+                style = AppTheme.typography.labelLargeRegular,
+                modifier = Modifier.testTag(UiTags.DICT_EMPTY),
+            )
+        }
+        else -> LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = AppTheme.spacing.spacing16,
+                end = AppTheme.spacing.spacing16,
+                bottom = AppTheme.spacing.spacing24,
+            ),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+        ) {
+            items(entries, key = { it.number }) { entry ->
+                EntryRow(
+                    entry = entry,
+                    isLive = projectedNumber == entry.number,
+                    onClick = { onSelect(entry) },
+                    modifier = Modifier.testTag(UiTags.dictEntry(entry.number)),
+                )
+            }
+        }
     }
 }
 
@@ -446,7 +476,6 @@ private fun EntryRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EntryDetailSheet(
     entry: StrongsEntry,
@@ -459,13 +488,7 @@ private fun EntryDetailSheet(
     onDismiss: () -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val sheetState = rememberModalBottomSheetState()
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = colors.sheetBackground,
-        scrimColor = colors.scrim,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         EntryDetail(
             entry = entry,
             scheduleAdded = scheduleAdded,
@@ -482,7 +505,7 @@ private fun EntryDetailSheet(
  * Everything the entry sheet shows, without the sheet around it.
  *
  * `internal` and separate from [EntryDetailSheet] so a test can compose it
- * directly: a `ModalBottomSheet` brings a scrim, a drag handle and a spring
+ * directly: a [BottomSheet] brings a scrim, a drag handle and a spring
  * animation that have nothing to do with what this content says, and none of
  * the words below are reachable until that animation settles.
  */

@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.ui.platform.testTag
@@ -21,10 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,7 +55,6 @@ import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.model.SectionPalette
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDurations
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ChapterPreview
 import org.jetbrains.compose.resources.stringResource
 
@@ -85,7 +82,6 @@ internal class PickedRow(val row: PlanRow, val seconds: Int?)
  * each with the timing panel under it. Adding closes the sheet: the row lands behind it, and a
  * sheet that stays open over the plan hides the very thing that just changed.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AddToServiceSheet(
     serviceName: String,
@@ -95,12 +91,7 @@ internal fun AddToServiceSheet(
     onAdd: (PlanRow, Int?, RowTiming) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.sheetBackground,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         AddToServiceContent(
             serviceName = serviceName,
             serviceStart = serviceStart,
@@ -123,7 +114,6 @@ internal fun AddToServiceContent(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = LocalAppColors.current
     var tab by remember { mutableStateOf(PickerTab.SONGS) }
     var query by remember { mutableStateOf("") }
     var timing by remember { mutableStateOf(TimingDraft()) }

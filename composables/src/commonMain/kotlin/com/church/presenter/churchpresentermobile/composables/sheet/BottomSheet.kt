@@ -28,17 +28,21 @@ import com.church.presenter.churchpresentermobile.composables.defaults.MobileBot
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
- * Actions for an item, or a short form, sliding up from the bottom, from the Bottom sheet
- * board. Top corners 24, Level 4 over the scrim; full width on phones, 640dp at most on
- * tablets; as tall as its content up to 90% of the screen, then it scrolls. A tap on the
- * scrim, back, or dragging it down closes it. Material3's [ModalBottomSheet], restyled.
+ * A sheet sliding up from the bottom, from the Bottom sheet board: top corners 24, Level 4
+ * over the scrim; full width on phones, 640dp at most on tablets. A tap on the scrim, back,
+ * or dragging it down closes it. Material3's [ModalBottomSheet], restyled.
+ *
+ * The sheet draws its frame, handle and [title]; everything under them is the caller's
+ * [body], so a sheet can hold actions, a form, a list or a screen of its own. The body is
+ * given the sheet's full width and at most 90% of the screen's height, and arranges, pads
+ * and scrolls itself: a list brings its own lazy column, actions their own padding.
  *
  * @param onDismiss called once it has closed.
  * @param modifier applied to the sheet.
- * @param title the sheet's title.
- * @param body a muted line under the title.
+ * @param title the sheet's title, over the body.
+ * @param subtitle a muted line under the title.
  * @param dragHandle shows the handle at the top; the sheet can still be dragged without it.
- * @param content [SheetAction] rows, or a form with full-width buttons at the bottom.
+ * @param body what the sheet holds: [SheetAction] rows, a form, a list, anything.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,9 +50,9 @@ fun BottomSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
-    body: String? = null,
+    subtitle: String? = null,
     dragHandle: Boolean = true,
-    content: @Composable ColumnScope.() -> Unit,
+    body: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = AppTheme.colors
     val shape = AppTheme.shapes.radius24Top
@@ -71,29 +75,45 @@ fun BottomSheet(
         Column(
             Modifier
                 .border(MobileBottomSheetDefaults.Hairline, colors.border, shape)
-                .padding(
-                    start = MobileBottomSheetDefaults.SidePadding,
-                    end = MobileBottomSheetDefaults.SidePadding,
-                    bottom = MobileBottomSheetDefaults.BottomPadding,
-                ),
+                .heightIn(max = maxHeight),
         ) {
             if (dragHandle) Handle() else Spacer(Modifier.height(MobileBottomSheetDefaults.TopPadding))
-            Column(
-                Modifier
-                    .heightIn(max = maxHeight)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(MobileBottomSheetDefaults.Gap),
-            ) {
-                if (title != null || body != null) {
-                    Column(Modifier.padding(horizontal = MobileBottomSheetDefaults.TextInset)) {
-                        title?.let { Text(it, style = AppTheme.typography.titleMedium) }
-                        body?.let { Text(it, color = colors.muted, style = AppTheme.typography.bodyMedium) }
-                    }
+            if (title != null || subtitle != null) {
+                Column(
+                    Modifier.padding(
+                        start = MobileBottomSheetDefaults.SidePadding + MobileBottomSheetDefaults.TextInset,
+                        end = MobileBottomSheetDefaults.SidePadding + MobileBottomSheetDefaults.TextInset,
+                        bottom = MobileBottomSheetDefaults.Gap,
+                    ),
+                ) {
+                    title?.let { Text(it, style = AppTheme.typography.titleMedium) }
+                    subtitle?.let { Text(it, color = colors.muted, style = AppTheme.typography.bodyMedium) }
                 }
-                content()
             }
+            body()
         }
     }
+}
+
+/**
+ * The board's padding for a sheet of [SheetAction] rows or a short form: 16 at the sides,
+ * 24 under the last row, rows 10 apart, scrolling once it is taller than the sheet allows.
+ * A body that is a list or a screen of its own does not use it.
+ */
+@Composable
+fun SheetColumn(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(
+                start = MobileBottomSheetDefaults.SidePadding,
+                end = MobileBottomSheetDefaults.SidePadding,
+                bottom = MobileBottomSheetDefaults.BottomPadding,
+            ),
+        verticalArrangement = Arrangement.spacedBy(MobileBottomSheetDefaults.Gap),
+        content = content,
+    )
 }
 
 /** The board's 32×4dp handle, 4dp under the top; Material's sheet does the dragging. */

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -44,11 +45,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -143,7 +141,6 @@ internal fun TranslationSelector(
  * @param onManage Null hides "Manage" — on the web, where nothing can be installed or removed.
  * @param onGetMore Null hides "Get more Bibles" for the same reason.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TranslationSheet(
     installed: List<InstalledBible>,
@@ -154,12 +151,7 @@ internal fun TranslationSheet(
     onDismiss: () -> Unit,
 ) {
     val colors = LocalAppColors.current
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.sheetBackground,
-        shape = AppTheme.shapes.radius24Top,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         TranslationList(
             installed = installed,
             activeId = activeId,
