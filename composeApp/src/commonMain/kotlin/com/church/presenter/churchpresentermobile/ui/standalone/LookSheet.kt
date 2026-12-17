@@ -142,7 +142,7 @@ internal fun LookSheet(
  * Everything the look sheet holds, without the sheet around it.
  *
  * `internal` and separate so the controls can be exercised directly: a
- * `ModalBottomSheet` brings a scrim and a spring animation that say nothing
+ * [BottomSheet] brings a scrim and a spring animation that say nothing
  * about what a switch does to the audience screen.
  */
 @Composable

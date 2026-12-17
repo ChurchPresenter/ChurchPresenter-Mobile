@@ -92,7 +92,7 @@ fun ShareSheet(
  * The sheet's body, without the sheet around it.
  *
  * `internal` and separate so the import flow can be exercised without a
- * `ModalBottomSheet`'s spring animation: the preview, the conflict question and
+ * [BottomSheet]'s spring animation: the preview, the conflict question and
  * the two answers to it are the part that decides whether someone's own edits
  * survive an import.
  */

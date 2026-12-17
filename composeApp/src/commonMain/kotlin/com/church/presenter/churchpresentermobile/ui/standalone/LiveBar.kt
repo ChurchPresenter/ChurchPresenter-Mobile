@@ -277,7 +277,7 @@ private fun LiveViewSheet(viewModel: StandaloneViewModel, onDismiss: () -> Unit)
  *
  * `internal` so a test can drive it directly: whether the preview and the
  * section list agree with the output is the thing worth asserting, and a
- * `ModalBottomSheet`'s animation is in the way of it.
+ * [BottomSheet]'s animation is in the way of it.
  *
  * @param onCleared Called after Clear, which puts the deck down — and with it
  *   the bar this view opened from.
