@@ -1013,7 +1013,6 @@ fun App(
                     inSongDetail -> ScreenHeader(
                         title = songDetailTitle!!,
                         subtitle = songDetailBookName?.takeIf { it.isNotBlank() },
-                        largeTitle = false,
                         onBack = { songNavigateBack?.invoke() },
                         // Null on the rail layout, whose one gear sits in the window's corner.
                         onSettings = paneSettings,
@@ -1023,7 +1022,6 @@ fun App(
                             "${bibleBook!!.displayName} · $chapterLabel $bibleChapter"
                         else bibleBook!!.displayName,
                         subtitle = if (bibleChapter == null) "Select a chapter" else null,
-                        largeTitle = bibleChapter != null,
                         onBack = { bibleNavigateBack?.invoke() },
                         // Null on the rail layout, whose one gear sits in the window's corner.
                         onSettings = paneSettings,
@@ -1081,7 +1079,6 @@ fun App(
                         )
                         else -> ScreenHeader(
                             title = appTitle,
-                            largeTitle = false,
                             onMenu = paneMenu,
                             onSettings = paneSettings
                         )

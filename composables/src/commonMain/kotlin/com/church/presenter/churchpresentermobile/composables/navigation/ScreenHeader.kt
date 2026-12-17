@@ -21,6 +21,7 @@ import com.church.presenter.churchpresentermobile.composables.model.HeaderNaviga
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_menu
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
@@ -34,9 +35,10 @@ import org.jetbrains.compose.resources.vectorResource
  * @param modifier applied to the bar.
  * @param subtitle a line under the title, such as a count.
  * @param navigation the button at the start: [HeaderNavigation.Back] in the primary color,
- *   [HeaderNavigation.Menu] in text-secondary, or none.
- * @param navigationDescription what a screen reader says for that button: "Back", "Menu".
+ *   [HeaderNavigation.Menu] or [HeaderNavigation.Close] in text-secondary, or none.
+ * @param navigationDescription what a screen reader says for that button: "Back", "Menu", "Close".
  * @param onNavigate called when it is pressed.
+ * @param navigationModifier applied to that button, such as a test tag.
  * @param actions 48dp icon buttons at the end, such as the settings tile.
  */
 @Composable
@@ -47,13 +49,14 @@ fun ScreenHeader(
     navigation: HeaderNavigation = HeaderNavigation.None,
     navigationDescription: String = "",
     onNavigate: () -> Unit = {},
+    navigationModifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = AppTheme.colors
     TopAppBar(
         title = { HeaderTitle(title, subtitle) },
         modifier = modifier.fillMaxWidth(),
-        navigationIcon = { HeaderNavigationButton(navigation, navigationDescription, onNavigate) },
+        navigationIcon = { HeaderNavigationButton(navigation, navigationDescription, onNavigate, navigationModifier) },
         actions = actions,
         expandedHeight = if (subtitle != null) ScreenHeaderDefaults.HeightWithSubtitle else ScreenHeaderDefaults.Height,
         windowInsets = WindowInsets(0),
@@ -69,18 +72,31 @@ fun ScreenHeader(
 }
 
 @Composable
-private fun HeaderNavigationButton(navigation: HeaderNavigation, description: String, onNavigate: () -> Unit) {
+private fun HeaderNavigationButton(
+    navigation: HeaderNavigation,
+    description: String,
+    onNavigate: () -> Unit,
+    modifier: Modifier,
+) {
     when (navigation) {
         HeaderNavigation.Back -> IconButton(
             icon = vectorResource(IconsRes.drawable.ic_arrow_back),
             contentDescription = description,
             onClick = onNavigate,
+            modifier = modifier,
             style = IconButtonStyle.Accent,
         )
         HeaderNavigation.Menu -> IconButton(
             icon = vectorResource(IconsRes.drawable.ic_menu),
             contentDescription = description,
             onClick = onNavigate,
+            modifier = modifier,
+        )
+        HeaderNavigation.Close -> IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_close),
+            contentDescription = description,
+            onClick = onNavigate,
+            modifier = modifier,
         )
         HeaderNavigation.None -> Unit
     }

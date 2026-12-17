@@ -89,14 +89,11 @@ class ScreenHeaderTest {
     }
 
     @Test
-    fun everyTitleSizeAndThemeRenders() = runComposeUiTest {
-        // largeTitle is the top-level look, the compact one is used on sheets;
-        // both read their colors from the palette, so both are checked in both.
+    fun theHeaderRendersInEitherTheme() = runComposeUiTest {
+        // It reads its colors from the palette, so it is checked in both.
         for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
-            for (large in listOf(true, false)) {
-                setContent { AppTheme(themeMode = mode) { ScreenHeader("Songs", largeTitle = large) } }
-                onNodeWithText("Songs").assertExists()
-            }
+            setContent { AppTheme(themeMode = mode) { ScreenHeader("Songs") } }
+            onNodeWithText("Songs").assertExists()
         }
     }
 }

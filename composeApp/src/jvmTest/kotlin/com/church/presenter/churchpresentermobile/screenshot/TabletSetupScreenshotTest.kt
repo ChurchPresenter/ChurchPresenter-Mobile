@@ -179,7 +179,7 @@ class TabletSetupScreenshotTest {
                     Column(Modifier.width(380.dp).fillMaxHeight()) { ScreenHeader(title = "Songs") }
                     VerticalDivider(fullHeight = true)
                     Column(Modifier.weight(1f).fillMaxHeight()) {
-                        ScreenHeader(title = "Amazing Grace", subtitle = "Hymns", largeTitle = false)
+                        ScreenHeader(title = "Amazing Grace", subtitle = "Hymns")
                     }
                 }
                 GearButton(

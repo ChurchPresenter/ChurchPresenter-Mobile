@@ -59,8 +59,7 @@ class ChromeScreenshotTest {
 
     @Test
     fun headerCompact() = screenshot("screen-header__compact") {
-        // largeTitle = false is what a pushed detail screen uses; the title sits
-        // on one line with the controls rather than below them.
-        ScreenHeader(title = "Settings", largeTitle = false, onBack = {})
+        // What a pushed detail screen uses: a back arrow and no gear.
+        ScreenHeader(title = "Settings", onBack = {})
     }
 }

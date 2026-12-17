@@ -126,7 +126,6 @@ fun SongEditorScreen(
             title = stringResource(
                 if (songId == null) Res.string.editor_song_new_title else Res.string.editor_song_edit_title
             ),
-            largeTitle = false,
             onBack = close,
         )
 
