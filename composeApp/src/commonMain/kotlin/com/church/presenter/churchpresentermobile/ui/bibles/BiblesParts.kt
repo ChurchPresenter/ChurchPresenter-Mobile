@@ -56,11 +56,11 @@ internal fun BiblesCard(
 internal fun FactRows(rows: List<Pair<String, @Composable RowScope.() -> Unit>>, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     BiblesCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+        Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing04)) {
             rows.forEachIndexed { index, (label, value) ->
                 if (index > 0) HorizontalDivider()
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing12),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -81,7 +81,7 @@ internal fun FactValue(text: String) {
         style = AppTheme.typography.labelMedium,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(start = 16.dp),
+        modifier = Modifier.padding(start = AppTheme.spacing.spacing16),
     )
 }
 

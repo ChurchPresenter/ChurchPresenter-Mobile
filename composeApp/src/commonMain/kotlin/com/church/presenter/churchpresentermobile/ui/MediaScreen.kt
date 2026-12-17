@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_title
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.normalizeUrl
@@ -162,12 +163,12 @@ fun MediaScreen(
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         ) {
             playerPane()
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             sendPane()
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
         TopToastHost(toastState)
@@ -215,7 +216,7 @@ internal fun MediaTwoPane(
                     modifier = Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
                 ) {
                     player()
                 }
@@ -228,14 +229,14 @@ internal fun MediaTwoPane(
                     .width(MediaSendPaneWidth)
                     .fillMaxHeight()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
             ) {
                 // The shell floats the window's gear and mode badge over the top-right
                 // corner, which is this pane's top. Leave a header's worth of room so
                 // the first control — Add video, the source picker — is not under them.
                 Spacer(Modifier.statusBarsPadding().height(ShellControlsClearance))
                 send()
-                Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing24))
             }
         }
 

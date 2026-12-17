@@ -47,8 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.announcements_title
@@ -264,16 +264,20 @@ private fun MoreGrid(
     // tile taller than the rest of its row. Seven tiles need no laziness, and a
     // Row can size itself to its tallest child.
     BoxWithConstraints(modifier = modifier.fillMaxSize().background(colors.background)) {
-        val columns = ((maxWidth - MoreGridPadding * 2 + MoreGridGap) / (MoreTileMinWidth + MoreGridGap))
-            .toInt().coerceAtLeast(1)
+        val columns = moreGridColumns(
+            width = maxWidth,
+            margin = AppTheme.spacing.spacing16,
+            gap = AppTheme.spacing.spacing10,
+            minTile = MoreTileMinWidth,
+        )
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(MoreGridPadding),
-            verticalArrangement = Arrangement.spacedBy(MoreGridGap),
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
         ) {
             entries.chunked(columns).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(MoreGridGap),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                 ) {
                     row.forEach { entry ->
                         MoreRow(
@@ -307,8 +311,6 @@ private fun rememberNewBadges(
     return { destination -> label.takeIf { destination in badged } }
 }
 
-private val MoreGridPadding: Dp = 16.dp
-private val MoreGridGap: Dp = 9.dp
 
 @Composable
 private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -326,9 +328,9 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
                 shape = shape,
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Box(
             modifier = Modifier
@@ -340,7 +342,10 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
             Icon(entry.icon, contentDescription = null, tint = colors.accent, modifier = Modifier.size(20.dp))
         }
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+            ) {
                 Text(
                     text = entry.title,
                     color = colors.text,
@@ -464,3 +469,12 @@ fun MoreTwoPane(
         }
     }
 }
+
+/**
+ * How many tiles fit across [width]: as many [minTile]-wide tiles as fit between the
+ * two [margin]s with a [gap] between each, never fewer than one.
+ *
+ * `internal` so a test can check the arithmetic without laying a screen out.
+ */
+internal fun moreGridColumns(width: Dp, margin: Dp, gap: Dp, minTile: Dp): Int =
+    ((width - margin * 2 + gap) / (minTile + gap)).toInt().coerceAtLeast(1)

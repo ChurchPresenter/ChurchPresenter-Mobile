@@ -37,6 +37,7 @@ import com.church.presenter.churchpresentermobile.strings.canvas_minimize_panel
 import com.church.presenter.churchpresentermobile.strings.canvas_show_pen_bar
 import com.church.presenter.churchpresentermobile.strings.canvas_show_tools
 import com.church.presenter.churchpresentermobile.model.CanvasTool
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -103,8 +104,8 @@ internal fun MinimizedRail(
         modifier = modifier
             .testTag(CanvasTags.MINIMIZED_RAIL)
             .floatingPanel(colors, RoundedCornerShape(18.dp))
-            .padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(AppTheme.spacing.spacing08),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         RailButton(tool = active, active = true, onClick = { onPick(active) })
@@ -121,9 +122,9 @@ internal fun MinimizedDock(ink: Color, onRestore: () -> Unit, modifier: Modifier
             .testTag(CanvasTags.MINIMIZED_DOCK)
             .floatingPanel(colors, RoundedCornerShape(18.dp))
             .clickable(role = Role.Button, onClick = onRestore)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Box(Modifier.size(DOCK_DOT).clip(CircleShape).background(ink))
         ChromeToggle(CanvasChrome.DOCK, minimized = true, onToggle = { onRestore() })

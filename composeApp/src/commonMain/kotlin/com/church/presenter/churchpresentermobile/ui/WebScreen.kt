@@ -102,7 +102,7 @@ fun WebScreen(
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         ) {
             // ── URL bar ───────────────────────────────────────────────────
             TextField(
@@ -115,12 +115,12 @@ fun WebScreen(
                 keyboardActions = KeyboardActions(onGo = { viewModel.projectPage() }),
             )
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             // ── On-screen preview ─────────────────────────────────────────
             Overline(stringResource(Res.string.overline_on_screen_preview))
             PreviewCard(url)
 
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             // ── Actions (Clear + Project page — matches design) ───────────
             WebActions(
                 onClear = { viewModel.clearScreen() },
@@ -128,7 +128,7 @@ fun WebScreen(
                 onAddToSchedule = { viewModel.addToSchedule() },
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
             // ── Bookmarks (matches design) ────────────────────────────────
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -144,7 +144,7 @@ fun WebScreen(
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing10))
             if (bookmarks.isEmpty()) {
                 Text(
                     stringResource(Res.string.web_no_bookmarks),
@@ -160,10 +160,10 @@ fun WebScreen(
                         onClick = { viewModel.loadBookmark(bm.id) },
                         onDelete = { viewModel.deleteBookmark(bm.id) },
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
         TopToastHost(toastState)
@@ -174,7 +174,7 @@ fun WebScreen(
 @Composable
 private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedule: () -> Unit) {
     // ── Actions (Clear + Project page — matches design) ───────────
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         StandardButton(
             text = stringResource(Res.string.action_clear),
             onClick = onClear,
@@ -189,7 +189,7 @@ private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedul
             icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
         )
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     // Secondary: add to schedule (queue without going live)
     StandardButton(
         text = stringResource(Res.string.label_add_to_schedule),
@@ -211,7 +211,7 @@ private fun Overline(label: String) {
         color = colors.muted,
         style = AppTheme.typography.overlineSpacing04,
     )
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
 }
 
 @Composable
@@ -229,13 +229,15 @@ private fun PreviewCard(url: String) {
     ) {
         // Browser chrome: three window dots
         Row(
-            modifier = Modifier.fillMaxWidth().height(24.dp).background(colors.inputBg).padding(horizontal = 10.dp),
+            modifier = Modifier.fillMaxWidth().height(
+                24.dp,
+            ).background(colors.inputBg).padding(horizontal = AppTheme.spacing.spacing10),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
         ) {
             Dot(WINDOW_CLOSE_DOT); Dot(WINDOW_MINIMISE_DOT); Dot(WINDOW_ZOOM_DOT)
         }
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+        Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16)) {
             Text(
                 domain,
                 color = colors.text,
@@ -243,11 +245,11 @@ private fun PreviewCard(url: String) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing10))
             FauxLine(FAUX_LINE_SHORT)
-            Spacer(Modifier.height(7.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
             FauxLine(FAUX_LINE_LONG)
-            Spacer(Modifier.height(7.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
             FauxLine(FAUX_LINE_MEDIUM)
         }
     }
@@ -279,9 +281,9 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
             .background(if (isLive) colors.accentTint else colors.surface)
             .border(1.dp, if (isLive) colors.accent else colors.borderSubtle, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 13.dp, vertical = 11.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(
             modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.accentTint),
@@ -302,7 +304,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.height(3.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing04))
             Text(
                 domainOf(bookmark.url).ifBlank { bookmark.url },
                 color = colors.muted,
@@ -315,7 +317,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
             Row(
                 modifier = Modifier.testTag(UiTags.bookmarkLive(bookmark.id)),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
             ) {
                 Box(Modifier.size(6.dp).clip(RoundedCornerShape(3.dp)).background(colors.accent))
                 Text(

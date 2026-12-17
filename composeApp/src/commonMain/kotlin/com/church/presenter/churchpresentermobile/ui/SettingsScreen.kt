@@ -361,7 +361,7 @@ private fun SettingsHeader(
     if (twoPane) {
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(
-                modifier = Modifier.fillMaxWidth().height(68.dp).padding(horizontal = 40.dp),
+                modifier = Modifier.fillMaxWidth().height(68.dp).padding(horizontal = AppTheme.spacing.spacing40),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -381,7 +381,7 @@ private fun SettingsHeader(
             .fillMaxWidth()
             .statusBarsPadding()
             .height(52.dp)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(modifier = Modifier.width(96.dp)) {
@@ -391,7 +391,7 @@ private fun SettingsHeader(
                         .clip(RoundedCornerShape(8.dp))
                         .testTag(UiTags.SETTINGS_BACK)
                         .clickable(role = Role.Button, onClick = onBack)
-                        .padding(vertical = 6.dp),
+                        .padding(vertical = AppTheme.spacing.spacing06),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(

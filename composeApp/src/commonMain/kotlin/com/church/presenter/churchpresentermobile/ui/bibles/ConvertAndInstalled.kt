@@ -98,7 +98,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     Column(modifier.testTag(BiblesTags.CONVERT).fillMaxSize()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing16)) {
             when (val phase = ui.phase) {
                 ConvertPhase.Empty -> ChooseFile(actions.onPick)
                 is ConvertPhase.Installed -> {
@@ -115,7 +115,12 @@ internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modif
             Modifier
                 .fillMaxWidth()
                 .background(colors.bottomBarFill)
-                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 22.dp)
+                .padding(
+                    start = AppTheme.spacing.spacing16,
+                    end = AppTheme.spacing.spacing16,
+                    top = AppTheme.spacing.spacing12,
+                    bottom = AppTheme.spacing.spacing24,
+                )
                 .navigationBarsPadding(),
         ) {
             when (ui.phase) {
@@ -148,7 +153,11 @@ internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modif
 private fun ChooseFile(onPick: () -> Unit) {
     val colors = LocalAppColors.current
     Column(
-        Modifier.fillMaxWidth().padding(top = 64.dp, start = 16.dp, end = 16.dp).clickable(onClick = onPick),
+        Modifier.fillMaxWidth().padding(
+            top = AppTheme.spacing.spacing64,
+            start = AppTheme.spacing.spacing16,
+            end = AppTheme.spacing.spacing16,
+        ).clickable(onClick = onPick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -166,14 +175,14 @@ private fun ChooseFile(onPick: () -> Unit) {
             stringResource(Res.string.bibles_convert_choose),
             color = colors.text,
             style = AppTheme.typography.titleSmall,
-            modifier = Modifier.padding(top = 18.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
         )
         Text(
             stringResource(Res.string.bibles_convert_choose_body),
             color = colors.muted,
             style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing08),
         )
     }
 }
@@ -183,14 +192,17 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
     val colors = LocalAppColors.current
     val phase = ui.phase
     val unreadable = phase is ConvertPhase.Unreadable
-    Overline(stringResource(Res.string.bibles_convert_step_source), Modifier.padding(start = 4.dp, bottom = 10.dp))
+    Overline(
+        stringResource(Res.string.bibles_convert_step_source),
+        Modifier.padding(start = AppTheme.spacing.spacing04, bottom = AppTheme.spacing.spacing10),
+    )
     SourceFileCard(ui.file, unreadable, actions.onPick)
     when (phase) {
         is ConvertPhase.Unreadable -> ErrorCard(phase)
         ConvertPhase.Reading -> Row(
-            Modifier.padding(top = 22.dp, start = 4.dp),
+            Modifier.padding(top = AppTheme.spacing.spacing24, start = AppTheme.spacing.spacing04),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
         ) {
             ProgressSpinner(
                 size = SpinnerSize.Inline,
@@ -206,7 +218,11 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
             if (detected != null) {
                 Overline(
                     stringResource(Res.string.bibles_convert_step_detected),
-                    Modifier.padding(start = 4.dp, top = 22.dp, bottom = 10.dp),
+                    Modifier.padding(
+                        start = AppTheme.spacing.spacing04,
+                        top = AppTheme.spacing.spacing24,
+                        bottom = AppTheme.spacing.spacing10,
+                    ),
                 )
                 FactRows(
                     listOf(
@@ -232,9 +248,9 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
     val zefania = colors.hueOf(BibleXmlFormat.ZEFANIA)
     BiblesCard(Modifier.fillMaxWidth(), edge = if (unreadable) colors.danger.copy(alpha = 0.4f) else colors.cardEdge) {
         Row(
-            Modifier.padding(14.dp),
+            Modifier.padding(AppTheme.spacing.spacing16),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(13.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Box(
                 Modifier
@@ -264,7 +280,7 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
                     sizeLabel(file?.sizeBytes ?: 0),
                     color = colors.muted,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
                 )
             }
             StandardButton(
@@ -282,13 +298,13 @@ private fun ErrorCard(phase: ConvertPhase.Unreadable) {
     Row(
         Modifier
             .testTag(BiblesTags.CONVERT_ERROR)
-            .padding(top = 12.dp)
+            .padding(top = AppTheme.spacing.spacing12)
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(colors.danger.copy(alpha = if (colors.isDark) 0.08f else 0.05f))
             .border(1.dp, colors.danger.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
-            .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(AppTheme.spacing.spacing16),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_error_outline_outlined),
@@ -306,7 +322,7 @@ private fun ErrorCard(phase: ConvertPhase.Unreadable) {
                 failureText(phase.failure),
                 color = colors.secondary,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
         }
     }
@@ -317,9 +333,13 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
     val colors = LocalAppColors.current
     Overline(
         stringResource(Res.string.bibles_convert_step_save),
-        Modifier.padding(start = 4.dp, top = 22.dp, bottom = 10.dp),
+        Modifier.padding(
+            start = AppTheme.spacing.spacing04,
+            top = AppTheme.spacing.spacing24,
+            bottom = AppTheme.spacing.spacing10,
+        ),
     )
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         TextField(
             value = ui.title,
             onValueChange = actions.onTitle,
@@ -333,9 +353,13 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
             label = stringResource(Res.string.bibles_convert_field_abbreviation),
         )
         Row(
-            Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),
+            Modifier.padding(
+                start = AppTheme.spacing.spacing04,
+                end = AppTheme.spacing.spacing04,
+                top = AppTheme.spacing.spacing04,
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         ) {
             Icon(
                 vectorResource(IconsRes.drawable.ic_lock_outlined),
@@ -365,7 +389,9 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
                 stringResource(Res.string.bibles_convert_replaces, ui.savedFileName),
                 color = colors.warning,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.testTag(BiblesTags.CONVERT_REPLACES).padding(horizontal = 4.dp),
+                modifier = Modifier.testTag(
+                    BiblesTags.CONVERT_REPLACES,
+                ).padding(horizontal = AppTheme.spacing.spacing04),
             )
         }
     }
@@ -374,13 +400,13 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
 @Composable
 private fun Preview(reference: String, text: String) {
     val colors = LocalAppColors.current
-    BiblesCard(Modifier.padding(top = 14.dp).fillMaxWidth(), radius = 12.dp) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+    BiblesCard(Modifier.padding(top = AppTheme.spacing.spacing16).fillMaxWidth(), radius = 12.dp) {
+        Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)) {
             Text(
                 stringResource(Res.string.bibles_convert_preview, reference).uppercase(),
                 color = colors.muted,
                 style = AppTheme.typography.overline,
-                modifier = Modifier.padding(bottom = 8.dp),
+                modifier = Modifier.padding(bottom = AppTheme.spacing.spacing08),
             )
             Text(
                 text,
@@ -408,8 +434,10 @@ internal fun InstalledList(
     val colors = LocalAppColors.current
     var confirming by remember { mutableStateOf<InstalledBible?>(null) }
     Column(
-        modifier.testTag(BiblesTags.INSTALLED).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier.testTag(
+            BiblesTags.INSTALLED,
+        ).fillMaxWidth().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         if (installed.isEmpty()) {
             Text(
@@ -417,7 +445,7 @@ internal fun InstalledList(
                 color = colors.muted,
                 style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing48),
             )
         }
         installed.forEach { bible ->
@@ -471,9 +499,14 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
             .background(if (active) colors.chosenFill else colors.cardFill)
             .border(1.dp, if (active) colors.chosenEdge else colors.cardEdge, shape)
             .clickable(onClick = onUse)
-            .padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 6.dp),
+            .padding(
+                start = AppTheme.spacing.spacing16,
+                top = AppTheme.spacing.spacing12,
+                bottom = AppTheme.spacing.spacing12,
+                end = AppTheme.spacing.spacing06,
+            ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_menu_book_outlined),
@@ -497,7 +530,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
                 style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 5.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
         }
         Text(

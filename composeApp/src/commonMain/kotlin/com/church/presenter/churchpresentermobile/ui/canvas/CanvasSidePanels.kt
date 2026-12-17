@@ -101,7 +101,12 @@ internal fun LayersPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit,
             .floatingPanel(colors, RoundedCornerShape(18.dp)),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = AppTheme.spacing.spacing16,
+                end = AppTheme.spacing.spacing16,
+                top = AppTheme.spacing.spacing16,
+                bottom = AppTheme.spacing.spacing12,
+            ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -123,7 +128,7 @@ internal fun LayersPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit,
         LazyColumn(
             state = list,
             modifier = Modifier
-                .padding(8.dp)
+                .padding(AppTheme.spacing.spacing08)
                 .reorderLayers(list, HANDLE_ZONE, drag) { id, steps -> onIntent(CanvasIntent.MoveLayer(id, steps)) },
         ) {
             items(state.page.elements.asReversed(), key = { it.id }) { element ->
@@ -163,9 +168,9 @@ private fun LayerRow(
             .border(1.dp, if (selected) colors.accentBorder else Color.Transparent, shape)
             .semantics { this.selected = selected }
             .clickable { onIntent(CanvasIntent.Select(element.id)) }
-            .padding(10.dp),
+            .padding(AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_drag_indicator_outlined),
@@ -248,7 +253,7 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
             .testTag(CanvasTags.INSERT_PANEL)
             .width(330.dp)
             .floatingPanel(colors, RoundedCornerShape(18.dp))
-            .padding(14.dp),
+            .padding(AppTheme.spacing.spacing16),
     ) {
         Text(
             stringResource(
@@ -256,7 +261,12 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
             ).uppercase(),
             color = colors.muted,
             style = AppTheme.typography.overline,
-            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 10.dp),
+            modifier = Modifier.padding(
+                start = AppTheme.spacing.spacing04,
+                end = AppTheme.spacing.spacing04,
+                top = AppTheme.spacing.spacing02,
+                bottom = AppTheme.spacing.spacing10,
+            ),
         )
         listOf(
             InsertRow(
@@ -295,7 +305,7 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
             style = AppTheme.typography.labelSmall,
             textAlign = TextAlign.Center,
             modifier = Modifier
-                .padding(top = 12.dp)
+                .padding(top = AppTheme.spacing.spacing12)
                 .fillMaxWidth()
                 .drawBehind {
                     drawRoundRect(
@@ -307,7 +317,7 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
                         ),
                     )
                 }
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         )
     }
 }
@@ -332,9 +342,9 @@ private fun InsertSource(row: InsertRow, active: Boolean, onClick: () -> Unit) {
             .border(1.dp, if (active) colors.accentBorder else Color.Transparent, shape)
             .semantics { selected = active }
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 13.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Box(
             modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.control),
@@ -347,7 +357,7 @@ private fun InsertSource(row: InsertRow, active: Boolean, onClick: () -> Unit) {
                 modifier = Modifier.size(20.dp),
             )
         }
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
             Text(stringResource(row.title), color = colors.text, style = AppTheme.typography.labelLarge)
             Text(stringResource(row.hint), color = colors.muted, style = AppTheme.typography.caption)
         }

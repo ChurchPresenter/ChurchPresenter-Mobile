@@ -114,7 +114,7 @@ internal fun ColumnScope.MediaPlayerPane(
 
     MediaArtwork(loaded = loaded, isLive = playback?.isLive == true)
 
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     MediaNowPlaying(
         playback = playback,
         source = source,
@@ -122,7 +122,7 @@ internal fun ColumnScope.MediaPlayerPane(
         uploaded = uploaded,
     )
 
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     MediaSeekBar(
         progress = progress,
         positionMs = playback?.positionMs ?: 0L,
@@ -134,7 +134,7 @@ internal fun ColumnScope.MediaPlayerPane(
         onScrubFinished = onScrubFinished,
     )
 
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing10))
     MediaTransport(
         loaded = loaded,
         isPlaying = playback?.isPlaying == true,
@@ -146,7 +146,7 @@ internal fun ColumnScope.MediaPlayerPane(
         onMute = onMute,
     )
 
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     MediaVolume(volume = playback?.volume ?: 1f, enabled = loaded, onVolume = onVolume)
 }
 
@@ -247,7 +247,7 @@ private fun MediaNowPlaying(
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.testTag(UiTags.MEDIA_TITLE),
     )
-    Spacer(Modifier.height(5.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing06))
     Text(
         subtitle,
         color = colors.muted,
@@ -346,7 +346,7 @@ internal fun MediaTransportRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CircleControl(
@@ -401,7 +401,7 @@ internal fun MediaVolume(
     val colors = LocalAppColors.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_volume_up),

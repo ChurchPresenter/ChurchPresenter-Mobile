@@ -106,7 +106,12 @@ fun ServiceOrderDrawerContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+                .padding(
+                    start = AppTheme.spacing.spacing20,
+                    end = AppTheme.spacing.spacing20,
+                    top = AppTheme.spacing.spacing12,
+                    bottom = AppTheme.spacing.spacing12,
+                ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -145,7 +150,7 @@ fun ServiceOrderDrawerContent(
 
         if (entries.isEmpty()) {
             Box(
-                modifier = Modifier.fillMaxSize().padding(32.dp),
+                modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -204,9 +209,14 @@ private fun ServiceOrderRow(
             .background(if (isLive) colors.accentTint else colors.background)
             .drawBehind { drawRect(color = leftBorder, size = Size(3.dp.toPx(), size.height)) }
             .clickable(onClick = onClick)
-            .padding(start = 20.dp, end = 8.dp, top = 11.dp, bottom = 11.dp),
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing08,
+                top = AppTheme.spacing.spacing12,
+                bottom = AppTheme.spacing.spacing12,
+            ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(
             modifier = Modifier

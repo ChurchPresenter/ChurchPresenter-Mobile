@@ -69,7 +69,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SlidePreview(slide: Slide, total: Int, index: Int, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         OverlineRow(
             label = stringResource(Res.string.standalone_preview),
             trailing = if (total > 0) {
@@ -105,7 +105,7 @@ internal fun SectionList(
         OverlineRow(title)
         LazyColumn(
             modifier = Modifier.fillMaxWidth().heightIn(max = 230.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
         ) {
             itemsIndexed(slides) { i, slide ->
                 val active = i == selectedIndex
@@ -117,9 +117,9 @@ internal fun SectionList(
                         .clip(RoundedCornerShape(9.dp))
                         .background(if (active) colors.accent else Color.Transparent)
                         .clickable { onSelect(i) }
-                        .padding(horizontal = 10.dp, vertical = 9.dp),
+                        .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing10),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                 ) {
                     Text(
                         text = sectionLabel(slides, i),
@@ -168,7 +168,7 @@ internal fun EmptyDeckHint(modifier: Modifier = Modifier) {
             .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
             .padding(AppTheme.spacing.spacing16),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
     ) {
         Text(
             text = stringResource(Res.string.standalone_empty_title),

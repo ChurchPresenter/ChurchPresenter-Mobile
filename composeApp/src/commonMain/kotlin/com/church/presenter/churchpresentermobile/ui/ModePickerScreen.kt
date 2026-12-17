@@ -154,13 +154,21 @@ private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinu
             .fillMaxSize()
             .statusBarsPadding()
             .navigationBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 30.dp),
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing20,
+                bottom = AppTheme.spacing.spacing32,
+            ),
     ) {
         val scroll = rememberScrollState()
         Column(modifier = Modifier.weight(1f).verticalScrollbar(scroll).verticalScroll(scroll)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+            ) {
                 LogoTile(size = 44.dp, radius = 13.dp, crossHeight = 26.dp)
-                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
                     Eyebrow(stringResource(Res.string.start_welcome_to), look.muted)
                     Text(
                         stringResource(Res.string.app_title),
@@ -173,17 +181,20 @@ private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinu
                 text = stringResource(Res.string.start_title),
                 color = look.text,
                 style = AppTheme.typography.displayMedium,
-                modifier = Modifier.padding(top = 26.dp, end = 60.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing28, end = AppTheme.spacing.spacing60),
             )
             Text(
                 text = stringResource(Res.string.start_subtitle),
                 color = look.muted,
                 style = AppTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing08),
             )
             Column(
-                modifier = Modifier.padding(top = 22.dp, bottom = 16.dp).selectableGroup(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(
+                    top = AppTheme.spacing.spacing24,
+                    bottom = AppTheme.spacing.spacing16,
+                ).selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             ) {
                 startModes.forEach { mode ->
                     PhoneModeCard(
@@ -212,9 +223,12 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
             .background(cardBrush(selected, tint))
             .border(1.5.dp, if (selected) tint else look.border, shape)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(16.dp),
+            .padding(AppTheme.spacing.spacing16),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        ) {
             IconTile(vectorResource(mode.icon()), tint, size = 46.dp, radius = 14.dp, iconSize = 24.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -226,13 +240,13 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
                     stringResource(mode.shortRes()),
                     color = look.muted,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
                 )
             }
             RadioButton(selected = selected, onClick = null)
         }
         AnimatedVisibility(visible = selected) {
-            Column(modifier = Modifier.padding(top = 14.dp)) {
+            Column(modifier = Modifier.padding(top = AppTheme.spacing.spacing16)) {
                 val panelShape = RoundedCornerShape(14.dp)
                 Box(
                     modifier = Modifier
@@ -240,20 +254,20 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
                         .clip(panelShape)
                         .background(look.inputBg)
                         .border(1.dp, look.border, panelShape)
-                        .padding(horizontal = 14.dp, vertical = 16.dp),
+                        .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
                     contentAlignment = Alignment.Center,
                 ) {
                     ModePicture(mode = mode, tint = tint, large = false)
                 }
                 Row(
-                    modifier = Modifier.padding(top = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                 ) {
                     Icon(
                         vectorResource(IconsRes.drawable.ic_info_outlined),
                         contentDescription = null,
                         tint = look.muted,
-                        modifier = Modifier.padding(top = 2.dp).size(14.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing02).size(14.dp),
                     )
                     Text(
                         stringResource(mode.needsRes()),

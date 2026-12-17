@@ -238,7 +238,7 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
             tint = tint,
             modifier = Modifier.size(20.dp),
         )
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
             Text(
                 text = status.displayName,
                 color = colors.text,

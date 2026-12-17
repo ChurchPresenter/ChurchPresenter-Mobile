@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,6 +27,7 @@ import com.church.presenter.churchpresentermobile.strings.calendar_section_respo
 import com.church.presenter.churchpresentermobile.strings.calendar_section_word
 import com.church.presenter.churchpresentermobile.strings.calendar_section_worship
 import com.church.presenter.churchpresentermobile.model.SectionPalette
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,7 +57,7 @@ internal fun SectionTab(
     onColor: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         SECTION_SUGGESTIONS.forEach { (nameRes, hex) ->
             val name = stringResource(nameRes)
             if (query.isBlank() || name.contains(query.trim(), ignoreCase = true)) {
@@ -73,7 +73,7 @@ internal fun SectionTab(
                 }
             }
         }
-        SwatchRow(color = color, onColor = onColor, modifier = Modifier.padding(top = 4.dp))
+        SwatchRow(color = color, onColor = onColor, modifier = Modifier.padding(top = AppTheme.spacing.spacing04))
         HintText(stringResource(Res.string.calendar_section_hint))
     }
 }
@@ -81,7 +81,7 @@ internal fun SectionTab(
 /** The section palette as round swatches, the chosen one ringed. */
 @Composable
 internal fun SwatchRow(color: String, onColor: (String) -> Unit, modifier: Modifier = Modifier) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08), modifier = modifier) {
         SectionPalette.ALL.forEach { hex ->
             Box(
                 modifier = Modifier

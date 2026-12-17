@@ -27,6 +27,7 @@ import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER
 import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
 import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
@@ -305,12 +306,10 @@ internal fun <T> PaletteSwatch(
 @Composable
 internal fun SwatchGrid(content: @Composable () -> Unit) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP_ACROSS),
-        verticalArrangement = Arrangement.spacedBy(SWATCH_GAP_DOWN),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) { content() }
 }
 
 /** A panel swatch, as the design sizes it. */
 internal val PANEL_SWATCH = 30.dp
-private val SWATCH_GAP_ACROSS = 10.dp
-private val SWATCH_GAP_DOWN = 9.dp

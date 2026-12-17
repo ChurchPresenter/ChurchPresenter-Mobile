@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_schedule
@@ -69,7 +68,7 @@ fun ScreenHeader(
             .fillMaxWidth()
             .background(colors.background)
             .statusBarsPadding()
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         when {
@@ -117,11 +116,11 @@ fun ScreenHeader(
         // to a folded live bar, and the detail screens (a song, a Bible chapter) have
         // no gear — on a phone in portrait, folding the bar there stranded it.
         LocalHeaderAccessory.current?.let { accessory ->
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing12))
             accessory()
         }
         if (onSettings != null) {
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing12))
             GearButton(onClick = onSettings, modifier = Modifier.testTag(UiTags.HEADER_SETTINGS))
         }
     }

@@ -63,7 +63,12 @@ internal fun CatalogScreen(ui: CatalogUi, actions: CatalogActions, onBack: () ->
                 .fillMaxWidth()
                 .background(colors.background)
                 .statusBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp),
+                .padding(
+                    start = AppTheme.spacing.spacing16,
+                    end = AppTheme.spacing.spacing16,
+                    top = AppTheme.spacing.spacing12,
+                    bottom = AppTheme.spacing.spacing16,
+                ),
         ) {
             BackHeader(
                 title = stringResource(Res.string.bibles_get),
@@ -105,7 +110,7 @@ internal fun BackHeader(
     Row(
         modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         IconButton(
             icon = vectorResource(IconsRes.drawable.ic_arrow_back),
@@ -120,7 +125,7 @@ internal fun BackHeader(
                 subtitle,
                 color = colors.dim.takeIf { !colors.isDark } ?: colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 5.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
         }
     }

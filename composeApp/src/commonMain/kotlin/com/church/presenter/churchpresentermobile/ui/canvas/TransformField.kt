@@ -18,7 +18,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_section_transform
 import com.church.presenter.churchpresentermobile.strings.canvas_skew_horizontal
@@ -32,6 +31,7 @@ import com.church.presenter.churchpresentermobile.model.CanvasBounds
 import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
 import com.church.presenter.churchpresentermobile.model.resizable
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -97,8 +97,8 @@ internal fun TransformSection(
     }
     val sized = resizable(element)
     PanelSectionLabel(stringResource(Res.string.canvas_section_transform))
-    Column(verticalArrangement = Arrangement.spacedBy(FIELD_GAP)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(FIELD_GAP)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             NumberField(stringResource(Res.string.canvas_transform_x), box.left, CanvasTags.TRANSFORM_X) {
                 commit(TransformField.X, it)
             }
@@ -106,13 +106,13 @@ internal fun TransformSection(
                 commit(TransformField.Y, it)
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(FIELD_GAP)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             val width = stringResource(Res.string.canvas_transform_width)
             val height = stringResource(Res.string.canvas_transform_height)
             NumberField(width, box.width, CanvasTags.TRANSFORM_WIDTH, sized) { commit(TransformField.WIDTH, it) }
             NumberField(height, box.height, CanvasTags.TRANSFORM_HEIGHT, sized) { commit(TransformField.HEIGHT, it) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(FIELD_GAP)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             NumberField(
                 stringResource(Res.string.canvas_transform_rotation),
                 element.angle,
@@ -122,7 +122,7 @@ internal fun TransformSection(
         }
         if (element is CanvasElement.Shape) {
             val shapes = options.shapes
-            Row(horizontalArrangement = Arrangement.spacedBy(FIELD_GAP)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 NumberField(
                     stringResource(Res.string.canvas_skew_horizontal),
                     element.skewX,
@@ -177,5 +177,4 @@ private fun RowScope.NumberField(
     )
 }
 
-private val FIELD_GAP = 8.dp
 private const val DEGREES = "°"

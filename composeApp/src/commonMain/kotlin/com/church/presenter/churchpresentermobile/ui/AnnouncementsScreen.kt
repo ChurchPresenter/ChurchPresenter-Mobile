@@ -173,12 +173,12 @@ fun AnnouncementsScreen(
                 }
             }
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             // ── On-screen preview ─────────────────────────────────────────
             Overline(stringResource(Res.string.overline_on_screen_preview))
             PreviewCard(form, Modifier.testTag(UiTags.ANNOUNCE_PREVIEW))
 
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             // ── Text / timer inputs ───────────────────────────────────────
             when (form.type) {
                 AnnouncementType.TEXT -> TextField(
@@ -191,7 +191,7 @@ fun AnnouncementsScreen(
                 AnnouncementType.COUNTDOWN -> {
                     Overline(stringResource(Res.string.overline_duration))
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                         modifier = Modifier.testTag(UiTags.ANNOUNCE_COUNTDOWN_FIELDS),
                     ) {
                         LabelledStepper(
@@ -223,7 +223,7 @@ fun AnnouncementsScreen(
                 AnnouncementType.COUNTDOWN_TO_TIME -> {
                     Overline(stringResource(Res.string.overline_target_time))
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                         modifier = Modifier.testTag(UiTags.ANNOUNCE_UNTIL_FIELDS),
                     ) {
                         LabelledStepper(
@@ -252,9 +252,9 @@ fun AnnouncementsScreen(
                 )
             }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             // ── Colors: TEXT + BACKGROUND (matches design) ────────────────
-            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24)) {
                 SwatchGroup(stringResource(Res.string.swatch_text), TEXT_SWATCHES, form.textColor,
                     onSelect = { hex -> viewModel.update { it.copy(textColor = hex) } },
                     onOpenPicker = { pickerTarget = "text" }, group = "text")
@@ -263,7 +263,7 @@ fun AnnouncementsScreen(
                     onOpenPicker = { pickerTarget = "background" }, group = "background")
             }
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             // ── Style extras (font size / animation) ──────────────────────
             LabelledStepper(
                 stringResource(Res.string.stepper_font_size),
@@ -273,7 +273,7 @@ fun AnnouncementsScreen(
                 step = 4,
                 tag = UiTags.ANNOUNCE_FONT_SIZE,
             ) { v -> viewModel.update { it.copy(fontSize = v) } }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             Overline(stringResource(Res.string.overline_animation))
             Dropdown(
                 selectedKey = form.animation.name,
@@ -284,7 +284,7 @@ fun AnnouncementsScreen(
                 label = null,
                 modifier = Modifier.fillMaxWidth().testTag(UiTags.ANNOUNCE_ANIMATION),
             )
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             // The duration in seconds with one decimal (0.5 s steps), e.g. "5.0".
             val halfSecs = form.animationDuration / 500
             val secondsLabel = "${halfSecs / 2}.${if (halfSecs % 2 == 0) "0" else "5"}"
@@ -298,9 +298,9 @@ fun AnnouncementsScreen(
                 steps = 59, // 0–30 s in 0.5 s increments
             )
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             // ── Actions (Clear + Show on screen — matches design) ─────────
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
                 StandardButton(
                     text = stringResource(Res.string.action_clear),
                     onClick = { viewModel.clearScreen() },
@@ -315,7 +315,7 @@ fun AnnouncementsScreen(
                     icon = vectorResource(IconsRes.drawable.ic_play_arrow),
                 )
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing12))
             // Secondary: add to schedule (queue without going live)
             StandardButton(
                 text = stringResource(Res.string.label_add_to_schedule),
@@ -327,7 +327,7 @@ fun AnnouncementsScreen(
                 fullWidth = true,
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
             // ── Saved (matches design) ────────────────────────────────────
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -343,7 +343,7 @@ fun AnnouncementsScreen(
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing10))
             if (saved.isEmpty()) {
                 Text(
                     stringResource(Res.string.announcements_no_saved),
@@ -360,10 +360,10 @@ fun AnnouncementsScreen(
                         modifier = Modifier.testTag(UiTags.savedAnnouncement(item.id)),
                         deleteModifier = Modifier.testTag(UiTags.savedAnnouncementDelete(item.id)),
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
         TopToastHost(toastState)
@@ -394,7 +394,7 @@ private fun Overline(label: String) {
         color = colors.muted,
         style = AppTheme.typography.overlineSpacing04,
     )
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
 }
 
 @Composable
@@ -410,7 +410,7 @@ private fun SwatchGroup(
     val isCustom = swatches.none { it.equals(selected, ignoreCase = true) }
     Column {
         Overline(label)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
             swatches.forEach { hex ->
                 val isSel = selected.equals(hex, ignoreCase = true)
                 Box(
@@ -470,9 +470,9 @@ private fun SavedRow(
             .background(colors.surface)
             .border(1.dp, colors.borderSubtle, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(
             modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.accentTint),
@@ -515,7 +515,7 @@ private fun PreviewCard(form: AnnouncementForm, modifier: Modifier = Modifier) {
             .clip(RoundedCornerShape(12.dp))
             .background(parseHex(form.backgroundColor))
             .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-            .padding(16.dp),
+            .padding(AppTheme.spacing.spacing16),
         contentAlignment = Alignment.Center,
     ) {
         Text(

@@ -44,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_add_section
@@ -183,7 +182,7 @@ fun SongEditorScreen(
             }
 
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
                     Text(
                         text = stringResource(Res.string.editor_preview),
                         color = colors.muted,
@@ -296,7 +295,10 @@ private fun SectionCard(
             multiline = true,
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 text = "${index + 1}",
                 color = colors.muted,

@@ -85,7 +85,7 @@ internal fun VideoNowPlaying(title: String?, status: LocalVideoStatus) {
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.testTag(VideoTags.TITLE),
     )
-    Spacer(Modifier.height(5.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing06))
     Text(
         stringResource(label),
         color = tint,
@@ -111,7 +111,7 @@ internal fun VideoScreenActions(
     onAction: (VideoAction) -> Unit,
 ) {
     val live = onScreen && !blank
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         StandardButton(
             text = stringResource(Res.string.standalone_blank),
             onClick = { onAction(VideoAction.ToggleBlank) },
@@ -159,7 +159,7 @@ internal fun VideoOptionsCard(
             .clip(shape)
             .background(colors.surface)
             .border(1.dp, colors.border, shape)
-            .padding(horizontal = 14.dp, vertical = 4.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing04),
     ) {
         OptionRow(
             label = stringResource(Res.string.local_media_when_ends),
@@ -190,7 +190,11 @@ internal fun VideoOptionsCard(
             stringResource(Res.string.local_media_sound_phone_hint),
             color = colors.muted,
             style = AppTheme.typography.caption,
-            modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp).testTag(VideoTags.SOUND_HINT),
+            modifier = Modifier.padding(
+                top = AppTheme.spacing.spacing08,
+                start = AppTheme.spacing.spacing04,
+                end = AppTheme.spacing.spacing04,
+            ).testTag(VideoTags.SOUND_HINT),
         )
     }
 }

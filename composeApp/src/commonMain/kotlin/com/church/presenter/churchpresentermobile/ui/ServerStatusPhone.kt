@@ -74,7 +74,7 @@ internal fun ServerStatusPhone(
             .fillMaxSize()
             .verticalScrollWithScrollbar(rememberScrollState())
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         when (state) {
             is StatusUiState.Loading -> PhoneLoading()
@@ -105,8 +105,8 @@ internal fun ServerStatusPhone(
 @Composable
 private fun PhoneLoading() {
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 48.dp),
-        verticalArrangement   = Arrangement.spacedBy(16.dp),
+        Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing48),
+        verticalArrangement   = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         horizontalAlignment   = Alignment.CenterHorizontally,
     ) {
         ProgressSpinner(
@@ -123,8 +123,8 @@ private fun PhoneLoading() {
 @Composable
 private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: String) {
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 32.dp),
-        verticalArrangement   = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing32),
+        verticalArrangement   = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         horizontalAlignment   = Alignment.CenterHorizontally,
     ) {
         Icon(icon, null,
@@ -165,7 +165,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                        else MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.size(28.dp),
             )
-            Spacer(Modifier.size(12.dp))
+            Spacer(Modifier.size(AppTheme.spacing.spacing12))
             Column {
                 Text(
                     text = if (warnings.isEmpty())
@@ -197,7 +197,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
     // Permissions
     StatusCard(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_PERMISSIONS)) {
         StatusLabel(stringResource(Res.string.status_permissions_title))
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         StatusPermissionRow(stringResource(Res.string.status_permission_present),
             status.permissions.canPresent)
         StatusPermissionRow(stringResource(Res.string.status_permission_schedule),
@@ -209,7 +209,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
     // Content (bibles + songbooks)
     StatusCard {
         StatusLabel(stringResource(Res.string.settings_status_bibles))
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
             text = if (status.bibles.isEmpty()) stringResource(Res.string.settings_status_none)
                    else status.bibles.joinToString("\n") { "• $it" },
@@ -217,9 +217,9 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_BIBLES),
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
         StatusLabel(stringResource(Res.string.settings_status_songbooks))
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
             text = if (status.songbooks.isEmpty()) stringResource(Res.string.settings_status_none)
                    else status.songbooks.joinToString("\n") { "• $it" },
@@ -236,11 +236,11 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_WARNINGS),
         ) {
             warnings.forEach { warning ->
-                Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.Top) {
+                Row(Modifier.padding(vertical = AppTheme.spacing.spacing04), verticalAlignment = Alignment.Top) {
                     Icon(vectorResource(IconsRes.drawable.ic_warning), null,
                         tint = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.size(14.dp).padding(top = 1.dp))
-                    Spacer(Modifier.size(8.dp))
+                        modifier = Modifier.size(14.dp).padding(top = AppTheme.spacing.spacing02))
+                    Spacer(Modifier.size(AppTheme.spacing.spacing08))
                     Text(
                         warning::class.simpleName ?: warning.toString(),
                         style = AppTheme.typography.caption,
@@ -263,7 +263,7 @@ private fun StatusCard(
     content: @Composable () -> Unit,
 ) {
     Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = containerColor)) {
-        Column(Modifier.padding(12.dp)) { content() }
+        Column(Modifier.padding(AppTheme.spacing.spacing12)) { content() }
     }
 }
 
@@ -274,13 +274,13 @@ private fun StatusLabel(text: String) {
 
 @Composable
 private fun StatusPermissionRow(label: String, granted: Boolean) {
-    Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(vertical = AppTheme.spacing.spacing04), verticalAlignment = Alignment.CenterVertically) {
         Icon(
             vectorResource(if (granted) IconsRes.drawable.ic_check_circle else IconsRes.drawable.ic_warning), null,
             tint = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.size(14.dp),
         )
-        Spacer(Modifier.size(6.dp))
+        Spacer(Modifier.size(AppTheme.spacing.spacing06))
         Text(label, style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f),
             color = if (granted) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error)

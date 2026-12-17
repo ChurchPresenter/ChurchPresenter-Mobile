@@ -140,9 +140,9 @@ import kotlin.math.roundToInt
 internal fun ShapesPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) -> Unit) {
     val shapes = options.shapes
     PanelSectionLabel(stringResource(Res.string.canvas_section_shape), first = true)
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         CanvasShape.entries.chunked(SHAPES_PER_ROW).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
                 row.forEach { shape ->
                     OptionTile(
                         icon = vectorResource(shape.icon()),
@@ -234,7 +234,7 @@ private fun CanvasShape.icon(): DrawableResource = when (this) {
 internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) -> Unit) {
     val line = options.line
     PanelSectionLabel(stringResource(Res.string.canvas_section_style), first = true)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         listOf(
             Triple(
                 LineStyle.STRAIGHT,
@@ -263,7 +263,7 @@ internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         }
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_ends))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         LineEndChoice(Res.string.canvas_line_start, line.start, Modifier.weight(1f)) {
             onOptions(options.copy(line = line.copy(start = it)))
         }
@@ -312,7 +312,10 @@ private fun LineEndChoice(
     onPick: (LineEnd) -> Unit,
 ) {
     Column(modifier) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+        ) {
             listOf(
                 Triple(
                     LineEnd.NONE,
@@ -338,7 +341,7 @@ private fun LineEndChoice(
             stringResource(caption),
             color = canvasColors.muted,
             style = AppTheme.typography.labelSmall,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
         )
     }
 }
@@ -418,7 +421,7 @@ internal fun StickyPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
     val sticky = options.sticky
     val noteShape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomEnd = 12.dp, bottomStart = 6.dp)
     PanelSectionLabel(stringResource(Res.string.canvas_section_color), first = true)
-    Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         StickyColor.entries.forEach { color ->
             Box(Modifier.weight(1f).aspectRatio(1f)) {
                 ColorSwatch(
@@ -476,7 +479,10 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
     val image = options.image
     val hasImage = state.selection.any { it is CanvasElement.Image && !it.locked }
     PanelSectionLabel(stringResource(Res.string.canvas_section_insert_from), first = true)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+    ) {
         listOf(
             ImageSource.CLIPBOARD to Res.string.canvas_source_clipboard,
             ImageSource.PHOTOS to Res.string.canvas_source_photos,
@@ -522,7 +528,10 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
         onOptions(options.copy(image = image.copy(opacity = it)))
     }
     PanelSectionLabel(stringResource(Res.string.canvas_section_adjust))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+    ) {
         listOf(
             ImageAdjust.CROP to Res.string.canvas_crop,
             ImageAdjust.FLIP to Res.string.canvas_flip,

@@ -66,7 +66,6 @@ import com.church.presenter.churchpresentermobile.bibleimport.BookNames
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
-
 /** The copyright mark in a tinted tile, over the licence's title. */
 @Composable
 private fun LicenceIcon() {
@@ -131,12 +130,14 @@ internal fun LicenceDialog(
                     stringResource(Res.string.bible_catalog_license_subtitle),
                     color = colors.muted,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
                 )
             }
         },
         text = {
-            Column(Modifier.verticalScrollbar(scroll).verticalScroll(scroll).padding(end = SCROLLBAR_GUTTER)) {
+            Column(
+                Modifier.verticalScrollbar(scroll).verticalScroll(scroll).padding(end = AppTheme.spacing.spacing08),
+            ) {
                 LicenceFacts(name, identifier, copyright, source, redistributable)
                 LicenceNote(
                     when (source) {
@@ -151,7 +152,7 @@ internal fun LicenceDialog(
                         stringResource(Res.string.bible_catalog_book_names_english),
                         color = colors.muted,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(top = 12.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
                     )
                 }
                 if (isReinstall) {
@@ -159,7 +160,7 @@ internal fun LicenceDialog(
                         stringResource(Res.string.bibles_licence_reinstall, name),
                         color = colors.danger,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(top = 12.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
                     )
                 }
                 Box(Modifier.testTag(BiblesTags.LICENCE_END).fillMaxWidth().height(1.dp))
@@ -202,8 +203,11 @@ private fun LicenceFacts(
 ) {
     val colors = LocalAppColors.current
     BiblesCard(Modifier.fillMaxWidth(), radius = 12.dp) {
-        Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(AppTheme.spacing.spacing12)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+            ) {
                 Text(
                     name,
                     color = colors.text,
@@ -236,7 +240,7 @@ private fun LicenceFacts(
 @Composable
 private fun FactLine(label: String, value: String) {
     val colors = LocalAppColors.current
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+    Row(Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing02)) {
         Text(label, color = colors.muted, style = AppTheme.typography.caption, modifier = Modifier.width(90.dp))
         Text(value, color = colors.text, style = AppTheme.typography.caption, modifier = Modifier.weight(1f))
     }
@@ -248,25 +252,23 @@ private fun LicenceNote(sourceNote: String) {
     val colors = LocalAppColors.current
     Row(
         Modifier
-            .padding(top = 12.dp)
+            .padding(top = AppTheme.spacing.spacing12)
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
             .clip(RoundedCornerShape(10.dp))
             .background(colors.cardFill)
-            .padding(12.dp),
+            .padding(AppTheme.spacing.spacing12),
     ) {
         Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colors.accent))
-        Column(Modifier.padding(start = 10.dp)) {
+        Column(Modifier.padding(start = AppTheme.spacing.spacing10)) {
             Text(sourceNote, color = colors.secondary, style = AppTheme.typography.caption)
             Text(
                 stringResource(Res.string.bible_catalog_license_body),
                 color = colors.secondary,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing08),
             )
         }
     }
 }
 
-/** Room at the trailing edge for the scrollbar, so it never sits on top of the text. */
-private val SCROLLBAR_GUTTER = 8.dp

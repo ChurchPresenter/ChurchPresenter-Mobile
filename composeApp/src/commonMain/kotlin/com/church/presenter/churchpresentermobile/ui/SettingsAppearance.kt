@@ -61,7 +61,12 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
     val colors = LocalAppColors.current
     Column {
         GroupLabel(stringResource(Res.string.settings_this_device))
-        LookCard(padding = PaddingValues(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
+        LookCard(padding = PaddingValues(
+            start = AppTheme.spacing.spacing20,
+            end = AppTheme.spacing.spacing20,
+            top = AppTheme.spacing.spacing06,
+            bottom = AppTheme.spacing.spacing10,
+        )) {
             TextField(
                 value = draft.customDeviceName,
                 onValueChange = edits.onCustomDeviceName,
@@ -90,13 +95,13 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
                 .clip(shape)
                 .background(colors.surfaceStrong)
                 .border(1.dp, colors.border, shape)
-                .padding(horizontal = 20.dp, vertical = 18.dp),
+                .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing20),
         ) {
             Eyebrow(stringResource(Res.string.settings_device_preview), tint)
             Row(
-                modifier = Modifier.padding(top = 14.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing16),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
             ) {
                 IconTile(
                     vectorResource(IconsRes.drawable.ic_smartphone_outlined),
@@ -115,13 +120,13 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
                         stringResource(Res.string.settings_device_preview_body),
                         color = colors.muted,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(top = 3.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
                     )
                 }
             }
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+                modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing16),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10, Alignment.End),
             ) {
                 PreviewChip(stringResource(Res.string.settings_device_preview_deny), filled = null)
                 PreviewChip(stringResource(Res.string.settings_device_preview_allow), filled = tint)
@@ -140,7 +145,7 @@ internal fun PreviewChip(label: String, filled: Color?) {
             .clip(shape)
             .background(filled ?: colors.surface)
             .border(1.dp, if (filled == null) colors.border else Color.Transparent, shape)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -161,7 +166,10 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
     )
     Column {
         GroupLabel(stringResource(Res.string.settings_theme_title))
-        Row(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            modifier = Modifier.selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        ) {
             options.forEachIndexed { index, (mode, label) ->
                 val selected = mode == themeMode
                 val shape = RoundedCornerShape(16.dp)
@@ -173,7 +181,7 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
                         .border(2.dp, if (selected) colors.accent else colors.border, shape)
                         .selectable(selected = selected, role = Role.RadioButton, onClick = { onThemeMode(mode) })
                         .testTag(UiTags.settingsTheme(index))
-                        .padding(10.dp),
+                        .padding(AppTheme.spacing.spacing10),
                 ) {
                     Row(
                         modifier = Modifier
@@ -186,7 +194,11 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
                         if (mode != ThemeMode.LIGHT) ThemeSketch(appColorsFor(isDark = true))
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp, start = 2.dp, end = 2.dp),
+                        modifier = Modifier.fillMaxWidth().padding(
+                            top = AppTheme.spacing.spacing12,
+                            start = AppTheme.spacing.spacing02,
+                            end = AppTheme.spacing.spacing02,
+                        ),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -196,7 +208,10 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
                 }
             }
         }
-        Footnote(stringResource(Res.string.settings_theme_footnote), modifier = Modifier.padding(top = 14.dp))
+        Footnote(
+            stringResource(Res.string.settings_theme_footnote),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing16),
+        )
     }
 }
 
@@ -207,8 +222,8 @@ internal fun RowScope.ThemeSketch(theme: AppColors) {
             .weight(1f)
             .fillMaxHeight()
             .background(theme.background)
-            .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(AppTheme.spacing.spacing10),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         Box(
             Modifier

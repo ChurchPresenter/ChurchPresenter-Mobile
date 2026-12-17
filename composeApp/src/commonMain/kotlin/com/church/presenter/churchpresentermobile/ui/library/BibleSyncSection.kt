@@ -162,7 +162,7 @@ internal fun BibleSyncSection(
 
         when {
             progress.isRunning -> {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
                     LinearProgress(
                         progress = if (progress.isPreparing) null else progress.fraction,
                         status = ProgressStatus.Running,

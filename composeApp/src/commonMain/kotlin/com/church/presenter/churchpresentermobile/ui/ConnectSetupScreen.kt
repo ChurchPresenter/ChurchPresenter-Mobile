@@ -167,13 +167,13 @@ fun ConnectSetupScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
         ) {
 
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
             ) {
                 Box(
                     modifier = Modifier
@@ -224,7 +224,7 @@ fun ConnectSetupScreen(
                     style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
                 if (!showManualEntry) {
                     QrScanButton(
@@ -239,7 +239,7 @@ fun ConnectSetupScreen(
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing06))
                     StandardButton(
                         text = stringResource(Res.string.connect_setup_manual_entry_toggle),
                         onClick = { showManualEntry = true },
@@ -253,7 +253,7 @@ fun ConnectSetupScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag(UiTags.CONNECT_NO_CAMERA),
                         )
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     }
                     TextField(
                         value = hostInput,
@@ -264,7 +264,7 @@ fun ConnectSetupScreen(
                         error = manualHostError,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     TextField(
                         value = portInput,
                         onValueChange = { portInput = it },
@@ -277,7 +277,7 @@ fun ConnectSetupScreen(
                             imeAction = ImeAction.Next,
                         ),
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     TextField(
                         value = apiKeyInput,
                         onValueChange = { apiKeyInput = it },
@@ -289,9 +289,9 @@ fun ConnectSetupScreen(
                             imeAction = ImeAction.Done,
                         ),
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         StandardButton(
@@ -311,16 +311,19 @@ fun ConnectSetupScreen(
 
                 // Success banner shown after a successful scan or manual apply
                 if (connected) {
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     Surface(
                         shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
                         color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                            modifier = Modifier.padding(
+                                horizontal = AppTheme.spacing.spacing12,
+                                vertical = AppTheme.spacing.spacing10,
+                            ),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
                         ) {
                             Icon(
                                 imageVector = vectorResource(IconsRes.drawable.ic_check),
@@ -369,7 +372,7 @@ fun ConnectSetupScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
         }
     }
 }
@@ -382,10 +385,10 @@ private fun ConnectStep(
     title: String,
     content: @Composable () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             modifier = Modifier.fillMaxWidth()
         ) {
             Box(
@@ -410,7 +413,7 @@ private fun ConnectStep(
                 maxLines = 2
             )
         }
-        Column(modifier = Modifier.padding(start = 36.dp)) {
+        Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {
             content()
         }
     }

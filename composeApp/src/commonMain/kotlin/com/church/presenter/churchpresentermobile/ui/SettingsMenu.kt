@@ -64,20 +64,30 @@ internal fun SettingsSectionList(
             .statusBarsPadding()
             .verticalScrollbar(scroll)
             .verticalScroll(scroll)
-            .padding(horizontal = 16.dp, vertical = 20.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing20),
     ) {
         MenuTitle(
             onDone = onDone,
-            modifier = Modifier.padding(start = 8.dp, end = 4.dp, top = 4.dp, bottom = 18.dp),
+            modifier = Modifier.padding(
+                start = AppTheme.spacing.spacing08,
+                end = AppTheme.spacing.spacing04,
+                top = AppTheme.spacing.spacing04,
+                bottom = AppTheme.spacing.spacing20,
+            ),
         )
         MenuTop(sections, appMode, status, address, onSelect, modeSelected = current == SettingsSection.MODE)
         groupsOf(sections).forEach { (group, rows) ->
             Eyebrow(
                 stringResource(group.label),
                 colors.muted,
-                modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 20.dp, bottom = 8.dp),
+                modifier = Modifier.padding(
+                    start = AppTheme.spacing.spacing10,
+                    end = AppTheme.spacing.spacing10,
+                    top = AppTheme.spacing.spacing20,
+                    bottom = AppTheme.spacing.spacing08,
+                ),
             )
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
                 rows.forEach { section ->
                     RailRow(
                         section = section,
@@ -109,9 +119,9 @@ private fun RailRow(
             .background(if (selected) colors.surfaceStrong else Color.Transparent)
             .border(1.dp, if (selected) colors.accent.copy(alpha = 0.45f) else Color.Transparent, shape)
             .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 9.dp),
+            .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         IconTile(vectorResource(section.icon), tint, size = 34.dp, radius = 10.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
@@ -120,7 +130,7 @@ private fun RailRow(
                 stringResource(section.subtitle),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 3.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
             )
         }
     }
@@ -143,15 +153,32 @@ internal fun SettingsMenu(
             .statusBarsPadding()
             .verticalScrollbar(scroll)
             .verticalScroll(scroll)
-            .padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 30.dp),
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing04,
+                bottom = AppTheme.spacing.spacing32,
+            ),
     ) {
-        MenuTitle(onDone = onDone, modifier = Modifier.padding(start = 2.dp, end = 2.dp, bottom = 18.dp))
+        MenuTitle(
+            onDone = onDone,
+            modifier = Modifier.padding(
+                start = AppTheme.spacing.spacing02,
+                end = AppTheme.spacing.spacing02,
+                bottom = AppTheme.spacing.spacing20,
+            ),
+        )
         MenuTop(sections, appMode, status, address, onSelect, modeSelected = false)
         groupsOf(sections).forEach { (group, rows) ->
             Eyebrow(
                 stringResource(group.label),
                 colors.muted,
-                modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 22.dp, bottom = 8.dp),
+                modifier = Modifier.padding(
+                    start = AppTheme.spacing.spacing06,
+                    end = AppTheme.spacing.spacing06,
+                    top = AppTheme.spacing.spacing24,
+                    bottom = AppTheme.spacing.spacing08,
+                ),
             )
             LookCard(padding = PaddingValues(0.dp)) {
                 rows.forEachIndexed { index, section ->
@@ -208,7 +235,7 @@ private fun MenuTop(
         )
     }
     if (status != null) {
-        Box(Modifier.padding(top = 10.dp)) {
+        Box(Modifier.padding(top = AppTheme.spacing.spacing10)) {
             ConnectionLine(status = status, address = address, onClick = { onSelect(SettingsSection.SERVER) })
         }
     }
@@ -231,9 +258,9 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
             )
             .border(if (selected) 1.5.dp else 1.dp, if (selected) tint else tint.copy(alpha = 0.45f), shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(13.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         IconTile(vectorResource(appMode.icon()), tint, size = 42.dp, radius = 12.dp, iconSize = 22.dp)
         Column(modifier = Modifier.weight(1f)) {
@@ -242,7 +269,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
                 stringResource(appMode.titleRes()),
                 color = colors.text,
                 style = AppTheme.typography.titleSmall,
-                modifier = Modifier.padding(top = 5.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
         }
         Icon(
@@ -261,9 +288,9 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
         modifier = modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 11.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(13.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         IconTile(vectorResource(section.icon), tint, size = 32.dp, radius = 9.dp, iconSize = 17.dp)
         Column(modifier = Modifier.weight(1f)) {
@@ -272,7 +299,7 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
                 stringResource(section.subtitle),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing02),
             )
         }
         Icon(
@@ -303,9 +330,9 @@ internal fun ConnectionLine(
             .border(1.dp, tone.copy(alpha = 0.35f), shape)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .testTag(UiTags.SETTINGS_CONNECTION)
-            .padding(horizontal = 16.dp, vertical = 13.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         StatusDot(tone)
         Column(modifier = Modifier.weight(1f)) {
@@ -318,7 +345,7 @@ internal fun ConnectionLine(
                 },
                 color = colors.muted,
                 style = AppTheme.typography.labelSmall,
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
             )
         }
     }

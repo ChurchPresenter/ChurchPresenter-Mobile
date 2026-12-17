@@ -26,7 +26,7 @@ internal fun StatusDot(color: Color, size: Dp = 10.dp) {
             .size(size + 8.dp)
             .clip(CircleShape)
             .background(color.copy(alpha = 0.2f))
-            .padding(4.dp)
+            .padding(AppTheme.spacing.spacing04)
             .clip(CircleShape)
             .background(color),
     )
@@ -36,7 +36,7 @@ internal fun StatusDot(color: Color, size: Dp = 10.dp) {
 internal fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
     Row(
-        modifier = modifier.fillMaxWidth().padding(vertical = 15.dp),
+        modifier = modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -55,6 +55,6 @@ internal fun Footnote(text: String, modifier: Modifier = Modifier) {
         text = text,
         color = LocalAppColors.current.muted,
         style = AppTheme.typography.caption,
-        modifier = modifier.padding(horizontal = 4.dp),
+        modifier = modifier.padding(horizontal = AppTheme.spacing.spacing04),
     )
 }

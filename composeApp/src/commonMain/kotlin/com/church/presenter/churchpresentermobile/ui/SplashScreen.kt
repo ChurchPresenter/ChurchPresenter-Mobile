@@ -60,11 +60,11 @@ private class SplashMetrics(
     companion object {
         val Phone = SplashMetrics(
             crossWidth = 56.dp, title = AppTypography::displayMedium, tagline = AppTypography::overline,
-            gapAfterCross = 36.dp, gapAfterTitle = 14.dp,
+            gapAfterCross = AppTheme.spacing.spacing36, gapAfterTitle = AppTheme.spacing.spacing16,
         )
         val Tablet = SplashMetrics(
             crossWidth = 86.dp, title = AppTypography::displayLarge, tagline = AppTypography::labelLarge,
-            gapAfterCross = 52.dp, gapAfterTitle = 22.dp,
+            gapAfterCross = AppTheme.spacing.spacing52, gapAfterTitle = AppTheme.spacing.spacing24,
         )
     }
 }

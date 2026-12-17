@@ -89,9 +89,9 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
         subtitle = "${from?.let(::shortDate) ?: service.date} · ${itemCountText(service.rows)}",
         onClose = onDismiss,
     )
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     CalendarOverline(stringResource(Res.string.calendar_repeat))
-    Spacer(Modifier.height(6.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing06))
     SegmentedButton(
         options = listOf(
             stringResource(Res.string.calendar_repeat_once),
@@ -105,15 +105,15 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
         onSelect = { rule = RepeatRule.entries[it] },
     )
     if (rule != RepeatRule.ONCE) {
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
         HowManyTimesRow(countText, onCount = { countText = it })
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     DatesPreview(dates)
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     CalendarOverline(stringResource(Res.string.calendar_include))
-    Spacer(Modifier.height(6.dp))
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Spacer(Modifier.height(AppTheme.spacing.spacing06))
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         ChoiceCard(
             title = stringResource(Res.string.calendar_include_rows),
             description = stringResource(Res.string.calendar_include_rows_hint, service.rows.size),
@@ -134,8 +134,8 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
             )
         }
     }
-    Spacer(Modifier.height(18.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Spacer(Modifier.height(AppTheme.spacing.spacing20))
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         StandardButton(
             text = stringResource(Res.string.calendar_cancel),
             onClick = onDismiss,
@@ -183,8 +183,8 @@ private fun DatesPreview(dates: List<LocalDate>) {
             .clip(CardShape)
             .background(colors.surface)
             .border(1.dp, colors.borderSubtle, CardShape)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         CalendarOverline(
             if (dates.size == 1) {
@@ -195,7 +195,7 @@ private fun DatesPreview(dates: List<LocalDate>) {
         )
         dates.forEachIndexed { index, date ->
             Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(

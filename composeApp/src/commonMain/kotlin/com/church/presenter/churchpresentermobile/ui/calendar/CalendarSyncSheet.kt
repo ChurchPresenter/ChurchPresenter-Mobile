@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -83,13 +82,13 @@ internal fun CalendarSyncSheetContent(
     onDismiss: () -> Unit,
 ) {
     SheetTitle(stringResource(Res.string.calendar_sync_title), onClose = onDismiss)
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     when {
         status is SyncStatus.NotEnrolled || status is SyncStatus.Unauthorized || status is SyncStatus.CodeExpired ->
             EnrollPanel(status, flow, canReachDesktop, actions)
         else -> EnrolledPanel(status, actions)
     }
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
 }
 
 @Composable
@@ -103,13 +102,13 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 stringResource(Res.string.calendar_sync_waiting_title),
                 style = AppTheme.typography.bodyLargeSemiBold,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing06))
             Text(
                 stringResource(Res.string.calendar_sync_waiting_body),
                 color = colors.secondary,
                 style = AppTheme.typography.caption,
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             Text(
                 text = flow.code.chunked(CODE_GROUP).joinToString(" "),
                 color = colors.text,
@@ -117,7 +116,7 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             StandardButton(
                 text = stringResource(Res.string.calendar_cancel),
                 onClick = actions.onReset,
@@ -132,18 +131,18 @@ private fun EnrollPanel(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
                 stringResource(Res.string.calendar_sync_scan_title),
                 style = AppTheme.typography.bodyLargeSemiBold,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing06))
             Text(
                 stringResource(Res.string.calendar_sync_scan_body),
                 color = colors.secondary,
                 style = AppTheme.typography.caption,
             )
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             QrScanButton(
                 onScanned = actions.onScanned,
                 modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN),
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
             StandardButton(
                 text = stringResource(Res.string.calendar_cancel),
                 onClick = actions.onReset,
@@ -179,10 +178,10 @@ private fun EnrollStart(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
             color = colors.danger,
             style = AppTheme.typography.caption,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
     }
     Text(stringResource(Res.string.calendar_sync_intro), color = colors.secondary, style = AppTheme.typography.caption)
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     when (flow) {
         EnrollFlow.Denied -> HintText(stringResource(Res.string.calendar_sync_denied))
         EnrollFlow.SyncOff -> HintText(stringResource(Res.string.calendar_sync_desktop_off))
@@ -195,16 +194,16 @@ private fun EnrollStart(status: SyncStatus, flow: EnrollFlow, canReachDesktop: B
         )
         else -> Unit
     }
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
     // The usual way in: an invite the church computer shows, scanned from anywhere.
     QrScanButton(
         onScanned = actions.onScanned,
         modifier = Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN),
     )
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing10))
     HintText(stringResource(Res.string.calendar_sync_or_ask))
     if (!canReachDesktop) HintText(stringResource(Res.string.calendar_sync_enroll_needs_desktop))
-    Spacer(Modifier.height(6.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing06))
     StandardButton(
         text = stringResource(
             if (flow == EnrollFlow.Idle) Res.string.calendar_sync_enroll else Res.string.calendar_try_again,
@@ -230,8 +229,11 @@ private fun EnrolledPanel(status: SyncStatus, actions: SyncActions) {
         else -> "" to colors.muted
     }
     Text(line, color = color, style = AppTheme.typography.labelMedium)
-    Spacer(Modifier.height(14.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         StandardButton(
             text = stringResource(Res.string.calendar_sync_now),
             onClick = actions.onSyncNow,

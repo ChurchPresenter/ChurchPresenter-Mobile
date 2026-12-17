@@ -58,7 +58,7 @@ internal fun DayServices(
     onCopyLast: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         if (services.isEmpty()) {
             EmptyDay(date, onAdd, onCopyLast)
         } else {
@@ -126,7 +126,7 @@ internal fun serviceCountText(count: Int): String =
 private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit)?) {
     val colors = LocalAppColors.current
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing20))
         Box(
             modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceStrong),
             contentAlignment = Alignment.Center,
@@ -138,28 +138,28 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
                 modifier = Modifier.size(22.dp),
             )
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
         Text(
             text = "${stringResource(Res.string.calendar_nothing_planned)}\n${shortDate(date)}",
             color = colors.text,
             style = AppTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing06))
         Text(
             stringResource(Res.string.calendar_empty_hint),
             color = colors.muted,
             style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing20))
         StandardButton(
             text = stringResource(Res.string.calendar_add_service),
             onClick = onAdd,
             modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_ADD),
         )
         if (onCopyLast != null) {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
             StandardButton(
                 text = stringResource(Res.string.calendar_copy_last, dayName(date.dayOfWeek)),
                 onClick = onCopyLast,
@@ -168,7 +168,7 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
                 intent = ButtonIntent.Neutral,
             )
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing20))
     }
 }
 

@@ -135,13 +135,13 @@ fun CertSetupScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
         ) {
 
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
             ) {
                 Box(
                     modifier = Modifier
@@ -177,7 +177,7 @@ fun CertSetupScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
                 // QrScanButton — tapping opens the camera immediately
                 QrScanButton(
@@ -244,7 +244,7 @@ fun CertSetupScreen(
                     style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing06))
                 if (certFingerprint != null) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
@@ -259,7 +259,7 @@ fun CertSetupScreen(
                             overflow = TextOverflow.Visible,
                             modifier = Modifier
                                 .testTag(UiTags.CERT_FINGERPRINT)
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing06)
                                 .fillMaxWidth()
                         )
                     }
@@ -300,7 +300,7 @@ fun CertSetupScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
         }
     }
 }
@@ -317,10 +317,10 @@ private fun SetupStep(
     title: String,
     content: @Composable () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             modifier = Modifier.fillMaxWidth()
         ) {
             Box(
@@ -345,7 +345,7 @@ private fun SetupStep(
                 maxLines = 2
             )
         }
-        Column(modifier = Modifier.padding(start = 36.dp)) {
+        Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {
             content()
         }
     }

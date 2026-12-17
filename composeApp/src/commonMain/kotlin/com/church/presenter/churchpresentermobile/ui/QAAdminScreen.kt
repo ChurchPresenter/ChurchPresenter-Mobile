@@ -113,8 +113,8 @@ fun QAAdminScreen(
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.padding(24.dp)
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+                    modifier = Modifier.padding(AppTheme.spacing.spacing24)
                 ) {
                     Text(
                         state.message,
@@ -219,9 +219,9 @@ internal fun QAAdminContent(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                        start = 16.dp, end = 16.dp, bottom = 90.dp
+                        start = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing16, bottom = 90.dp
                     ),
-                    verticalArrangement = Arrangement.spacedBy(9.dp)
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
                 ) {
                     items(displayedList, key = { it.id }) { question ->
                         QuestionCard(
@@ -247,7 +247,7 @@ internal fun QAAdminContent(
             contentDescription = stringResource(Res.string.qa_admin_add_question),
             intent = ButtonIntent.Success,
             onClick = { showAddDialog = true },
-            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag(UiTags.QA_ADD),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(AppTheme.spacing.spacing16).testTag(UiTags.QA_ADD),
         )
     }
 
@@ -316,11 +316,15 @@ internal fun QuestionEditor(
         Modifier
             .fillMaxWidth()
             .verticalScrollWithScrollbar(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                bottom = AppTheme.spacing.spacing28,
+            ),
     ) {
         QuestionEditorHeader(onSave = { if (text.isNotBlank()) onSave(text.trim()) }, onDismiss = onDismiss)
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
         // Editable text field with accent focus ring
         TextField(
             value = text,
@@ -330,7 +334,7 @@ internal fun QuestionEditor(
             multiline = true,
         )
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         // Meta: submitter + char counter
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
@@ -349,7 +353,7 @@ internal fun QuestionEditor(
             )
         }
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing20))
         // Full-width delete button
         StandardButton(
             text = stringResource(Res.string.qa_delete_question),
@@ -401,7 +405,7 @@ internal fun AddQuestionDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.qa_admin_add_question)) },
         text = {
-            ScrollingDialogBody(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ScrollingDialogBody(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 TextField(
                     value = text,
                     onValueChange = { text = it },

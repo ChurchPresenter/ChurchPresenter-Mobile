@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import coil3.ImageLoader
 import coil3.compose.LocalPlatformContext
@@ -1421,9 +1420,9 @@ fun App(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
                                     .statusBarsPadding()
-                                    .padding(top = 14.dp, end = 20.dp),
+                                    .padding(top = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
                             ) {
                                 LocalHeaderAccessory.current?.invoke()
                                 GearButton(
@@ -1524,7 +1523,7 @@ fun App(
         val headerAccessory: @Composable () -> Unit = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 liveChip?.invoke()
                 ModeBadge(appMode)

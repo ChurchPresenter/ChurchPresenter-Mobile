@@ -75,7 +75,11 @@ internal fun InstallSheet(state: InstallState, actions: InstallActions) {
             actions,
             Modifier
                 .verticalScrollWithScrollbar(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, bottom = 26.dp)
+                .padding(
+                    start = AppTheme.spacing.spacing20,
+                    end = AppTheme.spacing.spacing20,
+                    bottom = AppTheme.spacing.spacing28,
+                )
                 .navigationBarsPadding(),
         )
     }
@@ -102,7 +106,10 @@ internal fun InstallView(state: InstallState, actions: InstallActions, modifier:
 @Composable
 private fun InstallHeader(bible: CatalogBible) {
     val colors = LocalAppColors.current
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+    ) {
         Box(
             Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(colors.scheduleBibleBg),
             contentAlignment = Alignment.Center,
@@ -123,9 +130,9 @@ private fun InstallHeader(bible: CatalogBible) {
                 overflow = TextOverflow.Ellipsis,
             )
             Row(
-                Modifier.padding(top = 7.dp),
+                Modifier.padding(top = AppTheme.spacing.spacing08),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 Text(
                     listOfNotNull(
@@ -240,7 +247,7 @@ private fun convertDetail(bible: CatalogBible, progress: InstallProgress): Strin
 @Composable
 private fun Step(number: Int, state: StepState, title: String, detail: String, fraction: Float?, last: Boolean) {
     val colors = LocalAppColors.current
-    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             val (fill, edge, width) = when (state) {
                 StepState.DONE -> Triple(colors.accent, colors.accent, 1.dp)
@@ -273,14 +280,14 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
             if (!last) {
                 Box(
                     Modifier
-                        .padding(vertical = 4.dp)
+                        .padding(vertical = AppTheme.spacing.spacing04)
                         .width(2.dp)
                         .height(if (fraction != null) 46.dp else 34.dp)
                         .background(if (state == StepState.DONE) colors.accent else colors.cardEdge),
                 )
             }
         }
-        Column(Modifier.weight(1f).padding(top = 5.dp)) {
+        Column(Modifier.weight(1f).padding(top = AppTheme.spacing.spacing06)) {
             Text(
                 title,
                 color = if (state == StepState.AHEAD) colors.muted else colors.text,
@@ -290,7 +297,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                 detail,
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 5.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
             if (fraction != null) {
                 LinearProgress(fraction, ProgressStatus.Running, Modifier.padding(top = AppTheme.spacing.spacing08))
@@ -301,7 +308,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
 
 @Composable
 private fun InstallButtons(state: InstallState, actions: InstallActions) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         if (state is InstallState.Failed) {
             StandardButton(
                 text = stringResource(Res.string.action_cancel),

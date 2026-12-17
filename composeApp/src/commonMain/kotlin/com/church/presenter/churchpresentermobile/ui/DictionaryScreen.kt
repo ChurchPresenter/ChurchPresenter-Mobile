@@ -226,8 +226,12 @@ fun DictionaryScreen(
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(7.dp),
+                    contentPadding = PaddingValues(
+                        start = AppTheme.spacing.spacing16,
+                        end = AppTheme.spacing.spacing16,
+                        bottom = AppTheme.spacing.spacing24,
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                 ) {
                     items(entries, key = { it.number }) { entry ->
                         EntryRow(
@@ -283,7 +287,7 @@ private fun ReferenceFilterRow(
     Row(
         modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         RefDropdown(
             placeholder = stringResource(Res.string.dictionary_ref_book),
@@ -381,9 +385,9 @@ private fun EntryRow(
             .background(if (isLive) colors.accentTint else colors.surface)
             .border(1.dp, if (isLive) colors.accent else colors.borderSubtle, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Tag(
             text = entry.number,
@@ -391,7 +395,10 @@ private fun EntryRow(
             allCaps = false,
         )
         Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+            ) {
                 Text(
                     text = entry.word,
                     color = colors.text,
@@ -410,7 +417,7 @@ private fun EntryRow(
                 }
             }
             if (entry.definition.isNotBlank()) {
-                Spacer(Modifier.height(2.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing02))
                 Text(
                     text = entry.definition,
                     color = colors.muted,
@@ -496,7 +503,11 @@ internal fun EntryDetail(
             .fillMaxWidth()
             .testTag(UiTags.DICT_SHEET)
             .verticalScrollWithScrollbar(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                bottom = AppTheme.spacing.spacing28,
+            ),
     ) {
         // Header: solid number pill + language + actions
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -505,7 +516,7 @@ internal fun EntryDetail(
                 color = if (entry.number.startsWith("G")) ChipColor.Song else ChipColor.Bible,
                 allCaps = false,
             )
-            Spacer(Modifier.size(10.dp))
+            Spacer(Modifier.size(AppTheme.spacing.spacing10))
             Text(
                 text = if (entry.isHebrew) {
                     stringResource(Res.string.dictionary_filter_hebrew)
@@ -527,7 +538,7 @@ internal fun EntryDetail(
                 style = if (scheduleAdded) IconButtonStyle.Accent else IconButtonStyle.Tile,
                 size = IconButtonSize.Small,
             )
-            Spacer(Modifier.size(8.dp))
+            Spacer(Modifier.size(AppTheme.spacing.spacing08))
             IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_desktop_windows_outlined),
                 contentDescription = stringResource(Res.string.action_go_live),
@@ -538,12 +549,12 @@ internal fun EntryDetail(
             )
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
         // Centered word / transliteration / pronunciation
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(entry.word, color = colors.text, style = AppTheme.typography.displayLarge)
             if (entry.transliteration.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing06))
                 Text(
                     entry.transliteration,
                     color = colors.secondary,
@@ -561,7 +572,7 @@ internal fun EntryDetail(
             }
         }
 
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing20))
         // Occurrences card. Part of Speech and Root were removed — neither is
         // available in the Strong's data set (Part of Speech has no source; Root
         // was only a heuristic extracted from the definition text).
@@ -595,7 +606,7 @@ internal fun EntryDetail(
         val verses = appearsIn?.verses.orEmpty()
         if (appearsInLoading && verses.isEmpty()) {
             SectionLabel(stringResource(Res.string.dictionary_appears_in))
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing04))
             ProgressSpinner(
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_APPEARS_LOADING),
                 size = SpinnerSize.Inline,
@@ -603,7 +614,7 @@ internal fun EntryDetail(
         } else if (verses.isNotEmpty()) {
             val shown = verses.size
             val total = appearsIn?.total ?: shown
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             Row(
                 Modifier.fillMaxWidth().testTag(UiTags.DICT_SHEET_APPEARS_IN),
                 verticalAlignment = Alignment.CenterVertically,
@@ -626,12 +637,12 @@ internal fun EntryDetail(
                     )
                 }
             }
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing06))
             verses.forEach { v ->
                 Column(
                     Modifier.fillMaxWidth()
                         .testTag(UiTags.dictAppearsVerse(v.reference))
-                        .padding(vertical = 6.dp)
+                        .padding(vertical = AppTheme.spacing.spacing06)
                 ) {
                     Text(
                         v.reference,
@@ -639,7 +650,7 @@ internal fun EntryDetail(
                         style = AppTheme.typography.labelMedium,
                     )
                     if (v.text.isNotBlank()) {
-                        Spacer(Modifier.height(2.dp))
+                        Spacer(Modifier.height(AppTheme.spacing.spacing02))
                         Text(
                             v.text,
                             color = colors.secondary,
@@ -659,14 +670,14 @@ private fun MetaCard(label: String, modifier: Modifier = Modifier, value: @Compo
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
             .background(colors.inputBg)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
     ) {
         Text(
             label.uppercase(),
             color = colors.muted,
             style = AppTheme.typography.overlineSpacing04,
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing04))
         value()
     }
 }
@@ -674,13 +685,13 @@ private fun MetaCard(label: String, modifier: Modifier = Modifier, value: @Compo
 @Composable
 private fun SectionLabel(label: String) {
     val colors = LocalAppColors.current
-    Spacer(Modifier.height(18.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing20))
     Text(
         label.uppercase(),
         color = colors.muted,
         style = AppTheme.typography.overlineSpacing04,
     )
-    Spacer(Modifier.height(6.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing06))
 }
 
 /**

@@ -60,8 +60,8 @@ internal fun OutputPicker(
         found.singleOrNull()?.takeUnless { it.needsKey }?.let { onPick(desktop.copy(output = it.number)) }
     }
     Column(
-        modifier = Modifier.fillMaxSize().background(colors.background).padding(64.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing64),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Text(desktop.name, color = colors.text, style = AppTheme.typography.displayMedium)
         val found = outputs

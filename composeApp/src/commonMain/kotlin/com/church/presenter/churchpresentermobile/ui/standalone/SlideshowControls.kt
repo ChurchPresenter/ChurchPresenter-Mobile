@@ -18,7 +18,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.slideshow_pause
 import com.church.presenter.churchpresentermobile.strings.slideshow_resume
@@ -28,6 +27,7 @@ import com.church.presenter.churchpresentermobile.strings.slideshow_start
 import com.church.presenter.churchpresentermobile.strings.slideshow_stop
 import com.church.presenter.churchpresentermobile.present.SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.present.SlideshowState
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /** Starts and runs the photo loop: time per picture, order, and play, pause and stop. */
@@ -44,7 +44,7 @@ internal fun SlideshowControls(
     onSeconds: (Int) -> Unit,
     onShuffle: (Boolean) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         SegmentedButton(
             options = SLIDESHOW_SECONDS.map {
                 SegmentedOption(
@@ -61,7 +61,10 @@ internal fun SlideshowControls(
             onCheckedChange = onShuffle,
             modifier = Modifier.testTag(StandaloneTags.SLIDESHOW_SHUFFLE),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {
                 SlideshowState.STOPPED -> if (canStart) StandardButton(

@@ -187,10 +187,10 @@ fun PicturesScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
                     .clip(RoundedCornerShape(10.dp))
                     .background(colors.danger.copy(alpha = 0.12f))
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -224,9 +224,9 @@ fun PicturesScreen(
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(GRID_COLUMNS),
                         state = gridState,
-                        modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.fillMaxSize().padding(horizontal = AppTheme.spacing.spacing12),
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
                     ) {
                         // ── Folder header (overline) ──────────────────────
                         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -234,7 +234,12 @@ fun PicturesScreen(
                                 label = currentFolder.displayName,
                                 trailing = "${currentFolder.totalImages} ${stringResource(Res.string.pictures_photos)}",
                                 modifier = Modifier
-                                    .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)
+                                    .padding(
+                                        start = AppTheme.spacing.spacing08,
+                                        end = AppTheme.spacing.spacing08,
+                                        top = AppTheme.spacing.spacing04,
+                                        bottom = AppTheme.spacing.spacing08,
+                                    )
                                     .testTag(UiTags.PICTURES_FOLDER)
                             )
                         }

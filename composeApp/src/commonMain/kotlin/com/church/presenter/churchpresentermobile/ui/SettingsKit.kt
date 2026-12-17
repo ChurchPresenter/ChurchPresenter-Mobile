@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal fun AppColors.modeTint(mode: AppMode): Color = when (mode) {
@@ -97,7 +97,11 @@ internal fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier) 
 @Composable
 internal fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null) {
     Row(
-        modifier = modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 10.dp),
+        modifier = modifier.fillMaxWidth().padding(
+            start = AppTheme.spacing.spacing04,
+            end = AppTheme.spacing.spacing04,
+            bottom = AppTheme.spacing.spacing10,
+        ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -109,7 +113,10 @@ internal fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (
 @Composable
 internal fun LookCard(
     modifier: Modifier = Modifier,
-    padding: PaddingValues = PaddingValues(horizontal = 18.dp, vertical = 6.dp),
+    padding: PaddingValues = PaddingValues(
+        horizontal = AppTheme.spacing.spacing20,
+        vertical = AppTheme.spacing.spacing06,
+    ),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val look = LocalAppColors.current

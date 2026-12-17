@@ -93,15 +93,15 @@ internal fun CanvasTopBar(
     val colors = canvasColors
     Column(modifier = Modifier.fillMaxWidth().background(colors.chrome).statusBarsPadding()) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 18.dp),
+            modifier = Modifier.fillMaxWidth().height(62.dp).padding(horizontal = AppTheme.spacing.spacing20),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             BackLink(onBack)
             VerticalDivider()
             Column(
-                modifier = Modifier.padding(start = 6.dp).widthIn(max = 360.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.padding(start = AppTheme.spacing.spacing06).widthIn(max = 360.dp),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
             ) {
                 Text(
                     text = state.document.title ?: stringResource(Res.string.canvas_untitled),
@@ -146,7 +146,10 @@ internal fun CanvasTopBar(
             }
             UndoRedo(state, onIntent)
             Spacer(Modifier.weight(1f))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            ) {
                 ZoomControl(state.zoom, onIntent)
                 BarIcon(
                     icon = vectorResource(IconsRes.drawable.ic_layers_outlined),
@@ -172,8 +175,6 @@ internal fun CanvasTopBar(
         HorizontalDivider()
     }
 }
-
-/** "‹ More": the way back to the launcher, in the accent, named for where it goes. */
 
 /** Undo and redo, side by side; each is greyed out when there is nothing to step to. */
 @Composable
@@ -206,9 +207,9 @@ private fun BackLink(onBack: () -> Unit) {
             .testTag(CanvasTags.BACK)
             .clip(RoundedCornerShape(8.dp))
             .clickable(role = Role.Button, onClick = onBack)
-            .padding(vertical = 6.dp),
+            .padding(vertical = AppTheme.spacing.spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         // The label beside it says where Back goes, so the arrow needs no description of its own.
         Icon(
@@ -263,9 +264,9 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
             .clip(shape)
             .background(colors.control)
             .border(1.dp, colors.border, shape)
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = AppTheme.spacing.spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
     ) {
         IconButton(
             icon = vectorResource(IconsRes.drawable.ic_remove_outlined),

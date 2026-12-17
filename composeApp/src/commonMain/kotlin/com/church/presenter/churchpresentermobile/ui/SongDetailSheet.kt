@@ -106,7 +106,9 @@ fun SongDetailScreen(
                 }
 
                 error != null -> Box(
-                    modifier = Modifier.fillMaxSize().testTag(UiTags.SONG_DETAIL_ERROR).padding(32.dp),
+                    modifier = Modifier.fillMaxSize().testTag(
+                        UiTags.SONG_DETAIL_ERROR,
+                    ).padding(AppTheme.spacing.spacing32),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -137,7 +139,7 @@ fun SongDetailScreen(
                         LazyColumn(
                             state = plainState,
                             modifier = Modifier.fillMaxSize().verticalScrollbar(plainState),
-                            contentPadding = PaddingValues(16.dp)
+                            contentPadding = PaddingValues(AppTheme.spacing.spacing16)
                         ) {
                             item {
                                 Text(
@@ -149,7 +151,9 @@ fun SongDetailScreen(
                         }
                     } else {
                         Box(
-                            modifier = Modifier.fillMaxSize().testTag(UiTags.SONG_DETAIL_NO_LYRICS).padding(32.dp),
+                            modifier = Modifier.fillMaxSize().testTag(
+                                UiTags.SONG_DETAIL_NO_LYRICS,
+                            ).padding(AppTheme.spacing.spacing32),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
@@ -201,10 +205,13 @@ private fun VerseGrid(
                 .fillMaxSize()
                 .alpha(if (isProjecting) 1f else IDLE_VERSES_ALPHA)
                 .verticalScrollbar(versesState),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             contentPadding = PaddingValues(
-                start = 16.dp, end = 16.dp, top = 16.dp, bottom = 200.dp
+                start = AppTheme.spacing.spacing16,
+                end = AppTheme.spacing.spacing16,
+                top = AppTheme.spacing.spacing16,
+                bottom = 200.dp,
             )
         ) {
             if (notes != null) {
@@ -295,7 +302,7 @@ private fun VerseCard(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
@@ -311,7 +318,7 @@ private fun VerseCard(
                 intent = TagIntent.Success,
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(AppTheme.spacing.spacing08))
         // Songs copied from the computer still carry their chord markup, so the
         // words are either cleaned or drawn as a chart — never shown as a literal
         // "[G]", which is what this card used to do.
@@ -337,7 +344,7 @@ private fun VerseCard(
 @Composable
 private fun ChordChart(text: String) {
     val colors = LocalAppColors.current
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
         text.lines().forEach { line ->
             val segments = Chords.parseLine(line)
             FlowRow {

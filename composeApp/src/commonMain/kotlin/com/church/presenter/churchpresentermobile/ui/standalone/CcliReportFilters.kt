@@ -107,14 +107,17 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
     val filters by vm.filters.collectAsState()
     Column(
         modifier = modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Text(
             text = stringResource(Res.string.report_standalone_only).uppercase(),
             color = colors.accent,
             style = AppTheme.typography.overline,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             QUICK_PRESETS.forEachIndexed { index, preset ->
                 FilterChip(
                     label = presetLabel(preset, wide),
@@ -130,7 +133,7 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             val from = stringResource(Res.string.report_from)
             val to = stringResource(Res.string.report_to)
             DateButton(from, filters.range.from, vm::setFrom, ReportTags.FROM, Modifier.weight(1f))
@@ -224,7 +227,7 @@ private fun DateButton(
             .background(colors.surface)
             .border(1.dp, colors.borderSubtle, RoundedCornerShape(11.dp))
             .clickable { picking = true }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -355,7 +358,7 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
                     horizontal = AppTheme.spacing.spacing16,
                     vertical = AppTheme.spacing.spacing12,
                 ),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             ) { buttons(Modifier.weight(1f)) }
         } else {
             Column(
@@ -363,7 +366,7 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
                     horizontal = AppTheme.spacing.spacing16,
                     vertical = AppTheme.spacing.spacing12,
                 ),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) { buttons(Modifier.fillMaxWidth()) }
         }
     }

@@ -66,8 +66,8 @@ internal fun StatTile(value: String, label: String, tint: Color, modifier: Modif
             .clip(shape)
             .background(tint.copy(alpha = TINT_ALPHA))
             .border(1.dp, tint.copy(alpha = TINT_ALPHA * 2), shape)
-            .padding(horizontal = 14.dp, vertical = 13.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         Text(value, color = tint, style = AppTheme.typography.displaySmall)
         Text(label, color = colors.muted, style = AppTheme.typography.caption)
@@ -79,7 +79,7 @@ internal fun StatTile(value: String, label: String, tint: Color, modifier: Modif
 internal fun ReportTiles(report: ReportData) {
     val colors = LocalAppColors.current
     when (report.filters.tab) {
-        ReportTab.SONGS -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ReportTab.SONGS -> Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             StatTile(
                 value = report.songPlays.toString(),
                 label = stringResource(Res.string.report_total_plays),
@@ -95,7 +95,7 @@ internal fun ReportTiles(report: ReportData) {
                 tag = ReportTags.UNIQUE_SONGS,
             )
         }
-        ReportTab.BIBLE -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ReportTab.BIBLE -> Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             StatTile(
                 value = report.versePlays.toString(),
                 label = stringResource(Res.string.report_total_plays),
@@ -111,8 +111,8 @@ internal fun ReportTiles(report: ReportData) {
                 tag = ReportTags.UNIQUE_VERSES,
             )
         }
-        ReportTab.ACTIVITY -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ReportTab.ACTIVITY -> Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 StatTile(
                     value = report.songPlays.toString(),
                     label = stringResource(Res.string.report_songs_presented),
@@ -143,7 +143,7 @@ internal fun ReportTiles(report: ReportData) {
 @Composable
 internal fun SongCards(songs: List<SongSummary>) {
     val colors = LocalAppColors.current
-    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         OverlineRow(label = stringResource(Res.string.report_top_songs))
         songs.forEachIndexed { index, song ->
             val credit = song.credit
@@ -154,11 +154,17 @@ internal fun SongCards(songs: List<SongSummary>) {
                     .clip(RoundedCornerShape(14.dp))
                     .background(colors.surface)
                     .border(1.dp, colors.borderSubtle, RoundedCornerShape(14.dp))
-                    .padding(horizontal = 14.dp, vertical = 13.dp),
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+                    verticalAlignment = Alignment.Top,
+                ) {
                     RankNumber(index + 1)
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
+                    ) {
                         Text(
                             text = credit.title,
                             color = colors.text,
@@ -186,7 +192,7 @@ internal fun SongCards(songs: List<SongSummary>) {
 @Composable
 internal fun VerseRows(verses: List<VerseSummary>) {
     val colors = LocalAppColors.current
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         OverlineRow(label = stringResource(Res.string.report_verses))
         verses.forEachIndexed { index, verse ->
             Row(
@@ -196,12 +202,15 @@ internal fun VerseRows(verses: List<VerseSummary>) {
                     .clip(RoundedCornerShape(13.dp))
                     .background(colors.surface)
                     .border(1.dp, colors.borderSubtle, RoundedCornerShape(13.dp))
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RankNumber(index + 1)
-                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
+                ) {
                     Text(
                         text = verse.credit.reference,
                         color = colors.text,
@@ -248,13 +257,16 @@ internal fun RankedBars(title: String, rows: List<RankedRow>, tint: Color, subti
             .clip(RoundedCornerShape(14.dp))
             .background(colors.surface)
             .border(1.dp, colors.borderSubtle, RoundedCornerShape(14.dp))
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         OverlineRow(label = title)
         if (subtitle != null) Text(subtitle, color = colors.muted, style = AppTheme.typography.caption)
         rows.forEach { row ->
-            Column(modifier = Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Column(
+                modifier = Modifier.testTag(row.tag),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+            ) {
                 Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = row.name,

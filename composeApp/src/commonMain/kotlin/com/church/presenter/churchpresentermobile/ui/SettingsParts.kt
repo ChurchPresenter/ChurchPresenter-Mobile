@@ -59,7 +59,10 @@ internal fun SectionTitle(
 internal fun SettingsCard(
     modifier: Modifier = Modifier,
     radius: Dp = 14.dp,
-    padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+    padding: PaddingValues = PaddingValues(
+        horizontal = AppTheme.spacing.spacing16,
+        vertical = AppTheme.spacing.spacing16,
+    ),
     content: @Composable () -> Unit,
 ) {
     val colors = LocalAppColors.current
@@ -79,7 +82,7 @@ internal fun SettingsCard(
 internal fun ValueRow(label: String, value: String) {
     val colors = LocalAppColors.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing08),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

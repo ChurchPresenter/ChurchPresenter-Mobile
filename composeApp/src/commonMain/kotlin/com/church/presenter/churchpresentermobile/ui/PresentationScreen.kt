@@ -202,10 +202,10 @@ fun PresentationScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
                     .clip(RoundedCornerShape(10.dp))
                     .background(colors.danger.copy(alpha = 0.12f))
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -271,7 +271,7 @@ fun PresentationScreen(
                             }
 
                             item(key = "divider_${presentation.id}") {
-                                Spacer(modifier = Modifier.size(8.dp))
+                                Spacer(modifier = Modifier.size(AppTheme.spacing.spacing08))
                             }
                         }
                     }
@@ -429,9 +429,14 @@ private fun PresentationHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp),
+            .padding(
+                start = AppTheme.spacing.spacing16,
+                end = AppTheme.spacing.spacing16,
+                top = AppTheme.spacing.spacing10,
+                bottom = AppTheme.spacing.spacing08,
+            ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
     ) {
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_description_outlined),
@@ -474,8 +479,8 @@ private fun SlideRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.background)
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing04),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
     ) {
         val context = LocalPlatformContext.current
         val epochDay = Clock.System.now().toEpochMilliseconds() / 86_400_000L

@@ -39,7 +39,7 @@ fun EmptyState(
 ) {
     val colors = LocalAppColors.current
     Box(
-        modifier = modifier.fillMaxSize().padding(32.dp),
+        modifier = modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
         contentAlignment = Alignment.Center,
     ) {
         Column(

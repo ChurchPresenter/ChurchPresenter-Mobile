@@ -61,7 +61,7 @@ internal fun LookPresets(
     onEditSaved: (NamedTheme) -> Unit = {},
     backdropFor: (NamedTheme) -> Pair<SlideBackdrop, String?> = { SlideBackdrop.GRADIENT to null },
 ) {
-    LazyRow(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    LazyRow(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         items(presets, key = { "preset:${it.name}" }) { preset ->
             LookThumbnail(
                 look = preset,
@@ -103,7 +103,7 @@ private fun LookThumbnail(
     val shape = RoundedCornerShape(10.dp)
     Column(
         modifier = modifier.width(THUMB_WIDTH).clickable(onClick = onClick),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
     ) {
         Box(
             modifier = Modifier
@@ -128,7 +128,7 @@ private fun LookThumbnail(
                     tint = Color.White,
                     modifier = deleteModifier
                         .align(Alignment.TopEnd)
-                        .padding(4.dp)
+                        .padding(AppTheme.spacing.spacing04)
                         .size(16.dp)
                         .clickable(onClick = onDelete),
                 )

@@ -14,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_line_failed
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_line_stopped
@@ -134,7 +133,11 @@ internal fun SyncLineAbove(
 ) {
     Column(modifier = modifier) {
         if (sync != null) {
-            SyncStatusLine(sync, modifier = Modifier.align(Alignment.End).padding(bottom = 2.dp), onClick = onSync)
+            SyncStatusLine(
+                sync,
+                modifier = Modifier.align(Alignment.End).padding(bottom = AppTheme.spacing.spacing02),
+                onClick = onSync,
+            )
         }
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, content = row)
     }

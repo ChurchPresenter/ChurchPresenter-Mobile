@@ -123,12 +123,12 @@ fun LocalMediaScreen(
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         ) {
             player()
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
             list()
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
         TopToastHost(toastState)
     }
@@ -203,9 +203,9 @@ internal fun ColumnScope.LocalPlayerPane(
         val cue = remember(previewCue) { cueNow() }
         VideoPreview(state, positionMs, cue, thumbnailPath, onPlay = { onAction(VideoAction.TogglePlay) })
     }
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoNowPlaying(title = state.video?.title, status = status)
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     MediaSeekBar(
         progress = progress,
         positionMs = positionMs,
@@ -219,7 +219,7 @@ internal fun ColumnScope.LocalPlayerPane(
             scrubbing = false
         },
     )
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing10))
     MediaTransportRow(
         loaded = loaded,
         isPlaying = state.playing,
@@ -238,16 +238,16 @@ internal fun ColumnScope.LocalPlayerPane(
             onClick = { onAction(VideoAction.ToggleLoop) },
         )
     }
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     MediaVolume(
         volume = state.volume,
         enabled = loaded,
         onVolume = { onAction(VideoAction.SetVolume(it)) },
         showPercent = true,
     )
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoScreenActions(loaded = loaded, onScreen = onScreen, blank = blank, onAction = onAction)
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoOptionsCard(
         endAction = state.endAction,
         sound = state.sound,

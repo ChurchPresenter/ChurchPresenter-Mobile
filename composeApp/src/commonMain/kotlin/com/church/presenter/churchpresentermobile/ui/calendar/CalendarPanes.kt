@@ -24,6 +24,7 @@ import com.church.presenter.churchpresentermobile.calendar.monthTitle
 import com.church.presenter.churchpresentermobile.calendar.storedDate
 import com.church.presenter.churchpresentermobile.calendar.today
 import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.CalendarViewModel
@@ -78,12 +79,12 @@ internal fun CalendarTwoPane(
                 onSettings = null,
             )
             Column(
-                modifier = Modifier.padding(horizontal = PagePadding),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+                modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing16),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
             ) {
                 MonthGridFor(state, viewModel)
                 ServiceTypesLegend(state.monthServices)
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing08))
             }
         }
         VerticalDivider(fullHeight = true)
@@ -93,8 +94,10 @@ internal fun CalendarTwoPane(
                 ?: state.dayServices.firstOrNull()
             if (state.dayServices.isNotEmpty()) {
                 Row(
-                    modifier = Modifier.padding(horizontal = PagePadding).padding(bottom = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(
+                        horizontal = AppTheme.spacing.spacing16,
+                    ).padding(bottom = AppTheme.spacing.spacing10),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                 ) {
                     state.dayServices.forEach { service ->
                         ServiceCard(
@@ -118,7 +121,7 @@ internal fun CalendarTwoPane(
                     inline = true,
                 )
             } else {
-                Box(modifier = Modifier.weight(1f).padding(PagePadding)) {
+                Box(modifier = Modifier.weight(1f).padding(AppTheme.spacing.spacing16)) {
                     DayServices(
                         date = state.selectedDate,
                         services = emptyList(),
@@ -159,8 +162,8 @@ internal fun CalendarMonthPane(
             modifier = Modifier.weight(1f)
                 .verticalScrollbar(scroll)
                 .verticalScroll(scroll)
-                .padding(horizontal = PagePadding),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
         ) {
             MonthGridFor(state, viewModel)
             DayServices(
@@ -172,7 +175,7 @@ internal fun CalendarMonthPane(
                 onCopyLast = copyLast(state, viewModel),
             )
             ServiceTypesLegend(state.monthServices)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
         }
         // An empty day already offers Add service in its body; a second one under it is noise.
         if (state.dayServices.isNotEmpty()) {
@@ -180,7 +183,10 @@ internal fun CalendarMonthPane(
             // The tab bar under this already clears the system navigation bar.
             AddServiceBar(
                 onAdd = onAddService,
-                modifier = Modifier.padding(horizontal = PagePadding, vertical = 10.dp),
+                modifier = Modifier.padding(
+                    horizontal = AppTheme.spacing.spacing16,
+                    vertical = AppTheme.spacing.spacing10,
+                ),
             )
         }
     }

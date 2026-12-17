@@ -54,8 +54,8 @@ internal fun CanvasToolRail(
         modifier = modifier
             .floatingPanel(colors, RoundedCornerShape(18.dp))
             .width(IntrinsicSize.Min)
-            .padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(AppTheme.spacing.spacing08),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
     ) {
         CanvasToolGroups.forEachIndexed { index, group ->
             if (index > 0) {

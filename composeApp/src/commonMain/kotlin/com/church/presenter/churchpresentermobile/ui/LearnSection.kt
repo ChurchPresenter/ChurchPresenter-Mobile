@@ -141,7 +141,7 @@ internal fun LearnContent(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().testTag(UiTags.SETTINGS_LEARN_SECTION),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
     ) {
         // The site covers the desktop app as much as this one, and a volunteer looking for
         // help with the phone should know a video about the computer is not a wrong turn.
@@ -151,7 +151,7 @@ internal fun LearnContent(
             style = AppTheme.typography.caption,
             modifier = Modifier.testTag(UiTags.LEARN_NOTE),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             FilterChip(
                 label = stringResource(Res.string.learn_tab_tutorials),
                 selected = !showsBlog,
@@ -202,7 +202,7 @@ private fun LoadFailed(onRetry: () -> Unit) {
     val colors = LocalAppColors.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         modifier = Modifier.testTag(UiTags.LEARN_FAILED),
     ) {
         Text(
@@ -243,9 +243,9 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
             .fillMaxWidth()
             .testTag(UiTags.learnVideo(video.key))
             .clickable { onOpen(video.watchUrl) }
-            .padding(vertical = 10.dp),
+            .padding(vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         AsyncImage(
             model = video.thumbnailUrl,
@@ -254,7 +254,7 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
             contentScale = ContentScale.Crop,
             modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
         )
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
             Text(
                 text = video.title,
                 color = colors.text,
@@ -288,7 +288,7 @@ private fun BlogList(
     if (blog.posts.isEmpty()) return
     val labels = remember(blog.categories) { blog.categories.associate { it.key to it.label } }
     val (page, hasMore) = blogPage(blog.posts, category, shown)
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
         if (blog.categories.isNotEmpty()) CategoryChips(blog.categories, category, onCategory)
         LookCard {
             page.forEachIndexed { i, post ->
@@ -340,9 +340,9 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
             .fillMaxWidth()
             .testTag(UiTags.learnPost(post.slug))
             .clickable { onOpen(post.url) }
-            .padding(vertical = 12.dp),
+            .padding(vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         post.image?.let { image ->
             AsyncImage(
@@ -353,7 +353,7 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
                 modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
             )
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
             Text(
                 text = (listOf(post.dayLabel()) + categories).joinToString(" · "),
                 color = colors.muted,

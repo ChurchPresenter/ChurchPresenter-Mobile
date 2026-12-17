@@ -139,12 +139,12 @@ internal fun BibleTab(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         if (book == null) {
             val shown = books.filter { query.isBlank() || findBook(query, listOf(it)) != null }
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
             ) {
                 shown.forEach { book ->
                     FilterChip(
@@ -156,7 +156,10 @@ internal fun BibleTab(
                 }
             }
         } else {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+            ) {
                 FilterChip(
                     label = book.name,
                     selected = true,
@@ -174,7 +177,7 @@ internal fun BibleTab(
                     text = stringResource(Res.string.calendar_tap_verse_hint),
                     color = colors.muted,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.weight(1f).padding(start = 6.dp),
+                    modifier = Modifier.weight(1f).padding(start = AppTheme.spacing.spacing06),
                     maxLines = 2,
                 )
             }
@@ -195,8 +198,8 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
     val colors = LocalAppColors.current
     FlowRow(
         maxItemsInEachRow = VERSE_COLUMNS,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         for (n in 1..count) {
             val inRange = from != null && n >= from && n <= (to ?: from)
@@ -208,7 +211,7 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
                     .background(if (inRange) colors.accentTint else colors.surface)
                     .border(1.dp, if (inRange) colors.accent else colors.borderSubtle, RoundedCornerShape(9.dp))
                     .clickable { onTap(n) }
-                    .padding(vertical = 10.dp),
+                    .padding(vertical = AppTheme.spacing.spacing10),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -232,7 +235,7 @@ internal fun MinistryTab(
     onDuration: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
         TextField(
             value = what,
             onValueChange = onWhat,
@@ -302,6 +305,6 @@ internal fun HintText(text: String, modifier: Modifier = Modifier) {
         text,
         color = LocalAppColors.current.muted,
         style = AppTheme.typography.caption,
-        modifier = modifier.padding(vertical = 4.dp),
+        modifier = modifier.padding(vertical = AppTheme.spacing.spacing04),
     )
 }

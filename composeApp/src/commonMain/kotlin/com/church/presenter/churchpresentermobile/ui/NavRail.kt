@@ -83,7 +83,7 @@ fun NavRail(
                 // the bottom — which the bottom strip used to keep clear on its own.
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 14.dp, vertical = 22.dp),
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing24),
         ) {
             if (onMenu != null) {
                 IconButton(
@@ -93,9 +93,13 @@ fun NavRail(
                     modifier = Modifier.padding(bottom = AppTheme.spacing.spacing12).testTag(UiTags.HEADER_MENU),
                 )
             }
-            BrandMark(modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 22.dp))
+            BrandMark(modifier = Modifier.padding(
+                start = AppTheme.spacing.spacing10,
+                end = AppTheme.spacing.spacing10,
+                bottom = AppTheme.spacing.spacing24,
+            ))
 
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
                 visibleSpecs.forEach { spec ->
                     NavRailItem(
                         spec = spec,
@@ -117,7 +121,7 @@ private fun BrandMark(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.testTag(UiTags.NAV_RAIL_BRAND),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(13.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         CrossIcon(
             brush = SolidColor(colors.accent),
@@ -146,9 +150,9 @@ private fun NavRailItem(spec: TabSpec, active: Boolean, onClick: () -> Unit) {
             .background(if (active) colors.accentTint else Color.Transparent)
             .testTag(UiTags.tab(spec.tab))
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Icon(
             imageVector = vectorResource(spec.icon),
