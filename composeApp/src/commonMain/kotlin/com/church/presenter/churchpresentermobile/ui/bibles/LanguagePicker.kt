@@ -79,8 +79,8 @@ internal fun LanguageButton(
             .fillMaxWidth()
             .height(height.dp)
             .clip(shape)
-            .background(colors.searchFill)
-            .border(1.dp, if (open) colors.accent else colors.cardEdge, shape)
+            .background(colors.bibleSearchFill)
+            .border(1.dp, if (open) colors.accent else colors.bibleCardEdge, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
@@ -252,7 +252,7 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
             .semantics { selected = chosen }
             .fillMaxWidth()
             .clip(AppTheme.shapes.radius12)
-            .background(if (chosen) colors.chosenFill else Color.Transparent)
+            .background(if (chosen) colors.bibleChosenFill else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,

@@ -249,9 +249,9 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             val (fill, edge, width) = when (state) {
                 StepState.DONE -> Triple(colors.accent, colors.accent, 1.dp)
-                StepState.CURRENT -> Triple(colors.chosenFill, colors.accent, 2.dp)
+                StepState.CURRENT -> Triple(colors.bibleChosenFill, colors.accent, 2.dp)
                 StepState.FAILED -> Triple(colors.danger.copy(alpha = 0.12f), colors.danger, 2.dp)
-                StepState.AHEAD -> Triple(colors.quietFill, colors.cardEdge, 1.dp)
+                StepState.AHEAD -> Triple(colors.bibleQuietFill, colors.bibleCardEdge, 1.dp)
             }
             Box(
                 Modifier.size(30.dp).clip(AppTheme.shapes.full).background(fill).border(
@@ -265,7 +265,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                     StepState.DONE -> Icon(
                         vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
-                        tint = colors.onAccentButton,
+                        tint = colors.bibleOnAccentButton,
                         modifier = Modifier.size(14.dp),
                     )
                     else -> Text(
@@ -273,7 +273,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                         color = when (state) {
                             StepState.CURRENT -> colors.accent
                             StepState.FAILED -> colors.danger
-                            else -> colors.aheadInk
+                            else -> colors.bibleAheadInk
                         },
                         style = AppTheme.typography.labelSmallBold,
                     )
@@ -285,7 +285,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                         .padding(vertical = AppTheme.spacing.spacing04)
                         .width(2.dp)
                         .height(if (fraction != null) 46.dp else 34.dp)
-                        .background(if (state == StepState.DONE) colors.accent else colors.cardEdge),
+                        .background(if (state == StepState.DONE) colors.accent else colors.bibleCardEdge),
                 )
             }
         }

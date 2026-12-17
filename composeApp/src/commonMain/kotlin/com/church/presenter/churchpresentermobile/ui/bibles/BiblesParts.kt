@@ -42,8 +42,8 @@ internal fun Overline(text: String, modifier: Modifier = Modifier, color: Color 
 @Composable
 internal fun BiblesCard(
     modifier: Modifier = Modifier,
-    fill: Color = LocalAppColors.current.cardFill,
-    edge: Color = LocalAppColors.current.cardEdge,
+    fill: Color = LocalAppColors.current.bibleCardFill,
+    edge: Color = LocalAppColors.current.bibleCardEdge,
     radius: Dp = AppTheme.radius.radius16,
     content: @Composable () -> Unit,
 ) {
@@ -93,7 +93,7 @@ internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {
         modifier = Modifier
             .size(size)
             .clip(AppTheme.shapes.radius12)
-            .background(colors.tileFill),
+            .background(colors.bibleTileFill),
         contentAlignment = Alignment.Center,
     ) {
         Text(

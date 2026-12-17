@@ -28,7 +28,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -452,7 +451,7 @@ fun ServerStatusDialog(
             dismissOnClickOutside   = true,
         )
     ) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
             Scaffold(
                 topBar = {
                     TopAppBar(
@@ -462,7 +461,7 @@ fun ServerStatusDialog(
                                     style = AppTheme.typography.titleMedium)
                                 Text(subtitle,
                                     style = AppTheme.typography.caption,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f))
+                                    color = AppTheme.colors.text.copy(alpha = 0.75f))
                             }
                         },
                         navigationIcon = {
@@ -482,10 +481,10 @@ fun ServerStatusDialog(
                             )
                         },
                         colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor             = MaterialTheme.colorScheme.primaryContainer,
-                            titleContentColor          = MaterialTheme.colorScheme.onPrimaryContainer,
-                            navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            actionIconContentColor     = MaterialTheme.colorScheme.onPrimaryContainer,
+                            containerColor             = AppTheme.colors.surface,
+                            titleContentColor          = AppTheme.colors.text,
+                            navigationIconContentColor = AppTheme.colors.text,
+                            actionIconContentColor     = AppTheme.colors.text,
                         )
                     )
                 }

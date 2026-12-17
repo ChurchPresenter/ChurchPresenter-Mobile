@@ -244,8 +244,8 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
             .testTag(BiblesTags.catalogRow(bible.key))
             .fillMaxWidth()
             .clip(shape)
-            .background(if (highlighted) colors.chosenFill else colors.cardFill)
-            .border(1.dp, if (highlighted) colors.chosenEdge else colors.cardEdge, shape)
+            .background(if (highlighted) colors.bibleChosenFill else colors.bibleCardFill)
+            .border(1.dp, if (highlighted) colors.bibleChosenEdge else colors.bibleCardEdge, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,

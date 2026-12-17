@@ -405,7 +405,7 @@ private fun BarButton(
 ) {
     val colors = LocalAppColors.current
     val tint = when {
-        active -> Color.White
+        active -> colors.background
         enabled -> colors.text
         else -> colors.text.copy(alpha = 0.3f)
     }
@@ -413,7 +413,7 @@ private fun BarButton(
         modifier = modifier
             .size(34.dp)
             .clip(AppTheme.shapes.radius12)
-            .background(if (active) Color.Black else colors.surface)
+            .background(if (active) colors.text else colors.surface)
             .border(1.dp, colors.border, AppTheme.shapes.radius12)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,

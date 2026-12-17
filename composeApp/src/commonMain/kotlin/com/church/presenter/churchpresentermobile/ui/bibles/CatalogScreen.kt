@@ -37,7 +37,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
@@ -148,10 +147,6 @@ internal fun SourceTabs(selected: BibleSource?, onSelect: (BibleSource?) -> Unit
         onSelect = { onSelect(options[it].first) },
     )
 }
-
-/** The search and language fields' fill: faint white on dark, `#f8f8f6` on light. */
-internal val com.church.presenter.churchpresentermobile.ui.theme.AppColors.searchFill: Color
-    get() = if (isDark) Color(0x0AFFFFFF) else Color(0xFFF8F8F6)
 
 /** A catalogue row's own status names the install the sheet should show, if any. */
 internal fun CatalogRow.hasInstall(): Boolean = status !is RowStatus.Available && status !is RowStatus.Installed

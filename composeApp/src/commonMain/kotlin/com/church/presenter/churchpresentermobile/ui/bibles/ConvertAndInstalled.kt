@@ -113,7 +113,7 @@ internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modif
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(colors.bottomBarFill)
+                .background(colors.bibleBottomBarFill)
                 .padding(
                     start = AppTheme.spacing.spacing16,
                     end = AppTheme.spacing.spacing16,
@@ -245,7 +245,8 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
 private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: () -> Unit) {
     val colors = LocalAppColors.current
     val zefania = colors.hueOf(BibleXmlFormat.ZEFANIA)
-    BiblesCard(Modifier.fillMaxWidth(), edge = if (unreadable) colors.danger.copy(alpha = 0.4f) else colors.cardEdge) {
+    val edge = if (unreadable) colors.danger.copy(alpha = 0.4f) else colors.bibleCardEdge
+    BiblesCard(Modifier.fillMaxWidth(), edge = edge) {
         Row(
             Modifier.padding(AppTheme.spacing.spacing16),
             verticalAlignment = Alignment.CenterVertically,
@@ -495,8 +496,8 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
             .semantics { selected = active }
             .fillMaxWidth()
             .clip(shape)
-            .background(if (active) colors.chosenFill else colors.cardFill)
-            .border(1.dp, if (active) colors.chosenEdge else colors.cardEdge, shape)
+            .background(if (active) colors.bibleChosenFill else colors.bibleCardFill)
+            .border(1.dp, if (active) colors.bibleChosenEdge else colors.bibleCardEdge, shape)
             .clickable(onClick = onUse)
             .padding(
                 start = AppTheme.spacing.spacing16,
@@ -525,7 +526,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
                 listOf(bible.abbreviation, bible.languageName, bible.coverage, origin, sizeLabel(bible.sizeBytes))
                     .filter { it.isNotBlank() }
                     .joinToString(" · "),
-                color = colors.selectorSubtle,
+                color = colors.bibleSelectorSubtle,
                 style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

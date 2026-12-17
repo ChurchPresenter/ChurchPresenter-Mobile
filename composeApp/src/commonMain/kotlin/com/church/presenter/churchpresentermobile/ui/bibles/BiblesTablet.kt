@@ -220,7 +220,7 @@ private fun NavItem(
             .semantics { selected = active }
             .fillMaxWidth()
             .clip(AppTheme.shapes.radius12)
-            .background(if (active) colors.chosenFill else Color.Transparent)
+            .background(if (active) colors.bibleChosenFill else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
@@ -252,8 +252,8 @@ private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick
             .testTag(BiblesTags.source("card_${source.name}"))
             .fillMaxWidth()
             .clip(shape)
-            .background(if (active) hue.tint else colors.cardFill)
-            .border(1.dp, if (active) hue.edge else colors.cardEdge, shape)
+            .background(if (active) hue.tint else colors.bibleCardFill)
+            .border(1.dp, if (active) hue.edge else colors.bibleCardEdge, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
@@ -332,7 +332,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                                     .height(LANGUAGE_DROPDOWN_HEIGHT)
                                     .clip(AppTheme.shapes.radius16)
                                     .background(colors.sheetBackground)
-                                    .border(1.dp, colors.cardEdge, AppTheme.shapes.radius16)
+                                    .border(1.dp, colors.bibleCardEdge, AppTheme.shapes.radius16)
                                     .padding(AppTheme.spacing.spacing10),
                             ) {
                                 LanguagePicker(

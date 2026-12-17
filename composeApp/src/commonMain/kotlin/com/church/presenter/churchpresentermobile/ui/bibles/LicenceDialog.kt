@@ -70,7 +70,7 @@ import org.jetbrains.compose.resources.stringResource
 private fun LicenceIcon() {
     val colors = LocalAppColors.current
     Box(
-        Modifier.size(44.dp).clip(AppTheme.shapes.radius12).background(colors.chosenFill),
+        Modifier.size(44.dp).clip(AppTheme.shapes.radius12).background(colors.bibleChosenFill),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -255,7 +255,7 @@ private fun LicenceNote(sourceNote: String) {
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
             .clip(AppTheme.shapes.radius12)
-            .background(colors.cardFill)
+            .background(colors.bibleCardFill)
             .padding(AppTheme.spacing.spacing12),
     ) {
         Box(Modifier.width(3.dp).fillMaxHeight().clip(AppTheme.shapes.radius04).background(colors.accent))

@@ -26,7 +26,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -138,15 +137,15 @@ fun ConnectSetupScreen(
                         Text(
                             text = stringResource(Res.string.connect_setup_subtitle),
                             style = AppTheme.typography.caption,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
+                            color = AppTheme.colors.text.copy(alpha = 0.75f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = AppTheme.colors.surface,
+                    titleContentColor = AppTheme.colors.text
                 ),
                 actions = {
                     StandardButton(
@@ -178,20 +177,20 @@ fun ConnectSetupScreen(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(AppTheme.shapes.full)
-                        .background(MaterialTheme.colorScheme.primaryContainer),
+                        .background(AppTheme.colors.surface),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_wifi),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = AppTheme.colors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }
                 Text(
                     text = stringResource(Res.string.connect_setup_intro),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.text,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -203,7 +202,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step1_body),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.secondary
                 )
             }
 
@@ -212,7 +211,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step2_body),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.secondary
                 )
             }
 
@@ -221,7 +220,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step3_body),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.secondary
                 )
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
@@ -249,7 +248,7 @@ fun ConnectSetupScreen(
                         Text(
                             text = stringResource(Res.string.connect_setup_no_camera_note),
                             style = AppTheme.typography.caption,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = AppTheme.colors.secondary,
                             modifier = Modifier.testTag(UiTags.CONNECT_NO_CAMERA),
                         )
                         Spacer(Modifier.height(AppTheme.spacing.spacing08))
@@ -313,7 +312,7 @@ fun ConnectSetupScreen(
                     Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     Surface(
                         shape = AppTheme.shapes.radius08,
-                        color = MaterialTheme.colorScheme.primaryContainer,
+                        color = AppTheme.colors.surface,
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED)
                     ) {
                         Row(
@@ -327,7 +326,7 @@ fun ConnectSetupScreen(
                             Icon(
                                 imageVector = vectorResource(IconsRes.drawable.ic_check),
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = AppTheme.colors.accent,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
@@ -337,7 +336,7 @@ fun ConnectSetupScreen(
                                     scannedPort.toString()
                                 ),
                                 style = AppTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                                color = AppTheme.colors.text
                             )
                         }
                     }
@@ -367,7 +366,7 @@ fun ConnectSetupScreen(
             Text(
                 text = stringResource(Res.string.connect_setup_skip_note),
                 style = AppTheme.typography.caption,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                color = AppTheme.colors.secondary.copy(alpha = 0.6f),
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
@@ -394,19 +393,19 @@ private fun ConnectStep(
                 modifier = Modifier
                     .size(26.dp)
                     .clip(AppTheme.shapes.full)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f), AppTheme.shapes.full),
+                    .background(AppTheme.colors.accentTint)
+                    .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    color = AppTheme.colors.accent)
             }
             Text(
                 text = title,
                 style = AppTheme.typography.titleSmallSemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.text,
                 modifier = Modifier.weight(1f),
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2

@@ -136,7 +136,7 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(64.dp).clip(AppTheme.shapes.full).background(colors.chosenFill),
+            Modifier.size(64.dp).clip(AppTheme.shapes.full).background(colors.bibleChosenFill),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

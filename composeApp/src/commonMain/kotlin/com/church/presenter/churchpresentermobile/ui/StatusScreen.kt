@@ -33,7 +33,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_info
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -480,7 +479,7 @@ private fun ErrorContent(
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_warning),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.error,
+            tint = AppTheme.colors.danger,
             modifier = Modifier.size(m.hero.errorGlyph),
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing16))
@@ -493,7 +492,7 @@ private fun ErrorContent(
         Text(
             text = message,
             style = m.hero.subtitle(AppTheme.typography),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.secondary,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = StatusActionsMaxWidth),
         )

@@ -67,10 +67,8 @@ import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.domainOf
 
 // The preview card is drawn as a little browser window: the three title-bar
-// dots, then placeholder lines of text at these fractions of the width.
-private val WINDOW_CLOSE_DOT = Color(0xFFFF5F57)
-private val WINDOW_MINIMISE_DOT = Color(0xFFFEBC2E)
-private val WINDOW_ZOOM_DOT = Color(0xFF28C840)
+// dots (the theme's window colors), then placeholder lines of text at these
+// fractions of the width.
 private const val FAUX_LINE_SHORT = 0.60f
 private const val FAUX_LINE_LONG = 0.85f
 private const val FAUX_LINE_MEDIUM = 0.72f
@@ -234,7 +232,7 @@ private fun PreviewCard(url: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
         ) {
-            Dot(WINDOW_CLOSE_DOT); Dot(WINDOW_MINIMISE_DOT); Dot(WINDOW_ZOOM_DOT)
+            Dot(colors.windowClose); Dot(colors.windowMinimise); Dot(colors.windowZoom)
         }
         Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16)) {
             Text(
