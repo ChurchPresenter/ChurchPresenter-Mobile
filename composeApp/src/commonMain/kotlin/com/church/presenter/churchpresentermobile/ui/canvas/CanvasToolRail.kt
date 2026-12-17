@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -52,7 +51,7 @@ internal fun CanvasToolRail(
     val colors = canvasColors
     Column(
         modifier = modifier
-            .floatingPanel(colors, RoundedCornerShape(18.dp))
+            .floatingPanel(colors, AppTheme.shapes.radius16)
             .width(IntrinsicSize.Min)
             .padding(AppTheme.spacing.spacing08),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
@@ -80,7 +79,7 @@ internal fun CanvasToolRail(
 internal fun RailButton(tool: CanvasTool, active: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = canvasColors
     val spec = tool.spec()
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     Box(
         modifier = modifier
             .testTag(CanvasTags.tool(tool))

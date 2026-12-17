@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
@@ -388,7 +387,7 @@ private fun SettingsHeader(
             if (onBack != null) {
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(AppTheme.shapes.radius08)
                         .testTag(UiTags.SETTINGS_BACK)
                         .clickable(role = Role.Button, onClick = onBack)
                         .padding(vertical = AppTheme.spacing.spacing06),

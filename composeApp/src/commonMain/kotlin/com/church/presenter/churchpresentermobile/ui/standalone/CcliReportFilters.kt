@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -223,9 +222,9 @@ private fun DateButton(
     Row(
         modifier = modifier
             .testTag(tag)
-            .clip(RoundedCornerShape(11.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.surface)
-            .border(1.dp, colors.borderSubtle, RoundedCornerShape(11.dp))
+            .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius12)
             .clickable { picking = true }
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
         horizontalArrangement = Arrangement.SpaceBetween,

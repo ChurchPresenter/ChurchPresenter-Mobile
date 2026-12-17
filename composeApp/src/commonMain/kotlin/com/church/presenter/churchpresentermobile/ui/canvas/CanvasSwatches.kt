@@ -16,7 +16,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -89,7 +88,7 @@ internal fun ColorSwatch(
     description: String,
     onClick: () -> Unit,
     size: Dp,
-    shape: Shape = CircleShape,
+    shape: Shape = AppTheme.shapes.full,
     gap: Color = canvasColors.panel,
     ringWidth: Dp = 2.dp,
     modifier: Modifier = Modifier,
@@ -133,8 +132,8 @@ internal fun CustomColorSwatch(
     Box(
         modifier = Modifier
             .size(size)
-            .selectedRing(mixed != null, CircleShape, colors.panel, colors.accent, 2.dp)
-            .clip(CircleShape)
+            .selectedRing(mixed != null, AppTheme.shapes.full, colors.panel, colors.accent, 2.dp)
+            .clip(AppTheme.shapes.full)
             .then(
                 if (mixed != null) {
                     Modifier.background(mixed)
@@ -157,8 +156,8 @@ internal fun CustomColorSwatch(
             Box(
                 Modifier
                     .size(size * PICKER_DOT)
-                    .border(1.5.dp, PickerDotEdge, CircleShape)
-                    .clip(CircleShape)
+                    .border(1.5.dp, PickerDotEdge, AppTheme.shapes.full)
+                    .clip(AppTheme.shapes.full)
                     .background(Color.White),
             )
         }
@@ -193,9 +192,9 @@ internal fun NoFillSwatch(selected: Boolean, description: String, size: Dp, onCl
     Box(
         modifier = Modifier
             .size(size)
-            .selectedRing(selected, CircleShape, colors.panel, colors.accent, 2.dp)
-            .clip(CircleShape)
-            .border(1.dp, SwatchEdge, CircleShape)
+            .selectedRing(selected, AppTheme.shapes.full, colors.panel, colors.accent, 2.dp)
+            .clip(AppTheme.shapes.full)
+            .border(1.dp, SwatchEdge, AppTheme.shapes.full)
             .drawBehind {
                 val inset = this.size.width * SLASH_INSET
                 drawLine(

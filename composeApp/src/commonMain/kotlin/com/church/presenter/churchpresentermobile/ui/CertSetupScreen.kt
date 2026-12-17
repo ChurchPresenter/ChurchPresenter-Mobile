@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -146,7 +144,7 @@ fun CertSetupScreen(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(CircleShape)
+                        .clip(AppTheme.shapes.full)
                         .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
@@ -247,7 +245,7 @@ fun CertSetupScreen(
                 Spacer(Modifier.height(AppTheme.spacing.spacing06))
                 if (certFingerprint != null) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppTheme.shapes.radius08,
                         color = MaterialTheme.colorScheme.surfaceVariant,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -326,9 +324,9 @@ private fun SetupStep(
             Box(
                 modifier = Modifier
                     .size(26.dp)
-                    .clip(CircleShape)
+                    .clip(AppTheme.shapes.full)
                     .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f), CircleShape),
+                    .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f), AppTheme.shapes.full),
                 contentAlignment = Alignment.Center
             ) {
                 Text(

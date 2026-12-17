@@ -40,7 +40,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -70,7 +69,7 @@ internal fun LanguageButton(
     onClick: () -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     val chosen = view.languages.firstOrNull { it.code == language }
     val name = if (language == null) stringResource(Res.string.bibles_all_languages) else chosen?.name ?: language
     val count = chosen?.count ?: view.sourceTotal
@@ -131,7 +130,7 @@ internal fun LanguageSheet(view: CatalogView, language: String?, onPick: (String
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = LocalAppColors.current.sheetBackground,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = AppTheme.shapes.radius24Top,
     ) {
         LanguagePicker(
             view = view,
@@ -252,7 +251,7 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
             .testTag(BiblesTags.language(option.code))
             .semantics { selected = chosen }
             .fillMaxWidth()
-            .clip(RoundedCornerShape(11.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(if (chosen) colors.chosenFill else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),

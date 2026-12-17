@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -98,7 +97,7 @@ internal fun LayersPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit,
             .testTag(CanvasTags.LAYERS_PANEL)
             .width(310.dp)
             .fillMaxHeight()
-            .floatingPanel(colors, RoundedCornerShape(18.dp)),
+            .floatingPanel(colors, AppTheme.shapes.radius16),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(
@@ -157,7 +156,7 @@ private fun LayerRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(11.dp)
+    val shape = AppTheme.shapes.radius12
     val spec = element.tool().spec()
     Row(
         modifier = modifier
@@ -179,7 +178,7 @@ private fun LayerRow(
             modifier = Modifier.size(16.dp),
         )
         Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.control),
+            modifier = Modifier.size(34.dp).clip(AppTheme.shapes.radius08).background(colors.control),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -252,7 +251,7 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
         modifier = modifier
             .testTag(CanvasTags.INSERT_PANEL)
             .width(330.dp)
-            .floatingPanel(colors, RoundedCornerShape(18.dp))
+            .floatingPanel(colors, AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing16),
     ) {
         Text(
@@ -332,7 +331,7 @@ private class InsertRow(
 @Composable
 private fun InsertSource(row: InsertRow, active: Boolean, onClick: () -> Unit) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(13.dp)
+    val shape = AppTheme.shapes.radius12
     Row(
         modifier = Modifier
             .testTag(CanvasTags.insertSource(row.source))
@@ -347,7 +346,7 @@ private fun InsertSource(row: InsertRow, active: Boolean, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Box(
-            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.control),
+            modifier = Modifier.size(44.dp).clip(AppTheme.shapes.radius12).background(colors.control),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

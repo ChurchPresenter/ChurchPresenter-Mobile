@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -231,7 +229,7 @@ private fun StatusCard(
 ) {
     val colors = LocalAppColors.current
     val tone = colors.toneColor(verdict.tone)
-    val shape = RoundedCornerShape(18.dp)
+    val shape = AppTheme.shapes.radius16
     val body: @Composable (Modifier) -> Unit = { modifier ->
         Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
             Box(Modifier.padding(top = AppTheme.spacing.spacing02)) { StatusDot(tone, size = 14.dp) }
@@ -257,7 +255,7 @@ private fun StatusCard(
                                 Box(
                                     Modifier.padding(
                                         top = AppTheme.spacing.spacing08,
-                                    ).size(5.dp).clip(CircleShape).background(tone),
+                                    ).size(5.dp).clip(AppTheme.shapes.full).background(tone),
                                 )
                                 Text(
                                     stringResource(reason),
@@ -320,7 +318,7 @@ internal fun QrCard(
     onScanned: (String) -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = AppTheme.shapes.radius16
     val frame = if (prominent) {
         Modifier.clip(shape).background(tint.copy(alpha = 0.12f)).border(1.5.dp, tint.copy(alpha = 0.45f), shape)
     } else {
@@ -348,7 +346,7 @@ internal fun QrCard(
                 vectorResource(IconsRes.drawable.ic_qr_code_scanner),
                 tint,
                 size = 52.dp,
-                radius = 15.dp,
+                radius = AppTheme.radius.radius16,
                 iconSize = 26.dp,
                 alpha = 0.16f,
             )
@@ -445,7 +443,7 @@ private fun PermissionRow(label: String, allowed: Boolean) {
             vectorResource(if (allowed) IconsRes.drawable.ic_check else IconsRes.drawable.ic_close),
             tone,
             size = 24.dp,
-            radius = 12.dp,
+            radius = AppTheme.radius.radius12,
             iconSize = 14.dp,
             alpha = 0.16f,
         )
@@ -512,9 +510,9 @@ private fun LibraryRow(label: String, names: List<String>) {
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(AppTheme.shapes.radius12)
                             .background(colors.surfaceStrong)
-                            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+                            .border(1.dp, colors.border, AppTheme.shapes.radius12)
                             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
                     )
                 }
@@ -544,7 +542,7 @@ private fun DraftUrlPreview(draftBaseUrl: String) {
                 .padding(top = AppTheme.spacing.spacing04)
                 .fillMaxWidth()
                 .testTag(UiTags.SETTINGS_DRAFT_URL)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(AppTheme.shapes.radius08)
                 .background(colors.inputBg)
                 .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing06),
         )

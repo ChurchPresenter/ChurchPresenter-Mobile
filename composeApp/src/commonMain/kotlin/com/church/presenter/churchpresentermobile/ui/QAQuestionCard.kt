@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
@@ -72,7 +71,7 @@ internal fun QuestionCard(
     val colors = LocalAppColors.current
     val isLive = isDisplayed
     val isPending = question.status == QuestionStatus.PENDING
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.radius16
 
     Column(
         modifier = Modifier

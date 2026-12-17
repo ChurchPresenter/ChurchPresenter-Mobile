@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -12,7 +11,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_connecting
 import com.church.presenter.churchpresentermobile.strings.tv_ended
@@ -62,7 +60,7 @@ internal fun TvInfoOverlay(source: TvSource, state: LiveState, modifier: Modifie
     Column(
         modifier = modifier
             .padding(AppTheme.spacing.spacing24)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(Color.Black.copy(alpha = 0.75f))
             .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing16)
             .testTag(TvTags.INFO),

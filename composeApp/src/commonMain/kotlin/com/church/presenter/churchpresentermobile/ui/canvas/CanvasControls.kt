@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -89,7 +88,7 @@ internal fun OptionTile(
     iconModifier: Modifier = Modifier,
 ) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(if (showLabel) 11.dp else 10.dp)
+    val shape = AppTheme.shapes.radius12
     val tint = if (active) colors.accent else if (showLabel) colors.muted else colors.secondary
     Column(
         modifier = modifier

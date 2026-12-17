@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -86,7 +85,7 @@ fun BottomTabBar(
                                 } else {
                                     androidx.compose.ui.graphics.Color.Transparent
                                 },
-                                shape = RoundedCornerShape(14.dp)
+                                shape = AppTheme.shapes.radius16
                             )
                             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06),
                         contentAlignment = Alignment.Center,

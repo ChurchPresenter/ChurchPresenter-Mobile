@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
@@ -131,7 +130,7 @@ internal fun ToolOptionsPanel(
         Column(
             modifier = Modifier
                 .width(290.dp)
-                .floatingPanel(colors, RoundedCornerShape(16.dp))
+                .floatingPanel(colors, AppTheme.shapes.radius16)
                 .padding(
                     start = AppTheme.spacing.spacing16,
                     end = AppTheme.spacing.spacing16,

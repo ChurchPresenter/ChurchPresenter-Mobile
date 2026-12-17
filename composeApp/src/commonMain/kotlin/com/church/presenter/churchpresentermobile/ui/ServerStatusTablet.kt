@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check_circle
@@ -78,8 +77,6 @@ private val StatusModalSideWidth = 420.dp
 /** The permissions card is a little wider than the content card beside it, as the design draws them. */
 private const val PERMISSIONS_WEIGHT = 1.15f
 
-/** The modal's cards are rounder and roomier than a settings page's. */
-private val MODAL_CARD_RADIUS = 20.dp
 private val ModalCardPadding = PaddingValues(
     horizontal = AppTheme.spacing.spacing28,
     vertical = AppTheme.spacing.spacing24,
@@ -209,7 +206,7 @@ private fun Answered(state: StatusUiState.Success) {
 @Composable
 private fun Banner(icon: ImageVector, tint: Color, title: String, subtitle: String) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(20.dp)
+    val shape = AppTheme.shapes.radius24
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -244,7 +241,7 @@ private fun Permissions(permissions: DevicePermissions, modifier: Modifier = Mod
     val m = LocalStatusMetrics.current
     SettingsCard(
         modifier = modifier.testTag(UiTags.STATUS_DIALOG_PERMISSIONS),
-        radius = MODAL_CARD_RADIUS,
+        radius = AppTheme.radius.radius24,
         padding = ModalCardPadding,
     ) {
         Text(
@@ -299,7 +296,7 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
     val colors = LocalAppColors.current
     val m = LocalStatusMetrics.current
     val none = stringResource(Res.string.settings_status_none)
-    SettingsCard(modifier = modifier, radius = MODAL_CARD_RADIUS, padding = ModalCardPadding) {
+    SettingsCard(modifier = modifier, radius = AppTheme.radius.radius24, padding = ModalCardPadding) {
         Text(
             stringResource(Res.string.settings_status_bibles),
             color = colors.text, style = m.card.title(AppTheme.typography),
@@ -364,7 +361,7 @@ private fun Issues(warnings: List<StatusWarning>) {
 private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     val (icon, title, body) = warningDetails(warning)
-    val shape = RoundedCornerShape(16.dp)
+    val shape = AppTheme.shapes.radius16
     Column(
         modifier = modifier
             .clip(shape)
@@ -422,9 +419,9 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
         Row(
             modifier = Modifier
                 .padding(top = AppTheme.spacing.spacing28)
-                .clip(RoundedCornerShape(16.dp))
+                .clip(AppTheme.shapes.radius16)
                 .background(colors.surface)
-                .border(1.dp, colors.borderSubtle, RoundedCornerShape(16.dp))
+                .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius16)
                 .padding(horizontal = AppTheme.spacing.spacing24, vertical = AppTheme.spacing.spacing16),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
@@ -441,7 +438,7 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
 
 @Composable
 private fun RecheckBar(onRecheck: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = AppTheme.shapes.radius16
     StandardButton(
         text = stringResource(Res.string.settings_status_recheck),
         onClick = onRecheck,

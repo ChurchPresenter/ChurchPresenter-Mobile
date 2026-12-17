@@ -180,9 +180,9 @@ private fun DatesPreview(dates: List<LocalDate>) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(CardShape)
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .border(1.dp, colors.borderSubtle, CardShape)
+            .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {

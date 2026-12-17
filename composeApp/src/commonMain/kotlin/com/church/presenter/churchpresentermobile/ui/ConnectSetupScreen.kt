@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -178,7 +177,7 @@ fun ConnectSetupScreen(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(CircleShape)
+                        .clip(AppTheme.shapes.full)
                         .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
@@ -313,7 +312,7 @@ fun ConnectSetupScreen(
                 if (connected) {
                     Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     Surface(
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                        shape = AppTheme.shapes.radius08,
                         color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED)
                     ) {
@@ -394,9 +393,9 @@ private fun ConnectStep(
             Box(
                 modifier = Modifier
                     .size(26.dp)
-                    .clip(CircleShape)
+                    .clip(AppTheme.shapes.full)
                     .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f), CircleShape),
+                    .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f), AppTheme.shapes.full),
                 contentAlignment = Alignment.Center
             ) {
                 Text(

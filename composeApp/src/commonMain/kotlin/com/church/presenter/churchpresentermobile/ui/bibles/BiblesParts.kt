@@ -44,7 +44,7 @@ internal fun BiblesCard(
     modifier: Modifier = Modifier,
     fill: Color = LocalAppColors.current.cardFill,
     edge: Color = LocalAppColors.current.cardEdge,
-    radius: Dp = 14.dp,
+    radius: Dp = AppTheme.radius.radius16,
     content: @Composable () -> Unit,
 ) {
     val shape = RoundedCornerShape(radius)
@@ -92,7 +92,7 @@ internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {
     Box(
         modifier = Modifier
             .size(size)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.tileFill),
         contentAlignment = Alignment.Center,
     ) {

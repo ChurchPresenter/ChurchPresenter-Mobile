@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -89,7 +88,7 @@ internal fun ServiceCard(
             modifier = Modifier
                 .width(3.dp)
                 .height(32.dp)
-                .clip(RoundedCornerShape(2.dp))
+                .clip(AppTheme.shapes.radius04)
                 .background(colorOf(ServiceKind.byId(service.kind).colorHex)),
         )
         Column(modifier = Modifier.weight(1f)) {
@@ -128,7 +127,7 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
     Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(AppTheme.spacing.spacing20))
         Box(
-            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.surfaceStrong),
+            modifier = Modifier.size(44.dp).clip(AppTheme.shapes.radius12).background(colors.surfaceStrong),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

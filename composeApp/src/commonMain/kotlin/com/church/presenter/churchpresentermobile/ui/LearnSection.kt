@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -252,7 +251,7 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
             imageLoader = learnImageLoader(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
+            modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(AppTheme.shapes.radius08),
         )
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
             Text(
@@ -350,7 +349,7 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
                 imageLoader = learnImageLoader(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(RoundedCornerShape(8.dp)),
+                modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(AppTheme.shapes.radius08),
             )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {

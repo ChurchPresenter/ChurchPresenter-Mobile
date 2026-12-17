@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
@@ -114,7 +113,7 @@ internal fun SectionList(
                         .fillMaxWidth()
                         .testTag(StandaloneTags.section(i))
                         .semantics { selected = active }
-                        .clip(RoundedCornerShape(9.dp))
+                        .clip(AppTheme.shapes.radius08)
                         .background(if (active) colors.accent else Color.Transparent)
                         .clickable { onSelect(i) }
                         .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing10),

@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -263,7 +262,7 @@ internal fun ChaptersGrid(
         items(count) { index ->
             val chapter = index + 1
             val isSelected = chapter == selectedChapter
-            val shape = RoundedCornerShape(10.dp)
+            val shape = AppTheme.shapes.radius12
             Box(
                 modifier = Modifier
                     .height(52.dp)

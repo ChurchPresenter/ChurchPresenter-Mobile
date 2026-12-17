@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -203,7 +202,7 @@ fun PresentationScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(AppTheme.shapes.radius12)
                     .background(colors.danger.copy(alpha = 0.12f))
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
                 verticalAlignment = Alignment.CenterVertically,
@@ -500,9 +499,9 @@ private fun SlideRow(
                     .weight(1f)
                     .widthIn(max = 500.dp)
                     .aspectRatio(SCREEN_ASPECT_RATIO)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(AppTheme.shapes.radius08)
                     .then(
-                        if (isSlideSelected) Modifier.border(2.5.dp, colors.accent, RoundedCornerShape(8.dp))
+                        if (isSlideSelected) Modifier.border(2.5.dp, colors.accent, AppTheme.shapes.radius08)
                         else Modifier
                     )
                     .testTag(UiTags.presentationSlide(presentationId, slide.slideIndex))

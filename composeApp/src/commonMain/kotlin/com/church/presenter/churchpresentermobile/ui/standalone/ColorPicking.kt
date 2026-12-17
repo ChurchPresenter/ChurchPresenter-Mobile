@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -21,6 +20,7 @@ import com.church.presenter.churchpresentermobile.strings.color_red
 import com.church.presenter.churchpresentermobile.strings.qa_admin_cancel
 import com.church.presenter.churchpresentermobile.strings.settings_save
 import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -53,9 +53,9 @@ internal fun ColorSwatch(color: Color?, onClick: () -> Unit, modifier: Modifier 
     Box(
         modifier
             .size(26.dp)
-            .clip(RoundedCornerShape(6.dp))
+            .clip(AppTheme.shapes.radius08)
             .background(color ?: Color.Transparent)
-            .border(1.dp, colors.borderSubtle, RoundedCornerShape(6.dp))
+            .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius08)
             .clickable(onClick = onClick)
     )
 }

@@ -40,8 +40,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -68,7 +66,7 @@ internal fun InstallSheet(state: InstallState, actions: InstallActions) {
         onDismissRequest = if (state is InstallState.Done) actions.onDone else actions.onBackground,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = LocalAppColors.current.sheetBackground,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = AppTheme.shapes.radius24Top,
     ) {
         InstallView(
             state,
@@ -111,7 +109,7 @@ private fun InstallHeader(bible: CatalogBible) {
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Box(
-            Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(colors.scheduleBibleBg),
+            Modifier.size(48.dp).clip(AppTheme.shapes.radius16).background(colors.scheduleBibleBg),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -256,7 +254,11 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                 StepState.AHEAD -> Triple(colors.quietFill, colors.cardEdge, 1.dp)
             }
             Box(
-                Modifier.size(30.dp).clip(CircleShape).background(fill).border(width, edge, CircleShape),
+                Modifier.size(30.dp).clip(AppTheme.shapes.full).background(fill).border(
+                    width,
+                    edge,
+                    AppTheme.shapes.full,
+                ),
                 contentAlignment = Alignment.Center,
             ) {
                 when (state) {

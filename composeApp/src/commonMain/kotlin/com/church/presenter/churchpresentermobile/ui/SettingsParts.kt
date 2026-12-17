@@ -58,7 +58,7 @@ internal fun SectionTitle(
 @Composable
 internal fun SettingsCard(
     modifier: Modifier = Modifier,
-    radius: Dp = 14.dp,
+    radius: Dp = AppTheme.radius.radius16,
     padding: PaddingValues = PaddingValues(
         horizontal = AppTheme.spacing.spacing16,
         vertical = AppTheme.spacing.spacing16,

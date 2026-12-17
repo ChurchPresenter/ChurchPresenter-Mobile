@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -223,9 +222,9 @@ private fun PreviewCard(url: String) {
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(SCREEN_ASPECT_RATIO)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(12.dp)),
+            .border(1.dp, colors.border, AppTheme.shapes.radius12),
     ) {
         // Browser chrome: three window dots
         Row(
@@ -257,14 +256,14 @@ private fun PreviewCard(url: String) {
 
 @Composable
 private fun Dot(color: Color) {
-    Box(Modifier.size(6.dp).clip(RoundedCornerShape(3.dp)).background(color))
+    Box(Modifier.size(6.dp).clip(AppTheme.shapes.radius04).background(color))
 }
 
 @Composable
 private fun FauxLine(fraction: Float) {
     val colors = LocalAppColors.current
     Box(
-        Modifier.fillMaxWidth(fraction).height(4.dp).clip(RoundedCornerShape(2.dp))
+        Modifier.fillMaxWidth(fraction).height(4.dp).clip(AppTheme.shapes.radius04)
             .background(colors.border),
     )
 }
@@ -272,7 +271,7 @@ private fun FauxLine(fraction: Float) {
 @Composable
 private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit, onDelete: () -> Unit) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -286,7 +285,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.accentTint),
+            modifier = Modifier.size(34.dp).clip(AppTheme.shapes.radius08).background(colors.accentTint),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -319,7 +318,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
             ) {
-                Box(Modifier.size(6.dp).clip(RoundedCornerShape(3.dp)).background(colors.accent))
+                Box(Modifier.size(6.dp).clip(AppTheme.shapes.radius04).background(colors.accent))
                 Text(
                     stringResource(Res.string.label_live),
                     color = colors.accent,

@@ -44,7 +44,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -83,7 +82,7 @@ internal fun TranslationSelector(
     open: Boolean = false,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     val description = stringResource(Res.string.bibles_cd_choose_translation)
     Row(
         modifier = modifier
@@ -159,7 +158,7 @@ internal fun TranslationSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = colors.sheetBackground,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = AppTheme.shapes.radius24Top,
     ) {
         TranslationList(
             installed = installed,
@@ -200,10 +199,10 @@ internal fun TranslationPopover(
             modifier = Modifier
                 .padding(top = POPOVER_TOP)
                 .width(360.dp)
-                .shadow(24.dp, RoundedCornerShape(16.dp))
-                .clip(RoundedCornerShape(16.dp))
+                .shadow(24.dp, AppTheme.shapes.radius16)
+                .clip(AppTheme.shapes.radius16)
                 .background(colors.sheetBackground)
-                .border(1.dp, colors.cardEdge, RoundedCornerShape(16.dp))
+                .border(1.dp, colors.cardEdge, AppTheme.shapes.radius16)
                 .padding(AppTheme.spacing.spacing16),
         ) {
             TranslationList(
@@ -304,7 +303,7 @@ internal fun TranslationList(
 @Composable
 private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Boolean, onClick: () -> Unit) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(if (compact) 12.dp else 13.dp)
+    val shape = AppTheme.shapes.radius12
     val fill = when {
         chosen -> colors.chosenFill
         compact -> androidx.compose.ui.graphics.Color.Transparent
@@ -393,9 +392,9 @@ internal fun NoBibleInstalled(
         Box(
             modifier = Modifier
                 .size(88.dp)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(AppTheme.shapes.radius24)
                 .background(colors.chosenFill)
-                .border(1.dp, colors.chosenEdge, RoundedCornerShape(24.dp)),
+                .border(1.dp, colors.chosenEdge, AppTheme.shapes.radius24),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

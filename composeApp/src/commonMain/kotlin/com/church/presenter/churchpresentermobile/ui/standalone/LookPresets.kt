@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
 import org.jetbrains.compose.resources.vectorResource
@@ -100,7 +99,7 @@ private fun LookThumbnail(
     deleteModifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(10.dp)
+    val shape = AppTheme.shapes.radius12
     Column(
         modifier = modifier.width(THUMB_WIDTH).clickable(onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),

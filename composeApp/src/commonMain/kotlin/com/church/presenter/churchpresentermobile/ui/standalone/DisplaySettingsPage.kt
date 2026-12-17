@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -337,12 +336,12 @@ private fun BackdropPhotoStrip(
                         Box(
                             modifier = Modifier
                                 .size(72.dp)
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(AppTheme.shapes.radius12)
                                 .background(colors.surface)
                                 .border(
                                     width = if (isSelected) 2.dp else 1.dp,
                                     color = if (isSelected) colors.accent else colors.borderSubtle,
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = AppTheme.shapes.radius12,
                                 )
                                 .testTag(StandaloneTags.backdropPhoto(photo.id))
                                 .clickable { onPick(photo) },

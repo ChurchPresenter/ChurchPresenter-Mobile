@@ -24,8 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
@@ -289,7 +287,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
         Box(
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(11.dp))
+                .clip(AppTheme.shapes.radius12)
                 .background(style.bg),
             contentAlignment = Alignment.Center
         ) {
@@ -325,7 +323,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
                 modifier = Modifier.testTag(UiTags.scheduleRowLive(index)),
             ) {
-                Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(colors.accent))
+                Box(modifier = Modifier.size(6.dp).clip(AppTheme.shapes.full).background(colors.accent))
                 Text(
                     stringResource(Res.string.label_live),
                     color = colors.accent,

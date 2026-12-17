@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -275,7 +274,7 @@ private fun StatusHeading(
         Box(
             modifier = Modifier
                 .size(m.hero.circle)
-                .clip(CircleShape)
+                .clip(AppTheme.shapes.full)
                 .background(circle),
             contentAlignment = Alignment.Center,
         ) {
