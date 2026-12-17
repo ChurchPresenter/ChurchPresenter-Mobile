@@ -2,8 +2,9 @@
 
 Reads the `needs` context as JSON from $RESULTS, and the JUnit XML the jobs uploaded (downloaded into
 the workspace). Writes both tables to the log and, when $GITHUB_STEP_SUMMARY is set, to the run's
-summary page. Exits 1 unless every job succeeded: a failure, a cancellation, a skip -- nothing in
-tests.yml is skipped on purpose -- or a job that never ran all fail `test`.
+summary page. Exits 1 unless every job succeeded or was deliberately skipped (`modules` when no
+module was affected, `changed-tests` on a push), and `prepare` itself succeeded: a failure, a
+cancellation or a job that never ran fails `test`.
 """
 import glob
 import json
@@ -55,7 +56,10 @@ def render(needs, counts):
 
 
 def failing(needs):
-    return {name: job.get("result") for name, job in needs.items() if job.get("result") != "success"}
+    bad = {name: job.get("result") for name, job in needs.items() if job.get("result") not in ("success", "skipped")}
+    if needs.get("prepare", {}).get("result") != "success":
+        bad["prepare"] = needs.get("prepare", {}).get("result")
+    return bad
 
 
 def main():

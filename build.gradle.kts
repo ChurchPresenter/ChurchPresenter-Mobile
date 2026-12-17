@@ -35,6 +35,26 @@ tasks.register("coverageFloors") {
     }
 }
 
+// Every module's project dependencies, one module per line: `MODULE <path> <dependency path>...`.
+// CI's change detection (.github/ci/affected_modules.py) reads this to decide which suites a change
+// can affect, so the graph is the build's own, not a copy. detekt's plugins are left out: :detekt-rules
+// lints every module, but no module's code or tests run it.
+tasks.register("moduleGraph") {
+    group = "help"
+    description = "Prints each module's project dependencies, for CI's change detection."
+    notCompatibleWithConfigurationCache("reads other projects' model")
+    val graph = subprojects.sortedBy { it.path }.map { project ->
+        val dependencies = project.configurations
+            .filter { it.name != "detektPlugins" }
+            .flatMap { configuration -> configuration.dependencies.withType(ProjectDependency::class.java) }
+            .map { it.path }
+            .filter { it != project.path }
+            .toSortedSet()
+        "MODULE ${project.path} ${dependencies.joinToString(" ")}".trimEnd()
+    }
+    doLast { graph.forEach(::println) }
+}
+
 // ── Layers ────────────────────────────────────────────────────────────────────
 // Which modules may depend on which, by layer (config/architecture/layers.properties), over the
 // edges main code and test fixtures declare -- a test's own classpath is not checked. An edge the

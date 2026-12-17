@@ -382,15 +382,33 @@ empty; ask before adding a line. A new module gets its layer on purpose — one
 missing from the file fails the check.
 
 ### CI: one required check, `test`
-`.github/workflows/tests.yml` runs `offline-assets`, `detekt` (with
-`checkModuleLayers`), `js-tests`, `coverage` (every module's suite and floor)
-and `screenshots` side by side; then `test` posts the failing tests, the test
-counts per suite and the coverage table on the pull request, lists every job's
-result, and passes only if every job passed. `test` is the check main requires,
-so a job added to the workflow is gated without touching branch protection —
-add it to `test`'s `needs`. The two scripts it runs are in `.github/ci/`.
-`dependencies` (dependency review), `translations.yml` (advisory) and the
-Dependabot setup are the desktop's, ported.
+`.github/workflows/tests.yml`, shaped like the desktop's `test.yml`. Side by side:
+`offline-assets`, `detekt` (with `checkModuleLayers`), `js-tests`, `app`
+(`composeApp`'s suites and floor, on every change), `modules`, `changed-tests`
+and `screenshots`. Then `test` posts the failing tests, the test counts per
+suite and the coverage table on the pull request, lists every job's result, and
+passes only if every job passed or was deliberately skipped. `test` is the check
+main requires, so a job added to the workflow is gated without touching branch
+protection — add it to `test`'s `needs`.
+
+- 🎯 **Only affected modules run.** `prepare` reads `./gradlew moduleGraph` and
+  the changed files (`.github/ci/affected_modules.py`): a module runs when a
+  file in its folder changed, or in a module it depends on, transitively. The
+  root build, the version catalog, `build-logic/` and the wrapper run everything.
+- ➕ **A new module with tests is a row in `.github/ci/plan_ci.py`** — its
+  directory, check name, CI minutes and tasks (its `jacocoTestCoverageVerification`).
+  Until it has one, the run warns that its tests never run.
+- 🔁 **Changed tests run three times in a row** (`changed-tests`,
+  `.github/ci/changed_tests.py`): every test class a PR adds or edits, on the
+  task that runs its source set on the JVM — `commonTest`/`jvmTest` → `jvmTest`,
+  `androidUnitTest` → `testDebugUnitTest`, `test` → `test`. A flaky test fails
+  here before it merges.
+- 🧪 The CI scripts have their own tests: `python3 -m unittest discover -s .github/ci`
+  (`prepare` runs them first).
+
+`dependencies` (dependency review; needs the repository's dependency graph
+enabled), `translations.yml` (advisory) and the Dependabot setup are the
+desktop's, ported.
 
 ## Static analysis (detekt)
 

@@ -3,13 +3,16 @@ name: Tests
 # Every check a change has to pass, on every pull request and on main after a merge -- shaped like the
 # desktop app's test.yml:
 #
-#   prepare         stops a draft's run (see the note there)
+#   prepare         stops a draft's run, and works out which modules a change can affect
 #   offline-assets  the bundled display page has no remote dependencies
 #   detekt          detekt on every module (the desktop's ruleset, ktlint formatting and the build's
 #                   own rules from :detekt-rules), and the module layers
 #   js-tests        commonTest in a headless browser
-#   coverage        every module's suite under JaCoCo, held to its floor (85% unless the module's
-#                   build file says otherwise -- see build-logic/cp.coverage-floors)
+#   app             :composeApp's suites under JaCoCo, held to its floor -- on every change
+#   modules         the other modules' suites and floors (85% unless the module's build file says
+#                   otherwise -- see build-logic/cp.coverage-floors), but only the modules a change
+#                   can affect: a file in the module changed, or in a module it depends on
+#   changed-tests   every test class the change added or edited passes three runs in a row
 #   screenshots     Roborazzi golden images; a visual change not in the committed goldens fails it
 #   test            the one check main requires: posts the test results and the coverage table on
 #                   the pull request, lists every job's result, and fails unless every job passed
@@ -59,7 +62,10 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      has_modules: ${{ steps.plan.outputs.has_modules }}
     steps:
       # A draft runs nothing -- and must not leave behind a `test` that counts as passing, which a
       # skipped job does. So a draft cancels its own run instead: a cancelled `test` blocks the merge,
@@ -79,6 +85,36 @@ jobs:
             # The cancel lands asynchronously; wait for it rather than let the next job start.
             sleep 120
           fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+
+      # Which module suites to run, from the build's own dependency graph (`./gradlew moduleGraph`):
+      # a module runs when a file in its directory changed or when a module it depends on --
+      # transitively -- did. .github/ci/affected_modules.py says what it does and the few files that run
+      # everything; .github/ci/plan_ci.py packs the affected suites into the `modules` job's groups.
+      # :composeApp runs regardless, in `app`.
+      #
+      # The base is the pull request's or merge group's base commit, or the commit before a push. With
+      # no base -- workflow_dispatch, a new branch -- or one that cannot be fetched, every suite runs.
+      - name: Which modules changed
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          python3 -m unittest discover -s .github/ci
+          ./gradlew -q moduleGraph > module-graph.txt
+          if [ -n "$BASE_SHA" ] && ! git fetch --no-tags --depth=1 origin "$BASE_SHA"; then
+            BASE_SHA=""
+          fi
+          python3 .github/ci/affected_modules.py --graph module-graph.txt --base "$BASE_SHA" > affected.txt
+          python3 .github/ci/plan_ci.py shards --affected affected.txt >> "$GITHUB_OUTPUT"
 
   offline-assets:
     needs: prepare
@@ -144,15 +180,15 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: results-js
+          # Under composeApp/build/ like `app-results`, and downloaded back there.
+          name: app-js-results
           if-no-files-found: ignore
           retention-days: 7
           path: |
             composeApp/build/test-results/jsBrowserTest/
-            composeApp/build/reports/tests/jsBrowserTest/
 
-  # Every module's suite under JaCoCo, and every module's floor.
-  coverage:
+  # :composeApp's suites under JaCoCo, and its floor. Every change runs it: it depends on every module.
+  app:
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -176,20 +212,18 @@ jobs:
           fi
           echo "$GS_B64" | tr -d '\r\n' | base64 -d > composeApp/google-services.json
           test -s composeApp/google-services.json || { echo "ERROR: google-services.json empty after decode" >&2; exit 1; }
-      - name: Module suites and their floors
-        # `jacocoTestCoverageVerification` in every module that has one, which runs that module's
-        # suite first. --continue so every module reports, and the reports exist even when a floor
-        # fails. -PstepSummary rather than GITHUB_STEP_SUMMARY read in the build: the Gradle daemon's
-        # environment is frozen when it starts.
-        # :signage-core's suite runs without a floor until it is re-synced (see its build file).
-        run: ./gradlew jacocoTestCoverageVerification :signage-core:test -PstepSummary="$GITHUB_STEP_SUMMARY" --continue
+      - name: App suites and floor
+        # The Android unit tests and the JVM tests, then the floor. --continue so the report exists
+        # even when the floor fails. -PstepSummary rather than GITHUB_STEP_SUMMARY read in the build:
+        # the Gradle daemon's environment is frozen when it starts.
+        run: ./gradlew :composeApp:jacocoTestCoverageVerification -PstepSummary="$GITHUB_STEP_SUMMARY" --continue
       - name: Slowest test classes
         if: ${{ !cancelled() }}
         run: |
           python3 - <<'PY'
           import glob, re
           rows = []
-          for path in glob.glob('*/build/test-results/*/TEST-*.xml'):
+          for path in glob.glob('composeApp/build/test-results/*/TEST-*.xml'):
               head = open(path, errors='replace').read(4000)
               m = re.search(r'<testsuite name="([^"]+)"[^>]*tests="(\d+)"[^>]*time="([\d.]+)"', head)
               if m:
@@ -204,14 +238,89 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: results-coverage
+          # Not `results-*`: every path here is under composeApp/build/, which the upload strips, so
+          # `test` downloads these back under that directory itself.
+          name: app-results
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            composeApp/build/test-results/testDebugUnitTest/
+            composeApp/build/test-results/jvmTest/
+            composeApp/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
+            composeApp/build/reports/jacoco/jacocoTestReport/html/
+
+  # The other modules' suites and floors, only those a change can affect (see `prepare`), one runner
+  # per group.
+  modules:
+    needs: prepare
+    if: needs.prepare.outputs.has_modules == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.prepare.outputs.shards) }}
+    name: modules (${{ matrix.shard.name }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+      - name: Module suites and floors
+        env:
+          MODULES: ${{ matrix.shard.modules }}
+          TASKS: ${{ matrix.shard.tasks }}
+        run: |
+          echo "Modules: $MODULES"
+          ./gradlew $TASKS --continue
+      - name: Keep the results for the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-modules-${{ strategy.job-index }}
           if-no-files-found: ignore
           retention-days: 7
           path: |
             */build/test-results/
-            */build/reports/tests/
-            */build/reports/jacoco/**/*.xml
-            */build/reports/jacoco/**/html/
+            */build/reports/jacoco/*/jacocoTestReport.xml
+
+  # AGENT.md's flake rule, enforced: every test class this change added or edited runs three more
+  # times, on the task that runs its source set on the JVM. .github/ci/changed_tests.py says which
+  # classes count. A pull request or merge group only: a push to main was already held to it.
+  changed-tests:
+    needs: prepare
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+      - name: Changed tests pass three runs in a row
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          python3 .github/ci/changed_tests.py --base "$BASE_SHA" > changed-tests.txt
+          while read -r task classes; do
+            [ -n "$task" ] || continue
+            filters=()
+            for c in $classes; do filters+=(--tests "$c"); done
+            for run in 1 2 3; do
+              echo "::group::$task, run $run of 3"
+              ./gradlew "$task" --rerun "${filters[@]}" < /dev/null
+              echo "::endgroup::"
+            done
+          done < changed-tests.txt
 
   # Golden-image tests. Runs on ubuntu and nowhere else: a golden is a byte-for-byte comparison, and
   # text does not rasterise identically across operating systems, so the committed images are
@@ -304,7 +413,7 @@ jobs:
 
   # The check main requires. Reports, then decides.
   test:
-    needs: [prepare, offline-assets, detekt, js-tests, coverage, screenshots]
+    needs: [prepare, offline-assets, detekt, js-tests, app, modules, changed-tests, screenshots]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -325,31 +434,33 @@ jobs:
           pattern: results-*
           merge-multiple: true
 
+      # The app's artifacts were uploaded relative to composeApp/build/. Only a job that ran to the end
+      # has one to fetch, and the results only feed the report -- "Every job passed" reads each job's
+      # own result -- so a missing artifact must not fail this job and hide the real cause.
+      - name: Gather the app's results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: app-*results
+          merge-multiple: true
+          path: composeApp/build/
+
       # The failure message and stack trace of every failed test in the pull request itself, the
       # failing line annotated, and per suite how many tests ran, passed, were skipped and failed. It
       # never fails the job on its own: the suites already decided that.
-      - name: Report the test results on the pull request
+      # Only the modules that ran in this build are listed (plan_ci.py report-inputs).
+      - name: Which test results to report
+        id: junit_inputs
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: python3 .github/ci/plan_ci.py report-inputs >> "$GITHUB_OUTPUT"
+
+      - name: Report the test results on the pull request
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.junit_inputs.outputs.paths != '' }}
         uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
         with:
-          report_paths: |
-            composeApp/build/test-results/jsBrowserTest/**/TEST-*.xml
-            composeApp/build/test-results/testDebugUnitTest/**/TEST-*.xml
-            composeApp/build/test-results/jvmTest/**/TEST-*.xml
-            */build/test-results/screenshotTest/**/TEST-*.xml
-            theme/build/test-results/*/**/TEST-*.xml
-            composables/build/test-results/jvmTest/**/TEST-*.xml
-            detekt-rules/build/test-results/test/**/TEST-*.xml
-            signage-core/build/test-results/test/**/TEST-*.xml
-          check_name: |
-            composeApp commonTest (browser)
-            composeApp Android unit tests
-            composeApp JVM tests
-            screenshots
-            theme
-            composables
-            detekt-rules
-            signage-core
+          report_paths: ${{ steps.junit_inputs.outputs.paths }}
+          check_name: ${{ steps.junit_inputs.outputs.names }}
           detailed_summary: true
           include_passed: false
           verbose_summary: false
@@ -380,9 +491,9 @@ jobs:
           fi
           cat coverage.md >> "$GITHUB_STEP_SUMMARY"
 
-      # The verdict. Every job's result, and the tests each suite ran, on the run's summary page; then
-      # success only if every job succeeded. A failure, a cancellation or a job that never ran fails
-      # `test` -- a skipped job too, since nothing here is skipped on purpose.
+      # The verdict. Every job's result, and the tests each suite ran, on the run's summary page. Success
+      # or a deliberate skip (no module affected; the three-run check on a push) passes; anything else
+      # -- a failure, a cancellation, a job that never ran -- fails `test`.
       - name: Every job passed
         env:
           RESULTS: ${{ toJson(needs) }}
