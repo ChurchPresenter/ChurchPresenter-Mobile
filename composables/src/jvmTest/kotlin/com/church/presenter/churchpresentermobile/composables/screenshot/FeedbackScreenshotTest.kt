@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.composables.screenshot
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -16,6 +17,7 @@ import com.church.presenter.churchpresentermobile.composables.feedback.EmptyStat
 import com.church.presenter.churchpresentermobile.composables.feedback.InlineMessage
 import com.church.presenter.churchpresentermobile.composables.feedback.SectionHeader
 import com.church.presenter.churchpresentermobile.composables.feedback.Toast
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.ColorPickerLabels
@@ -94,6 +96,17 @@ class FeedbackScreenshotTest {
                     intent = ButtonIntent.Critical,
                 ) },
             )
+        }
+        screenshot("alert-dialog__own-body", surface = WINDOW, popup = true) {
+            AlertDialog(
+                title = "Rename canvas",
+                onDismissRequest = {},
+                dismiss = { StandardButton("Cancel", {}, hierarchy = ButtonHierarchy.Tertiary) },
+                confirm = { StandardButton("Save", {}, hierarchy = ButtonHierarchy.Tertiary) },
+                icon = { Icon(vectorResource(IconsRes.drawable.ic_music_note), contentDescription = null) },
+            ) {
+                TextField(value = "Sunday morning", onValueChange = {}, label = "Name")
+            }
         }
         screenshot("color-picker-dialog__open", surface = WINDOW, popup = true) {
             ColorPickerDialog(

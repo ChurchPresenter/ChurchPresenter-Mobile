@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,8 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -72,10 +71,7 @@ internal fun CameraFullScreenButton(slide: Slide) {
         intent = ButtonIntent.Neutral,
     )
     if (showing) {
-        Dialog(
-            onDismissRequest = { showing = false },
-            properties = DialogProperties(usePlatformDefaultWidth = false),
-        ) {
+        FullScreenDialog(onDismissRequest = { showing = false }) {
             Box(Modifier.fillMaxSize().clickable { showing = false }) {
                 StandaloneOutputScreen(slide, liveCamera = true)
             }

@@ -10,12 +10,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
+import com.church.presenter.churchpresentermobile.composables.date.DatePickerDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,6 +32,7 @@ import com.church.presenter.churchpresentermobile.composables.menu.Menu
 import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.DatePickerLabels
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -56,7 +54,9 @@ import com.church.presenter.churchpresentermobile.strings.report_export_xls
 import com.church.presenter.churchpresentermobile.strings.report_from
 import com.church.presenter.churchpresentermobile.strings.report_no_bible
 import com.church.presenter.churchpresentermobile.strings.report_no_songbook
+import com.church.presenter.churchpresentermobile.strings.report_pick_from
 import com.church.presenter.churchpresentermobile.strings.report_pick_ok
+import com.church.presenter.churchpresentermobile.strings.report_pick_to
 import com.church.presenter.churchpresentermobile.strings.report_range_12m
 import com.church.presenter.churchpresentermobile.strings.report_range_3m
 import com.church.presenter.churchpresentermobile.strings.report_range_6m
@@ -72,16 +72,12 @@ import com.church.presenter.churchpresentermobile.strings.report_tab_bible
 import com.church.presenter.churchpresentermobile.strings.report_tab_count
 import com.church.presenter.churchpresentermobile.strings.report_tab_songs
 import com.church.presenter.churchpresentermobile.strings.report_to
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.CcliReportViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ReportData
 import com.church.presenter.churchpresentermobile.viewmodel.ReportTab
-import kotlin.time.ExperimentalTime
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -135,8 +131,10 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
         Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             val from = stringResource(Res.string.report_from)
             val to = stringResource(Res.string.report_to)
-            DateButton(from, filters.range.from, vm::setFrom, ReportTags.FROM, Modifier.weight(1f))
-            DateButton(to, filters.range.to, vm::setTo, ReportTags.TO, Modifier.weight(1f))
+            val pickFrom = stringResource(Res.string.report_pick_from)
+            val pickTo = stringResource(Res.string.report_pick_to)
+            DateButton(from, pickFrom, filters.range.from, vm::setFrom, ReportTags.FROM, Modifier.weight(1f))
+            DateButton(to, pickTo, filters.range.to, vm::setTo, ReportTags.TO, Modifier.weight(1f))
         }
         val songsTab = stringResource(Res.string.report_tab_songs)
         val bibleTab = stringResource(Res.string.report_tab_bible)
@@ -208,10 +206,11 @@ private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit,
     }
 }
 
-/** "From · Jan 1, 2026" — opens a date picker. */
+/** "From · Jan 1, 2026" — opens a date picker titled [pickTitle]. */
 @Composable
 private fun DateButton(
     label: String,
+    pickTitle: String,
     day: LocalDate,
     onPick: (LocalDate) -> Unit,
     tag: String,
@@ -234,45 +233,18 @@ private fun DateButton(
         Text(ReportDates.dateLabel(day), color = colors.text, style = AppTheme.typography.labelMedium)
     }
     if (picking) {
-        ReportDatePicker(initial = day, onPick = { onPick(it); picking = false }, onDismiss = { picking = false })
-    }
-}
-
-/**
- * The Material date picker, speaking [LocalDate].
- *
- * The picker works in UTC-midnight millis whatever the device's zone, so the
- * conversion both ways goes through UTC — going through the local zone would
- * shift the chosen day by one east of Greenwich.
- */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
-@Composable
-private fun ReportDatePicker(initial: LocalDate, onPick: (LocalDate) -> Unit, onDismiss: () -> Unit) {
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = initial.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds(),
-    )
-    DatePickerDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            StandardButton(
-                text = stringResource(Res.string.report_pick_ok),
-                onClick = {
-                    val picked = state.selectedDateMillis
-                    if (picked == null) onDismiss() else onPick(ReportDates.dayOf(picked, TimeZone.UTC))
-                },
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        },
-        dismissButton = {
-            StandardButton(
-                text = stringResource(Res.string.editor_cancel),
-                onClick = onDismiss,
-                hierarchy = ButtonHierarchy.Tertiary,
-                intent = ButtonIntent.Neutral,
-            )
-        },
-    ) {
-        DatePicker(state = state)
+        DatePickerDialog(
+            initial = day,
+            onPick = { onPick(it); picking = false },
+            onDismiss = { picking = false },
+            labels = DatePickerLabels(
+                title = pickTitle,
+                cancel = stringResource(Res.string.editor_cancel),
+                confirm = stringResource(Res.string.report_pick_ok),
+                open = label,
+                format = ReportDates::dateLabel,
+            ),
+        )
     }
 }
 
@@ -375,10 +347,9 @@ internal fun ReportActionBar(wide: Boolean, onExportCsv: () -> Unit, onExportXls
 @Composable
 internal fun ClearStatisticsDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.report_clear_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.report_clear_title)) },
-        text = { ScrollingDialogBody { Text(stringResource(Res.string.report_clear_body)) } },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.report_clear_confirm),
                 onClick = onConfirm,
@@ -387,7 +358,8 @@ internal fun ClearStatisticsDialog(onConfirm: () -> Unit, onDismiss: () -> Unit)
                 intent = ButtonIntent.Critical,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.report_clear_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.editor_cancel),
                 onClick = onDismiss,

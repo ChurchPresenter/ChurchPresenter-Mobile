@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -108,7 +108,6 @@ import com.church.presenter.churchpresentermobile.ui.EmptyState
 import com.church.presenter.churchpresentermobile.ui.LibraryListPaneWidth
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
@@ -524,16 +523,16 @@ private fun AddChoiceDialog(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
+        title = stringResource(Res.string.library_add),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.library_add)) },
-        text = { ScrollingDialogBody { Text(stringResource(Res.string.library_empty_body)) } },
-        confirmButton = { StandardButton(
+        confirm = { StandardButton(
             text = stringResource(Res.string.library_new_song),
             onClick = onSong,
             modifier = Modifier.testTag(LibraryTags.ADD_SONG),
             hierarchy = ButtonHierarchy.Tertiary,
         ) },
-        dismissButton = {
+        text = stringResource(Res.string.library_empty_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.library_new_notice),
                 onClick = onAnnouncement,
@@ -547,10 +546,9 @@ private fun AddChoiceDialog(
 @Composable
 private fun DeleteConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.library_delete_confirm_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.library_delete_confirm_title)) },
-        text = { ScrollingDialogBody { Text(stringResource(Res.string.library_delete_confirm_body)) } },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.library_delete),
                 onClick = onConfirm,
@@ -559,7 +557,8 @@ private fun DeleteConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
                 intent = ButtonIntent.Critical,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.library_delete_confirm_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.editor_cancel),
                 onClick = onDismiss,

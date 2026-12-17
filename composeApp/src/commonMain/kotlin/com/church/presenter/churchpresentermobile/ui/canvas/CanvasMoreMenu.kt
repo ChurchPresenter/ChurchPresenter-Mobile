@@ -4,8 +4,7 @@ import com.church.presenter.churchpresentermobile.composables.model.IconButtonSi
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -136,10 +135,9 @@ internal fun CanvasMoreMenu(state: CanvasUiState, onIntent: (CanvasIntent) -> Un
 @Composable
 private fun ClearCanvasDialog(onClear: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.canvas_clear_canvas_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.canvas_clear_canvas_title)) },
-        text = { Text(stringResource(Res.string.canvas_clear_canvas_body)) },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.canvas_clear),
                 onClick = onClear,
@@ -148,7 +146,8 @@ private fun ClearCanvasDialog(onClear: () -> Unit, onDismiss: () -> Unit) {
                 intent = ButtonIntent.Critical,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.canvas_clear_canvas_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.canvas_cancel),
                 onClick = onDismiss,
@@ -164,17 +163,9 @@ private fun ClearCanvasDialog(onClear: () -> Unit, onDismiss: () -> Unit) {
 private fun RenameDialog(current: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf(current) }
     AlertDialog(
+        title = stringResource(Res.string.canvas_rename_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.canvas_rename_title)) },
-        text = {
-            TextField(
-                value = name,
-                onValueChange = { name = it },
-                modifier = Modifier.testTag(CanvasTags.RENAME_FIELD),
-                label = stringResource(Res.string.canvas_rename_label),
-            )
-        },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.canvas_save),
                 onClick = { onSave(name) },
@@ -182,12 +173,20 @@ private fun RenameDialog(current: String, onSave: (String) -> Unit, onDismiss: (
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         },
-        dismissButton = {
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.canvas_cancel),
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Neutral,
+            )
+        },
+        content = {
+            TextField(
+                value = name,
+                onValueChange = { name = it },
+                modifier = Modifier.testTag(CanvasTags.RENAME_FIELD),
+                label = stringResource(Res.string.canvas_rename_label),
             )
         },
     )

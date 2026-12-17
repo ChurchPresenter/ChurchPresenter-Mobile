@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -51,7 +51,6 @@ import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.WsMessageType
 import com.church.presenter.churchpresentermobile.network.WsSender
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
@@ -238,10 +237,9 @@ private fun ClearConfirmDialog(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
+        title = title,
         onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = { ScrollingDialogBody { Text(body) } },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.library_clear_action),
                 onClick = onConfirm,
@@ -250,7 +248,8 @@ private fun ClearConfirmDialog(
                 intent = ButtonIntent.Critical,
             )
         },
-        dismissButton = {
+        text = body,
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.editor_cancel),
                 onClick = onDismiss,

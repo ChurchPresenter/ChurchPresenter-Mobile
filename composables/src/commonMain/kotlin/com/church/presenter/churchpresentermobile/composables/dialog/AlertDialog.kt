@@ -6,8 +6,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +30,7 @@ import androidx.compose.material3.AlertDialog as MaterialAlertDialog
  * A question that blocks the screen until it is answered, from the Dialogs board.
  *
  * Material3's [MaterialAlertDialog], restyled. Tapping outside is [onDismissRequest]:
- * make that the safe answer.
+ * make that the safe answer. A body too long for the screen scrolls.
  *
  * @param title the question, in sentence case.
  * @param onDismissRequest called on a tap outside or the back gesture.
@@ -46,6 +49,54 @@ fun AlertDialog(
     text: String? = null,
     dismiss: (@Composable () -> Unit)? = null,
 ) {
+    DialogFrame(
+        title = title,
+        onDismissRequest = onDismissRequest,
+        confirm = confirm,
+        modifier = modifier,
+        dismiss = dismiss,
+        icon = null,
+        body = text?.let {
+            { Text(it, Modifier.verticalScroll(rememberScrollState()), style = AppTheme.typography.bodyMedium) }
+        },
+    )
+}
+
+/**
+ * The same dialog with a body of the caller's own: a field to fill in, or text laid out
+ * in more than one paragraph.
+ *
+ * The body gets whatever height the screen leaves between the title and the buttons, so
+ * a long one should scroll itself.
+ *
+ * @param icon drawn above the [title], in the accent unless the caller tints it.
+ * @param content the body, in the muted body style unless it sets its own.
+ */
+@Composable
+fun AlertDialog(
+    title: String,
+    onDismissRequest: () -> Unit,
+    confirm: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    dismiss: (@Composable () -> Unit)? = null,
+    icon: (@Composable () -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    DialogFrame(title, onDismissRequest, confirm, modifier, dismiss, icon) {
+        ProvideTextStyle(AppTheme.typography.bodyMedium, content)
+    }
+}
+
+@Composable
+private fun DialogFrame(
+    title: String,
+    onDismissRequest: () -> Unit,
+    confirm: @Composable () -> Unit,
+    modifier: Modifier,
+    dismiss: (@Composable () -> Unit)?,
+    icon: (@Composable () -> Unit)?,
+    body: (@Composable () -> Unit)?,
+) {
     val colors = AppTheme.colors
     val shape = AppTheme.shapes.radius24
     MaterialAlertDialog(
@@ -53,10 +104,12 @@ fun AlertDialog(
         confirmButton = confirm,
         modifier = modifier.dialogCard(shape, MobileAlertDialogDefaults.MaxWidth),
         dismissButton = dismiss,
+        icon = icon,
         title = { Text(title, Modifier.semantics { heading() }, style = AppTheme.typography.titleMedium) },
-        text = text?.let { { Text(it, style = AppTheme.typography.bodyMedium) } },
+        text = body,
         shape = shape,
         containerColor = colors.surface,
+        iconContentColor = colors.accent,
         titleContentColor = colors.text,
         textContentColor = colors.muted,
         tonalElevation = 0.dp,
