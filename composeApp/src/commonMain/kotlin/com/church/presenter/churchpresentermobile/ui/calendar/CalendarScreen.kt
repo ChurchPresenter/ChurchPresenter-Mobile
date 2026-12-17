@@ -214,7 +214,10 @@ internal fun MonthHeader(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (compact) Modifier else Modifier.statusBarsPadding())
-            .padding(horizontal = PagePadding, vertical = if (compact) 12.dp else 14.dp),
+            .padding(
+                horizontal = AppTheme.spacing.spacing16,
+                vertical = if (compact) AppTheme.spacing.spacing12 else AppTheme.spacing.spacing16,
+            ),
     ) {
         if (onBack != null) {
             IconButton(
@@ -247,7 +250,7 @@ private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: 
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(AppTheme.spacing.spacing08))
         IconButton(
             icon = vectorResource(
                 if (synced) IconsRes.drawable.ic_cloud_done_outlined
@@ -258,7 +261,7 @@ private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: 
             style = IconButtonStyle.Tile,
         )
         if (onSettings != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing08))
             IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_settings_outlined),
                 contentDescription = stringResource(Res.string.cd_settings),
@@ -278,7 +281,10 @@ internal fun DayHeader(
 ) {
     val colors = LocalAppColors.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = PagePadding, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            horizontal = AppTheme.spacing.spacing16,
+            vertical = AppTheme.spacing.spacing12,
+        ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -296,10 +302,10 @@ internal fun DayHeader(
         // Beside the pane that reaches the window's right edge, the gear sits in the top-right
         // corner as it does on every other tab, rather than among the month's buttons.
         if (onSettings != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing08))
             LocalHeaderAccessory.current?.let { accessory ->
                 accessory()
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(AppTheme.spacing.spacing12))
             }
             GearButton(onClick = onSettings, modifier = Modifier.testTag(UiTags.HEADER_SETTINGS))
         }

@@ -82,7 +82,7 @@ internal fun CatalogList(
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
             ) {
                 ProgressSpinner(
                     size = SpinnerSize.Regular,
@@ -103,9 +103,9 @@ internal fun CatalogList(
                 contentPadding = PaddingValues(
                     start = horizontalPadding.dp,
                     end = horizontalPadding.dp,
-                    bottom = 22.dp,
+                    bottom = AppTheme.spacing.spacing24,
                 ),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 item(key = "overline") { CatalogOverline(ui) }
                 if (ui.snapshot.sources.values.any { it is SourceStatus.Stale }) {
@@ -137,7 +137,12 @@ private fun CatalogOverline(ui: CatalogUi) {
     val fetchedAt = ui.snapshot.fetchedAtMs
     val days = if (fetchedAt == null) 0L else (ui.nowMs - fetchedAt).coerceAtLeast(0L) / MS_PER_DAY
     Row(
-        Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 14.dp, bottom = 0.dp),
+        Modifier.fillMaxWidth().padding(
+            start = AppTheme.spacing.spacing04,
+            end = AppTheme.spacing.spacing04,
+            top = AppTheme.spacing.spacing16,
+            bottom = 0.dp,
+        ),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Overline(label)
@@ -164,7 +169,7 @@ private fun Notice(text: String, tag: String?) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(colors.warningTint)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
     )
 }
 
@@ -172,7 +177,7 @@ private fun Notice(text: String, tag: String?) {
 private fun NoMatch() {
     val colors = LocalAppColors.current
     Column(
-        Modifier.fillMaxWidth().testTag(BiblesTags.CATALOG_NO_MATCH).padding(vertical = 48.dp),
+        Modifier.fillMaxWidth().testTag(BiblesTags.CATALOG_NO_MATCH).padding(vertical = AppTheme.spacing.spacing48),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -185,7 +190,7 @@ private fun NoMatch() {
             color = colors.muted,
             style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
         )
     }
 }
@@ -201,7 +206,7 @@ private fun CatalogFailed(snapshot: CatalogSnapshot, onRetry: () -> Unit, modifi
         else -> stringResource(Res.string.bible_catalog_error_generic)
     }
     Column(
-        modifier.fillMaxWidth().testTag(BiblesTags.CATALOG_FAILED).padding(32.dp),
+        modifier.fillMaxWidth().testTag(BiblesTags.CATALOG_FAILED).padding(AppTheme.spacing.spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -215,7 +220,7 @@ private fun CatalogFailed(snapshot: CatalogSnapshot, onRetry: () -> Unit, modifi
             color = colors.muted,
             style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp, bottom = 20.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing08, bottom = AppTheme.spacing.spacing20),
         )
         StandardButton(
             text = stringResource(Res.string.bibles_try_again),
@@ -243,9 +248,9 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
             .background(if (highlighted) colors.chosenFill else colors.cardFill)
             .border(1.dp, if (highlighted) colors.chosenEdge else colors.cardEdge, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 13.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         TestamentTile(bible.testament)
         Column(Modifier.weight(1f)) {
@@ -257,9 +262,9 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
                 overflow = TextOverflow.Ellipsis,
             )
             Row(
-                Modifier.padding(top = 6.dp),
+                Modifier.padding(top = AppTheme.spacing.spacing06),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
             ) {
                 Text(
                     bible.languageLabel,
@@ -292,7 +297,7 @@ private fun RowAction(row: CatalogRow) {
                 "${(status.fraction * PERCENT).toInt()}%",
                 color = colors.accent,
                 style = AppTheme.typography.labelSmall,
-                modifier = Modifier.padding(bottom = 6.dp),
+                modifier = Modifier.padding(bottom = AppTheme.spacing.spacing06),
             )
             LinearProgress(status.fraction, ProgressStatus.Running)
         }

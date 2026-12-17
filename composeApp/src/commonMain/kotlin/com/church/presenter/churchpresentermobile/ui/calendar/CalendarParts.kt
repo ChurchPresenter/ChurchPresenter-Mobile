@@ -28,7 +28,6 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal val CardShape = RoundedCornerShape(14.dp)
-internal val PagePadding: Dp = 16.dp
 
 /** A small caps label over a group, optionally with a count on the right. */
 @Composable
@@ -61,9 +60,9 @@ internal fun CalendarCard(
             .background(if (selected) colors.accentTint else colors.surface)
             .border(if (selected) 1.5.dp else 1.dp, if (selected) colors.accent else colors.borderSubtle, CardShape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         content = content,
     )
 }

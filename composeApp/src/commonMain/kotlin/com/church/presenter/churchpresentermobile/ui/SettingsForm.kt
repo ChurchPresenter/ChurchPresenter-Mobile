@@ -120,13 +120,23 @@ internal fun SettingsPage(
             .verticalScrollbar(scroll)
             .verticalScroll(scroll)
             .padding(
-                if (twoPane) PaddingValues(start = 40.dp, end = 40.dp, top = 28.dp, bottom = 40.dp)
-                else PaddingValues(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 30.dp),
+                if (twoPane) PaddingValues(
+                    start = AppTheme.spacing.spacing40,
+                    end = AppTheme.spacing.spacing40,
+                    top = AppTheme.spacing.spacing32,
+                    bottom = AppTheme.spacing.spacing40,
+                )
+                else PaddingValues(
+                    start = AppTheme.spacing.spacing20,
+                    end = AppTheme.spacing.spacing20,
+                    top = AppTheme.spacing.spacing10,
+                    bottom = AppTheme.spacing.spacing32,
+                ),
             ),
     ) {
         Column(
             modifier = Modifier.widthIn(max = 680.dp).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(26.dp),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
         ) {
             when (section) {
                 SettingsSection.MODE -> ModeSection(appMode = appMode, onModeTapped = onModeTapped)
@@ -186,7 +196,10 @@ private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
             stringResource(Res.string.settings_mode_heading),
             modifier = Modifier.testTag(UiTags.SETTINGS_MODE_SECTION),
         )
-        Column(modifier = Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        ) {
             settingsModes.forEachIndexed { index, mode ->
                 val selected = mode == appMode
                 ChoiceCard(
@@ -199,7 +212,10 @@ private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
                 )
             }
         }
-        Footnote(stringResource(Res.string.settings_mode_footnote), modifier = Modifier.padding(top = 12.dp))
+        Footnote(
+            stringResource(Res.string.settings_mode_footnote),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
+        )
     }
 }
 
@@ -224,8 +240,8 @@ private fun ComputerSection(appSettings: AppSettings) {
             .clip(shape)
             .background(tint.copy(alpha = 0.08f))
             .border(1.dp, tint.copy(alpha = 0.25f), shape)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing16),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_info_outlined),
@@ -242,7 +258,7 @@ private fun ComputerSection(appSettings: AppSettings) {
     }
     Column {
         GroupLabel(stringResource(Res.string.settings_copy_from))
-        LookCard(padding = PaddingValues(18.dp)) {
+        LookCard(padding = PaddingValues(AppTheme.spacing.spacing20)) {
             DesktopAddressFields(settings = appSettings, showHint = false)
         }
     }
@@ -265,13 +281,13 @@ private fun DiagnosticsSection(
                 val tone = colors.toneColor(summary.tone)
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpenServer)
-                        .padding(vertical = 15.dp),
+                        .padding(vertical = AppTheme.spacing.spacing16),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                     ) {
                         StatusDot(tone)
                         Text(
@@ -321,8 +337,8 @@ private fun DeveloperTools() {
         GroupLabel(stringResource(Res.string.settings_developer_section))
         LookCard {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing16),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
@@ -335,14 +351,16 @@ private fun DeveloperTools() {
                         stringResource(Res.string.settings_test_error_body),
                         color = colors.muted,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
                     )
                     if (testErrorSent) {
                         Text(
                             stringResource(Res.string.settings_test_error_sent),
                             color = colors.accent,
                             style = AppTheme.typography.caption,
-                            modifier = Modifier.padding(top = 6.dp).testTag(UiTags.SETTINGS_TEST_ERROR_SENT),
+                            modifier = Modifier.padding(
+                                top = AppTheme.spacing.spacing06,
+                            ).testTag(UiTags.SETTINGS_TEST_ERROR_SENT),
                         )
                     }
                 }
@@ -374,7 +392,12 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
             .background(colors.surface)
             .background(Brush.radialGradient(listOf(colors.accent.copy(alpha = 0.14f), Color.Transparent)))
             .border(1.dp, colors.border, shape)
-            .padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 26.dp),
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing32,
+                bottom = AppTheme.spacing.spacing24,
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         LogoTile(size = 72.dp, radius = 21.dp, crossHeight = 42.dp)
@@ -382,9 +405,12 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
             stringResource(Res.string.app_title),
             color = colors.text,
             style = AppTheme.typography.displaySmall,
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing16),
         )
-        Row(modifier = Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing10),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        ) {
             Tagline("WORSHIP", colors.taglineWorship)
             Tagline("·", colors.muted)
             Tagline("PRESENT", colors.taglinePresent)
@@ -403,7 +429,7 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         StandardButton(
             text = stringResource(Res.string.contact_us_title),

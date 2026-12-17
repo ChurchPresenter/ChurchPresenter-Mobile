@@ -381,10 +381,13 @@ class DesignTokensTest {
     @Test
     fun theSpacingScaleRunsSmallToLarge() {
         val ramp = with(AppSpacing) {
-            listOf(spacing04, spacing08, spacing12, spacing16, spacing20, spacing24, spacing32)
+            listOf(
+                spacing02, spacing04, spacing06, spacing08, spacing10, spacing12, spacing16,
+                spacing20, spacing24, spacing32, spacing40, spacing48, spacing64,
+            )
         }
 
-        assertEquals(listOf(4f, 8f, 12f, 16f, 20f, 24f, 32f), ramp.map { it.value })
+        assertEquals(listOf(2f, 4f, 6f, 8f, 10f, 12f, 16f, 20f, 24f, 32f, 40f, 48f, 64f), ramp.map { it.value })
     }
 
     @Test

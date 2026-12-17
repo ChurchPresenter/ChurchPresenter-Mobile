@@ -74,9 +74,17 @@ private fun TabletStartContent(
 ) {
     val look = LocalAppColors.current
     Column(
-        modifier = modifier.padding(start = 64.dp, end = 64.dp, top = 44.dp, bottom = 48.dp),
+        modifier = modifier.padding(
+            start = AppTheme.spacing.spacing64,
+            end = AppTheme.spacing.spacing64,
+            top = AppTheme.spacing.spacing48,
+            bottom = AppTheme.spacing.spacing48,
+        ),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        ) {
             LogoTile(size = 48.dp, radius = 14.dp, crossHeight = 28.dp)
             Eyebrow(
                 "${stringResource(Res.string.start_welcome_to)} ${stringResource(Res.string.app_title)}",
@@ -87,21 +95,21 @@ private fun TabletStartContent(
             text = stringResource(Res.string.start_title),
             color = look.text,
             style = AppTheme.typography.displayLarge,
-            modifier = Modifier.padding(top = 26.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing24),
         )
         Text(
             text = stringResource(Res.string.start_subtitle_tablet),
             color = look.muted,
             style = AppTheme.typography.bodyLarge,
-            modifier = Modifier.padding(top = 12.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
         )
         Row(
             modifier = Modifier
-                .padding(top = 38.dp)
+                .padding(top = AppTheme.spacing.spacing40)
                 .fillMaxWidth()
                 .height(IntrinsicSize.Max)
                 .selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
         ) {
             startModes.forEach { mode ->
                 TabletModeCard(
@@ -113,14 +121,14 @@ private fun TabletStartContent(
             }
         }
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 30.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing32),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.weight(1f, fill = false).padding(end = 24.dp),
+                modifier = Modifier.weight(1f, fill = false).padding(end = AppTheme.spacing.spacing24),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             ) {
                 Icon(
                     vectorResource(IconsRes.drawable.ic_swap_horiz_outlined),
@@ -158,11 +166,11 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
                 .height(210.dp)
                 .background(look.inputBg)
                 .background(Brush.radialGradient(listOf(tint.copy(alpha = 0.16f), Color.Transparent)))
-                .padding(horizontal = 28.dp),
+                .padding(horizontal = AppTheme.spacing.spacing32),
             contentAlignment = Alignment.Center,
         ) {
             ModePicture(mode = mode, tint = tint, large = true)
-            Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = 18.dp)) {
+            Box(modifier = Modifier.align(Alignment.TopEnd).padding(top = AppTheme.spacing.spacing20)) {
                 RadioButton(selected = selected, onClick = null)
             }
         }
@@ -174,8 +182,16 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
 @Composable
 internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
-    Column(modifier = modifier.padding(start = 28.dp, end = 28.dp, top = 26.dp, bottom = 28.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(modifier = modifier.padding(
+        start = AppTheme.spacing.spacing32,
+        end = AppTheme.spacing.spacing32,
+        top = AppTheme.spacing.spacing24,
+        bottom = AppTheme.spacing.spacing32,
+    )) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        ) {
             IconTile(vectorResource(mode.icon()), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp)
             Text(
                 stringResource(mode.titleRes()),
@@ -187,17 +203,23 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             stringResource(mode.bodyRes()),
             color = look.muted,
             style = AppTheme.typography.bodyLarge,
-            modifier = Modifier.padding(top = 16.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing16),
         )
-        Box(Modifier.padding(top = 20.dp, bottom = 16.dp)) { HorizontalDivider() }
+        Box(Modifier.padding(
+            top = AppTheme.spacing.spacing20,
+            bottom = AppTheme.spacing.spacing16,
+        )) { HorizontalDivider() }
         Eyebrow(stringResource(Res.string.start_great_for), tint)
-        Column(modifier = Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+        ) {
             mode.greatFor().forEach { line ->
-                Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
                     Icon(
                         vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
-                                    modifier = Modifier.padding(top = 2.dp).size(16.dp),
+                                    modifier = Modifier.padding(top = AppTheme.spacing.spacing02).size(16.dp),
                     )
                     Text(
                         stringResource(line),
@@ -212,7 +234,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             stringResource(mode.needsRes()),
             color = look.muted,
             style = AppTheme.typography.labelMedium,
-            modifier = Modifier.padding(top = 18.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
         )
     }
 }

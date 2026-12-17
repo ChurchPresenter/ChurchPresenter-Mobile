@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui.canvas
 
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
 import androidx.compose.ui.graphics.Color
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -159,7 +160,7 @@ private fun CanvasWorkspace(
             modifier = Modifier.fillMaxSize(),
             onFrame = onFrame,
         )
-        val railModifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp)
+        val railModifier = Modifier.align(Alignment.CenterStart).padding(start = AppTheme.spacing.spacing16)
         if (CanvasChrome.RAIL in state.minimized) {
             MinimizedRail(
                 active = state.tool,
@@ -182,7 +183,7 @@ private fun CanvasWorkspace(
                     toolCentre = (toolCentres[state.tool] ?: workspaceTop) - workspaceTop,
                     panelHeight = optionsHeight.toFloat(),
                     areaHeight = constraints.maxHeight.toFloat(),
-                    margin = OPTIONS_MARGIN.toPx(),
+                    margin = AppTheme.spacing.spacing16.toPx(),
                     pointerFromTop = POINTER_FROM_TOP.toPx(),
                 )
             }
@@ -219,17 +220,24 @@ private fun CanvasWorkspace(
             CanvasPanel.LAYERS -> LayersPanel(
                 state = state,
                 onIntent = onIntent,
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = PANEL_TOP, end = 20.dp, bottom = 20.dp),
+                modifier = Modifier.align(Alignment.TopEnd).padding(
+                    top = PANEL_TOP,
+                    end = AppTheme.spacing.spacing20,
+                    bottom = AppTheme.spacing.spacing20,
+                ),
             )
             CanvasPanel.INSERT_IMAGE -> InsertImagePanel(
                 state = state,
                 onIntent = onIntent,
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = PANEL_TOP, end = 20.dp),
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = PANEL_TOP, end = AppTheme.spacing.spacing20),
             )
             CanvasPanel.NONE -> PageStrip(
                 state = state,
                 onIntent = onIntent,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 18.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(
+                    end = AppTheme.spacing.spacing20,
+                    bottom = AppTheme.spacing.spacing20,
+                ),
             )
         }
     }
@@ -246,8 +254,6 @@ private val PAGE_STRIP_CLEARANCE = 66.dp
 /** The options panel's left edge: past the rail (16 + 62) and a 12dp gap. */
 private val OPTIONS_LEFT = 90.dp
 
-/** How close the options panel may come to the board's top and bottom edges. */
-private val OPTIONS_MARGIN = 16.dp
 
 /** Where the pointer sits on a panel that is free to line up with its tool. */
 private val POINTER_FROM_TOP = 24.dp

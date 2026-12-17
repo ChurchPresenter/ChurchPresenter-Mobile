@@ -139,7 +139,11 @@ fun LiveBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = AppTheme.spacing.spacing12, end = AppTheme.spacing.spacing12, bottom = 8.dp),
+                .padding(
+                    start = AppTheme.spacing.spacing12,
+                    end = AppTheme.spacing.spacing12,
+                    bottom = AppTheme.spacing.spacing08,
+                ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         ) {
@@ -162,7 +166,7 @@ fun LiveBar(
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
                 ) {
                     StateLabel(isLive = isLive, isBlank = isBlank)
                     Text(
@@ -245,9 +249,9 @@ fun LiveChip(
             .background(colors.surface)
             .border(1.dp, colors.border, RoundedCornerShape(10.dp))
             .clickable(onClick = onExpand)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(horizontal = AppTheme.spacing.spacing08, vertical = AppTheme.spacing.spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         StateLabel(isLive = isLive, isBlank = isBlank)
         if (deck.slides.size > 1) {

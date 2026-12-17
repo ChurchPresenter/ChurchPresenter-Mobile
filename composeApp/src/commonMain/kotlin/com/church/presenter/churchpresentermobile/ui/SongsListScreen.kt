@@ -118,7 +118,7 @@ fun SongsListScreen(
             availableBooks = availableBooks,
             count = sortedSongs.size,
             onBookSelected = onBookSelected,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+            modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
         )
 
         // ── List body ─────────────────────────────────────────────────────
@@ -133,8 +133,13 @@ fun SongsListScreen(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.fillMaxSize().verticalScrollbar(listState),
-                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                        contentPadding = PaddingValues(
+                            start = AppTheme.spacing.spacing16,
+                            end = AppTheme.spacing.spacing16,
+                            top = AppTheme.spacing.spacing04,
+                            bottom = AppTheme.spacing.spacing24,
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
                     ) {
                         items(sortedSongs) { song ->
                             SongCard(
@@ -167,7 +172,7 @@ fun SongsListScreen(
                             if (hasActiveFilter) UiTags.SONGS_EMPTY_NO_MATCH
                             else UiTags.SONGS_EMPTY_NO_SONGS
                         )
-                        .padding(32.dp),
+                        .padding(AppTheme.spacing.spacing32),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -195,10 +200,10 @@ private fun ErrorBanner(error: String, onRefresh: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.SONGS_ERROR)
-            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
             .clip(RoundedCornerShape(10.dp))
             .background(colors.danger.copy(alpha = 0.12f))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -286,9 +291,9 @@ private fun SongCard(
             .clip(shape)
             .background(if (isSelected) colors.accentTint else colors.surface)
             .border(1.dp, if (isSelected) colors.accent else colors.borderSubtle, shape)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
     ) {
         // Number chip
         Box(

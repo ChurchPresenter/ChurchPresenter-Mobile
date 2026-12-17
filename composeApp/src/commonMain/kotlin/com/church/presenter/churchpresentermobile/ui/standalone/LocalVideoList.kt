@@ -158,7 +158,7 @@ internal fun ColumnScope.LocalVideoListPane(
             )
         }
     }
-    Spacer(Modifier.height(10.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing10))
     if (!supported) {
         Text(
             stringResource(Res.string.local_media_unsupported),
@@ -168,12 +168,12 @@ internal fun ColumnScope.LocalVideoListPane(
         return
     }
     AddVideoButton(importProgress, onPicked, onPickError)
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     if (videos.isEmpty()) {
         EmptyVideos()
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         videos.forEach { video ->
             VideoRow(
                 video = video,
@@ -239,7 +239,7 @@ private fun AddVideoButton(
         }
     }
     if (importProgress != null) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         LinearProgress(
             progress = importProgress,
             status = ProgressStatus.Running,
@@ -269,7 +269,7 @@ private fun AddVideoRow(importProgress: Float?, onClick: () -> Unit) {
 private fun EmptyVideos() {
     val colors = LocalAppColors.current
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp).testTag(VideoTags.EMPTY),
+        modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing24).testTag(VideoTags.EMPTY),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
@@ -278,13 +278,13 @@ private fun EmptyVideos() {
             tint = colors.dim,
             modifier = Modifier.size(36.dp),
         )
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing10))
         Text(
             stringResource(Res.string.local_media_empty_title),
             color = colors.text,
             style = AppTheme.typography.labelLarge,
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
             stringResource(Res.string.local_media_empty_body),
             color = colors.muted,
@@ -312,9 +312,9 @@ private fun VideoRow(
             .border(1.dp, if (loaded) colors.accent.copy(alpha = SELECTED_BORDER_ALPHA) else colors.border, shape)
             .testTag(VideoTags.row(video.id))
             .clickable(onClick = onClick)
-            .padding(10.dp),
+            .padding(AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         VideoThumb(thumbnailPath, if (looping) "∞ ${formatTime(video.durationMs)}" else formatTime(video.durationMs))
         Column(Modifier.weight(1f)) {

@@ -256,9 +256,9 @@ internal fun ChaptersGrid(
             .testTag(UiTags.BIBLE_CHAPTERS_GRID)
             .background(colors.background)
             .verticalScrollbar(gridState),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        contentPadding = PaddingValues(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
     ) {
         items(count) { index ->
             val chapter = index + 1
@@ -325,7 +325,7 @@ private fun VersesList(
                     .fillMaxWidth()
                     .testTag(UiTags.BIBLE_MULTI_SELECT_COUNT)
                     .background(colors.accentTint)
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
             )
         }
 
@@ -392,15 +392,15 @@ private fun VerseRow(
             .selectable(selected = highlighted, onClick = if (isSplit) ({ onHalfTap(0) }) else onToggle)
             .background(if (rowTinted) colors.accentTint else colors.background)
             .drawBehind { drawRect(color = leftBorderColor, size = Size(3.dp.toPx(), size.height)) }
-            .padding(horizontal = 20.dp, vertical = 13.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Text(
             text = "${verse.number}",
             style = AppTheme.typography.labelSmall,
             color = colors.accent,
-            modifier = Modifier.padding(top = 2.dp).widthIn(min = 18.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing02).widthIn(min = 18.dp),
         )
         if (!isSplit) {
             VerseText(verse.displayText, textColor)
@@ -415,7 +415,7 @@ private fun VerseRow(
                             .testTag(UiTags.bibleVerseHalf(index, half))
                             .selectable(selected = live, onClick = { onHalfTap(half) })
                             .background(if (live) colors.accentTint else Color.Transparent)
-                            .padding(vertical = 4.dp),
+                            .padding(vertical = AppTheme.spacing.spacing04),
                     ) {
                         VerseText(text, textColor)
                     }

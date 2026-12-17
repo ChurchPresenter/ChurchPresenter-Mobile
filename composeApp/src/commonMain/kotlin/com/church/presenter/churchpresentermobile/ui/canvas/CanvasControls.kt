@@ -67,7 +67,10 @@ internal fun PanelSectionLabel(text: String, first: Boolean = false) {
         text = text.uppercase(),
         color = colors.muted,
         style = AppTheme.typography.overline,
-        modifier = Modifier.padding(top = if (first) 2.dp else 14.dp, bottom = 9.dp),
+        modifier = Modifier.padding(
+            top = if (first) AppTheme.spacing.spacing02 else AppTheme.spacing.spacing16,
+            bottom = AppTheme.spacing.spacing10,
+        ),
     )
 }
 
@@ -97,7 +100,7 @@ internal fun OptionTile(
             .semantics { this.selected = active }
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08, Alignment.CenterVertically),
     ) {
         Icon(
             imageVector = icon,

@@ -258,7 +258,7 @@ private fun BackdropVideoStrip(
     onPick: (LocalVideo) -> Unit,
 ) {
     val colors = LocalAppColors.current
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         when {
             videos.isEmpty() -> Text(
                 text = stringResource(Res.string.standalone_backdrop_no_videos),
@@ -273,7 +273,7 @@ private fun BackdropVideoStrip(
                 modifier = Modifier.testTag(StandaloneTags.BACKDROP_NEEDS_SERVER),
             )
             else -> LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                 modifier = Modifier.testTag(StandaloneTags.BACKDROP_VIDEOS),
             ) {
                 items(videos, key = { it.id }) { video ->
@@ -307,7 +307,7 @@ private fun BackdropPhotoStrip(
     onPick: (StoredPhoto) -> Unit,
 ) {
     val colors = LocalAppColors.current
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         when {
             photos.isEmpty() -> Text(
                 text = stringResource(Res.string.standalone_backdrop_no_photos),
@@ -328,7 +328,7 @@ private fun BackdropPhotoStrip(
                     style = AppTheme.typography.caption,
                 )
                 LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                     modifier = Modifier.testTag(StandaloneTags.BACKDROP_PHOTOS),
                 ) {
                     items(photos, key = { it.id }) { photo ->

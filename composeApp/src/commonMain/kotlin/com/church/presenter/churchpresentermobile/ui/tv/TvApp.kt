@@ -212,11 +212,14 @@ private fun TvHome(
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     Column(
-        modifier = Modifier.fillMaxSize().background(colors.background).padding(64.dp),
-        verticalArrangement = Arrangement.spacedBy(32.dp),
+        modifier = Modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing64),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing32),
     ) {
         Text(stringResource(Res.string.app_title), color = colors.text, style = AppTheme.typography.displayLarge)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
+        ) {
             TvCard(
                 title = stringResource(Res.string.tv_live_title),
                 body = stringResource(Res.string.tv_live_body),
@@ -255,10 +258,10 @@ private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
     LaunchedEffect(sources.isEmpty()) { runCatching { first.requestFocus() } }
 
     Row(
-        modifier = Modifier.fillMaxSize().background(colors.background).padding(64.dp),
-        horizontalArrangement = Arrangement.spacedBy(48.dp),
+        modifier = Modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing64),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing48),
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
             Text(
                 stringResource(Res.string.tv_pick_title),
                 color = colors.text,
@@ -276,7 +279,7 @@ private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
                     style = AppTheme.typography.bodyLarge,
                 )
             }
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
                 items(sources, key = { it.name }) { source ->
                     TvCard(
                         title = source.name,
@@ -329,7 +332,7 @@ private fun AddressEntry(
         invalid = source == null
         source?.let(onConnect)
     }
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
         Text(
             stringResource(Res.string.tv_enter_address),
             color = colors.text,
@@ -383,8 +386,8 @@ internal fun TvCard(
                 if (onClick == null) Modifier
                 else Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
             )
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(AppTheme.spacing.spacing24),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Text(
             title,

@@ -60,13 +60,13 @@ internal fun FailureNote(state: InstallState.Failed) {
     val colors = LocalAppColors.current
     Row(
         Modifier
-            .padding(top = 16.dp)
+            .padding(top = AppTheme.spacing.spacing16)
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(colors.danger.copy(alpha = if (colors.isDark) 0.08f else 0.05f))
             .border(1.dp, colors.danger.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
-            .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(AppTheme.spacing.spacing16),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_error_outline_outlined),
@@ -84,7 +84,7 @@ internal fun FailureNote(state: InstallState.Failed) {
                 failureText(state.failure),
                 color = colors.secondary,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
         }
     }
@@ -124,9 +124,9 @@ internal fun ReadyView(state: InstallState.Done, actions: InstallActions) {
                 FactValue(state.installed.license.ifBlank { stringResource(Res.string.bibles_license_not_stated) })
             },
         ),
-        modifier = Modifier.padding(top = 20.dp),
+        modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
     )
-    ReadyButtons(actions.onDone, actions.onOpen, Modifier.padding(top = 20.dp))
+    ReadyButtons(actions.onDone, actions.onOpen, Modifier.padding(top = AppTheme.spacing.spacing20))
 }
 
 @Composable
@@ -134,7 +134,7 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
     val colors = LocalAppColors.current
     val fileNameStyle = AppTheme.typography.caption.toSpanStyle().copy(color = colors.secondary)
     Column(
-        Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp),
+        Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing06, bottom = AppTheme.spacing.spacing04),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(Modifier.size(64.dp).clip(CircleShape).background(colors.chosenFill), contentAlignment = Alignment.Center) {
@@ -150,7 +150,7 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
             color = colors.text,
             style = AppTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 18.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
         )
         Text(
             buildAnnotatedString {
@@ -161,14 +161,14 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
             color = colors.muted,
             style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 9.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing10),
         )
     }
 }
 
 @Composable
 internal fun ReadyButtons(onDone: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         StandardButton(
             text = stringResource(Res.string.bibles_done),
             onClick = onDone,

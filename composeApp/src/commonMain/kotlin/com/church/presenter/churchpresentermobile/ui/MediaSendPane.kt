@@ -124,14 +124,14 @@ internal fun ColumnScope.MediaSendPane(
         modifier = Modifier.testTag(UiTags.MEDIA_WILL_SEND),
     )
 
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
     MediaSendActions(
         onAddToSchedule = onAddToSchedule,
         onGoLive = onGoLive,
         onClearScreen = onClearScreen,
     )
 
-    Spacer(Modifier.height(24.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing24))
     MediaSourcePicker(
         source = source,
         url = url,
@@ -145,7 +145,7 @@ internal fun ColumnScope.MediaSendPane(
         onFilePicked = onFilePicked,
         onPickError = onPickError,
     )
-    Spacer(Modifier.height(24.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing24))
 }
 
 /** Add to Schedule, Go Live, Clear screen. */
@@ -155,7 +155,7 @@ private fun ColumnScope.MediaSendActions(
     onGoLive: () -> Unit,
     onClearScreen: () -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         StandardButton(
             text = stringResource(Res.string.media_add_to_schedule),
             onClick = onAddToSchedule,
@@ -170,7 +170,7 @@ private fun ColumnScope.MediaSendActions(
             icon = vectorResource(IconsRes.drawable.ic_play_arrow),
         )
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     StandardButton(
         text = stringResource(Res.string.media_clear_screen),
         onClick = onClearScreen,
@@ -208,7 +208,7 @@ private fun ColumnScope.MediaSourcePicker(
         color = colors.muted,
         style = AppTheme.typography.overlineSpacing04,
     )
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
     SegmentedButton(
         options = listOf(
             stringResource(Res.string.media_source_network_url),
@@ -219,7 +219,7 @@ private fun ColumnScope.MediaSourcePicker(
         selectedIndex = if (source == MediaSource.URL) 0 else 1,
         onSelect = { onSourceChange(if (it == 0) MediaSource.URL else MediaSource.UPLOAD) },
     )
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     when {
         source == MediaSource.URL ->
             TextField(
@@ -262,14 +262,14 @@ private fun ColumnScope.UploadsDisabled() {
             tint = colors.dim,
             modifier = Modifier.size(18.dp),
         )
-        Spacer(Modifier.size(8.dp))
+        Spacer(Modifier.size(AppTheme.spacing.spacing08))
         Text(
             stringResource(Res.string.media_uploads_disabled),
             color = colors.muted,
             style = AppTheme.typography.caption,
         )
     }
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing08))
     Text(
         stringResource(Res.string.media_uploads_disabled_hint),
         color = colors.muted,
@@ -311,7 +311,7 @@ private fun ColumnScope.UploadPicker(
         )
     }
     if (uploading) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         LinearProgress(
             progress = uploadProgress,
             status = ProgressStatus.Running,

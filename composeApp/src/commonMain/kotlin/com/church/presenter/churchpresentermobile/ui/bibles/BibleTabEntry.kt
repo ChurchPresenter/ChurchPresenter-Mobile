@@ -16,9 +16,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.model.AppTab
@@ -68,7 +68,11 @@ internal fun BibleTranslationPicker(
     val choose: (String) -> Unit = { id -> choice.setActive(id); open = false }
     val manage = onOpenBibles?.let { go -> { open = false; go(BiblesPage.INSTALLED) } }
     val getMore = onOpenBibles?.let { go -> { open = false; go(BiblesPage.GET) } }
-    Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp)) {
+    Box(Modifier.padding(
+        start = AppTheme.spacing.spacing16,
+        end = AppTheme.spacing.spacing16,
+        top = AppTheme.spacing.spacing10,
+    )) {
         TranslationSelector(active, installed.size, onClick = { open = true }, open = open)
         if (open && twoPane) {
             TranslationPopover(installed, activeId, choose, manage, getMore, onDismiss = { open = false })

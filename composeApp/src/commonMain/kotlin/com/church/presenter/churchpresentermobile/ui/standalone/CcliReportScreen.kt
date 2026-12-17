@@ -94,7 +94,10 @@ fun CcliReportScreen(
                         text = stringResource(Res.string.report_export_failed, message),
                         color = colors.danger,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(
+                            horizontal = AppTheme.spacing.spacing16,
+                            vertical = AppTheme.spacing.spacing06,
+                        ),
                     )
                 }
                 val export: (ReportExportFormat) -> Unit = { format ->
@@ -123,8 +126,8 @@ fun CcliReportScreen(
 @Composable
 private fun ReportStacked(report: ReportData) {
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         when (report.filters.tab) {
             ReportTab.SONGS -> {
@@ -155,8 +158,8 @@ private fun ReportTwoPane(report: ReportData) {
     val colors = LocalAppColors.current
     if (report.filters.tab == ReportTab.ACTIVITY) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing20),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             ReportTiles(report)
             ActivityChart(report.activity, modifier = Modifier.fillMaxWidth())
@@ -166,17 +169,19 @@ private fun ReportTwoPane(report: ReportData) {
     Row(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.width(ReportRankingsPaneWidth).fillMaxSize()
-                .verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             if (report.filters.tab == ReportTab.SONGS) SongRankings(report) else BookRankings(report)
         }
         VerticalDivider(fullHeight = true)
         Box(modifier = Modifier.weight(1f).fillMaxSize()) {
             when {
-                report.filters.tab == ReportTab.SONGS && report.songs.isEmpty() -> EmptyRange(Modifier.padding(20.dp))
+                report.filters.tab == ReportTab.SONGS && report.songs.isEmpty() -> EmptyRange(
+                    Modifier.padding(AppTheme.spacing.spacing20),
+                )
                 report.filters.tab == ReportTab.SONGS -> SongTable(report.songs)
-                report.verses.isEmpty() -> EmptyRange(Modifier.padding(20.dp))
+                report.verses.isEmpty() -> EmptyRange(Modifier.padding(AppTheme.spacing.spacing20))
                 else -> VerseTable(report.verses)
             }
         }

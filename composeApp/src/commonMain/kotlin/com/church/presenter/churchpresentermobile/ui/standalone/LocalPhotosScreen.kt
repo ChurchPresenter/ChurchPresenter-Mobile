@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.ui.OnPhotoPickedCallback
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -90,35 +91,14 @@ fun LocalPhotosScreen(
     val shuffle by vm.shuffle.collectAsState()
 
     Column(
-        modifier = modifier.fillMaxSize().background(colors.background).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            PhotoPickerLauncher(
-                onPhotoPicked = vm::addPicked,
-            ) { launch ->
-                StandardButton(
-                    text = stringResource(Res.string.pictures_pick_from_device),
-                    onClick = launch,
-                    modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_PICK),
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
-                    icon = vectorResource(IconsRes.drawable.ic_image_outlined),
-                    fullWidth = true,
-                )
-            }
-            if (projectingId != null) {
-                StandardButton(
-                    text = stringResource(Res.string.action_clear_display),
-                    onClick = { vm.clearDisplay() },
-                    modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_CLEAR),
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
-                    icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
-                    fullWidth = true,
-                )
-            }
-        }
+        PhotoActions(
+            showClear = projectingId != null,
+            onPhotoPicked = vm::addPicked,
+            onClear = vm::clearDisplay,
+        )
 
         // Photos are fetched from the phone's own server by both displays, so
         // until it is up there is nothing to project and saying so beats a tap
@@ -163,9 +143,9 @@ fun LocalPhotosScreen(
 
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 110.dp),
-            contentPadding = PaddingValues(bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(bottom = AppTheme.spacing.spacing16),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             modifier = Modifier.fillMaxSize(),
         ) {
             items(photos, key = { it.id }) { photo ->
@@ -181,6 +161,40 @@ fun LocalPhotosScreen(
                     liveModifier = Modifier.testTag(StandaloneTags.photoLive(photo.id)),
                 )
             }
+        }
+    }
+}
+
+/** Add a photo from the device, and clear the display while one is showing. */
+@Composable
+private fun PhotoActions(showClear: Boolean, onPhotoPicked: OnPhotoPickedCallback, onClear: () -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        PhotoPickerLauncher(
+            onPhotoPicked = onPhotoPicked,
+        ) { launch ->
+            StandardButton(
+                text = stringResource(Res.string.pictures_pick_from_device),
+                onClick = launch,
+                modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_PICK),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_image_outlined),
+                fullWidth = true,
+            )
+        }
+        if (showClear) {
+            StandardButton(
+                text = stringResource(Res.string.action_clear_display),
+                onClick = onClear,
+                modifier = Modifier.weight(1f).testTag(StandaloneTags.PHOTOS_CLEAR),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                icon = vectorResource(IconsRes.drawable.ic_delete_outlined),
+                fullWidth = true,
+            )
         }
     }
 }
@@ -227,7 +241,7 @@ private fun PhotoTile(
                 style = AppTheme.typography.caption,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.align(Alignment.Center).padding(8.dp),
+                modifier = Modifier.align(Alignment.Center).padding(AppTheme.spacing.spacing08),
             )
         }
 
@@ -245,7 +259,7 @@ private fun PhotoTile(
                 imageVector = vectorResource(IconsRes.drawable.ic_visibility),
                 contentDescription = null,
                 tint = colors.accent,
-                modifier = liveModifier.align(Alignment.BottomStart).padding(8.dp).size(18.dp),
+                modifier = liveModifier.align(Alignment.BottomStart).padding(AppTheme.spacing.spacing08).size(18.dp),
             )
         }
     }

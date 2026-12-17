@@ -267,10 +267,10 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
             .clip(RoundedCornerShape(10.dp))
             .background(colors.danger.copy(alpha = 0.12f))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -400,9 +400,9 @@ private fun BibleBookRow(book: BibleBook, onSelect: () -> Unit) {
             .background(if (colors.isDark) androidx.compose.ui.graphics.Color.Transparent else colors.surface)
             .clickable { onSelect() }
             .height(60.dp)
-            .padding(horizontal = 20.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
     ) {
         Text(
             text = book.displayName,

@@ -420,7 +420,7 @@ private fun LibraryRow(
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         icon(colors.muted)
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
             Text(
                 text = title,
                 color = colors.text,
@@ -428,7 +428,10 @@ private fun LibraryRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 OriginBadge(origin, Modifier.testTag(LibraryTags.rowOrigin(id)))
                 if (subtitle.isNotBlank()) {
                     Text(
@@ -507,7 +510,7 @@ private fun HintCard(title: String, body: String, modifier: Modifier = Modifier)
             .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
             .padding(AppTheme.spacing.spacing16),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
     ) {
         Text(title, color = colors.text, style = AppTheme.typography.bodyMediumSemiBold)
         if (body.isNotBlank()) Text(body, color = colors.muted, style = AppTheme.typography.caption)

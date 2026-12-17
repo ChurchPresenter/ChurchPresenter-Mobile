@@ -122,8 +122,16 @@ private fun TabletNav(
     val colors = LocalAppColors.current
     val installed by choiceVm.installed.collectAsState()
     Column(Modifier.width(TABLET_NAV_WIDTH).fillMaxHeight()) {
-        Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(
+            start = AppTheme.spacing.spacing24,
+            end = AppTheme.spacing.spacing24,
+            top = AppTheme.spacing.spacing24,
+            bottom = AppTheme.spacing.spacing20,
+        )) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            ) {
                 IconButton(
                     icon = vectorResource(IconsRes.drawable.ic_arrow_back),
                     contentDescription = stringResource(Res.string.cd_back),
@@ -141,13 +149,13 @@ private fun TabletNav(
                 installedSummary(choiceVm, getVm),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 9.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing10),
             )
         }
         HorizontalDivider()
         Column(
-            Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            Modifier.padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
         ) {
             NavItem(
                 vectorResource(IconsRes.drawable.ic_menu_book_outlined),
@@ -173,9 +181,16 @@ private fun TabletNav(
         }
         Overline(
             stringResource(Res.string.bibles_sources),
-            Modifier.padding(start = 26.dp, top = 14.dp, bottom = 12.dp),
+            Modifier.padding(
+                start = AppTheme.spacing.spacing24,
+                top = AppTheme.spacing.spacing16,
+                bottom = AppTheme.spacing.spacing12,
+            ),
         )
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            Modifier.padding(horizontal = AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+        ) {
             BibleSource.entries.forEach { source ->
                 SourceCard(source, ui.snapshot.count(source), page == BiblesPage.GET && ui.filter.source == source) {
                     onPage(BiblesPage.GET)
@@ -209,9 +224,9 @@ private fun NavItem(
             .clip(RoundedCornerShape(13.dp))
             .background(if (active) colors.chosenFill else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(13.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             icon,
@@ -242,9 +257,9 @@ private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick
             .background(if (active) hue.tint else colors.cardFill)
             .border(1.dp, if (active) hue.edge else colors.cardEdge, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 13.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(Modifier.size(9.dp).clip(CircleShape).background(hue.fg))
         Column(Modifier.weight(1f)) {
@@ -253,7 +268,7 @@ private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick
                 stringResource(Res.string.bibles_source_converts, source.format.label),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 5.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
             )
         }
         Text(grouped(count), color = colors.muted, style = AppTheme.typography.labelSmall)
@@ -264,8 +279,8 @@ private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick
 @Composable
 private fun StorageCard(bytes: Long) {
     val colors = LocalAppColors.current
-    BiblesCard(Modifier.padding(16.dp).fillMaxWidth(), radius = 13.dp) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+    BiblesCard(Modifier.padding(AppTheme.spacing.spacing16).fillMaxWidth(), radius = 13.dp) {
+        Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)) {
             Text(
                 stringResource(Res.string.bibles_storage),
                 color = colors.secondary,
@@ -275,7 +290,7 @@ private fun StorageCard(bytes: Long) {
                 stringResource(Res.string.bibles_storage_used, sizeLabel(bytes)),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing08),
             )
         }
     }
@@ -292,7 +307,12 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
     val shownKey = sheetKey ?: selectedKey
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.width(TABLET_CATALOG_WIDTH).fillMaxHeight()) {
-            Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 20.dp, bottom = 14.dp)) {
+            Column(Modifier.padding(
+                start = AppTheme.spacing.spacing24,
+                end = AppTheme.spacing.spacing24,
+                top = AppTheme.spacing.spacing20,
+                bottom = AppTheme.spacing.spacing16,
+            )) {
                 SourceTabs(ui.filter.source, vm::setSource)
                 Box(Modifier.height(12.dp))
                 SearchField(
@@ -309,13 +329,13 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                         Popup(onDismissRequest = { picking = false }, properties = PopupProperties(focusable = true)) {
                             Box(
                                 Modifier
-                                    .padding(top = 52.dp)
+                                    .padding(top = AppTheme.spacing.spacing64)
                                     .width(TABLET_CATALOG_WIDTH - 44.dp)
                                     .height(LANGUAGE_DROPDOWN_HEIGHT)
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(colors.sheetBackground)
                                     .border(1.dp, colors.cardEdge, RoundedCornerShape(14.dp))
-                                    .padding(10.dp),
+                                    .padding(AppTheme.spacing.spacing10),
                             ) {
                                 LanguagePicker(
                                     ui.view,
@@ -349,7 +369,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                 install != null -> InstallView(
                     install,
                     installActions(vm.sheet, install.bible.key, onOpenedBible),
-                    Modifier.verticalScroll(rememberScrollState()).padding(28.dp),
+                    Modifier.verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing32),
                 )
                 row != null -> CatalogDetail(row) { vm.onRowTapped(row) }
                 else -> DetailEmpty()
@@ -365,8 +385,11 @@ private val LANGUAGE_DROPDOWN_HEIGHT = 360.dp
 private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
     val colors = LocalAppColors.current
     val bible: CatalogBible = row.bible
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(28.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing32)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        ) {
             TestamentTile(bible.testament, size = 48.dp)
             Column(Modifier.weight(1f)) {
                 Text(
@@ -377,9 +400,9 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 Row(
-                    Modifier.padding(top = 7.dp),
+                    Modifier.padding(top = AppTheme.spacing.spacing08),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                 ) {
                     Text(bible.languageLabel, color = colors.muted, style = AppTheme.typography.caption)
                     Tag(bible.source.format.label, allCaps = false)
@@ -395,7 +418,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     FactValue(bible.copyright.ifBlank { stringResource(Res.string.bible_catalog_license_unknown) })
                 },
             ),
-            Modifier.padding(top = 22.dp),
+            Modifier.padding(top = AppTheme.spacing.spacing24),
         )
         if (row.status == RowStatus.Available) {
             StandardButton(
@@ -405,7 +428,9 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     stringResource(Res.string.bibles_row_get)
                 },
                 onClick = onGet,
-                modifier = Modifier.padding(top = 22.dp).fillMaxWidth().testTag(BiblesTags.rowAction("detail")),
+                modifier = Modifier.padding(
+                    top = AppTheme.spacing.spacing24,
+                ).fillMaxWidth().testTag(BiblesTags.rowAction("detail")),
                 icon = vectorResource(IconsRes.drawable.ic_download),
             )
         }
@@ -416,7 +441,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
 private fun DetailEmpty() {
     val colors = LocalAppColors.current
     Column(
-        Modifier.testTag(BiblesTags.DETAIL_EMPTY).fillMaxSize().padding(32.dp),
+        Modifier.testTag(BiblesTags.DETAIL_EMPTY).fillMaxSize().padding(AppTheme.spacing.spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -430,7 +455,7 @@ private fun DetailEmpty() {
             color = colors.muted,
             style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing08),
         )
     }
 }

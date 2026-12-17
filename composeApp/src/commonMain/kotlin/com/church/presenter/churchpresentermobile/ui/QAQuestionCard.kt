@@ -85,7 +85,7 @@ internal fun QuestionCard(
                 color = if (isLive) colors.accent else colors.borderSubtle,
                 shape = shape
             )
-            .padding(horizontal = 14.dp, vertical = 13.dp)
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
     ) {
         // Row 1: question text + status badge
         Row(verticalAlignment = Alignment.Top) {
@@ -96,7 +96,7 @@ internal fun QuestionCard(
                         style = AppTheme.typography.caption,
                         color = colors.muted,
                     )
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing02))
                 }
                 Text(
                     question.text,
@@ -106,11 +106,11 @@ internal fun QuestionCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(AppTheme.spacing.spacing10))
             StatusBadge(question = question, isLive = isLive)
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
 
         // Row 2: votes (left) + actions (right)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -121,7 +121,7 @@ internal fun QuestionCard(
                     tint = colors.muted,
                     modifier = Modifier.size(13.dp),
                 )
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(AppTheme.spacing.spacing04))
                 Text(
                     stringResource(Res.string.qa_upvotes_count, question.upvotes),
                     style = AppTheme.typography.caption,
@@ -131,7 +131,10 @@ internal fun QuestionCard(
             }
             Spacer(Modifier.weight(1f))
 
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 IconButton(
                     vectorResource(IconsRes.drawable.ic_edit_outlined),
                     stringResource(Res.string.cd_edit),

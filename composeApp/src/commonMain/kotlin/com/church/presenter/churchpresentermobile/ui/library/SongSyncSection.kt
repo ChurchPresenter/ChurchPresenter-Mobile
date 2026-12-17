@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -226,7 +225,7 @@ internal fun SongSyncSection(
         )
 
         if (progress.isRunning) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
                 LinearProgress(
                     progress = if (progress.isPreparing) null else progress.fraction,
                     status = ProgressStatus.Running,

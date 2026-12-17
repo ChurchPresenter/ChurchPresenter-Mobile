@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
  * Renders [content] as a scannable QR code.
@@ -36,7 +37,7 @@ fun QrCodeImage(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
             .background(Color.White)
-            .padding(10.dp),
+            .padding(AppTheme.spacing.spacing10),
     ) {
         Image(
             painter = painter,

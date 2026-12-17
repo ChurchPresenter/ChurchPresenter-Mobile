@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_item
 import com.church.presenter.churchpresentermobile.strings.calendar_armed
@@ -118,8 +117,11 @@ internal fun RunOfShowScreen(
             LazyColumn(
                 state = listState,
                 modifier = Modifier.weight(1f).fillMaxWidth().verticalScrollbar(listState),
-                contentPadding = PaddingValues(horizontal = PagePadding, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(
+                    horizontal = AppTheme.spacing.spacing16,
+                    vertical = AppTheme.spacing.spacing10,
+                ),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 items(shown, key = { it.row.id }) { clocked ->
                     val index = service.rows.indexOfFirst { it.id == clocked.row.id }
@@ -209,7 +211,7 @@ private fun RunHeader(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (onBack != null) Modifier.statusBarsPadding() else Modifier)
-            .padding(horizontal = PagePadding, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
     ) {
         if (onBack != null) {
             IconButton(
@@ -247,7 +249,7 @@ private fun ArmedSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
             color = colors.muted,
             style = AppTheme.typography.labelSmall,
         )
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(AppTheme.spacing.spacing08))
         Switch(
             checked = armed,
             onCheckedChange = onArmed,
@@ -273,8 +275,11 @@ internal fun runSubtitle(service: PlannedService): String {
 @Composable
 private fun RunBottomBar(onAdd: () -> Unit, onCopy: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = PagePadding, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            horizontal = AppTheme.spacing.spacing16,
+            vertical = AppTheme.spacing.spacing10,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         IconButton(
             icon = vectorResource(IconsRes.drawable.ic_add),

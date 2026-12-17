@@ -79,7 +79,7 @@ fun LocalNoticesScreen(
 
     Column(
         modifier = modifier.fillMaxSize().background(colors.background),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         if (!hasOutput) {
             Text(
@@ -87,7 +87,7 @@ fun LocalNoticesScreen(
                 color = colors.muted,
                 style = AppTheme.typography.caption,
                 modifier = Modifier
-                    .padding(start = 16.dp, top = 16.dp)
+                    .padding(start = AppTheme.spacing.spacing16, top = AppTheme.spacing.spacing16)
                     .testTag(StandaloneTags.NO_OUTPUT),
             )
         }
@@ -104,15 +104,15 @@ fun LocalNoticesScreen(
                 text = stringResource(Res.string.notices_empty),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
-                modifier = Modifier.padding(16.dp).testTag(StandaloneTags.NOTICES_EMPTY),
+                modifier = Modifier.padding(AppTheme.spacing.spacing16).testTag(StandaloneTags.NOTICES_EMPTY),
             )
             return@Column
         }
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp),
+            contentPadding = PaddingValues(AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
         ) {
             items(notices, key = { it.id }) { notice ->
                 NoticeRow(
@@ -143,8 +143,10 @@ private fun QuickText(
 ) {
     var text by rememberSaveable { mutableStateOf("") }
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            horizontal = AppTheme.spacing.spacing16,
+        ).padding(top = AppTheme.spacing.spacing12),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         TextField(
             value = text.take(MAX_FIELD_CHARS),
@@ -153,7 +155,10 @@ private fun QuickText(
             label = stringResource(Res.string.quick_text_label),
             multiline = true,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             StandardButton(
                 text = stringResource(Res.string.quick_text_present),
                 onClick = { onPresent(text) },
@@ -205,12 +210,12 @@ private fun NoticeRow(
             .clip(RoundedCornerShape(14.dp))
             .background(if (isLive) colors.surfaceElevated else colors.surface)
             .clickable(onClick = onProject)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Icon(
                 imageVector = vectorResource(IconsRes.drawable.ic_campaign),
@@ -218,7 +223,10 @@ private fun NoticeRow(
                 tint = if (isLive) colors.accent else colors.muted,
                 modifier = Modifier.size(18.dp),
             )
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
+            ) {
                 Text(
                     text = title,
                     color = colors.text,
@@ -237,7 +245,10 @@ private fun NoticeRow(
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             StandardButton(
                 text = stringResource(Res.string.action_go_live),
                 onClick = onProject,

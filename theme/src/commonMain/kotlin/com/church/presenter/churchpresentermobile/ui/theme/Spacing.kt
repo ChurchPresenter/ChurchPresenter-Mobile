@@ -9,11 +9,20 @@ import androidx.compose.ui.unit.dp
  * Read it through [AppTheme.spacing].
  */
 object AppSpacing {
+    /** Between a title and the line under it; a hairline's breathing room. */
+    val spacing02: Dp = 2.dp
+
     /** Icon to label gap (8 inside buttons), badge offset. */
     val spacing04: Dp = 4.dp
 
+    /** Between a label and its control; a tight list's row padding. */
+    val spacing06: Dp = 6.dp
+
     /** Gaps inside a control, between chips. */
     val spacing08: Dp = 8.dp
+
+    /** Between the rows of a list or grid; an icon and the text beside it in a row. */
+    val spacing10: Dp = 10.dp
 
     /** Between stacked controls. */
     val spacing12: Dp = 12.dp
@@ -29,6 +38,15 @@ object AppSpacing {
 
     /** Between sections. */
     val spacing32: Dp = 32.dp
+
+    /** A tablet screen's margin; above a screen's closing actions. */
+    val spacing40: Dp = 40.dp
+
+    /** Around an empty state or a hero; between a tablet's large sections. */
+    val spacing48: Dp = 48.dp
+
+    /** A tablet hero's padding; the space a full-screen message stands in. */
+    val spacing64: Dp = 64.dp
 }
 
 /**

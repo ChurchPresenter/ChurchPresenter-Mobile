@@ -72,13 +72,16 @@ internal fun MusicControls(vm: MusicViewModel) {
     val volume by vm.volume.collectAsState()
     val colors = LocalAppColors.current
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         Text(
             stringResource(Res.string.music_title),
             color = colors.muted,
             style = AppTheme.typography.caption,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             AudioPicker(onPicked = vm::addFiles) { launch ->
                 StandardButton(
                     text = stringResource(Res.string.music_add),

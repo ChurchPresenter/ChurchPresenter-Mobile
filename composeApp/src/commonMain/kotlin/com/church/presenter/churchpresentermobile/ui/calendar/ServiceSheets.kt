@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.composables.model.ButtonHierar
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_service
 import com.church.presenter.churchpresentermobile.strings.calendar_blank_service
@@ -128,12 +128,12 @@ internal fun CalendarSheet(onDismiss: () -> Unit, content: @Composable () -> Uni
         val scroll = rememberScrollState()
         Column(
             modifier = Modifier
-                .padding(horizontal = PagePadding)
+                .padding(horizontal = AppTheme.spacing.spacing16)
                 .verticalScrollbar(scroll)
                 .verticalScroll(scroll),
         ) {
             content()
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             Spacer(Modifier.navigationBarsPadding())
         }
     }
@@ -166,15 +166,15 @@ internal fun ServiceForm(
     val valid = name.isNotBlank() && parsedStart != null
 
     SheetTitle(title, onClose = onDismiss, subtitle = subtitle)
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     TextField(
         value = name,
         onValueChange = { name = it },
         modifier = Modifier.testTag(SheetTags.SERVICE_NAME),
         label = stringResource(Res.string.calendar_name),
     )
-    Spacer(Modifier.height(12.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
         TextField(
             value = startText,
             onValueChange = { startText = it },
@@ -183,7 +183,7 @@ internal fun ServiceForm(
         )
         Column(modifier = Modifier.weight(WIDER_COLUMN)) {
             CalendarOverline(stringResource(Res.string.calendar_type))
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing06))
             SegmentedButton(
                 options = listOf(
                     stringResource(Res.string.calendar_kind_sunday_short),
@@ -198,10 +198,10 @@ internal fun ServiceForm(
         }
     }
     if (templates.isNotEmpty() || onDelete == null) {
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
         CalendarOverline(stringResource(Res.string.calendar_start_from))
-        Spacer(Modifier.height(6.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Spacer(Modifier.height(AppTheme.spacing.spacing06))
+        Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             ChoiceCard(
                 title = stringResource(Res.string.calendar_blank_service),
                 description = stringResource(Res.string.calendar_blank_service_hint),
@@ -224,8 +224,8 @@ internal fun ServiceForm(
             }
         }
     }
-    Spacer(Modifier.height(18.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Spacer(Modifier.height(AppTheme.spacing.spacing20))
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         if (onDelete != null) {
             IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_delete_outlined),

@@ -27,7 +27,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -102,15 +101,15 @@ fun ContactScreen(
             .fillMaxSize()
             .background(colors.background)
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         Text(
             text = stringResource(Res.string.contact_type_label),
             color = colors.muted,
             style = AppTheme.typography.labelSmall,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             typeLabels.forEach { (value, label) ->
                 FilterChip(
                     label = stringResource(label),
@@ -132,7 +131,10 @@ fun ContactScreen(
             onMessage = vm::setMessage,
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             StandardButton(
                 text = if (status is SendStatus.Sending) stringResource(Res.string.contact_sending)
                         else stringResource(Res.string.contact_send),

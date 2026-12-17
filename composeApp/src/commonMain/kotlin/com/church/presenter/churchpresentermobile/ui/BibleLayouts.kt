@@ -14,7 +14,6 @@ import com.church.presenter.churchpresentermobile.composables.surface.Horizontal
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.bible_chapter_label
 import com.church.presenter.churchpresentermobile.strings.bible_chapters_overline
@@ -22,6 +21,7 @@ import com.church.presenter.churchpresentermobile.strings.bible_pane_empty_body
 import com.church.presenter.churchpresentermobile.strings.bible_pane_empty_title
 import com.church.presenter.churchpresentermobile.strings.tab_bible
 import com.church.presenter.churchpresentermobile.model.BibleBook
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -160,7 +160,12 @@ internal fun BibleThreePane(
             // padding the pane as well left two chapter cells unable to fit.
             OverlineRow(
                 label = stringResource(Res.string.bible_chapters_overline),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 22.dp, bottom = 10.dp),
+                modifier = Modifier.padding(
+                    start = AppTheme.spacing.spacing16,
+                    end = AppTheme.spacing.spacing16,
+                    top = AppTheme.spacing.spacing24,
+                    bottom = AppTheme.spacing.spacing10,
+                ),
             )
             if (book != null) {
                 Box(modifier = Modifier.weight(1f)) { chaptersPane(book, PANE_CHAPTER_COLUMNS) }

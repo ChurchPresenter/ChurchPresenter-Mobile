@@ -61,12 +61,12 @@ internal fun TvInfoOverlay(source: TvSource, state: LiveState, modifier: Modifie
     }
     Column(
         modifier = modifier
-            .padding(24.dp)
+            .padding(AppTheme.spacing.spacing24)
             .clip(RoundedCornerShape(12.dp))
             .background(Color.Black.copy(alpha = 0.75f))
-            .padding(horizontal = 20.dp, vertical = 14.dp)
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing16)
             .testTag(TvTags.INFO),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
     ) {
         Text(source.name, color = Color.White, style = AppTheme.typography.titleLarge)
         Text(kind, color = Color.White.copy(alpha = 0.8f), style = AppTheme.typography.bodyLarge)

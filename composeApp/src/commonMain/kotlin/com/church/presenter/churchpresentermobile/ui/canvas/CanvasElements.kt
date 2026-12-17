@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlin.math.tan
 import kotlin.math.PI
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -68,6 +67,7 @@ import com.church.presenter.churchpresentermobile.model.ImageSource
 import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.model.ShapeFill
 import com.church.presenter.churchpresentermobile.model.StickyFont
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import org.jetbrains.compose.resources.stringResource
 
@@ -194,7 +194,7 @@ private fun PicturePlaceholder(element: CanvasElement.Image, modifier: Modifier)
     val name = element.fileName.ifEmpty { element.source?.let { stringResource(it.placeholderName()) }.orEmpty() }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         modifier = modifier,
     ) {
         Icon(
@@ -287,7 +287,7 @@ private fun ShapeElement(element: CanvasElement.Shape, modifier: Modifier) {
                 lineHeight = 30.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(12.dp),
+                modifier = Modifier.padding(AppTheme.spacing.spacing12),
             )
         }
     }
@@ -346,7 +346,7 @@ private fun StickyElement(
             .rotate(element.rotation + element.angle)
             .shadow(8.dp, shape)
             .background(stickyColor(element.color), shape)
-            .padding(18.dp),
+            .padding(AppTheme.spacing.spacing20),
     ) {
         if (editing) {
             EditableText(element.id, element.text, style, onIntent, Modifier.fillMaxSize())

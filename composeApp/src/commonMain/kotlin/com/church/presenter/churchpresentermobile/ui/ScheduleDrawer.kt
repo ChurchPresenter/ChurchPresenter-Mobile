@@ -128,7 +128,12 @@ fun ScheduleDrawerContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+                .padding(
+                    start = AppTheme.spacing.spacing20,
+                    end = AppTheme.spacing.spacing20,
+                    top = AppTheme.spacing.spacing12,
+                    bottom = AppTheme.spacing.spacing12,
+                ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -166,7 +171,7 @@ fun ScheduleDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(UiTags.DRAWER_ERROR)
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
             )
         }
 
@@ -196,7 +201,7 @@ fun ScheduleDrawerContent(
                 }
                 !isLoading -> {
                     Box(
-                        modifier = Modifier.fillMaxSize().padding(32.dp),
+                        modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -276,9 +281,9 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 drawRect(color = leftBorder, size = Size(3.dp.toPx(), size.height))
             }
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 11.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(13.dp)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
     ) {
         // Type icon tile
         Box(
@@ -302,7 +307,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
             val subtitle = item.details?.takeIf { it.isNotBlank() }
                 ?: item.type?.lowercase()?.replaceFirstChar { it.uppercaseChar() }
             if (subtitle != null) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(AppTheme.spacing.spacing02))
                 Text(
                     text = subtitle,
                     style = AppTheme.typography.caption,
@@ -317,7 +322,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
         if (item.active) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
                 modifier = Modifier.testTag(UiTags.scheduleRowLive(index)),
             ) {
                 Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(colors.accent))

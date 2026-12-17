@@ -148,7 +148,7 @@ internal fun ServerSection(
             activeUrl,
             color = colors.muted,
             style = AppTheme.typography.caption,
-            modifier = Modifier.padding(horizontal = 4.dp).testTag(UiTags.SETTINGS_ACTIVE_URL),
+            modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing04).testTag(UiTags.SETTINGS_ACTIVE_URL),
         )
     }
     val connected = verdict?.tone == ConnectionTone.GOOD
@@ -175,8 +175,13 @@ internal fun ServerSection(
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }
-        LookCard(padding = PaddingValues(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        LookCard(padding = PaddingValues(
+            start = AppTheme.spacing.spacing20,
+            end = AppTheme.spacing.spacing20,
+            top = AppTheme.spacing.spacing06,
+            bottom = AppTheme.spacing.spacing10,
+        )) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
                 TextField(
                     value = draft.host,
                     onValueChange = edits.onHost,
@@ -228,8 +233,8 @@ private fun StatusCard(
     val tone = colors.toneColor(verdict.tone)
     val shape = RoundedCornerShape(18.dp)
     val body: @Composable (Modifier) -> Unit = { modifier ->
-        Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Box(Modifier.padding(top = 1.dp)) { StatusDot(tone, size = 14.dp) }
+        Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
+            Box(Modifier.padding(top = AppTheme.spacing.spacing02)) { StatusDot(tone, size = 14.dp) }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     stringResource(verdict.title),
@@ -240,14 +245,19 @@ private fun StatusCard(
                     address,
                     color = colors.muted,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(top = 5.dp).testTag(UiTags.SETTINGS_ACTIVE_URL),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing06).testTag(UiTags.SETTINGS_ACTIVE_URL),
                 )
                 if (verdict.reasons.isNotEmpty()) {
-                    Column(modifier = Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+                    ) {
                         verdict.reasons.forEach { reason ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                                 Box(
-                                    Modifier.padding(top = 8.dp).size(5.dp).clip(CircleShape).background(tone),
+                                    Modifier.padding(
+                                        top = AppTheme.spacing.spacing08,
+                                    ).size(5.dp).clip(CircleShape).background(tone),
                                 )
                                 Text(
                                     stringResource(reason),
@@ -288,14 +298,14 @@ private fun StatusCard(
         .clip(shape)
         .background(tone.copy(alpha = 0.1f))
         .border(1.dp, tone.copy(alpha = 0.35f), shape)
-        .padding(horizontal = 22.dp, vertical = 20.dp)
+        .padding(horizontal = AppTheme.spacing.spacing24, vertical = AppTheme.spacing.spacing20)
     if (twoPane) {
-        Row(modifier = container, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(modifier = container, horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
             body(Modifier.weight(1f))
             button()
         }
     } else {
-        Column(modifier = container, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(modifier = container, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
             body(Modifier)
             button()
         }
@@ -332,7 +342,7 @@ internal fun QrCard(
         Row(
             modifier = modifier,
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             IconTile(
                 vectorResource(IconsRes.drawable.ic_qr_code_scanner),
@@ -354,7 +364,7 @@ internal fun QrCard(
                     stringResource(Res.string.settings_qr_body),
                     color = colors.muted,
                     style = AppTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
                 )
             }
         }
@@ -371,17 +381,23 @@ internal fun QrCard(
     }
     if (twoPane) {
         Row(
-            modifier = Modifier.fillMaxWidth().then(frame).padding(horizontal = 20.dp, vertical = 18.dp),
+            modifier = Modifier.fillMaxWidth().then(frame).padding(
+                horizontal = AppTheme.spacing.spacing20,
+                vertical = AppTheme.spacing.spacing20,
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             text(Modifier.weight(1f))
             scan(Modifier)
         }
     } else {
         Column(
-            modifier = Modifier.fillMaxWidth().then(frame).padding(horizontal = 20.dp, vertical = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxWidth().then(frame).padding(
+                horizontal = AppTheme.spacing.spacing20,
+                vertical = AppTheme.spacing.spacing20,
+            ),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             text(Modifier)
             scan(Modifier.fillMaxWidth())
@@ -392,7 +408,10 @@ internal fun QrCard(
 @Composable
 private fun OrTypeIt() {
     val colors = LocalAppColors.current
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+    ) {
         HorizontalDivider(Modifier.weight(1f))
         Eyebrow(stringResource(Res.string.settings_or_type_it), colors.muted)
         HorizontalDivider(Modifier.weight(1f))
@@ -418,9 +437,9 @@ private fun PermissionRow(label: String, allowed: Boolean) {
     val colors = LocalAppColors.current
     val tone = if (allowed) colors.accent else colors.danger
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 13.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         IconTile(
             vectorResource(if (allowed) IconsRes.drawable.ic_check else IconsRes.drawable.ic_close),
@@ -459,11 +478,11 @@ private fun LibraryCard(status: ServerStatus) {
 @Composable
 private fun LibraryRow(label: String, names: List<String>) {
     val colors = LocalAppColors.current
-    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 13.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing12)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             Text(
                 label,
@@ -481,8 +500,8 @@ private fun LibraryRow(label: String, names: List<String>) {
         }
         if (names.isNotEmpty()) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+                modifier = Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing10),
             ) {
                 names.forEach { name ->
                     Text(
@@ -496,7 +515,7 @@ private fun LibraryRow(label: String, names: List<String>) {
                             .clip(RoundedCornerShape(12.dp))
                             .background(colors.surfaceStrong)
                             .border(1.dp, colors.border, RoundedCornerShape(12.dp))
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
                     )
                 }
             }
@@ -507,7 +526,11 @@ private fun LibraryRow(label: String, names: List<String>) {
 @Composable
 private fun DraftUrlPreview(draftBaseUrl: String) {
     val colors = LocalAppColors.current
-    Column(modifier = Modifier.padding(top = 10.dp, start = 4.dp, end = 4.dp)) {
+    Column(modifier = Modifier.padding(
+        top = AppTheme.spacing.spacing10,
+        start = AppTheme.spacing.spacing04,
+        end = AppTheme.spacing.spacing04,
+    )) {
         Text(
             stringResource(Res.string.settings_draft_url_label),
             style = AppTheme.typography.caption,
@@ -518,12 +541,12 @@ private fun DraftUrlPreview(draftBaseUrl: String) {
             style = AppTheme.typography.labelSmall,
             color = colors.text,
             modifier = Modifier
-                .padding(top = 4.dp)
+                .padding(top = AppTheme.spacing.spacing04)
                 .fillMaxWidth()
                 .testTag(UiTags.SETTINGS_DRAFT_URL)
                 .clip(RoundedCornerShape(8.dp))
                 .background(colors.inputBg)
-                .padding(horizontal = 10.dp, vertical = 6.dp),
+                .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing06),
         )
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +32,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_named
 import com.church.presenter.churchpresentermobile.strings.calendar_add_section
@@ -145,9 +145,9 @@ internal fun AddToServiceContent(
 
     val pending = picker.pendingRow(tab, query, reference, newRowId, sources.durations)
 
-    Column(modifier = modifier.padding(horizontal = PagePadding)) {
+    Column(modifier = modifier.padding(horizontal = AppTheme.spacing.spacing16)) {
         SheetTitle(stringResource(Res.string.calendar_add_to, serviceName), onClose = onDismiss)
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
         SearchField(
             query = query,
             onQueryChange = { query = it },
@@ -162,16 +162,16 @@ internal fun AddToServiceContent(
             clearContentDescription = stringResource(Res.string.action_clear),
             modifier = Modifier.testTag(PickerTags.PICKER_SEARCH),
         )
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing10))
         PickerTabRow(tab, onTab = { tab = it; query = ""; picker.clearSelection() })
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing10))
         // The timing panel scrolls with the list rather than sitting under it: with the keyboard
         // up, a fixed panel left the list a few pixels tall. Only the Add button stays pinned.
         val listState = rememberLazyListState()
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).verticalScrollbar(listState),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         ) {
             if (reference != null && tab != PickerTab.BIBLE) {
                 item {
@@ -198,23 +198,23 @@ internal fun AddToServiceContent(
             if (tab != PickerTab.SECTION) {
                 item {
                     Column {
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(AppTheme.spacing.spacing04))
                         HorizontalDivider()
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(AppTheme.spacing.spacing10))
                         TimingPanel(draft = timing, onChange = { timing = it }, serviceStart = serviceStart)
                     }
                 }
             }
-            item { Spacer(Modifier.height(4.dp)) }
+            item { Spacer(Modifier.height(AppTheme.spacing.spacing04)) }
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing10))
         StandardButton(
             text = addLabel(tab, pending),
             onClick = { add(pending) },
             modifier = Modifier.fillMaxWidth().testTag(PickerTags.PICKER_ADD),
             enabled = pending != null,
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
         Spacer(Modifier.navigationBarsPadding())
     }
 }
@@ -233,7 +233,7 @@ private fun addLabel(tab: PickerTab, pending: PickedRow?): String = when {
 private fun PickerTabRow(tab: PickerTab, onTab: (PickerTab) -> Unit) {
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         PickerTab.entries.forEach { entry ->
             val label = stringResource(

@@ -99,13 +99,16 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
         modifier = modifier
             .testTag(CanvasTags.DOCK)
             .floatingPanel(colors, RoundedCornerShape(18.dp))
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
     ) {
         DockSwatches(state, onIntent)
         VerticalDivider()
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+        ) {
             presets.forEachIndexed { index, preset ->
                 WidthPreset(
                     dot = PresetDots[index],
@@ -144,7 +147,7 @@ private fun RowScope.DockSwatches(state: CanvasUiState, onIntent: (CanvasIntent)
     val highlighter = state.tool == CanvasTool.HIGHLIGHTER
     Row(
         modifier = Modifier.weight(1f, fill = false).horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(DOCK_SWATCH_GAP),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (highlighter) {
@@ -208,7 +211,6 @@ private fun RowScope.DockSwatches(state: CanvasUiState, onIntent: (CanvasIntent)
 
 /** The dock's swatches as the design draws them: 26dp circles, 7dp apart. */
 private val DOCK_SWATCH = 26.dp
-private val DOCK_SWATCH_GAP = 7.dp
 
 private const val PERCENT = 100
 
@@ -248,9 +250,9 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
     Row(
         modifier = modifier
             .floatingPanel(colors, RoundedCornerShape(14.dp))
-            .padding(8.dp),
+            .padding(AppTheme.spacing.spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         state.document.pages.indices.forEach { index ->
             val current = index == state.pageIndex

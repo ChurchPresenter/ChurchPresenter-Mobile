@@ -95,9 +95,9 @@ internal fun TranslationSelector(
             .border(1.dp, if (open) colors.accent else colors.cardEdge, shape)
             .clickable(onClick = onClick)
             .semantics { contentDescription = description }
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_menu_book_outlined),
@@ -126,7 +126,7 @@ internal fun TranslationSelector(
                 color = colors.selectorSubtle,
                 style = AppTheme.typography.caption,
                 maxLines = 1,
-                modifier = Modifier.padding(top = 3.dp),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
             )
         }
         Icon(
@@ -168,7 +168,11 @@ internal fun TranslationSheet(
             onManage = onManage,
             onGetMore = onGetMore,
             showHeader = true,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 26.dp).navigationBarsPadding(),
+            modifier = Modifier.padding(
+                start = AppTheme.spacing.spacing16,
+                end = AppTheme.spacing.spacing16,
+                bottom = AppTheme.spacing.spacing24,
+            ).navigationBarsPadding(),
         )
     }
 }
@@ -200,7 +204,7 @@ internal fun TranslationPopover(
                 .clip(RoundedCornerShape(16.dp))
                 .background(colors.sheetBackground)
                 .border(1.dp, colors.cardEdge, RoundedCornerShape(16.dp))
-                .padding(14.dp),
+                .padding(AppTheme.spacing.spacing16),
         ) {
             TranslationList(
                 installed = installed,
@@ -237,7 +241,11 @@ internal fun TranslationList(
     Column(modifier.testTag(BiblesTags.SHEET)) {
         if (showHeader) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(
+                    start = AppTheme.spacing.spacing04,
+                    end = AppTheme.spacing.spacing04,
+                    bottom = AppTheme.spacing.spacing12,
+                ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -262,15 +270,17 @@ internal fun TranslationList(
                 stringResource(Res.string.bibles_on_this_device),
                 color = colors.selectorSubtle,
                 modifier = Modifier.padding(
-                    start = 4.dp,
-                    end = 4.dp,
-                    top = if (compact) 2.dp else 4.dp,
-                    bottom = if (compact) 10.dp else 8.dp,
+                    start = AppTheme.spacing.spacing04,
+                    end = AppTheme.spacing.spacing04,
+                    top = if (compact) AppTheme.spacing.spacing02 else AppTheme.spacing.spacing04,
+                    bottom = if (compact) AppTheme.spacing.spacing10 else AppTheme.spacing.spacing08,
                 ),
             )
             Column(
                 modifier = Modifier.weight(1f, fill = false).verticalScrollWithScrollbar(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp),
+                verticalArrangement = Arrangement.spacedBy(
+                    if (compact) AppTheme.spacing.spacing04 else AppTheme.spacing.spacing08,
+                ),
             ) {
                 installed.forEach { bible ->
                     TranslationRow(bible, bible.id == activeId, compact) { onChoose(bible.id) }
@@ -320,9 +330,12 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
             .background(fill)
             .border(1.dp, edge, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 12.dp else 13.dp),
+            .padding(
+                horizontal = if (compact) AppTheme.spacing.spacing12 else AppTheme.spacing.spacing16,
+                vertical = if (compact) AppTheme.spacing.spacing12 else AppTheme.spacing.spacing12,
+            ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_menu_book_outlined),
@@ -344,7 +357,7 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
                     color = colors.selectorSubtle,
                     style = AppTheme.typography.caption,
                     maxLines = 1,
-                    modifier = Modifier.padding(top = 5.dp),
+                    modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
                 )
             }
         }
@@ -372,7 +385,7 @@ internal fun NoBibleInstalled(
     val colors = LocalAppColors.current
     Column(
         modifier = modifier.testTag(BiblesTags.EMPTY).fillMaxSize().background(colors.background).padding(
-            horizontal = 32.dp,
+            horizontal = AppTheme.spacing.spacing32,
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -392,7 +405,7 @@ internal fun NoBibleInstalled(
                 modifier = Modifier.size(40.dp),
             )
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing24))
         Text(
             stringResource(Res.string.bibles_empty_title),
             color = colors.text,
@@ -404,9 +417,9 @@ internal fun NoBibleInstalled(
             color = colors.secondary,
             style = AppTheme.typography.labelLargeRegular,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 10.dp).widthIn360(),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing10).widthIn360(),
         )
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing32))
         if (onGetBibles != null) {
             StandardButton(
                 text = stringResource(Res.string.bibles_get),

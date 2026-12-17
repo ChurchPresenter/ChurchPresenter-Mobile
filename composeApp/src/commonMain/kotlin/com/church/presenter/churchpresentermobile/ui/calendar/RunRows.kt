@@ -64,9 +64,9 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
     Row(
         modifier = modifier.fillMaxWidth()
             .clickable(onClick = actions.onOpen)
-            .padding(vertical = 8.dp, horizontal = 4.dp),
+            .padding(vertical = AppTheme.spacing.spacing08, horizontal = AppTheme.spacing.spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_drag_indicator),
@@ -99,7 +99,12 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
             .background(if (isCue) colors.accentTint else colors.surface)
             .border(1.dp, stroke, CardShape)
             .clickable(onClick = actions.onOpen)
-            .padding(start = 8.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+            .padding(
+                start = AppTheme.spacing.spacing08,
+                end = AppTheme.spacing.spacing12,
+                top = AppTheme.spacing.spacing10,
+                bottom = AppTheme.spacing.spacing10,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -108,9 +113,12 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
             tint = colors.dim,
             modifier = Modifier.size(18.dp).then(actions.handle),
         )
-        Spacer(Modifier.width(6.dp))
+        Spacer(Modifier.width(AppTheme.spacing.spacing06))
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+            ) {
                 Text(
                     text = clocked.startMinutes?.let { clockText(timeFromMinutes(it)) }.orEmpty(),
                     color = if (isCue) colors.accent else colors.muted,
@@ -142,9 +150,9 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 }
             }
             Row(
-                modifier = Modifier.padding(start = 64.dp, top = 4.dp),
+                modifier = Modifier.padding(start = AppTheme.spacing.spacing64, top = AppTheme.spacing.spacing04),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
             ) {
                 MutedText(rowSubtitle(row), modifier = Modifier.weight(1f, fill = false))
                 timingBadges(clocked.timing, serviceStart).forEach { Tag(it, allCaps = false) }
@@ -157,7 +165,10 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
 @Composable
 private fun InlineRowActions(actions: RowActions) {
     if (actions.onMoveUp == null && actions.onMoveDown == null && actions.onRemove == null) return
-    Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         SmallIconButton(
             vectorResource(IconsRes.drawable.ic_keyboard_arrow_up),
             stringResource(Res.string.calendar_move_up),

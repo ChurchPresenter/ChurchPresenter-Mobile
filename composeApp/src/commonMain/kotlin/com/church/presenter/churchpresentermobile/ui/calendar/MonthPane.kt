@@ -98,7 +98,7 @@ internal fun MonthGrid(
                 size = IconButtonSize.ExtraSmall,
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         Row(modifier = Modifier.fillMaxWidth()) {
             weekDays().forEach { day ->
                 Text(
@@ -110,7 +110,7 @@ internal fun MonthGrid(
                 )
             }
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing04))
         monthGridDates(month).chunked(DAYS_PER_WEEK).forEach { week ->
             Row(modifier = Modifier.fillMaxWidth()) {
                 week.forEach { date ->
@@ -145,7 +145,7 @@ private fun DayCell(
     Column(
         modifier = modifier
             .aspectRatio(DAY_CELL_ASPECT)
-            .padding(2.dp)
+            .padding(AppTheme.spacing.spacing02)
             .clip(RoundedCornerShape(10.dp))
             .background(if (selected) colors.accent else colors.background.copy(alpha = 0f))
             .then(
@@ -172,7 +172,10 @@ private fun DayCell(
                 AppTheme.typography.bodyMediumMedium
             },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.height(6.dp)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
+            modifier = Modifier.height(6.dp),
+        ) {
             dots.forEach { hex ->
                 Box(
                     modifier = Modifier
@@ -189,10 +192,13 @@ private fun DayCell(
 @Composable
 internal fun ServiceTypesLegend(services: List<PlannedService>, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         CalendarOverline(stringResource(Res.string.calendar_service_types))
         ServiceKind.entries.forEach { kind ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+            ) {
                 ColorDot(kind.colorHex)
                 Text(
                     kindName(kind),

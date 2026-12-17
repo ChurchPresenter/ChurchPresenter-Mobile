@@ -62,8 +62,8 @@ internal fun ActivityChart(points: List<ActivityPoint>, modifier: Modifier = Mod
             .clip(RoundedCornerShape(14.dp))
             .background(colors.surface)
             .border(1.dp, colors.borderSubtle, RoundedCornerShape(14.dp))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         OverlineRow(
             label = stringResource(Res.string.report_over_time),
@@ -81,7 +81,7 @@ internal fun ActivityChart(points: List<ActivityPoint>, modifier: Modifier = Mod
             }
         }
         TickLabels(points.map { it.label })
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
             LegendDot(songColor, stringResource(Res.string.report_legend_songs))
             LegendDot(verseColor, stringResource(Res.string.report_legend_verses))
         }
@@ -129,7 +129,10 @@ private fun TickLabels(labels: List<String>) {
 @Composable
 private fun LegendDot(color: Color, label: String) {
     val colors = LocalAppColors.current
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+    ) {
         Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(color))
         Text(label, color = colors.muted, style = AppTheme.typography.caption)
     }

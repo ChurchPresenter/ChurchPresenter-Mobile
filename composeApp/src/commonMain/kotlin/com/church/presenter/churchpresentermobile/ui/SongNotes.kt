@@ -51,8 +51,8 @@ internal fun SongNotesCard(notes: String, modifier: Modifier = Modifier) {
             .background(colors.accentTint)
             .border(1.dp, colors.accent.copy(alpha = NOTES_RING_ALPHA), NotesShape)
             .clickable { expanded = !expanded }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.Top,
     ) {
         Tag(

@@ -88,7 +88,7 @@ fun BottomTabBar(
                                 },
                                 shape = RoundedCornerShape(14.dp)
                             )
-                            .padding(horizontal = 14.dp, vertical = 5.dp),
+                            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -111,7 +111,7 @@ fun BottomTabBar(
                         ),
                         maxLines = 1,
                         color = contentColor,
-                        modifier = Modifier.padding(top = 5.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
                     )
                 }
             }

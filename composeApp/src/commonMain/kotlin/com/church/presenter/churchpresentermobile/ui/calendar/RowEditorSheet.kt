@@ -84,7 +84,10 @@ internal fun RowEditorContent(
     val index = service.rows.indexOfFirst { it.id == row.id }
     val editable = row is PlanRow.Section || row is PlanRow.Ministry || row is PlanRow.Bible
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+    ) {
         KindBadge(row.kindKey, size = 30.dp)
         SheetTitle(
             row.title,
@@ -93,7 +96,7 @@ internal fun RowEditorContent(
             modifier = Modifier.weight(1f),
         )
     }
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing16))
     if (editable) {
         TextField(
             value = title,
@@ -101,7 +104,7 @@ internal fun RowEditorContent(
             modifier = Modifier.testTag(CalendarTags.ROW_NAME),
             label = stringResource(Res.string.calendar_name),
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
     }
     if (row is PlanRow.Ministry) {
         TextField(
@@ -110,12 +113,12 @@ internal fun RowEditorContent(
             modifier = Modifier.testTag(CalendarTags.ROW_DETAIL),
             label = stringResource(Res.string.calendar_who_or_note),
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
     }
     if (row is PlanRow.Section) {
         // A heading is a divider, so there is nothing to time -- only a color to give it.
         SwatchRow(color = color, onColor = { color = it })
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         Text(
             stringResource(Res.string.calendar_section_hint),
             color = colors.muted,
@@ -133,8 +136,8 @@ internal fun RowEditorContent(
             serviceStart = service.startTime,
         )
     }
-    Spacer(Modifier.height(18.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Spacer(Modifier.height(AppTheme.spacing.spacing20))
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
         RowPlaceButtons(
             canMoveUp = index > 0,
             canMoveDown = index in 0 until service.rows.lastIndex,
@@ -180,7 +183,7 @@ private fun RowTiming(
         label = stringResource(Res.string.calendar_duration),
         placeholder = "4:30",
     )
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     TimingPanel(
         draft = timing.copy(runSeconds = parseDuration(durationText)),
         onChange = onTiming,

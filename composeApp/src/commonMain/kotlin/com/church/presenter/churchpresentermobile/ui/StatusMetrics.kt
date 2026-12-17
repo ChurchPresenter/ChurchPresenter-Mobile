@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.AppTypography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.runtime.compositionLocalOf
@@ -96,21 +97,27 @@ internal class StatusMetrics(
             hero = Hero(
                 circle = 72.dp, glyph = 36.dp,
                 title = AppTypography::titleLarge, subtitle = AppTypography::caption,
-                gapAfterIcon = 20.dp, gapAfter = 28.dp,
+                gapAfterIcon = AppTheme.spacing.spacing20, gapAfter = AppTheme.spacing.spacing32,
             ),
             card = Card(
-                radius = 16.dp, paddingHorizontal = 18.dp, paddingVertical = 16.dp,
-                title = AppTypography::labelMedium, titleGap = 6.dp, groupGap = 12.dp,
+                radius = 16.dp,
+                paddingHorizontal = AppTheme.spacing.spacing20,
+                paddingVertical = AppTheme.spacing.spacing16,
+                title = AppTypography::labelMedium,
+                titleGap = AppTheme.spacing.spacing06,
+                groupGap = AppTheme.spacing.spacing12,
             ),
             row = Row(
-                icon = 18.dp, iconGap = 8.dp,
-                text = AppTypography::caption, value = AppTypography::labelSmall, gap = 10.dp,
+                icon = 18.dp, iconGap = AppTheme.spacing.spacing08,
+                text = AppTypography::caption, value = AppTypography::labelSmall, gap = AppTheme.spacing.spacing10,
             ),
             notice = Notice(
-                radius = 14.dp, padding = 14.dp, icon = 20.dp,
-                title = AppTypography::labelMedium, titleGap = 2.dp, body = AppTypography::caption,
+                radius = 14.dp, padding = AppTheme.spacing.spacing16, icon = 20.dp,
+                title = AppTypography::labelMedium,
+                titleGap = AppTheme.spacing.spacing02,
+                body = AppTypography::caption,
             ),
-            noticeGap = 8.dp,
+            noticeGap = AppTheme.spacing.spacing08,
             button = Button(height = 48.dp, radius = 13.dp, outlineQuiet = false),
         )
 
@@ -119,21 +126,29 @@ internal class StatusMetrics(
             hero = Hero(
                 circle = 110.dp, glyph = 54.dp,
                 title = AppTypography::displayLarge, subtitle = AppTypography::bodyLarge,
-                gapAfterIcon = 28.dp, gapAfter = 38.dp,
+                gapAfterIcon = AppTheme.spacing.spacing32, gapAfter = AppTheme.spacing.spacing40,
             ),
             card = Card(
-                radius = 20.dp, paddingHorizontal = 26.dp, paddingVertical = 24.dp,
-                title = AppTypography::titleMedium, titleGap = 10.dp, groupGap = 22.dp,
+                radius = 20.dp,
+                paddingHorizontal = AppTheme.spacing.spacing24,
+                paddingVertical = AppTheme.spacing.spacing24,
+                title = AppTypography::titleMedium,
+                titleGap = AppTheme.spacing.spacing10,
+                groupGap = AppTheme.spacing.spacing24,
             ),
             row = Row(
-                icon = 22.dp, iconGap = 14.dp,
-                text = AppTypography::bodyLarge, value = AppTypography::titleSmallSemiBold, gap = 16.dp,
+                icon = 22.dp, iconGap = AppTheme.spacing.spacing16,
+                text = AppTypography::bodyLarge,
+                value = AppTypography::titleSmallSemiBold,
+                gap = AppTheme.spacing.spacing16,
             ),
             notice = Notice(
-                radius = 18.dp, padding = 22.dp, icon = 24.dp,
-                title = AppTypography::titleMedium, titleGap = 11.dp, body = AppTypography::labelLargeRegular,
+                radius = 18.dp, padding = AppTheme.spacing.spacing24, icon = 24.dp,
+                title = AppTypography::titleMedium,
+                titleGap = AppTheme.spacing.spacing12,
+                body = AppTypography::labelLargeRegular,
             ),
-            noticeGap = 14.dp,
+            noticeGap = AppTheme.spacing.spacing16,
             button = Button(height = 58.dp, radius = 16.dp, outlineQuiet = true),
         )
     }

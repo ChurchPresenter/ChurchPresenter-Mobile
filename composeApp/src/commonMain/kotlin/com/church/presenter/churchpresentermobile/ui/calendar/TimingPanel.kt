@@ -110,7 +110,7 @@ internal fun TimingPanel(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         StartsRow(draft, onChange, enabled)
         RunsRow(draft, onChange, enabled)
         RepeatsRow(draft, onChange, enabled)
@@ -259,7 +259,7 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
         )
         Row(
             modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
         ) { chips() }
     }
 }

@@ -144,7 +144,7 @@ fun StatusScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(24.dp),
+                    .padding(AppTheme.spacing.spacing24),
                 contentAlignment = Alignment.Center,
             ) {
                 StatusContent(
@@ -243,10 +243,10 @@ private fun LoadingContent(onOpenSettings: () -> Unit) {
         ProgressSpinner(
             size = SpinnerSize.Large,
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
         Text(stringResource(Res.string.status_connecting), style = AppTheme.typography.bodyLarge)
         if (showEscapeHatch) {
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
             StandardButton(
                 text = stringResource(Res.string.status_open_settings),
                 onClick = onOpenSettings,
@@ -294,7 +294,7 @@ private fun StatusHeading(
             textAlign = TextAlign.Center,
         )
         if (subtitle != null) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing06))
             Text(
                 text = subtitle,
                 style = m.hero.subtitle(AppTheme.typography),
@@ -334,7 +334,7 @@ private fun AllGoodContent(
             .verticalScroll(scroll),
     ) {
         CappedColumn {
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
             StatusHeading(
                 icon = vectorResource(IconsRes.drawable.ic_check),
                 circle = colors.accentTint,
@@ -343,7 +343,7 @@ private fun AllGoodContent(
                 subtitle = stringResource(Res.string.status_version_line, serverVersion ?: "—", appVersion),
             )
             if (!endpointAvailable) {
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing08))
                 Text(
                     text = stringResource(Res.string.status_endpoint_unavailable),
                     style = m.hero.subtitle(AppTheme.typography),
@@ -355,7 +355,7 @@ private fun AllGoodContent(
             if (sideBySide) {
                 Row(
                     modifier = Modifier.widthIn(max = StatusSummaryMaxWidth).height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
                 ) {
                     PermissionsSummaryCard(permissions, modifier = Modifier.weight(1f).fillMaxHeight())
                     if (hasContent) {
@@ -366,7 +366,7 @@ private fun AllGoodContent(
                         )
                     }
                 }
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing24))
                 // The design's tablet Continue is the accent-filled bar the warnings
                 // screen already uses, rather than the phone's outlined one.
                 StandardButton(
@@ -379,10 +379,10 @@ private fun AllGoodContent(
             } else {
                 PermissionsSummaryCard(permissions)
                 if (hasContent) {
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(AppTheme.spacing.spacing12))
                     ContentSummaryCard(bibles = bibles, songbooks = songbooks)
                 }
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing20))
                 StandardButton(
                     text = stringResource(Res.string.status_continue),
                     onClick = onContinue,
@@ -393,7 +393,7 @@ private fun AllGoodContent(
                     fullWidth = true,
                 )
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
     }
 }
@@ -484,13 +484,13 @@ private fun ErrorContent(
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(m.hero.errorGlyph),
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
         Text(
             text = title,
             style = m.hero.title(AppTheme.typography),
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         Text(
             text = message,
             style = m.hero.subtitle(AppTheme.typography),
@@ -498,7 +498,7 @@ private fun ErrorContent(
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = StatusActionsMaxWidth),
         )
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing24))
         val retry: @Composable (Modifier) -> Unit = { modifier ->
             StandardButton(
                 text = stringResource(Res.string.status_retry),
@@ -518,17 +518,17 @@ private fun ErrorContent(
         if (sideBySide) {
             Row(
                 modifier = Modifier.widthIn(max = StatusActionsMaxWidth),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
             ) {
                 retry(Modifier.weight(1f))
                 openSettings(Modifier.weight(1f))
             }
         } else {
             retry(Modifier.fillMaxWidth())
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
             openSettings(Modifier.fillMaxWidth())
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
         StandardButton(
             text = stringResource(Res.string.status_continue_anyway),
             onClick = onContinue,
@@ -568,7 +568,7 @@ private fun WarningsContent(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         CappedColumn {
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
             StatusHeading(
                 icon = vectorResource(IconsRes.drawable.ic_warning),
                 circle = colors.warningTint,
@@ -578,10 +578,13 @@ private fun WarningsContent(
             )
             Spacer(Modifier.height(m.hero.gapAfter))
             if (sideBySide) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(26.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
+                ) {
                     Column(modifier = Modifier.width(StatusPermissionsPaneWidth)) {
                         PermissionsSummaryCard(permissions)
-                        Spacer(Modifier.height(20.dp))
+                        Spacer(Modifier.height(AppTheme.spacing.spacing20))
                         WarningsActions(onContinue = onContinue, onOpenSettings = onOpenSettings)
                     }
                     Column(modifier = Modifier.weight(1f)) {
@@ -590,12 +593,12 @@ private fun WarningsContent(
                 }
             } else {
                 PermissionsSummaryCard(permissions)
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing20))
                 WarningsList(warnings, bibles, songbooks, features, columns = 1)
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(AppTheme.spacing.spacing16))
                 WarningsActions(onContinue = onContinue, onOpenSettings = onOpenSettings)
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing16))
         }
     }
 }
@@ -625,7 +628,7 @@ private fun WarningsList(
         color = colors.muted,
         modifier = Modifier.fillMaxWidth(),
     )
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(AppTheme.spacing.spacing12))
     warnings.chunked(columns).forEach { row ->
         Row(
             modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
@@ -672,7 +675,7 @@ private fun WarningsActions(onContinue: () -> Unit, onOpenSettings: () -> Unit) 
         modifier = Modifier.testTag(UiTags.STATUS_CONTINUE),
         fullWidth = true,
     )
-    Spacer(Modifier.height(if (m.button.outlineQuiet) 12.dp else 6.dp))
+    Spacer(Modifier.height(if (m.button.outlineQuiet) AppTheme.spacing.spacing12 else AppTheme.spacing.spacing06))
     StandardButton(
         text = stringResource(Res.string.status_open_settings),
         onClick = onOpenSettings,
@@ -730,7 +733,7 @@ private fun NoticeCard(
             tint = tint,
             modifier = Modifier.size(m.notice.icon),
         )
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(AppTheme.spacing.spacing12))
         Column {
             Text(title, color = colors.text, style = m.notice.title(AppTheme.typography))
             Spacer(Modifier.height(m.notice.titleGap))

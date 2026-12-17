@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /**
  * The `text` slot of an `AlertDialog`, made to scroll — with a visible thumb —
@@ -34,11 +34,9 @@ fun ScrollingDialogBody(
     Column(
         modifier = modifier
             .verticalScrollWithScrollbar(scroll)
-            .padding(end = if (scroll.maxValue > 0) DialogScrollbarGutter else 0.dp),
+            .padding(end = if (scroll.maxValue > 0) AppTheme.spacing.spacing10 else 0.dp),
         verticalArrangement = verticalArrangement,
         content = content,
     )
 }
 
-/** Room at the trailing edge for the thumb, so it never sits on top of the text. */
-private val DialogScrollbarGutter: Dp = 10.dp

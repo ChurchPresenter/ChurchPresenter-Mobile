@@ -39,6 +39,7 @@ import com.church.presenter.churchpresentermobile.model.CanvasBounds
 import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.centre
 import com.church.presenter.churchpresentermobile.model.resizable
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import com.church.presenter.churchpresentermobile.viewmodel.SelectionAction
@@ -168,7 +169,7 @@ private fun SelectionBar(state: CanvasUiState, x: Float, y: Float, onIntent: (Ca
             .testTag(CanvasTags.SELECTION_BAR)
             .offset(x.dp, y.dp)
             .floatingPanel(colors, shape)
-            .padding(4.dp),
+            .padding(AppTheme.spacing.spacing04),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (image) {

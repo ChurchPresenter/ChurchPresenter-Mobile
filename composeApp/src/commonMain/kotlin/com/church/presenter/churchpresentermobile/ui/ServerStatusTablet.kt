@@ -80,7 +80,10 @@ private const val PERMISSIONS_WEIGHT = 1.15f
 
 /** The modal's cards are rounder and roomier than a settings page's. */
 private val MODAL_CARD_RADIUS = 20.dp
-private val ModalCardPadding = PaddingValues(horizontal = 26.dp, vertical = 22.dp)
+private val ModalCardPadding = PaddingValues(
+    horizontal = AppTheme.spacing.spacing24,
+    vertical = AppTheme.spacing.spacing24,
+)
 
 /**
  * The Check Server Status modal's body, laid out across a tablet.
@@ -101,7 +104,10 @@ internal fun ServerStatusTablet(
 ) {
     CompositionLocalProvider(LocalStatusMetrics provides StatusMetrics.Tablet) {
         val scroll = rememberScrollState()
-        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 26.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(
+            horizontal = AppTheme.spacing.spacing32,
+            vertical = AppTheme.spacing.spacing24,
+        )) {
             // The verdict scrolls if it must; Recheck stays put at the foot.
             Box(
                 modifier = Modifier
@@ -109,13 +115,13 @@ internal fun ServerStatusTablet(
                     .verticalScrollbar(scroll)
                     .verticalScroll(scroll)
                     // Room for the thumb beside the cards rather than over them.
-                    .padding(end = 12.dp),
+                    .padding(end = AppTheme.spacing.spacing12),
             ) {
                 when (state) {
                     is StatusUiState.Loading -> Column(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
                     ) {
                         ProgressSpinner(
                             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING),
@@ -150,7 +156,7 @@ internal fun ServerStatusTablet(
                     is StatusUiState.Success -> Answered(state)
                 }
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing20))
             RecheckBar(onRecheck)
         }
     }
@@ -172,12 +178,15 @@ private fun Answered(state: StatusUiState.Success) {
             ),
             subtitle = stringResource(Res.string.status_version_line, status.appVersion ?: "—", appVersion),
         )
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(AppTheme.spacing.spacing20))
         if (limited) {
-            Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.Top) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
+                verticalAlignment = Alignment.Top,
+            ) {
                 Column(
                     modifier = Modifier.width(StatusModalSideWidth),
-                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
                 ) {
                     Permissions(status.permissions)
                     Content(status.bibles, status.songbooks)
@@ -187,7 +196,7 @@ private fun Answered(state: StatusUiState.Success) {
         } else {
             Row(
                 modifier = Modifier.height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
             ) {
                 Permissions(status.permissions, modifier = Modifier.weight(PERMISSIONS_WEIGHT).fillMaxHeight())
                 Content(status.bibles, status.songbooks, modifier = Modifier.weight(1f).fillMaxHeight())
@@ -207,12 +216,12 @@ private fun Banner(icon: ImageVector, tint: Color, title: String, subtitle: Stri
             .clip(shape)
             .background(tint.copy(alpha = 0.08f))
             .border(1.dp, tint.copy(alpha = 0.24f), shape)
-            .padding(horizontal = 26.dp, vertical = 22.dp),
+            .padding(horizontal = AppTheme.spacing.spacing24, vertical = AppTheme.spacing.spacing24),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(20.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(40.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             Text(
                 text = title,
                 color = colors.text,
@@ -255,7 +264,10 @@ private fun PermissionLine(label: String, granted: Boolean, last: Boolean = fals
     val colors = LocalAppColors.current
     val m = LocalStatusMetrics.current
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 15.dp, bottom = if (last) 0.dp else 15.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            top = AppTheme.spacing.spacing16,
+            bottom = if (last) 0.dp else AppTheme.spacing.spacing16,
+        ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -296,18 +308,18 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
             text = if (bibles.isEmpty()) none else bibles.joinToString("\n") { "• $it" },
             color = if (bibles.isEmpty()) colors.muted else colors.text,
             style = m.row.text(AppTheme.typography),
-            modifier = Modifier.padding(top = 8.dp).testTag(UiTags.STATUS_DIALOG_BIBLES),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing08).testTag(UiTags.STATUS_DIALOG_BIBLES),
         )
         Text(
             stringResource(Res.string.settings_status_songbooks),
             color = colors.text, style = m.card.title(AppTheme.typography),
-            modifier = Modifier.padding(top = 20.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
         )
         Text(
             text = if (songbooks.isEmpty()) none else songbooks.joinToString("\n") { "• $it" },
             color = if (songbooks.isEmpty()) colors.muted else colors.text,
             style = m.row.text(AppTheme.typography),
-            modifier = Modifier.padding(top = 8.dp).testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing08).testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
         )
     }
 }
@@ -318,7 +330,7 @@ private fun Issues(warnings: List<StatusWarning>) {
     val colors = LocalAppColors.current
     Column(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_WARNINGS)) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = AppTheme.spacing.spacing16),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -337,12 +349,12 @@ private fun Issues(warnings: List<StatusWarning>) {
         warnings.chunked(2).forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
             ) {
                 // A lone last card takes the whole row, like the cards above it.
                 row.forEach { warning -> IssueCard(warning, modifier = Modifier.weight(1f).fillMaxHeight()) }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(AppTheme.spacing.spacing12))
         }
     }
 }
@@ -358,11 +370,14 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
             .clip(shape)
             .background(colors.danger.copy(alpha = 0.07f))
             .border(1.dp, colors.danger.copy(alpha = 0.26f), shape)
-            .padding(horizontal = 20.dp, vertical = 18.dp),
+            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing20),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+            verticalAlignment = Alignment.Top,
+        ) {
             Icon(icon, contentDescription = null, tint = colors.danger, modifier = Modifier.size(19.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Text(
                     title,
                     color = colors.text, style = AppTheme.typography.titleSmall,
@@ -376,7 +391,7 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
         Text(
             body,
             color = colors.muted, style = AppTheme.typography.bodyMedium,
-            modifier = Modifier.padding(top = 11.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
         )
     }
 }
@@ -386,7 +401,7 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
 private fun Failure(icon: ImageVector, title: String, body: String, address: String, tag: String) {
     val colors = LocalAppColors.current
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 60.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing64),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, contentDescription = null, tint = colors.danger, modifier = Modifier.size(78.dp))
@@ -395,24 +410,24 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
             color = colors.danger,
             style = AppTheme.typography.displayLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 26.dp).testTag(tag),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing24).testTag(tag),
         )
         Text(
             text = body,
             color = colors.muted,
             style = AppTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp).widthIn(max = 620.dp),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing16).widthIn(max = 620.dp),
         )
         Row(
             modifier = Modifier
-                .padding(top = 28.dp)
+                .padding(top = AppTheme.spacing.spacing32)
                 .clip(RoundedCornerShape(16.dp))
                 .background(colors.surface)
                 .border(1.dp, colors.borderSubtle, RoundedCornerShape(16.dp))
-                .padding(horizontal = 22.dp, vertical = 16.dp),
+                .padding(horizontal = AppTheme.spacing.spacing24, vertical = AppTheme.spacing.spacing16),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             Text(
                 text = stringResource(Res.string.settings_status_address_label).uppercase(),

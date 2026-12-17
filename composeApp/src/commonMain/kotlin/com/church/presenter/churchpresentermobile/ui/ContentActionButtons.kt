@@ -14,11 +14,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
 import com.church.presenter.churchpresentermobile.strings.action_hold_display
 import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -52,9 +52,9 @@ fun ContentActionButtons(
     scheduleBusy: Boolean = false,
 ) {
     Column(
-        modifier = modifier.padding(end = 16.dp, bottom = 16.dp),
+        modifier = modifier.padding(end = AppTheme.spacing.spacing16, bottom = AppTheme.spacing.spacing16),
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
     ) {
         // ── Screen-specific extra buttons (e.g. photo picker) ─────────────
         extraLeadingContent()

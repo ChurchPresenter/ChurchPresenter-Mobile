@@ -83,9 +83,9 @@ internal fun LanguageButton(
             .background(colors.searchFill)
             .border(1.dp, if (open) colors.accent else colors.cardEdge, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_language_outlined),
@@ -138,7 +138,9 @@ internal fun LanguageSheet(view: CatalogView, language: String?, onPick: (String
             language = language,
             onPick = { onPick(it); onDismiss() },
             onDone = onDismiss,
-            modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 20.dp).navigationBarsPadding(),
+            modifier = Modifier.padding(
+                horizontal = AppTheme.spacing.spacing16,
+            ).padding(bottom = AppTheme.spacing.spacing20).navigationBarsPadding(),
         )
     }
 }
@@ -168,7 +170,11 @@ internal fun LanguagePicker(
     Column(modifier.testTag(BiblesTags.LANGUAGE_SHEET)) {
         if (onDone != null) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 14.dp),
+                Modifier.fillMaxWidth().padding(
+                    start = AppTheme.spacing.spacing04,
+                    end = AppTheme.spacing.spacing04,
+                    bottom = AppTheme.spacing.spacing16,
+                ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -195,16 +201,27 @@ internal fun LanguagePicker(
         if (onDone != null && view.deviceLanguages.isNotEmpty() && filter.isBlank()) {
             Overline(
                 stringResource(Res.string.bibles_on_this_device),
-                Modifier.padding(start = 4.dp, top = 16.dp, bottom = 6.dp),
+                Modifier.padding(
+                    start = AppTheme.spacing.spacing04,
+                    top = AppTheme.spacing.spacing16,
+                    bottom = AppTheme.spacing.spacing06,
+                ),
             )
-            Row(Modifier.padding(horizontal = 4.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            Row(
+                Modifier.padding(horizontal = AppTheme.spacing.spacing04),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+            ) {
                 view.deviceLanguages.forEach { option ->
                     ActionChip(label = option.name, onClick = { onPick(option.code) })
                 }
             }
             Overline(
                 stringResource(Res.string.bibles_all_languages),
-                Modifier.padding(start = 4.dp, top = 14.dp, bottom = 4.dp),
+                Modifier.padding(
+                    start = AppTheme.spacing.spacing04,
+                    top = AppTheme.spacing.spacing16,
+                    bottom = AppTheme.spacing.spacing04,
+                ),
             )
         } else {
             Box(Modifier.height(8.dp))
@@ -238,9 +255,9 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
             .clip(RoundedCornerShape(11.dp))
             .background(if (chosen) colors.chosenFill else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(Modifier.width(16.dp)) {
             if (chosen) Icon(

@@ -132,12 +132,19 @@ internal fun ToolOptionsPanel(
             modifier = Modifier
                 .width(290.dp)
                 .floatingPanel(colors, RoundedCornerShape(16.dp))
-                .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
+                .padding(
+                    start = AppTheme.spacing.spacing16,
+                    end = AppTheme.spacing.spacing16,
+                    top = AppTheme.spacing.spacing16,
+                    bottom = AppTheme.spacing.spacing16,
+                ),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = if (minimized) 0.dp else 10.dp),
+                modifier = Modifier.fillMaxWidth().padding(
+                    bottom = if (minimized) 0.dp else AppTheme.spacing.spacing10,
+                ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
             ) {
                 Icon(
                     imageVector = vectorResource(spec.icon),
@@ -160,7 +167,7 @@ internal fun ToolOptionsPanel(
             // Minimized, the panel is its title bar: still there to reopen, out of the way of the board.
             if (!minimized) {
                 HorizontalDivider()
-                Column(modifier = Modifier.padding(top = 12.dp)) {
+                Column(modifier = Modifier.padding(top = AppTheme.spacing.spacing12)) {
                     ToolOptionsBody(state, onIntent, measureSelection, measureBox)
                 }
             }
@@ -257,7 +264,10 @@ private fun SelectPanel(
     },
     )
     PanelSectionLabel(stringResource(Res.string.canvas_section_arrange))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+    ) {
         listOf(
             Triple(ArrangeAction.ALIGN, Res.string.canvas_align, count >= 2),
             Triple(ArrangeAction.DISTRIBUTE, Res.string.canvas_distribute, count >= MIN_TO_DISTRIBUTE),
@@ -280,7 +290,7 @@ private fun SelectPanel(
         stringResource(Res.string.canvas_select_hint),
         color = canvasColors.muted,
         style = AppTheme.typography.caption,
-        modifier = Modifier.padding(top = 12.dp),
+        modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
     )
 }
 
@@ -306,7 +316,7 @@ private fun LassoPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         selectedIndex = LassoPicks.entries.indexOf(lasso.picks),
         onSelect = { onOptions(options.copy(lasso = lasso.copy(picks = LassoPicks.entries[it]))) },
     )
-    Box(Modifier.padding(top = 4.dp)) {
+    Box(Modifier.padding(top = AppTheme.spacing.spacing04)) {
         ToggleRow(
             label = stringResource(Res.string.canvas_include_partial),
             checked = lasso.partial,
@@ -321,7 +331,7 @@ private fun LassoPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
 private fun PenPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) -> Unit) {
     val pen = options.pen
     PanelSectionLabel(stringResource(Res.string.canvas_section_pen_type), first = true)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         listOf(
             Triple(
                 PenType.BALLPOINT,
@@ -438,7 +448,7 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
     val canClear = state.page.elements.isNotEmpty()
     val colors = canvasColors
     PanelSectionLabel(stringResource(Res.string.canvas_section_mode), first = true)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         listOf(
             Triple(
                 EraserMode.STROKE,
