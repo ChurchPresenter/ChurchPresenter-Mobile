@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.announcements_title
@@ -263,9 +264,12 @@ private fun MoreGrid(
     // tile taller than the rest of its row. Seven tiles need no laziness, and a
     // Row can size itself to its tallest child.
     BoxWithConstraints(modifier = modifier.fillMaxSize().background(colors.background)) {
-        val margin = AppTheme.spacing.spacing16
-        val gap = AppTheme.spacing.spacing10
-        val columns = ((maxWidth - margin * 2 + gap) / (MoreTileMinWidth + gap)).toInt().coerceAtLeast(1)
+        val columns = moreGridColumns(
+            width = maxWidth,
+            margin = AppTheme.spacing.spacing16,
+            gap = AppTheme.spacing.spacing10,
+            minTile = MoreTileMinWidth,
+        )
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing16),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
@@ -465,3 +469,12 @@ fun MoreTwoPane(
         }
     }
 }
+
+/**
+ * How many tiles fit across [width]: as many [minTile]-wide tiles as fit between the
+ * two [margin]s with a [gap] between each, never fewer than one.
+ *
+ * `internal` so a test can check the arithmetic without laying a screen out.
+ */
+internal fun moreGridColumns(width: Dp, margin: Dp, gap: Dp, minTile: Dp): Int =
+    ((width - margin * 2 + gap) / (minTile + gap)).toInt().coerceAtLeast(1)
