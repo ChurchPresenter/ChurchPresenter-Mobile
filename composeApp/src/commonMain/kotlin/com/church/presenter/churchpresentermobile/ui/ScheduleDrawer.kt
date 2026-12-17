@@ -55,10 +55,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_close
@@ -70,6 +68,7 @@ import com.church.presenter.churchpresentermobile.strings.schedule_drawer_title
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.ScheduleItem
 import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 import com.church.presenter.churchpresentermobile.viewmodel.ScheduleViewModel
@@ -135,13 +134,12 @@ fun ScheduleDrawerContent(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.schedule_drawer_title),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleLarge,
                     color = colors.text
                 )
                 Text(
                     text = stringResource(Res.string.schedule_drawer_item_count, visibleItems.size),
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     color = colors.muted,
                     modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
                 )
@@ -164,7 +162,7 @@ fun ScheduleDrawerContent(
             Text(
                 text = stringResource(Res.string.schedule_drawer_error, currentError),
                 color = colors.danger,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(UiTags.DRAWER_ERROR)
@@ -204,7 +202,7 @@ fun ScheduleDrawerContent(
                         Text(
                             text = stringResource(Res.string.schedule_drawer_empty),
                             color = colors.muted,
-                            fontSize = 14.sp,
+                            style = AppTheme.typography.bodyMedium,
                             modifier = Modifier.testTag(UiTags.DRAWER_EMPTY)
                         )
                     }
@@ -296,8 +294,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = item.displayTitle,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.labelMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 color = colors.text
@@ -308,7 +305,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     color = colors.muted
@@ -327,8 +324,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 Text(
                     stringResource(Res.string.label_live),
                     color = colors.accent,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelSmall,
                 )
             }
         }

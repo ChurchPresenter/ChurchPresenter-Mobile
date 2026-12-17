@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -76,6 +74,7 @@ import com.church.presenter.churchpresentermobile.strings.settings_port_label
 import com.church.presenter.churchpresentermobile.strings.settings_port_placeholder
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -133,13 +132,13 @@ fun ConnectSetupScreen(
                     Column {
                         Text(
                             text = stringResource(Res.string.connect_setup_title),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = AppTheme.typography.titleMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = stringResource(Res.string.connect_setup_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = AppTheme.typography.caption,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -192,7 +191,7 @@ fun ConnectSetupScreen(
                 }
                 Text(
                     text = stringResource(Res.string.connect_setup_intro),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
@@ -204,7 +203,7 @@ fun ConnectSetupScreen(
             ConnectStep(number = "1", title = stringResource(Res.string.connect_setup_step1_title)) {
                 Text(
                     text = stringResource(Res.string.connect_setup_step1_body),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -213,7 +212,7 @@ fun ConnectSetupScreen(
             ConnectStep(number = "2", title = stringResource(Res.string.connect_setup_step2_title)) {
                 Text(
                     text = stringResource(Res.string.connect_setup_step2_body),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -222,7 +221,7 @@ fun ConnectSetupScreen(
             ConnectStep(number = "3", title = stringResource(Res.string.connect_setup_step3_title)) {
                 Text(
                     text = stringResource(Res.string.connect_setup_step3_body),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(10.dp))
@@ -250,7 +249,7 @@ fun ConnectSetupScreen(
                     if (!cameraAvailable) {
                         Text(
                             text = stringResource(Res.string.connect_setup_no_camera_note),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = AppTheme.typography.caption,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.testTag(UiTags.CONNECT_NO_CAMERA),
                         )
@@ -335,8 +334,7 @@ fun ConnectSetupScreen(
                                     scannedHost,
                                     scannedPort.toString()
                                 ),
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold,
+                                style = AppTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
@@ -366,7 +364,7 @@ fun ConnectSetupScreen(
 
             Text(
                 text = stringResource(Res.string.connect_setup_skip_note),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
@@ -400,15 +398,12 @@ private fun ConnectStep(
             ) {
                 Text(
                     text = number,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    fontWeight = FontWeight.Bold
-                )
+                    style = AppTheme.typography.labelSmallBold,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer)
             }
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.titleSmallSemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),
                 overflow = TextOverflow.Ellipsis,

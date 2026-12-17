@@ -21,10 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.outputs_empty
 import com.church.presenter.churchpresentermobile.strings.outputs_hint
@@ -81,22 +78,20 @@ internal fun OutputTargetsContent(sinks: List<SinkStatus>, modifier: Modifier = 
             Text(
                 text = stringResource(Res.string.outputs_title),
                 color = colors.text,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleMedium,
             )
 
             if (sinks.isEmpty()) {
                 Text(
                     text = stringResource(Res.string.outputs_empty),
                     color = colors.muted,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(StandaloneTags.OUTPUTS_EMPTY),
                 )
                 Text(
                     text = stringResource(Res.string.outputs_hint),
                     color = colors.muted,
-                    fontSize = 12.sp,
-                    lineHeight = 17.sp,
+                    style = AppTheme.typography.caption,
                 )
             } else {
                 sinks.forEach { status ->
@@ -156,8 +151,7 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
                 }
             ),
             color = colors.muted,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
+            style = AppTheme.typography.caption,
         )
         if (canOpenMirroringSettings) {
             StandardButton(
@@ -189,26 +183,24 @@ private fun DisplayUrlCard(url: String, modifier: Modifier = Modifier) {
         Text(
             text = stringResource(Res.string.outputs_url_label),
             color = colors.muted,
-            fontSize = 11.sp,
+            style = AppTheme.typography.caption,
         )
         Text(
             text = url,
             color = colors.text,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.bodyLarge,
         )
         QrCodeImage(content = url)
         Text(
             text = stringResource(Res.string.outputs_scan_hint),
             color = colors.muted,
-            fontSize = 11.sp,
+            style = AppTheme.typography.caption,
         )
         if (isForegroundOnlyServer) {
             Text(
                 text = stringResource(Res.string.outputs_ios_foreground_warning),
                 color = colors.warning,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
             )
         }
     }
@@ -250,8 +242,7 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
             Text(
                 text = status.displayName,
                 color = colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.bodyMediumMedium,
             )
             Text(
                 text = stringResource(
@@ -263,15 +254,14 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
                     }
                 ),
                 color = tint,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
             )
         }
         status.detail?.takeIf { it.isNotBlank() }?.let { detail ->
             Text(
                 text = detail,
                 color = colors.muted,
-                fontSize = 10.sp,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.caption,
             )
         }
     }

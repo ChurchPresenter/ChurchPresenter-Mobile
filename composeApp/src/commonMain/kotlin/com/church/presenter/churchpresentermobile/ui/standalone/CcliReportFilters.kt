@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,10 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
@@ -78,6 +74,7 @@ import com.church.presenter.churchpresentermobile.strings.report_tab_count
 import com.church.presenter.churchpresentermobile.strings.report_tab_songs
 import com.church.presenter.churchpresentermobile.strings.report_to
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.CcliReportViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ReportData
@@ -115,9 +112,7 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
         Text(
             text = stringResource(Res.string.report_standalone_only).uppercase(),
             color = colors.accent,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.08.em,
+            style = AppTheme.typography.overline,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             QUICK_PRESETS.forEachIndexed { index, preset ->
@@ -233,8 +228,8 @@ private fun DateButton(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label.uppercase(), color = colors.muted, fontSize = 10.sp, letterSpacing = 0.05.em)
-        Text(ReportDates.dateLabel(day), color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(label.uppercase(), color = colors.muted, style = AppTheme.typography.overlineSpacing04)
+        Text(ReportDates.dateLabel(day), color = colors.text, style = AppTheme.typography.labelMedium)
     }
     if (picking) {
         ReportDatePicker(initial = day, onPick = { onPick(it); picking = false }, onDismiss = { picking = false })

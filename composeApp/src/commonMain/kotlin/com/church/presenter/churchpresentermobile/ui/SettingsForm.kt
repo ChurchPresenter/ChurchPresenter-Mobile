@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
 import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import androidx.compose.runtime.setValue
@@ -42,10 +41,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.contact_us_title
@@ -73,6 +69,7 @@ import com.church.presenter.churchpresentermobile.strings.settings_test_error_ti
 import com.church.presenter.churchpresentermobile.strings.settings_tvs_on_wifi
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.tv.SourceKind
 import com.church.presenter.churchpresentermobile.tv.TvSource
@@ -239,8 +236,7 @@ private fun ComputerSection(appSettings: AppSettings) {
         Text(
             stringResource(Res.string.settings_computer_explain),
             color = colors.secondary,
-            fontSize = 14.5.sp,
-            lineHeight = 21.sp,
+            style = AppTheme.typography.bodyMedium,
             modifier = Modifier.testTag(UiTags.SETTINGS_COMPUTER_SECTION),
         )
     }
@@ -281,15 +277,13 @@ private fun DiagnosticsSection(
                         Text(
                             stringResource(Res.string.settings_connection_status_label),
                             color = colors.secondary,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
+                            style = AppTheme.typography.labelLargeMedium,
                         )
                     }
                     Text(
                         stringResource(summary.label),
                         color = tone,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.labelLarge,
                         modifier = Modifier.testTag(UiTags.SETTINGS_CONNECTION),
                     )
                 }
@@ -335,21 +329,19 @@ private fun DeveloperTools() {
                     Text(
                         stringResource(Res.string.settings_test_error_title),
                         color = colors.text,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.labelLarge,
                     )
                     Text(
                         stringResource(Res.string.settings_test_error_body),
                         color = colors.muted,
-                        fontSize = 13.5.sp,
-                        lineHeight = 19.5.sp,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     if (testErrorSent) {
                         Text(
                             stringResource(Res.string.settings_test_error_sent),
                             color = colors.accent,
-                            fontSize = 13.sp,
+                            style = AppTheme.typography.caption,
                             modifier = Modifier.padding(top = 6.dp).testTag(UiTags.SETTINGS_TEST_ERROR_SENT),
                         )
                     }
@@ -389,9 +381,7 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
         Text(
             stringResource(Res.string.app_title),
             color = colors.text,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.03).em,
+            style = AppTheme.typography.displaySmall,
             modifier = Modifier.padding(top = 16.dp),
         )
         Row(modifier = Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -423,11 +413,15 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
             intent = ButtonIntent.Neutral,
             icon = vectorResource(IconsRes.drawable.ic_mail_outline),
         )
-        Text(stringResource(Res.string.settings_about_copyright), color = colors.muted, fontSize = 13.sp)
+        Text(
+            stringResource(Res.string.settings_about_copyright),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+        )
     }
 }
 
 @Composable
 private fun Tagline(text: String, color: Color) {
-    Text(text, color = color, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.16.em)
+    Text(text, color = color, style = AppTheme.typography.overline)
 }

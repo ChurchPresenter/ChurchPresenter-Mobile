@@ -25,8 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.bibles_cd_choose_translation
 import com.church.presenter.churchpresentermobile.strings.bibles_empty_body
 import com.church.presenter.churchpresentermobile.strings.bibles_empty_title
@@ -57,7 +55,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.window.Popup
@@ -112,10 +109,7 @@ internal fun TranslationSelector(
             Text(
                 text = active?.title ?: stringResource(Res.string.bibles_selector_desktop),
                 color = colors.text,
-                fontSize = 14.sp,
-                // The design's 1.1 line height: Compose's default leaves two lines too tall for 44.
-                lineHeight = 15.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyMediumBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -130,10 +124,7 @@ internal fun TranslationSelector(
                     stringResource(Res.string.bibles_selector_desktop_detail)
                 },
                 color = colors.selectorSubtle,
-                fontSize = 11.sp,
-                lineHeight = 11.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = MonoFamily,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 modifier = Modifier.padding(top = 3.dp),
             )
@@ -253,9 +244,7 @@ internal fun TranslationList(
                 Text(
                     stringResource(Res.string.bibles_sheet_title),
                     color = colors.text,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.025).em,
+                    style = AppTheme.typography.titleSmall,
                 )
                 if (onManage != null) {
                     StandardButton(
@@ -345,8 +334,7 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
             Text(
                 bible.title,
                 color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = if (chosen) FontWeight.Bold else FontWeight.SemiBold,
+                style = AppTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -354,9 +342,7 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
                 Text(
                     detail,
                     color = colors.selectorSubtle,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = MonoFamily,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     modifier = Modifier.padding(top = 5.dp),
                 )
@@ -410,16 +396,13 @@ internal fun NoBibleInstalled(
         Text(
             stringResource(Res.string.bibles_empty_title),
             color = colors.text,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.03).em,
+            style = AppTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
         )
         Text(
             stringResource(Res.string.bibles_empty_body),
             color = colors.secondary,
-            fontSize = 15.sp,
-            lineHeight = 23.sp,
+            style = AppTheme.typography.labelLargeRegular,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 10.dp).widthIn360(),
         )

@@ -29,10 +29,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_duration
 import com.church.presenter.churchpresentermobile.strings.calendar_ministry_hint
@@ -48,6 +46,7 @@ import com.church.presenter.churchpresentermobile.calendar.findBook
 import com.church.presenter.churchpresentermobile.model.PresetSummary
 import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.model.Song
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -69,7 +68,7 @@ internal fun PickerCard(
     CalendarCard(modifier = modifier, selected = selected, onClick = onSelect) {
         KindBadge(kind, size = 28.dp)
         Column(modifier = Modifier.weight(1f)) {
-            TitleText(title, size = 14)
+            TitleText(title, style = AppTheme.typography.bodyMediumSemiBold)
             if (subtitle.isNotEmpty()) MutedText(subtitle)
         }
         IconButton(
@@ -174,7 +173,7 @@ internal fun BibleTab(
                 Text(
                     text = stringResource(Res.string.calendar_tap_verse_hint),
                     color = colors.muted,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.weight(1f).padding(start = 6.dp),
                     maxLines = 2,
                 )
@@ -215,8 +214,7 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
                 Text(
                     n.toString(),
                     color = if (inRange) colors.accent else colors.text,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelMedium,
                 )
             }
         }
@@ -259,14 +257,13 @@ internal fun MinistryTab(
             CalendarCard {
                 KindBadge(RowKind.MINISTRY, size = 28.dp)
                 Column(modifier = Modifier.weight(1f)) {
-                    TitleText(what, size = 14)
+                    TitleText(what, style = AppTheme.typography.bodyMediumSemiBold)
                     MutedText(listOf(who, duration).filter { it.isNotBlank() }.joinToString(" · "))
                 }
                 Text(
                     text = stringResource(Res.string.calendar_tap_add).uppercase(),
                     color = LocalAppColors.current.accent,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.overlineSpacing00,
                 )
             }
         }
@@ -301,5 +298,10 @@ internal fun LazyListScope.presetItems(
 
 @Composable
 internal fun HintText(text: String, modifier: Modifier = Modifier) {
-    Text(text, color = LocalAppColors.current.muted, fontSize = 12.sp, modifier = modifier.padding(vertical = 4.dp))
+    Text(
+        text,
+        color = LocalAppColors.current.muted,
+        style = AppTheme.typography.caption,
+        modifier = modifier.padding(vertical = 4.dp),
+    )
 }

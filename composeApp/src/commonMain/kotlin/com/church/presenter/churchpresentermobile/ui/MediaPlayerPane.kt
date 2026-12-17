@@ -26,13 +26,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
@@ -245,8 +242,7 @@ private fun MediaNowPlaying(
     Text(
         title,
         color = colors.text,
-        fontSize = 16.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.bodyLargeSemiBold,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.testTag(UiTags.MEDIA_TITLE),
@@ -255,7 +251,7 @@ private fun MediaNowPlaying(
     Text(
         subtitle,
         color = colors.muted,
-        fontSize = 12.sp,
+        style = AppTheme.typography.caption,
         modifier = Modifier.testTag(UiTags.MEDIA_SUBTITLE),
     )
 }
@@ -291,15 +287,13 @@ internal fun MediaSeekBar(
         Text(
             formatTime(shownPos),
             color = colors.secondary,
-            fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.caption,
             modifier = Modifier.testTag(UiTags.MEDIA_POSITION),
         )
         Text(
             formatTime(durationMs),
             color = colors.muted,
-            fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.caption,
             modifier = Modifier.testTag(UiTags.MEDIA_DURATION),
         )
     }
@@ -425,8 +419,7 @@ internal fun MediaVolume(
             Text(
                 "${(volume * PERCENT_SCALE).roundToInt()}%",
                 color = colors.muted,
-                fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.labelSmall,
                 textAlign = TextAlign.End,
                 modifier = Modifier.width(40.dp),
             )

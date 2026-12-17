@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlin.math.tan
 import kotlin.math.PI
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -205,10 +206,7 @@ private fun PicturePlaceholder(element: CanvasElement.Image, modifier: Modifier)
         Text(
             text = stringResource(Res.string.canvas_pasted_image) + "\n" + name,
             color = colors.muted,
-            fontSize = 12.sp,
-            lineHeight = 15.6.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.labelSmall,
             textAlign = TextAlign.Center,
         )
     }

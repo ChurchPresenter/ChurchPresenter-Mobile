@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.standalone_theme_delete
 import com.church.presenter.churchpresentermobile.model.NamedTheme
@@ -32,6 +31,7 @@ import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -137,7 +137,7 @@ private fun LookThumbnail(
         Text(
             text = look.name,
             color = colors.text,
-            fontSize = 12.sp,
+            style = AppTheme.typography.caption,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

@@ -27,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.VisualTransformation
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileFieldDefaults
 import com.church.presenter.churchpresentermobile.composables.feedback.InlineMessage
@@ -112,7 +111,6 @@ internal fun FieldLayout(
     keyboardOptions: KeyboardOptions,
     visualTransformation: VisualTransformation,
     interactionSource: MutableInteractionSource,
-    valueFont: FontFamily? = null,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     // Pasted or synced text can carry paragraph separators Android's text layout crashes on.
@@ -139,9 +137,7 @@ internal fun FieldLayout(
                 .semantics { if (error != null) error(error) },
             enabled = enabled,
             readOnly = readOnly,
-            textStyle = typography.bodyLarge.copy(color = colors.value).let { style ->
-                valueFont?.let { style.copy(fontFamily = it) } ?: style
-            },
+            textStyle = typography.bodyLarge.copy(color = colors.value),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             singleLine = !multiline,

@@ -42,13 +42,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.qr_scan_button
 import com.church.presenter.churchpresentermobile.strings.settings_allowed
@@ -82,6 +78,7 @@ import com.church.presenter.churchpresentermobile.strings.status_permission_uplo
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.ServerStatus
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
@@ -150,8 +147,7 @@ internal fun ServerSection(
         Text(
             activeUrl,
             color = colors.muted,
-            fontSize = 13.5.sp,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(horizontal = 4.dp).testTag(UiTags.SETTINGS_ACTIVE_URL),
         )
     }
@@ -238,16 +234,12 @@ private fun StatusCard(
                 Text(
                     stringResource(verdict.title),
                     color = colors.text,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.02).em,
+                    style = AppTheme.typography.titleMedium,
                 )
                 Text(
                     address,
                     color = colors.muted,
-                    fontSize = 13.5.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = FontFamily.Monospace,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(top = 5.dp).testTag(UiTags.SETTINGS_ACTIVE_URL),
                 )
                 if (verdict.reasons.isNotEmpty()) {
@@ -260,8 +252,7 @@ private fun StatusCard(
                                 Text(
                                     stringResource(reason),
                                     color = colors.secondary,
-                                    fontSize = 14.sp,
-                                    lineHeight = 20.sp,
+                                    style = AppTheme.typography.bodyMedium,
                                 )
                             }
                         }
@@ -357,15 +348,12 @@ internal fun QrCard(
                         if (prominent) Res.string.settings_qr_title_fastest else Res.string.settings_qr_title,
                     ),
                     color = colors.text,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.02).em,
+                    style = AppTheme.typography.titleSmall,
                 )
                 Text(
                     stringResource(Res.string.settings_qr_body),
                     color = colors.muted,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp,
+                    style = AppTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 3.dp),
                 )
             }
@@ -406,7 +394,7 @@ private fun OrTypeIt() {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         HorizontalDivider(Modifier.weight(1f))
-        Eyebrow(stringResource(Res.string.settings_or_type_it), colors.muted, size = 12.sp)
+        Eyebrow(stringResource(Res.string.settings_or_type_it), colors.muted)
         HorizontalDivider(Modifier.weight(1f))
     }
 }
@@ -445,15 +433,13 @@ private fun PermissionRow(label: String, allowed: Boolean) {
         Text(
             label,
             color = colors.secondary,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelLargeMedium,
             modifier = Modifier.weight(1f),
         )
         Text(
             stringResource(if (allowed) Res.string.settings_allowed else Res.string.settings_not_allowed),
             color = tone,
-            fontSize = 13.5.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.labelMediumBold,
         )
     }
 }
@@ -482,16 +468,14 @@ private fun LibraryRow(label: String, names: List<String>) {
             Text(
                 label,
                 color = colors.secondary,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.labelLargeMedium,
                 modifier = Modifier.weight(1f),
             )
             if (names.isEmpty()) {
                 Text(
                     stringResource(Res.string.settings_none_found),
                     color = colors.danger,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = AppTheme.typography.bodyMediumMedium,
                 )
             }
         }
@@ -504,8 +488,7 @@ private fun LibraryRow(label: String, names: List<String>) {
                     Text(
                         name,
                         color = colors.secondary,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.labelMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
@@ -525,11 +508,14 @@ private fun LibraryRow(label: String, names: List<String>) {
 private fun DraftUrlPreview(draftBaseUrl: String) {
     val colors = LocalAppColors.current
     Column(modifier = Modifier.padding(top = 10.dp, start = 4.dp, end = 4.dp)) {
-        Text(stringResource(Res.string.settings_draft_url_label), fontSize = 12.sp, color = colors.muted)
+        Text(
+            stringResource(Res.string.settings_draft_url_label),
+            style = AppTheme.typography.caption,
+            color = colors.muted,
+        )
         Text(
             text = "$draftBaseUrl/songs",
-            fontSize = 12.sp,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.labelSmall,
             color = colors.text,
             modifier = Modifier
                 .padding(top = 4.dp)

@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_duration
 import com.church.presenter.churchpresentermobile.strings.calendar_move_down
@@ -39,6 +38,7 @@ import com.church.presenter.churchpresentermobile.model.PlanRow
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.model.SectionPalette
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -116,7 +116,11 @@ internal fun RowEditorContent(
         // A heading is a divider, so there is nothing to time -- only a color to give it.
         SwatchRow(color = color, onColor = { color = it })
         Spacer(Modifier.height(8.dp))
-        Text(stringResource(Res.string.calendar_section_hint), color = colors.muted, fontSize = 12.sp)
+        Text(
+            stringResource(Res.string.calendar_section_hint),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+        )
     } else {
         RowTiming(
             durationText = durationText,

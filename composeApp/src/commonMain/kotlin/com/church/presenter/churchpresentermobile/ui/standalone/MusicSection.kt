@@ -27,10 +27,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_remove_named
@@ -46,6 +44,7 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.createAudioOutput
 import com.church.presenter.churchpresentermobile.present.createMusicFiles
 import com.church.presenter.churchpresentermobile.present.musicSupported
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.generateUUID
 import com.church.presenter.churchpresentermobile.viewmodel.MusicState
@@ -74,7 +73,11 @@ internal fun MusicControls(vm: MusicViewModel) {
     val colors = LocalAppColors.current
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(Res.string.music_title), color = colors.muted, fontSize = 12.sp)
+        Text(
+            stringResource(Res.string.music_title),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             AudioPicker(onPicked = vm::addFiles) { launch ->
                 StandardButton(
@@ -123,8 +126,11 @@ internal fun MusicControls(vm: MusicViewModel) {
                     Text(
                         track.title,
                         color = if (track == current) colors.accent else colors.text,
-                        fontWeight = if (track == current) FontWeight.SemiBold else FontWeight.Normal,
-                        fontSize = 14.sp,
+                        style = if (track == current) {
+                            AppTheme.typography.bodyMediumSemiBold
+                        } else {
+                            AppTheme.typography.bodyMedium
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)

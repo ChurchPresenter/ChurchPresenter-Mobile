@@ -32,17 +32,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_section_title
 import com.church.presenter.churchpresentermobile.strings.settings_connection_tap_to_fix
 import com.church.presenter.churchpresentermobile.strings.settings_done
 import com.church.presenter.churchpresentermobile.strings.settings_title
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
@@ -70,7 +67,6 @@ internal fun SettingsSectionList(
             .padding(horizontal = 16.dp, vertical = 20.dp),
     ) {
         MenuTitle(
-            size = 28,
             onDone = onDone,
             modifier = Modifier.padding(start = 8.dp, end = 4.dp, top = 4.dp, bottom = 18.dp),
         )
@@ -119,11 +115,11 @@ private fun RailRow(
     ) {
         IconTile(vectorResource(section.icon), tint, size = 34.dp, radius = 10.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(section.title), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(section.title), color = colors.text, style = AppTheme.typography.labelLarge)
             Text(
                 stringResource(section.subtitle),
                 color = colors.muted,
-                fontSize = 12.5.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 3.dp),
             )
         }
@@ -149,7 +145,7 @@ internal fun SettingsMenu(
             .verticalScroll(scroll)
             .padding(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 30.dp),
     ) {
-        MenuTitle(size = 32, onDone = onDone, modifier = Modifier.padding(start = 2.dp, end = 2.dp, bottom = 18.dp))
+        MenuTitle(onDone = onDone, modifier = Modifier.padding(start = 2.dp, end = 2.dp, bottom = 18.dp))
         MenuTop(sections, appMode, status, address, onSelect, modeSelected = false)
         groupsOf(sections).forEach { (group, rows) ->
             Eyebrow(
@@ -173,7 +169,7 @@ internal fun SettingsMenu(
 }
 
 @Composable
-private fun MenuTitle(size: Int, onDone: () -> Unit, modifier: Modifier = Modifier) {
+private fun MenuTitle(onDone: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -183,9 +179,7 @@ private fun MenuTitle(size: Int, onDone: () -> Unit, modifier: Modifier = Modifi
         Text(
             stringResource(Res.string.settings_title),
             color = colors.text,
-            fontSize = size.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.035).em,
+            style = AppTheme.typography.displayMedium,
         )
         StandardButton(
             text = stringResource(Res.string.settings_done),
@@ -247,9 +241,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
             Text(
                 stringResource(appMode.titleRes()),
                 color = colors.text,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (-0.02).em,
+                style = AppTheme.typography.titleSmall,
                 modifier = Modifier.padding(top = 5.dp),
             )
         }
@@ -275,11 +267,11 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
     ) {
         IconTile(vectorResource(section.icon), tint, size = 32.dp, radius = 9.dp, iconSize = 17.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(section.title), color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(section.title), color = colors.text, style = AppTheme.typography.bodyLargeSemiBold)
             Text(
                 stringResource(section.subtitle),
                 color = colors.muted,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
@@ -317,7 +309,7 @@ internal fun ConnectionLine(
     ) {
         StatusDot(tone)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(summary.label), color = tone, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(summary.label), color = tone, style = AppTheme.typography.labelLarge)
             Text(
                 text = if (summary.tone == ConnectionTone.BAD) {
                     stringResource(Res.string.settings_connection_tap_to_fix, address)
@@ -325,9 +317,7 @@ internal fun ConnectionLine(
                     address
                 },
                 color = colors.muted,
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.labelSmall,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }

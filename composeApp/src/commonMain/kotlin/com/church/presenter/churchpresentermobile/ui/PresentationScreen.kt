@@ -52,9 +52,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -214,7 +212,7 @@ fun PresentationScreen(
                 Text(
                     text = error ?: stringResource(Res.string.presentation_loading_error),
                     color = colors.danger,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.weight(1f).testTag(UiTags.PRESENTATION_ERROR)
                 )
                 StandardButton(
@@ -283,7 +281,7 @@ fun PresentationScreen(
                         Text(
                             text = stringResource(Res.string.presentation_no_items),
                             color = colors.muted,
-                            fontSize = 15.sp,
+                            style = AppTheme.typography.labelLargeRegular,
                             modifier = Modifier.testTag(UiTags.PRESENTATION_EMPTY)
                         )
                     }
@@ -443,14 +441,13 @@ private fun PresentationHeader(
         )
         Text(
             text = presentation.displayName,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelSmall,
             color = colors.text,
         )
         if (presentation.totalSlides > 0) {
             Text(
                 text = "· ${presentation.totalSlides} ${stringResource(Res.string.presentation_slides)}",
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 color = colors.muted,
             )
         }
@@ -526,8 +523,7 @@ private fun SlideRow(
                             ) {
                                 Text(
                                     text = "${slide.slideIndex + 1}",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                    style = AppTheme.typography.titleMedium,
                                     color = colors.dim
                                 )
                             }

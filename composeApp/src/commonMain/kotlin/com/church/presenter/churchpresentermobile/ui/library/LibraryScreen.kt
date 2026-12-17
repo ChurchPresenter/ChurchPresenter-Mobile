@@ -32,10 +32,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
@@ -256,7 +254,7 @@ fun LibraryScreen(
                 Text(
                     text,
                     color = colors.danger,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.MESSAGE),
                 )
             }
@@ -426,8 +424,7 @@ private fun LibraryRow(
             Text(
                 text = title,
                 color = colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.bodyMediumMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -437,7 +434,7 @@ private fun LibraryRow(
                     Text(
                         text = subtitle,
                         color = colors.muted,
-                        fontSize = 11.sp,
+                        style = AppTheme.typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -512,8 +509,8 @@ private fun HintCard(title: String, body: String, modifier: Modifier = Modifier)
             .padding(AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(title, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-        if (body.isNotBlank()) Text(body, color = colors.muted, fontSize = 12.sp, lineHeight = 17.sp)
+        Text(title, color = colors.text, style = AppTheme.typography.bodyMediumSemiBold)
+        if (body.isNotBlank()) Text(body, color = colors.muted, style = AppTheme.typography.caption)
     }
 }
 

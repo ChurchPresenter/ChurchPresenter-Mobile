@@ -27,11 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_kind_midweek
 import com.church.presenter.churchpresentermobile.strings.calendar_kind_special
@@ -47,6 +44,7 @@ import com.church.presenter.churchpresentermobile.calendar.storedDate
 import com.church.presenter.churchpresentermobile.calendar.weekDays
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.model.ServiceKind
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
@@ -87,8 +85,7 @@ internal fun MonthGrid(
             Text(
                 text = monthTitle(month),
                 color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.labelLarge,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Center,
             )
@@ -107,9 +104,7 @@ internal fun MonthGrid(
                 Text(
                     text = dayShortName(day),
                     color = colors.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.06.em,
+                    style = AppTheme.typography.overline,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
                 )
@@ -171,8 +166,11 @@ private fun DayCell(
                 !inMonth -> colors.dim
                 else -> colors.text
             },
-            fontSize = 14.sp,
-            fontWeight = if (selected || isToday) FontWeight.Bold else FontWeight.Medium,
+            style = if (selected || isToday) {
+                AppTheme.typography.bodyMediumBold
+            } else {
+                AppTheme.typography.bodyMediumMedium
+            },
         )
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.height(6.dp)) {
             dots.forEach { hex ->
@@ -196,8 +194,17 @@ internal fun ServiceTypesLegend(services: List<PlannedService>, modifier: Modifi
         ServiceKind.entries.forEach { kind ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ColorDot(kind.colorHex)
-                Text(kindName(kind), color = colors.secondary, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                Text(services.count { it.kind == kind.id }.toString(), color = colors.muted, fontSize = 12.sp)
+                Text(
+                    kindName(kind),
+                    color = colors.secondary,
+                    style = AppTheme.typography.caption,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    services.count { it.kind == kind.id }.toString(),
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
+                )
             }
         }
     }

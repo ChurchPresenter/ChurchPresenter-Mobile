@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
@@ -50,10 +51,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -245,7 +244,7 @@ private fun LoadingContent(onOpenSettings: () -> Unit) {
             size = SpinnerSize.Large,
         )
         Spacer(Modifier.height(16.dp))
-        Text(stringResource(Res.string.status_connecting), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(Res.string.status_connecting), style = AppTheme.typography.bodyLarge)
         if (showEscapeHatch) {
             Spacer(Modifier.height(24.dp))
             StandardButton(
@@ -290,9 +289,7 @@ private fun StatusHeading(
         Spacer(Modifier.height(m.hero.gapAfterIcon))
         Text(
             text = title,
-            fontSize = m.hero.title,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.025).em,
+            style = m.hero.title(AppTheme.typography),
             color = colors.text,
             textAlign = TextAlign.Center,
         )
@@ -300,7 +297,7 @@ private fun StatusHeading(
             Spacer(Modifier.height(6.dp))
             Text(
                 text = subtitle,
-                fontSize = m.hero.subtitle,
+                style = m.hero.subtitle(AppTheme.typography),
                 color = colors.muted,
             )
         }
@@ -349,7 +346,7 @@ private fun AllGoodContent(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(Res.string.status_endpoint_unavailable),
-                    fontSize = m.hero.subtitle,
+                    style = m.hero.subtitle(AppTheme.typography),
                     color = colors.muted,
                     textAlign = TextAlign.Center,
                 )
@@ -428,19 +425,19 @@ private fun ContentSummaryCard(
         if (bibles.isNotEmpty()) {
             Text(
                 stringResource(Res.string.status_info_bibles),
-                fontSize = m.card.title, fontWeight = FontWeight.SemiBold, color = colors.text,
+                style = m.card.title(AppTheme.typography), color = colors.text,
             )
             Spacer(Modifier.height(m.card.titleGap))
-            bibles.forEach { Text(it, fontSize = m.row.text, color = colors.muted, lineHeight = m.row.lineHeight) }
+            bibles.forEach { Text(it, style = m.row.text(AppTheme.typography), color = colors.muted) }
         }
         if (songbooks.isNotEmpty()) {
             if (bibles.isNotEmpty()) Spacer(Modifier.height(m.card.groupGap))
             Text(
                 stringResource(Res.string.status_info_songbooks),
-                fontSize = m.card.title, fontWeight = FontWeight.SemiBold, color = colors.text,
+                style = m.card.title(AppTheme.typography), color = colors.text,
             )
             Spacer(Modifier.height(m.card.titleGap))
-            songbooks.forEach { Text(it, fontSize = m.row.text, color = colors.muted, lineHeight = m.row.lineHeight) }
+            songbooks.forEach { Text(it, style = m.row.text(AppTheme.typography), color = colors.muted) }
         }
     }
 }
@@ -490,15 +487,13 @@ private fun ErrorContent(
         Spacer(Modifier.height(16.dp))
         Text(
             text = title,
-            fontSize = m.hero.title,
-            fontWeight = FontWeight.Bold,
+            style = m.hero.title(AppTheme.typography),
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(8.dp))
         Text(
             text = message,
-            fontSize = m.hero.subtitle,
-            lineHeight = m.row.lineHeight,
+            style = m.hero.subtitle(AppTheme.typography),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = StatusActionsMaxWidth),
@@ -625,10 +620,9 @@ private fun WarningsList(
     val m = LocalStatusMetrics.current
     Text(
         text = stringResource(Res.string.status_issues_detected),
-        fontSize = m.row.text,
+        style = m.row.text(AppTheme.typography),
         textAlign = if (columns > 1) TextAlign.Start else TextAlign.Center,
         color = colors.muted,
-        lineHeight = m.row.lineHeight,
         modifier = Modifier.fillMaxWidth(),
     )
     Spacer(Modifier.height(12.dp))
@@ -708,8 +702,6 @@ private const val AUTO_ADVANCE_MS = 3000L
 /** How long the check may spin before the screen offers a way out. */
 private const val ESCAPE_HATCH_MS = 5000L
 
-/** Line height of a notice's body, as a multiple of its type size — the design's 1.55. */
-private const val NOTICE_LINE_HEIGHT = 1.55f
 
 /** A tinted, bordered notice: an icon, a bold title, and a line or two under it. */
 @Composable
@@ -740,9 +732,9 @@ private fun NoticeCard(
         )
         Spacer(Modifier.width(12.dp))
         Column {
-            Text(title, color = colors.text, fontSize = m.notice.title, fontWeight = FontWeight.SemiBold)
+            Text(title, color = colors.text, style = m.notice.title(AppTheme.typography))
             Spacer(Modifier.height(m.notice.titleGap))
-            Text(body, color = colors.muted, fontSize = m.notice.body, lineHeight = m.notice.body * NOTICE_LINE_HEIGHT)
+            Text(body, color = colors.muted, style = m.notice.body(AppTheme.typography))
         }
     }
 }
@@ -754,8 +746,7 @@ private fun PermissionsSummaryCard(permissions: DevicePermissions, modifier: Mod
     SummaryCard(modifier) {
         Text(
             text = stringResource(Res.string.status_permissions_title),
-            fontSize = m.card.title,
-            fontWeight = FontWeight.SemiBold,
+            style = m.card.title(AppTheme.typography),
             color = colors.text,
         )
         Spacer(Modifier.height(m.card.titleGap))
@@ -790,14 +781,13 @@ private fun PermissionRow(label: String, granted: Boolean) {
         Spacer(Modifier.width(m.row.iconGap))
         Text(
             text = label,
-            fontSize = m.row.text,
+            style = m.row.text(AppTheme.typography),
             color = if (granted) colors.text else colors.danger,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = if (granted) "true" else "false",
-            fontSize = m.row.value,
-            fontWeight = FontWeight.SemiBold,
+            style = m.row.value(AppTheme.typography),
             color = if (granted) colors.accent else colors.danger,
         )
     }

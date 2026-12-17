@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_empty_body
@@ -35,6 +34,7 @@ import com.church.presenter.churchpresentermobile.strings.report_export_failed
 import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.ui.BinaryDocumentExporter
 import com.church.presenter.churchpresentermobile.ui.EmptyState
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.CcliReportViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ReportData
@@ -93,7 +93,7 @@ fun CcliReportScreen(
                     Text(
                         text = stringResource(Res.string.report_export_failed, message),
                         color = colors.danger,
-                        fontSize = 12.sp,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     )
                 }
@@ -189,7 +189,7 @@ private fun EmptyRange(modifier: Modifier = Modifier) {
     Text(
         text = stringResource(Res.string.report_empty_range),
         color = colors.muted,
-        fontSize = 13.sp,
+        style = AppTheme.typography.caption,
         modifier = modifier.testTag(ReportTags.EMPTY_RANGE),
     )
 }

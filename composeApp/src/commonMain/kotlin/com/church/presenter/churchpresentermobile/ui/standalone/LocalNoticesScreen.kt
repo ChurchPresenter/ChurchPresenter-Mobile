@@ -35,10 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
@@ -50,6 +48,7 @@ import com.church.presenter.churchpresentermobile.strings.quick_text_save
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.QUICK_TEXT_ID
@@ -86,7 +85,7 @@ fun LocalNoticesScreen(
             Text(
                 text = stringResource(Res.string.standalone_no_output),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier
                     .padding(start = 16.dp, top = 16.dp)
                     .testTag(StandaloneTags.NO_OUTPUT),
@@ -104,7 +103,7 @@ fun LocalNoticesScreen(
             Text(
                 text = stringResource(Res.string.notices_empty),
                 color = colors.muted,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(16.dp).testTag(StandaloneTags.NOTICES_EMPTY),
             )
             return@Column
@@ -223,8 +222,7 @@ private fun NoticeRow(
                 Text(
                     text = title,
                     color = colors.text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = AppTheme.typography.bodyMediumMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -232,7 +230,7 @@ private fun NoticeRow(
                     Text(
                         text = subtitle,
                         color = colors.muted,
-                        fontSize = 12.sp,
+                        style = AppTheme.typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

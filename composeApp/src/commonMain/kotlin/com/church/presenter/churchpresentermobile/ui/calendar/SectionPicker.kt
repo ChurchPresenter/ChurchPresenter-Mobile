@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -62,7 +63,7 @@ internal fun SectionTab(
             if (query.isBlank() || name.contains(query.trim(), ignoreCase = true)) {
                 CalendarCard(selected = name.equals(query.trim(), ignoreCase = true), onClick = { onPick(name, hex) }) {
                     ColorDot(hex, size = 10.dp)
-                    TitleText(name, size = 14, modifier = Modifier.weight(1f))
+                    TitleText(name, style = AppTheme.typography.bodyMediumSemiBold, modifier = Modifier.weight(1f))
                     Icon(
                         vectorResource(IconsRes.drawable.ic_add),
                         contentDescription = null,

@@ -21,9 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -115,14 +113,12 @@ fun ClearContentSheet(
             Text(
                 text = stringResource(Res.string.library_clear_title),
                 color = colors.text,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleMedium,
             )
             Text(
                 text = stringResource(Res.string.library_clear_explain),
                 color = colors.muted,
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
+                style = AppTheme.typography.caption,
             )
 
             outcome?.let { result ->
@@ -141,7 +137,7 @@ fun ClearContentSheet(
                 Text(
                     text = stringResource(Res.string.library_clear_none),
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.CLEAR_NONE),
                 )
             }
@@ -231,7 +227,7 @@ private fun ClearRow(
             enabled = enabled,
             fullWidth = true,
         )
-        Text(text = detail, color = colors.muted, fontSize = 11.sp)
+        Text(text = detail, color = colors.muted, style = AppTheme.typography.caption)
     }
 }
 

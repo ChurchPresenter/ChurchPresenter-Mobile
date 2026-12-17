@@ -12,9 +12,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_connecting
 import com.church.presenter.churchpresentermobile.strings.tv_ended
@@ -27,6 +25,7 @@ import com.church.presenter.churchpresentermobile.strings.tv_too_new
 import com.church.presenter.churchpresentermobile.tv.LiveState
 import com.church.presenter.churchpresentermobile.tv.SourceKind
 import com.church.presenter.churchpresentermobile.tv.TvSource
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /** The keys a remote's OK button arrives as. */
@@ -69,10 +68,18 @@ internal fun TvInfoOverlay(source: TvSource, state: LiveState, modifier: Modifie
             .testTag(TvTags.INFO),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(source.name, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-        Text(kind, color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp)
-        Text("${source.host}:${source.port}", color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp)
-        Text(stateLabel(state, source.name), color = Color.White.copy(alpha = 0.8f), fontSize = 16.sp)
+        Text(source.name, color = Color.White, style = AppTheme.typography.titleLarge)
+        Text(kind, color = Color.White.copy(alpha = 0.8f), style = AppTheme.typography.bodyLarge)
+        Text(
+            "${source.host}:${source.port}",
+            color = Color.White.copy(alpha = 0.8f),
+            style = AppTheme.typography.bodyLarge,
+        )
+        Text(
+            stateLabel(state, source.name),
+            color = Color.White.copy(alpha = 0.8f),
+            style = AppTheme.typography.bodyLarge,
+        )
     }
 }
 

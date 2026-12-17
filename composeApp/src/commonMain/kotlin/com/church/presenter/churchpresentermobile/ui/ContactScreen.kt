@@ -25,11 +25,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -53,6 +51,7 @@ import com.church.presenter.churchpresentermobile.strings.contact_type_label
 import com.church.presenter.churchpresentermobile.strings.contact_type_testimonial
 import com.church.presenter.churchpresentermobile.network.ContactReporter
 import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ContactType
 import com.church.presenter.churchpresentermobile.viewmodel.ContactViewModel
@@ -109,8 +108,7 @@ fun ContactScreen(
         Text(
             text = stringResource(Res.string.contact_type_label),
             color = colors.muted,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelSmall,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             typeLabels.forEach { (value, label) ->
@@ -160,13 +158,13 @@ fun ContactScreen(
             SendStatus.Sent -> Text(
                 text = stringResource(Res.string.contact_sent),
                 color = colors.accent,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.CONTACT_SENT),
             )
             is SendStatus.Error -> Text(
                 text = s.text,
                 color = colors.danger,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.CONTACT_ERROR),
             )
             else -> Unit

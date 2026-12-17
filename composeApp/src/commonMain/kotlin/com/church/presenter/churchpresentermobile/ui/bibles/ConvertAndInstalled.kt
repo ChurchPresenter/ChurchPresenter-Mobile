@@ -31,8 +31,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.bibles_convert_change
 import com.church.presenter.churchpresentermobile.strings.bibles_convert_choose
@@ -78,7 +76,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -86,6 +83,7 @@ import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.library.InstallDetails
 import com.church.presenter.churchpresentermobile.model.InstalledBible
 import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ConvertPhase
 import com.church.presenter.churchpresentermobile.viewmodel.PickedBible
@@ -167,15 +165,13 @@ private fun ChooseFile(onPick: () -> Unit) {
         Text(
             stringResource(Res.string.bibles_convert_choose),
             color = colors.text,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleSmall,
             modifier = Modifier.padding(top = 18.dp),
         )
         Text(
             stringResource(Res.string.bibles_convert_choose_body),
             color = colors.muted,
-            fontSize = 13.sp,
-            lineHeight = 19.sp,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 8.dp),
         )
@@ -199,7 +195,11 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
             ProgressSpinner(
                 size = SpinnerSize.Inline,
             )
-            Text(stringResource(Res.string.bibles_convert_reading), color = colors.muted, fontSize = 13.sp)
+            Text(
+                stringResource(Res.string.bibles_convert_reading),
+                color = colors.muted,
+                style = AppTheme.typography.caption,
+            )
         }
         is ConvertPhase.Ready, ConvertPhase.Installing -> {
             val detected = (phase as? ConvertPhase.Ready)?.detected
@@ -256,16 +256,14 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
                 Text(
                     file?.fileName.orEmpty(),
                     color = colors.text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = MonoFamily,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     sizeLabel(file?.sizeBytes ?: 0),
                     color = colors.muted,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -302,14 +300,12 @@ private fun ErrorCard(phase: ConvertPhase.Unreadable) {
             Text(
                 stringResource(Res.string.bibles_convert_unreadable),
                 color = colors.danger,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.labelMediumBold,
             )
             Text(
                 failureText(phase.failure),
                 color = colors.secondary,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 6.dp),
             )
         }
@@ -347,22 +343,28 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
                 tint = colors.muted,
                 modifier = Modifier.size(13.dp),
             )
-            Text(stringResource(Res.string.bibles_convert_saved_as), color = colors.muted, fontSize = 12.sp)
+            Text(
+                stringResource(Res.string.bibles_convert_saved_as),
+                color = colors.muted,
+                style = AppTheme.typography.caption,
+            )
             Text(
                 ui.savedFileName,
                 color = colors.text,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = MonoFamily,
+                style = AppTheme.typography.labelSmall,
             )
             Box(Modifier.weight(1f))
-            Text(stringResource(Res.string.bibles_convert_from_abbreviation), color = colors.muted, fontSize = 11.sp)
+            Text(
+                stringResource(Res.string.bibles_convert_from_abbreviation),
+                color = colors.muted,
+                style = AppTheme.typography.caption,
+            )
         }
         if (ui.replaces) {
             Text(
                 stringResource(Res.string.bibles_convert_replaces, ui.savedFileName),
                 color = colors.warning,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(BiblesTags.CONVERT_REPLACES).padding(horizontal = 4.dp),
             )
         }
@@ -377,16 +379,13 @@ private fun Preview(reference: String, text: String) {
             Text(
                 stringResource(Res.string.bibles_convert_preview, reference).uppercase(),
                 color = colors.muted,
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.09.em,
+                style = AppTheme.typography.overline,
                 modifier = Modifier.padding(bottom = 8.dp),
             )
             Text(
                 text,
                 color = colors.secondary,
-                fontSize = 13.sp,
-                lineHeight = 20.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -416,7 +415,7 @@ internal fun InstalledList(
             Text(
                 stringResource(Res.string.bibles_installed_empty),
                 color = colors.muted,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
             )
@@ -486,8 +485,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
             Text(
                 bible.title,
                 color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -496,8 +494,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
                     .filter { it.isNotBlank() }
                     .joinToString(" · "),
                 color = colors.selectorSubtle,
-                fontSize = 11.sp,
-                fontFamily = MonoFamily,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 5.dp),
@@ -506,8 +503,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
         Text(
             stringResource(if (active) Res.string.bibles_in_use else Res.string.bibles_use),
             color = if (active) colors.accent else colors.muted,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.labelSmallBold,
         )
         IconButton(
             icon = vectorResource(IconsRes.drawable.ic_delete_outlined),

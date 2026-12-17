@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.layout.Arrangement
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
@@ -33,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -55,6 +53,7 @@ import com.church.presenter.churchpresentermobile.strings.status_permission_uplo
 import com.church.presenter.churchpresentermobile.strings.status_permissions_title
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_body
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
@@ -115,7 +114,7 @@ private fun PhoneLoading() {
             size = SpinnerSize.Large,
         )
         Text(stringResource(Res.string.status_connecting),
-            style = MaterialTheme.typography.bodyMedium,
+            style = AppTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -132,13 +131,12 @@ private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: St
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(48.dp))
         Text(title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.error,
             textAlign = TextAlign.Center,
             modifier = Modifier.testTag(tag))
         Text(body,
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center)
     }
@@ -174,15 +172,14 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                         stringResource(Res.string.status_connected)
                     else
                         stringResource(Res.string.status_limited_functionality),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleSmall,
                     modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CONNECTED),
                 )
                 // Server version — from API response
                 if (status.appVersion != null) {
                     Text(
                         stringResource(Res.string.settings_status_server_version, status.appVersion),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SERVER_VERSION),
                     )
@@ -190,7 +187,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                 // Mobile app version
                 Text(
                     stringResource(Res.string.settings_status_mobile_version, appVersion),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -216,7 +213,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         Text(
             text = if (status.bibles.isEmpty()) stringResource(Res.string.settings_status_none)
                    else status.bibles.joinToString("\n") { "• $it" },
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_BIBLES),
         )
@@ -226,7 +223,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         Text(
             text = if (status.songbooks.isEmpty()) stringResource(Res.string.settings_status_none)
                    else status.songbooks.joinToString("\n") { "• $it" },
-            style = MaterialTheme.typography.bodySmall,
+            style = AppTheme.typography.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
         )
@@ -246,7 +243,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                     Spacer(Modifier.size(8.dp))
                     Text(
                         warning::class.simpleName ?: warning.toString(),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                     )
                 }
@@ -272,7 +269,7 @@ private fun StatusCard(
 
 @Composable
 private fun StatusLabel(text: String) {
-    Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+    Text(text, style = AppTheme.typography.labelMedium)
 }
 
 @Composable
@@ -284,13 +281,12 @@ private fun StatusPermissionRow(label: String, granted: Boolean) {
             modifier = Modifier.size(14.dp),
         )
         Spacer(Modifier.size(6.dp))
-        Text(label, style = MaterialTheme.typography.bodySmall,
+        Text(label, style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f),
             color = if (granted) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error)
         Text(
             if (granted) "true" else "false",
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelMedium,
             color = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
         )
     }

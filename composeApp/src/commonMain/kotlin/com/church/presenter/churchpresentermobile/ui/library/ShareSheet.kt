@@ -24,8 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -144,14 +142,12 @@ internal fun ShareSheetContent(
             Text(
                 text = stringResource(Res.string.share_title),
                 color = colors.text,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleMedium,
             )
             Text(
                 text = stringResource(Res.string.share_explain),
                 color = colors.muted,
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
+                style = AppTheme.typography.caption,
             )
 
             when (val current = state) {
@@ -257,7 +253,7 @@ private fun PreviewCard(
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         if (preview.isEmpty) {
-            Text(stringResource(Res.string.import_nothing), color = colors.muted, fontSize = 13.sp)
+            Text(stringResource(Res.string.import_nothing), color = colors.muted, style = AppTheme.typography.caption)
             StandardButton(
                 text = stringResource(Res.string.import_cancel),
                 onClick = onCancel,
@@ -272,19 +268,18 @@ private fun PreviewCard(
         Text(
             text = stringResource(Res.string.import_new_count, preview.newCount.toString()),
             color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodyMediumSemiBold,
         )
         if (preview.conflictCount > 0) {
             Text(
                 text = stringResource(Res.string.import_conflict_count, preview.conflictCount.toString()),
                 color = colors.amber,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
             )
             Text(
                 text = stringResource(Res.string.import_conflict_question),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Box(Modifier.weight(1f)) {
@@ -333,8 +328,7 @@ private fun ResultText(
     Text(
         text = text,
         color = tint,
-        fontSize = 13.sp,
-        lineHeight = 18.sp,
+        style = AppTheme.typography.caption,
         modifier = modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.radius16)

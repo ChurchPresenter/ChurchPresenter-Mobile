@@ -29,9 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_device_name_hint
 import com.church.presenter.churchpresentermobile.strings.settings_device_name_label
@@ -51,6 +49,7 @@ import com.church.presenter.churchpresentermobile.strings.settings_theme_system
 import com.church.presenter.churchpresentermobile.strings.settings_theme_title
 import com.church.presenter.churchpresentermobile.strings.settings_this_device
 import com.church.presenter.churchpresentermobile.deviceName
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -110,13 +109,12 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
                     Text(
                         stringResource(Res.string.settings_device_preview_title, previewName),
                         color = colors.text,
-                        fontSize = 15.5.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.labelLarge,
                     )
                     Text(
                         stringResource(Res.string.settings_device_preview_body),
                         color = colors.muted,
-                        fontSize = 13.5.sp,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.padding(top = 3.dp),
                     )
                 }
@@ -148,8 +146,7 @@ internal fun PreviewChip(label: String, filled: Color?) {
         Text(
             label,
             color = if (filled == null) colors.text else colors.onAccent,
-            fontSize = 13.5.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.labelMediumBold,
         )
     }
 }
@@ -193,7 +190,7 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(stringResource(label), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(label), color = colors.text, style = AppTheme.typography.labelLarge)
                         if (selected) RadioButton(selected = true, onClick = null)
                     }
                 }

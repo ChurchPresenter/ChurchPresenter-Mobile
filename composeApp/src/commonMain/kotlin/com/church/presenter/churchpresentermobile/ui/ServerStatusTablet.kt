@@ -42,12 +42,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_status_address_label
 import com.church.presenter.churchpresentermobile.strings.settings_status_bibles
@@ -70,6 +66,7 @@ import com.church.presenter.churchpresentermobile.strings.status_unauthorized_ti
 import com.church.presenter.churchpresentermobile.strings.status_version_line
 import com.church.presenter.churchpresentermobile.model.DevicePermissions
 import com.church.presenter.churchpresentermobile.model.StatusWarning
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
@@ -126,7 +123,7 @@ internal fun ServerStatusTablet(
                         )
                         Text(
                             stringResource(Res.string.status_connecting),
-                            color = LocalAppColors.current.muted, fontSize = 18.sp,
+                            color = LocalAppColors.current.muted, style = AppTheme.typography.bodyLarge,
                         )
                     }
                     is StatusUiState.Error -> Failure(
@@ -219,15 +216,13 @@ private fun Banner(icon: ImageVector, tint: Color, title: String, subtitle: Stri
             Text(
                 text = title,
                 color = colors.text,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (-0.03).em,
+                style = AppTheme.typography.displaySmall,
                 modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CONNECTED),
             )
             Text(
                 text = subtitle,
                 color = colors.muted,
-                fontSize = 16.sp,
+                style = AppTheme.typography.bodyLarge,
                 modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SERVER_VERSION),
             )
         }
@@ -245,7 +240,7 @@ private fun Permissions(permissions: DevicePermissions, modifier: Modifier = Mod
     ) {
         Text(
             stringResource(Res.string.status_permissions_title),
-            color = colors.text, fontSize = m.card.title, fontWeight = FontWeight.Bold,
+            color = colors.text, style = m.card.title(AppTheme.typography),
         )
         PermissionLine(stringResource(Res.string.status_permission_present), permissions.canPresent)
         HorizontalDivider()
@@ -275,14 +270,13 @@ private fun PermissionLine(label: String, granted: Boolean, last: Boolean = fals
         Spacer(Modifier.width(m.row.iconGap))
         Text(
             text = label,
-            fontSize = m.row.text,
+            style = m.row.text(AppTheme.typography),
             color = if (granted) colors.text else colors.danger,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = if (granted) "true" else "false",
-            fontSize = m.row.value,
-            fontWeight = FontWeight.Bold,
+            style = m.row.value(AppTheme.typography),
             color = if (granted) colors.accent else colors.danger,
         )
     }
@@ -296,25 +290,23 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
     SettingsCard(modifier = modifier, radius = MODAL_CARD_RADIUS, padding = ModalCardPadding) {
         Text(
             stringResource(Res.string.settings_status_bibles),
-            color = colors.text, fontSize = m.card.title, fontWeight = FontWeight.Bold,
+            color = colors.text, style = m.card.title(AppTheme.typography),
         )
         Text(
             text = if (bibles.isEmpty()) none else bibles.joinToString("\n") { "• $it" },
             color = if (bibles.isEmpty()) colors.muted else colors.text,
-            fontSize = m.row.text,
-            lineHeight = m.row.lineHeight,
+            style = m.row.text(AppTheme.typography),
             modifier = Modifier.padding(top = 8.dp).testTag(UiTags.STATUS_DIALOG_BIBLES),
         )
         Text(
             stringResource(Res.string.settings_status_songbooks),
-            color = colors.text, fontSize = m.card.title, fontWeight = FontWeight.Bold,
+            color = colors.text, style = m.card.title(AppTheme.typography),
             modifier = Modifier.padding(top = 20.dp),
         )
         Text(
             text = if (songbooks.isEmpty()) none else songbooks.joinToString("\n") { "• $it" },
             color = if (songbooks.isEmpty()) colors.muted else colors.text,
-            fontSize = m.row.text,
-            lineHeight = m.row.lineHeight,
+            style = m.row.text(AppTheme.typography),
             modifier = Modifier.padding(top = 8.dp).testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
         )
     }
@@ -333,15 +325,13 @@ private fun Issues(warnings: List<StatusWarning>) {
             Text(
                 text = stringResource(Res.string.status_issues_detected),
                 color = colors.muted,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.labelMediumBold,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = warnings.size.toString(),
                 color = colors.danger,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyMediumBold,
             )
         }
         warnings.chunked(2).forEach { row ->
@@ -357,7 +347,7 @@ private fun Issues(warnings: List<StatusWarning>) {
     }
 }
 
-/** One warning: its icon and title, its code in small monospace under them, and the explanation. */
+/** One warning: its icon and title, its code in small type under them, and the explanation. */
 @Composable
 private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
@@ -375,19 +365,17 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Text(
                     title,
-                    color = colors.text, fontSize = 17.sp, fontWeight = FontWeight.Bold,
-                    lineHeight = 22.sp, letterSpacing = (-0.02).em,
+                    color = colors.text, style = AppTheme.typography.titleSmall,
                 )
                 Text(
                     warning::class.simpleName ?: warning.toString(),
-                    color = colors.danger, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
-                    fontFamily = FontFamily.Monospace, letterSpacing = 0.04.em,
+                    color = colors.danger, style = AppTheme.typography.caption,
                 )
             }
         }
         Text(
             body,
-            color = colors.muted, fontSize = 14.sp, lineHeight = 21.sp,
+            color = colors.muted, style = AppTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 11.dp),
         )
     }
@@ -405,17 +393,14 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
         Text(
             text = title,
             color = colors.danger,
-            fontSize = 36.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.035).em,
+            style = AppTheme.typography.displayLarge,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 26.dp).testTag(tag),
         )
         Text(
             text = body,
             color = colors.muted,
-            fontSize = 18.sp,
-            lineHeight = 28.sp,
+            style = AppTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp).widthIn(max = 620.dp),
         )
@@ -432,11 +417,9 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
             Text(
                 text = stringResource(Res.string.settings_status_address_label).uppercase(),
                 color = colors.muted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.09.em,
+                style = AppTheme.typography.overline,
             )
-            Text(text = address, color = colors.text, fontSize = 17.sp, fontFamily = FontFamily.Monospace)
+            Text(text = address, color = colors.text, style = AppTheme.typography.bodyLarge)
         }
     }
 }

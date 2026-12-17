@@ -25,10 +25,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_service
 import com.church.presenter.churchpresentermobile.strings.calendar_copy_last
@@ -44,6 +42,7 @@ import com.church.presenter.churchpresentermobile.calendar.shortDate
 import com.church.presenter.churchpresentermobile.calendar.totalSeconds
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.model.ServiceKind
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
@@ -143,15 +142,14 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
         Text(
             text = "${stringResource(Res.string.calendar_nothing_planned)}\n${shortDate(date)}",
             color = colors.text,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(6.dp))
         Text(
             stringResource(Res.string.calendar_empty_hint),
             color = colors.muted,
-            fontSize = 12.sp,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(18.dp))

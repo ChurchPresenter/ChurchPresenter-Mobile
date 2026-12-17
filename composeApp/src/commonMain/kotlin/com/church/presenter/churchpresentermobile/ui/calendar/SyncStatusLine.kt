@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_line_failed
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_line_stopped
@@ -33,6 +32,7 @@ import com.church.presenter.churchpresentermobile.calendar.sync.SyncStatus
 import com.church.presenter.churchpresentermobile.model.LibrarySyncState
 import com.church.presenter.churchpresentermobile.ui.library.SyncAge
 import com.church.presenter.churchpresentermobile.ui.library.syncAgeFor
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -111,7 +111,7 @@ internal fun SyncStatusLine(sync: CalendarSyncView, modifier: Modifier = Modifie
     Text(
         text,
         color = if (failing) colors.danger else colors.muted,
-        fontSize = 11.sp,
+        style = AppTheme.typography.caption,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier

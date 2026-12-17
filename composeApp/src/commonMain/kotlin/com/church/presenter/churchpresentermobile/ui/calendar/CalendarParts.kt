@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,13 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColor
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 internal val CardShape = RoundedCornerShape(14.dp)
@@ -39,12 +38,10 @@ internal fun CalendarOverline(label: String, modifier: Modifier = Modifier, trai
         Text(
             text = label.uppercase(),
             color = colors.muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.06.em,
+            style = AppTheme.typography.overline,
             modifier = Modifier.weight(1f),
         )
-        if (trailing != null) Text(trailing, color = colors.muted, fontSize = 12.sp)
+        if (trailing != null) Text(trailing, color = colors.muted, style = AppTheme.typography.caption)
     }
 }
 
@@ -101,12 +98,11 @@ internal fun ColorDot(hex: String, modifier: Modifier = Modifier, size: Dp = 8.d
 internal fun colorOf(hex: String): Color = parseHexColor(hex, LocalAppColors.current.accent)
 
 @Composable
-internal fun TitleText(text: String, modifier: Modifier = Modifier, size: Int = 15) {
+internal fun TitleText(text: String, modifier: Modifier = Modifier, style: TextStyle = AppTheme.typography.labelLarge) {
     Text(
         text = text,
         color = LocalAppColors.current.text,
-        fontSize = size.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = style,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
@@ -114,11 +110,11 @@ internal fun TitleText(text: String, modifier: Modifier = Modifier, size: Int = 
 }
 
 @Composable
-internal fun MutedText(text: String, modifier: Modifier = Modifier, size: Int = 12, maxLines: Int = 1) {
+internal fun MutedText(text: String, modifier: Modifier = Modifier, maxLines: Int = 1) {
     Text(
         text = text,
         color = LocalAppColors.current.muted,
-        fontSize = size.sp,
+        style = AppTheme.typography.caption,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,

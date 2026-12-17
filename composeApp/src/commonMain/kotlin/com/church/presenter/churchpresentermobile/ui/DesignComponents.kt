@@ -3,13 +3,11 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 /**
@@ -30,16 +28,13 @@ fun OverlineRow(
         Text(
             text = label.uppercase(),
             color = colors.muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.05.em,
+            style = AppTheme.typography.overlineSpacing04,
         )
         if (trailing != null) {
             Text(
                 text = trailing,
                 color = colors.muted,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Normal,
+                style = AppTheme.typography.caption,
             )
         }
     }

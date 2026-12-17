@@ -45,14 +45,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.action_go_live
@@ -65,6 +61,7 @@ import com.church.presenter.churchpresentermobile.strings.web_bookmarks_label
 import com.church.presenter.churchpresentermobile.strings.web_no_bookmarks
 import com.church.presenter.churchpresentermobile.strings.web_url_placeholder
 import org.jetbrains.compose.resources.stringResource
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.Bookmark
 import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
@@ -137,9 +134,7 @@ fun WebScreen(
                 Text(
                     stringResource(Res.string.web_bookmarks_label),
                     color = colors.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.05.em,
+                    style = AppTheme.typography.overlineSpacing04,
                     modifier = Modifier.weight(1f),
                 )
                 StandardButton(
@@ -154,7 +149,7 @@ fun WebScreen(
                 Text(
                     stringResource(Res.string.web_no_bookmarks),
                     color = colors.muted,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.WEB_NO_BOOKMARKS),
                 )
             } else {
@@ -214,9 +209,7 @@ private fun Overline(label: String) {
     Text(
         label.uppercase(),
         color = colors.muted,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.05.em,
+        style = AppTheme.typography.overlineSpacing04,
     )
     Spacer(Modifier.height(8.dp))
 }
@@ -246,8 +239,7 @@ private fun PreviewCard(url: String) {
             Text(
                 domain,
                 color = colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyMediumBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -306,8 +298,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
             Text(
                 bookmark.title,
                 color = colors.text,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.labelMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -315,8 +306,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
             Text(
                 domainOf(bookmark.url).ifBlank { bookmark.url },
                 color = colors.muted,
-                fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -331,8 +321,7 @@ private fun BookmarkRow(bookmark: Bookmark, isLive: Boolean, onClick: () -> Unit
                 Text(
                     stringResource(Res.string.label_live),
                     color = colors.accent,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelSmall,
                 )
             }
         } else {

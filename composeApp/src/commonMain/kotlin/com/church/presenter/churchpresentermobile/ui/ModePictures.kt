@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -200,7 +199,6 @@ internal fun SampleRow(item: SampleItem, large: Boolean, small: TextUnit) {
             color = look.muted,
             fontSize = small,
             fontWeight = FontWeight.SemiBold,
-            fontFamily = FontFamily.Monospace,
             modifier = Modifier.width(40.dp),
         )
         Text(

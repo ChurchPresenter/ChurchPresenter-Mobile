@@ -1,10 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTypography
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * The sizes the startup status screen is drawn at.
@@ -32,8 +32,8 @@ internal class StatusMetrics(
     class Hero(
         val circle: Dp,
         val glyph: Dp,
-        val title: TextUnit,
-        val subtitle: TextUnit,
+        val title: TypeStyle,
+        val subtitle: TypeStyle,
         /** Between the circle and the title. */
         val gapAfterIcon: Dp,
         /** Between the small print and whatever comes next. */
@@ -52,7 +52,7 @@ internal class StatusMetrics(
         val radius: Dp,
         val paddingHorizontal: Dp,
         val paddingVertical: Dp,
-        val title: TextUnit,
+        val title: TypeStyle,
         /** Under a heading, before its rows. */
         val titleGap: Dp,
         /** Between two headed groups in one card. */
@@ -63,11 +63,10 @@ internal class StatusMetrics(
     class Row(
         val icon: Dp,
         val iconGap: Dp,
-        val text: TextUnit,
+        val text: TypeStyle,
         /** The "true"/"false" at a permission row's end. */
-        val value: TextUnit,
+        val value: TypeStyle,
         val gap: Dp,
-        val lineHeight: TextUnit,
     )
 
     /** A tinted, bordered notice — a warning or an informational card. */
@@ -75,15 +74,14 @@ internal class StatusMetrics(
         val radius: Dp,
         val padding: Dp,
         val icon: Dp,
-        val title: TextUnit,
+        val title: TypeStyle,
         val titleGap: Dp,
-        val body: TextUnit,
+        val body: TypeStyle,
     )
 
     class Button(
         val height: Dp,
         val radius: Dp,
-        val text: TextUnit,
         /**
          * Whether the quiet secondary action is outlined. The phone design
          * leaves it as bare text under the primary; the tablet's draws a
@@ -97,45 +95,57 @@ internal class StatusMetrics(
         val Phone = StatusMetrics(
             hero = Hero(
                 circle = 72.dp, glyph = 36.dp,
-                title = 22.sp, subtitle = 13.sp,
+                title = AppTypography::titleLarge, subtitle = AppTypography::caption,
                 gapAfterIcon = 20.dp, gapAfter = 28.dp,
             ),
             card = Card(
                 radius = 16.dp, paddingHorizontal = 18.dp, paddingVertical = 16.dp,
-                title = 13.sp, titleGap = 6.dp, groupGap = 12.dp,
+                title = AppTypography::labelMedium, titleGap = 6.dp, groupGap = 12.dp,
             ),
-            row = Row(icon = 18.dp, iconGap = 8.dp, text = 13.sp, value = 12.sp, gap = 10.dp, lineHeight = 18.sp),
+            row = Row(
+                icon = 18.dp, iconGap = 8.dp,
+                text = AppTypography::caption, value = AppTypography::labelSmall, gap = 10.dp,
+            ),
             notice = Notice(
                 radius = 14.dp, padding = 14.dp, icon = 20.dp,
-                title = 13.sp, titleGap = 2.dp, body = 12.sp,
+                title = AppTypography::labelMedium, titleGap = 2.dp, body = AppTypography::caption,
             ),
             noticeGap = 8.dp,
-            button = Button(height = 48.dp, radius = 13.dp, text = 14.sp, outlineQuiet = false),
+            button = Button(height = 48.dp, radius = 13.dp, outlineQuiet = false),
         )
 
         /** The design's sizes at 1366dp — sections 7 to 9 of the tablet canvas. */
         val Tablet = StatusMetrics(
             hero = Hero(
                 circle = 110.dp, glyph = 54.dp,
-                title = 44.sp, subtitle = 19.sp,
+                title = AppTypography::displayLarge, subtitle = AppTypography::bodyLarge,
                 gapAfterIcon = 28.dp, gapAfter = 38.dp,
             ),
             card = Card(
                 radius = 20.dp, paddingHorizontal = 26.dp, paddingVertical = 24.dp,
-                title = 19.sp, titleGap = 10.dp, groupGap = 22.dp,
+                title = AppTypography::titleMedium, titleGap = 10.dp, groupGap = 22.dp,
             ),
-            row = Row(icon = 22.dp, iconGap = 14.dp, text = 18.sp, value = 17.sp, gap = 16.dp, lineHeight = 32.sp),
+            row = Row(
+                icon = 22.dp, iconGap = 14.dp,
+                text = AppTypography::bodyLarge, value = AppTypography::titleSmallSemiBold, gap = 16.dp,
+            ),
             notice = Notice(
                 radius = 18.dp, padding = 22.dp, icon = 24.dp,
-                title = 18.sp, titleGap = 11.dp, body = 15.sp,
+                title = AppTypography::titleMedium, titleGap = 11.dp, body = AppTypography::labelLargeRegular,
             ),
             noticeGap = 14.dp,
-            button = Button(height = 58.dp, radius = 16.dp, text = 18.sp, outlineQuiet = true),
+            button = Button(height = 58.dp, radius = 16.dp, outlineQuiet = true),
         )
     }
 }
 
 private const val ERROR_GLYPH_OF_CIRCLE = 0.78f
+
+/**
+ * One of the theme's type styles, picked by name — `AppTypography::caption` — and read
+ * where it is drawn with `AppTheme.typography`, since only a composable can read the theme.
+ */
+internal typealias TypeStyle = (AppTypography) -> TextStyle
 
 /** The sizes in force for the status screen being drawn — phone unless the screen says otherwise. */
 internal val LocalStatusMetrics = compositionLocalOf { StatusMetrics.Phone }

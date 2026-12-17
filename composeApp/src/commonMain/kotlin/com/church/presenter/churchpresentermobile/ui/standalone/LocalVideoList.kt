@@ -30,11 +30,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -146,9 +143,7 @@ internal fun ColumnScope.LocalVideoListPane(
         Text(
             stringResource(Res.string.local_media_videos).uppercase(),
             color = colors.muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.08.em,
+            style = AppTheme.typography.overline,
             modifier = Modifier.weight(1f),
         )
         if (videos.isNotEmpty()) {
@@ -159,14 +154,17 @@ internal fun ColumnScope.LocalVideoListPane(
                     formatBytes(videos.sumOf { it.sizeBytes }),
                 ),
                 color = colors.muted,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSmall,
             )
         }
     }
     Spacer(Modifier.height(10.dp))
     if (!supported) {
-        Text(stringResource(Res.string.local_media_unsupported), color = colors.muted, fontSize = 13.sp)
+        Text(
+            stringResource(Res.string.local_media_unsupported),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+        )
         return
     }
     AddVideoButton(importProgress, onPicked, onPickError)
@@ -284,11 +282,14 @@ private fun EmptyVideos() {
         Text(
             stringResource(Res.string.local_media_empty_title),
             color = colors.text,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelLarge,
         )
         Spacer(Modifier.height(4.dp))
-        Text(stringResource(Res.string.local_media_empty_body), color = colors.muted, fontSize = 12.sp)
+        Text(
+            stringResource(Res.string.local_media_empty_body),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+        )
     }
 }
 
@@ -320,8 +321,7 @@ private fun VideoRow(
             Text(
                 video.title,
                 color = colors.text,
-                fontSize = 14.5.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyMediumSemiBold,
                 // Two lines: the tablet's list pane is narrow, and "Countdown - 5 …"
                 // does not tell one countdown from another.
                 maxLines = 2,
@@ -330,7 +330,7 @@ private fun VideoRow(
             Text(
                 videoDetails(video, looping, stringResource(Res.string.local_media_loops)),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -338,8 +338,7 @@ private fun VideoRow(
                 Text(
                     "● " + stringResource(Res.string.local_media_loaded),
                     color = colors.accent,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelSmall,
                 )
             }
         }

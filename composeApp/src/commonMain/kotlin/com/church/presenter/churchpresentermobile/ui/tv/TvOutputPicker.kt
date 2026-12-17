@@ -17,9 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_output_key
 import com.church.presenter.churchpresentermobile.strings.tv_output_needs_key
@@ -31,6 +29,7 @@ import com.church.presenter.churchpresentermobile.network.createActionHttpClient
 import com.church.presenter.churchpresentermobile.tv.DesktopOutput
 import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.tv.findOutputs
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import io.ktor.client.HttpClient
 import org.jetbrains.compose.resources.stringResource
@@ -64,15 +63,19 @@ internal fun OutputPicker(
         modifier = Modifier.fillMaxSize().background(colors.background).padding(64.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(desktop.name, color = colors.text, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        Text(desktop.name, color = colors.text, style = AppTheme.typography.displayMedium)
         val found = outputs
         when {
-            found == null -> Text(stringResource(Res.string.tv_outputs_checking), color = colors.text, fontSize = 18.sp)
+            found == null -> Text(
+                stringResource(Res.string.tv_outputs_checking),
+                color = colors.text,
+                style = AppTheme.typography.bodyLarge,
+            )
             found.isEmpty() -> {
                 Text(
                     stringResource(Res.string.tv_outputs_none),
                     color = colors.text,
-                    fontSize = 18.sp,
+                    style = AppTheme.typography.bodyLarge,
                     modifier = Modifier.testTag(TvTags.NO_OUTPUTS),
                 )
                 TvCard(

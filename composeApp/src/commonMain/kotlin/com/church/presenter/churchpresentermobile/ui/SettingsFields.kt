@@ -14,11 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
 @Composable
@@ -35,20 +33,18 @@ internal fun StatusDot(color: Color, size: Dp = 10.dp) {
 }
 
 @Composable
-internal fun KeyValueRow(label: String, value: String, mono: Boolean = true, modifier: Modifier = Modifier) {
+internal fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
     Row(
         modifier = modifier.fillMaxWidth().padding(vertical = 15.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = look.secondary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = look.secondary, style = AppTheme.typography.labelLargeMedium)
         Text(
             value,
             color = look.muted,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default,
+            style = AppTheme.typography.labelLargeMedium,
         )
     }
 }
@@ -58,8 +54,7 @@ internal fun Footnote(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         color = LocalAppColors.current.muted,
-        fontSize = 13.5.sp,
-        lineHeight = 19.5.sp,
+        style = AppTheme.typography.caption,
         modifier = modifier.padding(horizontal = 4.dp),
     )
 }

@@ -31,8 +31,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_license_field_copyright
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_license_unknown
 import com.church.presenter.churchpresentermobile.strings.bibles_detail_empty_body
@@ -70,7 +68,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.window.Popup
@@ -78,6 +75,7 @@ import androidx.compose.ui.window.PopupProperties
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.CatalogBible
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogRow
@@ -136,15 +134,13 @@ private fun TabletNav(
                 Text(
                     stringResource(Res.string.bibles_title),
                     color = colors.text,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.03).em,
+                    style = AppTheme.typography.displaySmall,
                 )
             }
             Text(
                 installedSummary(choiceVm, getVm),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 9.dp),
             )
         }
@@ -226,11 +222,10 @@ private fun NavItem(
         Text(
             label,
             color = if (active) colors.accent else colors.secondary,
-            fontSize = 15.sp,
-            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+            style = if (active) AppTheme.typography.labelLarge else AppTheme.typography.labelLargeMedium,
             modifier = Modifier.weight(1f),
         )
-        if (count != null) Text(count, color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        if (count != null) Text(count, color = colors.muted, style = AppTheme.typography.labelSmall)
     }
 }
 
@@ -253,15 +248,15 @@ private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick
     ) {
         Box(Modifier.size(9.dp).clip(CircleShape).background(hue.fg))
         Column(Modifier.weight(1f)) {
-            Text(source.label, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(source.label, color = colors.text, style = AppTheme.typography.bodyMediumSemiBold)
             Text(
                 stringResource(Res.string.bibles_source_converts, source.format.label),
                 color = colors.muted,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 5.dp),
             )
         }
-        Text(grouped(count), color = colors.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(grouped(count), color = colors.muted, style = AppTheme.typography.labelSmall)
     }
 }
 
@@ -274,13 +269,12 @@ private fun StorageCard(bytes: Long) {
             Text(
                 stringResource(Res.string.bibles_storage),
                 color = colors.secondary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSmall,
             )
             Text(
                 stringResource(Res.string.bibles_storage_used, sizeLabel(bytes)),
                 color = colors.muted,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
@@ -378,9 +372,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                 Text(
                     bible.displayName,
                     color = colors.text,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.025).em,
+                    style = AppTheme.typography.titleLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -389,7 +381,7 @@ private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
-                    Text(bible.languageLabel, color = colors.muted, fontSize = 12.sp)
+                    Text(bible.languageLabel, color = colors.muted, style = AppTheme.typography.caption)
                     Tag(bible.source.format.label, allCaps = false)
                 }
             }
@@ -431,13 +423,12 @@ private fun DetailEmpty() {
         Text(
             stringResource(Res.string.bibles_detail_empty_title),
             color = colors.text,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelLarge,
         )
         Text(
             stringResource(Res.string.bibles_detail_empty_body),
             color = colors.muted,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 8.dp),
         )

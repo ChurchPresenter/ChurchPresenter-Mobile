@@ -36,10 +36,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_item
 import com.church.presenter.churchpresentermobile.strings.calendar_armed
@@ -227,8 +225,7 @@ private fun RunHeader(
             Text(
                 service.name,
                 color = colors.text,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -248,8 +245,7 @@ private fun ArmedSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
         Text(
             stringResource(Res.string.calendar_armed),
             color = colors.muted,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelSmall,
         )
         Spacer(Modifier.width(8.dp))
         Switch(

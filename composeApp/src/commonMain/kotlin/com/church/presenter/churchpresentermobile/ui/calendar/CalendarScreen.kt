@@ -30,9 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -231,8 +229,7 @@ internal fun MonthHeader(
             Text(
                 stringResource(Res.string.calendar_title),
                 color = colors.text,
-                fontSize = if (compact) 18.sp else 22.sp,
-                fontWeight = FontWeight.Bold,
+                style = if (compact) AppTheme.typography.titleMedium else AppTheme.typography.titleLarge,
             )
             MutedText(stringResource(Res.string.calendar_month_summary, serviceCountText(serviceCount), monthName))
         }
@@ -285,7 +282,7 @@ internal fun DayHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(longDate(date), color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(longDate(date), color = colors.text, style = AppTheme.typography.titleMedium)
             MutedText(serviceCountText(services.size))
         }
         // An empty day offers Add service in its body; a second one up here is noise.

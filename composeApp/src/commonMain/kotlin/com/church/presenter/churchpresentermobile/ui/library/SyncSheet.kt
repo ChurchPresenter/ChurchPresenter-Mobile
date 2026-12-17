@@ -18,8 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -75,15 +73,13 @@ fun SyncSheet(
             Text(
                 text = stringResource(Res.string.sync_title),
                 color = colors.text,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleMedium,
             )
 
             Text(
                 text = stringResource(Res.string.sync_address_section),
                 color = colors.accent,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelMedium,
             )
             DesktopAddressFields(settings = settings)
 

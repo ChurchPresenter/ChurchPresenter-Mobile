@@ -15,11 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -45,8 +43,7 @@ internal fun SectionTitle(
     ) {
         Text(
             text = stringResource(title),
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelMedium,
             color = colors.accent,
             modifier = if (tag != null) Modifier.testTag(tag) else Modifier,
         )
@@ -79,19 +76,18 @@ internal fun SettingsCard(
 
 /** A label on the left and a value on the right, as the About and Diagnostics cards show them. */
 @Composable
-internal fun ValueRow(label: String, value: String, mono: Boolean = false) {
+internal fun ValueRow(label: String, value: String) {
     val colors = LocalAppColors.current
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = colors.text, style = AppTheme.typography.labelMedium)
         Text(
             value,
             color = colors.muted,
-            fontSize = 13.sp,
-            fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default,
+            style = AppTheme.typography.caption,
         )
     }
 }

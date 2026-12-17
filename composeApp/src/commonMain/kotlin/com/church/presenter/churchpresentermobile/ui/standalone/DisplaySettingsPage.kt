@@ -31,7 +31,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -264,13 +263,13 @@ private fun BackdropVideoStrip(
             videos.isEmpty() -> Text(
                 text = stringResource(Res.string.standalone_backdrop_no_videos),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.BACKDROP_NO_VIDEOS),
             )
             !canUse -> Text(
                 text = stringResource(Res.string.standalone_backdrop_videos_need_server),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.BACKDROP_NEEDS_SERVER),
             )
             else -> LazyRow(
@@ -313,20 +312,20 @@ private fun BackdropPhotoStrip(
             photos.isEmpty() -> Text(
                 text = stringResource(Res.string.standalone_backdrop_no_photos),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.BACKDROP_NO_PHOTOS),
             )
             !canUse -> Text(
                 text = stringResource(Res.string.standalone_backdrop_needs_server),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.BACKDROP_NEEDS_SERVER),
             )
             else -> {
                 Text(
                     text = stringResource(Res.string.standalone_backdrop_pick),
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                 )
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

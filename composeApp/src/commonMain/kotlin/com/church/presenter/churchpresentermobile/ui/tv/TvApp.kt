@@ -35,11 +35,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.tv_address_hint
@@ -217,7 +215,7 @@ private fun TvHome(
         modifier = Modifier.fillMaxSize().background(colors.background).padding(64.dp),
         verticalArrangement = Arrangement.spacedBy(32.dp),
     ) {
-        Text(stringResource(Res.string.app_title), color = colors.text, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.app_title), color = colors.text, style = AppTheme.typography.displayLarge)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             TvCard(
                 title = stringResource(Res.string.tv_live_title),
@@ -264,12 +262,19 @@ private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
             Text(
                 stringResource(Res.string.tv_pick_title),
                 color = colors.text,
-                fontSize = 30.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.displayMedium,
             )
             if (sources.isEmpty()) {
-                Text(stringResource(Res.string.tv_pick_searching), color = colors.text, fontSize = 18.sp)
-                Text(stringResource(Res.string.tv_pick_hint), color = colors.muted, fontSize = 16.sp)
+                Text(
+                    stringResource(Res.string.tv_pick_searching),
+                    color = colors.text,
+                    style = AppTheme.typography.bodyLarge,
+                )
+                Text(
+                    stringResource(Res.string.tv_pick_hint),
+                    color = colors.muted,
+                    style = AppTheme.typography.bodyLarge,
+                )
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(sources, key = { it.name }) { source ->
@@ -328,8 +333,7 @@ private fun AddressEntry(
         Text(
             stringResource(Res.string.tv_enter_address),
             color = colors.text,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.titleLarge,
         )
         TextField(
             value = text,
@@ -385,10 +389,9 @@ internal fun TvCard(
         Text(
             title,
             color = if (onClick == null) colors.muted else colors.text,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.titleLarge,
         )
-        if (body != null) Text(body, color = colors.muted, fontSize = 16.sp)
+        if (body != null) Text(body, color = colors.muted, style = AppTheme.typography.bodyLarge)
     }
 }
 
@@ -417,6 +420,6 @@ internal object TvTags {
 @Composable
 internal fun TvMessage(text: String, modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
-        Text(text, color = Color.White.copy(alpha = 0.7f), fontSize = 24.sp)
+        Text(text, color = Color.White.copy(alpha = 0.7f), style = AppTheme.typography.displaySmall)
     }
 }

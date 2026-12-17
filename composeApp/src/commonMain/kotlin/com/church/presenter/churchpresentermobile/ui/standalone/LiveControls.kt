@@ -38,10 +38,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.standalone_blank
 import com.church.presenter.churchpresentermobile.strings.standalone_clear
@@ -126,13 +124,13 @@ internal fun SectionList(
                     Text(
                         text = sectionLabel(slides, i),
                         color = if (active) colors.onAccent.copy(alpha = 0.6f) else colors.muted,
-                        fontSize = 11.sp,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.size(width = 26.dp, height = 16.dp),
                     )
                     Text(
                         text = slide.body.lineSequence().firstOrNull()?.trim().orEmpty(),
                         color = if (active) colors.onAccent else colors.text,
-                        fontSize = 13.sp,
+                        style = AppTheme.typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
@@ -175,13 +173,12 @@ internal fun EmptyDeckHint(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(Res.string.standalone_empty_title),
             color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodyMediumSemiBold,
         )
         Text(
             text = stringResource(Res.string.standalone_empty_body),
             color = colors.muted,
-            fontSize = 12.sp,
+            style = AppTheme.typography.caption,
         )
     }
 }

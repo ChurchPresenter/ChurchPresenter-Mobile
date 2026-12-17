@@ -19,11 +19,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_bible_verses
 import com.church.presenter.churchpresentermobile.strings.report_busiest_period
@@ -41,6 +38,7 @@ import com.church.presenter.churchpresentermobile.model.SongSummary
 import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ReportData
 import com.church.presenter.churchpresentermobile.viewmodel.ReportTab
@@ -71,8 +69,8 @@ internal fun StatTile(value: String, label: String, tint: Color, modifier: Modif
             .padding(horizontal = 14.dp, vertical = 13.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(value, color = tint, fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp)
-        Text(label, color = colors.muted, fontSize = 11.sp)
+        Text(value, color = tint, style = AppTheme.typography.displaySmall)
+        Text(label, color = colors.muted, style = AppTheme.typography.caption)
     }
 }
 
@@ -164,8 +162,7 @@ internal fun SongCards(songs: List<SongSummary>) {
                         Text(
                             text = credit.title,
                             color = colors.text,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.labelLarge,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -173,12 +170,12 @@ internal fun SongCards(songs: List<SongSummary>) {
                         Text(
                             text = byline.joinToString(SEPARATOR),
                             color = colors.muted,
-                            fontSize = 12.sp,
+                            style = AppTheme.typography.caption,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    Text(song.count.toString(), color = colors.accent, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(song.count.toString(), color = colors.accent, style = AppTheme.typography.titleMedium)
                 }
             }
         }
@@ -208,20 +205,19 @@ internal fun VerseRows(verses: List<VerseSummary>) {
                     Text(
                         text = verse.credit.reference,
                         color = colors.text,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.bodyMediumSemiBold,
                     )
                     if (verse.credit.bibleName.isNotBlank()) {
                         Text(
                             text = verse.credit.bibleName,
                             color = colors.muted,
-                            fontSize = 11.sp,
+                            style = AppTheme.typography.caption,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
-                Text(verse.count.toString(), color = colors.verseTint, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(verse.count.toString(), color = colors.verseTint, style = AppTheme.typography.bodyLargeBold)
             }
         }
     }
@@ -233,9 +229,7 @@ private fun RankNumber(rank: Int) {
     Text(
         text = rank.toString(),
         color = colors.muted,
-        fontSize = 12.sp,
-        fontWeight = FontWeight.Bold,
-        fontFamily = FontFamily.Monospace,
+        style = AppTheme.typography.labelSmall,
         modifier = Modifier.width(18.dp),
     )
 }
@@ -258,20 +252,19 @@ internal fun RankedBars(title: String, rows: List<RankedRow>, tint: Color, subti
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         OverlineRow(label = title)
-        if (subtitle != null) Text(subtitle, color = colors.muted, fontSize = 12.sp)
+        if (subtitle != null) Text(subtitle, color = colors.muted, style = AppTheme.typography.caption)
         rows.forEach { row ->
             Column(modifier = Modifier.testTag(row.tag), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = row.name,
                         color = colors.text,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
+                        style = AppTheme.typography.labelMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    Text(row.count.toString(), color = tint, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(row.count.toString(), color = tint, style = AppTheme.typography.labelMediumBold)
                 }
                 Box(
                     modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp))

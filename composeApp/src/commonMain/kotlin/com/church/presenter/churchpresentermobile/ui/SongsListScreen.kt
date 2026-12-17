@@ -32,12 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -178,7 +174,7 @@ fun SongsListScreen(
                         text = if (hasActiveFilter) stringResource(Res.string.songs_table_no_match)
                                else stringResource(Res.string.songs_table_no_songs),
                         color = colors.muted,
-                        fontSize = 15.sp,
+                        style = AppTheme.typography.labelLargeRegular,
                     )
                 }
             }
@@ -209,7 +205,7 @@ private fun ErrorBanner(error: String, onRefresh: () -> Unit) {
         Text(
             text = error,
             color = colors.danger,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f)
         )
         StandardButton(
@@ -268,7 +264,7 @@ private fun SongsOverline(
         Text(
             text = stringResource(Res.string.songs_count, count),
             color = colors.muted,
-            fontSize = 12.sp,
+            style = AppTheme.typography.caption,
             modifier = Modifier.testTag(UiTags.SONGS_COUNT),
         )
     }
@@ -306,9 +302,7 @@ private fun SongCard(
             Text(
                 text = song.number,
                 color = colors.accent,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
+                style = AppTheme.typography.labelSmall,
                 maxLines = 1,
             )
         }
@@ -316,9 +310,7 @@ private fun SongCard(
             Text(
                 text = song.title,
                 color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = (-0.015).em,
+                style = AppTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -326,7 +318,7 @@ private fun SongCard(
                 Text(
                     text = song.bookName,
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

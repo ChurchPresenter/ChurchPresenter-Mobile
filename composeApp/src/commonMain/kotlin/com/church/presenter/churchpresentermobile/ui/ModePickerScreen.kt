@@ -42,10 +42,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.mode_calendar_title
@@ -70,6 +67,7 @@ import com.church.presenter.churchpresentermobile.strings.start_subtitle
 import com.church.presenter.churchpresentermobile.strings.start_title
 import com.church.presenter.churchpresentermobile.strings.start_welcome_to
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -167,26 +165,20 @@ private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinu
                     Text(
                         stringResource(Res.string.app_title),
                         color = look.text,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = (-0.01).em,
+                        style = AppTheme.typography.bodyLargeBold,
                     )
                 }
             }
             Text(
                 text = stringResource(Res.string.start_title),
                 color = look.text,
-                fontSize = 30.sp,
-                lineHeight = 34.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (-0.035).em,
+                style = AppTheme.typography.displayMedium,
                 modifier = Modifier.padding(top = 26.dp, end = 60.dp),
             )
             Text(
                 text = stringResource(Res.string.start_subtitle),
                 color = look.muted,
-                fontSize = 14.5.sp,
-                lineHeight = 21.sp,
+                style = AppTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = 8.dp),
             )
             Column(
@@ -228,15 +220,12 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
                 Text(
                     stringResource(mode.titleRes()),
                     color = look.text,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.02).em,
+                    style = AppTheme.typography.titleSmall,
                 )
                 Text(
                     stringResource(mode.shortRes()),
                     color = look.muted,
-                    fontSize = 13.5.sp,
-                    lineHeight = 19.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
@@ -269,9 +258,7 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
                     Text(
                         stringResource(mode.needsRes()),
                         color = look.muted,
-                        fontSize = 12.5.sp,
-                        lineHeight = 18.sp,
-                        fontWeight = FontWeight.Medium,
+                        style = AppTheme.typography.labelMedium,
                     )
                 }
             }

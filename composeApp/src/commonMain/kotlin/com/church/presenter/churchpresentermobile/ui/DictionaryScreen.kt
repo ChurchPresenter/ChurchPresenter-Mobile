@@ -38,15 +38,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
@@ -210,7 +206,7 @@ fun DictionaryScreen(
                     Text(
                         error!!,
                         color = colors.danger,
-                        fontSize = 14.sp,
+                        style = AppTheme.typography.bodyMedium,
                         modifier = Modifier.testTag(UiTags.DICT_ERROR),
                     )
                 }
@@ -224,7 +220,7 @@ fun DictionaryScreen(
                     Text(
                         stringResource(Res.string.dictionary_no_entries),
                         color = colors.muted,
-                        fontSize = 15.sp,
+                        style = AppTheme.typography.labelLargeRegular,
                         modifier = Modifier.testTag(UiTags.DICT_EMPTY),
                     )
                 }
@@ -310,8 +306,7 @@ private fun ReferenceFilterRow(
             Text(
                 text = ":",
                 color = colors.muted,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyLargeSemiBold,
             )
             val verses = (1..verseCount).toList()
             RefDropdown(
@@ -400,8 +395,7 @@ private fun EntryRow(
                 Text(
                     text = entry.word,
                     color = colors.text,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyLargeSemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -409,7 +403,7 @@ private fun EntryRow(
                     Text(
                         text = entry.transliteration,
                         color = colors.muted,
-                        fontSize = 12.sp,
+                        style = AppTheme.typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -420,7 +414,7 @@ private fun EntryRow(
                 Text(
                     text = entry.definition,
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -434,14 +428,12 @@ private fun EntryRow(
                 Text(
                     entry.occurrences.grouped(),
                     color = colors.text,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelMedium,
                 )
                 Text(
                     stringResource(Res.string.dictionary_uses),
                     color = colors.dim,
-                    fontSize = 9.sp,
-                    letterSpacing = 0.05.em,
+                    style = AppTheme.typography.overlineSpacing04,
                 )
             }
         }
@@ -523,7 +515,7 @@ internal fun EntryDetail(
                     ""
                 },
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_LANGUAGE),
             )
             Spacer(Modifier.weight(1f))
@@ -549,14 +541,13 @@ internal fun EntryDetail(
         Spacer(Modifier.height(16.dp))
         // Centered word / transliteration / pronunciation
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(entry.word, color = colors.text, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+            Text(entry.word, color = colors.text, style = AppTheme.typography.displayLarge)
             if (entry.transliteration.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))
                 Text(
                     entry.transliteration,
                     color = colors.secondary,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = AppTheme.typography.labelLargeMedium,
                     modifier = Modifier.testTag(UiTags.DICT_SHEET_TRANSLITERATION),
                 )
             }
@@ -564,7 +555,7 @@ internal fun EntryDetail(
                 Text(
                     entry.pronunciation,
                     color = colors.muted,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.DICT_SHEET_PRONUNCIATION),
                 )
             }
@@ -581,8 +572,7 @@ internal fun EntryDetail(
             Text(
                 stringResource(Res.string.dictionary_occurrences_count, entry.occurrences.grouped()),
                 color = colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyMediumSemiBold,
             )
         }
 
@@ -595,8 +585,7 @@ internal fun EntryDetail(
             Text(
                 entry.kjvUsage,
                 color = colors.secondary,
-                fontSize = 14.sp,
-                lineHeight = (14 * 1.6).sp,
+                style = AppTheme.typography.bodyMedium,
                 modifier = Modifier.testTag(UiTags.DICT_SHEET_KJV_USAGE),
             )
         }
@@ -622,9 +611,7 @@ internal fun EntryDetail(
                 Text(
                     stringResource(Res.string.dictionary_appears_in).uppercase(),
                     color = colors.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.05.em,
+                    style = AppTheme.typography.overlineSpacing04,
                 )
                 if (total > shown) {
                     Spacer(Modifier.weight(1f))
@@ -634,8 +621,7 @@ internal fun EntryDetail(
                             shown.grouped(), total.grouped()
                         ),
                         color = colors.muted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.labelSmall,
                         modifier = Modifier.testTag(UiTags.DICT_SHEET_APPEARS_COUNT),
                     )
                 }
@@ -650,16 +636,14 @@ internal fun EntryDetail(
                     Text(
                         v.reference,
                         color = colors.accent,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.labelMedium,
                     )
                     if (v.text.isNotBlank()) {
                         Spacer(Modifier.height(2.dp))
                         Text(
                             v.text,
                             color = colors.secondary,
-                            fontSize = 13.sp,
-                            lineHeight = (13 * 1.5).sp,
+                            style = AppTheme.typography.caption,
                         )
                     }
                 }
@@ -680,9 +664,7 @@ private fun MetaCard(label: String, modifier: Modifier = Modifier, value: @Compo
         Text(
             label.uppercase(),
             color = colors.muted,
-            fontSize = 9.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.05.em,
+            style = AppTheme.typography.overlineSpacing04,
         )
         Spacer(Modifier.height(4.dp))
         value()
@@ -696,9 +678,7 @@ private fun SectionLabel(label: String) {
     Text(
         label.uppercase(),
         color = colors.muted,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.05.em,
+        style = AppTheme.typography.overlineSpacing04,
     )
     Spacer(Modifier.height(6.dp))
 }
@@ -735,6 +715,7 @@ internal fun definitionRuns(definition: String, ownNumber: String): List<Definit
 @Composable
 private fun DefinitionText(definition: String, ownNumber: String, onOpenNumber: (String) -> Unit) {
     val colors = LocalAppColors.current
+    val linkStyle = AppTheme.typography.bodyMediumMedium.toSpanStyle().copy(color = colors.accent)
     val annotated = buildAnnotatedString {
         for (run in definitionRuns(definition, ownNumber)) {
             val ref = run.link
@@ -742,7 +723,7 @@ private fun DefinitionText(definition: String, ownNumber: String, onOpenNumber: 
                 append(run.text)
             } else {
                 withLink(LinkAnnotation.Clickable(tag = ref, linkInteractionListener = { onOpenNumber(ref) })) {
-                    withStyle(SpanStyle(color = colors.accent, fontWeight = FontWeight.Medium)) { append(run.text) }
+                    withStyle(linkStyle) { append(run.text) }
                 }
             }
         }
@@ -750,8 +731,7 @@ private fun DefinitionText(definition: String, ownNumber: String, onOpenNumber: 
     Text(
         annotated,
         color = colors.secondary,
-        fontSize = 14.sp,
-        lineHeight = (14 * 1.6).sp,
+        style = AppTheme.typography.bodyMedium,
         modifier = Modifier.testTag(UiTags.DICT_SHEET_DEFINITION),
     )
 }
