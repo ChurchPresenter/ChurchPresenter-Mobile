@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
@@ -9,8 +12,9 @@ import com.church.presenter.churchpresentermobile.composables.button.StandardBut
 import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.HeaderNavigation
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
 import com.church.presenter.churchpresentermobile.icons.ic_refresh
 import org.jetbrains.compose.resources.vectorResource
@@ -32,8 +36,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -443,24 +445,14 @@ fun ServerStatusDialog(
         Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
             Scaffold(
                 topBar = {
-                    TopAppBar(
-                        title = {
-                            Column {
-                                Text(stringResource(Res.string.settings_check_status),
-                                    style = AppTheme.typography.titleMedium)
-                                Text(subtitle,
-                                    style = AppTheme.typography.caption,
-                                    color = AppTheme.colors.text.copy(alpha = 0.75f))
-                            }
-                        },
-                        navigationIcon = {
-                            IconButton(
-                                icon = vectorResource(IconsRes.drawable.ic_close),
-                                contentDescription = stringResource(Res.string.cd_close),
-                                onClick = onDismiss,
-                                modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE),
-                            )
-                        },
+                    ScreenHeader(
+                        title = stringResource(Res.string.settings_check_status),
+                        subtitle = subtitle,
+                        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
+                        navigation = HeaderNavigation.Close,
+                        navigationDescription = stringResource(Res.string.cd_close),
+                        onNavigate = onDismiss,
+                        navigationModifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE),
                         actions = {
                             IconButton(
                                 icon = vectorResource(IconsRes.drawable.ic_refresh),
@@ -469,12 +461,6 @@ fun ServerStatusDialog(
                                 modifier = Modifier.testTag(UiTags.STATUS_DIALOG_RECHECK),
                             )
                         },
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor             = AppTheme.colors.surface,
-                            titleContentColor          = AppTheme.colors.text,
-                            navigationIconContentColor = AppTheme.colors.text,
-                            actionIconContentColor     = AppTheme.colors.text,
-                        )
                     )
                 }
             ) { innerPadding ->

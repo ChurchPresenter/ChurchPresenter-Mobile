@@ -1,30 +1,25 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.HeaderNavigation
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader as SharedScreenHeader
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
-import com.church.presenter.churchpresentermobile.icons.ic_menu
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_schedule
@@ -45,85 +40,60 @@ val LocalHeaderAccessory: ProvidableCompositionLocal<(@Composable () -> Unit)?> 
     compositionLocalOf { null }
 
 /**
- * Shared top header for content screens in the redesign.
+ * The app's header over a content screen: the shared [SharedScreenHeader], with the app's
+ * own buttons and words filled in, on the page's color and below the status bar.
  *
  * Layouts:
- *  - Root (Songs): [onMenu] hamburger + app title (18/700) + [onSettings] gear.
- *  - Root (Bible/Media/Present/Q&A): screen title (20/700) + gear.
+ *  - Root (Songs): [onMenu] hamburger + app title + [onSettings] gear.
+ *  - Root (Bible/Media/Present/Q&A): screen title + gear.
  *  - Detail: [onBack] accent back arrow + title (+ optional [subtitle]).
+ *
+ * Whatever [LocalHeaderAccessory] holds (the live chip) sits before the gear.
  */
 @Composable
 fun ScreenHeader(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    largeTitle: Boolean = true,
     onBack: (() -> Unit)? = null,
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
 ) {
     val colors = LocalAppColors.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(colors.background)
-            .statusBarsPadding()
-            .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing16),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        when {
-            onBack != null -> {
-                IconButton(
-                    icon = vectorResource(IconsRes.drawable.ic_arrow_back),
-                    contentDescription = stringResource(Res.string.cd_back),
-                    onClick = onBack,
-                    modifier = Modifier.testTag(UiTags.HEADER_BACK),
-                    style = IconButtonStyle.Accent,
-                )
-                Spacer(Modifier.width(AppTheme.spacing.spacing04))
-            }
-            onMenu != null -> {
-                IconButton(
-                    icon = vectorResource(IconsRes.drawable.ic_menu),
-                    contentDescription = stringResource(Res.string.cd_schedule),
-                    onClick = onMenu,
-                    modifier = Modifier.testTag(UiTags.HEADER_MENU),
-                )
-                Spacer(Modifier.width(AppTheme.spacing.spacing04))
-            }
-        }
-
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                color = colors.text,
-                style = if (largeTitle) AppTheme.typography.titleLarge else AppTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    color = colors.muted,
-                    style = AppTheme.typography.caption,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-
-        // Every header, not only those with a gear: the live chip is the only way back
-        // to a folded live bar, and the detail screens (a song, a Bible chapter) have
-        // no gear — on a phone in portrait, folding the bar there stranded it.
-        LocalHeaderAccessory.current?.let { accessory ->
-            Spacer(Modifier.width(AppTheme.spacing.spacing12))
-            accessory()
-        }
-        if (onSettings != null) {
-            Spacer(Modifier.width(AppTheme.spacing.spacing12))
-            GearButton(onClick = onSettings, modifier = Modifier.testTag(UiTags.HEADER_SETTINGS))
-        }
+    val accessory = LocalHeaderAccessory.current
+    val navigation = when {
+        onBack != null -> HeaderNavigation.Back
+        onMenu != null -> HeaderNavigation.Menu
+        else -> HeaderNavigation.None
     }
+    SharedScreenHeader(
+        title = title,
+        modifier = modifier.background(colors.background).statusBarsPadding(),
+        subtitle = subtitle,
+        navigation = navigation,
+        navigationDescription = when (navigation) {
+            HeaderNavigation.Back -> stringResource(Res.string.cd_back)
+            HeaderNavigation.Menu -> stringResource(Res.string.cd_schedule)
+            else -> ""
+        },
+        onNavigate = onBack ?: onMenu ?: {},
+        navigationModifier = Modifier.testTag(
+            if (navigation == HeaderNavigation.Back) UiTags.HEADER_BACK else UiTags.HEADER_MENU,
+        ),
+        actions = {
+            // Every header, not only those with a gear: the live chip is the only way back
+            // to a folded live bar, and the detail screens (a song, a Bible chapter) have
+            // no gear — on a phone in portrait, folding the bar there stranded it.
+            Row(
+                modifier = Modifier.padding(end = AppTheme.spacing.spacing12),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                accessory?.invoke()
+                onSettings?.let { GearButton(onClick = it, modifier = Modifier.testTag(UiTags.HEADER_SETTINGS)) }
+            }
+        },
+    )
 }
 
 /** The header's settings gear: a Tile icon button. */

@@ -10,14 +10,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
@@ -147,6 +150,24 @@ class NavigationTest {
         waitForIdle()
         onNodeWithContentDescription("Menu").assertDoesNotExist()
         onNodeWithText("Songs").assertExists()
+    }
+
+    @Test
+    fun aPanelsHeaderClosesItWithTheCloseButton() = runComposeUiTest {
+        var closes = 0
+        themed {
+            ScreenHeader(
+                "Server status",
+                navigation = HeaderNavigation.Close,
+                navigationDescription = "Close",
+                onNavigate = { closes++ },
+                navigationModifier = Modifier.testTag("close"),
+            )
+        }
+        onNodeWithContentDescription("Back").assertDoesNotExist()
+        onNodeWithTag("close").assertContentDescriptionEquals("Close")
+        onNodeWithContentDescription("Close").performClick()
+        assertEquals(1, closes)
     }
 
     private companion object {

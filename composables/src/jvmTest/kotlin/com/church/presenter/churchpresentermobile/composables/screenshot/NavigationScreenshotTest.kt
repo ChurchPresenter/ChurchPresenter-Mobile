@@ -104,6 +104,12 @@ class NavigationScreenshotTest {
                         style = IconButtonStyle.Tile,
                     )
                 }
+                ScreenHeader(
+                    "Server status",
+                    subtitle = "Connected",
+                    navigation = HeaderNavigation.Close,
+                    navigationDescription = "Close",
+                )
             }
         }
     }

@@ -73,7 +73,6 @@ fun AnnouncementEditorScreen(
                 if (announcementId == null) Res.string.editor_notice_new_title
                 else Res.string.editor_notice_edit_title
             ),
-            largeTitle = false,
             onBack = close,
         )
 

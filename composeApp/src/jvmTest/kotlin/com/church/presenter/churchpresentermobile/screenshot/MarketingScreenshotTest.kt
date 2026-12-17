@@ -82,7 +82,7 @@ class MarketingScreenshotTest {
         "02-song-detail",
         tab = AppTab.SONGS,
         header = {
-            ScreenHeader(title = "Amazing Grace", subtitle = "Hymns", largeTitle = false, onBack = {})
+            ScreenHeader(title = "Amazing Grace", subtitle = "Hymns", onBack = {})
         },
     ) {
         SongDetailScreen(
@@ -102,7 +102,7 @@ class MarketingScreenshotTest {
     fun bible() = marketingShot(
         "03-bible",
         tab = AppTab.BIBLE,
-        header = { ScreenHeader(title = "Genesis 1", largeTitle = false, onBack = {}) },
+        header = { ScreenHeader(title = "Genesis 1", onBack = {}) },
     ) {
         BibleDetailScreen(
             book = genesis,

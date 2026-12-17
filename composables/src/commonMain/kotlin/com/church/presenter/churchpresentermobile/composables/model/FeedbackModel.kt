@@ -27,8 +27,11 @@ enum class LiveState {
     Blank,
 }
 
-/** The button at a screen header's start. */
-enum class HeaderNavigation { None, Back, Menu }
+/**
+ * The button at a screen header's start: [Back] to the screen before, [Menu] for the drawer,
+ * [Close] for a full-screen panel that was opened over the screen rather than navigated to.
+ */
+enum class HeaderNavigation { None, Back, Menu, Close }
 
 /** Which navigation the Adaptive scaffold board's window width class gets. */
 enum class NavigationSuiteType {
