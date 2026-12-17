@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,19 +10,15 @@ import com.church.presenter.churchpresentermobile.composables.button.StandardBut
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.composables.selection.Switch
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_stop_outlined
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.slideshow_pause
 import com.church.presenter.churchpresentermobile.strings.slideshow_resume
@@ -31,7 +28,6 @@ import com.church.presenter.churchpresentermobile.strings.slideshow_start
 import com.church.presenter.churchpresentermobile.strings.slideshow_stop
 import com.church.presenter.churchpresentermobile.present.SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.present.SlideshowState
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 /** Starts and runs the photo loop: time per picture, order, and play, pause and stop. */
@@ -48,7 +44,6 @@ internal fun SlideshowControls(
     onSeconds: (Int) -> Unit,
     onShuffle: (Boolean) -> Unit,
 ) {
-    val colors = LocalAppColors.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SegmentedButton(
             options = SLIDESHOW_SECONDS.map {
@@ -60,19 +55,12 @@ internal fun SlideshowControls(
             selectedIndex = SLIDESHOW_SECONDS.indexOf(seconds).coerceAtLeast(0),
             onSelect = { onSeconds(SLIDESHOW_SECONDS[it]) },
         )
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                stringResource(Res.string.slideshow_shuffle),
-                color = colors.text,
-                fontSize = 14.sp,
-                modifier = Modifier.weight(1f),
-            )
-            Switch(
-                checked = shuffle,
-                onCheckedChange = onShuffle,
-                modifier = Modifier.testTag(StandaloneTags.SLIDESHOW_SHUFFLE),
-            )
-        }
+        ToggleRow(
+            label = stringResource(Res.string.slideshow_shuffle),
+            checked = shuffle,
+            onCheckedChange = onShuffle,
+            modifier = Modifier.testTag(StandaloneTags.SLIDESHOW_SHUFFLE),
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -223,24 +222,14 @@ internal fun BibleSyncSection(
                 LazyColumn(modifier = Modifier.heightIn(max = 220.dp)) {
                     items(choices, key = { it.fileName }) { choice ->
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag(LibraryTags.bibleChoice(choice.fileName))
-                                .clickable { viewModel.toggle(choice.fileName) }
-                                .padding(vertical = 2.dp),
+                            modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(
                                 checked = choice.fileName in selection,
                                 onCheckedChange = { viewModel.toggle(choice.fileName) },
-                            )
-                            Text(
-                                text = choice.displayName,
-                                color = colors.text,
-                                fontSize = 13.sp,
-                                modifier = Modifier.weight(1f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f).testTag(LibraryTags.bibleChoice(choice.fileName)),
+                                label = choice.displayName,
                             )
                             if (choice.isInstalled) {
                                 Icon(

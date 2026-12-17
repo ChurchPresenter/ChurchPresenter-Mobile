@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import kotlin.math.roundToInt
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
@@ -35,8 +36,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_add_photo_alternate
 import com.church.presenter.churchpresentermobile.icons.ic_block
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -157,7 +156,7 @@ fun PicturesScreen(
         if (scheduleRefreshTrigger > 0) onScheduleRefresh()
     }
 
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
     val coroutineScope = rememberCoroutineScope()
     val uploadBlockedMsg = stringResource(Res.string.upload_blocked_toast)
 
@@ -341,10 +340,7 @@ fun PicturesScreen(
                         modifier = Modifier.testTag(UiTags.PICTURES_PICK_BLOCKED),
                         onClick = {
                             coroutineScope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message  = uploadBlockedMsg,
-                                    duration = SnackbarDuration.Long,
-                                )
+                                toastState.show(uploadBlockedMsg)
                             }
                         },
                     )
@@ -353,7 +349,7 @@ fun PicturesScreen(
         }
 
         // Non-dismissible upload overlay — shown until the upload completes
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
 
         if (isUploading) {
             val detail = if (uploadPhotoTotal > 1) {

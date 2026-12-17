@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
@@ -31,7 +32,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -83,7 +83,7 @@ fun QAAdminScreen(
     val uiState by viewModel.uiState.collectAsState()
     val actionError by viewModel.actionError.collectAsState()
     val needsAuthorName by viewModel.needsAuthorName.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
     // Re-fetch when the user saves Settings so a newly-entered API key is used
     // immediately (otherwise the tab would stay on the pre-key 401).
@@ -92,8 +92,8 @@ fun QAAdminScreen(
     }
 
     LaunchedEffect(actionError) {
-        if (actionError != null) {
-            snackbarHostState.showSnackbar(actionError!!)
+        actionError?.let {
+            toastState.show(it)
             viewModel.clearActionError()
         }
     }
@@ -145,7 +145,7 @@ fun QAAdminScreen(
             )
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }
 

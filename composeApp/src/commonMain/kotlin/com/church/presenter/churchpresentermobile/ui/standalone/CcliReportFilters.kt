@@ -16,7 +16,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
@@ -44,7 +43,6 @@ import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_drop_down
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_table_chart_outlined
@@ -294,27 +292,14 @@ private fun ContentFilterMenu(
     var expanded by remember { mutableStateOf(false) }
     fun nameOf(option: String) = option.ifBlank { blankLabel }
     Box {
-        Row(
-            modifier = Modifier
-                .testTag(ReportTags.FILTER)
-                .clip(RoundedCornerShape(9.dp))
-                .clickable(enabled = options.isNotEmpty()) { expanded = true }
-                .padding(vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = selected?.let(::nameOf) ?: allLabel,
-                color = colors.accent,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-            )
-            Icon(
-                imageVector = vectorResource(IconsRes.drawable.ic_arrow_drop_down),
-                contentDescription = null,
-                tint = colors.accent,
-                modifier = Modifier.size(18.dp),
-            )
-        }
+        FilterChip(
+            label = selected?.let(::nameOf) ?: allLabel,
+            selected = selected != null,
+            onSelectedChange = { expanded = true },
+            modifier = Modifier.testTag(ReportTags.FILTER),
+            enabled = options.isNotEmpty(),
+            dropdown = true,
+        )
         Menu(expanded = expanded, onDismiss = { expanded = false }) {
             MenuItem(
                 text = allLabel,

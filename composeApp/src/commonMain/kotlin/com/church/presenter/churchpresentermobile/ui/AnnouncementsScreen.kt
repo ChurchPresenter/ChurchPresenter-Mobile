@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,8 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,7 +51,6 @@ import com.church.presenter.churchpresentermobile.composables.model.ButtonHierar
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
-import com.church.presenter.churchpresentermobile.composables.selection.Slider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
@@ -145,12 +144,12 @@ fun AnnouncementsScreen(
     val form by viewModel.form.collectAsState()
     val message by viewModel.message.collectAsState()
     val saved by viewModel.saved.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
     var pickerTarget by remember { mutableStateOf<String?>(null) } // "text" | "background" | null
 
     LaunchedEffect(message) {
-        if (message != null) {
-            snackbarHostState.showSnackbar(message!!, duration = SnackbarDuration.Short)
+        message?.let {
+            toastState.show(it)
             viewModel.clearMessage()
         }
     }
@@ -287,29 +286,15 @@ fun AnnouncementsScreen(
                 modifier = Modifier.fillMaxWidth().testTag(UiTags.ANNOUNCE_ANIMATION),
             )
             Spacer(Modifier.height(14.dp))
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(Res.string.announcements_animation_duration_label),
-                    color = colors.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.05.em,
-                    modifier = Modifier.weight(1f),
-                )
-                // Show the duration in seconds with one decimal (0.5 s steps), e.g. "5.0".
-                val halfSecs = form.animationDuration / 500
-                val secondsLabel = "${halfSecs / 2}.${if (halfSecs % 2 == 0) "0" else "5"}"
-                Text(
-                    stringResource(Res.string.announce_duration_seconds, secondsLabel),
-                    color = colors.text,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-            Slider(
-                modifier = Modifier.testTag(UiTags.ANNOUNCE_DURATION),
+            // The duration in seconds with one decimal (0.5 s steps), e.g. "5.0".
+            val halfSecs = form.animationDuration / 500
+            val secondsLabel = "${halfSecs / 2}.${if (halfSecs % 2 == 0) "0" else "5"}"
+            SliderRow(
+                label = stringResource(Res.string.announcements_animation_duration_label),
                 value = (form.animationDuration / 1000f).coerceIn(0f, MAX_ANIMATION_SECONDS),
                 onValueChange = { v -> viewModel.update { it.copy(animationDuration = (v * 2).roundToInt() * 500) } },
+                valueText = stringResource(Res.string.announce_duration_seconds, secondsLabel),
+                modifier = Modifier.testTag(UiTags.ANNOUNCE_DURATION),
                 valueRange = 0f..MAX_ANIMATION_SECONDS,
                 steps = 59, // 0–30 s in 0.5 s increments
             )
@@ -384,7 +369,7 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(24.dp))
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 
     if (pickerTarget != null) {

@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -28,8 +31,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -42,7 +43,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -180,18 +180,15 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
 
             IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_close),
+                contentDescription = stringResource(Res.string.cd_close),
                 onClick = onClose,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .safeDrawingPadding()
-                    .padding(16.dp)
-            ) {
-                Icon(
-                    imageVector = vectorResource(IconsRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.cd_close),
-                    tint = Color.White
-                )
-            }
+                    .padding(AppTheme.spacing.spacing16),
+                style = IconButtonStyle.Tile,
+            )
         }
 
         DisposableEffect(lifecycleOwner) {

@@ -1,5 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.foundation.layout.safeDrawingPadding
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,8 +16,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -166,17 +167,15 @@ actual fun QrScanButton(
 
                 // Compose close button — positioned above any iOS status bar content
                 IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_close),
+                    contentDescription = stringResource(Res.string.cd_close),
                     onClick = { showScanner = false },
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(top = 52.dp, end = 16.dp)
-                ) {
-                    Icon(
-                        imageVector  = vectorResource(IconsRes.drawable.ic_close),
-                        contentDescription = stringResource(Res.string.cd_close),
-                        tint         = Color.White
-                    )
-                }
+                        .safeDrawingPadding()
+                        .padding(AppTheme.spacing.spacing16),
+                    style = IconButtonStyle.Tile,
+                )
             }
         }
 

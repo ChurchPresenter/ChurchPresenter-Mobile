@@ -114,6 +114,6 @@ class SongsListFilterTest {
     fun theChosenBookIsWhatTheFilterSays() = runComposeUiTest {
         showSongs(selectedBook = "Chorus Book")
 
-        assertTrue(isShowing("CHORUS BOOK"))
+        assertTrue(isShowing("Chorus Book"))
     }
 }

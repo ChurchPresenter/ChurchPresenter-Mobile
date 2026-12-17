@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,8 +15,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -75,7 +74,7 @@ fun MediaScreen(
     val uploading by viewModel.uploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
     val source by viewModel.source.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
     val isLive = playback?.isLive == true
     val isPlaying = playback?.isPlaying == true
@@ -92,8 +91,8 @@ fun MediaScreen(
     }
 
     LaunchedEffect(message) {
-        if (message != null) {
-            snackbarHostState.showSnackbar(message!!, duration = SnackbarDuration.Short)
+        message?.let {
+            toastState.show(it)
             viewModel.clearMessage()
         }
     }
@@ -154,7 +153,7 @@ fun MediaScreen(
             onSettings = onSettings,
             player = playerPane,
             send = sendPane,
-            snackbarHostState = snackbarHostState,
+            toastState = toastState,
             modifier = modifier,
         )
         return
@@ -171,7 +170,7 @@ fun MediaScreen(
             Spacer(Modifier.height(24.dp))
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }
 
@@ -198,7 +197,7 @@ private val ShellControlsClearance = 48.dp
 internal fun MediaTwoPane(
     player: @Composable ColumnScope.() -> Unit,
     send: @Composable ColumnScope.() -> Unit,
-    snackbarHostState: SnackbarHostState,
+    toastState: ToastHostState,
     modifier: Modifier = Modifier,
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
@@ -240,6 +239,6 @@ internal fun MediaTwoPane(
             }
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }

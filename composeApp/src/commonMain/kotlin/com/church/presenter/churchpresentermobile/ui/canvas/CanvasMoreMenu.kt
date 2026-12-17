@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.AlertDialog
@@ -49,12 +51,12 @@ internal fun CanvasMoreMenu(state: CanvasUiState, onIntent: (CanvasIntent) -> Un
     var renaming by remember { mutableStateOf(false) }
     var clearing by remember { mutableStateOf(false) }
     Box {
-        BarIcon(
+        IconButton(
             icon = vectorResource(IconsRes.drawable.ic_more_horiz_outlined),
-            description = stringResource(Res.string.canvas_more_options),
-            tag = CanvasTags.MORE,
-            active = open,
+            contentDescription = stringResource(Res.string.canvas_more_options),
             onClick = { open = true },
+            modifier = Modifier.testTag(CanvasTags.MORE),
+            size = IconButtonSize.ExtraSmall,
         )
         Menu(expanded = open, onDismiss = { open = false }) {
             MenuItem(

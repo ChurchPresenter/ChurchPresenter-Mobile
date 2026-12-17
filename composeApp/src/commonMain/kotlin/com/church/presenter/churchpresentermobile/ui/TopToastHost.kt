@@ -1,14 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHost
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 
 /**
  * Where a screen's toasts appear: along the top of its content, just under the
@@ -23,12 +23,12 @@ import androidx.compose.ui.unit.dp
  * back over the buttons.
  */
 @Composable
-fun BoxScope.ToastHost(hostState: SnackbarHostState) {
-    SnackbarHost(
-        hostState = hostState,
+fun BoxScope.TopToastHost(state: ToastHostState) {
+    ToastHost(
+        state = state,
         modifier = Modifier
             .align(Alignment.TopCenter)
-            .padding(top = 8.dp)
+            .padding(top = AppTheme.spacing.spacing08)
             .testTag(UiTags.TOAST_HOST),
     )
 }

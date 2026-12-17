@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
@@ -23,8 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -144,12 +143,12 @@ fun DictionaryScreen(
     val scheduleAdded by viewModel.scheduleAdded.collectAsState()
     val actionError by viewModel.actionError.collectAsState()
 
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
     LaunchedEffect(settingsSaveToken) { if (settingsSaveToken > 0) viewModel.onSettingsSaved() }
     LaunchedEffect(actionError) {
-        if (actionError != null) {
-            snackbarHostState.showSnackbar(actionError!!, duration = SnackbarDuration.Short)
+        actionError?.let {
+            toastState.show(it)
             viewModel.clearActionError()
         }
     }
@@ -246,7 +245,7 @@ fun DictionaryScreen(
             }
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 
     if (selectedEntry != null) {

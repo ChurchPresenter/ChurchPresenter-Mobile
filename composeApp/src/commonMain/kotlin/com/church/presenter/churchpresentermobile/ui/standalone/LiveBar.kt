@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
@@ -178,19 +179,23 @@ fun LiveBar(
                     )
                 }
             }
-            BarButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_arrow_back),
-                label = stringResource(Res.string.standalone_prev),
-                enabled = index > 0,
+                contentDescription = stringResource(Res.string.standalone_prev),
                 onClick = viewModel::previous,
                 modifier = Modifier.testTag(StandaloneTags.LIVE_BAR_PREV),
+                style = IconButtonStyle.Tile,
+                size = IconButtonSize.ExtraSmall,
+                enabled = index > 0,
             )
-            BarButton(
+            IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_arrow_forward),
-                label = stringResource(Res.string.standalone_next),
-                enabled = index < deck.slides.lastIndex,
+                contentDescription = stringResource(Res.string.standalone_next),
                 onClick = viewModel::next,
                 modifier = Modifier.testTag(StandaloneTags.LIVE_BAR_NEXT),
+                style = IconButtonStyle.Tile,
+                size = IconButtonSize.ExtraSmall,
+                enabled = index < deck.slides.lastIndex,
             )
             BarButton(
                 icon = vectorResource(IconsRes.drawable.ic_hide_source),

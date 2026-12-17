@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -105,9 +104,9 @@ fun SongsTable(
     val showsLocalLibrary  by vm.showsLocalLibrary.collectAsState()
     val canAddToSchedule   by vm.canAddToSchedule.collectAsState()
 
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
-    SongToasts(toastEvent, snackbarHostState) { vm.toastShown() }
+    SongToasts(toastEvent, toastState) { vm.toastShown() }
 
     LaunchedEffect(scheduleRefreshTrigger) { if (scheduleRefreshTrigger > 0) onScheduleRefresh() }
 
@@ -192,7 +191,7 @@ fun SongsTable(
             else -> listPane()
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }
 
@@ -200,13 +199,13 @@ fun SongsTable(
 @Composable
 private fun SongToasts(
     toastEvent: ToastEvent?,
-    hostState: SnackbarHostState,
+    hostState: ToastHostState,
     onShown: () -> Unit,
 ) {
     val message = toastEvent?.songToastMessage()
     LaunchedEffect(toastEvent) {
         if (message != null) {
-            hostState.showSnackbar(message = message, duration = SnackbarDuration.Short)
+            hostState.show(message)
             onShown()
         }
     }

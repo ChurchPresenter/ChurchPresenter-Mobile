@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,8 +34,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -94,11 +93,11 @@ fun WebScreen(
     val bookmarks by viewModel.bookmarks.collectAsState()
     val liveUrl by viewModel.liveUrl.collectAsState()
     val message by viewModel.message.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val toastState = remember { ToastHostState() }
 
     LaunchedEffect(message) {
-        if (message != null) {
-            snackbarHostState.showSnackbar(message!!, duration = SnackbarDuration.Short)
+        message?.let {
+            toastState.show(it)
             viewModel.clearMessage()
         }
     }
@@ -172,7 +171,7 @@ fun WebScreen(
             Spacer(Modifier.height(24.dp))
         }
 
-        ToastHost(snackbarHostState)
+        TopToastHost(toastState)
     }
 }
 

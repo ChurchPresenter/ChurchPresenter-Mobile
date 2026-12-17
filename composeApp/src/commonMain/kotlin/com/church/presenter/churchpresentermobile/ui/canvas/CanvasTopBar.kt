@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -151,22 +152,7 @@ internal fun CanvasTopBar(
                     )
                 }
             }
-            Row(modifier = Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                BarIcon(
-                    icon = vectorResource(IconsRes.drawable.ic_undo_outlined),
-                    description = stringResource(Res.string.canvas_undo),
-                    tag = CanvasTags.UNDO,
-                    enabled = state.canUndo,
-                    onClick = { onIntent(CanvasIntent.Undo) },
-                )
-                BarIcon(
-                    icon = vectorResource(IconsRes.drawable.ic_redo_outlined),
-                    description = stringResource(Res.string.canvas_redo),
-                    tag = CanvasTags.REDO,
-                    enabled = state.canRedo,
-                    onClick = { onIntent(CanvasIntent.Redo) },
-                )
-            }
+            UndoRedo(state, onIntent)
             Spacer(Modifier.weight(1f))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ZoomControl(state.zoom, onIntent)
@@ -196,6 +182,30 @@ internal fun CanvasTopBar(
 }
 
 /** "‹ More": the way back to the launcher, in the accent, named for where it goes. */
+
+/** Undo and redo, side by side; each is greyed out when there is nothing to step to. */
+@Composable
+private fun UndoRedo(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) {
+    Row(modifier = Modifier.padding(start = AppTheme.spacing.spacing08)) {
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_undo_outlined),
+            contentDescription = stringResource(Res.string.canvas_undo),
+            onClick = { onIntent(CanvasIntent.Undo) },
+            modifier = Modifier.testTag(CanvasTags.UNDO),
+            size = IconButtonSize.ExtraSmall,
+            enabled = state.canUndo,
+        )
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_redo_outlined),
+            contentDescription = stringResource(Res.string.canvas_redo),
+            onClick = { onIntent(CanvasIntent.Redo) },
+            modifier = Modifier.testTag(CanvasTags.REDO),
+            size = IconButtonSize.ExtraSmall,
+            enabled = state.canRedo,
+        )
+    }
+}
+
 @Composable
 private fun BackLink(onBack: () -> Unit) {
     val colors = canvasColors
