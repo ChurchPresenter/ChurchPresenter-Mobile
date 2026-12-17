@@ -1,11 +1,18 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlin.test.Test
@@ -89,11 +96,50 @@ class ScreenHeaderTest {
     }
 
     @Test
+    fun theMenuButtonOpensTheSchedule() = runComposeUiTest {
+        var menus = 0
+        setContent(themed { ScreenHeader(title = "Songs", onMenu = { menus++ }) })
+
+        onNodeWithTag(UiTags.HEADER_BACK).assertDoesNotExist()
+        onNodeWithTag(UiTags.HEADER_MENU).performClick()
+        assertEquals(1, menus)
+    }
+
+    @Test
+    fun aScreenThatCanGoBackShowsBackRatherThanTheMenu() = runComposeUiTest {
+        var backs = 0
+        var menus = 0
+        setContent(themed { ScreenHeader(title = "Detail", onBack = { backs++ }, onMenu = { menus++ }) })
+
+        onNodeWithTag(UiTags.HEADER_MENU).assertDoesNotExist()
+        onNodeWithTag(UiTags.HEADER_BACK).performClick()
+        assertEquals(1 to 0, backs to menus)
+    }
+
+    @Test
+    fun theShellsAccessorySitsInEveryHeaderEvenWithoutAGear() = runComposeUiTest {
+        setContent(
+            themed {
+                CompositionLocalProvider(
+                    LocalHeaderAccessory provides { Box(Modifier.size(1.dp).testTag(ACCESSORY)) },
+                ) { ScreenHeader(title = "Amazing Grace", onBack = {}) }
+            },
+        )
+
+        onNodeWithTag(ACCESSORY).assertExists()
+        onNodeWithTag(UiTags.HEADER_SETTINGS).assertDoesNotExist()
+    }
+
+    @Test
     fun theHeaderRendersInEitherTheme() = runComposeUiTest {
         // It reads its colors from the palette, so it is checked in both.
         for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
             setContent { AppTheme(themeMode = mode) { ScreenHeader("Songs") } }
             onNodeWithText("Songs").assertExists()
         }
+    }
+
+    private companion object {
+        const val ACCESSORY = "test:accessory"
     }
 }
