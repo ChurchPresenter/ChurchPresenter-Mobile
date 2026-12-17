@@ -18,6 +18,8 @@ plugins {
 // The configured floor of every module, read off the verification tasks themselves so the number
 // reported is the number enforced. CSV: FLOOR,<module>,<counter>,<minimum>
 tasks.register("coverageFloors") {
+    // Reads every module's tasks and dependencies, so it cannot be stored in the configuration cache.
+    notCompatibleWithConfigurationCache("reads other projects' model")
     group = "verification"
     description = "Prints each module's configured JaCoCo floors."
     doLast {
@@ -55,6 +57,8 @@ fun isLayerChecked(configuration: String): Boolean =
         Regex("(?i)(api|implementation|compileOnly|compileOnlyApi|runtimeOnly)$").containsMatchIn(configuration)
 
 tasks.register("checkModuleLayers") {
+    // Reads every module's tasks and dependencies, so it cannot be stored in the configuration cache.
+    notCompatibleWithConfigurationCache("reads other projects' model")
     group = "verification"
     description = "Fails on a dependency between modules that their layers do not allow."
     val layersFile = layout.projectDirectory.file("config/architecture/layers.properties").asFile

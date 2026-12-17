@@ -496,6 +496,8 @@
     <string name="cd_decrease">Decrease %1$s</string>
     <string name="cd_increase">Increase %1$s</string>
     <string name="announcements_preview_placeholder">Your announcement</string>
+    <!-- A type sample on a text-style row: the first letter of the alphabet, upper and lower case. -->
+    <string name="announcements_type_sample">Aa</string>
 
     <!-- Web Screen -->
     <string name="web_bookmarks_label">BOOKMARKS</string>

@@ -1,0 +1,45 @@
+# Weekly version-update pull requests, as in the desktop app. Security updates are separate: they
+# follow the dependency graph `tests.yml`'s `dependencies` job submits, and open as soon as an
+# advisory lands. Each one opens as a draft (dependabot-draft.yml) and runs CI once marked ready.
+#
+# Gradle versions all live in gradle/libs.versions.toml, so one directory covers every module.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    # Low, so a backlog held behind the limit never arrives as a wall of PRs at once.
+    open-pull-requests-limit: 5
+    groups:
+      # Kotlin and Compose move together; a lone bump of one breaks the build.
+      kotlin-compose:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.compose*"
+          - "androidx.compose*"
+      # Every other minor and patch update, as one PR a week. Majors are not grouped: each opens its
+      # own PR.
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
+    ignore:
+      # Material3 has had no stable release since 1.9.0; the alpha in use is the one paired with the
+      # Compose Multiplatform release in use, and a newer alpha drags all of Compose onto alphas with
+      # it. It moves by hand, together with Compose Multiplatform.
+      - dependency-name: "org.jetbrains.compose.material3*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # Kotlin stays below 2.5 until JaCoCo filters the suspend lambdas Kotlin 2.5 compiles: 0.8.16
+      # reports phantom missed branches in every one, and modules fall under their floors with no
+      # test lost (the desktop app holds back for the same reason).
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.5.0"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"

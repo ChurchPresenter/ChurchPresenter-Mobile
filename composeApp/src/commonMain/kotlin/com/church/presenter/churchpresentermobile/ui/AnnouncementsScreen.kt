@@ -79,6 +79,7 @@ import com.church.presenter.churchpresentermobile.strings.announcements_no_saved
 import com.church.presenter.churchpresentermobile.strings.announcements_preview_placeholder
 import com.church.presenter.churchpresentermobile.strings.announcements_saved_label
 import com.church.presenter.churchpresentermobile.strings.announcements_text_placeholder
+import com.church.presenter.churchpresentermobile.strings.announcements_type_sample
 import com.church.presenter.churchpresentermobile.strings.cd_custom_color
 import com.church.presenter.churchpresentermobile.strings.cd_decrease
 import com.church.presenter.churchpresentermobile.strings.cd_delete
@@ -477,7 +478,11 @@ private fun SavedRow(
             modifier = Modifier.size(34.dp).clip(AppTheme.shapes.radius08).background(colors.accentTint),
             contentAlignment = Alignment.Center,
         ) {
-            Text("Aa", color = colors.accent, style = AppTheme.typography.labelSmallBold)
+            Text(
+                stringResource(Res.string.announcements_type_sample),
+                color = colors.accent,
+                style = AppTheme.typography.labelSmallBold,
+            )
         }
         Text(
             label,

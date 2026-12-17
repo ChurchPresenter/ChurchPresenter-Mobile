@@ -354,7 +354,55 @@ composeApp/src/
 - Ktor uses `HttpClientJs` engine
 - May have CORS restrictions — ensure backend allows cross-origin requests
 
+## Build conventions, layers and CI — the same as the desktop app
+
+### Build conventions live in `build-logic/`
+What every module's build file used to repeat is a convention plugin (`cp.*`),
+applied in the module's own `plugins { }` block, named as the desktop's are:
+
+| Plugin | Gives a module |
+|---|---|
+| `cp.detekt` | detekt on the shared `config/detekt/detekt.yml` and baseline, with ktlint formatting and `:detekt-rules` |
+| `cp.coverage-floors` | the JaCoCo floor: **85% on all six counters**; a module names only a counter it cannot meet yet in `extra["coverageFloors"]` (see `composeApp`) |
+| `cp.kmp-coverage` | for a KMP module: `jacocoTestCoverageVerification` over the module's own `jacocoTestReport` |
+| `cp.test` | for a JVM module: JUnit Platform, a 10-minute timeout, the JaCoCo report and floor |
+
+- ✅ A new module applies `cp.detekt` and either `cp.kmp-coverage` or `cp.test`.
+  Do not re-declare a detekt block or a verification task in a module.
+- 📊 `./gradlew coverageFloors` prints every module's floor as CSV; the
+  pull-request coverage table reads it, so the number shown is the one enforced.
+
+### Layers
+Every module has a layer in `config/architecture/layers.properties` —
+foundation, engine, feature, output, integration, app — and
+`./gradlew checkModuleLayers` (a CI step) fails on a dependency the layers do not
+allow: a foundation module depends only on foundation, a feature never on
+another feature. `config/architecture/allowed-edges.txt` is empty and stays
+empty; ask before adding a line. A new module gets its layer on purpose — one
+missing from the file fails the check.
+
+### CI: one required check, `test`
+`.github/workflows/tests.yml` runs `offline-assets`, `detekt` (with
+`checkModuleLayers`), `js-tests`, `coverage` (every module's suite and floor)
+and `screenshots` side by side; then `test` posts the failing tests, the test
+counts per suite and the coverage table on the pull request, lists every job's
+result, and passes only if every job passed. `test` is the check main requires,
+so a job added to the workflow is gated without touching branch protection —
+add it to `test`'s `needs`. The two scripts it runs are in `.github/ci/`.
+`dependencies` (dependency review), `translations.yml` (advisory) and the
+Dependabot setup are the desktop's, ported.
+
 ## Static analysis (detekt)
+
+Every module runs the desktop app's ruleset: `./gradlew detekt`. Besides
+detekt's own rules that is:
+- **ktlint formatting** (`formatting:` in `detekt.yml`): whitespace, blank
+  lines, unused imports. All auto-correctable: `./gradlew detekt --auto-correct`.
+- **`:detekt-rules`**, the build's own rules, copied from the desktop:
+  `HardcodedUserText` (a literal handed to `Text` or a `contentDescription`),
+  `BlockingCallOnEventThread` (disk, network, decode or sleep inside a
+  composable) and `ThemeTokensOnly` (a color, shape, radius, text size or font
+  literal). See `detekt-rules/AGENT.md`.
 
 ### NEVER add a detekt baseline entry — fix the finding
 
@@ -384,12 +432,13 @@ record of debt, not a place to put new debt.
 
 ### Coverage: NEVER lower the bar to meet the code — **ASK FIRST**
 
-Coverage is measured with **JaCoCo** (`./gradlew :composeApp:jacocoTestReport`),
-over the Android unit-test run. Report: `composeApp/build/reports/jacoco/jacocoTestReport/html/index.html`.
+Coverage is measured with **JaCoCo** in every module (`./gradlew jacocoTestCoverageVerification`).
+The app's report: `composeApp/build/reports/jacoco/jacocoTestReport/html/index.html`.
 
-- 🚫 **NEVER** change the coverage floor (the `LINE` `minimum` in
-  `jacocoTestCoverageVerification`, `composeApp/build.gradle.kts`)
-  without explicit permission. Not to make a build green, not "temporarily".
+- 🚫 **NEVER** lower a coverage floor — the 85% default in
+  `build-logic/src/main/kotlin/cp.coverage-floors.gradle.kts`, or a module's
+  `extra["coverageFloors"]` — without explicit permission. Not to make a build
+  green, not "temporarily". Raising one is always fine.
 - 🚫 **NEVER** add an `exclude(...)` to `jacocoTestReport`'s `classDirectories`
   without explicit permission — no packages, no class patterns.
 - ✅ **ALWAYS** raise the number by adding tests. If coverage is below the floor,

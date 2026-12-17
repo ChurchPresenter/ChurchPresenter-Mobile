@@ -63,7 +63,9 @@ internal fun PicturePickers(
     val launchers = remember { PickerLaunchers() }
     val scope = rememberCoroutineScope()
     PhotoPickerLauncher(
-        onPhotoPicked = { photos -> scope.launch { onPicked(photos.firstOrNull()?.readBytes()) } },
+        onPhotoPicked = { photos ->
+            scope.launch { onPicked(withContext(Dispatchers.Default) { photos.firstOrNull()?.readBytes() }) }
+        },
     ) { launch ->
         launchers.photos = launch
     }
