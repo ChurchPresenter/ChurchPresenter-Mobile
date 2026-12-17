@@ -61,6 +61,7 @@ enum class SettingsSection(
         Res.string.settings_section_mode_subtitle,
         IconsRes.drawable.ic_swap_horiz_outlined,
     ),
+
     /** Standalone only: the screens projected onto, and how the words on them look. */
     DISPLAY(
         Res.string.settings_display_section,
@@ -77,6 +78,7 @@ enum class SettingsSection(
         Res.string.settings_section_computer_subtitle,
         IconsRes.drawable.ic_computer_outlined,
     ),
+
     /** Remote only: sends the computer's output to a TV. Standalone has this on Display. */
     TVS(
         Res.string.settings_tvs_section,
@@ -98,6 +100,7 @@ enum class SettingsSection(
         Res.string.settings_section_diagnostics_subtitle,
         IconsRes.drawable.ic_monitor_heart_outlined,
     ),
+
     /** The website's tutorial videos and blog posts, in the device's language. */
     LEARN(
         Res.string.settings_learn_section,

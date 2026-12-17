@@ -90,4 +90,3 @@ actual object CrashReporting {
         runCatching { Sentry.setTag(key, value) }
     }
 }
-

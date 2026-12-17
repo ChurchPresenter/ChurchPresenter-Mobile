@@ -646,5 +646,3 @@ private fun Throwable.toToastEvent(fallback: () -> ToastEvent): ToastEvent =
         }
         else -> fallback()
     }
-
-

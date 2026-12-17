@@ -17,55 +17,55 @@ data class ScheduleItem(
     val index: Int? = null,
     val notes: String? = null,
     // Generic display text — used by all item types (songs, images, etc.)
-    @SerialName("displayText")   val displayTextCamel: String? = null,
-    @SerialName("display_text")  val displayTextSnake: String? = null,
-    @SerialName("display-text")  val displayTextKebab: String? = null,
+    @SerialName("displayText") val displayTextCamel: String? = null,
+    @SerialName("display_text") val displayTextSnake: String? = null,
+    @SerialName("display-text") val displayTextKebab: String? = null,
     // Bible-specific fields — multiple name variants to handle different server styles
-    @SerialName("bookName")   val bookNameCamel: String? = null,
-    @SerialName("book_name")  val bookNameSnake: String? = null,
-    @SerialName("book-name")  val bookNameKebab: String? = null,
-    @SerialName("book")       val bookNameShort: String? = null,
+    @SerialName("bookName") val bookNameCamel: String? = null,
+    @SerialName("book_name") val bookNameSnake: String? = null,
+    @SerialName("book-name") val bookNameKebab: String? = null,
+    @SerialName("book") val bookNameShort: String? = null,
     val chapter: Int? = null,
-    @SerialName("verseNumber")  val verseNumberCamel: Int? = null,
+    @SerialName("verseNumber") val verseNumberCamel: Int? = null,
     @SerialName("verse_number") val verseNumberSnake: Int? = null,
-    @SerialName("verse")        val verseNumberShort: Int? = null,
-    @SerialName("verseRange")   val verseRangeCamel: String? = null,
-    @SerialName("verse_range")  val verseRangeSnake: String? = null,
-    @SerialName("verse-range")  val verseRangeKebab: String? = null,
-    @SerialName("verses")       val verseRangeVerses: String? = null,
+    @SerialName("verse") val verseNumberShort: Int? = null,
+    @SerialName("verseRange") val verseRangeCamel: String? = null,
+    @SerialName("verse_range") val verseRangeSnake: String? = null,
+    @SerialName("verse-range") val verseRangeKebab: String? = null,
+    @SerialName("verses") val verseRangeVerses: String? = null,
     // Image/picture-specific fields
-    @SerialName("folderId")     val folderIdCamel: String? = null,
-    @SerialName("folder_id")    val folderIdSnake: String? = null,
-    @SerialName("folder-id")    val folderIdKebab: String? = null,
-    @SerialName("folderName")   val folderNameCamel: String? = null,
-    @SerialName("folder_name")  val folderNameSnake: String? = null,
-    @SerialName("folder-name")  val folderNameKebab: String? = null,
-    @SerialName("imageIndex")   val imageIndexCamel: Int? = null,
-    @SerialName("image_index")  val imageIndexSnake: Int? = null,
-    @SerialName("image-index")  val imageIndexKebab: Int? = null,
-    @SerialName("imageNumber")  val imageNumber: Int? = null,
+    @SerialName("folderId") val folderIdCamel: String? = null,
+    @SerialName("folder_id") val folderIdSnake: String? = null,
+    @SerialName("folder-id") val folderIdKebab: String? = null,
+    @SerialName("folderName") val folderNameCamel: String? = null,
+    @SerialName("folder_name") val folderNameSnake: String? = null,
+    @SerialName("folder-name") val folderNameKebab: String? = null,
+    @SerialName("imageIndex") val imageIndexCamel: Int? = null,
+    @SerialName("image_index") val imageIndexSnake: Int? = null,
+    @SerialName("image-index") val imageIndexKebab: Int? = null,
+    @SerialName("imageNumber") val imageNumber: Int? = null,
     // Media
-    @SerialName("mediaUrl")   val mediaUrl: String? = null,
-    @SerialName("mediaType")  val mediaType: String? = null,
+    @SerialName("mediaUrl") val mediaUrl: String? = null,
+    @SerialName("mediaType") val mediaType: String? = null,
     // Website
-    @SerialName("url")        val url: String? = null,
+    @SerialName("url") val url: String? = null,
     // Announcement / dictionary text payload
-    @SerialName("text")            val text: String? = null,
-    @SerialName("textColor")       val textColor: String? = null,
+    @SerialName("text") val text: String? = null,
+    @SerialName("textColor") val textColor: String? = null,
     @SerialName("backgroundColor") val backgroundColor: String? = null,
     // Announcement / timer details (to reconstruct the composer)
-    @SerialName("fontSize")          val fontSize: Int? = null,
-    @SerialName("animationType")     val animationType: String? = null,
+    @SerialName("fontSize") val fontSize: Int? = null,
+    @SerialName("animationType") val animationType: String? = null,
     @SerialName("animationDuration") val animationDuration: Int? = null,
-    @SerialName("isTimer")           val isTimer: Boolean? = null,
-    @SerialName("timerMode")         val timerMode: String? = null,
-    @SerialName("timerHours")        val timerHours: Int? = null,
-    @SerialName("timerMinutes")      val timerMinutes: Int? = null,
-    @SerialName("timerSeconds")      val timerSeconds: Int? = null,
-    @SerialName("timerExpiredText")  val timerExpiredText: String? = null,
-    @SerialName("targetHour")        val targetHour: Int? = null,
-    @SerialName("targetMinute")      val targetMinute: Int? = null,
-    @SerialName("liveClockFormat")   val liveClockFormat: String? = null,
+    @SerialName("isTimer") val isTimer: Boolean? = null,
+    @SerialName("timerMode") val timerMode: String? = null,
+    @SerialName("timerHours") val timerHours: Int? = null,
+    @SerialName("timerMinutes") val timerMinutes: Int? = null,
+    @SerialName("timerSeconds") val timerSeconds: Int? = null,
+    @SerialName("timerExpiredText") val timerExpiredText: String? = null,
+    @SerialName("targetHour") val targetHour: Int? = null,
+    @SerialName("targetMinute") val targetMinute: Int? = null,
+    @SerialName("liveClockFormat") val liveClockFormat: String? = null,
 ) {
     /** Best available Bible book name. */
     val bookName: String?
@@ -137,7 +137,7 @@ data class ScheduleItem(
             "song"         -> "🎵"
             "bible"        -> "📖"
             "presentation" -> "📽"
-            "image","picture" -> "🖼"
+            "image", "picture" -> "🖼"
             "video"        -> "🎬"
             "announcement" -> "📢"
             else           -> "📄"
@@ -157,4 +157,3 @@ data class ScheduleResponse(
     val allItems: List<ScheduleItem>
         get() = items ?: schedule ?: emptyList()
 }
-

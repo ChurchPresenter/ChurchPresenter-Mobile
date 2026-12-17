@@ -561,7 +561,6 @@ internal object LookTags {
 
     fun referenceSize(index: Int) = "look:referenceSize:$index"
 
-
     fun font(index: Int) = "look:font:$index"
 
     fun align(index: Int) = "look:align:$index"

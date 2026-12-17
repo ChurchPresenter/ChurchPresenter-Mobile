@@ -254,7 +254,6 @@ private val PAGE_STRIP_CLEARANCE = 66.dp
 /** The options panel's left edge: past the rail (16 + 62) and a 12dp gap. */
 private val OPTIONS_LEFT = 90.dp
 
-
 /** Where the pointer sits on a panel that is free to line up with its tool. */
 private val POINTER_FROM_TOP = 24.dp
 

@@ -197,7 +197,6 @@ private fun WebActions(onClear: () -> Unit, onGoLive: () -> Unit, onAddToSchedul
         icon = vectorResource(IconsRes.drawable.ic_playlist_add),
         fullWidth = true,
     )
-
 }
 
 @Composable

@@ -417,7 +417,6 @@ private fun SectionType.label(): String = when (this) {
 
 private val SECTION_TYPES = SectionType.entries
 
-
 /**
  * The most text an editor field will hold. A text field lays out all of its text, not just
  * the lines it shows, and on a low-end device a few hundred kilobytes held the main thread

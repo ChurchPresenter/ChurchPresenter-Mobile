@@ -195,5 +195,4 @@ class StandaloneOutputScreenshotTest {
     }
 
     // ── The color picker ────────────────────────────────────────────────
-
 }

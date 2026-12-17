@@ -181,7 +181,6 @@ class MainActivity : ComponentActivity() {
         shortcutTab(action)?.let { TabNavigationHandler.navigateTo(it) }
     }
 
-
     // ── Runtime notification permission (required on API 33+) ────────────────
     private fun requestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

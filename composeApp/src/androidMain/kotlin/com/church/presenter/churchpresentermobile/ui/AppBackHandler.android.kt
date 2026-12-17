@@ -7,4 +7,3 @@ import androidx.compose.runtime.Composable
 actual fun AppBackHandler(enabled: Boolean, onBack: () -> Unit) {
     BackHandler(enabled = enabled, onBack = onBack)
 }
-

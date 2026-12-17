@@ -144,5 +144,3 @@ data class BibleSelectRequest(
     /** The canonical book number, 1–66, so the desktop matches the book whatever it is called. */
     val bookId: Int = 0,
 )
-
-

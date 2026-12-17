@@ -164,7 +164,6 @@ internal fun RowEditorContent(
             modifier = Modifier.weight(1f).testTag(CalendarTags.ROW_SAVE),
         )
     }
-
 }
 
 /** How long a row runs, and when it fires: the two the desktop's automation reads. */

@@ -36,4 +36,3 @@ fun navigateToTab(tab: String) {
         "bible" -> TabNavigationHandler.navigateTo(AppTab.BIBLE)
     }
 }
-

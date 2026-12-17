@@ -114,6 +114,7 @@ class BibleViewModel(
     // ── Navigation state ──────────────────────────────────────────────────────
 
     private val _selectedBook = MutableStateFlow<BibleBook?>(null)
+
     /** The currently open book, or null when showing the books list. */
     val selectedBook = _selectedBook.asStateFlow()
 
@@ -121,6 +122,7 @@ class BibleViewModel(
     private val _selectedBookNumber = MutableStateFlow<Int?>(null)
 
     private val _selectedChapter = MutableStateFlow<Int?>(null)
+
     /** The currently open chapter number, or null when showing the chapters grid. */
     val selectedChapter = _selectedChapter.asStateFlow()
 

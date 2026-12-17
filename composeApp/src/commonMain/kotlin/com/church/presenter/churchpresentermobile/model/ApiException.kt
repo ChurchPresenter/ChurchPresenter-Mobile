@@ -10,4 +10,3 @@ class ApiException(
     val httpStatus: Int,
     val reason: String? = null,
 ) : Exception("HTTP $httpStatus${reason?.let { ": $it" } ?: ""}")
-

@@ -1,0 +1,13 @@
+live-safe:
+  active: true
+  BlockingCallOnEventThread:
+    active: true
+    allowlist: ''
+theme-tokens:
+  active: true
+  ThemeTokensOnly:
+    active: true
+user-text:
+  active: true
+  HardcodedUserText:
+    active: true

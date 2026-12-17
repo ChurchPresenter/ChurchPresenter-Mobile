@@ -15,8 +15,8 @@ plugins {
     kotlin("plugin.serialization") version "2.3.0"
     alias(libs.plugins.googleServices)
     alias(libs.plugins.firebaseCrashlytics)
-    jacoco
-    alias(libs.plugins.detekt)
+    id("cp.kmp-coverage")
+    id("cp.detekt")
 }
 
 // ---------------------------------------------------------------------------
@@ -202,48 +202,11 @@ val generateRelayConfig by tasks.registering {
 }
 
 // ---------------------------------------------------------------------------
-// Static analysis (detekt) — same ruleset as the ChurchPresenter desktop app,
-// whose config/detekt/detekt.yml this file mirrors verbatim. Keeping the two in
-// step matters because the same people move between the repos: a rule that fails
-// here and passes there (or the reverse) turns the gate into noise.
-//
-// Two of those rules are this project's own house rules from CODING_STANDARDS.md,
-// now enforced rather than remembered: WildcardImport, and ForbiddenImport on
-// `androidx.compose.material.*` (Material 2). The rule still exempts the icons
-// package, to match the desktop config; the app's icons now come from :icons.
-//
-// Unlike the desktop's single jvmMain source set, `src` here covers every KMP
-// source set at once — common, android, ios, js, wasmJs, mobile, web and the
-// tests — so adding a target does not silently fall out of the analysis.
-//
-// Pre-existing findings are baselined in config/detekt/baseline.xml, so the gate
-// fails only on NEW findings. Regenerate with `./gradlew :composeApp:detektBaseline`
-// — but prefer fixing over re-baselining; the file exists to stop day one from
-// being a 900-issue refactor, not to absorb new debt.
+// Static analysis (detekt) is cp.detekt (build-logic): the desktop app's ruleset,
+// its ktlint formatting and its own rules (:detekt-rules), on every module.
+// Pre-existing findings sit in config/detekt/baseline.xml, which only shrinks:
+// never regenerate it to make a build green (AGENT.md).
 // ---------------------------------------------------------------------------
-detekt {
-    buildUponDefaultConfig = true
-    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
-    baseline = rootProject.file("config/detekt/baseline.xml")
-    source.setFrom("src")
-    parallel = true
-}
-
-// JVM_11 here, against the desktop's 21 — this module compiles to Android's
-// Java 11 target (see `compileOptions` below) and detekt has to agree with it.
-tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
-    jvmTarget = "11"
-    reports {
-        html.required.set(true)
-        xml.required.set(false)
-        sarif.required.set(false)
-        txt.required.set(false)
-        md.required.set(false)
-    }
-}
-tasks.withType<io.gitlab.arturbosch.detekt.DetektCreateBaselineTask>().configureEach {
-    jvmTarget = "11"
-}
 
 // ---------------------------------------------------------------------------
 // Code coverage (JaCoCo) — measured on the Android unit-test JVM, where the
@@ -256,10 +219,6 @@ tasks.withType<io.gitlab.arturbosch.detekt.DetektCreateBaselineTask>().configure
 // pair for the plugin's default report to attach to — hence an explicit task
 // pointing at the Android debug compilation's own output.
 // ---------------------------------------------------------------------------
-jacoco {
-    toolVersion = libs.versions.jacoco.get()
-}
-
 // Generated code only — there is no source behind it to cover. Nothing else is
 // excluded: not the ui/viewmodel/util packages, not the platform expect/actual
 // leaves, not @Composable functions. The figure this produces is coverage of the
@@ -391,9 +350,8 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 // widening the report's class directories to make a build green, is the thing
 // AGENT.md forbids without the owner saying so.
 //
-// Declared here rather than inline in the rule so `coverageFloors` below can print
-// the same numbers the verification task enforces: the pull-request comment quotes
-// this map, so a cap shown there is a cap that is actually gating.
+// The verification task and the root `coverageFloors` report (which the pull-request
+// comment quotes) both come from cp.kmp-coverage, so the number shown is the one enforced.
 // Whole percentages, set by one rule: 85 where the measured figure has reached
 // it, and otherwise the measured figure rounded down to the next whole percent
 // below itself. 85 is the ceiling on the FLOOR, not on the ambition — coverage
@@ -401,50 +359,11 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 //
 // Measured when set (2026-09-07): instruction 90.4, branch 80.0, line 93.1,
 // complexity 78.2, method 85.2, class 91.5.
-val coverageFloors = mapOf(
-    "INSTRUCTION" to "0.85",
+// Merged over cp.coverage-floors' 85% default: only the counters still below it are named.
+extra["coverageFloors"] = mapOf(
     "BRANCH" to "0.80",
-    "LINE" to "0.85",
     "COMPLEXITY" to "0.79",
-    "METHOD" to "0.85",
-    "CLASS" to "0.85",
 )
-
-tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
-    group = "verification"
-    description = "Fails the build when coverage drops below the floors."
-    dependsOn("jacocoTestReport")
-    executionData.setFrom(tasks.named<JacocoReport>("jacocoTestReport").map { it.executionData })
-    classDirectories.setFrom(tasks.named<JacocoReport>("jacocoTestReport").map { it.classDirectories })
-    sourceDirectories.setFrom(tasks.named<JacocoReport>("jacocoTestReport").map { it.sourceDirectories })
-
-    violationRules {
-        rule {
-            coverageFloors.forEach { (counterName, floor) ->
-                limit {
-                    counter = counterName
-                    value = "COVEREDRATIO"
-                    minimum = floor.toBigDecimal()
-                }
-            }
-        }
-    }
-}
-
-// The configured floors as CSV — FLOOR,<module>,<counter>,<minimum> — which is the
-// shape the coverage comment in .github/workflows/tests.yml reads, and the same one
-// the desktop app's `coverageFloors` prints.
-tasks.register("coverageFloors") {
-    group = "verification"
-    description = "Prints the configured JaCoCo floors as CSV."
-    val moduleName = project.name
-    val floors = coverageFloors
-    doLast {
-        floors.forEach { (counterName, floor) ->
-            println("FLOOR,$moduleName,$counterName,$floor")
-        }
-    }
-}
 
 // Prints the headline numbers and a clickable file:// link so the report doesn't have to be hunted
 // for under build/. Ported from the desktop app's `printCoverageLink`, and reads the same

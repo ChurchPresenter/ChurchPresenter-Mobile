@@ -84,7 +84,6 @@ actual class LocalWebServer actual constructor(
     }
 
     private suspend fun bind(preferredPort: Int, candidates: List<Int>): Int {
-
         // Ports are tried by actually binding them: a pre-flight "is it free?"
         // probe would be a race, and CIO gives no cheaper way to ask.
         val ordered = buildList {

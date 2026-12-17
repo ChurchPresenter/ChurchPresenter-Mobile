@@ -23,6 +23,7 @@ private const val TAG = "MediaCastService"
 
 /** How much of a response body the debug log shows. */
 private const val UPLOAD_BODY_LOG_CHARS = 200
+
 // encodeDefaults = true is REQUIRED: mediaType defaults to "url", and without this kotlinx omits
 // any field equal to its default — so "mediaType":"url" would never reach the desktop, which then
 // falls back to "local" and tries to open the URL as a file path (nothing plays).

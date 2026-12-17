@@ -33,26 +33,32 @@ class SettingsViewModel(
 ) : ViewModel() {
 
     private val _host = MutableStateFlow(appSettings.host)
+
     /** Current host / IP address field value. */
     val host = _host.asStateFlow()
 
     private val _port = MutableStateFlow(appSettings.port.toString())
+
     /** Current port field value (as a string so the text field can hold partial input). */
     val port = _port.asStateFlow()
 
     private val _apiKey = MutableStateFlow(appSettings.apiKey)
+
     /** Current API key field value. */
     val apiKey = _apiKey.asStateFlow()
 
     private val _displayName = MutableStateFlow(appSettings.displayName)
+
     /** Current Q&A author name field value. */
     val displayName = _displayName.asStateFlow()
 
     private val _customDeviceName = MutableStateFlow(appSettings.customDeviceName)
+
     /** Current device name field value — blank means the OS name is reported. */
     val customDeviceName = _customDeviceName.asStateFlow()
 
     private val _activeUrl = MutableStateFlow(appSettings.apiBaseUrl)
+
     /** The URL currently saved in storage — what the app is actually using right now. */
     val activeUrl = _activeUrl.asStateFlow()
 
@@ -81,10 +87,12 @@ class SettingsViewModel(
     )
 
     private val _themeMode = MutableStateFlow(appSettings.themeMode)
+
     /** The currently selected [ThemeMode] option. */
     val themeMode = _themeMode.asStateFlow()
 
     private val _telemetryEnabled = MutableStateFlow(appSettings.isTelemetryEnabled)
+
     /** Whether usage analytics and crash reports are currently being shared. */
     val telemetryEnabled = _telemetryEnabled.asStateFlow()
 
@@ -97,10 +105,12 @@ class SettingsViewModel(
     }
 
     private val _hostError = MutableStateFlow<String?>(null)
+
     /** Validation error for the host field, or null when valid. */
     val hostError = _hostError.asStateFlow()
 
     private val _portError = MutableStateFlow<String?>(null)
+
     /** Validation error for the port field, or null when valid. */
     val portError = _portError.asStateFlow()
 

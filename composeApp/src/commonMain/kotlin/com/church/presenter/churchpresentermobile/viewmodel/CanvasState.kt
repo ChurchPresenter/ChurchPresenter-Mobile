@@ -22,8 +22,10 @@ enum class SaveStatus {
     /** Nothing to save to — a canvas opened without a store, as in a test. */
     NONE,
     SAVED,
+
     /** A change is waiting to be written, or being written now. */
     SAVING,
+
     /** The last write failed; the next change tries again. */
     FAILED,
 }

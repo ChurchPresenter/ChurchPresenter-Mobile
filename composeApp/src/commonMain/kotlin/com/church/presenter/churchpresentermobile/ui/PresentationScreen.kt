@@ -193,9 +193,7 @@ fun PresentationScreen(
 
     val colors = LocalAppColors.current
     Box(modifier = modifier.fillMaxSize()) {
-
         Column(modifier = Modifier.fillMaxSize().background(colors.background)) {
-
         // ── Error banner ──────────────────────────────────────────────
         if (error != null) {
             Row(

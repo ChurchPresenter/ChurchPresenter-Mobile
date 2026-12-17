@@ -7,8 +7,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_color_blue
 import com.church.presenter.churchpresentermobile.strings.canvas_color_brown
 import com.church.presenter.churchpresentermobile.strings.canvas_color_light_blue
 import com.church.presenter.churchpresentermobile.strings.canvas_color_lime
-import com.church.presenter.churchpresentermobile.strings.canvas_color_light_blue
-import com.church.presenter.churchpresentermobile.strings.canvas_color_lime
 import com.church.presenter.churchpresentermobile.strings.canvas_color_gray
 import com.church.presenter.churchpresentermobile.strings.canvas_color_green
 import com.church.presenter.churchpresentermobile.strings.canvas_color_none
@@ -16,7 +14,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_color_orange
 import com.church.presenter.churchpresentermobile.strings.canvas_color_pink
 import com.church.presenter.churchpresentermobile.strings.canvas_color_purple
 import com.church.presenter.churchpresentermobile.strings.canvas_color_red
-import com.church.presenter.churchpresentermobile.strings.canvas_color_teal
 import com.church.presenter.churchpresentermobile.strings.canvas_color_teal
 import com.church.presenter.churchpresentermobile.strings.canvas_color_white
 import com.church.presenter.churchpresentermobile.strings.canvas_color_yellow

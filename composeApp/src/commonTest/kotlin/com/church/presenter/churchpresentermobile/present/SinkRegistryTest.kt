@@ -122,6 +122,7 @@ class SinkRegistryTest {
         registry.register(sink)
         assertEquals(sink, registry.sink("web"))
     }
+
     @Test
     fun losingAScreenForgetsItsNameAndResolution() {
         // Unplugging a TV cleared the state and the client count but left "Overlay #1 ·
@@ -164,6 +165,7 @@ class SinkRegistryTest {
 
         assertEquals(EXTERNAL_DISPLAY_SINK_ID, searching.id)
     }
+
     @Test
     fun failingToReachAScreenForgetsWhatItWasDriving() {
         // The same leak as losing a screen, on the other exit. By the time an error is set the

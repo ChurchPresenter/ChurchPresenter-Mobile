@@ -39,4 +39,3 @@ fun ScrollingDialogBody(
         content = content,
     )
 }
-

@@ -268,4 +268,3 @@ private fun LicenceNote(sourceNote: String) {
         }
     }
 }
-

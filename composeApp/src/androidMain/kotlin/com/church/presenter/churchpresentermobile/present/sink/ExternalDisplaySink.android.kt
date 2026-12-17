@@ -227,5 +227,4 @@ internal class SlidePresentation(
         owners.onDismiss()
         super.onStop()
     }
-
 }

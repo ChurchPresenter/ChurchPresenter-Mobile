@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile
 
 interface Platform {
     val name: String
+
     /** One of "android", "ios", or "web" — used to tag analytics pings by OS. */
     val os: String
 }
@@ -35,4 +36,3 @@ expect fun openUrl(url: String)
  * hides the "Rate the app" tile.
  */
 expect val storeReviewUrl: String?
-

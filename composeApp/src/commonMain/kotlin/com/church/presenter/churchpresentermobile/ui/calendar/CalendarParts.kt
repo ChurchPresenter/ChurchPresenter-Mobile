@@ -26,7 +26,6 @@ import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColor
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
-
 /** A small caps label over a group, optionally with a count on the right. */
 @Composable
 internal fun CalendarOverline(label: String, modifier: Modifier = Modifier, trailing: String? = null) {
@@ -68,7 +67,6 @@ internal fun CalendarCard(
         content = content,
     )
 }
-
 
 /** A row's kind, as a tinted square icon. */
 @Composable

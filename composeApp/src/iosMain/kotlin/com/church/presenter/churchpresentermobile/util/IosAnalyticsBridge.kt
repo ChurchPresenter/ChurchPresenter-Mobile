@@ -19,4 +19,3 @@ object IosAnalyticsBridge {
     /** Assigned from Swift before any Kotlin code logs events. */
     var reporter: IosAnalyticsReporter? = null
 }
-

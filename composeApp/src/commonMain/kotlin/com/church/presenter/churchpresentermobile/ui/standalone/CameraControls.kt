@@ -54,7 +54,6 @@ internal fun CameraSwitches(theme: SlideTheme, onThemeChange: ((SlideTheme) -> S
     }
 }
 
-
 /**
  * Shows the output on this phone itself, camera and all, until tapped — for a phone that is
  * mirrored or cast to the screen rather than plugged into it.

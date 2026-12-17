@@ -200,8 +200,11 @@ class PresentationForegroundService : Service() {
         // because the slide changes while the service runs, from code that has
         // a Context but no handle on the service.
         @Volatile private var url: String? = null
+
         @Volatile private var nowShowing: NowShowing? = null
+
         @Volatile private var running = false
+
         @Volatile private var media: PresentationMediaSession? = null
 
         /** One drawing at a time, newest slide only, posted back on the main thread. */

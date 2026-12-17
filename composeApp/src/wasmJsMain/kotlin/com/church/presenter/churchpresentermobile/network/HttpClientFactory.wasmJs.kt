@@ -34,4 +34,3 @@ actual fun createImageHttpClient(): HttpClient = HttpClient()
 actual fun createWebSocketClient(): HttpClient = HttpClient {
     install(WebSockets)
 }
-

@@ -7,6 +7,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     kotlin("jvm")
     kotlin("plugin.serialization") version "2.3.0"
+    id("cp.detekt")
+    id("cp.test")
 }
 
 java {
@@ -20,4 +22,7 @@ kotlin {
 
 dependencies {
     implementation(libs.kotlinx.serialization)
+
+    // The desktop copy's tests that describe this older copy of the protocol.
+    testImplementation(kotlin("test"))
 }

@@ -13,4 +13,3 @@ actual fun QrScanButton(
 
 @Composable
 actual fun hasCameraAvailable(): Boolean = false
-

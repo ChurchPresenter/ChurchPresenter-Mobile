@@ -6,6 +6,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 actual object RemoteConfig {
 
     private const val TAG = "RemoteConfig"
+
     /** Keeps a failure breadcrumb short — Crashlytics logs are size-limited. */
     private const val BREADCRUMB_MAX = 200
 
@@ -85,4 +86,3 @@ actual object RemoteConfig {
     actual fun getLong(key: String, default: Long): Long =
         rc?.getLong(key) ?: default
 }
-

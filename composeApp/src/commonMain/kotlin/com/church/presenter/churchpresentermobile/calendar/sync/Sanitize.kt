@@ -40,6 +40,7 @@ object Sanitize {
     private val INSTANT = Regex("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$")
     private val RELAY_URL = Regex("^https://[A-Za-z0-9.-]+(:\\d{1,5})?$")
     private val SECRET = Regex("^[A-Za-z0-9_-]{16,128}$")
+
     /** How many records one pull is allowed to hand this phone. */
     const val RECORDS_PER_PULL = 2_000
 

@@ -289,7 +289,6 @@ class CanvasViewModel(
         }
     }
 
-
     private fun CanvasUiState.withHistory() = copy(canUndo = undoStack.isNotEmpty(), canRedo = redoStack.isNotEmpty())
 
     /** An id no element in the document already has. */

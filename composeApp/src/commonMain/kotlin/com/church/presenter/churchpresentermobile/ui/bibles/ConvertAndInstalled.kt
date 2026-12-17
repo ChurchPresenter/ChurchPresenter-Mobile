@@ -542,4 +542,3 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
         )
     }
 }
-

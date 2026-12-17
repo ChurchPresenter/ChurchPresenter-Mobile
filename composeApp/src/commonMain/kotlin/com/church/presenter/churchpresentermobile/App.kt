@@ -202,7 +202,6 @@ fun App(
     appSettings: AppSettings = remember { AppSettings() },
     onLaunchPing: (String) -> Unit = { PingReporter.pingOnOpen(it) },
 ) {
-
     // Seed the process-wide mode holder from persisted settings before anything
     // reads it. AppSettings coerces to REMOTE on platforms without an output
     // sink, so the web build is unaffected by any of this.
@@ -797,7 +796,6 @@ fun App(
     // in two panes, where the launcher never went away: back would empty the
     // right-hand pane, which is not what the gesture means anywhere else.
     AppBackHandler(enabled = inMoreDetail && !twoPane) { moreDestination = null }
-
 
     // Dedicated image HTTP client: same SSL bypass but no ContentNegotiation,
     // so Coil can read raw JPEG bytes without Ktor interfering.

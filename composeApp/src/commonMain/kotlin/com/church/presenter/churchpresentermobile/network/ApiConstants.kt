@@ -5,6 +5,7 @@ object ApiConstants {
      *  Change this to the IP of the machine running ChurchPresenter Server
      *  on your local network (visible in the server's Settings screen). */
     const val DEFAULT_HOST = "192.168.1.100"
+
     /** Host used when running inside the Android emulator (maps to host machine). */
     const val EMULATOR_HOST = "10.0.2.2"
     const val DEFAULT_PORT = 8765
@@ -33,27 +34,35 @@ object ApiConstants {
     // combined with launch-time fan-out is what triggered a background ANR.
     /** Socket-connect timeout for data and action requests. */
     const val CONNECT_TIMEOUT_MS = 4_000L
+
     /** Overall request timeout for data requests. */
     const val REQUEST_TIMEOUT_MS = 12_000L
+
     /** Socket read timeout for data requests. */
     const val SOCKET_TIMEOUT_MS = 15_000L
+
     /** Socket-connect timeout for the persistent WebSocket connection. */
     const val WS_CONNECT_TIMEOUT_MS = 4_000L
     // Thumbnails are generated on demand by the desktop and can be slow under a
     // burst of grid requests, so the image client is far more patient.
     /** Overall request timeout for thumbnail/image requests. */
     const val IMAGE_REQUEST_TIMEOUT_MS = 30_000L
+
     /** Socket-connect timeout for thumbnail/image requests. */
     const val IMAGE_CONNECT_TIMEOUT_MS = 15_000L
+
     /** Socket read timeout for thumbnail/image requests. */
     const val IMAGE_SOCKET_TIMEOUT_MS = 30_000L
+
     /** Parallel image connections to one server — enough for a grid to fill at once. */
     const val IMAGE_MAX_CONNECTIONS_PER_HOST = 12
 
     // ── The website: Settings → Tutorials & blog ─────────────────────────
     const val WEBSITE_URL = "https://www.churchpresenter.org"
+
     /** One JSON file per language: `<this>/<lang>.json`. */
     const val TUTORIALS_FEED_URL = "$WEBSITE_URL/api/tutorials"
+
     /** One JSON response per language: `<this>/<lang>.json`. */
     const val BLOG_FEED_URL = "$WEBSITE_URL/api/blog"
     const val YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@churchpresenter"
@@ -82,6 +91,7 @@ object ApiConstants {
     const val PICTURES_SELECT_ENDPOINT = "pictures/select"
     const val PICTURES_UPLOAD_ENDPOINT = "pictures/upload"
     const val MEDIA_UPLOAD_ENDPOINT = "media/upload"
+
     /**
      * A canvas page going live on the desktop, which calls it a drawing (its "canvas" is
      * the scene editor). `frame` sends the page — a take-over waits for the operator to
@@ -98,6 +108,7 @@ object ApiConstants {
     const val QA_ADD_ENDPOINT           = "qa/add"
     const val QA_CLEAR_DISPLAY_ENDPOINT = "qa/clear-display"
     const val API_KEY_HEADER        = "X-Api-Key"
+
     /**
      * Header the server's Q&A admin endpoints authenticate with (see the desktop
      * `CompanionServer.checkQaAdmin`). When the server has the API key enabled it

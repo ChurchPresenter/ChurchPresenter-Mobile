@@ -40,4 +40,3 @@ internal fun Modifier.focusRing(
         style = Stroke(stroke),
     )
 }
-

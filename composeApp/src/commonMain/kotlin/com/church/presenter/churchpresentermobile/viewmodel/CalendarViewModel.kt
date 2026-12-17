@@ -51,8 +51,10 @@ import kotlin.time.Instant
 /** Where the two-step enrollment with the desktop stands. */
 sealed class EnrollFlow {
     data object Idle : EnrollFlow()
+
     /** The desktop is showing its prompt; [code] is on this screen for the operator to compare. */
     data class WaitingForApproval(val code: String) : EnrollFlow()
+
     /**
      * Approved by a desktop too old to hand the keys over in its answer: it is showing the QR with
      * this phone's token and the instance key instead.
@@ -60,6 +62,7 @@ sealed class EnrollFlow {
     data object ScanQr : EnrollFlow()
     data object Done : EnrollFlow()
     data object Denied : EnrollFlow()
+
     /** The church computer has calendar sync switched off; somebody there has to turn it on first. */
     data object SyncOff : EnrollFlow()
     data class Failed(val message: String) : EnrollFlow()
@@ -355,8 +358,6 @@ class CalendarViewModel(
 
         fun reset() { _enrollment.value = EnrollFlow.Idle }
     }
-
-
 }
 
 /**

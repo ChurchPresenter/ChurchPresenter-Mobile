@@ -98,7 +98,6 @@ fun AnnouncementEditorScreen(
                 warning = validation.warnings[LibraryField.BODY],
                 multiline = true,
             )
-
         }
 
         EditorActions(

@@ -40,7 +40,6 @@ internal object CalendarTags {
 
     const val RUN_COPY = "run:copy"
 
-
     const val RUN_EDIT_SERVICE = "run:editService"
 
     /** One row of the run of show, by its row id. */

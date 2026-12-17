@@ -521,7 +521,6 @@ internal const val DISABLED_ALPHA = 0.4f
 
 private const val MIN_TO_DISTRIBUTE = 3
 
-
 /** Each slider's range, set so the design's default lands where the design draws its knob. */
 internal val PEN_WIDTH = 0f..14f
 internal val HIGHLIGHTER_WIDTH = 6f..26f

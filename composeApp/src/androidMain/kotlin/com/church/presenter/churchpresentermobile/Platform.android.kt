@@ -41,4 +41,3 @@ actual fun openUrl(url: String) {
 
 actual val storeReviewUrl: String? =
     "https://play.google.com/store/apps/details?id=com.church.presenter.churchpresentermobile"
-

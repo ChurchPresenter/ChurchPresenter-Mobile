@@ -66,4 +66,3 @@ actual fun createWebSocketClient(): HttpClient = HttpClient(Darwin) {
 
 /** The largest message the iOS socket accepts: room for a catalog many times today's. */
 private const val WS_MAX_MESSAGE_BYTES = 32L * 1024 * 1024
-

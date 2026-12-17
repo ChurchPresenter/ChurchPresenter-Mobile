@@ -29,8 +29,6 @@ class DesignComponentsScreenshotTest {
         ) { content() }
     }
 
-
-
     @Test
     fun overlineRowLabelOnly() = screenshot("overline-row__label-only") {
         Padded { OverlineRow(label = "Songbooks") }

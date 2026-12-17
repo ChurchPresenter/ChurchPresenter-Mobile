@@ -104,7 +104,6 @@ internal fun SongSyncSection(
     val isChoosing = !progress.isRunning && !isFinished
 
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
-
         // The scope comes first, before the prose. Below it — under a paragraph
         // explaining what a sync is — operators read it as a footnote and copied
         // all five of their computer's songbooks onto a phone that needed one.

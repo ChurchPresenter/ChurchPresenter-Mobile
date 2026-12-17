@@ -75,4 +75,3 @@ data class UploadPresentationResponse(
     val id: String? = null,
     val name: String? = null,
 )
-
