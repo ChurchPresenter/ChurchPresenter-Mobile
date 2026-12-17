@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import android.Manifest
@@ -30,8 +31,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -44,8 +44,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -131,10 +129,9 @@ actual fun hasCameraAvailable(): Boolean {
 @Composable
 private fun CameraDeniedDialog(context: Context, onDismiss: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.qr_camera_denied_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.qr_camera_denied_title)) },
-        text = { Text(stringResource(Res.string.qr_camera_denied_body)) },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.qr_camera_open_settings),
                 onClick = {
@@ -148,24 +145,22 @@ private fun CameraDeniedDialog(context: Context, onDismiss: () -> Unit) {
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.qr_camera_denied_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.action_cancel),
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }
 
 /** The live camera, full screen, until a QR code is read or the overlay is closed. */
 @Composable
 private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
-    Dialog(
-        onDismissRequest = onClose,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-    ) {
+    FullScreenDialog(onDismissRequest = onClose) {
         val context = LocalContext.current
         val lifecycleOwner = LocalLifecycleOwner.current
         val currentOnScanned by rememberUpdatedState(onScanned)

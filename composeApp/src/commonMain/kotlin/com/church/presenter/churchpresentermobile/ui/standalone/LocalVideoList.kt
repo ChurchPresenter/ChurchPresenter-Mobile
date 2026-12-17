@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -378,10 +378,9 @@ private fun VideoThumb(path: String?, duration: String) {
 @Composable
 private fun DeleteVideoDialog(video: LocalVideo, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.local_media_delete_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.local_media_delete_title)) },
-        text = { Text(stringResource(Res.string.local_media_delete_body, video.title)) },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.library_delete),
                 onClick = onConfirm,
@@ -390,7 +389,8 @@ private fun DeleteVideoDialog(video: LocalVideo, onConfirm: () -> Unit, onDismis
                 intent = ButtonIntent.Critical,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.local_media_delete_body, video.title),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.action_cancel),
                 onClick = onDismiss,

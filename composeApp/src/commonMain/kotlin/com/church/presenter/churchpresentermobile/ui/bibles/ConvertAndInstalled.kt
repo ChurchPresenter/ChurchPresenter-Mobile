@@ -66,7 +66,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,7 +81,6 @@ import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.library.InstallDetails
 import com.church.presenter.churchpresentermobile.model.InstalledBible
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ConvertPhase
@@ -454,13 +453,9 @@ internal fun InstalledList(
     }
     confirming?.let { bible ->
         AlertDialog(
+            title = stringResource(Res.string.bibles_remove_title, bible.title),
             onDismissRequest = { confirming = null },
-            containerColor = colors.sheetBackground,
-            title = { Text(stringResource(Res.string.bibles_remove_title, bible.title), color = colors.text) },
-            text = {
-                ScrollingDialogBody { Text(stringResource(Res.string.bibles_remove_body), color = colors.secondary) }
-            },
-            confirmButton = {
+            confirm = {
                 StandardButton(
                     text = stringResource(Res.string.bibles_remove),
                     onClick = { onRemove(bible.id); confirming = null },
@@ -469,7 +464,8 @@ internal fun InstalledList(
                     intent = ButtonIntent.Critical,
                 )
             },
-            dismissButton = {
+            text = stringResource(Res.string.bibles_remove_body),
+            dismiss = {
                 StandardButton(
                     text = stringResource(Res.string.action_cancel),
                     onClick = { confirming = null },

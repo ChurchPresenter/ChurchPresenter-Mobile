@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.safeDrawingPadding
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.background
@@ -15,8 +16,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -28,8 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.cd_close
@@ -146,10 +144,7 @@ actual fun QrScanButton(
         // A full-screen Dialog, never inline: drawn in place, the overlay was confined to whatever
         // row held the button — after the settings redesign, a small card — and the camera showed
         // as a black box there with no usable preview.
-        Dialog(
-            onDismissRequest = { showScanner = false },
-            properties = DialogProperties(usePlatformDefaultWidth = false),
-        ) {
+        FullScreenDialog(onDismissRequest = { showScanner = false }) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -208,10 +203,9 @@ private val runningOnMac: Boolean by lazy {
 @Composable
 private fun CameraDeniedDialog(onDismiss: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.qr_camera_denied_title),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.qr_camera_denied_title)) },
-        text = { Text(stringResource(Res.string.qr_camera_denied_body)) },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.qr_camera_open_settings),
                 onClick = {
@@ -227,14 +221,15 @@ private fun CameraDeniedDialog(onDismiss: () -> Unit) {
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.qr_camera_denied_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.action_cancel),
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }
 

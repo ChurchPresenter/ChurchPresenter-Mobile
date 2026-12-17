@@ -30,7 +30,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_arrow_upward
 import com.church.presenter.churchpresentermobile.icons.ic_call_split
 import com.church.presenter.churchpresentermobile.icons.ic_delete
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,7 +78,6 @@ import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.model.SectionType
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -384,10 +383,9 @@ internal fun EditorActions(canSave: Boolean, onCancel: () -> Unit, onSave: () ->
 @Composable
 internal fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
     AlertDialog(
+        title = stringResource(Res.string.editor_discard_title),
         onDismissRequest = onKeepEditing,
-        title = { Text(stringResource(Res.string.editor_discard_title)) },
-        text = { ScrollingDialogBody { Text(stringResource(Res.string.editor_discard_body)) } },
-        confirmButton = {
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.editor_discard_confirm),
                 onClick = onDiscard,
@@ -396,7 +394,8 @@ internal fun DiscardDialog(onDiscard: () -> Unit, onKeepEditing: () -> Unit) {
                 intent = ButtonIntent.Critical,
             )
         },
-        dismissButton = {
+        text = stringResource(Res.string.editor_discard_body),
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.editor_keep_editing),
                 onClick = onKeepEditing,

@@ -29,7 +29,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -402,9 +402,26 @@ internal fun AddQuestionDialog(
     var text by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     AlertDialog(
+        title = stringResource(Res.string.qa_admin_add_question),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.qa_admin_add_question)) },
-        text = {
+        confirm = {
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_save),
+                onClick = { if (text.isNotBlank()) onConfirm(text.trim(), name.trim()) },
+                modifier = Modifier.testTag(UiTags.QA_ADD_CONFIRM),
+                enabled = text.isNotBlank(),
+            )
+        },
+        dismiss = {
+            StandardButton(
+                text = stringResource(Res.string.qa_admin_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(UiTags.QA_ADD_CANCEL),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+        },
+        content = {
             ScrollingDialogBody(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 TextField(
                     value = text,
@@ -426,23 +443,6 @@ internal fun AddQuestionDialog(
                 }
             }
         },
-        confirmButton = {
-            StandardButton(
-                text = stringResource(Res.string.qa_admin_save),
-                onClick = { if (text.isNotBlank()) onConfirm(text.trim(), name.trim()) },
-                modifier = Modifier.testTag(UiTags.QA_ADD_CONFIRM),
-                enabled = text.isNotBlank(),
-            )
-        },
-        dismissButton = {
-            StandardButton(
-                text = stringResource(Res.string.qa_admin_cancel),
-                onClick = onDismiss,
-                modifier = Modifier.testTag(UiTags.QA_ADD_CANCEL),
-                hierarchy = ButtonHierarchy.Secondary,
-                intent = ButtonIntent.Neutral,
-            )
-        }
     )
 }
 

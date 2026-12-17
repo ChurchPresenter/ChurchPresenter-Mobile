@@ -3,19 +3,27 @@
 package com.church.presenter.churchpresentermobile.composables
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.feedback.Banner
 import com.church.presenter.churchpresentermobile.composables.feedback.EmptyState
 import com.church.presenter.churchpresentermobile.composables.feedback.InlineMessage
@@ -138,6 +146,58 @@ class FeedbackTest {
         onNodeWithText("Discard").performClick()
         assertEquals(1, kept)
         assertEquals(1, discarded)
+    }
+
+    @Test
+    fun aLongDialogBodyScrollsRatherThanBeingCutOff() = runComposeUiTest {
+        themed {
+            AlertDialog(
+                title = "Licence",
+                text = "Terms. ".repeat(400),
+                onDismissRequest = {},
+                confirm = { StandardButton("Done", {}, hierarchy = ButtonHierarchy.Tertiary) },
+            )
+        }
+        onNode(hasText("Terms.", substring = true) and hasScrollAction()).assertExists()
+    }
+
+    @Test
+    fun aDialogWithItsOwnBodyShowsTheBodyTheIconAndBothAnswers() = runComposeUiTest {
+        var saved = 0
+        var cancelled = 0
+        themed {
+            AlertDialog(
+                title = "Rename",
+                onDismissRequest = { cancelled++ },
+                confirm = { StandardButton("Save", { saved++ }, hierarchy = ButtonHierarchy.Tertiary) },
+                dismiss = { StandardButton("Cancel", { cancelled++ }, hierarchy = ButtonHierarchy.Tertiary) },
+                icon = { Icon(vectorResource(IconsRes.drawable.ic_music_note), contentDescription = "Song") },
+            ) {
+                Text("A field goes here")
+            }
+        }
+        onNodeWithText("Rename").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        onNodeWithText("A field goes here").assertExists()
+        onNodeWithContentDescription("Song").assertExists()
+        onNodeWithText("Save").performClick()
+        onNodeWithText("Cancel").performClick()
+        assertEquals(1, saved)
+        assertEquals(1, cancelled)
+    }
+
+    @Test
+    fun aFullScreenDialogShowsItsContentAndItsContentCanCloseIt() = runComposeUiTest {
+        var open by mutableStateOf(true)
+        themed {
+            if (open) {
+                FullScreenDialog(onDismissRequest = { open = false }) {
+                    StandardButton("Close camera", { open = false })
+                }
+            }
+        }
+        onNodeWithText("Close camera").assertExists().performClick()
+        waitForIdle()
+        onNodeWithText("Close camera").assertDoesNotExist()
     }
 
     @Test

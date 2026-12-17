@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -25,7 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -49,8 +50,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
@@ -282,14 +281,11 @@ internal fun SettingsSheet(
         Analytics.logScreenView(AnalyticsScreen.settingsSection(open?.analyticsName))
     }
     val openServer = { if (SettingsSection.SERVER in sections) selected = SettingsSection.SERVER }
-    Dialog(
+    FullScreenDialog(
+        // On a phone's page, back belongs to the handler below, which returns to the menu.
         onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            // On a phone's page, back belongs to the handler below, which returns to the menu.
-            dismissOnBackPress      = twoPane || open == null,
-            dismissOnClickOutside   = false,
-        )
+        dismissOnBackPress = twoPane || open == null,
+        dismissOnClickOutside = false,
     ) {
         // Inside the dialog, so it hears back before the dialog does.
         AppBackHandler(enabled = !twoPane && open != null) { selected = null }
@@ -443,14 +439,7 @@ fun ServerStatusDialog(
             stringResource(Res.string.status_limited_functionality)
     }
 
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            dismissOnBackPress      = true,
-            dismissOnClickOutside   = true,
-        )
-    ) {
+    FullScreenDialog(onDismissRequest = onDismiss) {
         Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
             Scaffold(
                 topBar = {
@@ -516,28 +505,13 @@ internal fun ModeSwitchDialog(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                when (target) {
+        title = when (target) {
                     AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_title)
                     AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_title)
                     AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_title)
-                }
-            )
-        },
-        text = {
-            ScrollingDialogBody {
-                Text(
-                    when (target) {
-                        AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_body)
-                        AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_body)
-                        AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_body)
-                    }
-                )
-            }
-        },
-        confirmButton = {
+                },
+        onDismissRequest = onDismiss,
+        confirm = {
             StandardButton(
                 text = stringResource(Res.string.mode_switch_confirm_action),
                 onClick = onConfirm,
@@ -545,7 +519,12 @@ internal fun ModeSwitchDialog(
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         },
-        dismissButton = {
+        text = when (target) {
+                        AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_body)
+                        AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_body)
+                        AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_body)
+                    },
+        dismiss = {
             StandardButton(
                 text = stringResource(Res.string.mode_switch_cancel),
                 onClick = onDismiss,

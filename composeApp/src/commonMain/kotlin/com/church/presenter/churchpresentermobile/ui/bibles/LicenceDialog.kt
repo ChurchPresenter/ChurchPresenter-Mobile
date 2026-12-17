@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_book_names_english
@@ -52,7 +53,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -114,28 +115,49 @@ internal fun LicenceDialog(
         if (scroll.value >= scroll.maxValue) readToEnd = true
     }
     AlertDialog(
+        title = stringResource(Res.string.bible_catalog_license_title),
         onDismissRequest = onDismiss,
-        containerColor = colors.sheetBackground,
+        confirm = {
+            StandardButton(
+                text = stringResource(
+                    if (source == null) {
+                        Res.string.bibles_licence_accept_file
+                    } else {
+                        Res.string.bible_catalog_license_accept
+                    },
+                ),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(BiblesTags.LICENCE_ACCEPT),
+                icon = vectorResource(IconsRes.drawable.ic_download),
+                enabled = readToEnd,
+            )
+        },
+        dismiss = {
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(BiblesTags.LICENCE_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
+        },
         modifier = Modifier.testTag(BiblesTags.LICENCE),
         icon = { LicenceIcon() },
-        title = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    stringResource(Res.string.bible_catalog_license_title),
-                    color = colors.text,
-                    style = AppTheme.typography.titleMedium,
-                )
-                Text(
-                    stringResource(Res.string.bible_catalog_license_subtitle),
-                    color = colors.muted,
-                    style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
-                )
-            }
-        },
-        text = {
+    ) {
+        Column {
+            Text(
+                stringResource(Res.string.bible_catalog_license_subtitle),
+                color = colors.muted,
+                style = AppTheme.typography.caption,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(bottom = AppTheme.spacing.spacing12),
+            )
             Column(
-                Modifier.verticalScrollbar(scroll).verticalScroll(scroll).padding(end = AppTheme.spacing.spacing08),
+                Modifier
+                    .weight(1f, fill = false)
+                    .verticalScrollbar(scroll)
+                    .verticalScroll(scroll)
+                    .padding(end = AppTheme.spacing.spacing08),
             ) {
                 LicenceFacts(name, identifier, copyright, source, redistributable)
                 LicenceNote(
@@ -164,32 +186,8 @@ internal fun LicenceDialog(
                 }
                 Box(Modifier.testTag(BiblesTags.LICENCE_END).fillMaxWidth().height(1.dp))
             }
-        },
-        confirmButton = {
-            StandardButton(
-                text = stringResource(
-                    if (source == null) {
-                        Res.string.bibles_licence_accept_file
-                    } else {
-                        Res.string.bible_catalog_license_accept
-                    },
-                ),
-                onClick = onConfirm,
-                modifier = Modifier.testTag(BiblesTags.LICENCE_ACCEPT),
-                icon = vectorResource(IconsRes.drawable.ic_download),
-                enabled = readToEnd,
-            )
-        },
-        dismissButton = {
-            StandardButton(
-                text = stringResource(Res.string.action_cancel),
-                onClick = onDismiss,
-                modifier = Modifier.testTag(BiblesTags.LICENCE_CANCEL),
-                hierarchy = ButtonHierarchy.Tertiary,
-                intent = ButtonIntent.Neutral,
-            )
-        },
-    )
+        }
+    }
 }
 
 @Composable

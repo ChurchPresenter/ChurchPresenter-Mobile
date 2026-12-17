@@ -20,7 +20,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check_circle
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outline
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,7 +59,6 @@ import com.church.presenter.churchpresentermobile.strings.qa_admin_cancel
 import com.church.presenter.churchpresentermobile.library.BibleSyncOutcome
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.ui.ScrollingDialogBody
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
@@ -277,10 +276,9 @@ internal fun BibleSyncSection(
 
     pendingRemoval?.let { id ->
         AlertDialog(
+            title = stringResource(Res.string.bible_sync_remove_confirm_title),
             onDismissRequest = { pendingRemoval = null },
-            title = { Text(stringResource(Res.string.bible_sync_remove_confirm_title)) },
-            text = { ScrollingDialogBody { Text(stringResource(Res.string.bible_sync_remove_confirm_body)) } },
-            confirmButton = {
+            confirm = {
                 StandardButton(
                     text = stringResource(Res.string.bible_sync_remove),
                     onClick = { viewModel.remove(id); pendingRemoval = null },
@@ -289,7 +287,8 @@ internal fun BibleSyncSection(
                     intent = ButtonIntent.Critical,
                 )
             },
-            dismissButton = {
+            text = stringResource(Res.string.bible_sync_remove_confirm_body),
+            dismiss = {
                 StandardButton(
                     text = stringResource(Res.string.qa_admin_cancel),
                     onClick = { pendingRemoval = null },
