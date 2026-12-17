@@ -32,10 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.bible_sync_cancelled
@@ -105,16 +103,14 @@ internal fun BibleSyncSection(
         Text(
             text = stringResource(Res.string.bible_sync_explain),
             color = colors.muted,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
+            style = AppTheme.typography.caption,
         )
 
         if (installed.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.bible_sync_installed),
                 color = colors.text,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSmall,
                 modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_INSTALLED),
             )
             // Which one is read and presented is a choice, not the order they
@@ -123,7 +119,7 @@ internal fun BibleSyncSection(
                 Text(
                     text = stringResource(Res.string.bible_sync_choose_hint),
                     color = colors.muted,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_CHOOSE_HINT),
                 )
             }
@@ -141,7 +137,7 @@ internal fun BibleSyncSection(
                         onClick = { choice.setActive(bible.id) },
                     )
                     Column(Modifier.weight(1f)) {
-                        Text(bible.title, color = colors.text, fontSize = 13.sp, maxLines = 1,
+                        Text(bible.title, color = colors.text, style = AppTheme.typography.caption, maxLines = 1,
                             overflow = TextOverflow.Ellipsis)
                         Text(
                             text = if (isActive) {
@@ -151,7 +147,7 @@ internal fun BibleSyncSection(
                                 stringResource(Res.string.bible_sync_verses, bible.verseCount.toString())
                             },
                             color = if (isActive) colors.accent else colors.muted,
-                            fontSize = 11.sp,
+                            style = AppTheme.typography.caption,
                         )
                     }
                     IconButton(
@@ -180,7 +176,7 @@ internal fun BibleSyncSection(
                             progress.total.toString(),
                         ),
                         color = colors.muted,
-                        fontSize = 11.sp,
+                        style = AppTheme.typography.caption,
                     )
                 }
                 // Honest label: a multi-megabyte body already on the wire cannot be stopped
@@ -198,7 +194,7 @@ internal fun BibleSyncSection(
             isLoading -> Text(
                 text = stringResource(Res.string.bible_sync_finding),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_FINDING),
             )
 

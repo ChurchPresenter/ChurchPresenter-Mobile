@@ -44,10 +44,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.qa_char_counter
 import com.church.presenter.churchpresentermobile.strings.qa_delete_question
@@ -210,7 +208,7 @@ internal fun QAAdminContent(
                         if (selectedTab == 0) stringResource(Res.string.qa_admin_no_incoming)
                         else stringResource(Res.string.qa_admin_no_finished),
                         color = colors.muted,
-                        fontSize = 15.sp,
+                        style = AppTheme.typography.labelLargeRegular,
                         modifier = Modifier.testTag(
                             if (selectedTab == 0) UiTags.QA_EMPTY_INCOMING
                             else UiTags.QA_EMPTY_FINISHED
@@ -341,12 +339,12 @@ internal fun QuestionEditor(
                 } else {
                     ""
                 },
-                color = colors.muted, fontSize = 11.sp,
+                color = colors.muted, style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.QA_EDIT_SUBMITTER),
             )
             Text(
                 stringResource(Res.string.qa_char_counter, text.length),
-                color = colors.muted, fontSize = 11.sp,
+                color = colors.muted, style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.QA_EDIT_COUNTER),
             )
         }
@@ -379,7 +377,7 @@ private fun QuestionEditorHeader(onSave: () -> Unit, onDismiss: () -> Unit) {
         )
         Text(
             stringResource(Res.string.qa_edit_question_title),
-            color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+            color = colors.text, style = AppTheme.typography.bodyLargeSemiBold,
             textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
         )
         StandardButton(

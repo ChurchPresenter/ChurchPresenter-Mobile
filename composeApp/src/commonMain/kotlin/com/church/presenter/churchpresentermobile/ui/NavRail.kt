@@ -30,10 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.cd_schedule
@@ -131,10 +128,7 @@ private fun BrandMark(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(Res.string.app_title),
             color = colors.text,
-            fontSize = 15.sp,
-            lineHeight = (15 * 1.2).sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.03).em,
+            style = AppTheme.typography.labelLarge,
         )
     }
 }
@@ -164,9 +158,7 @@ private fun NavRailItem(spec: TabSpec, active: Boolean, onClick: () -> Unit) {
         )
         Text(
             text = label,
-            fontSize = 15.sp,
-            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-            letterSpacing = (-0.01).em,
+            style = if (active) AppTheme.typography.labelLarge else AppTheme.typography.labelLargeMedium,
             color = if (active) colors.accent else colors.secondary,
         )
     }

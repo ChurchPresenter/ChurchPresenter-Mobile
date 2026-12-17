@@ -19,8 +19,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.bibles_catalog_subtitle
 import com.church.presenter.churchpresentermobile.strings.bibles_get
 import com.church.presenter.churchpresentermobile.strings.bibles_search_catalog
@@ -41,9 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogRow
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogView
@@ -117,11 +115,11 @@ internal fun BackHeader(
             style = IconButtonStyle.Accent,
         )
         Column(Modifier.weight(1f)) {
-            Text(title, color = colors.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em)
+            Text(title, color = colors.text, style = AppTheme.typography.titleSmall)
             Text(
                 subtitle,
                 color = colors.dim.takeIf { !colors.isDark } ?: colors.muted,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 5.dp),
             )
         }

@@ -31,12 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_chip_after_prev
 import com.church.presenter.churchpresentermobile.strings.calendar_chip_blank
@@ -56,6 +52,7 @@ import com.church.presenter.churchpresentermobile.model.PlanRow
 import com.church.presenter.churchpresentermobile.model.RowEnd
 import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.model.RowTiming
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -81,9 +78,7 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
         Text(
             text = row.title.uppercase(),
             color = tint,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.1.em,
+            style = AppTheme.typography.overline,
             modifier = Modifier.weight(1f),
         )
         InlineRowActions(actions)
@@ -119,9 +114,7 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 Text(
                     text = clocked.startMinutes?.let { clockText(timeFromMinutes(it)) }.orEmpty(),
                     color = if (isCue) colors.accent else colors.muted,
-                    fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.width(56.dp),
                     maxLines = 1,
                 )
@@ -129,8 +122,7 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 Text(
                     text = row.title,
                     color = colors.text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyMediumSemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -139,17 +131,13 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                     Text(
                         text = row.subtitle.ifEmpty { row.title }.uppercase(),
                         color = colors.accent,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.08.em,
+                        style = AppTheme.typography.overline,
                     )
                 } else if (clocked.seconds != null) {
                     Text(
                         text = formatDuration(clocked.seconds),
                         color = colors.text,
-                        fontSize = 12.sp,
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.labelSmall,
                     )
                 }
             }

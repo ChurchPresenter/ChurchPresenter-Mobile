@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -27,12 +28,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -88,13 +85,11 @@ internal fun IconTile(icon: ImageVector, tint: Color, size: Dp, radius: Dp, icon
 }
 
 @Composable
-internal fun Eyebrow(text: String, color: Color, size: TextUnit = 11.sp, modifier: Modifier = Modifier) {
+internal fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
         color = color,
-        fontSize = size,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.14.em,
+        style = AppTheme.typography.overline,
         modifier = modifier,
     )
 }
@@ -106,7 +101,7 @@ internal fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Eyebrow(text, LocalAppColors.current.muted, size = 12.sp)
+        Eyebrow(text, LocalAppColors.current.muted)
         trailing?.invoke()
     }
 }

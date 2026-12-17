@@ -44,9 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_add_section
@@ -189,8 +187,7 @@ fun SongEditorScreen(
                     Text(
                         text = stringResource(Res.string.editor_preview),
                         color = colors.muted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.labelSmall,
                     )
                     Box(
                         modifier = Modifier
@@ -207,8 +204,7 @@ fun SongEditorScreen(
                 Text(
                     text = stringResource(Res.string.editor_sections),
                     color = colors.accent,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelMedium,
                 )
                 validation.errors[LibraryField.SECTIONS]?.let { ProblemText(it, isError = true) }
                 validation.warnings[LibraryField.SECTIONS]?.let { ProblemText(it, isError = false) }
@@ -304,7 +300,7 @@ private fun SectionCard(
             Text(
                 text = "${index + 1}",
                 color = colors.muted,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(end = AppTheme.spacing.spacing08),
             )
             if (canSplit) {
@@ -353,7 +349,7 @@ internal fun ProblemText(message: String, isError: Boolean) {
     Text(
         text = message,
         color = if (isError) colors.danger else colors.amber,
-        fontSize = 11.sp,
+        style = AppTheme.typography.caption,
     )
 }
 

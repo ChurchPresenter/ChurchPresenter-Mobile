@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.model.AppMode
@@ -66,6 +65,7 @@ fun BottomTabBar(
                 val active = spec.tab == selectedTab
                 val contentColor = if (active) colors.accent else colors.dim
                 val label = stringResource(spec.label)
+                val labelStyle = AppTheme.typography.labelSmall
                 val interaction = remember { MutableInteractionSource() }
                 Column(
                     modifier = Modifier
@@ -103,13 +103,13 @@ fun BottomTabBar(
                     // mid-word and pushed the icon out of line with its neighbours.
                     Text(
                         text = label,
+                        style = labelStyle,
                         autoSize = TextAutoSize.StepBased(
-                            minFontSize = 7.sp,
-                            maxFontSize = 10.sp,
+                            minFontSize = labelStyle.fontSize * LABEL_MIN_SCALE,
+                            maxFontSize = labelStyle.fontSize,
                             stepSize = 0.25.sp,
                         ),
                         maxLines = 1,
-                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                         color = contentColor,
                         modifier = Modifier.padding(top = 5.dp),
                     )
@@ -118,3 +118,6 @@ fun BottomTabBar(
         }
     }
 }
+
+/** How far a tab label may shrink to stay on one line, as a fraction of its style's size. */
+private const val LABEL_MIN_SCALE = 0.7f

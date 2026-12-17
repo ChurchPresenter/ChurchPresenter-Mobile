@@ -13,7 +13,8 @@ import androidx.compose.ui.unit.sp
  * The type scale, from the design's Typography board.
  *
  * Sizes are sp, so they follow the system font size: at 200% labels wrap and
- * buttons grow taller, and nothing may clip. Weights are 400, 500, 600 and 700.
+ * buttons grow taller, and nothing may clip. Sizes are even — 12, 14, 16, 18 and
+ * 22, with 24, 30 and 36 for display — and weights are 400, 500, 600 and 700.
  * The color is not part of a style: pair a style with [AppColors.text],
  * [AppColors.secondary] or [AppColors.muted].
  *
@@ -25,6 +26,12 @@ import androidx.compose.ui.unit.sp
  */
 @Immutable
 data class AppTypography(
+    /** The largest headline: a tablet hero title, the TV's title. */
+    val displayLarge: TextStyle,
+    /** A large headline: the phone's start screen title, a TV heading. */
+    val displayMedium: TextStyle,
+    /** A small headline: a tablet screen's title, a big count. */
+    val displaySmall: TextStyle,
     /** Screen header title. */
     val titleLarge: TextStyle,
     /** Dialog title. */
@@ -84,15 +91,19 @@ private fun style(size: Int, lineHeight: Int, weight: FontWeight) = TextStyle(
     fontWeight = weight,
 )
 
-private val Overline = style(size = 11, lineHeight = 16, weight = FontWeight.Bold).copy(letterSpacing = 0.08.em)
-private val TitleSmall = style(size = 17, lineHeight = 24, weight = FontWeight.Bold)
+private val Overline = style(size = 12, lineHeight = 16, weight = FontWeight.Bold).copy(letterSpacing = 0.08.em)
+private val TitleSmall = style(size = 16, lineHeight = 24, weight = FontWeight.Bold)
 private val BodyLarge = style(size = 16, lineHeight = 24, weight = FontWeight.Normal)
 private val BodyMedium = style(size = 14, lineHeight = 20, weight = FontWeight.Normal)
-private val LabelLarge = style(size = 15, lineHeight = 20, weight = FontWeight.SemiBold)
-private val LabelMedium = style(size = 13, lineHeight = 18, weight = FontWeight.SemiBold)
+private val LabelLarge = style(size = 14, lineHeight = 20, weight = FontWeight.SemiBold)
+private val LabelMedium = style(size = 14, lineHeight = 20, weight = FontWeight.SemiBold)
 private val LabelSmall = style(size = 12, lineHeight = 16, weight = FontWeight.SemiBold)
+private val Caption = style(size = 12, lineHeight = 16, weight = FontWeight.Normal)
 
 internal val DefaultAppTypography = AppTypography(
+    displayLarge = style(size = 36, lineHeight = 44, weight = FontWeight.Bold),
+    displayMedium = style(size = 30, lineHeight = 36, weight = FontWeight.Bold),
+    displaySmall = style(size = 24, lineHeight = 32, weight = FontWeight.Bold),
     titleLarge = style(size = 22, lineHeight = 28, weight = FontWeight.Bold),
     titleMedium = style(size = 18, lineHeight = 24, weight = FontWeight.Bold),
     titleSmall = TitleSmall,
@@ -101,7 +112,7 @@ internal val DefaultAppTypography = AppTypography(
     labelLarge = LabelLarge,
     labelMedium = LabelMedium,
     labelSmall = LabelSmall,
-    caption = style(size = 13, lineHeight = 18, weight = FontWeight.Normal),
+    caption = Caption,
     overline = Overline,
     bodyLargeMedium = BodyLarge.copy(fontWeight = FontWeight.Medium),
     bodyLargeSemiBold = BodyLarge.copy(fontWeight = FontWeight.SemiBold),
@@ -123,6 +134,9 @@ internal val DefaultAppTypography = AppTypography(
  * remaining `MaterialTheme.typography` readers draw from it too.
  */
 internal fun AppTypography.toMaterial(): Typography = Typography(
+    displayLarge = displayLarge,
+    displayMedium = displayMedium,
+    displaySmall = displaySmall,
     titleLarge = titleLarge,
     titleMedium = titleMedium,
     titleSmall = titleSmall,

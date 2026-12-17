@@ -24,11 +24,8 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_schedule
@@ -101,9 +98,7 @@ fun ScreenHeader(
             Text(
                 text = title,
                 color = colors.text,
-                fontSize = if (largeTitle) 20.sp else 18.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.03).em,
+                style = if (largeTitle) AppTheme.typography.titleLarge else AppTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -111,8 +106,7 @@ fun ScreenHeader(
                 Text(
                     text = subtitle,
                     color = colors.muted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Normal,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -12,10 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_at_end
@@ -50,6 +47,7 @@ import com.church.presenter.churchpresentermobile.calendar.minutesOfDay
 import com.church.presenter.churchpresentermobile.calendar.timeFromMinutes
 import com.church.presenter.churchpresentermobile.model.RowEnd
 import com.church.presenter.churchpresentermobile.model.RowTiming
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -120,7 +118,7 @@ internal fun TimingPanel(
         Text(
             text = timingSummary(draft, serviceStart),
             color = LocalAppColors.current.muted,
-            fontSize = 12.sp,
+            style = AppTheme.typography.caption,
         )
     }
 }
@@ -256,9 +254,7 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
         Text(
             text = label.uppercase(),
             color = colors.muted,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.06.em,
+            style = AppTheme.typography.overline,
             modifier = Modifier.width(56.dp),
         )
         Row(

@@ -14,10 +14,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -115,8 +113,7 @@ internal fun SongSyncSection(
             Text(
                 text = stringResource(Res.string.sync_books_section),
                 color = colors.text,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSmall,
             )
             SegmentedButton(
                 options = listOf(
@@ -137,7 +134,7 @@ internal fun SongSyncSection(
             Text(
                 text = stringResource(Res.string.sync_books_scope_all_detail),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
             )
         }
 
@@ -146,7 +143,7 @@ internal fun SongSyncSection(
                 isLoadingBooks -> Text(
                     text = stringResource(Res.string.sync_books_finding),
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_FINDING),
                 )
                 // An unreachable computer and a computer with no songbooks are
@@ -154,13 +151,13 @@ internal fun SongSyncSection(
                 booksError != null -> Text(
                     text = stringResource(Res.string.sync_books_failed, booksError.orEmpty()),
                     color = colors.danger,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_FAILED),
                 )
                 books.isEmpty() -> Text(
                     text = stringResource(Res.string.sync_books_missing),
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_MISSING),
                 )
                 else -> {
@@ -176,7 +173,7 @@ internal fun SongSyncSection(
                                 stringResource(Res.string.sync_books_some, selectedBooks.size, books.size)
                             },
                             color = if (selectedBooks.isEmpty()) colors.danger else colors.muted,
-                            fontSize = 12.sp,
+                            style = AppTheme.typography.caption,
                             modifier = Modifier.testTag(LibraryTags.SYNC_BOOK_COUNT),
                         )
                         // A long book list is tedious to untick one at a time,
@@ -214,7 +211,7 @@ internal fun SongSyncSection(
                         Text(
                             text = stringResource(Res.string.sync_books_none),
                             color = colors.danger,
-                            fontSize = 11.sp,
+                            style = AppTheme.typography.caption,
                             modifier = Modifier.testTag(LibraryTags.SYNC_BOOKS_NONE),
                         )
                     }
@@ -225,8 +222,7 @@ internal fun SongSyncSection(
         Text(
             text = stringResource(Res.string.sync_explain),
             color = colors.muted,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
+            style = AppTheme.typography.caption,
         )
 
         if (progress.isRunning) {
@@ -249,14 +245,14 @@ internal fun SongSyncSection(
                         )
                     },
                     color = colors.muted,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(LibraryTags.SYNC_PROGRESS_LABEL),
                 )
                 if (progress.currentTitle.isNotBlank()) {
                     Text(
                         text = progress.currentTitle,
                         color = colors.muted,
-                        fontSize = 11.sp,
+                        style = AppTheme.typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag(LibraryTags.SYNC_CURRENT_TITLE),

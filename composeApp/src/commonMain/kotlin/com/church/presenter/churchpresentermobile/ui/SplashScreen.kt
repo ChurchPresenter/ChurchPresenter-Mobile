@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.ui.theme.AppTypography
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -27,17 +29,13 @@ import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.LinearGradientShader
 import com.church.presenter.churchpresentermobile.ui.theme.SplashField
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -51,9 +49,8 @@ import org.jetbrains.compose.resources.stringResource
  */
 private class SplashMetrics(
     val crossWidth: Dp,
-    val title: TextUnit,
-    val tagline: TextUnit,
-    val taglineTracking: TextUnit,
+    val title: TypeStyle,
+    val tagline: TypeStyle,
     val gapAfterCross: Dp,
     val gapAfterTitle: Dp,
 ) {
@@ -62,11 +59,11 @@ private class SplashMetrics(
 
     companion object {
         val Phone = SplashMetrics(
-            crossWidth = 56.dp, title = 28.sp, tagline = 12.sp, taglineTracking = 0.1.em,
+            crossWidth = 56.dp, title = AppTypography::displayMedium, tagline = AppTypography::overline,
             gapAfterCross = 36.dp, gapAfterTitle = 14.dp,
         )
         val Tablet = SplashMetrics(
-            crossWidth = 86.dp, title = 54.sp, tagline = 15.sp, taglineTracking = 0.22.em,
+            crossWidth = 86.dp, title = AppTypography::displayLarge, tagline = AppTypography::labelLarge,
             gapAfterCross = 52.dp, gapAfterTitle = 22.dp,
         )
     }
@@ -171,9 +168,7 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
 
             Text(
                 text = stringResource(Res.string.app_title),
-                fontSize = m.title,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (-0.035).em,
+                style = m.title(AppTheme.typography),
                 color = colors.splashTitle
             )
 
@@ -195,9 +190,7 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
 private fun TaglineWord(text: String, color: Color, m: SplashMetrics) {
     Text(
         text = text,
-        fontSize = m.tagline,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = m.taglineTracking,
+        style = m.tagline(AppTheme.typography),
         color = color
     )
 }
@@ -206,8 +199,7 @@ private fun TaglineWord(text: String, color: Color, m: SplashMetrics) {
 private fun TaglineDot(color: Color, m: SplashMetrics) {
     Text(
         text = "  ·  ",
-        fontSize = m.tagline,
-        fontWeight = FontWeight.Bold,
+        style = m.tagline(AppTheme.typography),
         color = color
     )
 }

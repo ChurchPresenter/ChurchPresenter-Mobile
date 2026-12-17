@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_copyright
@@ -25,7 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_book_names_english
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_license_accept
@@ -59,7 +59,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
@@ -126,13 +125,12 @@ internal fun LicenceDialog(
                 Text(
                     stringResource(Res.string.bible_catalog_license_title),
                     color = colors.text,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleMedium,
                 )
                 Text(
                     stringResource(Res.string.bible_catalog_license_subtitle),
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
@@ -152,8 +150,7 @@ internal fun LicenceDialog(
                     Text(
                         stringResource(Res.string.bible_catalog_book_names_english),
                         color = colors.muted,
-                        fontSize = 12.sp,
-                        lineHeight = 17.sp,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                 }
@@ -161,8 +158,7 @@ internal fun LicenceDialog(
                     Text(
                         stringResource(Res.string.bibles_licence_reinstall, name),
                         color = colors.danger,
-                        fontSize = 12.sp,
-                        lineHeight = 17.sp,
+                        style = AppTheme.typography.caption,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                 }
@@ -211,8 +207,7 @@ private fun LicenceFacts(
                 Text(
                     name,
                     color = colors.text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyMediumSemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -242,8 +237,8 @@ private fun LicenceFacts(
 private fun FactLine(label: String, value: String) {
     val colors = LocalAppColors.current
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-        Text(label, color = colors.muted, fontSize = 11.sp, modifier = Modifier.width(90.dp))
-        Text(value, color = colors.text, fontSize = 12.sp, modifier = Modifier.weight(1f))
+        Text(label, color = colors.muted, style = AppTheme.typography.caption, modifier = Modifier.width(90.dp))
+        Text(value, color = colors.text, style = AppTheme.typography.caption, modifier = Modifier.weight(1f))
     }
 }
 
@@ -262,12 +257,11 @@ private fun LicenceNote(sourceNote: String) {
     ) {
         Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colors.accent))
         Column(Modifier.padding(start = 10.dp)) {
-            Text(sourceNote, color = colors.secondary, fontSize = 12.sp, lineHeight = 17.sp)
+            Text(sourceNote, color = colors.secondary, style = AppTheme.typography.caption)
             Text(
                 stringResource(Res.string.bible_catalog_license_body),
                 color = colors.secondary,
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 8.dp),
             )
         }

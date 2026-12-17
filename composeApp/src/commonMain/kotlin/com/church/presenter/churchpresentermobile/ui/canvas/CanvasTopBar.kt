@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -43,13 +42,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_end_live
 import com.church.presenter.churchpresentermobile.strings.canvas_go_live
@@ -72,6 +67,7 @@ import com.church.presenter.churchpresentermobile.strings.canvas_zoom_value
 import com.church.presenter.churchpresentermobile.strings.tab_more
 import com.church.presenter.churchpresentermobile.model.zoomedIn
 import com.church.presenter.churchpresentermobile.model.zoomedOut
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasPanel
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
@@ -110,9 +106,7 @@ internal fun CanvasTopBar(
                 Text(
                     text = state.document.title ?: stringResource(Res.string.canvas_untitled),
                     color = colors.text,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.025).em,
+                    style = AppTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -135,8 +129,7 @@ internal fun CanvasTopBar(
                         stringResource(Res.string.canvas_picture_failed).takeIf { state.pictureFailed },
                     ).joinToString(" · "),
                     color = colors.muted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = AppTheme.typography.labelSmall,
                 )
                 // Why Go Live did not stay up, in the danger red: in the grey subtitle
                 // it read as the button merely flashing.
@@ -144,8 +137,7 @@ internal fun CanvasTopBar(
                     Text(
                         text = liveNote,
                         color = colors.danger,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.overlineSpacing00,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag(CanvasTags.LIVE_NOTE),
@@ -228,8 +220,7 @@ private fun BackLink(onBack: () -> Unit) {
         Text(
             stringResource(Res.string.tab_more),
             color = colors.accent,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelLarge,
         )
     }
 }
@@ -286,9 +277,7 @@ private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
         Text(
             text = stringResource(Res.string.canvas_zoom_value, zoom),
             color = colors.text,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(min = 46.dp).testTag(CanvasTags.ZOOM_VALUE),
         )

@@ -44,10 +44,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.learn_all_posts
@@ -150,7 +148,7 @@ internal fun LearnContent(
         Text(
             text = stringResource(Res.string.learn_note),
             color = LocalAppColors.current.muted,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             modifier = Modifier.testTag(UiTags.LEARN_NOTE),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -210,7 +208,7 @@ private fun LoadFailed(onRetry: () -> Unit) {
         Text(
             text = stringResource(Res.string.learn_load_failed),
             color = colors.muted,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f),
         )
         StandardButton(
@@ -260,8 +258,7 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
             Text(
                 text = video.title,
                 color = colors.text,
-                fontSize = 14.5.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyMediumSemiBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -269,7 +266,7 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
                 Text(
                     text = video.description,
                     color = colors.muted,
-                    fontSize = 12.5.sp,
+                    style = AppTheme.typography.caption,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -360,15 +357,14 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
             Text(
                 text = (listOf(post.dayLabel()) + categories).joinToString(" · "),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = post.title,
                 color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelLarge,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -376,7 +372,7 @@ private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -
                 Text(
                     text = post.description,
                     color = colors.muted,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

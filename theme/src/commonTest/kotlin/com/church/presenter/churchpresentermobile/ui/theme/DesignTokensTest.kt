@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.isSpecified
 import kotlin.math.pow
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -305,15 +306,25 @@ class DesignTokensTest {
     // ── Type ─────────────────────────────────────────────────────────────
 
     @Test
-    fun theOverlineIsTheSmallestStyleAndTheOnlyOneSpacedOut() {
+    fun nothingIsSmallerThanTheOverlineAndOnlyTheOverlineIsSpacedOut() {
         val type = DefaultAppTypography
         val others = listOf(
+            type.displayLarge, type.displayMedium, type.displaySmall,
             type.titleLarge, type.titleMedium, type.titleSmall, type.bodyLarge, type.bodyMedium,
             type.labelLarge, type.labelMedium, type.labelSmall, type.caption,
         )
 
-        assertTrue(others.all { it.fontSize.value > type.overline.fontSize.value })
+        assertTrue(others.all { it.fontSize.value >= type.overline.fontSize.value })
+        assertTrue(others.none { it.letterSpacing.isSpecified && it.letterSpacing.value != 0f })
         assertTrue(type.overline.letterSpacing.value > 0f)
+    }
+
+    @Test
+    fun theDisplaysStepDownInSizeAndStartAboveTheLargestTitle() {
+        val type = DefaultAppTypography
+        assertTrue(type.displayLarge.fontSize.value > type.displayMedium.fontSize.value)
+        assertTrue(type.displayMedium.fontSize.value > type.displaySmall.fontSize.value)
+        assertTrue(type.displaySmall.fontSize.value > type.titleLarge.fontSize.value)
     }
 
     @Test
@@ -321,6 +332,18 @@ class DesignTokensTest {
         val type = DefaultAppTypography
         assertTrue(type.titleLarge.fontSize.value > type.titleMedium.fontSize.value)
         assertTrue(type.titleMedium.fontSize.value > type.titleSmall.fontSize.value)
+    }
+
+    @Test
+    fun everySizeIsEven() {
+        val type = DefaultAppTypography
+        val all = listOf(
+            type.displayLarge, type.displayMedium, type.displaySmall,
+            type.titleLarge, type.titleMedium, type.titleSmall, type.bodyLarge, type.bodyMedium,
+            type.labelLarge, type.labelMedium, type.labelSmall, type.caption, type.overline,
+        )
+
+        all.forEach { assertEquals(0f, it.fontSize.value % 2, "${it.fontSize} is not on the even scale") }
     }
 
     @Test

@@ -40,7 +40,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
@@ -128,7 +127,7 @@ fun LocalPhotosScreen(
             Text(
                 text = stringResource(Res.string.standalone_no_output),
                 color = colors.muted,
-                fontSize = 12.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.PHOTOS_NO_SERVER),
             )
         }
@@ -155,7 +154,7 @@ fun LocalPhotosScreen(
                 Text(
                     text = stringResource(Res.string.pictures_no_items),
                     color = colors.muted,
-                    fontSize = 14.sp,
+                    style = AppTheme.typography.bodyMedium,
                     modifier = Modifier.testTag(StandaloneTags.PHOTOS_EMPTY),
                 )
             }
@@ -225,7 +224,7 @@ private fun PhotoTile(
             Text(
                 text = photo.fileName,
                 color = colors.muted,
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.align(Alignment.Center).padding(8.dp),

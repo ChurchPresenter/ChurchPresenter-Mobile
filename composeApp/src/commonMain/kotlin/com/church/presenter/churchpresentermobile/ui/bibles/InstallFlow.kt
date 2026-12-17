@@ -21,8 +21,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.bibles_queued_detail
 import com.church.presenter.churchpresentermobile.strings.bibles_row_retry
@@ -52,7 +50,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.CatalogBible
@@ -121,9 +118,7 @@ private fun InstallHeader(bible: CatalogBible) {
             Text(
                 bible.displayName,
                 color = colors.text,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.025).em,
+                style = AppTheme.typography.titleMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -138,7 +133,7 @@ private fun InstallHeader(bible: CatalogBible) {
                         bible.sizeBytes.takeIf { it > 0 }?.let(::sizeLabel),
                     ).joinToString(" · "),
                     color = colors.muted,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                 )
                 Tag(bible.source.format.label, allCaps = false)
             }
@@ -271,8 +266,7 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
                             StepState.FAILED -> colors.danger
                             else -> colors.aheadInk
                         },
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.labelSmallBold,
                     )
                 }
             }
@@ -290,14 +284,12 @@ private fun Step(number: Int, state: StepState, title: String, detail: String, f
             Text(
                 title,
                 color = if (state == StepState.AHEAD) colors.muted else colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyMediumBold,
             )
             Text(
                 detail,
                 color = colors.muted,
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 5.dp),
             )
             if (fraction != null) {

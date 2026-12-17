@@ -24,13 +24,12 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.bibles_all_languages
 import com.church.presenter.churchpresentermobile.strings.bibles_done
 import com.church.presenter.churchpresentermobile.strings.bibles_language
 import com.church.presenter.churchpresentermobile.strings.bibles_on_this_device
 import com.church.presenter.churchpresentermobile.strings.bibles_search_languages
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +53,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -98,14 +96,12 @@ internal fun LanguageButton(
         Text(
             stringResource(Res.string.bibles_language),
             color = if (colors.isDark) colors.muted else colors.dim,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelSmall,
         )
         Text(
             name,
             color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.bodyMediumBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -113,8 +109,7 @@ internal fun LanguageButton(
         Text(
             grouped(count),
             color = if (colors.isDark) colors.muted else colors.dim,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelSmall,
         )
         Icon(
             vectorResource(
@@ -180,9 +175,7 @@ internal fun LanguagePicker(
                 Text(
                     stringResource(Res.string.bibles_language),
                     color = colors.text,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.025).em,
+                    style = AppTheme.typography.titleSmall,
                 )
                 StandardButton(
                     text = stringResource(Res.string.bibles_done),
@@ -260,12 +253,11 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
         Text(
             option.name,
             color = if (chosen) colors.accent else colors.text,
-            fontSize = 15.sp,
-            fontWeight = if (chosen) FontWeight.Bold else FontWeight.Medium,
+            style = if (chosen) AppTheme.typography.labelLarge else AppTheme.typography.labelLargeMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
-        Text(grouped(option.count), color = colors.muted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        Text(grouped(option.count), color = colors.muted, style = AppTheme.typography.labelSmall)
     }
 }

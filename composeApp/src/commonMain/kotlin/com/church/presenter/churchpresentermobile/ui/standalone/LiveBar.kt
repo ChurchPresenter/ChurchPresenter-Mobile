@@ -47,11 +47,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_live_collapse
@@ -158,8 +156,7 @@ fun LiveBar(
                 Text(
                     text = deck.title,
                     color = colors.text,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.labelMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -175,7 +172,7 @@ fun LiveBar(
                             deck.slides.size.toString(),
                         ),
                         color = colors.muted,
-                        fontSize = 11.sp,
+                        style = AppTheme.typography.caption,
                     )
                 }
             }
@@ -254,7 +251,12 @@ fun LiveChip(
     ) {
         StateLabel(isLive = isLive, isBlank = isBlank)
         if (deck.slides.size > 1) {
-            Text(text = "${index + 1}/${deck.slides.size}", color = colors.muted, fontSize = 11.sp, maxLines = 1)
+            Text(
+                text = "${index + 1}/${deck.slides.size}",
+                color = colors.muted,
+                style = AppTheme.typography.caption,
+                maxLines = 1,
+            )
         }
     }
 }

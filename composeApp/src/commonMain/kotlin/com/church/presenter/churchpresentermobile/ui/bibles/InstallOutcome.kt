@@ -15,8 +15,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_error_outline_outlined
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.bibles_done
 import com.church.presenter.churchpresentermobile.strings.bibles_failed_title
 import com.church.presenter.churchpresentermobile.strings.bibles_failure_checksum
@@ -47,14 +45,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallFailure
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -81,14 +78,12 @@ internal fun FailureNote(state: InstallState.Failed) {
             Text(
                 stringResource(Res.string.bibles_failed_title, state.bible.displayName),
                 color = colors.danger,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.labelMediumBold,
             )
             Text(
                 failureText(state.failure),
                 color = colors.secondary,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = 6.dp),
             )
         }
@@ -137,6 +132,7 @@ internal fun ReadyView(state: InstallState.Done, actions: InstallActions) {
 @Composable
 internal fun ReadyHeader(title: String, body: String, fileName: String) {
     val colors = LocalAppColors.current
+    val fileNameStyle = AppTheme.typography.caption.toSpanStyle().copy(color = colors.secondary)
     Column(
         Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -152,9 +148,7 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
         Text(
             stringResource(Res.string.bibles_ready_title, title),
             color = colors.text,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.025).em,
+            style = AppTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 18.dp),
         )
@@ -162,11 +156,10 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
             buildAnnotatedString {
                 append(body)
                 append('\n')
-                withStyle(SpanStyle(color = colors.secondary, fontFamily = MonoFamily)) { append(fileName) }
+                withStyle(fileNameStyle) { append(fileName) }
             },
             color = colors.muted,
-            fontSize = 13.sp,
-            lineHeight = 20.sp,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 9.dp),
         )

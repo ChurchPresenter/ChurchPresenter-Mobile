@@ -45,9 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -279,7 +277,7 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
         Text(
             text = error,
             color = colors.danger,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f)
         )
         StandardButton(
@@ -365,8 +363,7 @@ fun BibleBooksScreen(
                 Text(
                     text = stringResource(Res.string.bible_no_match),
                     color = colors.muted,
-                    fontSize = 15.sp
-                )
+                    style = AppTheme.typography.labelLargeRegular)
             }
             books.isEmpty() && !isLoading -> Box(
                 modifier = Modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_BOOKS),
@@ -375,8 +372,7 @@ fun BibleBooksScreen(
                 Text(
                     text = stringResource(Res.string.bible_no_books),
                     color = colors.muted,
-                    fontSize = 15.sp
-                )
+                    style = AppTheme.typography.labelLargeRegular)
             }
             books.isNotEmpty() -> {
                 val listState = rememberLazyListState()
@@ -410,15 +406,14 @@ private fun BibleBookRow(book: BibleBook, onSelect: () -> Unit) {
     ) {
         Text(
             text = book.displayName,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.bodyLargeMedium,
             color = colors.text,
             modifier = Modifier.weight(1f)
         )
         if (book.totalChapters > 0) {
             Text(
                 text = stringResource(Res.string.bible_chapters_count, book.totalChapters),
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 color = colors.dim
             )
         }

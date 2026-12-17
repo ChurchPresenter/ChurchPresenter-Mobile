@@ -35,10 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_add_to_schedule
 import com.church.presenter.churchpresentermobile.strings.media_choose_file
@@ -58,6 +55,7 @@ import com.church.presenter.churchpresentermobile.strings.media_uploads_disabled
 import com.church.presenter.churchpresentermobile.strings.media_will_send
 import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
@@ -122,7 +120,7 @@ internal fun ColumnScope.MediaSendPane(
             stringResource(Res.string.media_target_none)
         },
         color = if (sendTarget != null) colors.secondary else colors.muted,
-        fontSize = 12.sp,
+        style = AppTheme.typography.caption,
         modifier = Modifier.testTag(UiTags.MEDIA_WILL_SEND),
     )
 
@@ -208,9 +206,7 @@ private fun ColumnScope.MediaSourcePicker(
     Text(
         stringResource(Res.string.media_source_label),
         color = colors.muted,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.05.em,
+        style = AppTheme.typography.overlineSpacing04,
     )
     Spacer(Modifier.height(8.dp))
     SegmentedButton(
@@ -267,10 +263,18 @@ private fun ColumnScope.UploadsDisabled() {
             modifier = Modifier.size(18.dp),
         )
         Spacer(Modifier.size(8.dp))
-        Text(stringResource(Res.string.media_uploads_disabled), color = colors.muted, fontSize = 13.sp)
+        Text(
+            stringResource(Res.string.media_uploads_disabled),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+        )
     }
     Spacer(Modifier.height(8.dp))
-    Text(stringResource(Res.string.media_uploads_disabled_hint), color = colors.muted, fontSize = 12.sp)
+    Text(
+        stringResource(Res.string.media_uploads_disabled_hint),
+        color = colors.muted,
+        style = AppTheme.typography.caption,
+    )
 }
 
 /** Choose a file, then watch it go up. */

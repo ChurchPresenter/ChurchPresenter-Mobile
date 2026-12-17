@@ -35,10 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_go_live
 import com.church.presenter.churchpresentermobile.strings.cd_delete
@@ -53,6 +51,7 @@ import com.church.presenter.churchpresentermobile.strings.qa_badge_live
 import com.church.presenter.churchpresentermobile.strings.qa_upvotes_count
 import com.church.presenter.churchpresentermobile.model.Question
 import com.church.presenter.churchpresentermobile.model.QuestionStatus
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,15 +93,14 @@ internal fun QuestionCard(
                 if (question.submitterName.isNotBlank()) {
                     Text(
                         question.submitterName,
-                        fontSize = 11.sp,
+                        style = AppTheme.typography.caption,
                         color = colors.muted,
                     )
                     Spacer(Modifier.height(2.dp))
                 }
                 Text(
                     question.text,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = AppTheme.typography.bodyMediumMedium,
                     color = if (isPending && !isLive) colors.muted else colors.text,
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis
@@ -126,7 +124,7 @@ internal fun QuestionCard(
                 Spacer(Modifier.width(4.dp))
                 Text(
                     stringResource(Res.string.qa_upvotes_count, question.upvotes),
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     color = colors.muted,
                     modifier = Modifier.testTag(UiTags.qaVotes(question.id)),
                 )

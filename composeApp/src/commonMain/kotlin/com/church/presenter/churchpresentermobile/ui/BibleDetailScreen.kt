@@ -39,13 +39,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.bible_multi_select_count
 import com.church.presenter.churchpresentermobile.strings.bible_no_verses
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
@@ -282,8 +280,7 @@ internal fun ChaptersGrid(
             ) {
                 Text(
                     text = "$chapter",
-                    fontSize = 15.sp,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    style = if (isSelected) AppTheme.typography.labelLarge else AppTheme.typography.labelLargeMedium,
                     color = if (isSelected) colors.accent else colors.text
                 )
             }
@@ -313,8 +310,7 @@ private fun VersesList(
             Text(
                 text = stringResource(Res.string.bible_no_verses),
                 color = colors.muted,
-                fontSize = 15.sp
-            )
+                style = AppTheme.typography.labelLargeRegular)
         }
         return
     }
@@ -323,8 +319,7 @@ private fun VersesList(
         if (isMultiSelectMode && selectedVerseIndices.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.bible_multi_select_count, selectedVerseIndices.size),
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSmall,
                 color = colors.accent,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -403,9 +398,7 @@ private fun VerseRow(
     ) {
         Text(
             text = "${verse.number}",
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = FontFamily.Monospace,
+            style = AppTheme.typography.labelSmall,
             color = colors.accent,
             modifier = Modifier.padding(top = 2.dp).widthIn(min = 18.dp),
         )
@@ -434,5 +427,5 @@ private fun VerseRow(
 
 @Composable
 private fun VerseText(text: String, color: Color) {
-    Text(text = text, fontSize = 14.sp, lineHeight = (14 * 1.7).sp, color = color)
+    Text(text = text, style = AppTheme.typography.bodyMedium, color = color)
 }

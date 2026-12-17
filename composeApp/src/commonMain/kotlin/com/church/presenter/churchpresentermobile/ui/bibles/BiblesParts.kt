@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,15 +21,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.Testament
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-
-internal val MonoFamily: FontFamily = FontFamily.Monospace
 
 /** The small caps overline the design uses above every group: "ON THIS DEVICE", "1 · SOURCE FILE". */
 @Composable
@@ -39,9 +33,7 @@ internal fun Overline(text: String, modifier: Modifier = Modifier, color: Color 
     Text(
         text = text.uppercase(),
         color = color,
-        fontSize = 11.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.09.em,
+        style = AppTheme.typography.overline,
         modifier = modifier,
     )
 }
@@ -72,7 +64,7 @@ internal fun FactRows(rows: List<Pair<String, @Composable RowScope.() -> Unit>>,
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(label, color = colors.muted, fontSize = 13.sp)
+                    Text(label, color = colors.muted, style = AppTheme.typography.caption)
                     Row(verticalAlignment = Alignment.CenterVertically) { value() }
                 }
             }
@@ -86,8 +78,7 @@ internal fun FactValue(text: String) {
     Text(
         text = text,
         color = LocalAppColors.current.text,
-        fontSize = 13.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.labelMedium,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.padding(start = 16.dp),
@@ -98,7 +89,6 @@ internal fun FactValue(text: String) {
 @Composable
 internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {
     val colors = LocalAppColors.current
-    val fontSize: TextUnit = if (testament == Testament.FULL) 9.sp else 11.sp
     Box(
         modifier = Modifier
             .size(size)
@@ -109,10 +99,7 @@ internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {
         Text(
             text = testament.label,
             color = colors.testamentColor(testament),
-            fontSize = fontSize,
-            fontWeight = FontWeight.Bold,
-            fontFamily = MonoFamily,
-            letterSpacing = (-0.02).em,
+            style = AppTheme.typography.caption,
         )
     }
 }

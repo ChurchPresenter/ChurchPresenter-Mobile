@@ -16,12 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_col_author
 import com.church.presenter.churchpresentermobile.strings.report_col_bible
@@ -35,6 +32,7 @@ import com.church.presenter.churchpresentermobile.strings.report_col_used
 import com.church.presenter.churchpresentermobile.strings.report_col_verse
 import com.church.presenter.churchpresentermobile.model.SongSummary
 import com.church.presenter.churchpresentermobile.model.VerseSummary
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -130,9 +128,7 @@ private fun ReportTable(
                 Text(
                     text = column.title.uppercase(),
                     color = colors.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.05.em,
+                    style = AppTheme.typography.overlineSpacing04,
                     modifier = Modifier.width(column.width),
                 )
             }
@@ -148,8 +144,7 @@ private fun ReportTable(
                         Text(
                             text = cell,
                             color = tint ?: colors.text,
-                            fontSize = 13.sp,
-                            fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal,
+                            style = if (bold) AppTheme.typography.labelMedium else AppTheme.typography.caption,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.width(column.width).padding(end = 8.dp),

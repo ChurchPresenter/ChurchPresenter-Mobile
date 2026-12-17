@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
@@ -38,14 +37,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.label_live
 import com.church.presenter.churchpresentermobile.strings.song_detail_no_lyrics
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SongDetail
@@ -116,8 +112,7 @@ fun SongDetailScreen(
                     Text(
                         text = error,
                         color = colors.danger,
-                        fontSize = 14.sp
-                    )
+                        style = AppTheme.typography.bodyMedium)
                 }
 
                 detail != null -> {
@@ -149,9 +144,7 @@ fun SongDetailScreen(
                                     modifier = Modifier.testTag(UiTags.SONG_DETAIL_PLAIN_TEXT),
                                     text = detail.plainText!!,
                                     color = colors.secondary,
-                                    fontSize = 14.sp,
-                                    lineHeight = (14 * 1.75).sp
-                                )
+                                    style = AppTheme.typography.bodyMedium)
                             }
                         }
                     } else {
@@ -162,7 +155,7 @@ fun SongDetailScreen(
                             Text(
                                 text = stringResource(Res.string.song_detail_no_lyrics),
                                 color = colors.muted,
-                                fontSize = 14.sp,
+                                style = AppTheme.typography.bodyMedium,
                                 fontStyle = FontStyle.Italic
                             )
                         }
@@ -308,9 +301,7 @@ private fun VerseCard(
             Text(
                 text = label.uppercase(),
                 color = colors.muted,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.05.em,
+                style = AppTheme.typography.overlineSpacing04,
             )
             if (cue != null) SectionCueChip(cue, Modifier.weight(1f, fill = false).testTag(UiTags.verseCue(index)))
             Spacer(modifier = Modifier.weight(1f))
@@ -330,8 +321,7 @@ private fun VerseCard(
             Text(
                 text = Chords.stripChords(verse.displayText),
                 color = colors.secondary,
-                fontSize = 14.sp,
-                lineHeight = (14 * 1.75).sp,
+                style = AppTheme.typography.bodyMedium,
             )
         }
     }
@@ -356,15 +346,12 @@ private fun ChordChart(text: String) {
                         Text(
                             text = segment.chord,
                             color = colors.accent,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            fontFamily = FontFamily.Monospace,
+                            style = AppTheme.typography.labelSmall,
                         )
                         Text(
                             text = segment.text,
                             color = colors.secondary,
-                            fontSize = 14.sp,
-                            lineHeight = (14 * 1.4).sp,
+                            style = AppTheme.typography.bodyMedium,
                         )
                     }
                 }

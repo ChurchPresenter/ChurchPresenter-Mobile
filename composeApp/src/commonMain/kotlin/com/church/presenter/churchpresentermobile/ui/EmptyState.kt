@@ -11,10 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -51,15 +49,13 @@ fun EmptyState(
             Text(
                 text = title,
                 color = colors.text,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelLarge,
                 textAlign = TextAlign.Center,
             )
             Text(
                 text = body,
                 color = colors.muted,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
+                style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
             )
             if (actionLabel != null && actionIcon != null && onAction != null) {

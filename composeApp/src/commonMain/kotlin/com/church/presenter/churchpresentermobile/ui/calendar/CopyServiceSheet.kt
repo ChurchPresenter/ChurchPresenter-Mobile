@@ -22,10 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -56,6 +54,7 @@ import com.church.presenter.churchpresentermobile.calendar.shortDate
 import com.church.presenter.churchpresentermobile.model.PlanRow
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.model.RowKind
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
@@ -161,8 +160,7 @@ private fun HowManyTimesRow(countText: String, onCount: (String) -> Unit) {
         Text(
             text = stringResource(Res.string.calendar_how_many_times),
             color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.bodyMediumMedium,
             modifier = Modifier.weight(1f),
         )
         TextField(
@@ -200,8 +198,13 @@ private fun DatesPreview(dates: List<LocalDate>) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("${index + 1}", color = colors.muted, fontSize = 12.sp, modifier = Modifier.width(ORDINAL_WIDTH))
-                Text(longDate(date), color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(
+                    "${index + 1}",
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
+                    modifier = Modifier.width(ORDINAL_WIDTH),
+                )
+                Text(longDate(date), color = colors.text, style = AppTheme.typography.labelMedium)
             }
         }
     }

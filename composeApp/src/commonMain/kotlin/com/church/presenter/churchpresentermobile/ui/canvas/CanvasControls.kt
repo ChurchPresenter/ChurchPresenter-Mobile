@@ -24,10 +24,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /*
  * The parts every canvas panel is built from — the design's toggle rows, sliders,
@@ -68,9 +66,7 @@ internal fun PanelSectionLabel(text: String, first: Boolean = false) {
     Text(
         text = text.uppercase(),
         color = colors.muted,
-        fontSize = 10.5.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.09.em,
+        style = AppTheme.typography.overline,
         modifier = Modifier.padding(top = if (first) 2.dp else 14.dp, bottom = 9.dp),
     )
 }
@@ -109,6 +105,6 @@ internal fun OptionTile(
             tint = if (active) colors.accent else colors.secondary,
             modifier = iconModifier.size(18.dp),
         )
-        if (showLabel) Text(label, color = tint, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+        if (showLabel) Text(label, color = tint, style = AppTheme.typography.labelSmall)
     }
 }

@@ -43,9 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_align_center
 import com.church.presenter.churchpresentermobile.strings.canvas_align_left
@@ -339,8 +337,7 @@ private fun LineEndChoice(
         Text(
             stringResource(caption),
             color = canvasColors.muted,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelSmall,
             modifier = Modifier.padding(top = 6.dp),
         )
     }

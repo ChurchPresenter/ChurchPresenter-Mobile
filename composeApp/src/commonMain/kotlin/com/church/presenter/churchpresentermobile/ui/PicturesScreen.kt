@@ -50,8 +50,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -197,7 +197,7 @@ fun PicturesScreen(
                 Text(
                     text = error ?: stringResource(Res.string.pictures_loading_error),
                     color = colors.danger,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.weight(1f).testTag(UiTags.PICTURES_ERROR)
                 )
                 StandardButton(
@@ -264,7 +264,7 @@ fun PicturesScreen(
                         Text(
                             text = stringResource(Res.string.pictures_no_items),
                             color = colors.muted,
-                            fontSize = 15.sp,
+                            style = AppTheme.typography.labelLargeRegular,
                             modifier = Modifier.testTag(UiTags.PICTURES_EMPTY)
                         )
                     }

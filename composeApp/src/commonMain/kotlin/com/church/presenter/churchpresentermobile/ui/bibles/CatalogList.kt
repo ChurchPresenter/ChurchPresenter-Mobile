@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_empty_hint
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_error_generic
 import com.church.presenter.churchpresentermobile.strings.bible_catalog_error_network
@@ -39,6 +38,7 @@ import com.church.presenter.churchpresentermobile.strings.bibles_row_queued
 import com.church.presenter.churchpresentermobile.strings.bibles_row_retry
 import com.church.presenter.churchpresentermobile.strings.bibles_translations_count
 import com.church.presenter.churchpresentermobile.strings.bibles_try_again
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,7 +55,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -88,7 +87,11 @@ internal fun CatalogList(
                 ProgressSpinner(
                     size = SpinnerSize.Regular,
                 )
-                Text(stringResource(Res.string.bibles_catalog_loading), color = colors.muted, fontSize = 13.sp)
+                Text(
+                    stringResource(Res.string.bibles_catalog_loading),
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
+                )
             }
         }
         ui.snapshot.isUnavailable -> CatalogFailed(ui.snapshot, actions.onRetry, modifier)
@@ -144,7 +147,7 @@ private fun CatalogOverline(ui: CatalogUi) {
                 days.toInt(),
             ),
             color = colors.muted,
-            fontSize = 11.sp,
+            style = AppTheme.typography.caption,
         )
     }
 }
@@ -155,8 +158,7 @@ private fun Notice(text: String, tag: String?) {
     Text(
         text,
         color = colors.secondary,
-        fontSize = 12.sp,
-        lineHeight = 17.sp,
+        style = AppTheme.typography.caption,
         modifier = Modifier
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .fillMaxWidth()
@@ -176,13 +178,12 @@ private fun NoMatch() {
         Text(
             stringResource(Res.string.bibles_no_match),
             color = colors.text,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelLarge,
         )
         Text(
             stringResource(Res.string.bible_catalog_empty_hint),
             color = colors.muted,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp),
         )
@@ -207,13 +208,12 @@ private fun CatalogFailed(snapshot: CatalogSnapshot, onRetry: () -> Unit, modifi
         Text(
             stringResource(Res.string.bibles_catalog_failed_title),
             color = colors.text,
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleSmall,
         )
         Text(
             reason,
             color = colors.muted,
-            fontSize = 13.sp,
+            style = AppTheme.typography.caption,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 8.dp, bottom = 20.dp),
         )
@@ -252,8 +252,7 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
             Text(
                 bible.displayName,
                 color = colors.text,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyMediumBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -265,7 +264,7 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
                 Text(
                     bible.languageLabel,
                     color = colors.muted,
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -292,8 +291,7 @@ private fun RowAction(row: CatalogRow) {
             Text(
                 "${(status.fraction * PERCENT).toInt()}%",
                 color = colors.accent,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.labelSmall,
                 modifier = Modifier.padding(bottom = 6.dp),
             )
             LinearProgress(status.fraction, ProgressStatus.Running)

@@ -44,11 +44,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_align
 import com.church.presenter.churchpresentermobile.strings.canvas_back
@@ -151,9 +148,7 @@ internal fun ToolOptionsPanel(
                 Text(
                     stringResource(spec.label),
                     color = colors.text,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.02).em,
+                    style = AppTheme.typography.bodyLargeBold,
                     modifier = Modifier.weight(1f),
                 )
                 ChromeToggle(
@@ -284,8 +279,7 @@ private fun SelectPanel(
     Text(
         stringResource(Res.string.canvas_select_hint),
         color = canvasColors.muted,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
+        style = AppTheme.typography.caption,
         modifier = Modifier.padding(top = 12.dp),
     )
 }

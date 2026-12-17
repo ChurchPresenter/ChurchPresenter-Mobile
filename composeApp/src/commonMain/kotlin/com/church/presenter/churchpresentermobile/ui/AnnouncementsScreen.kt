@@ -39,7 +39,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -248,7 +247,7 @@ fun AnnouncementsScreen(
                 AnnouncementType.CLOCK, AnnouncementType.COUNT_UP -> Text(
                     if (form.type == AnnouncementType.CLOCK) stringResource(Res.string.announcements_clock_desc)
                     else stringResource(Res.string.announcements_count_up_desc),
-                    color = colors.muted, fontSize = 13.sp,
+                    color = colors.muted, style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.ANNOUNCE_TIMER_DESC),
                 )
             }
@@ -334,9 +333,7 @@ fun AnnouncementsScreen(
                 Text(
                     stringResource(Res.string.announcements_saved_label),
                     color = colors.muted,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.05.em,
+                    style = AppTheme.typography.overlineSpacing04,
                     modifier = Modifier.weight(1f),
                 )
                 StandardButton(
@@ -351,7 +348,7 @@ fun AnnouncementsScreen(
                 Text(
                     stringResource(Res.string.announcements_no_saved),
                     color = colors.muted,
-                    fontSize = 13.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.ANNOUNCE_NO_SAVED),
                 )
             } else {
@@ -395,9 +392,7 @@ private fun Overline(label: String) {
     Text(
         label.uppercase(),
         color = colors.muted,
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.05.em,
+        style = AppTheme.typography.overlineSpacing04,
     )
     Spacer(Modifier.height(8.dp))
 }
@@ -483,13 +478,12 @@ private fun SavedRow(
             modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.accentTint),
             contentAlignment = Alignment.Center,
         ) {
-            Text("Aa", color = colors.accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text("Aa", color = colors.accent, style = AppTheme.typography.labelSmallBold)
         }
         Text(
             label,
             color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.bodyMediumMedium,
             modifier = Modifier.weight(1f),
             maxLines = 1,
         )

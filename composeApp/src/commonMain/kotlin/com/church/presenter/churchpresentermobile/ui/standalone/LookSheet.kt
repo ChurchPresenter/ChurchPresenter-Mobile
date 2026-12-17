@@ -27,10 +27,8 @@ import com.church.presenter.churchpresentermobile.composables.button.StandardBut
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.standalone_accent_colour
@@ -179,8 +177,7 @@ internal fun LookSheetContent(
         Text(
             text = stringResource(Res.string.standalone_advanced),
             color = colors.text,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleMedium,
         )
         backdropControls()
         LookPhoto(theme, onThemeChange)

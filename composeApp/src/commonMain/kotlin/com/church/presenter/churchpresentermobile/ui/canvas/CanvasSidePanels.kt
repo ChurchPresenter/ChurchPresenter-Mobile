@@ -50,12 +50,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_drag_hint
 import com.church.presenter.churchpresentermobile.strings.canvas_files_hint
@@ -78,6 +75,7 @@ import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.ImageSource
 import com.church.presenter.churchpresentermobile.model.InkKind
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasPanel
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
@@ -109,8 +107,7 @@ internal fun LayersPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit,
             Text(
                 stringResource(Res.string.canvas_layers),
                 color = colors.text,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold,
+                style = AppTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f),
             )
             StandardButton(
@@ -190,8 +187,7 @@ private fun LayerRow(
         Text(
             text = element.layerName(),
             color = if (selected) colors.accent else colors.text,
-            fontSize = 14.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = if (selected) AppTheme.typography.bodyMediumBold else AppTheme.typography.bodyMediumMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
@@ -259,9 +255,7 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
                 if (state.replaceTarget != null) Res.string.canvas_replace_image else Res.string.canvas_insert_image,
             ).uppercase(),
             color = colors.muted,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.09.em,
+            style = AppTheme.typography.overline,
             modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 10.dp),
         )
         listOf(
@@ -298,9 +292,7 @@ internal fun InsertImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> 
         Text(
             text = stringResource(Res.string.canvas_drag_hint),
             color = colors.muted,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelSmall,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .padding(top = 12.dp)
@@ -356,8 +348,8 @@ private fun InsertSource(row: InsertRow, active: Boolean, onClick: () -> Unit) {
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(stringResource(row.title), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text(stringResource(row.hint), color = colors.muted, fontSize = 12.sp)
+            Text(stringResource(row.title), color = colors.text, style = AppTheme.typography.labelLarge)
+            Text(stringResource(row.hint), color = colors.muted, style = AppTheme.typography.caption)
         }
     }
 }

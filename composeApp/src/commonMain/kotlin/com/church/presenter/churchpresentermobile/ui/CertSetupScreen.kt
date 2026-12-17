@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -39,11 +38,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cert_setup_done_button
 import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_body
@@ -66,6 +62,7 @@ import com.church.presenter.churchpresentermobile.strings.cert_setup_subtitle
 import com.church.presenter.churchpresentermobile.strings.cert_setup_title
 import com.church.presenter.churchpresentermobile.getPlatform
 import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -103,13 +100,13 @@ fun CertSetupScreen(
                     Column {
                         Text(
                             text = stringResource(Res.string.cert_setup_title),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = AppTheme.typography.titleMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = stringResource(Res.string.cert_setup_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = AppTheme.typography.caption,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -162,7 +159,7 @@ fun CertSetupScreen(
                 }
                 Text(
                     text = stringResource(Res.string.cert_setup_intro),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f)
                 )
@@ -176,7 +173,7 @@ fun CertSetupScreen(
                 // Short instruction — where to find the QR code on desktop
                 Text(
                     text = stringResource(Res.string.cert_setup_scan_desktop_hint),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
@@ -200,7 +197,7 @@ fun CertSetupScreen(
                 SetupStep(number = "2", title = stringResource(Res.string.cert_setup_step2_ios_title)) {
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_ios_body),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -208,7 +205,7 @@ fun CertSetupScreen(
                 SetupStep(number = "3", title = stringResource(Res.string.cert_setup_step3_ios_title)) {
                     Text(
                         text = stringResource(Res.string.cert_setup_step3_ios_body),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -221,7 +218,7 @@ fun CertSetupScreen(
                 ) {
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_android_body),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -232,7 +229,7 @@ fun CertSetupScreen(
                 ) {
                     Text(
                         text = stringResource(Res.string.cert_setup_android_unknown_sources_body),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -244,7 +241,7 @@ fun CertSetupScreen(
             SetupStep(number = "✓", title = stringResource(Res.string.cert_setup_fingerprint_title)) {
                 Text(
                     text = stringResource(Res.string.cert_setup_fingerprint_body),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = AppTheme.typography.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(6.dp))
@@ -256,11 +253,7 @@ fun CertSetupScreen(
                     ) {
                         Text(
                             text = certFingerprint,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 10.sp
-                            ),
+                            style = AppTheme.typography.caption,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             softWrap = true,
                             overflow = TextOverflow.Visible,
@@ -273,7 +266,7 @@ fun CertSetupScreen(
                 } else {
                     Text(
                         text = stringResource(Res.string.cert_setup_fingerprint_unavailable),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = AppTheme.typography.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                         modifier = Modifier.testTag(UiTags.CERT_NO_FINGERPRINT),
                     )
@@ -302,7 +295,7 @@ fun CertSetupScreen(
 
             Text(
                 text = stringResource(Res.string.cert_setup_skip_note),
-                style = MaterialTheme.typography.bodySmall,
+                style = AppTheme.typography.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
@@ -340,15 +333,12 @@ private fun SetupStep(
             ) {
                 Text(
                     text = number,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    fontWeight = FontWeight.Bold
-                )
+                    style = AppTheme.typography.labelSmallBold,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer)
             }
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.titleSmallSemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f),   // ← prevents overflow on narrow screens
                 overflow = TextOverflow.Ellipsis,

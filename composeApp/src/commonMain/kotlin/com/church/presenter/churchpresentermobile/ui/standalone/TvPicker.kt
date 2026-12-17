@@ -24,9 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_picker_failed
@@ -109,21 +107,20 @@ internal fun TvPickerContent(
         Text(
             text = stringResource(Res.string.tv_picker_title),
             color = colors.text,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.titleMedium,
         )
         if (tvs.isEmpty()) {
             Text(
                 text = stringResource(Res.string.tv_picker_hint),
                 color = colors.muted,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.TVS_EMPTY),
             )
         } else if (!canSend) {
             Text(
                 text = stringResource(Res.string.tv_picker_needs_source),
                 color = colors.muted,
-                fontSize = 13.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(StandaloneTags.TVS_NEED_SOURCE),
             )
         }
@@ -168,18 +165,18 @@ private fun TvRow(
             modifier = Modifier.size(20.dp),
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = tv.name, color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(text = tv.name, color = colors.text, style = AppTheme.typography.bodyMediumMedium)
             when {
                 failed -> Text(
                     text = stringResource(Res.string.tv_picker_failed),
                     color = colors.danger,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(StandaloneTags.tvFailed(tv.name)),
                 )
                 showing -> Text(
                     text = stringResource(Res.string.tv_picker_showing),
                     color = colors.accent,
-                    fontSize = 12.sp,
+                    style = AppTheme.typography.caption,
                 )
             }
         }

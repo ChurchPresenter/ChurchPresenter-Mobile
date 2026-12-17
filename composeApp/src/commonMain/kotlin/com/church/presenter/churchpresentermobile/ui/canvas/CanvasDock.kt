@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import androidx.compose.foundation.background
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
@@ -34,11 +33,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_add_page
 import com.church.presenter.churchpresentermobile.strings.canvas_opacity
@@ -54,6 +50,7 @@ import com.church.presenter.churchpresentermobile.model.inkPalette
 import com.church.presenter.churchpresentermobile.model.mixedInto
 import com.church.presenter.churchpresentermobile.model.PenOptions
 import com.church.presenter.churchpresentermobile.model.paletteSlots
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
@@ -275,9 +272,7 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
                 Text(
                     text = "${index + 1}",
                     color = if (current) colors.accent else colors.muted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
+                    style = AppTheme.typography.caption,
                 )
             }
         }

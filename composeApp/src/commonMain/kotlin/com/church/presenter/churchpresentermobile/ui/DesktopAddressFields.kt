@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
@@ -128,8 +127,7 @@ fun DesktopAddressFields(
             Text(
                 text = stringResource(Res.string.sync_address_hint),
                 color = colors.muted,
-                fontSize = 11.sp,
-                lineHeight = 16.sp,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.ADDRESS_HINT),
             )
         }

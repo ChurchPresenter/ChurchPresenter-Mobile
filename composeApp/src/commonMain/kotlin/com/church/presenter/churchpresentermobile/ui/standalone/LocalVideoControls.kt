@@ -24,10 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.menu.Menu
 import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
@@ -60,6 +58,7 @@ import com.church.presenter.churchpresentermobile.strings.local_media_when_ends
 import com.church.presenter.churchpresentermobile.strings.standalone_blank
 import com.church.presenter.churchpresentermobile.strings.standalone_clear
 import com.church.presenter.churchpresentermobile.strings.standalone_live
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
@@ -81,8 +80,7 @@ internal fun VideoNowPlaying(title: String?, status: LocalVideoStatus) {
     Text(
         title ?: stringResource(Res.string.local_media_no_video),
         color = colors.text,
-        fontSize = 16.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.bodyLargeSemiBold,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.testTag(VideoTags.TITLE),
@@ -91,8 +89,11 @@ internal fun VideoNowPlaying(title: String?, status: LocalVideoStatus) {
     Text(
         stringResource(label),
         color = tint,
-        fontSize = 12.sp,
-        fontWeight = if (status == LocalVideoStatus.PLAYING_LIVE) FontWeight.SemiBold else FontWeight.Normal,
+        style = if (status == LocalVideoStatus.PLAYING_LIVE) {
+            AppTheme.typography.labelSmall
+        } else {
+            AppTheme.typography.caption
+        },
         modifier = Modifier.testTag(VideoTags.STATUS),
     )
 }
@@ -188,7 +189,7 @@ internal fun VideoOptionsCard(
         Text(
             stringResource(Res.string.local_media_sound_phone_hint),
             color = colors.muted,
-            fontSize = 12.sp,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp).testTag(VideoTags.SOUND_HINT),
         )
     }
@@ -218,8 +219,7 @@ private fun <T> OptionRow(
         Text(
             label,
             color = colors.text,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.bodyMediumMedium,
             modifier = Modifier.weight(1f),
         )
         Box {
@@ -227,8 +227,7 @@ private fun <T> OptionRow(
                 Text(
                     stringResource(optionLabel(selected)),
                     color = if (accent) colors.accent else colors.muted,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
+                    style = AppTheme.typography.bodyMediumMedium,
                 )
                 Icon(
                     vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),

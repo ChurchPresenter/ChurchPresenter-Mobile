@@ -47,10 +47,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.announcements_title
@@ -65,6 +63,7 @@ import com.church.presenter.churchpresentermobile.strings.tab_bible
 import com.church.presenter.churchpresentermobile.strings.tab_songs
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -113,13 +112,12 @@ fun ServiceOrderDrawerContent(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.schedule_drawer_title),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.titleLarge,
                     color = colors.text,
                 )
                 Text(
                     text = stringResource(Res.string.schedule_drawer_item_count, entries.size),
-                    fontSize = 11.sp,
+                    style = AppTheme.typography.caption,
                     color = colors.muted,
                     modifier = Modifier.testTag(UiTags.DRAWER_COUNT),
                 )
@@ -153,7 +151,7 @@ fun ServiceOrderDrawerContent(
                 Text(
                     text = stringResource(Res.string.schedule_drawer_empty),
                     color = colors.muted,
-                    fontSize = 14.sp,
+                    style = AppTheme.typography.bodyMedium,
                     modifier = Modifier.testTag(UiTags.DRAWER_EMPTY),
                 )
             }
@@ -228,15 +226,14 @@ private fun ServiceOrderRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = entry.title,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.labelMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 color = colors.text,
             )
             Text(
                 text = stringResource(style.label),
-                fontSize = 11.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 color = if (isLive) colors.accent else colors.muted,
             )

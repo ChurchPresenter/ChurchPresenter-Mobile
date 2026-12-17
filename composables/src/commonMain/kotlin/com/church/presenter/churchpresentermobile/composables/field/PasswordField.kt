@@ -9,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -19,8 +18,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_visibility_outlined
 import org.jetbrains.compose.resources.vectorResource
 
 /**
- * The Text field board's password variant: dots, and an eye button that shows the value in
- * monospace, so similar characters can be told apart.
+ * The Text field board's password variant: dots, and an eye button that shows the value.
  *
  * @param value the password.
  * @param onValueChange called with the new text as it is typed.
@@ -74,6 +72,5 @@ fun PasswordField(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
         interactionSource = interactionSource,
-        valueFont = FontFamily.Monospace.takeIf { shown },
     )
 }

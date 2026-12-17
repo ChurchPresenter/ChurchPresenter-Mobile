@@ -24,13 +24,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_legend_songs
 import com.church.presenter.churchpresentermobile.strings.report_legend_verses
 import com.church.presenter.churchpresentermobile.strings.report_over_time
 import com.church.presenter.churchpresentermobile.model.ActivityPoint
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -116,7 +116,7 @@ private fun TickLabels(labels: List<String>) {
             Text(
                 text = if (index % every == 0) label else "",
                 color = colors.muted,
-                fontSize = 10.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 softWrap = false,
                 textAlign = TextAlign.Start,
@@ -131,6 +131,6 @@ private fun LegendDot(color: Color, label: String) {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(color))
-        Text(label, color = colors.muted, fontSize = 11.sp)
+        Text(label, color = colors.muted, style = AppTheme.typography.caption)
     }
 }

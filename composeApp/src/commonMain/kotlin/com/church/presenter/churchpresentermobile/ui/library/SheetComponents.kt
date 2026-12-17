@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
@@ -19,8 +18,7 @@ internal fun OutcomeCard(message: String, tint: Color, modifier: Modifier = Modi
     Text(
         text = message,
         color = tint,
-        fontSize = 12.sp,
-        lineHeight = 17.sp,
+        style = AppTheme.typography.caption,
         modifier = modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.radius16)

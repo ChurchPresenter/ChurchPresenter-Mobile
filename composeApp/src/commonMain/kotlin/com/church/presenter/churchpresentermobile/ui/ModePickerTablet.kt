@@ -38,10 +38,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.start_great_for
@@ -50,6 +47,7 @@ import com.church.presenter.churchpresentermobile.strings.start_switch_hint
 import com.church.presenter.churchpresentermobile.strings.start_title
 import com.church.presenter.churchpresentermobile.strings.start_welcome_to
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
@@ -83,23 +81,18 @@ private fun TabletStartContent(
             Eyebrow(
                 "${stringResource(Res.string.start_welcome_to)} ${stringResource(Res.string.app_title)}",
                 look.muted,
-                size = 13.sp,
             )
         }
         Text(
             text = stringResource(Res.string.start_title),
             color = look.text,
-            fontSize = 50.sp,
-            lineHeight = 53.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = (-0.04).em,
+            style = AppTheme.typography.displayLarge,
             modifier = Modifier.padding(top = 26.dp),
         )
         Text(
             text = stringResource(Res.string.start_subtitle_tablet),
             color = look.muted,
-            fontSize = 19.sp,
-            lineHeight = 27.sp,
+            style = AppTheme.typography.bodyLarge,
             modifier = Modifier.padding(top = 12.dp),
         )
         Row(
@@ -135,7 +128,11 @@ private fun TabletStartContent(
                     tint = look.muted,
                     modifier = Modifier.size(18.dp),
                 )
-                Text(stringResource(Res.string.start_switch_hint), color = look.muted, fontSize = 15.sp)
+                Text(
+                    stringResource(Res.string.start_switch_hint),
+                    color = look.muted,
+                    style = AppTheme.typography.labelLargeRegular,
+                )
             }
             ContinueButton(mode = selected, onClick = onContinue, modifier = Modifier.widthIn(min = 340.dp))
         }
@@ -183,16 +180,13 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             Text(
                 stringResource(mode.titleRes()),
                 color = look.text,
-                fontSize = 25.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (-0.03).em,
+                style = AppTheme.typography.displaySmall,
             )
         }
         Text(
             stringResource(mode.bodyRes()),
             color = look.muted,
-            fontSize = 16.5.sp,
-            lineHeight = 25.sp,
+            style = AppTheme.typography.bodyLarge,
             modifier = Modifier.padding(top = 16.dp),
         )
         Box(Modifier.padding(top = 20.dp, bottom = 16.dp)) { HorizontalDivider() }
@@ -208,9 +202,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
                     Text(
                         stringResource(line),
                         color = look.muted,
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp,
-                        fontWeight = FontWeight.Medium,
+                        style = AppTheme.typography.bodyMediumMedium,
                     )
                 }
             }
@@ -219,9 +211,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
         Text(
             stringResource(mode.needsRes()),
             color = look.muted,
-            fontSize = 13.sp,
-            lineHeight = 19.sp,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.labelMedium,
             modifier = Modifier.padding(top = 18.dp),
         )
     }
