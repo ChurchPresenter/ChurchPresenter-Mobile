@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -205,7 +204,7 @@ private fun BackLink(onBack: () -> Unit) {
     Row(
         modifier = Modifier
             .testTag(CanvasTags.BACK)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(AppTheme.shapes.radius08)
             .clickable(role = Role.Button, onClick = onBack)
             .padding(vertical = AppTheme.spacing.spacing06),
         verticalAlignment = Alignment.CenterVertically,
@@ -237,7 +236,7 @@ internal fun BarIcon(
     active: Boolean = false,
 ) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     Box(
         modifier = Modifier
             .testTag(tag)
@@ -257,7 +256,7 @@ internal fun BarIcon(
 @Composable
 private fun ZoomControl(zoom: Int, onIntent: (CanvasIntent) -> Unit) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(10.dp)
+    val shape = AppTheme.shapes.radius12
     Row(
         modifier = Modifier
             .height(36.dp)

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -57,7 +56,7 @@ internal val AppColors.verseTint: Color get() = scheduleBibleFg
 @Composable
 internal fun StatTile(value: String, label: String, tint: Color, modifier: Modifier = Modifier, tag: String? = null) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(13.dp)
+    val shape = AppTheme.shapes.radius12
     Column(
         modifier = modifier
             .then(tag?.let { Modifier.testTag(it) } ?: Modifier)
@@ -151,9 +150,9 @@ internal fun SongCards(songs: List<SongSummary>) {
                 modifier = Modifier
                     .testTag(ReportTags.song(index + 1))
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(AppTheme.shapes.radius16)
                     .background(colors.surface)
-                    .border(1.dp, colors.borderSubtle, RoundedCornerShape(14.dp))
+                    .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius16)
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
             ) {
                 Row(
@@ -199,9 +198,9 @@ internal fun VerseRows(verses: List<VerseSummary>) {
                 modifier = Modifier
                     .testTag(ReportTags.verse(index + 1))
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(13.dp))
+                    .clip(AppTheme.shapes.radius12)
                     .background(colors.surface)
-                    .border(1.dp, colors.borderSubtle, RoundedCornerShape(13.dp))
+                    .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius12)
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
                 verticalAlignment = Alignment.CenterVertically,
@@ -254,9 +253,9 @@ internal fun RankedBars(title: String, rows: List<RankedRow>, tint: Color, subti
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .border(1.dp, colors.borderSubtle, RoundedCornerShape(14.dp))
+            .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius16)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
@@ -279,14 +278,14 @@ internal fun RankedBars(title: String, rows: List<RankedRow>, tint: Color, subti
                     Text(row.count.toString(), color = tint, style = AppTheme.typography.labelMediumBold)
                 }
                 Box(
-                    modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp))
+                    modifier = Modifier.fillMaxWidth().height(5.dp).clip(AppTheme.shapes.radius04)
                         .background(colors.inputBg),
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(row.count.toFloat() / most)
                             .height(5.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(AppTheme.shapes.radius04)
                             .background(tint),
                     )
                 }

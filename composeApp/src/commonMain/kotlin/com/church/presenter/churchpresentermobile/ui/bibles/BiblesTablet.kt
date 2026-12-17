@@ -56,8 +56,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -221,8 +219,8 @@ private fun NavItem(
             .testTag(tag)
             .semantics { selected = active }
             .fillMaxWidth()
-            .clip(RoundedCornerShape(13.dp))
-            .background(if (active) colors.chosenFill else Color.Transparent)
+            .clip(AppTheme.shapes.radius12)
+            .background(if (active) colors.bibleChosenFill else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
@@ -248,20 +246,20 @@ private fun NavItem(
 private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick: () -> Unit) {
     val colors = LocalAppColors.current
     val hue = colors.hueOf(source)
-    val shape = RoundedCornerShape(13.dp)
+    val shape = AppTheme.shapes.radius12
     Row(
         Modifier
             .testTag(BiblesTags.source("card_${source.name}"))
             .fillMaxWidth()
             .clip(shape)
-            .background(if (active) hue.tint else colors.cardFill)
-            .border(1.dp, if (active) hue.edge else colors.cardEdge, shape)
+            .background(if (active) hue.tint else colors.bibleCardFill)
+            .border(1.dp, if (active) hue.edge else colors.bibleCardEdge, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        Box(Modifier.size(9.dp).clip(CircleShape).background(hue.fg))
+        Box(Modifier.size(9.dp).clip(AppTheme.shapes.full).background(hue.fg))
         Column(Modifier.weight(1f)) {
             Text(source.label, color = colors.text, style = AppTheme.typography.bodyMediumSemiBold)
             Text(
@@ -279,7 +277,7 @@ private fun SourceCard(source: BibleSource, count: Int, active: Boolean, onClick
 @Composable
 private fun StorageCard(bytes: Long) {
     val colors = LocalAppColors.current
-    BiblesCard(Modifier.padding(AppTheme.spacing.spacing16).fillMaxWidth(), radius = 13.dp) {
+    BiblesCard(Modifier.padding(AppTheme.spacing.spacing16).fillMaxWidth(), radius = AppTheme.radius.radius12) {
         Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)) {
             Text(
                 stringResource(Res.string.bibles_storage),
@@ -332,9 +330,9 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                                     .padding(top = AppTheme.spacing.spacing52)
                                     .width(TABLET_CATALOG_WIDTH - 44.dp)
                                     .height(LANGUAGE_DROPDOWN_HEIGHT)
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(AppTheme.shapes.radius16)
                                     .background(colors.sheetBackground)
-                                    .border(1.dp, colors.cardEdge, RoundedCornerShape(14.dp))
+                                    .border(1.dp, colors.bibleCardEdge, AppTheme.shapes.radius16)
                                     .padding(AppTheme.spacing.spacing10),
                             ) {
                                 LanguagePicker(

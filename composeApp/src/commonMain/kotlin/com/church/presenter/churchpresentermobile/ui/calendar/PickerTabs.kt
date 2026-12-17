@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
@@ -207,9 +206,9 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
                 modifier = Modifier
                     .weight(1f)
                     .testTag(tagFor(n))
-                    .clip(RoundedCornerShape(9.dp))
+                    .clip(AppTheme.shapes.radius08)
                     .background(if (inRange) colors.accentTint else colors.surface)
-                    .border(1.dp, if (inRange) colors.accent else colors.borderSubtle, RoundedCornerShape(9.dp))
+                    .border(1.dp, if (inRange) colors.accent else colors.borderSubtle, AppTheme.shapes.radius08)
                     .clickable { onTap(n) }
                     .padding(vertical = AppTheme.spacing.spacing10),
                 contentAlignment = Alignment.Center,

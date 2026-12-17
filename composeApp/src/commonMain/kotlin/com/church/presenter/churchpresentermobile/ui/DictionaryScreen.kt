@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -377,7 +376,7 @@ private fun EntryRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -668,7 +667,7 @@ private fun MetaCard(label: String, modifier: Modifier = Modifier, value: @Compo
     val colors = LocalAppColors.current
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.inputBg)
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
     ) {

@@ -42,9 +42,9 @@ internal fun Overline(text: String, modifier: Modifier = Modifier, color: Color 
 @Composable
 internal fun BiblesCard(
     modifier: Modifier = Modifier,
-    fill: Color = LocalAppColors.current.cardFill,
-    edge: Color = LocalAppColors.current.cardEdge,
-    radius: Dp = 14.dp,
+    fill: Color = LocalAppColors.current.bibleCardFill,
+    edge: Color = LocalAppColors.current.bibleCardEdge,
+    radius: Dp = AppTheme.radius.radius16,
     content: @Composable () -> Unit,
 ) {
     val shape = RoundedCornerShape(radius)
@@ -92,8 +92,8 @@ internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {
     Box(
         modifier = Modifier
             .size(size)
-            .clip(RoundedCornerShape(10.dp))
-            .background(colors.tileFill),
+            .clip(AppTheme.shapes.radius12)
+            .background(colors.bibleTileFill),
         contentAlignment = Alignment.Center,
     ) {
         Text(

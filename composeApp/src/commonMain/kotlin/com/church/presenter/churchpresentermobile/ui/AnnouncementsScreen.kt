@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -416,12 +415,12 @@ private fun SwatchGroup(
                 Box(
                     modifier = Modifier
                         .size(32.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(AppTheme.shapes.radius12)
                         .background(parseHex(hex))
                         .border(
                             width = if (isSel) 2.dp else 1.dp,
                             color = if (isSel) colors.accent else colors.border,
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppTheme.shapes.radius12,
                         )
                         .testTag(UiTags.announceSwatch(group, hex))
                         .clickable { onSelect(hex) },
@@ -431,12 +430,12 @@ private fun SwatchGroup(
             Box(
                 modifier = Modifier
                     .size(32.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(AppTheme.shapes.radius12)
                     .background(if (isCustom) parseHex(selected) else colors.inputBg)
                     .border(
                         width = if (isCustom) 2.dp else 1.dp,
                         color = if (isCustom) colors.accent else colors.border,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppTheme.shapes.radius12,
                     )
                     .testTag(UiTags.announceCustomSwatch(group))
                     .clickable(onClick = onOpenPicker),
@@ -462,7 +461,7 @@ private fun SavedRow(
     deleteModifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -475,7 +474,7 @@ private fun SavedRow(
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(9.dp)).background(colors.accentTint),
+            modifier = Modifier.size(34.dp).clip(AppTheme.shapes.radius08).background(colors.accentTint),
             contentAlignment = Alignment.Center,
         ) {
             Text("Aa", color = colors.accent, style = AppTheme.typography.labelSmallBold)
@@ -512,9 +511,9 @@ private fun PreviewCard(form: AnnouncementForm, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(SCREEN_ASPECT_RATIO)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(parseHex(form.backgroundColor))
-            .border(1.dp, colors.border, RoundedCornerShape(12.dp))
+            .border(1.dp, colors.border, AppTheme.shapes.radius12)
             .padding(AppTheme.spacing.spacing16),
         contentAlignment = Alignment.Center,
     ) {

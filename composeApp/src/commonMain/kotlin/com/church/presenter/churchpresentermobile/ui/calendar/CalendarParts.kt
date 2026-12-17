@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +26,6 @@ import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColor
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
-internal val CardShape = RoundedCornerShape(14.dp)
 
 /** A small caps label over a group, optionally with a count on the right. */
 @Composable
@@ -56,9 +54,13 @@ internal fun CalendarCard(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(CardShape)
+            .clip(AppTheme.shapes.radius16)
             .background(if (selected) colors.accentTint else colors.surface)
-            .border(if (selected) 1.5.dp else 1.dp, if (selected) colors.accent else colors.borderSubtle, CardShape)
+            .border(
+                if (selected) 1.5.dp else 1.dp,
+                if (selected) colors.accent else colors.borderSubtle,
+                AppTheme.shapes.radius16,
+            )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
@@ -68,9 +70,6 @@ internal fun CalendarCard(
 }
 
 
-/** A tile's corner is a third of its side, which keeps the squircle looking the same at any size. */
-private const val CORNER_OF_SIZE = 3
-
 /** A row's kind, as a tinted square icon. */
 @Composable
 internal fun KindBadge(kind: String, modifier: Modifier = Modifier, size: Dp = 30.dp) {
@@ -78,7 +77,7 @@ internal fun KindBadge(kind: String, modifier: Modifier = Modifier, size: Dp = 3
     Box(
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(size / CORNER_OF_SIZE))
+            .clip(AppTheme.shapes.radius08)
             .background(look.tint.copy(alpha = 0.18f)),
         contentAlignment = Alignment.Center,
     ) {
@@ -90,7 +89,7 @@ internal fun KindBadge(kind: String, modifier: Modifier = Modifier, size: Dp = 3
 @Composable
 internal fun ColorDot(hex: String, modifier: Modifier = Modifier, size: Dp = 8.dp) {
     val colors = LocalAppColors.current
-    Box(modifier = modifier.size(size).clip(RoundedCornerShape(size)).background(parseHexColor(hex, colors.accent)))
+    Box(modifier = modifier.size(size).clip(AppTheme.shapes.full).background(parseHexColor(hex, colors.accent)))
 }
 
 @Composable

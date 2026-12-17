@@ -24,7 +24,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -115,7 +114,7 @@ private fun PhoneLoading() {
         )
         Text(stringResource(Res.string.status_connecting),
             style = AppTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+            color = AppTheme.colors.secondary)
     }
 }
 
@@ -128,16 +127,16 @@ private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: St
         horizontalAlignment   = Alignment.CenterHorizontally,
     ) {
         Icon(icon, null,
-            tint = MaterialTheme.colorScheme.error,
+            tint = AppTheme.colors.danger,
             modifier = Modifier.size(48.dp))
         Text(title,
             style = AppTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.error,
+            color = AppTheme.colors.danger,
             textAlign = TextAlign.Center,
             modifier = Modifier.testTag(tag))
         Text(body,
             style = AppTheme.typography.caption,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.secondary,
             textAlign = TextAlign.Center)
     }
 }
@@ -150,9 +149,9 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
 
     // Connection header card
     val headerColor = if (warnings.isEmpty())
-        MaterialTheme.colorScheme.primaryContainer
+        AppTheme.colors.surface
     else
-        MaterialTheme.colorScheme.tertiaryContainer
+        AppTheme.colors.warningContainer
     StatusCard(containerColor = headerColor) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
@@ -161,8 +160,8 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                     else IconsRes.drawable.ic_warning,
                 ),
                 null,
-                tint = if (warnings.isEmpty()) MaterialTheme.colorScheme.primary
-                       else MaterialTheme.colorScheme.tertiary,
+                tint = if (warnings.isEmpty()) AppTheme.colors.accent
+                       else AppTheme.colors.warning,
                 modifier = Modifier.size(28.dp),
             )
             Spacer(Modifier.size(AppTheme.spacing.spacing12))
@@ -180,7 +179,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                     Text(
                         stringResource(Res.string.settings_status_server_version, status.appVersion),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = AppTheme.colors.secondary,
                         modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SERVER_VERSION),
                     )
                 }
@@ -188,7 +187,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                 Text(
                     stringResource(Res.string.settings_status_mobile_version, appVersion),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = AppTheme.colors.secondary,
                 )
             }
         }
@@ -214,7 +213,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
             text = if (status.bibles.isEmpty()) stringResource(Res.string.settings_status_none)
                    else status.bibles.joinToString("\n") { "• $it" },
             style = AppTheme.typography.caption,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.secondary,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_BIBLES),
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing12))
@@ -224,7 +223,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
             text = if (status.songbooks.isEmpty()) stringResource(Res.string.settings_status_none)
                    else status.songbooks.joinToString("\n") { "• $it" },
             style = AppTheme.typography.caption,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.secondary,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
         )
     }
@@ -232,19 +231,19 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
     // Warnings
     if (warnings.isNotEmpty()) {
         StatusCard(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
+            containerColor = AppTheme.colors.dangerContainer,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_WARNINGS),
         ) {
             warnings.forEach { warning ->
                 Row(Modifier.padding(vertical = AppTheme.spacing.spacing04), verticalAlignment = Alignment.Top) {
                     Icon(vectorResource(IconsRes.drawable.ic_warning), null,
-                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                        tint = AppTheme.colors.onDangerContainer,
                         modifier = Modifier.size(14.dp).padding(top = AppTheme.spacing.spacing02))
                     Spacer(Modifier.size(AppTheme.spacing.spacing08))
                     Text(
                         warning::class.simpleName ?: warning.toString(),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        color = AppTheme.colors.onDangerContainer,
                     )
                 }
             }
@@ -258,7 +257,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
 
 @Composable
 private fun StatusCard(
-    containerColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    containerColor: Color = AppTheme.colors.inputBg,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -277,17 +276,17 @@ private fun StatusPermissionRow(label: String, granted: Boolean) {
     Row(Modifier.padding(vertical = AppTheme.spacing.spacing04), verticalAlignment = Alignment.CenterVertically) {
         Icon(
             vectorResource(if (granted) IconsRes.drawable.ic_check_circle else IconsRes.drawable.ic_warning), null,
-            tint = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            tint = if (granted) AppTheme.colors.accent else AppTheme.colors.danger,
             modifier = Modifier.size(14.dp),
         )
         Spacer(Modifier.size(AppTheme.spacing.spacing06))
         Text(label, style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f),
-            color = if (granted) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error)
+            color = if (granted) AppTheme.colors.text else AppTheme.colors.danger)
         Text(
             if (granted) "true" else "false",
             style = AppTheme.typography.labelMedium,
-            color = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+            color = if (granted) AppTheme.colors.accent else AppTheme.colors.danger,
         )
     }
 }

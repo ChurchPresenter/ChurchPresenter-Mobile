@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
 import org.jetbrains.compose.resources.vectorResource
@@ -98,7 +96,7 @@ internal fun PenDock(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, mod
     Row(
         modifier = modifier
             .testTag(CanvasTags.DOCK)
-            .floatingPanel(colors, RoundedCornerShape(18.dp))
+            .floatingPanel(colors, AppTheme.shapes.radius16)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
@@ -224,7 +222,7 @@ private val PresetLabels: List<StringResource> =
 @Composable
 private fun WidthPreset(dot: Dp, label: StringResource, active: Boolean, onClick: () -> Unit) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(10.dp)
+    val shape = AppTheme.shapes.radius12
     val description = stringResource(label)
     Box(
         modifier = Modifier
@@ -239,7 +237,7 @@ private fun WidthPreset(dot: Dp, label: StringResource, active: Boolean, onClick
             .clickable(role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.size(dot).background(if (active) colors.accent else colors.secondary, CircleShape))
+        Box(Modifier.size(dot).background(if (active) colors.accent else colors.secondary, AppTheme.shapes.full))
     }
 }
 
@@ -249,7 +247,7 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
     val colors = canvasColors
     Row(
         modifier = modifier
-            .floatingPanel(colors, RoundedCornerShape(14.dp))
+            .floatingPanel(colors, AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing08),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
@@ -261,9 +259,9 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
                 modifier = Modifier
                     .testTag(CanvasTags.page(index))
                     .size(width = 62.dp, height = 40.dp)
-                    .clip(RoundedCornerShape(7.dp))
+                    .clip(AppTheme.shapes.radius08)
                     .background(colors.board)
-                    .border(2.dp, if (current) colors.accent else colors.border, RoundedCornerShape(7.dp))
+                    .border(2.dp, if (current) colors.accent else colors.border, AppTheme.shapes.radius08)
                     .semantics {
                         contentDescription = description
                         selected = current

@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,7 +71,7 @@ internal fun SelectionOverlay(
             modifier = Modifier
                 .offset(frame.left.dp, frame.top.dp)
                 .size(frame.width.dp, frame.height.dp)
-                .border(2.dp, colors.accent, RoundedCornerShape(4.dp)),
+                .border(2.dp, colors.accent, AppTheme.shapes.radius04),
         )
         val element = state.selected?.takeIf { !it.locked }
         if (single != null && element != null) {
@@ -87,11 +85,11 @@ internal fun SelectionOverlay(
                 x = frame.centreX,
                 y = frame.top - KNOB_CENTRE,
                 size = KNOB.dp,
-                shape = CircleShape,
+                shape = AppTheme.shapes.full,
                 modifier = Modifier.testTag(CanvasTags.ROTATE_KNOB),
             )
             if (resizable(element)) {
-                handlePoints(frame).forEach { (x, y) -> Handle(x, y, HANDLE.dp, RoundedCornerShape(4.dp)) }
+                handlePoints(frame).forEach { (x, y) -> Handle(x, y, HANDLE.dp, AppTheme.shapes.radius04) }
             }
         }
     }
@@ -162,7 +160,7 @@ private fun Handle(x: Float, y: Float, size: Dp, shape: Shape, modifier: Modifie
 @Composable
 private fun SelectionBar(state: CanvasUiState, x: Float, y: Float, onIntent: (CanvasIntent) -> Unit) {
     val colors = canvasColors
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     val image = state.selected is CanvasElement.Image
     Row(
         modifier = Modifier

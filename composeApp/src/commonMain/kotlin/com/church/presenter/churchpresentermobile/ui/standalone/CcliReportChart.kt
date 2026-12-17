@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -59,9 +57,9 @@ internal fun ActivityChart(points: List<ActivityPoint>, modifier: Modifier = Mod
     val most = points.maxOfOrNull { maxOf(it.songCount, it.verseCount) }?.coerceAtLeast(1) ?: 1
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.surface)
-            .border(1.dp, colors.borderSubtle, RoundedCornerShape(14.dp))
+            .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
@@ -133,7 +131,7 @@ private fun LegendDot(color: Color, label: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
-        Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(color))
+        Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.full).background(color))
         Text(label, color = colors.muted, style = AppTheme.typography.caption)
     }
 }

@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
 import org.jetbrains.compose.resources.vectorResource
@@ -268,7 +267,7 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,

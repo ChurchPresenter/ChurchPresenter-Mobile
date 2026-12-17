@@ -100,7 +100,7 @@ internal class StatusMetrics(
                 gapAfterIcon = AppTheme.spacing.spacing20, gapAfter = AppTheme.spacing.spacing28,
             ),
             card = Card(
-                radius = 16.dp,
+                radius = AppTheme.radius.radius16,
                 paddingHorizontal = AppTheme.spacing.spacing20,
                 paddingVertical = AppTheme.spacing.spacing16,
                 title = AppTypography::labelMedium,
@@ -112,13 +112,13 @@ internal class StatusMetrics(
                 text = AppTypography::caption, value = AppTypography::labelSmall, gap = AppTheme.spacing.spacing10,
             ),
             notice = Notice(
-                radius = 14.dp, padding = AppTheme.spacing.spacing16, icon = 20.dp,
+                radius = AppTheme.radius.radius16, padding = AppTheme.spacing.spacing16, icon = 20.dp,
                 title = AppTypography::labelMedium,
                 titleGap = AppTheme.spacing.spacing02,
                 body = AppTypography::caption,
             ),
             noticeGap = AppTheme.spacing.spacing08,
-            button = Button(height = 48.dp, radius = 13.dp, outlineQuiet = false),
+            button = Button(height = 48.dp, radius = AppTheme.radius.radius12, outlineQuiet = false),
         )
 
         /** The design's sizes at 1366dp — sections 7 to 9 of the tablet canvas. */
@@ -129,7 +129,7 @@ internal class StatusMetrics(
                 gapAfterIcon = AppTheme.spacing.spacing28, gapAfter = AppTheme.spacing.spacing40,
             ),
             card = Card(
-                radius = 20.dp,
+                radius = AppTheme.radius.radius24,
                 paddingHorizontal = AppTheme.spacing.spacing28,
                 paddingVertical = AppTheme.spacing.spacing24,
                 title = AppTypography::titleMedium,
@@ -143,13 +143,13 @@ internal class StatusMetrics(
                 gap = AppTheme.spacing.spacing16,
             ),
             notice = Notice(
-                radius = 18.dp, padding = AppTheme.spacing.spacing24, icon = 24.dp,
+                radius = AppTheme.radius.radius16, padding = AppTheme.spacing.spacing24, icon = 24.dp,
                 title = AppTypography::titleMedium,
                 titleGap = AppTheme.spacing.spacing12,
                 body = AppTypography::labelLargeRegular,
             ),
             noticeGap = AppTheme.spacing.spacing16,
-            button = Button(height = 58.dp, radius = 16.dp, outlineQuiet = true),
+            button = Button(height = 58.dp, radius = AppTheme.radius.radius16, outlineQuiet = true),
         )
     }
 }

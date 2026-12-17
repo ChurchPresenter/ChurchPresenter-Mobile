@@ -44,7 +44,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -83,7 +82,7 @@ internal fun TranslationSelector(
     open: Boolean = false,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     val description = stringResource(Res.string.bibles_cd_choose_translation)
     Row(
         modifier = modifier
@@ -91,8 +90,8 @@ internal fun TranslationSelector(
             .fillMaxWidth()
             .height(44.dp)
             .clip(shape)
-            .background(colors.cardFill)
-            .border(1.dp, if (open) colors.accent else colors.cardEdge, shape)
+            .background(colors.bibleCardFill)
+            .border(1.dp, if (open) colors.accent else colors.bibleCardEdge, shape)
             .clickable(onClick = onClick)
             .semantics { contentDescription = description }
             .padding(horizontal = AppTheme.spacing.spacing12),
@@ -123,7 +122,7 @@ internal fun TranslationSelector(
                 } else {
                     stringResource(Res.string.bibles_selector_desktop_detail)
                 },
-                color = colors.selectorSubtle,
+                color = colors.bibleSelectorSubtle,
                 style = AppTheme.typography.caption,
                 maxLines = 1,
                 modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
@@ -132,7 +131,7 @@ internal fun TranslationSelector(
         Icon(
             vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
             contentDescription = null,
-            tint = colors.selectorSubtle,
+            tint = colors.bibleSelectorSubtle,
             modifier = Modifier.size(16.dp),
         )
     }
@@ -159,7 +158,7 @@ internal fun TranslationSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = colors.sheetBackground,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = AppTheme.shapes.radius24Top,
     ) {
         TranslationList(
             installed = installed,
@@ -200,10 +199,10 @@ internal fun TranslationPopover(
             modifier = Modifier
                 .padding(top = POPOVER_TOP)
                 .width(360.dp)
-                .shadow(24.dp, RoundedCornerShape(16.dp))
-                .clip(RoundedCornerShape(16.dp))
+                .shadow(24.dp, AppTheme.shapes.radius16)
+                .clip(AppTheme.shapes.radius16)
                 .background(colors.sheetBackground)
-                .border(1.dp, colors.cardEdge, RoundedCornerShape(16.dp))
+                .border(1.dp, colors.bibleCardEdge, AppTheme.shapes.radius16)
                 .padding(AppTheme.spacing.spacing16),
         ) {
             TranslationList(
@@ -268,7 +267,7 @@ internal fun TranslationList(
         if (installed.isNotEmpty()) {
             Overline(
                 stringResource(Res.string.bibles_on_this_device),
-                color = colors.selectorSubtle,
+                color = colors.bibleSelectorSubtle,
                 modifier = Modifier.padding(
                     start = AppTheme.spacing.spacing04,
                     end = AppTheme.spacing.spacing04,
@@ -304,16 +303,16 @@ internal fun TranslationList(
 @Composable
 private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Boolean, onClick: () -> Unit) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(if (compact) 12.dp else 13.dp)
+    val shape = AppTheme.shapes.radius12
     val fill = when {
-        chosen -> colors.chosenFill
+        chosen -> colors.bibleChosenFill
         compact -> androidx.compose.ui.graphics.Color.Transparent
-        else -> colors.cardFill
+        else -> colors.bibleCardFill
     }
     val edge = when {
         compact -> androidx.compose.ui.graphics.Color.Transparent
-        chosen -> colors.chosenEdge
-        else -> colors.cardEdge
+        chosen -> colors.bibleChosenEdge
+        else -> colors.bibleCardEdge
     }
     // The tablet popover drops the language: it is narrower, and the book list beside it says it.
     val detail = if (compact) {
@@ -354,7 +353,7 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
             if (detail.isNotEmpty()) {
                 Text(
                     detail,
-                    color = colors.selectorSubtle,
+                    color = colors.bibleSelectorSubtle,
                     style = AppTheme.typography.caption,
                     maxLines = 1,
                     modifier = Modifier.padding(top = AppTheme.spacing.spacing06),
@@ -393,9 +392,9 @@ internal fun NoBibleInstalled(
         Box(
             modifier = Modifier
                 .size(88.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(colors.chosenFill)
-                .border(1.dp, colors.chosenEdge, RoundedCornerShape(24.dp)),
+                .clip(AppTheme.shapes.radius24)
+                .background(colors.bibleChosenFill)
+                .border(1.dp, colors.bibleChosenEdge, AppTheme.shapes.radius24),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

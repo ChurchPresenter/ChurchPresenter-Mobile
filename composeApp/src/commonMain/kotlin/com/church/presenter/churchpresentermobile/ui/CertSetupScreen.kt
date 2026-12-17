@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -26,7 +24,6 @@ import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -107,15 +104,15 @@ fun CertSetupScreen(
                         Text(
                             text = stringResource(Res.string.cert_setup_subtitle),
                             style = AppTheme.typography.caption,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
+                            color = AppTheme.colors.text.copy(alpha = 0.75f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = AppTheme.colors.surface,
+                    titleContentColor = AppTheme.colors.text
                 ),
                 actions = {
                     StandardButton(
@@ -146,21 +143,21 @@ fun CertSetupScreen(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer),
+                        .clip(AppTheme.shapes.full)
+                        .background(AppTheme.colors.surface),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_lock),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = AppTheme.colors.accent,
                         modifier = Modifier.size(24.dp)
                     )
                 }
                 Text(
                     text = stringResource(Res.string.cert_setup_intro),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = AppTheme.colors.text,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -174,7 +171,7 @@ fun CertSetupScreen(
                 Text(
                     text = stringResource(Res.string.cert_setup_scan_desktop_hint),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.secondary
                 )
 
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
@@ -198,7 +195,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_ios_body),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = AppTheme.colors.secondary
                     )
                 }
 
@@ -206,7 +203,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step3_ios_body),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = AppTheme.colors.secondary
                     )
                 }
             }
@@ -219,7 +216,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_android_body),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = AppTheme.colors.secondary
                     )
                 }
 
@@ -230,7 +227,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_android_unknown_sources_body),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = AppTheme.colors.secondary
                     )
                 }
             }
@@ -242,19 +239,19 @@ fun CertSetupScreen(
                 Text(
                     text = stringResource(Res.string.cert_setup_fingerprint_body),
                     style = AppTheme.typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = AppTheme.colors.secondary
                 )
                 Spacer(Modifier.height(AppTheme.spacing.spacing06))
                 if (certFingerprint != null) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        shape = AppTheme.shapes.radius08,
+                        color = AppTheme.colors.inputBg,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = certFingerprint,
                             style = AppTheme.typography.caption,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = AppTheme.colors.secondary,
                             softWrap = true,
                             overflow = TextOverflow.Visible,
                             modifier = Modifier
@@ -267,7 +264,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_fingerprint_unavailable),
                         style = AppTheme.typography.caption,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        color = AppTheme.colors.secondary.copy(alpha = 0.6f),
                         modifier = Modifier.testTag(UiTags.CERT_NO_FINGERPRINT),
                     )
                 }
@@ -296,7 +293,7 @@ fun CertSetupScreen(
             Text(
                 text = stringResource(Res.string.cert_setup_skip_note),
                 style = AppTheme.typography.caption,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                color = AppTheme.colors.secondary.copy(alpha = 0.6f),
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
 
@@ -326,20 +323,20 @@ private fun SetupStep(
             Box(
                 modifier = Modifier
                     .size(26.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .border(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f), CircleShape),
+                    .clip(AppTheme.shapes.full)
+                    .background(AppTheme.colors.accentTint)
+                    .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    color = AppTheme.colors.accent)
             }
             Text(
                 text = title,
                 style = AppTheme.typography.titleSmallSemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = AppTheme.colors.text,
                 modifier = Modifier.weight(1f),   // ← prevents overflow on narrow screens
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2

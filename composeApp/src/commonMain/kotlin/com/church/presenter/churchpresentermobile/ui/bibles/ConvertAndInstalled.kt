@@ -66,7 +66,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -114,7 +113,7 @@ internal fun ConvertForm(ui: ConvertUi, actions: ConvertActions, modifier: Modif
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(colors.bottomBarFill)
+                .background(colors.bibleBottomBarFill)
                 .padding(
                     start = AppTheme.spacing.spacing16,
                     end = AppTheme.spacing.spacing16,
@@ -161,7 +160,7 @@ private fun ChooseFile(onPick: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(72.dp).clip(RoundedCornerShape(20.dp)).background(colors.hueOf(BibleXmlFormat.ZEFANIA).tint),
+            Modifier.size(72.dp).clip(AppTheme.shapes.radius24).background(colors.hueOf(BibleXmlFormat.ZEFANIA).tint),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -246,7 +245,8 @@ private fun ConvertBody(ui: ConvertUi, actions: ConvertActions) {
 private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: () -> Unit) {
     val colors = LocalAppColors.current
     val zefania = colors.hueOf(BibleXmlFormat.ZEFANIA)
-    BiblesCard(Modifier.fillMaxWidth(), edge = if (unreadable) colors.danger.copy(alpha = 0.4f) else colors.cardEdge) {
+    val edge = if (unreadable) colors.danger.copy(alpha = 0.4f) else colors.bibleCardEdge
+    BiblesCard(Modifier.fillMaxWidth(), edge = edge) {
         Row(
             Modifier.padding(AppTheme.spacing.spacing16),
             verticalAlignment = Alignment.CenterVertically,
@@ -255,7 +255,7 @@ private fun SourceFileCard(file: PickedBible?, unreadable: Boolean, onChange: ()
             Box(
                 Modifier
                     .size(42.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(AppTheme.shapes.radius12)
                     .background(
                         if (unreadable) colors.errorTint else zefania.tint,
                     ),
@@ -300,9 +300,9 @@ private fun ErrorCard(phase: ConvertPhase.Unreadable) {
             .testTag(BiblesTags.CONVERT_ERROR)
             .padding(top = AppTheme.spacing.spacing12)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.danger.copy(alpha = if (colors.isDark) 0.08f else 0.05f))
-            .border(1.dp, colors.danger.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
+            .border(1.dp, colors.danger.copy(alpha = 0.28f), AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
@@ -400,7 +400,7 @@ private fun SaveAs(ui: ConvertUi, actions: ConvertActions) {
 @Composable
 private fun Preview(reference: String, text: String) {
     val colors = LocalAppColors.current
-    BiblesCard(Modifier.padding(top = AppTheme.spacing.spacing16).fillMaxWidth(), radius = 12.dp) {
+    BiblesCard(Modifier.padding(top = AppTheme.spacing.spacing16).fillMaxWidth(), radius = AppTheme.radius.radius12) {
         Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)) {
             Text(
                 stringResource(Res.string.bibles_convert_preview, reference).uppercase(),
@@ -489,15 +489,15 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
         bible.origin.isNotBlank() -> bible.origin
         else -> stringResource(Res.string.bibles_origin_desktop)
     }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         Modifier
             .testTag(BiblesTags.installedRow(bible.id))
             .semantics { selected = active }
             .fillMaxWidth()
             .clip(shape)
-            .background(if (active) colors.chosenFill else colors.cardFill)
-            .border(1.dp, if (active) colors.chosenEdge else colors.cardEdge, shape)
+            .background(if (active) colors.bibleChosenFill else colors.bibleCardFill)
+            .border(1.dp, if (active) colors.bibleChosenEdge else colors.bibleCardEdge, shape)
             .clickable(onClick = onUse)
             .padding(
                 start = AppTheme.spacing.spacing16,
@@ -526,7 +526,7 @@ private fun InstalledRow(bible: InstalledBible, active: Boolean, onUse: () -> Un
                 listOf(bible.abbreviation, bible.languageName, bible.coverage, origin, sizeLabel(bible.sizeBytes))
                     .filter { it.isNotBlank() }
                     .joinToString(" · "),
-                color = colors.selectorSubtle,
+                color = colors.bibleSelectorSubtle,
                 style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

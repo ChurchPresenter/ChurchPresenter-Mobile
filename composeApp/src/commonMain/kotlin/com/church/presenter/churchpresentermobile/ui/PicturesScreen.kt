@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -188,7 +187,7 @@ fun PicturesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(AppTheme.shapes.radius12)
                     .background(colors.danger.copy(alpha = 0.12f))
                     .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
                 verticalAlignment = Alignment.CenterVertically,
@@ -417,14 +416,14 @@ private fun PictureCell(
         modifier = modifier
             .sizeIn(maxWidth = 500.dp, maxHeight = 500.dp)
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(AppTheme.shapes.radius08)
             // The highlight on the picture being shown is a border color, which
             // no test can read. Saying "selected" out loud states the same thing
             // to a screen reader and to a test.
             .semantics { selected = isSelected }
             .clickable { onTap() }
             .then(
-                if (isSelected) Modifier.border(3.dp, selectedBorderColor, RoundedCornerShape(8.dp))
+                if (isSelected) Modifier.border(3.dp, selectedBorderColor, AppTheme.shapes.radius08)
                 else Modifier
             )
     ) {

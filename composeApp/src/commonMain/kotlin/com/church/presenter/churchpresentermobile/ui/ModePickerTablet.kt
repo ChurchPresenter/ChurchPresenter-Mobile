@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -85,7 +84,7 @@ private fun TabletStartContent(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
-            LogoTile(size = 48.dp, radius = 14.dp, crossHeight = 28.dp)
+            LogoTile(size = 48.dp, radius = AppTheme.radius.radius16, crossHeight = 28.dp)
             Eyebrow(
                 "${stringResource(Res.string.start_welcome_to)} ${stringResource(Res.string.app_title)}",
                 look.muted,
@@ -151,7 +150,7 @@ private fun TabletStartContent(
 internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
     val tint = look.modeTint(mode)
-    val shape = RoundedCornerShape(22.dp)
+    val shape = AppTheme.shapes.radius24
     Column(
         modifier = modifier
             .then(if (selected) Modifier.halo(tint.copy(alpha = 0.14f), 22.dp) else Modifier)
@@ -192,7 +191,13 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
-            IconTile(vectorResource(mode.icon()), tint, size = 52.dp, radius = 15.dp, iconSize = 26.dp)
+            IconTile(
+                vectorResource(mode.icon()),
+                tint,
+                size = 52.dp,
+                radius = AppTheme.radius.radius16,
+                iconSize = 26.dp,
+            )
             Text(
                 stringResource(mode.titleRes()),
                 color = look.text,

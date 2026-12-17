@@ -49,7 +49,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -167,7 +166,7 @@ private fun Notice(text: String, tag: String?) {
         modifier = Modifier
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.warningTint)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
     )
@@ -239,14 +238,14 @@ internal fun CatalogRowCard(row: CatalogRow, selected: Boolean = false, onClick:
     val bible = row.bible
     val installing = row.status is RowStatus.Installing || row.status is RowStatus.Queued
     val highlighted = installing || selected
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         Modifier
             .testTag(BiblesTags.catalogRow(bible.key))
             .fillMaxWidth()
             .clip(shape)
-            .background(if (highlighted) colors.chosenFill else colors.cardFill)
-            .border(1.dp, if (highlighted) colors.chosenEdge else colors.cardEdge, shape)
+            .background(if (highlighted) colors.bibleChosenFill else colors.bibleCardFill)
+            .border(1.dp, if (highlighted) colors.bibleChosenEdge else colors.bibleCardEdge, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,

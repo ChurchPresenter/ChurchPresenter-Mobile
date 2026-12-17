@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import org.jetbrains.compose.resources.vectorResource
@@ -86,12 +85,12 @@ internal fun SwatchRow(color: String, onColor: (String) -> Unit, modifier: Modif
             Box(
                 modifier = Modifier
                     .size(24.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(AppTheme.shapes.radius12)
                     .background(colorOf(hex))
                     .border(
                         2.dp,
                         if (hex == color) LocalAppColors.current.text else colorOf(hex),
-                        RoundedCornerShape(12.dp),
+                        AppTheme.shapes.radius12,
                     )
                     .clickable { onColor(hex) },
             )

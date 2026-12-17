@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -33,7 +32,6 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
 private const val NOTES_RING_ALPHA = 0.35f
-private val NotesShape = RoundedCornerShape(12.dp)
 
 /**
  * The song's notes from the desktop, above its verses: one line until tapped, then all of them.
@@ -47,9 +45,9 @@ internal fun SongNotesCard(notes: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .testTag(UiTags.SONG_DETAIL_NOTES)
-            .clip(NotesShape)
+            .clip(AppTheme.shapes.radius12)
             .background(colors.accentTint)
-            .border(1.dp, colors.accent.copy(alpha = NOTES_RING_ALPHA), NotesShape)
+            .border(1.dp, colors.accent.copy(alpha = NOTES_RING_ALPHA), AppTheme.shapes.radius12)
             .clickable { expanded = !expanded }
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing10),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),

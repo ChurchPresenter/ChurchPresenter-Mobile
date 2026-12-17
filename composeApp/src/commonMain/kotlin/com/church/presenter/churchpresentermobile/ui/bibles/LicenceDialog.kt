@@ -52,7 +52,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -71,7 +70,7 @@ import org.jetbrains.compose.resources.stringResource
 private fun LicenceIcon() {
     val colors = LocalAppColors.current
     Box(
-        Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(colors.chosenFill),
+        Modifier.size(44.dp).clip(AppTheme.shapes.radius12).background(colors.bibleChosenFill),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -202,7 +201,7 @@ private fun LicenceFacts(
     redistributable: Boolean,
 ) {
     val colors = LocalAppColors.current
-    BiblesCard(Modifier.fillMaxWidth(), radius = 12.dp) {
+    BiblesCard(Modifier.fillMaxWidth(), radius = AppTheme.radius.radius12) {
         Column(Modifier.padding(AppTheme.spacing.spacing12)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -255,11 +254,11 @@ private fun LicenceNote(sourceNote: String) {
             .padding(top = AppTheme.spacing.spacing12)
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
-            .clip(RoundedCornerShape(10.dp))
-            .background(colors.cardFill)
+            .clip(AppTheme.shapes.radius12)
+            .background(colors.bibleCardFill)
             .padding(AppTheme.spacing.spacing12),
     ) {
-        Box(Modifier.width(3.dp).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colors.accent))
+        Box(Modifier.width(3.dp).fillMaxHeight().clip(AppTheme.shapes.radius04).background(colors.accent))
         Column(Modifier.padding(start = AppTheme.spacing.spacing10)) {
             Text(sourceNote, color = colors.secondary, style = AppTheme.typography.caption)
             Text(

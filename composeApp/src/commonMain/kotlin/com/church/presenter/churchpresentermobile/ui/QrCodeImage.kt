@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,7 +34,7 @@ fun QrCodeImage(
     val painter = rememberQrCodePainter(content)
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(Color.White)
             .padding(AppTheme.spacing.spacing10),
     ) {

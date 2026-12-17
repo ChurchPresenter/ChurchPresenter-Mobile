@@ -131,6 +131,55 @@ data class AppColors(
     val scheduleBibleBg: Color,
     val schedulePictureFg: Color,
     val schedulePictureBg: Color,
+    // Bible downloads — design "Church Presenter Bible Downloads"
+    /** A quiet button or pill: 6% white on dark, plain white on light. */
+    val bibleQuietFill: Color,
+    /** The small tile behind a testament mark: 6% white on dark, 4% black on light. */
+    val bibleTileFill: Color,
+    /** The source tabs' track: 5% white on dark, 4% black on light. */
+    val bibleTrackFill: Color,
+    /** The chosen source tab's pill: 12% white on dark, white on light. */
+    val bibleSegmentActiveFill: Color,
+    /** The convert screen's pinned button bar. */
+    val bibleBottomBarFill: Color,
+    /** A card's fill: 4% white on dark, plain white on light. */
+    val bibleCardFill: Color,
+    /** A card's hairline: 8% white on dark, 7% black on light. */
+    val bibleCardEdge: Color,
+    /** The search and language fields' fill: 4% white on dark, `#f8f8f6` on light. */
+    val bibleSearchFill: Color,
+    /** The accent-tinted fill of a chosen or in-progress row. */
+    val bibleChosenFill: Color,
+    /** The edge of a chosen or in-progress row. */
+    val bibleChosenEdge: Color,
+    /**
+     * The number in an install step not reached yet — dimmed like a disabled label on
+     * purpose (2.5:1 dark, 2.3:1 light on the background).
+     */
+    val bibleAheadInk: Color,
+    /** The selector's secondary grey, between muted and text: 5.9:1 dark, 4.8:1 light. */
+    val bibleSelectorSubtle: Color,
+    /** The ink on an accent button: 13.5:1 dark, 5.7:1 light on the accent. */
+    val bibleOnAccentButton: Color,
+    /**
+     * Each Bible archive's own hue, on its format badge, testament mark and source-list dot
+     * (marks, so 3:1: USFX 11.5/3.8, Zefania 9.1/5.2, Beblia 9.9/3.4, dark/light on the
+     * background), with a 12%/9% tint behind it and a 30% edge around it.
+     */
+    val sourceUsfx: Color,
+    val sourceUsfxTint: Color,
+    val sourceUsfxEdge: Color,
+    val sourceZefania: Color,
+    val sourceZefaniaTint: Color,
+    val sourceZefaniaEdge: Color,
+    val sourceBeblia: Color,
+    val sourceBebliaTint: Color,
+    val sourceBebliaEdge: Color,
+    // Web screen's mock window
+    /** The three traffic-light dots on the web preview's window bar: close, minimise, zoom. */
+    val windowClose: Color,
+    val windowMinimise: Color,
+    val windowZoom: Color,
 )
 
 private val DarkAppColors = AppColors(
@@ -216,6 +265,31 @@ private val DarkAppColors = AppColors(
     scheduleBibleBg = Color(0xFF172554),
     schedulePictureFg = Color(0xFF34D399),
     schedulePictureBg = Color(0xFF052E16),
+    bibleQuietFill = Color(0x0FFFFFFF),
+    bibleTileFill = Color(0x0FFFFFFF),
+    bibleTrackFill = Color(0x0DFFFFFF),
+    bibleSegmentActiveFill = Color(0x1FFFFFFF),
+    bibleBottomBarFill = Color(0xFF111117),
+    bibleCardFill = Color(0x0AFFFFFF),
+    bibleCardEdge = Color(0x14FFFFFF),
+    bibleSearchFill = Color(0x0AFFFFFF),
+    bibleChosenFill = Color(0x1486EFAC),
+    bibleChosenEdge = Color(0x4786EFAC),
+    bibleAheadInk = Color(0xFF52525B),
+    bibleSelectorSubtle = Color(0xFF8B8F99),
+    bibleOnAccentButton = Color(0xFF08130C),
+    sourceUsfx = Color(0xFF7DD3FC),
+    sourceUsfxTint = Color(0x1F7DD3FC),
+    sourceUsfxEdge = Color(0x4D7DD3FC),
+    sourceZefania = Color(0xFFC9A2F0),
+    sourceZefaniaTint = Color(0x1FC9A2F0),
+    sourceZefaniaEdge = Color(0x4DC9A2F0),
+    sourceBeblia = Color(0xFFE0B45C),
+    sourceBebliaTint = Color(0x1FE0B45C),
+    sourceBebliaEdge = Color(0x4DE0B45C),
+    windowClose = Color(0xFFFF5F57),
+    windowMinimise = Color(0xFFFEBC2E),
+    windowZoom = Color(0xFF28C840),
 )
 
 private val LightAppColors = AppColors(
@@ -303,6 +377,31 @@ private val LightAppColors = AppColors(
     scheduleBibleBg = Color(0xFFDBEAFE),
     schedulePictureFg = Color(0xFF059669),
     schedulePictureBg = Color(0xFFD1FAE5),
+    bibleQuietFill = Color(0xFFFFFFFF),
+    bibleTileFill = Color(0x0A000000),
+    bibleTrackFill = Color(0x0A000000),
+    bibleSegmentActiveFill = Color(0xFFFFFFFF),
+    bibleBottomBarFill = Color(0xFFFFFFFF),
+    bibleCardFill = Color(0xFFFFFFFF),
+    bibleCardEdge = Color(0x12000000),
+    bibleSearchFill = Color(0xFFF8F8F6),
+    bibleChosenFill = Color(0x1216A34A),
+    bibleChosenEdge = Color(0x4016A34A),
+    bibleAheadInk = Color(0xFFA1A1AA),
+    bibleSelectorSubtle = Color(0xFF6C6C75),
+    bibleOnAccentButton = Color(0xFFFFFFFF),
+    sourceUsfx = Color(0xFF0284C7),
+    sourceUsfxTint = Color(0x170284C7),
+    sourceUsfxEdge = Color(0x4D0284C7),
+    sourceZefania = Color(0xFF7C3AED),
+    sourceZefaniaTint = Color(0x177C3AED),
+    sourceZefaniaEdge = Color(0x4D7C3AED),
+    sourceBeblia = Color(0xFFB4781E),
+    sourceBebliaTint = Color(0x17B4781E),
+    sourceBebliaEdge = Color(0x4DB4781E),
+    windowClose = Color(0xFFFF5F57),
+    windowMinimise = Color(0xFFFEBC2E),
+    windowZoom = Color(0xFF28C840),
 )
 
 fun appColorsFor(isDark: Boolean): AppColors = if (isDark) DarkAppColors else LightAppColors

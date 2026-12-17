@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,10 +23,10 @@ internal fun StatusDot(color: Color, size: Dp = 10.dp) {
     Box(
         modifier = Modifier
             .size(size + 8.dp)
-            .clip(CircleShape)
+            .clip(AppTheme.shapes.full)
             .background(color.copy(alpha = 0.2f))
             .padding(AppTheme.spacing.spacing04)
-            .clip(CircleShape)
+            .clip(AppTheme.shapes.full)
             .background(color),
     )
 }

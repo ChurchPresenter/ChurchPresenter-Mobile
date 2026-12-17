@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -233,7 +232,7 @@ private fun modeBody(mode: AppMode) = when (mode) {
 private fun ComputerSection(appSettings: AppSettings) {
     val colors = LocalAppColors.current
     val tint = colors.greekAccent
-    val shape = RoundedCornerShape(16.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -384,7 +383,7 @@ private fun DeveloperTools() {
 @Composable
 private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(20.dp)
+    val shape = AppTheme.shapes.radius24
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -400,7 +399,7 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        LogoTile(size = 72.dp, radius = 21.dp, crossHeight = 42.dp)
+        LogoTile(size = 72.dp, radius = AppTheme.radius.radius24, crossHeight = 42.dp)
         Text(
             stringResource(Res.string.app_title),
             color = colors.text,

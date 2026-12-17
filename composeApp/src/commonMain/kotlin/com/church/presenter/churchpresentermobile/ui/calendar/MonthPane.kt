@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
@@ -146,11 +145,11 @@ private fun DayCell(
         modifier = modifier
             .aspectRatio(DAY_CELL_ASPECT)
             .padding(AppTheme.spacing.spacing02)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(if (selected) colors.accent else colors.background.copy(alpha = 0f))
             .then(
                 if (isToday && !selected) {
-                    Modifier.border(1.dp, colors.accent, RoundedCornerShape(10.dp))
+                    Modifier.border(1.dp, colors.accent, AppTheme.shapes.radius12)
                 } else {
                     Modifier
                 },
@@ -180,7 +179,7 @@ private fun DayCell(
                 Box(
                     modifier = Modifier
                         .size(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(AppTheme.shapes.radius04)
                         .background(if (selected) colors.onAccent else colorOf(hex)),
                 )
             }

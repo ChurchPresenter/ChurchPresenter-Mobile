@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_bar_chart_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
@@ -315,7 +314,7 @@ private fun rememberNewBadges(
 @Composable
 private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         modifier = modifier
             .testTag(entry.tag)
@@ -335,7 +334,7 @@ private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, 
         Box(
             modifier = Modifier
                 .size(42.dp)
-                .clip(RoundedCornerShape(11.dp))
+                .clip(AppTheme.shapes.radius12)
                 .background(colors.accentTint),
             contentAlignment = Alignment.Center,
         ) {

@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -34,7 +33,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_info
 import com.church.presenter.churchpresentermobile.icons.ic_warning
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -275,7 +273,7 @@ private fun StatusHeading(
         Box(
             modifier = Modifier
                 .size(m.hero.circle)
-                .clip(CircleShape)
+                .clip(AppTheme.shapes.full)
                 .background(circle),
             contentAlignment = Alignment.Center,
         ) {
@@ -481,7 +479,7 @@ private fun ErrorContent(
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_warning),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.error,
+            tint = AppTheme.colors.danger,
             modifier = Modifier.size(m.hero.errorGlyph),
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing16))
@@ -494,7 +492,7 @@ private fun ErrorContent(
         Text(
             text = message,
             style = m.hero.subtitle(AppTheme.typography),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = AppTheme.colors.secondary,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = StatusActionsMaxWidth),
         )

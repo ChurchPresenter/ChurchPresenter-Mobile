@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -201,7 +200,7 @@ private fun ErrorBanner(error: String, onRefresh: () -> Unit) {
             .fillMaxWidth()
             .testTag(UiTags.SONGS_ERROR)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
@@ -282,7 +281,7 @@ private fun SongCard(
     onClick: () -> Unit
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -299,9 +298,9 @@ private fun SongCard(
         Box(
             modifier = Modifier
                 .size(42.dp)
-                .clip(RoundedCornerShape(11.dp))
+                .clip(AppTheme.shapes.radius12)
                 .background(colors.accentTint)
-                .border(1.dp, colors.accent.copy(alpha = 0.5f), RoundedCornerShape(11.dp)),
+                .border(1.dp, colors.accent.copy(alpha = 0.5f), AppTheme.shapes.radius12),
             contentAlignment = Alignment.Center
         ) {
             Text(

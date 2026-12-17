@@ -89,6 +89,31 @@ class DesignTokensTest {
         "scheduleBibleBg" to c.scheduleBibleBg,
         "schedulePictureFg" to c.schedulePictureFg,
         "schedulePictureBg" to c.schedulePictureBg,
+        "bibleQuietFill" to c.bibleQuietFill,
+        "bibleTileFill" to c.bibleTileFill,
+        "bibleTrackFill" to c.bibleTrackFill,
+        "bibleSegmentActiveFill" to c.bibleSegmentActiveFill,
+        "bibleBottomBarFill" to c.bibleBottomBarFill,
+        "bibleCardFill" to c.bibleCardFill,
+        "bibleCardEdge" to c.bibleCardEdge,
+        "bibleSearchFill" to c.bibleSearchFill,
+        "bibleChosenFill" to c.bibleChosenFill,
+        "bibleChosenEdge" to c.bibleChosenEdge,
+        "bibleAheadInk" to c.bibleAheadInk,
+        "bibleSelectorSubtle" to c.bibleSelectorSubtle,
+        "bibleOnAccentButton" to c.bibleOnAccentButton,
+        "sourceUsfx" to c.sourceUsfx,
+        "sourceUsfxTint" to c.sourceUsfxTint,
+        "sourceUsfxEdge" to c.sourceUsfxEdge,
+        "sourceZefania" to c.sourceZefania,
+        "sourceZefaniaTint" to c.sourceZefaniaTint,
+        "sourceZefaniaEdge" to c.sourceZefaniaEdge,
+        "sourceBeblia" to c.sourceBeblia,
+        "sourceBebliaTint" to c.sourceBebliaTint,
+        "sourceBebliaEdge" to c.sourceBebliaEdge,
+        "windowClose" to c.windowClose,
+        "windowMinimise" to c.windowMinimise,
+        "windowZoom" to c.windowZoom,
     )
 
     /** WCAG relative luminance of an opaque color. */
@@ -269,6 +294,38 @@ class DesignTokensTest {
     fun theScrimIsPartlyTransparentSoTheScreenBehindStaysVisible() {
         for (c in listOf(dark, light)) {
             assertTrue(c.scrim.alpha in 0.1f..0.9f, "scrim alpha ${c.scrim.alpha}")
+        }
+    }
+
+    @Test
+    fun eachBibleSourceHasItsOwnHueWithATintAndEdgeOfIt() {
+        for (c in listOf(dark, light)) {
+            val label = if (c.isDark) "dark" else "light"
+            val hues = listOf(
+                Triple(c.sourceUsfx, c.sourceUsfxTint, c.sourceUsfxEdge),
+                Triple(c.sourceZefania, c.sourceZefaniaTint, c.sourceZefaniaEdge),
+                Triple(c.sourceBeblia, c.sourceBebliaTint, c.sourceBebliaEdge),
+            )
+            assertEquals(hues.size, hues.map { it.first }.toSet().size, "$label source hues collide")
+            for ((hue, tint, edge) in hues) {
+                assertEquals(1f, hue.alpha, "$label hue is solid")
+                assertEquals(hue.copy(alpha = 1f), tint.copy(alpha = 1f), "$label tint is its hue")
+                assertEquals(hue.copy(alpha = 1f), edge.copy(alpha = 1f), "$label edge is its hue")
+                assertTrue(tint.alpha < edge.alpha && edge.alpha < 1f, "$label tint fainter than edge")
+            }
+        }
+    }
+
+    @Test
+    fun theBibleSecondaryInksAreLegibleAndTheAheadInkIsDimmed() {
+        for (c in listOf(dark, light)) {
+            val label = if (c.isDark) "dark" else "light"
+            assertTrue(contrast(c.bibleSelectorSubtle, c.background) >= 4.5, "$label selector subtle")
+            assertTrue(contrast(c.bibleOnAccentButton, c.accent) >= 4.5, "$label on accent button")
+            assertTrue(
+                contrast(c.bibleAheadInk, c.background) < contrast(c.bibleSelectorSubtle, c.background),
+                "$label ahead ink should read quieter than the subtle grey",
+            )
         }
     }
 

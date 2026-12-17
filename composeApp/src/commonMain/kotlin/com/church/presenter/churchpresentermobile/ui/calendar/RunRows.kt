@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
@@ -74,7 +73,7 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
             tint = colors.dim,
             modifier = Modifier.size(18.dp).then(actions.handle),
         )
-        Box(modifier = Modifier.width(3.dp).height(14.dp).clip(RoundedCornerShape(2.dp)).background(tint))
+        Box(modifier = Modifier.width(3.dp).height(14.dp).clip(AppTheme.shapes.radius04).background(tint))
         Text(
             text = row.title.uppercase(),
             color = tint,
@@ -95,9 +94,9 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(CardShape)
+            .clip(AppTheme.shapes.radius16)
             .background(if (isCue) colors.accentTint else colors.surface)
-            .border(1.dp, stroke, CardShape)
+            .border(1.dp, stroke, AppTheme.shapes.radius16)
             .clickable(onClick = actions.onOpen)
             .padding(
                 start = AppTheme.spacing.spacing08,

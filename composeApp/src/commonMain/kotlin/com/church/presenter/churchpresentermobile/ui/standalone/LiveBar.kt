@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
@@ -245,9 +243,9 @@ fun LiveChip(
         modifier = modifier
             .testTag(StandaloneTags.LIVE_CHIP)
             .semantics { contentDescription = label }
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(10.dp))
+            .border(1.dp, colors.border, AppTheme.shapes.radius12)
             .clickable(onClick = onExpand)
             .padding(horizontal = AppTheme.spacing.spacing08, vertical = AppTheme.spacing.spacing06),
         verticalAlignment = Alignment.CenterVertically,
@@ -344,8 +342,8 @@ private fun Thumbnail(slide: Slide, width: Dp, modifier: Modifier = Modifier) {
         modifier = modifier
             .width(width)
             .aspectRatio(SCREEN_ASPECT_RATIO)
-            .clip(RoundedCornerShape(6.dp))
-            .border(1.dp, colors.border, RoundedCornerShape(6.dp)),
+            .clip(AppTheme.shapes.radius08)
+            .border(1.dp, colors.border, AppTheme.shapes.radius08),
     ) {
         StandaloneOutputScreen(slide, playsVideo = false)
     }
@@ -377,16 +375,16 @@ private fun ScreensDot(sinks: List<SinkStatus>, onClick: () -> Unit, modifier: M
         modifier = modifier
             .size(34.dp)
             .semantics { contentDescription = label }
-            .clip(RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Box(
             Modifier
                 .size(12.dp)
-                .clip(CircleShape)
+                .clip(AppTheme.shapes.full)
                 .background(if (connected) colors.accent else Color.Transparent)
-                .border(2.dp, if (connected) colors.accent else colors.muted, CircleShape),
+                .border(2.dp, if (connected) colors.accent else colors.muted, AppTheme.shapes.full),
         )
     }
 }
@@ -407,16 +405,16 @@ private fun BarButton(
 ) {
     val colors = LocalAppColors.current
     val tint = when {
-        active -> Color.White
+        active -> colors.background
         enabled -> colors.text
         else -> colors.text.copy(alpha = 0.3f)
     }
     Box(
         modifier = modifier
             .size(34.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (active) Color.Black else colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(10.dp))
+            .clip(AppTheme.shapes.radius12)
+            .background(if (active) colors.text else colors.surface)
+            .border(1.dp, colors.border, AppTheme.shapes.radius12)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

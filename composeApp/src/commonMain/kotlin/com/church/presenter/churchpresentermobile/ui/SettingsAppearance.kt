@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
@@ -88,7 +87,7 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
     val previewName = draft.customDeviceName.ifBlank { deviceName() }
     if (previewName.isNotBlank()) {
         val tint = colors.greekAccent
-        val shape = RoundedCornerShape(16.dp)
+        val shape = AppTheme.shapes.radius16
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -107,7 +106,7 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
                     vectorResource(IconsRes.drawable.ic_smartphone_outlined),
                     tint,
                     size = 40.dp,
-                    radius = 12.dp,
+                    radius = AppTheme.radius.radius12,
                     iconSize = 20.dp,
                 )
                 Column(modifier = Modifier.weight(1f)) {
@@ -138,7 +137,7 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
 @Composable
 internal fun PreviewChip(label: String, filled: Color?) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     Box(
         modifier = Modifier
             .height(36.dp)
@@ -172,7 +171,7 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
         ) {
             options.forEachIndexed { index, (mode, label) ->
                 val selected = mode == themeMode
-                val shape = RoundedCornerShape(16.dp)
+                val shape = AppTheme.shapes.radius16
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -187,8 +186,8 @@ internal fun AppearanceSection(themeMode: ThemeMode, onThemeMode: (ThemeMode) ->
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(96.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .border(1.dp, colors.border, RoundedCornerShape(12.dp)),
+                            .clip(AppTheme.shapes.radius12)
+                            .border(1.dp, colors.border, AppTheme.shapes.radius12),
                     ) {
                         if (mode != ThemeMode.DARK) ThemeSketch(appColorsFor(isDark = false))
                         if (mode != ThemeMode.LIGHT) ThemeSketch(appColorsFor(isDark = true))
@@ -229,7 +228,7 @@ internal fun RowScope.ThemeSketch(theme: AppColors) {
             Modifier
                 .fillMaxWidth(SKETCH_TITLE_WIDTH)
                 .height(8.dp)
-                .clip(RoundedCornerShape(4.dp))
+                .clip(AppTheme.shapes.radius04)
                 .background(theme.text),
         )
         repeat(2) {
@@ -237,16 +236,16 @@ internal fun RowScope.ThemeSketch(theme: AppColors) {
                 Modifier
                     .fillMaxWidth()
                     .height(22.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(AppTheme.shapes.radius08)
                     .background(theme.surfaceStrong)
-                    .border(1.dp, theme.border, RoundedCornerShape(6.dp)),
+                    .border(1.dp, theme.border, AppTheme.shapes.radius08),
             )
         }
         Box(
             Modifier
                 .fillMaxWidth(SKETCH_ACCENT_WIDTH)
                 .height(8.dp)
-                .clip(RoundedCornerShape(4.dp))
+                .clip(AppTheme.shapes.radius04)
                 .background(theme.accent),
         )
     }

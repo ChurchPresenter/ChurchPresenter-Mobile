@@ -38,8 +38,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,9 +60,9 @@ internal fun FailureNote(state: InstallState.Failed) {
         Modifier
             .padding(top = AppTheme.spacing.spacing16)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(AppTheme.shapes.radius16)
             .background(colors.danger.copy(alpha = if (colors.isDark) 0.08f else 0.05f))
-            .border(1.dp, colors.danger.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
+            .border(1.dp, colors.danger.copy(alpha = 0.28f), AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
@@ -137,7 +135,10 @@ internal fun ReadyHeader(title: String, body: String, fileName: String) {
         Modifier.fillMaxWidth().padding(top = AppTheme.spacing.spacing06, bottom = AppTheme.spacing.spacing04),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(64.dp).clip(CircleShape).background(colors.chosenFill), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(64.dp).clip(AppTheme.shapes.full).background(colors.bibleChosenFill),
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(
                 vectorResource(IconsRes.drawable.ic_check),
                 contentDescription = null,

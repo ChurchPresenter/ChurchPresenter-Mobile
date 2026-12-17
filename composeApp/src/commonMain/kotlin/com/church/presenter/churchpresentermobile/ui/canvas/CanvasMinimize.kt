@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_expand_less_outlined
@@ -103,7 +101,7 @@ internal fun MinimizedRail(
     Column(
         modifier = modifier
             .testTag(CanvasTags.MINIMIZED_RAIL)
-            .floatingPanel(colors, RoundedCornerShape(18.dp))
+            .floatingPanel(colors, AppTheme.shapes.radius16)
             .padding(AppTheme.spacing.spacing08),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -120,13 +118,13 @@ internal fun MinimizedDock(ink: Color, onRestore: () -> Unit, modifier: Modifier
     Row(
         modifier = modifier
             .testTag(CanvasTags.MINIMIZED_DOCK)
-            .floatingPanel(colors, RoundedCornerShape(18.dp))
+            .floatingPanel(colors, AppTheme.shapes.radius16)
             .clickable(role = Role.Button, onClick = onRestore)
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing08),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
-        Box(Modifier.size(DOCK_DOT).clip(CircleShape).background(ink))
+        Box(Modifier.size(DOCK_DOT).clip(AppTheme.shapes.full).background(ink))
         ChromeToggle(CanvasChrome.DOCK, minimized = true, onToggle = { onRestore() })
     }
 }

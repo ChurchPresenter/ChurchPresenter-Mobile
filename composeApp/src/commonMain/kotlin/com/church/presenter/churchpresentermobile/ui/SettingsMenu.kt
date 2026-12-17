@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
@@ -111,7 +110,7 @@ private fun RailRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = AppTheme.shapes.radius12
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -123,7 +122,7 @@ private fun RailRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        IconTile(vectorResource(section.icon), tint, size = 34.dp, radius = 10.dp, iconSize = 18.dp)
+        IconTile(vectorResource(section.icon), tint, size = 34.dp, radius = AppTheme.radius.radius12, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(section.title), color = colors.text, style = AppTheme.typography.labelLarge)
             Text(
@@ -245,7 +244,7 @@ private fun MenuTop(
 private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     val tint = colors.modeTint(appMode)
-    val shape = RoundedCornerShape(16.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -262,7 +261,13 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        IconTile(vectorResource(appMode.icon()), tint, size = 42.dp, radius = 12.dp, iconSize = 22.dp)
+        IconTile(
+            vectorResource(appMode.icon()),
+            tint,
+            size = 42.dp,
+            radius = AppTheme.radius.radius12,
+            iconSize = 22.dp,
+        )
         Column(modifier = Modifier.weight(1f)) {
             Eyebrow(stringResource(Res.string.mode_section_title), tint)
             Text(
@@ -292,7 +297,7 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        IconTile(vectorResource(section.icon), tint, size = 32.dp, radius = 9.dp, iconSize = 17.dp)
+        IconTile(vectorResource(section.icon), tint, size = 32.dp, radius = AppTheme.radius.radius08, iconSize = 17.dp)
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(section.title), color = colors.text, style = AppTheme.typography.bodyLargeSemiBold)
             Text(
@@ -321,7 +326,7 @@ internal fun ConnectionLine(
     val colors = LocalAppColors.current
     val summary = connectionSummary(status)
     val tone = colors.toneColor(summary.tone)
-    val shape = RoundedCornerShape(16.dp)
+    val shape = AppTheme.shapes.radius16
     Row(
         modifier = modifier
             .fillMaxWidth()

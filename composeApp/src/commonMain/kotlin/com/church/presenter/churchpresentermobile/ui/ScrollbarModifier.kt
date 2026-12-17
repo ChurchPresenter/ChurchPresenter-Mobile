@@ -4,7 +4,6 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -17,6 +16,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlin.math.max
 
 /**
@@ -30,7 +30,7 @@ fun Modifier.verticalScrollbar(
     width: Dp = 4.dp,
     minThumbHeight: Dp = 32.dp,
 ): Modifier = composed {
-    val thumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+    val thumbColor = AppTheme.colors.text.copy(alpha = 0.25f)
     val needsScrollbar by remember(state) {
         derivedStateOf {
             state.layoutInfo.totalItemsCount > state.layoutInfo.visibleItemsInfo.size
@@ -79,7 +79,7 @@ fun Modifier.verticalScrollbar(
     width: Dp = 4.dp,
     minThumbHeight: Dp = 32.dp,
 ): Modifier = composed {
-    val thumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+    val thumbColor = AppTheme.colors.text.copy(alpha = 0.25f)
     val needsScrollbar by remember(state) {
         derivedStateOf {
             state.layoutInfo.totalItemsCount > state.layoutInfo.visibleItemsInfo.size
@@ -137,7 +137,7 @@ fun Modifier.verticalScrollbar(
     width: Dp = 4.dp,
     minThumbHeight: Dp = 32.dp,
 ): Modifier = composed {
-    val thumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+    val thumbColor = AppTheme.colors.text.copy(alpha = 0.25f)
     drawWithContent {
         drawContent()
         val thumb = scrollThumb(

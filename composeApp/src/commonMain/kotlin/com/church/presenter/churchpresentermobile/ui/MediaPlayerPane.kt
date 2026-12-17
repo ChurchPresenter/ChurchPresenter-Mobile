@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -166,7 +164,7 @@ internal fun MediaArtwork(
     content: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     val colors = LocalAppColors.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = AppTheme.shapes.radius16
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -445,9 +443,9 @@ internal fun CircleControl(
     Box(
         modifier = modifier
             .size(diameter)
-            .clip(CircleShape)
+            .clip(AppTheme.shapes.full)
             .background(if (active) colors.accent.copy(alpha = ACTIVE_FILL_ALPHA) else colors.surface)
-            .border(1.dp, if (active) colors.accent else colors.border, CircleShape)
+            .border(1.dp, if (active) colors.accent else colors.border, AppTheme.shapes.full)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

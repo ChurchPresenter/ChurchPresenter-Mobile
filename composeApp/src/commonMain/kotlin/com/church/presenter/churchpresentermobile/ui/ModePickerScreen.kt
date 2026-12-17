@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -167,7 +166,7 @@ private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinu
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
             ) {
-                LogoTile(size = 44.dp, radius = 13.dp, crossHeight = 26.dp)
+                LogoTile(size = 44.dp, radius = AppTheme.radius.radius12, crossHeight = 26.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
                     Eyebrow(stringResource(Res.string.start_welcome_to), look.muted)
                     Text(
@@ -214,7 +213,7 @@ private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinu
 private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
     val tint = look.modeTint(mode)
-    val shape = RoundedCornerShape(20.dp)
+    val shape = AppTheme.shapes.radius24
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -229,7 +228,13 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
-            IconTile(vectorResource(mode.icon()), tint, size = 46.dp, radius = 14.dp, iconSize = 24.dp)
+            IconTile(
+                vectorResource(mode.icon()),
+                tint,
+                size = 46.dp,
+                radius = AppTheme.radius.radius16,
+                iconSize = 24.dp,
+            )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     stringResource(mode.titleRes()),
@@ -247,7 +252,7 @@ private fun PhoneModeCard(mode: AppMode, selected: Boolean, onClick: () -> Unit,
         }
         AnimatedVisibility(visible = selected) {
             Column(modifier = Modifier.padding(top = AppTheme.spacing.spacing16)) {
-                val panelShape = RoundedCornerShape(14.dp)
+                val panelShape = AppTheme.shapes.radius16
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()

@@ -120,7 +120,7 @@ internal fun LookCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val look = LocalAppColors.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = AppTheme.shapes.radius16
     Column(
         modifier = modifier
             .fillMaxWidth()
