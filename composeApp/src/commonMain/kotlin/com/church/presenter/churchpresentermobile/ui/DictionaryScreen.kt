@@ -506,7 +506,7 @@ internal fun EntryDetail(
             .padding(
                 start = AppTheme.spacing.spacing20,
                 end = AppTheme.spacing.spacing20,
-                bottom = AppTheme.spacing.spacing32,
+                bottom = AppTheme.spacing.spacing28,
             ),
     ) {
         // Header: solid number pill + language + actions

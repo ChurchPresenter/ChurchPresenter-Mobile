@@ -319,7 +319,7 @@ internal fun QuestionEditor(
             .padding(
                 start = AppTheme.spacing.spacing20,
                 end = AppTheme.spacing.spacing20,
-                bottom = AppTheme.spacing.spacing32,
+                bottom = AppTheme.spacing.spacing28,
             ),
     ) {
         QuestionEditorHeader(onSave = { if (text.isNotBlank()) onSave(text.trim()) }, onDismiss = onDismiss)

@@ -182,7 +182,7 @@ private fun TabletNav(
         Overline(
             stringResource(Res.string.bibles_sources),
             Modifier.padding(
-                start = AppTheme.spacing.spacing24,
+                start = AppTheme.spacing.spacing28,
                 top = AppTheme.spacing.spacing16,
                 bottom = AppTheme.spacing.spacing12,
             ),
@@ -329,7 +329,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                         Popup(onDismissRequest = { picking = false }, properties = PopupProperties(focusable = true)) {
                             Box(
                                 Modifier
-                                    .padding(top = AppTheme.spacing.spacing64)
+                                    .padding(top = AppTheme.spacing.spacing52)
                                     .width(TABLET_CATALOG_WIDTH - 44.dp)
                                     .height(LANGUAGE_DROPDOWN_HEIGHT)
                                     .clip(RoundedCornerShape(14.dp))
@@ -369,7 +369,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                 install != null -> InstallView(
                     install,
                     installActions(vm.sheet, install.bible.key, onOpenedBible),
-                    Modifier.verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing32),
+                    Modifier.verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing28),
                 )
                 row != null -> CatalogDetail(row) { vm.onRowTapped(row) }
                 else -> DetailEmpty()
@@ -385,7 +385,7 @@ private val LANGUAGE_DROPDOWN_HEIGHT = 360.dp
 private fun CatalogDetail(row: CatalogRow, onGet: () -> Unit) {
     val colors = LocalAppColors.current
     val bible: CatalogBible = row.bible
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing32)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(AppTheme.spacing.spacing28)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),

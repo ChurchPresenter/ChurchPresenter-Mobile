@@ -171,7 +171,7 @@ internal fun TranslationSheet(
             modifier = Modifier.padding(
                 start = AppTheme.spacing.spacing16,
                 end = AppTheme.spacing.spacing16,
-                bottom = AppTheme.spacing.spacing24,
+                bottom = AppTheme.spacing.spacing28,
             ).navigationBarsPadding(),
         )
     }
@@ -419,7 +419,7 @@ internal fun NoBibleInstalled(
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = AppTheme.spacing.spacing10).widthIn360(),
         )
-        Spacer(Modifier.height(AppTheme.spacing.spacing32))
+        Spacer(Modifier.height(AppTheme.spacing.spacing28))
         if (onGetBibles != null) {
             StandardButton(
                 text = stringResource(Res.string.bibles_get),

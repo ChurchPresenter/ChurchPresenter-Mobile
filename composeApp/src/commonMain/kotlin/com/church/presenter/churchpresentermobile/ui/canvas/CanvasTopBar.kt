@@ -176,8 +176,6 @@ internal fun CanvasTopBar(
     }
 }
 
-/** "‹ More": the way back to the launcher, in the accent, named for where it goes. */
-
 /** Undo and redo, side by side; each is greyed out when there is nothing to step to. */
 @Composable
 private fun UndoRedo(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) {

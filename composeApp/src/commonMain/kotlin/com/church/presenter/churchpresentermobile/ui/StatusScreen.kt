@@ -580,7 +580,7 @@ private fun WarningsContent(
             if (sideBySide) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
+                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing28),
                 ) {
                     Column(modifier = Modifier.width(StatusPermissionsPaneWidth)) {
                         PermissionsSummaryCard(permissions)

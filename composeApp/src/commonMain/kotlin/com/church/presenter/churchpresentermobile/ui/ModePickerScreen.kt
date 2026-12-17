@@ -181,7 +181,7 @@ private fun PhoneStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinu
                 text = stringResource(Res.string.start_title),
                 color = look.text,
                 style = AppTheme.typography.displayMedium,
-                modifier = Modifier.padding(top = AppTheme.spacing.spacing24, end = AppTheme.spacing.spacing64),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing28, end = AppTheme.spacing.spacing60),
             )
             Text(
                 text = stringResource(Res.string.start_subtitle),

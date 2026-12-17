@@ -6,6 +6,8 @@ import androidx.compose.ui.unit.dp
 /**
  * The spacing scale, from the design's Spacing and sizing board. Each name is its value in dp.
  *
+ * Fine steps of 2 up to 12 for the gaps inside a control, then steps of 4 up to 64.
+ *
  * Read it through [AppTheme.spacing].
  */
 object AppSpacing {
@@ -36,14 +38,32 @@ object AppSpacing {
     /** Screen margin on tablets, dialog padding. */
     val spacing24: Dp = 24.dp
 
+    /** A tablet card's padding; above a sheet's closing actions. */
+    val spacing28: Dp = 28.dp
+
     /** Between sections. */
     val spacing32: Dp = 32.dp
+
+    /** Between a large hero icon and its title; between a tablet's groups. */
+    val spacing36: Dp = 36.dp
 
     /** A tablet screen's margin; above a screen's closing actions. */
     val spacing40: Dp = 40.dp
 
+    /** A wide pane's side margin. */
+    val spacing44: Dp = 44.dp
+
     /** Around an empty state or a hero; between a tablet's large sections. */
     val spacing48: Dp = 48.dp
+
+    /** A full-screen message's side margin on a tablet. */
+    val spacing52: Dp = 52.dp
+
+    /** Above a tablet screen's closing actions. */
+    val spacing56: Dp = 56.dp
+
+    /** A tablet hero's top padding. */
+    val spacing60: Dp = 60.dp
 
     /** A tablet hero's padding; the space a full-screen message stands in. */
     val spacing64: Dp = 64.dp

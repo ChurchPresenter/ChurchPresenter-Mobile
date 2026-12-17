@@ -66,7 +66,6 @@ import com.church.presenter.churchpresentermobile.bibleimport.BookNames
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 
-
 /** The copyright mark in a tinted tile, over the licence's title. */
 @Composable
 private fun LicenceIcon() {
@@ -273,4 +272,3 @@ private fun LicenceNote(sourceNote: String) {
     }
 }
 
-/** Room at the trailing edge for the scrollbar, so it never sits on top of the text. */

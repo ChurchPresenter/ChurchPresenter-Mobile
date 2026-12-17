@@ -174,8 +174,6 @@ fun ContactScreen(
     }
 }
 
-/** The four kinds the server accepts, paired with their localized labels. */
-
 /** Who is writing, how to answer them, and what they want to say. */
 @Composable
 private fun ContactFields(

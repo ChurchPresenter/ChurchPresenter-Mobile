@@ -413,7 +413,7 @@ private fun ConnectStep(
                 maxLines = 2
             )
         }
-        Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing40)) {
+        Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {
             content()
         }
     }

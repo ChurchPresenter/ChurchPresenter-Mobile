@@ -77,7 +77,7 @@ private fun TabletStartContent(
         modifier = modifier.padding(
             start = AppTheme.spacing.spacing64,
             end = AppTheme.spacing.spacing64,
-            top = AppTheme.spacing.spacing48,
+            top = AppTheme.spacing.spacing44,
             bottom = AppTheme.spacing.spacing48,
         ),
     ) {
@@ -95,7 +95,7 @@ private fun TabletStartContent(
             text = stringResource(Res.string.start_title),
             color = look.text,
             style = AppTheme.typography.displayLarge,
-            modifier = Modifier.padding(top = AppTheme.spacing.spacing24),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing28),
         )
         Text(
             text = stringResource(Res.string.start_subtitle_tablet),
@@ -166,7 +166,7 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
                 .height(210.dp)
                 .background(look.inputBg)
                 .background(Brush.radialGradient(listOf(tint.copy(alpha = 0.16f), Color.Transparent)))
-                .padding(horizontal = AppTheme.spacing.spacing32),
+                .padding(horizontal = AppTheme.spacing.spacing28),
             contentAlignment = Alignment.Center,
         ) {
             ModePicture(mode = mode, tint = tint, large = true)
@@ -183,10 +183,10 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
 internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
     Column(modifier = modifier.padding(
-        start = AppTheme.spacing.spacing32,
-        end = AppTheme.spacing.spacing32,
-        top = AppTheme.spacing.spacing24,
-        bottom = AppTheme.spacing.spacing32,
+        start = AppTheme.spacing.spacing28,
+        end = AppTheme.spacing.spacing28,
+        top = AppTheme.spacing.spacing28,
+        bottom = AppTheme.spacing.spacing28,
     )) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

@@ -81,7 +81,7 @@ private const val PERMISSIONS_WEIGHT = 1.15f
 /** The modal's cards are rounder and roomier than a settings page's. */
 private val MODAL_CARD_RADIUS = 20.dp
 private val ModalCardPadding = PaddingValues(
-    horizontal = AppTheme.spacing.spacing24,
+    horizontal = AppTheme.spacing.spacing28,
     vertical = AppTheme.spacing.spacing24,
 )
 
@@ -105,8 +105,8 @@ internal fun ServerStatusTablet(
     CompositionLocalProvider(LocalStatusMetrics provides StatusMetrics.Tablet) {
         val scroll = rememberScrollState()
         Column(modifier = Modifier.fillMaxSize().padding(
-            horizontal = AppTheme.spacing.spacing32,
-            vertical = AppTheme.spacing.spacing24,
+            horizontal = AppTheme.spacing.spacing28,
+            vertical = AppTheme.spacing.spacing28,
         )) {
             // The verdict scrolls if it must; Recheck stays put at the foot.
             Box(
@@ -216,7 +216,7 @@ private fun Banner(icon: ImageVector, tint: Color, title: String, subtitle: Stri
             .clip(shape)
             .background(tint.copy(alpha = 0.08f))
             .border(1.dp, tint.copy(alpha = 0.24f), shape)
-            .padding(horizontal = AppTheme.spacing.spacing24, vertical = AppTheme.spacing.spacing24),
+            .padding(horizontal = AppTheme.spacing.spacing28, vertical = AppTheme.spacing.spacing24),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing20),
     ) {
@@ -401,7 +401,7 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
 private fun Failure(icon: ImageVector, title: String, body: String, address: String, tag: String) {
     val colors = LocalAppColors.current
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing64),
+        modifier = Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing60),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, contentDescription = null, tint = colors.danger, modifier = Modifier.size(78.dp))
@@ -410,7 +410,7 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
             color = colors.danger,
             style = AppTheme.typography.displayLarge,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = AppTheme.spacing.spacing24).testTag(tag),
+            modifier = Modifier.padding(top = AppTheme.spacing.spacing28).testTag(tag),
         )
         Text(
             text = body,
@@ -421,7 +421,7 @@ private fun Failure(icon: ImageVector, title: String, body: String, address: Str
         )
         Row(
             modifier = Modifier
-                .padding(top = AppTheme.spacing.spacing32)
+                .padding(top = AppTheme.spacing.spacing28)
                 .clip(RoundedCornerShape(16.dp))
                 .background(colors.surface)
                 .border(1.dp, colors.borderSubtle, RoundedCornerShape(16.dp))

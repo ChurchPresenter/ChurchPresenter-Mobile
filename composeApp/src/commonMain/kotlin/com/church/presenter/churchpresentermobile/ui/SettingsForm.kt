@@ -123,7 +123,7 @@ internal fun SettingsPage(
                 if (twoPane) PaddingValues(
                     start = AppTheme.spacing.spacing40,
                     end = AppTheme.spacing.spacing40,
-                    top = AppTheme.spacing.spacing32,
+                    top = AppTheme.spacing.spacing28,
                     bottom = AppTheme.spacing.spacing40,
                 )
                 else PaddingValues(
@@ -136,7 +136,7 @@ internal fun SettingsPage(
     ) {
         Column(
             modifier = Modifier.widthIn(max = 680.dp).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing28),
         ) {
             when (section) {
                 SettingsSection.MODE -> ModeSection(appMode = appMode, onModeTapped = onModeTapped)
@@ -395,8 +395,8 @@ private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
             .padding(
                 start = AppTheme.spacing.spacing20,
                 end = AppTheme.spacing.spacing20,
-                top = AppTheme.spacing.spacing32,
-                bottom = AppTheme.spacing.spacing24,
+                top = AppTheme.spacing.spacing28,
+                bottom = AppTheme.spacing.spacing28,
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

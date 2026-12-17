@@ -78,7 +78,7 @@ internal fun InstallSheet(state: InstallState, actions: InstallActions) {
                 .padding(
                     start = AppTheme.spacing.spacing20,
                     end = AppTheme.spacing.spacing20,
-                    bottom = AppTheme.spacing.spacing24,
+                    bottom = AppTheme.spacing.spacing28,
                 )
                 .navigationBarsPadding(),
         )

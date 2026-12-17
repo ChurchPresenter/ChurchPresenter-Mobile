@@ -97,7 +97,7 @@ internal class StatusMetrics(
             hero = Hero(
                 circle = 72.dp, glyph = 36.dp,
                 title = AppTypography::titleLarge, subtitle = AppTypography::caption,
-                gapAfterIcon = AppTheme.spacing.spacing20, gapAfter = AppTheme.spacing.spacing32,
+                gapAfterIcon = AppTheme.spacing.spacing20, gapAfter = AppTheme.spacing.spacing28,
             ),
             card = Card(
                 radius = 16.dp,
@@ -126,11 +126,11 @@ internal class StatusMetrics(
             hero = Hero(
                 circle = 110.dp, glyph = 54.dp,
                 title = AppTypography::displayLarge, subtitle = AppTypography::bodyLarge,
-                gapAfterIcon = AppTheme.spacing.spacing32, gapAfter = AppTheme.spacing.spacing40,
+                gapAfterIcon = AppTheme.spacing.spacing28, gapAfter = AppTheme.spacing.spacing40,
             ),
             card = Card(
                 radius = 20.dp,
-                paddingHorizontal = AppTheme.spacing.spacing24,
+                paddingHorizontal = AppTheme.spacing.spacing28,
                 paddingVertical = AppTheme.spacing.spacing24,
                 title = AppTypography::titleMedium,
                 titleGap = AppTheme.spacing.spacing10,
