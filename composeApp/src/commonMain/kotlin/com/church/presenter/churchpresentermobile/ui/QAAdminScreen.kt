@@ -24,16 +24,14 @@ import com.church.presenter.churchpresentermobile.composables.button.StandardBut
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.vectorResource
 import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -70,7 +68,6 @@ import com.church.presenter.churchpresentermobile.viewmodel.QAUiState
 import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QAAdminScreen(
     viewModel: QAViewModel,
@@ -270,7 +267,6 @@ internal fun QAAdminContent(
 }
 
 /** Bottom-sheet editor for a question (design screens 6c/6d). */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EditQuestionSheet(
     question: Question,
@@ -279,13 +275,7 @@ private fun EditQuestionSheet(
     onDismiss: () -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val sheetState = rememberModalBottomSheetState()
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = colors.sheetBackground,
-        scrimColor = colors.scrim,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         QuestionEditor(
             question = question,
             onSave = onSave,
@@ -298,7 +288,7 @@ private fun EditQuestionSheet(
 /**
  * The editor's body, without the sheet around it.
  *
- * `internal` for the same reason [EntryDetail] is: a `ModalBottomSheet` brings a
+ * `internal` for the same reason [EntryDetail] is: a [BottomSheet] brings a
  * scrim and a spring animation that say nothing about editing a question, and
  * none of the fields below are reachable until that animation settles.
  */

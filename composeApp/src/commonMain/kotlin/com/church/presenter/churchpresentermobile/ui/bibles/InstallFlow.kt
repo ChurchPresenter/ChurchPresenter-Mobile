@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.foundation.border
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
@@ -40,11 +41,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,15 +57,9 @@ import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import org.jetbrains.compose.resources.stringResource
 
 /** Design 3a–3d on a phone: the install's progress, or its outcome, in a sheet over the catalogue. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun InstallSheet(state: InstallState, actions: InstallActions) {
-    ModalBottomSheet(
-        onDismissRequest = if (state is InstallState.Done) actions.onDone else actions.onBackground,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = LocalAppColors.current.sheetBackground,
-        shape = AppTheme.shapes.radius24Top,
-    ) {
+    BottomSheet(onDismiss = if (state is InstallState.Done) actions.onDone else actions.onBackground) {
         InstallView(
             state,
             actions,

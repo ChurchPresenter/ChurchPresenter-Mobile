@@ -9,10 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,6 +25,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.import_cancel
 import com.church.presenter.churchpresentermobile.strings.import_conflict_count
@@ -73,7 +71,6 @@ import org.jetbrains.compose.resources.stringResource
  * silent merge would be quicker and much worse — an operator would have no way
  * to know their version had been replaced.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShareSheet(
     repository: LibraryRepository,
@@ -86,11 +83,7 @@ fun ShareSheet(
         ?: viewModel(key = "library_share") { LibraryShareViewModel(repository) }
     val colors = LocalAppColors.current
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.sheetBackground,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         ShareSheetContent(viewModel = viewModel, onMessage = onMessage)
     }
 }
@@ -99,7 +92,7 @@ fun ShareSheet(
  * The sheet's body, without the sheet around it.
  *
  * `internal` and separate so the import flow can be exercised without a
- * `ModalBottomSheet`'s spring animation: the preview, the conflict question and
+ * [BottomSheet]'s spring animation: the preview, the conflict question and
  * the two answers to it are the part that decides whether someone's own edits
  * survive an import.
  */

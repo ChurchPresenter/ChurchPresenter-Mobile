@@ -7,10 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.sync_address_section
 import com.church.presenter.churchpresentermobile.strings.sync_section_bible
@@ -43,7 +41,6 @@ import org.jetbrains.compose.resources.stringResource
  * address sits above the choice for the same reason it is here at all — in standalone there is
  * nowhere else it can be reached, and without it every copy silently targets the default host.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SyncSheet(
     repository: LibraryRepository,
@@ -56,11 +53,7 @@ fun SyncSheet(
     val colors = LocalAppColors.current
     var section by remember { mutableStateOf(initialSection) }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.sheetBackground,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

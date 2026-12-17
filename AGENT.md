@@ -17,10 +17,32 @@ This document tracks coding standards, common patterns, and debugging notes for 
 - 📍 **Location**: `network/ApiConstants.kt` or similar
 - 🔗 **Current API**: `http://<server-ip>:8765/api/songs`
 
-### 3. Material Design
-- ✅ **ALWAYS** use Material 3 (`androidx.compose.material3.*`)
-- ❌ **AVOID** mixing Material 2 components
-- ✅ **USE** `MaterialTheme.colorScheme.*` for consistent theming
+### 3. Where UI comes from — **THEME FIRST, THEN `:composables`, THEN MATERIAL 3, THEN YOUR OWN**
+
+Reach for each source in this order, and only move down when the one above genuinely
+has nothing that fits:
+
+1. 🎨 **The theme (`:theme`)** — every color, radius, type style, spacing, size and shadow is
+   an `AppTheme` token (see 4a). Never `MaterialTheme.colorScheme`, `MaterialTheme.typography`
+   or a literal.
+2. 🧱 **The shared components (`:composables`)** — `StandardButton`, `IconButton`, `TextField`,
+   `AlertDialog`, `FullScreenDialog`, `BottomSheet`, `DatePickerDialog`, `Card`, `ListRow`,
+   `ScreenHeader`, `Toast`… (the folder table is in `composables/AGENT.md`). If one is
+   *nearly* right, the fix is an option or a slot on the shared component — ask before
+   changing `:composables` — not a copy beside it.
+3. 📦 **Material 3 (`androidx.compose.material3.*`)** — only for what neither of the above
+   offers, styled from `AppTheme` tokens. Never Material 2, and never a Material component
+   that a shared one already wraps (`AlertDialog`, `ModalBottomSheet`, `DatePickerDialog`,
+   `Card`, `Surface`, `TopAppBar`…).
+4. 🛠️ **Your own, last** — a foundation-built composable (`Box`, `BasicText`, `clickable`) only
+   when nothing above fits. If more than one screen needs it, it belongs in `:composables`.
+
+- ✅ **Slots over strings** where a shared container holds arbitrary content: `BottomSheet`'s
+  `body` and `AlertDialog`'s content slot take any composable, and the content arranges,
+  pads and scrolls itself.
+- ❌ **NEVER** keep a Material component "because it looks a little different": replacing
+  means every instance (the shared default size or shadow may change; the kind of control
+  does not).
 
 ### 4. Icons — **NEVER USE EMOJI OR TEXT AS ICONS**
 - ❌ **NEVER** use emoji or Unicode characters as icons (e.g. `Text("⚙")`, `Text("←")`, `Text("🎵")`)

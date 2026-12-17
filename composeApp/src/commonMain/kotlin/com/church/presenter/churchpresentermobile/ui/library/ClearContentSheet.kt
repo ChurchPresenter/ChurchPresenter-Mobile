@@ -8,10 +8,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -25,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.library_clear_action
@@ -55,6 +53,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.ClearOutcome
+import com.church.presenter.churchpresentermobile.viewmodel.ClearableContent
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryClearViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.formatBytes
 import org.jetbrains.compose.resources.stringResource
@@ -71,7 +70,6 @@ private enum class PendingClear { SONGS, BIBLES, EVERYTHING }
  * both. Each states what goes and what stays before it asks, since none of it
  * can be undone.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClearContentSheet(
     repository: LibraryRepository,
@@ -95,11 +93,7 @@ fun ClearContentSheet(
         if (outcome != null) sender.sendAction(WsMessageType.CLEAR, "", fireAndForget = true)
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.sheetBackground,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -140,39 +134,7 @@ fun ClearContentSheet(
                 )
             }
 
-            if (content.hasSongs) {
-                ClearRow(
-                    label = stringResource(Res.string.library_clear_songs),
-                    detail = stringResource(Res.string.library_clear_songs_detail, content.songCount),
-                    enabled = !isClearing,
-                    onClick = { pending = PendingClear.SONGS },
-                    tag = LibraryTags.CLEAR_SONGS,
-                )
-            }
-
-            if (content.hasBibles) {
-                ClearRow(
-                    label = stringResource(Res.string.library_clear_bibles),
-                    detail = stringResource(
-                        Res.string.library_clear_bibles_detail,
-                        content.bibleCount,
-                        formatBytes(content.bibleBytes),
-                    ),
-                    enabled = !isClearing,
-                    onClick = { pending = PendingClear.BIBLES },
-                    tag = LibraryTags.CLEAR_BIBLES,
-                )
-            }
-
-            if (!content.isEmpty) {
-                ClearRow(
-                    label = stringResource(Res.string.library_clear_all),
-                    detail = stringResource(Res.string.library_clear_all_detail),
-                    enabled = !isClearing,
-                    onClick = { pending = PendingClear.EVERYTHING },
-                    tag = LibraryTags.CLEAR_ALL,
-                )
-            }
+            ClearChoices(content, enabled = !isClearing, onPick = { pending = it })
 
             Box(Modifier.padding(bottom = AppTheme.spacing.spacing16))
         }
@@ -259,4 +221,42 @@ private fun ClearConfirmDialog(
             )
         },
     )
+}
+
+/** One row per wipe there is something for — songs, Bibles, then everything — each asking via [onPick]. */
+@Composable
+private fun ClearChoices(content: ClearableContent, enabled: Boolean, onPick: (PendingClear) -> Unit) {
+    if (content.hasSongs) {
+        ClearRow(
+            label = stringResource(Res.string.library_clear_songs),
+            detail = stringResource(Res.string.library_clear_songs_detail, content.songCount),
+            enabled = enabled,
+            onClick = { onPick(PendingClear.SONGS) },
+            tag = LibraryTags.CLEAR_SONGS,
+        )
+    }
+
+    if (content.hasBibles) {
+        ClearRow(
+            label = stringResource(Res.string.library_clear_bibles),
+            detail = stringResource(
+                Res.string.library_clear_bibles_detail,
+                content.bibleCount,
+                formatBytes(content.bibleBytes),
+            ),
+            enabled = enabled,
+            onClick = { onPick(PendingClear.BIBLES) },
+            tag = LibraryTags.CLEAR_BIBLES,
+        )
+    }
+
+    if (!content.isEmpty) {
+        ClearRow(
+            label = stringResource(Res.string.library_clear_all),
+            detail = stringResource(Res.string.library_clear_all_detail),
+            enabled = enabled,
+            onClick = { onPick(PendingClear.EVERYTHING) },
+            tag = LibraryTags.CLEAR_ALL,
+        )
+    }
 }

@@ -12,10 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,6 +27,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.standalone_accent_colour
 import com.church.presenter.churchpresentermobile.strings.standalone_brand_line
@@ -110,7 +108,6 @@ import org.jetbrains.compose.resources.stringResource
  * output, an attached screen and any browser on the hosted page all follow the same edit without
  * being told separately. There is no Apply, and no preview to keep in step with.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LookSheet(
     theme: SlideTheme,
@@ -125,11 +122,7 @@ internal fun LookSheet(
     backdropControls: @Composable ColumnScope.() -> Unit = {},
 ) {
     val colors = LocalAppColors.current
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.sheetBackground,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         LookSheetContent(
             theme = theme,
             onThemeChange = onThemeChange,
@@ -149,7 +142,7 @@ internal fun LookSheet(
  * Everything the look sheet holds, without the sheet around it.
  *
  * `internal` and separate so the controls can be exercised directly: a
- * `ModalBottomSheet` brings a scrim and a spring animation that say nothing
+ * [BottomSheet] brings a scrim and a spring animation that say nothing
  * about what a switch does to the audience screen.
  */
 @Composable

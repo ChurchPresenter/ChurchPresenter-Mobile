@@ -19,18 +19,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
 import com.church.presenter.churchpresentermobile.icons.ic_hide_source
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.ExperimentalMaterial3Api
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -267,14 +265,9 @@ fun LiveChip(
  * Everything the old Present tab's live half had, one tap from any tab: the
  * output at full width, the deck's sections, Prev/Next, Blank, Clear and Live.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LiveViewSheet(viewModel: StandaloneViewModel, onDismiss: () -> Unit) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = LocalAppColors.current.sheetBackground,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         LiveViewContent(viewModel, onCleared = onDismiss)
     }
 }
@@ -284,7 +277,7 @@ private fun LiveViewSheet(viewModel: StandaloneViewModel, onDismiss: () -> Unit)
  *
  * `internal` so a test can drive it directly: whether the preview and the
  * section list agree with the output is the thing worth asserting, and a
- * `ModalBottomSheet`'s animation is in the way of it.
+ * [BottomSheet]'s animation is in the way of it.
  *
  * @param onCleared Called after Clear, which puts the deck down — and with it
  *   the bar this view opened from.

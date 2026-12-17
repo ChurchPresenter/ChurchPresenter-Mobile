@@ -5,7 +5,11 @@ package com.church.presenter.churchpresentermobile.composables
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +31,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -41,6 +46,7 @@ import com.church.presenter.churchpresentermobile.composables.progress.CircularP
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.composables.sheet.SheetAction
+import com.church.presenter.churchpresentermobile.composables.sheet.SheetColumn
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book
@@ -63,15 +69,17 @@ class SurfacesTest {
         var deleted = 0
         themed {
             if (open) {
-                BottomSheet(onDismiss = { open = false }, title = "Amazing Grace", body = "Hymns 12") {
-                    SheetAction("Add to schedule", {}, icon = vectorResource(IconsRes.drawable.ic_music_note))
-                    SheetAction("Unavailable", {}, enabled = false)
-                    SheetAction(
-                        "Delete",
-                        { deleted++ },
-                        icon = vectorResource(IconsRes.drawable.ic_delete),
-                        danger = true,
-                    )
+                BottomSheet(onDismiss = { open = false }, title = "Amazing Grace", subtitle = "Hymns 12") {
+                    SheetColumn {
+                        SheetAction("Add to schedule", {}, icon = vectorResource(IconsRes.drawable.ic_music_note))
+                        SheetAction("Unavailable", {}, enabled = false)
+                        SheetAction(
+                            "Delete",
+                            { deleted++ },
+                            icon = vectorResource(IconsRes.drawable.ic_delete),
+                            danger = true,
+                        )
+                    }
                 }
             }
         }
@@ -102,6 +110,23 @@ class SurfacesTest {
         waitForIdle()
         assertEquals(true, open)
         onNodeWithText("Form").assertExists()
+    }
+
+    @Test
+    fun aSheetsBodyCanBeAListThatScrollsItself() = runComposeUiTest {
+        themed {
+            BottomSheet(onDismiss = {}, title = "Translations") {
+                LazyColumn(Modifier.testTag("list")) {
+                    items(200) { BasicText("Row $it", Modifier.fillMaxWidth().height(48.dp)) }
+                }
+            }
+        }
+        onNodeWithText("Translations").assertExists()
+        onNodeWithText("Row 0").assertExists()
+        // A lazy list only composes what fits: the sheet bounded it rather than letting it grow.
+        onNodeWithText("Row 199").assertDoesNotExist()
+        onNodeWithTag("list").performScrollToIndex(199)
+        onNodeWithText("Row 199").assertExists()
     }
 
     @Test

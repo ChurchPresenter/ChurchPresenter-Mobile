@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.runtime.getValue
@@ -40,11 +41,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -123,15 +121,9 @@ internal fun LanguageButton(
 }
 
 /** The language picker — design 2e, a tall sheet over the catalogue. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LanguageSheet(view: CatalogView, language: String?, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = LocalAppColors.current.sheetBackground,
-        shape = AppTheme.shapes.radius24Top,
-    ) {
+    BottomSheet(onDismiss = onDismiss) {
         LanguagePicker(
             view = view,
             language = language,
