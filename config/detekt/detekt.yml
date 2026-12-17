@@ -236,3 +236,7 @@ theme-tokens:
       # The theme and the components are where the tokens and Material are allowed to be.
       - '**/theme/src/**'
       - '**/composables/src/**'
+      # TEMPORARY: the app module predates the rule (373 findings when it arrived, 2026-12-17). Each
+      # screen comes under it as it moves out into its own module; the line goes when composeApp
+      # holds only the app shell. Do not add another module here.
+      - '**/composeApp/src/**'

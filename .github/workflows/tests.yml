@@ -181,7 +181,8 @@ jobs:
         # suite first. --continue so every module reports, and the reports exist even when a floor
         # fails. -PstepSummary rather than GITHUB_STEP_SUMMARY read in the build: the Gradle daemon's
         # environment is frozen when it starts.
-        run: ./gradlew jacocoTestCoverageVerification -PstepSummary="$GITHUB_STEP_SUMMARY" --continue
+        # :signage-core's suite runs without a floor until it is re-synced (see its build file).
+        run: ./gradlew jacocoTestCoverageVerification :signage-core:test -PstepSummary="$GITHUB_STEP_SUMMARY" --continue
       - name: Slowest test classes
         if: ${{ !cancelled() }}
         run: |
