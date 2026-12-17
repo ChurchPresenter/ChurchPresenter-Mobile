@@ -10,17 +10,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
@@ -146,6 +152,22 @@ class FeedbackTest {
         onNodeWithText("Discard").performClick()
         assertEquals(1, kept)
         assertEquals(1, discarded)
+    }
+
+    @Test
+    fun onAWideScreenAnAlertDialogIsAsWideAsMaterials() = runComposeUiTest {
+        themed {
+            AlertDialog(
+                title = "Clear the whole canvas?",
+                text = "Every page is removed.",
+                onDismissRequest = {},
+                confirm = { StandardButton("Clear", {}, hierarchy = ButtonHierarchy.Tertiary) },
+                modifier = Modifier.testTag("alert"),
+            )
+        }
+        // The tag sits outside the card's 24dp screen margin, so the 560dp card measures 608.
+        val alert = onNodeWithTag("alert").getUnclippedBoundsInRoot().width
+        assertEquals(560.dp + 24.dp * 2, alert)
     }
 
     @Test

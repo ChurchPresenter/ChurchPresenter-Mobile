@@ -282,8 +282,8 @@ internal fun SettingsSheet(
     }
     val openServer = { if (SettingsSection.SERVER in sections) selected = SettingsSection.SERVER }
     FullScreenDialog(
-        // On a phone's page, back belongs to the handler below, which returns to the menu.
         onDismissRequest = onDismiss,
+        // On a phone's page, back belongs to the handler below, which returns to the menu.
         dismissOnBackPress = twoPane || open == null,
         dismissOnClickOutside = false,
     ) {

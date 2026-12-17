@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.defaults.ColorPickerDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileAlertDialogDefaults
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ColorPickerLabels
@@ -82,7 +83,7 @@ fun ColorPickerDialog(
     modifier: Modifier = Modifier,
     presets: List<Color> = emptyList(),
 ) {
-    DialogCard(onCancel, modifier) {
+    DialogCard(onCancel, modifier, maxWidth = MobileAlertDialogDefaults.PickerMaxWidth) {
         ColorPickerContent(initial, onSave, onCancel, labels, presets)
     }
 }

@@ -150,7 +150,10 @@ internal object EmptyStateDefaults {
 
 /** Dialogs board. */
 internal object MobileAlertDialogDefaults {
-    val MaxWidth: Dp = 400.dp
+    /** An alert dialog's widest, so a sentence of body text runs across rather than down. */
+    val MaxWidth: Dp = 560.dp
+    /** A picker dialog's widest: the color picker's sliders and swatches are laid out for it. */
+    val PickerMaxWidth: Dp = 400.dp
     val ScreenMargin: Dp = AppSpacing.spacing24
     val Padding: Dp = AppSpacing.spacing24
     val BottomPadding: Dp = AppSpacing.spacing16
