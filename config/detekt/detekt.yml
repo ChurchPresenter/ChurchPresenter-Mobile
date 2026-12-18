@@ -134,29 +134,29 @@ formatting:
   active: true
   autoCorrect: true
   Indentation:
-    active: false
+    active: true
   ArgumentListWrapping:
-    active: false
+    active: true
   Wrapping:
-    active: false
+    active: true
   ImportOrdering:
-    active: false
+    active: true
   MultiLineIfElse:
-    active: false
+    active: true
   NoMultipleSpaces:
-    active: false
+    active: true
   ParameterListWrapping:
-    active: false
+    active: true
   AnnotationOnSeparateLine:
-    active: false
+    active: true
   TrailingCommaOnCallSite:
-    active: false
+    active: true
   TrailingCommaOnDeclarationSite:
-    active: false
+    active: true
   Filename:
-    active: false
+    active: true
   MaximumLineLength:
-    active: false
+    active: true
   FinalNewline:
     active: true
   NoTrailingSpaces:
