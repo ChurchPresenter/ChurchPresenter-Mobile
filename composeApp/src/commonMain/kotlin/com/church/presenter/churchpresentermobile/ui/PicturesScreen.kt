@@ -538,9 +538,7 @@ private fun PictureCell(
     ) {
         val state by painter.state.collectAsState()
         when (state) {
-            is AsyncImagePainter.State.Loading,
-            AsyncImagePainter.State.Empty,
-            -> {
+            is AsyncImagePainter.State.Loading, AsyncImagePainter.State.Empty -> {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()

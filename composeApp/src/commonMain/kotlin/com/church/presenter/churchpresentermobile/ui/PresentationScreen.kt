@@ -627,9 +627,7 @@ private fun SlideRow(
                 ) {
                     val state by painter.state.collectAsState()
                     when (state) {
-                        is AsyncImagePainter.State.Loading,
-                        AsyncImagePainter.State.Empty,
-                        -> {
+                        is AsyncImagePainter.State.Loading, AsyncImagePainter.State.Empty -> {
                             Box(
                                 modifier = Modifier.fillMaxSize().background(colors.surface),
                                 contentAlignment = Alignment.Center,

@@ -75,20 +75,13 @@ object Sanitize {
             name = text(service.name, NAME_CHARS).ifEmpty { DEFAULT_NAME },
             kind = ServiceKind.byId(service.kind).id,
             rows = rows,
-            plannedSeconds = service.plannedSeconds.filterKeys { it in ids }.mapValues { (
-                _,
-                s,
-            ),
-                ->
-                s.coerceIn(0, MAX_SECONDS)
-            },
-            timing = service.timing.filterKeys { it in ids }.mapValues { (
-                _,
-                t,
-            ),
-                ->
-                timing(t)
-            }.filterValues { !it.isDefault() },
+            plannedSeconds = service.plannedSeconds
+                .filterKeys { it in ids }
+                .mapValues { it.value.coerceIn(0, MAX_SECONDS) },
+            timing = service.timing
+                .filterKeys { it in ids }
+                .mapValues { timing(it.value) }
+                .filterValues { !it.isDefault() },
             seriesId = service.seriesId.takeIf(::isId).orEmpty(),
             updatedAt = instant(service.updatedAt),
             editedAt = instant(service.editedAt),
