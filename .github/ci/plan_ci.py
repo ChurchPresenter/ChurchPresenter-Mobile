@@ -27,6 +27,7 @@ MODULES = [
     ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
     ("composables", "Composables", 1.0, [":composables:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
+    ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
     # No floor until it is re-synced from the Signage repo (see its build file).
     ("signage-core", "Signage core", 0.1, [":signage-core:test"]),
 ]

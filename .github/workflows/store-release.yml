@@ -79,7 +79,7 @@ jobs:
       name: ${{ steps.compute.outputs.name }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Compute the build number and version name
         id: compute
@@ -128,7 +128,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Apply the release version
         env:
@@ -141,13 +141,13 @@ jobs:
           grep -n 'versionCode = \|versionName = ' "$GRADLE"
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: 17
           distribution: temurin
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Validate required secrets
         env:
@@ -233,7 +233,7 @@ jobs:
           releaseName:              ${{ needs.version.outputs.name }}
 
       - name: Also upload AAB as artifact (for manual backup)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: play-store-aab-${{ needs.version.outputs.build }}
           path: composeApp/build/outputs/bundle/release/*.aab
@@ -260,7 +260,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Apply the release version
         env:
@@ -280,13 +280,13 @@ jobs:
           xcode-version: '27'
 
       - name: Set up JDK 24
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: 24
           distribution: temurin
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Install xcpretty
         run: gem install xcpretty --no-document 2>/dev/null || true
@@ -458,7 +458,7 @@ jobs:
           rm -rf ~/.private_keys
 
       - name: Save IPA as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: testflight-ipa-${{ needs.version.outputs.build }}
           path: ${{ runner.temp }}/output/*.ipa
@@ -489,7 +489,7 @@ jobs:
           sentry-cli debug-files upload "$RUNNER_TEMP/iosApp.xcarchive/dSYMs"
 
       - name: Save dSYMs as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: testflight-dsyms-${{ needs.version.outputs.build }}
           path: ${{ runner.temp }}/iosApp.xcarchive/dSYMs
@@ -524,7 +524,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Create and push the tag
         env:

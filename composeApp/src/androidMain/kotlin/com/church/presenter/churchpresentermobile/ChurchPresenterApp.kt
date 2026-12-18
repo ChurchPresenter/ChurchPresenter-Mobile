@@ -10,6 +10,8 @@ import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.service.FirebasePushService
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.CrashReporting
+import com.church.presenter.churchpresentermobile.util.appVersion
+import com.church.presenter.churchpresentermobile.util.isDebugBuild
 
 class ChurchPresenterApp : Application() {
 
@@ -20,7 +22,7 @@ class ChurchPresenterApp : Application() {
         initSettingsContext(this)
         // Start Sentry as early as possible so it can catch crashes during
         // the rest of app startup too.
-        CrashReporting.initSentry(this)
+        CrashReporting.initSentry(this, release = appVersion, debug = isDebugBuild)
         Analytics.init()
         // Re-apply the user's persisted privacy preference — Sentry doesn't
         // remember being closed across process restarts.

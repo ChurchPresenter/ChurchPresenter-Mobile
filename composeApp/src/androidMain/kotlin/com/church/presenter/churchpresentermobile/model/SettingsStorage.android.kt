@@ -5,21 +5,25 @@ import android.content.SharedPreferences
 import android.os.Build
 import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.util.appContext
+import com.church.presenter.churchpresentermobile.util.initAppContext
 
 private const val TAG = "SettingsStorage"
-private var appContext: Context? = null
 
 /**
  * Must be called once from [MainActivity.onCreate] before any [AppSettings] is created.
  *
+ * The context itself is held by :diagnostics ([initAppContext]), which crash reporting and the
+ * platform basics read it from.
+ *
  * @param context The application context.
  */
 fun initSettingsContext(context: Context) {
-    appContext = context.applicationContext
+    initAppContext(context)
 }
 
 /** Returns the stored application [Context], or null if [initSettingsContext] hasn't been called yet. */
-fun getAppContext(): Context? = appContext
+fun getAppContext(): Context? = appContext()
 
 /**
  * Returns true when the app is running inside an Android emulator.
@@ -85,7 +89,7 @@ actual fun resolveDefaultHost(): String {
  */
 class AndroidSettingsStorage : SettingsStorage {
     private val prefs: SharedPreferences =
-        requireNotNull(appContext) {
+        requireNotNull(appContext()) {
             "initSettingsContext() must be called from MainActivity before using AppSettings"
         }.getSharedPreferences("church_presenter_prefs", Context.MODE_PRIVATE)
 
