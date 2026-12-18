@@ -1,7 +1,7 @@
-// The build's tools bring vulnerable versions onto the build classpath, and into every module
-// through AGP's lint tool: Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26) and
-// Guava 33.4.0 (GHSA-xxph-c9ww-hj94) from AGP, jose4j 0.9.5 (GHSA-3677-xxcr-wjqv) from Kotlin. All
-// are held at the catalog's patched versions here, in every module below, and in build-logic;
+// AGP brings vulnerable versions onto the build classpath, and into every module through its lint
+// tool: Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26), Guava 33.4.0
+// (GHSA-xxph-c9ww-hj94), jose4j 0.9.5 (GHSA-3677-xxcr-wjqv) and jdom2 2.0.6 (GHSA-2363-cqg2-863c).
+// All are held at the catalog's patched versions here, in every module below, and in build-logic;
 // Guava keeps the flavor (-jre or -android) that was asked for.
 buildscript {
     configurations.classpath {
@@ -9,6 +9,7 @@ buildscript {
             when (requested.group) {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
                 "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
+                "org.jdom" -> if (requested.name == "jdom2") useVersion(libs.versions.jdom2.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
@@ -38,6 +39,7 @@ subprojects {
             when (requested.group) {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
                 "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
+                "org.jdom" -> if (requested.name == "jdom2") useVersion(libs.versions.jdom2.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
