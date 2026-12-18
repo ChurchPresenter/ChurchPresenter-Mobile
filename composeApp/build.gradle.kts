@@ -12,7 +12,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    kotlin("plugin.serialization") version "2.3.0"
+    kotlin("plugin.serialization") version "2.5.0"
     alias(libs.plugins.googleServices)
     alias(libs.plugins.firebaseCrashlytics)
     id("cp.kmp-coverage")
