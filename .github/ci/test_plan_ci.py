@@ -19,8 +19,9 @@ class ShardsTest(unittest.TestCase):
         self.assertEqual("theme", groups[0]["modules"])
         self.assertEqual(":theme:jacocoTestCoverageVerification", groups[0]["tasks"])
 
-    def test_a_module_without_a_floor_runs_its_suite(self):
-        self.assertEqual(":signage-core:test", plan_ci.shards({"signagecore"})[0]["tasks"])
+    def test_every_module_is_held_to_its_floor(self):
+        for directory, _, _, tasks in plan_ci.MODULES:
+            self.assertEqual([f":{directory}:jacocoTestCoverageVerification"], tasks, directory)
 
     def test_every_module_runs_exactly_once(self):
         everything = {plan_ci.key(d) for d, _, _, _ in plan_ci.MODULES}

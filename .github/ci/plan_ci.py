@@ -35,8 +35,7 @@ MODULES = [
     ("http-client", "HTTP client", 0.3, [":http-client:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
     ("shared-ui", "Shared UI", 1, [":shared-ui:jacocoTestCoverageVerification"]),
-    # No floor until it is re-synced from the Signage repo (see its build file).
-    ("signage-core", "Signage core", 0.1, [":signage-core:test"]),
+    ("signage-core", "Signage core", 0.1, [":signage-core:jacocoTestCoverageVerification"]),
     ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
     ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
     ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
