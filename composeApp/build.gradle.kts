@@ -770,6 +770,9 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
+            // Swift reaches into :diagnostics (IosCrashlyticsReporterBridge), so its classes are
+            // exported under their own names rather than hidden behind a module prefix.
+            export(project(":diagnostics"))
             freeCompilerArgs += listOf("-Xbinary=bundleId=com.church.presenter.churchpresentermobile")
         }
     }
@@ -880,6 +883,9 @@ kotlin {
         commonMain.dependencies {
             // Every user-facing string, in every locale (see strings/build.gradle.kts).
             implementation(project(":strings"))
+            // Logging, crash reporting and the platform basics. `api` because the iOS framework
+            // exports it: Swift sets IosCrashlyticsReporterBridge.reporter (see the framework below).
+            api(project(":diagnostics"))
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

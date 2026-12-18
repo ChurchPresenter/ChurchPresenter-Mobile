@@ -36,6 +36,7 @@ dependencyResolutionManagement {
 include(":composeApp")
 include(":signage-core")
 include(":detekt-rules")
+include(":diagnostics")
 include(":strings")
 include(":icons")
 include(":theme")
