@@ -446,7 +446,10 @@ class BibleViewModel(
                     .onSuccess { verses ->
                         _verses.value = verses
                         val deck = SlideDeckBuilder.fromBibleChapter(
-                            book, chapter, verses, bibleName = catalog.activeBibleName,
+                            book,
+                            chapter,
+                            verses,
+                            bibleName = catalog.activeBibleName,
                         )
                         loadedDeck = deck
                         presenter?.loadDeck(deck)

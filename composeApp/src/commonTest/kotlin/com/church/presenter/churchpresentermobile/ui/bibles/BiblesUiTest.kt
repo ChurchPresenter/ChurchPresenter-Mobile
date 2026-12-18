@@ -95,7 +95,12 @@ class BiblesUiTest {
     // ── The translation list ────────────────────────────────────────────────
 
     private fun bible(id: String, title: String) = InstalledBible(
-        id = id, fileName = "$id.spb", title = title, verseCount = 1, sizeBytes = 1, abbreviation = id.uppercase(),
+        id = id,
+        fileName = "$id.spb",
+        title = title,
+        verseCount = 1,
+        sizeBytes = 1,
+        abbreviation = id.uppercase(),
     )
 
     @Test

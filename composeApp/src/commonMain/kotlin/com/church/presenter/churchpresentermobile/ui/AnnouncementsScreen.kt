@@ -247,7 +247,8 @@ fun AnnouncementsScreen(
                 AnnouncementType.CLOCK, AnnouncementType.COUNT_UP -> Text(
                     if (form.type == AnnouncementType.CLOCK) stringResource(Res.string.announcements_clock_desc)
                     else stringResource(Res.string.announcements_count_up_desc),
-                    color = colors.muted, style = AppTheme.typography.caption,
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.ANNOUNCE_TIMER_DESC),
                 )
             }
@@ -255,12 +256,22 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(AppTheme.spacing.spacing16))
             // ── Colors: TEXT + BACKGROUND (matches design) ────────────────
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24)) {
-                SwatchGroup(stringResource(Res.string.swatch_text), TEXT_SWATCHES, form.textColor,
+                SwatchGroup(
+                    stringResource(Res.string.swatch_text),
+                    TEXT_SWATCHES,
+                    form.textColor,
                     onSelect = { hex -> viewModel.update { it.copy(textColor = hex) } },
-                    onOpenPicker = { pickerTarget = "text" }, group = "text")
-                SwatchGroup(stringResource(Res.string.swatch_background), BG_SWATCHES, form.backgroundColor,
+                    onOpenPicker = { pickerTarget = "text" },
+                    group = "text"
+                )
+                SwatchGroup(
+                    stringResource(Res.string.swatch_background),
+                    BG_SWATCHES,
+                    form.backgroundColor,
                     onSelect = { hex -> viewModel.update { it.copy(backgroundColor = hex) } },
-                    onOpenPicker = { pickerTarget = "background" }, group = "background")
+                    onOpenPicker = { pickerTarget = "background" },
+                    group = "background"
+                )
             }
 
             Spacer(Modifier.height(AppTheme.spacing.spacing20))

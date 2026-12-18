@@ -135,7 +135,10 @@ class DesktopAddressTest {
         val settings = settings()
 
         val outcome = DesktopAddress.save(
-            settings, host = "http://192.168.1.5/api", port = "8765", apiKey = "",
+            settings,
+            host = "http://192.168.1.5/api",
+            port = "8765",
+            apiKey = "",
         )
 
         assertIs<DesktopAddress.Outcome.Saved>(outcome)
@@ -154,7 +157,10 @@ class DesktopAddressTest {
         val settings = settings()
 
         val outcome = DesktopAddress.save(
-            settings, host = "http://192.168.1.5:9999/api", port = "8765", apiKey = "",
+            settings,
+            host = "http://192.168.1.5:9999/api",
+            port = "8765",
+            apiKey = "",
         )
 
         assertTrue(assertIs<DesktopAddress.Outcome.Invalid>(outcome).hostInvalid)

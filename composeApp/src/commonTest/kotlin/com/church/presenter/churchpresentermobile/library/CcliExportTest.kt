@@ -83,7 +83,8 @@ class CcliExportTest {
     @Test
     fun `numbers are numbers and text is inline text`() {
         val sheet = XlsxSheet(
-            "S", listOf("H"),
+            "S",
+            listOf("H"),
             listOf(listOf(XlsxCell.Number(4.0), XlsxCell.Text("a & b"), XlsxCell.Number(2.5))),
         )
 

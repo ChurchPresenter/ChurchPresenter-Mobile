@@ -17,7 +17,8 @@ class SpbWriterTest {
     )
 
     private val genesis = SourceBook(
-        1, "Genesis",
+        1,
+        "Genesis",
         listOf(SourceChapter(1, listOf(SourceVerse(1, "In the beginning"), SourceVerse(2, "And the earth\nwas")))),
     )
 
@@ -71,7 +72,8 @@ class SpbWriterTest {
     @Test
     fun `a Septuagint psalm whose first verse is only its title codes it as verse zero`() {
         val psalm = SourceBook(
-            19, "Псалтирь",
+            19,
+            "Псалтирь",
             listOf(
                 SourceChapter(
                     3,

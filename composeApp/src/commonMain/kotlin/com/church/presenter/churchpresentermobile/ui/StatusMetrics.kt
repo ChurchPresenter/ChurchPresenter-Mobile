@@ -95,9 +95,12 @@ internal class StatusMetrics(
         /** The sizes the phone screen has always used. */
         val Phone = StatusMetrics(
             hero = Hero(
-                circle = 72.dp, glyph = 36.dp,
-                title = AppTypography::titleLarge, subtitle = AppTypography::caption,
-                gapAfterIcon = AppTheme.spacing.spacing20, gapAfter = AppTheme.spacing.spacing28,
+                circle = 72.dp,
+                glyph = 36.dp,
+                title = AppTypography::titleLarge,
+                subtitle = AppTypography::caption,
+                gapAfterIcon = AppTheme.spacing.spacing20,
+                gapAfter = AppTheme.spacing.spacing28,
             ),
             card = Card(
                 radius = AppTheme.radius.radius16,
@@ -108,11 +111,16 @@ internal class StatusMetrics(
                 groupGap = AppTheme.spacing.spacing12,
             ),
             row = Row(
-                icon = 18.dp, iconGap = AppTheme.spacing.spacing08,
-                text = AppTypography::caption, value = AppTypography::labelSmall, gap = AppTheme.spacing.spacing10,
+                icon = 18.dp,
+                iconGap = AppTheme.spacing.spacing08,
+                text = AppTypography::caption,
+                value = AppTypography::labelSmall,
+                gap = AppTheme.spacing.spacing10,
             ),
             notice = Notice(
-                radius = AppTheme.radius.radius16, padding = AppTheme.spacing.spacing16, icon = 20.dp,
+                radius = AppTheme.radius.radius16,
+                padding = AppTheme.spacing.spacing16,
+                icon = 20.dp,
                 title = AppTypography::labelMedium,
                 titleGap = AppTheme.spacing.spacing02,
                 body = AppTypography::caption,
@@ -124,9 +132,12 @@ internal class StatusMetrics(
         /** The design's sizes at 1366dp — sections 7 to 9 of the tablet canvas. */
         val Tablet = StatusMetrics(
             hero = Hero(
-                circle = 110.dp, glyph = 54.dp,
-                title = AppTypography::displayLarge, subtitle = AppTypography::bodyLarge,
-                gapAfterIcon = AppTheme.spacing.spacing28, gapAfter = AppTheme.spacing.spacing40,
+                circle = 110.dp,
+                glyph = 54.dp,
+                title = AppTypography::displayLarge,
+                subtitle = AppTypography::bodyLarge,
+                gapAfterIcon = AppTheme.spacing.spacing28,
+                gapAfter = AppTheme.spacing.spacing40,
             ),
             card = Card(
                 radius = AppTheme.radius.radius24,
@@ -137,13 +148,16 @@ internal class StatusMetrics(
                 groupGap = AppTheme.spacing.spacing24,
             ),
             row = Row(
-                icon = 22.dp, iconGap = AppTheme.spacing.spacing16,
+                icon = 22.dp,
+                iconGap = AppTheme.spacing.spacing16,
                 text = AppTypography::bodyLarge,
                 value = AppTypography::titleSmallSemiBold,
                 gap = AppTheme.spacing.spacing16,
             ),
             notice = Notice(
-                radius = AppTheme.radius.radius16, padding = AppTheme.spacing.spacing24, icon = 24.dp,
+                radius = AppTheme.radius.radius16,
+                padding = AppTheme.spacing.spacing24,
+                icon = 24.dp,
                 title = AppTypography::titleMedium,
                 titleGap = AppTheme.spacing.spacing12,
                 body = AppTypography::labelLargeRegular,

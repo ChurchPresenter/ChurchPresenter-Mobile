@@ -112,7 +112,8 @@ fun SongDetailScreen(
                     Text(
                         text = error,
                         color = colors.danger,
-                        style = AppTheme.typography.bodyMedium)
+                        style = AppTheme.typography.bodyMedium
+                    )
                 }
 
                 detail != null -> {
@@ -144,7 +145,8 @@ fun SongDetailScreen(
                                     modifier = Modifier.testTag(UiTags.SONG_DETAIL_PLAIN_TEXT),
                                     text = detail.plainText!!,
                                     color = colors.secondary,
-                                    style = AppTheme.typography.bodyMedium)
+                                    style = AppTheme.typography.bodyMedium
+                                )
                             }
                         }
                     } else {

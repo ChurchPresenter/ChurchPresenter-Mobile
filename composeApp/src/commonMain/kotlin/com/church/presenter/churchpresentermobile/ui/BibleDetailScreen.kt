@@ -309,7 +309,8 @@ private fun VersesList(
             Text(
                 text = stringResource(Res.string.bible_no_verses),
                 color = colors.muted,
-                style = AppTheme.typography.labelLargeRegular)
+                style = AppTheme.typography.labelLargeRegular
+            )
         }
         return
     }

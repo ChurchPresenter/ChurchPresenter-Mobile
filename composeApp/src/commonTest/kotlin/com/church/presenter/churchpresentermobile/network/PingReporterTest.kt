@@ -25,7 +25,10 @@ class PingReporterTest {
     @Test
     fun `the ping url carries platform, os and version`() {
         val url = PingReporter.buildPingUrl(
-            os = "android", version = "1.0.14", isDevBuild = false, connected = false,
+            os = "android",
+            version = "1.0.14",
+            isDevBuild = false,
+            connected = false,
         )
         assertTrue(url.startsWith("https://www.churchpresenter.org/api/ping?"), url)
         assertTrue("platform=mobile" in url, url)
@@ -54,7 +57,10 @@ class PingReporterTest {
     @Test
     fun `build provenance is included when known and omitted when not`() {
         val known = PingReporter.buildPingUrl(
-            "android", "1.0.14", isDevBuild = false, connected = false,
+            "android",
+            "1.0.14",
+            isDevBuild = false,
+            connected = false,
             repoSlug = "churchpresenter/churchpresenter-mobile",
             commit = "a1b2c3d4e5f6",
             buildType = "release",
@@ -66,8 +72,13 @@ class PingReporterTest {
         // A source archive has no git at all — the server treats the missing
         // params the same as unrecognised ones and still counts the ping.
         val unknown = PingReporter.buildPingUrl(
-            "android", "1.0.14", isDevBuild = false, connected = false,
-            repoSlug = "unknown", commit = "unknown", buildType = "nogit",
+            "android",
+            "1.0.14",
+            isDevBuild = false,
+            connected = false,
+            repoSlug = "unknown",
+            commit = "unknown",
+            buildType = "nogit",
         )
         assertFalse("repo=" in unknown, unknown)
         assertFalse("commit=" in unknown, unknown)
@@ -77,8 +88,13 @@ class PingReporterTest {
     @Test
     fun `a fork build reports its own repo slug`() {
         val fork = PingReporter.buildPingUrl(
-            "ios", "1.0.14", isDevBuild = false, connected = false,
-            repoSlug = "someone/cp-mobile-fork", commit = "deadbeef", buildType = "release",
+            "ios",
+            "1.0.14",
+            isDevBuild = false,
+            connected = false,
+            repoSlug = "someone/cp-mobile-fork",
+            commit = "deadbeef",
+            buildType = "release",
         )
         assertTrue("repo=someone/cp-mobile-fork" in fork, fork)
     }

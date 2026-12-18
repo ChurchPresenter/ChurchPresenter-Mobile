@@ -66,9 +66,14 @@ internal fun SongTable(songs: List<SongSummary>) {
         cells = { index ->
             val song = songs[index]
             listOf(
-                (index + 1).toString(), song.credit.title, song.credit.author, song.credit.songbook,
-                song.credit.ccliNumber.ifBlank { "—" }, song.count.toString(),
-                reportDate(song.firstUsed), reportDate(song.lastUsed),
+                (index + 1).toString(),
+                song.credit.title,
+                song.credit.author,
+                song.credit.songbook,
+                song.credit.ccliNumber.ifBlank { "—" },
+                song.count.toString(),
+                reportDate(song.firstUsed),
+                reportDate(song.lastUsed),
             )
         },
         emphasis = { column -> if (column == USED_COLUMN_SONGS) accent else null },
@@ -94,8 +99,12 @@ internal fun VerseTable(verses: List<VerseSummary>) {
         cells = { index ->
             val verse = verses[index]
             listOf(
-                (index + 1).toString(), verse.credit.reference, verse.credit.bibleName, verse.count.toString(),
-                reportDate(verse.firstUsed), reportDate(verse.lastUsed),
+                (index + 1).toString(),
+                verse.credit.reference,
+                verse.credit.bibleName,
+                verse.count.toString(),
+                reportDate(verse.firstUsed),
+                reportDate(verse.lastUsed),
             )
         },
         emphasis = { column -> if (column == USED_COLUMN_VERSES) tint else null },

@@ -106,8 +106,14 @@ class BibleTabEntryTest {
     // ── The rest, in the light theme ────────────────────────────────────────
 
     private val bible = CatalogBible(
-        source = BibleSource.ZEFANIA, downloadKey = "x", sizeBytes = 1_500_000, language = "RUS",
-        languageName = "Russian", identifier = "RST", displayName = "Синодальный перевод", fileStem = "RUS_RST",
+        source = BibleSource.ZEFANIA,
+        downloadKey = "x",
+        sizeBytes = 1_500_000,
+        language = "RUS",
+        languageName = "Russian",
+        identifier = "RST",
+        displayName = "Синодальный перевод",
+        fileStem = "RUS_RST",
     )
 
     private val noActions = InstallActions({}, {}, {}, {}, {})

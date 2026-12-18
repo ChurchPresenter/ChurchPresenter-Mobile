@@ -136,8 +136,13 @@ internal fun BibleSyncSection(
                         onClick = { choice.setActive(bible.id) },
                     )
                     Column(Modifier.weight(1f)) {
-                        Text(bible.title, color = colors.text, style = AppTheme.typography.caption, maxLines = 1,
-                            overflow = TextOverflow.Ellipsis)
+                        Text(
+                            bible.title,
+                            color = colors.text,
+                            style = AppTheme.typography.caption,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                         Text(
                             text = if (isActive) {
                                 stringResource(Res.string.bible_sync_active) + " · " +

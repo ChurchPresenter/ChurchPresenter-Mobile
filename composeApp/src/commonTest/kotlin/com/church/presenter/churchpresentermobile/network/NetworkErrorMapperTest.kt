@@ -468,8 +468,12 @@ class NetworkErrorMapperTest {
 
     @Test
     fun everyAndroidCertificateWordingIsAnSslError() {
-        listOf("Handshake failed", "PKIX path building failed", "Trust anchor for certification path not found",
-            "CertPathValidatorException: x").forEach {
+        listOf(
+            "Handshake failed",
+            "PKIX path building failed",
+            "Trust anchor for certification path not found",
+            "CertPathValidatorException: x"
+        ).forEach {
             assertEquals(ssl, Exception(it).toFriendlyNetworkMessage(), it)
         }
     }

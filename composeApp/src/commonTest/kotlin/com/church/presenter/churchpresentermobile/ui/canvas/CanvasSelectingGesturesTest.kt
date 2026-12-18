@@ -168,8 +168,11 @@ class CanvasSelectingGesturesTest {
             CanvasIntent.SetOptions(options.copy(pen = options.pen.copy(smoothing = 0f))),
             CanvasIntent.Stroke(
                 listOf(
-                    CanvasPoint(130f, 130f), CanvasPoint(470f, 130f), CanvasPoint(470f, 370f),
-                    CanvasPoint(130f, 370f), CanvasPoint(130f, 130f),
+                    CanvasPoint(130f, 130f),
+                    CanvasPoint(470f, 130f),
+                    CanvasPoint(470f, 370f),
+                    CanvasPoint(130f, 370f),
+                    CanvasPoint(130f, 130f),
                 ),
             ),
             CanvasIntent.PickTool(CanvasTool.SELECT),

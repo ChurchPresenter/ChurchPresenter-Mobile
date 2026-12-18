@@ -31,7 +31,14 @@ internal fun AppColors.fieldColors(state: FieldState): FieldColors {
         FieldState.Warning -> rest.copy(border = warning, borderWidth = 2.dp, message = warning)
         FieldState.ReadOnly -> rest.copy(fill = Color.Transparent, border = border)
         FieldState.Disabled -> FieldColors(
-            disabledContainer, disabledOutline, 1.dp, onDisabled, onDisabled, onDisabled, onDisabled, onDisabled,
+            disabledContainer,
+            disabledOutline,
+            1.dp,
+            onDisabled,
+            onDisabled,
+            onDisabled,
+            onDisabled,
+            onDisabled,
         )
     }
 }

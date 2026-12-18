@@ -224,7 +224,11 @@ private object XmlEntities {
     private const val SURROGATE_MASK = 0x3FF
 
     private val NAMED = mapOf(
-        "lt" to "<", "gt" to ">", "amp" to "&", "quot" to "\"", "apos" to "'",
+        "lt" to "<",
+        "gt" to ">",
+        "amp" to "&",
+        "quot" to "\"",
+        "apos" to "'",
         // Not predefined in XML, but HTML exports declare it in a DOCTYPE this never reads.
         "nbsp" to " ",
     )

@@ -17,7 +17,9 @@ class SourceBibleTest {
         listOf(SourceChapter(1, listOf(SourceVerse(1, "In the beginning"), SourceVerse(2, "And the earth")))),
     )
     private val john = SourceBook(
-        43, "John", listOf(SourceChapter(3, listOf(SourceVerse(16, "For God so loved the world")))),
+        43,
+        "John",
+        listOf(SourceChapter(3, listOf(SourceVerse(16, "For God so loved the world")))),
     )
 
     @Test

@@ -24,8 +24,14 @@ class CanvasPaletteTest {
     @Test
     fun `the ink row is the design's — white and black then gray to purple`() {
         val colors = listOf(
-            CanvasInk.GRAY, CanvasInk.RED, CanvasInk.ORANGE, CanvasInk.YELLOW,
-            CanvasInk.GREEN, CanvasInk.SKY, CanvasInk.BLUE, CanvasInk.PURPLE,
+            CanvasInk.GRAY,
+            CanvasInk.RED,
+            CanvasInk.ORANGE,
+            CanvasInk.YELLOW,
+            CanvasInk.GREEN,
+            CanvasInk.SKY,
+            CanvasInk.BLUE,
+            CanvasInk.PURPLE,
         )
         assertEquals(listOf(CanvasInk.CONTRAST, CanvasInk.INVERSE) + colors, inkPalette(isDark = true))
         assertEquals(listOf(CanvasInk.INVERSE, CanvasInk.CONTRAST) + colors, inkPalette(isDark = false))

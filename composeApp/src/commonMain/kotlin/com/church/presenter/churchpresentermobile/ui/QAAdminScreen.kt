@@ -216,7 +216,9 @@ internal fun QAAdminContent(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                        start = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing16, bottom = 90.dp
+                        start = AppTheme.spacing.spacing16,
+                        end = AppTheme.spacing.spacing16,
+                        bottom = 90.dp
                     ),
                     verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
                 ) {
@@ -333,12 +335,14 @@ internal fun QuestionEditor(
                 } else {
                     ""
                 },
-                color = colors.muted, style = AppTheme.typography.caption,
+                color = colors.muted,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.QA_EDIT_SUBMITTER),
             )
             Text(
                 stringResource(Res.string.qa_char_counter, text.length),
-                color = colors.muted, style = AppTheme.typography.caption,
+                color = colors.muted,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.QA_EDIT_COUNTER),
             )
         }
@@ -371,8 +375,10 @@ private fun QuestionEditorHeader(onSave: () -> Unit, onDismiss: () -> Unit) {
         )
         Text(
             stringResource(Res.string.qa_edit_question_title),
-            color = colors.text, style = AppTheme.typography.bodyLargeSemiBold,
-            textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
+            color = colors.text,
+            style = AppTheme.typography.bodyLargeSemiBold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.qa_admin_save),

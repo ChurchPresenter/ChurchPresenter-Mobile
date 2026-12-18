@@ -70,11 +70,13 @@ fun FilterChip(
             selected = selected,
             onClick = { onSelectedChange(!selected) },
             label = { ChipLabel(label) },
-            modifier = modifier.then(rememberFocusRing(
+            modifier = modifier.then(
+                rememberFocusRing(
                 interactionSource,
                 enabled,
                 null,
-                height = MobileChipDefaults.Height),
+                height = MobileChipDefaults.Height
+                ),
             ),
             enabled = enabled,
             leadingIcon = (if (selected) vectorResource(IconsRes.drawable.ic_check) else icon)?.let { chipIcon(it) },
@@ -130,11 +132,13 @@ fun ActionChip(
         AssistChip(
             onClick = onClick,
             label = { ChipLabel(label) },
-            modifier = modifier.then(rememberFocusRing(
+            modifier = modifier.then(
+                rememberFocusRing(
                 interactionSource,
                 enabled,
                 null,
-                height = MobileChipDefaults.Height),
+                height = MobileChipDefaults.Height
+                ),
             ),
             enabled = enabled,
             leadingIcon = icon?.let { chipIcon(it) },
@@ -180,11 +184,13 @@ fun InputChip(
             selected = false,
             onClick = onClick ?: {},
             label = { ChipLabel(label) },
-            modifier = modifier.then(rememberFocusRing(
+            modifier = modifier.then(
+                rememberFocusRing(
                 interactionSource,
                 enabled && onClick != null,
                 null,
-                height = MobileChipDefaults.Height),
+                height = MobileChipDefaults.Height
+                ),
             ),
             enabled = enabled,
             leadingIcon = icon?.let { chipIcon(it) },

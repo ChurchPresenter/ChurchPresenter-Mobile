@@ -311,7 +311,8 @@ private fun SetupStep(
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = AppTheme.colors.accent)
+                    color = AppTheme.colors.accent
+                )
             }
             Text(
                 text = title,

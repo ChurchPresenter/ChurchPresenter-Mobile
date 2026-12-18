@@ -142,7 +142,11 @@ fun BibleScreen(
     BibleToasts(toastEvent, toastState, vm::toastShown)
 
     ReportBibleNavigation(
-        selectedBook, selectedChapter, onNavigationChanged, onRegisterBackAction, vm::navigateBack,
+        selectedBook,
+        selectedChapter,
+        onNavigationChanged,
+        onRegisterBackAction,
+        vm::navigateBack,
     )
 
     // Intercept the system back button when a book (or chapter) is open. Not in
@@ -151,7 +155,11 @@ fun BibleScreen(
     AppBackHandler(enabled = selectedBook != null && !twoPane, onBack = vm::navigateBack)
 
     FollowScheduleNavigation(
-        pendingNavBookName, pendingNavChapter, pendingNavVerses, vm::navigateToBookAndChapter, onPendingNavHandled,
+        pendingNavBookName,
+        pendingNavChapter,
+        pendingNavVerses,
+        vm::navigateToBookAndChapter,
+        onPendingNavHandled,
     )
 
     val colors = LocalAppColors.current
@@ -165,7 +173,11 @@ fun BibleScreen(
     // the tablet shows all three at once.
     val booksPane: @Composable () -> Unit = {
         BibleBooksScreen(
-            books, bookSearchQuery, vm::setBookSearchQuery, vm::selectBook, isLoading,
+            books,
+            bookSearchQuery,
+            vm::setBookSearchQuery,
+            vm::selectBook,
+            isLoading,
             Modifier.fillMaxSize(),
             header = { bibles?.let { BibleTranslationPicker(it, twoPane, onOpenBibles) } },
         )
@@ -362,7 +374,8 @@ fun BibleBooksScreen(
                 Text(
                     text = stringResource(Res.string.bible_no_match),
                     color = colors.muted,
-                    style = AppTheme.typography.labelLargeRegular)
+                    style = AppTheme.typography.labelLargeRegular
+                )
             }
             books.isEmpty() && !isLoading -> Box(
                 modifier = Modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_BOOKS),
@@ -371,7 +384,8 @@ fun BibleBooksScreen(
                 Text(
                     text = stringResource(Res.string.bible_no_books),
                     color = colors.muted,
-                    style = AppTheme.typography.labelLargeRegular)
+                    style = AppTheme.typography.labelLargeRegular
+                )
             }
             books.isNotEmpty() -> {
                 val listState = rememberLazyListState()

@@ -126,7 +126,8 @@ internal fun ServerStatusTablet(
                         )
                         Text(
                             stringResource(Res.string.status_connecting),
-                            color = LocalAppColors.current.muted, style = AppTheme.typography.bodyLarge,
+                            color = LocalAppColors.current.muted,
+                            style = AppTheme.typography.bodyLarge,
                         )
                     }
                     is StatusUiState.Error -> Failure(
@@ -246,7 +247,8 @@ private fun Permissions(permissions: DevicePermissions, modifier: Modifier = Mod
     ) {
         Text(
             stringResource(Res.string.status_permissions_title),
-            color = colors.text, style = m.card.title(AppTheme.typography),
+            color = colors.text,
+            style = m.card.title(AppTheme.typography),
         )
         PermissionLine(stringResource(Res.string.status_permission_present), permissions.canPresent)
         HorizontalDivider()
@@ -299,7 +301,8 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
     SettingsCard(modifier = modifier, radius = AppTheme.radius.radius24, padding = ModalCardPadding) {
         Text(
             stringResource(Res.string.settings_status_bibles),
-            color = colors.text, style = m.card.title(AppTheme.typography),
+            color = colors.text,
+            style = m.card.title(AppTheme.typography),
         )
         Text(
             text = if (bibles.isEmpty()) none else bibles.joinToString("\n") { "• $it" },
@@ -309,7 +312,8 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
         )
         Text(
             stringResource(Res.string.settings_status_songbooks),
-            color = colors.text, style = m.card.title(AppTheme.typography),
+            color = colors.text,
+            style = m.card.title(AppTheme.typography),
             modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
         )
         Text(
@@ -377,17 +381,20 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
             Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Text(
                     title,
-                    color = colors.text, style = AppTheme.typography.titleSmall,
+                    color = colors.text,
+                    style = AppTheme.typography.titleSmall,
                 )
                 Text(
                     warning::class.simpleName ?: warning.toString(),
-                    color = colors.danger, style = AppTheme.typography.caption,
+                    color = colors.danger,
+                    style = AppTheme.typography.caption,
                 )
             }
         }
         Text(
             body,
-            color = colors.muted, style = AppTheme.typography.bodyMedium,
+            color = colors.muted,
+            style = AppTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
         )
     }

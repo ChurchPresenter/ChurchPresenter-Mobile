@@ -56,17 +56,22 @@ private class ChromeButtons(
 
 private fun CanvasChrome.buttons(): ChromeButtons = when (this) {
     CanvasChrome.RAIL -> ChromeButtons(
-        Res.string.canvas_hide_tools, Res.string.canvas_show_tools,
+        Res.string.canvas_hide_tools,
+        Res.string.canvas_show_tools,
         IconsRes.drawable.ic_keyboard_double_arrow_left_outlined,
         IconsRes.drawable.ic_keyboard_double_arrow_right_outlined,
     )
     CanvasChrome.DOCK -> ChromeButtons(
-        Res.string.canvas_hide_pen_bar, Res.string.canvas_show_pen_bar,
-        IconsRes.drawable.ic_keyboard_arrow_down_outlined, IconsRes.drawable.ic_keyboard_arrow_up_outlined,
+        Res.string.canvas_hide_pen_bar,
+        Res.string.canvas_show_pen_bar,
+        IconsRes.drawable.ic_keyboard_arrow_down_outlined,
+        IconsRes.drawable.ic_keyboard_arrow_up_outlined,
     )
     CanvasChrome.OPTIONS -> ChromeButtons(
-        Res.string.canvas_minimize_panel, Res.string.canvas_expand_panel,
-        IconsRes.drawable.ic_expand_less_outlined, IconsRes.drawable.ic_expand_more_outlined,
+        Res.string.canvas_minimize_panel,
+        Res.string.canvas_expand_panel,
+        IconsRes.drawable.ic_expand_less_outlined,
+        IconsRes.drawable.ic_expand_more_outlined,
     )
 }
 

@@ -153,7 +153,13 @@ class CalendarSyncEngineTest {
         PlannedService(id, "2026-09-27", name, "10:00", rows = listOf(PlanRow.Section("r1", "Worship")), rev = rev)
 
     private fun deletion(id: String, version: Long) = PlannedService(
-        id, "2026-09-20", "", "", version = version, editedAt = "2026-09-20T09:00:00Z", deleted = true,
+        id,
+        "2026-09-20",
+        "",
+        "",
+        version = version,
+        editedAt = "2026-09-20T09:00:00Z",
+        deleted = true,
     )
 
     @Test

@@ -450,7 +450,10 @@ fun App(
     val serviceOrder = remember(libraryRepository) { ServiceOrder(libraryRepository) }
     val bibleViewModel: BibleViewModel = viewModel(key = "bible_$isDemoMode") {
         BibleViewModel(
-            appSettings, projectionRouter, isDemoMode, standaloneEngine,
+            appSettings,
+            projectionRouter,
+            isDemoMode,
+            standaloneEngine,
             catalog = bibleCatalog,
             service = serviceOrder,
         )
@@ -468,8 +471,13 @@ fun App(
     }
     val songsViewModel: SongsViewModel = viewModel(key = "songs_$isDemoMode") {
         SongsViewModel(
-            appSettings, eventService, isDemoMode, projectionRouter, standaloneEngine,
-            service = serviceOrder, catalog = songCatalog,
+            appSettings,
+            eventService,
+            isDemoMode,
+            projectionRouter,
+            standaloneEngine,
+            service = serviceOrder,
+            catalog = songCatalog,
         )
     }
     val picturesViewModel: PicturesViewModel = viewModel(key = "pictures_$isDemoMode") {
@@ -592,8 +600,11 @@ fun App(
     // Apply deep-linked settings and notify screens to reload.
     // deepLinkConnectedMsg is evaluated in composable scope so it picks up the
     // fresh host/port values written by DeepLinkHandler before recomposition.
-    val deepLinkConnectedMsg = stringResource(Res.string.deep_link_connected,
-        appSettings.host, appSettings.port.toString())
+    val deepLinkConnectedMsg = stringResource(
+        Res.string.deep_link_connected,
+        appSettings.host,
+        appSettings.port.toString()
+    )
     LaunchedEffect(deepLinkCount) {
         if (deepLinkCount > 0) {
             settingsSaveToken++

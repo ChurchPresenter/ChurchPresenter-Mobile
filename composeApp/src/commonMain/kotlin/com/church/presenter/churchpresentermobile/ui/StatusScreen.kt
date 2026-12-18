@@ -423,7 +423,8 @@ private fun ContentSummaryCard(
         if (bibles.isNotEmpty()) {
             Text(
                 stringResource(Res.string.status_info_bibles),
-                style = m.card.title(AppTheme.typography), color = colors.text,
+                style = m.card.title(AppTheme.typography),
+                color = colors.text,
             )
             Spacer(Modifier.height(m.card.titleGap))
             bibles.forEach { Text(it, style = m.row.text(AppTheme.typography), color = colors.muted) }
@@ -432,7 +433,8 @@ private fun ContentSummaryCard(
             if (bibles.isNotEmpty()) Spacer(Modifier.height(m.card.groupGap))
             Text(
                 stringResource(Res.string.status_info_songbooks),
-                style = m.card.title(AppTheme.typography), color = colors.text,
+                style = m.card.title(AppTheme.typography),
+                color = colors.text,
             )
             Spacer(Modifier.height(m.card.titleGap))
             songbooks.forEach { Text(it, style = m.row.text(AppTheme.typography), color = colors.muted) }

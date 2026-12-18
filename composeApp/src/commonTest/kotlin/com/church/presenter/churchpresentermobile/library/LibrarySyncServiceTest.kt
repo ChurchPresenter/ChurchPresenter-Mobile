@@ -115,8 +115,12 @@ class LibrarySyncServiceTest {
     fun `an unreachable desktop fails without changing anything`() = runTest {
         val repository = repository()
         repository.upsertSong(
-            LocalSong(id = "mine", number = "900", title = "Mine",
-                sections = listOf(LocalSongSection(SectionType.VERSE, "words")))
+            LocalSong(
+                id = "mine",
+                number = "900",
+                title = "Mine",
+                sections = listOf(LocalSongSection(SectionType.VERSE, "words"))
+            )
         )
 
         val outcome = service(repository, Result.failure(IllegalStateException("Connection refused"))).sync()
@@ -174,8 +178,12 @@ class LibrarySyncServiceTest {
     fun `a locally authored song is untouched by a sync`() = runTest {
         val repository = repository()
         repository.upsertSong(
-            LocalSong(id = "mine", number = "900", title = "Our Church Song",
-                sections = listOf(LocalSongSection(SectionType.VERSE, "words")))
+            LocalSong(
+                id = "mine",
+                number = "900",
+                title = "Our Church Song",
+                sections = listOf(LocalSongSection(SectionType.VERSE, "words"))
+            )
         )
 
         service(repository, Result.success(listOf(catalogueSong("1")))).sync()

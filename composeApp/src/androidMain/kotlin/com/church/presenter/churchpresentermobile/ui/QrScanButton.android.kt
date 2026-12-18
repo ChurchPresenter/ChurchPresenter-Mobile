@@ -240,7 +240,14 @@ private class QrAnalyzer(private val onFound: (String) -> Unit) : ImageAnalysis.
             val luma = frame.planes[0]
             val bytes = ByteArray(luma.buffer.remaining()).also { luma.buffer.get(it) }
             val source = PlanarYUVLuminanceSource(
-                bytes, luma.rowStride, frame.height, 0, 0, frame.width, frame.height, false
+                bytes,
+                luma.rowStride,
+                frame.height,
+                0,
+                0,
+                frame.width,
+                frame.height,
+                false
             )
             val text = try {
                 reader.decode(BinaryBitmap(HybridBinarizer(source)), hints).text

@@ -177,12 +177,27 @@ class ButtonsTest {
         var presses = 0
         themed {
             androidx.compose.foundation.layout.Column {
-                FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Add to schedule", { presses++ },
-                    intent = ButtonIntent.Warning, badge = 3)
-                FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Select", {},
-                    intent = ButtonIntent.Neutral, badge = 120)
-                FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Clear", {},
-                    intent = ButtonIntent.Critical, enabled = false)
+                FloatingActionButton(
+                    vectorResource(IconsRes.drawable.ic_add),
+                    "Add to schedule",
+                    { presses++ },
+                    intent = ButtonIntent.Warning,
+                    badge = 3
+                )
+                FloatingActionButton(
+                    vectorResource(IconsRes.drawable.ic_add),
+                    "Select",
+                    {},
+                    intent = ButtonIntent.Neutral,
+                    badge = 120
+                )
+                FloatingActionButton(
+                    vectorResource(IconsRes.drawable.ic_add),
+                    "Clear",
+                    {},
+                    intent = ButtonIntent.Critical,
+                    enabled = false
+                )
             }
         }
         onNodeWithText("3").assertExists()

@@ -174,7 +174,9 @@ class SongsViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val songs = combine(
-        _allSongs, _searchQuery, _selectedBook
+        _allSongs,
+        _searchQuery,
+        _selectedBook
     ) { songs, query, book ->
         songs
             .filter { song -> book == null || song.bookName == book }

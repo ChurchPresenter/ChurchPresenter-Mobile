@@ -99,7 +99,13 @@ class CalendarRepositoryTest {
     fun aSealedDeletionThatOutranksTheServiceRemovesItAndItsPendingMarks() {
         repository.saveService(service())
         val deletion = PlannedService(
-            "svc-1", "2026-09-20", "", "", version = 2, editedAt = "2026-09-20T11:00:00Z", deleted = true,
+            "svc-1",
+            "2026-09-20",
+            "",
+            "",
+            version = 2,
+            editedAt = "2026-09-20T11:00:00Z",
+            deleted = true,
         )
         repository.applySync(deletions = listOf(deletion))
         val doc = repository.document.value

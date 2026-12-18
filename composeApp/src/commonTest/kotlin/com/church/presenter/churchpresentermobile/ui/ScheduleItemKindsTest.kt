@@ -260,8 +260,11 @@ class ScheduleItemKindsTest {
     fun aVerseIsNamedByItsReferenceWhenNothingElseIsSent() = runComposeUiTest {
         val vm = drawerVm(
             oneItem(
-                "id" to str("a"), "type" to str("bible"),
-                "bookName" to str("John"), "chapter" to "3", "verseNumber" to "16",
+                "id" to str("a"),
+                "type" to str("bible"),
+                "bookName" to str("John"),
+                "chapter" to "3",
+                "verseNumber" to "16",
             )
         )
         showDrawer(vm)
@@ -273,8 +276,11 @@ class ScheduleItemKindsTest {
     fun aVerseRangeIsNamedAsARange() = runComposeUiTest {
         val vm = drawerVm(
             oneItem(
-                "id" to str("a"), "type" to str("bible"),
-                "bookName" to str("John"), "chapter" to "3", "verseNumber" to "16",
+                "id" to str("a"),
+                "type" to str("bible"),
+                "bookName" to str("John"),
+                "chapter" to "3",
+                "verseNumber" to "16",
                 "verseRange" to str("16-18"),
             )
         )
@@ -287,8 +293,10 @@ class ScheduleItemKindsTest {
     fun aPictureIsNamedByItsFolderAndFile() = runComposeUiTest {
         val vm = drawerVm(
             oneItem(
-                "id" to str("a"), "type" to str("image"),
-                "displayText" to str("sunset.jpg"), "folderName" to str("Advent"),
+                "id" to str("a"),
+                "type" to str("image"),
+                "displayText" to str("sunset.jpg"),
+                "folderName" to str("Advent"),
             )
         )
         showDrawer(vm)

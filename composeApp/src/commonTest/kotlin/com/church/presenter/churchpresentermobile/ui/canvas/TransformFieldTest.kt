@@ -13,7 +13,13 @@ import kotlin.test.assertNull
 class TransformFieldTest {
 
     private val shape = CanvasElement.Shape(
-        id = "s", x = 100f, y = 50f, width = 200f, height = 120f, shape = CanvasShape.RECTANGLE, ink = CanvasInk.RED,
+        id = "s",
+        x = 100f,
+        y = 50f,
+        width = 200f,
+        height = 120f,
+        shape = CanvasShape.RECTANGLE,
+        ink = CanvasInk.RED,
         angle = 30f,
     )
     private val box = CanvasBounds(100f, 50f, 300f, 170f)

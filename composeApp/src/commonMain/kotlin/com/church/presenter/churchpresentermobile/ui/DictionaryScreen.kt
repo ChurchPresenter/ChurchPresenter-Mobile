@@ -651,7 +651,8 @@ internal fun EntryDetail(
                     Text(
                         stringResource(
                             Res.string.dictionary_appears_in_count,
-                            shown.grouped(), total.grouped()
+                            shown.grouped(),
+                            total.grouped()
                         ),
                         color = colors.muted,
                         style = AppTheme.typography.labelSmall,

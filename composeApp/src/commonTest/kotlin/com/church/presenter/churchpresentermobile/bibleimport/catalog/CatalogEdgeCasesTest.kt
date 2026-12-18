@@ -25,8 +25,14 @@ class CatalogEdgeCasesTest {
     private val bookNames = """<BookNames><book code="JHN" short="John (WEB)"/></BookNames>""".encodeToByteArray()
 
     private val web = CatalogBible(
-        source = BibleSource.EBIBLE, downloadKey = "engwebp", language = "ENG", languageName = "English",
-        identifier = "engwebp", displayName = "World English Bible", copyright = "", fileStem = "ENG_WEBP",
+        source = BibleSource.EBIBLE,
+        downloadKey = "engwebp",
+        language = "ENG",
+        languageName = "English",
+        identifier = "engwebp",
+        displayName = "World English Bible",
+        copyright = "",
+        fileStem = "ENG_WEBP",
     )
 
     private fun TestScope.downloads(repository: LocalBibleRepository, body: ByteArray) = BibleDownloads(
@@ -126,8 +132,11 @@ class CatalogEdgeCasesTest {
     fun `asking to install what is already queued changes nothing and failed installs alone can retry`() = runTest {
         val fetcher = FakeWebFetcher(emptyMap()).apply { gate = kotlinx.coroutines.CompletableDeferred() }
         val downloads = BibleDownloads(
-            LocalBibleRepository(InMemoryFileStorage()), fetcher, clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(InMemoryFileStorage()),
+            fetcher,
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         downloads.install(web)
         downloads.install(web)
