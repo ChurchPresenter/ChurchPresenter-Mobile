@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.present
 
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
+import com.church.presenter.churchpresentermobile.util.clearAppContext
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -136,6 +137,9 @@ class VideoFilesAndroidTest {
 
     @Test
     fun `with no app context there is nowhere to keep videos`() {
+        // The context is process-wide: clear whatever an earlier test in this JVM set.
+        clearAppContext()
+
         assertNull(videoStorageDirectory())
         assertNull(createVideoFiles())
     }

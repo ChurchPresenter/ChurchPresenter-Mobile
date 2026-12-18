@@ -233,7 +233,7 @@ class DesktopAddressTest {
     }
 
     @Test
-    fun `a path, query and fragment are all dropped`() {
+    fun `a path — query and fragment are all dropped`() {
         assertEquals("10.0.0.5", DesktopAddress.normalizeHost("http://10.0.0.5/display"))
         assertEquals("10.0.0.5", DesktopAddress.normalizeHost("10.0.0.5?x=1"))
         assertEquals("10.0.0.5", DesktopAddress.normalizeHost("10.0.0.5#top"))

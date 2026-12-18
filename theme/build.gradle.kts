@@ -17,6 +17,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            // ThemeMode, which AppTheme takes, is plain data and lives in :core-models.
+            api(project(":core-models"))
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             // api: callers use Color, Shape, Dp and TextStyle from the tokens directly,
