@@ -13,6 +13,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -104,6 +105,22 @@ class ServerEventServiceLiveTest {
         desktop.pushes.emit("""{"type":"$type","payload":${quote(payload)}}""")
     }
 
+    /**
+     * Pushes one [type] frame and returns the first value [flow] gives after it. The collector is
+     * subscribed before the frame is sent, so the frame cannot be missed: pushing in a loop until
+     * something was seen flooded the socket, and every queued frame had to drain before the next
+     * signal's, which outran [TIMEOUT_MS] on a slow runner.
+     */
+    private suspend fun <T> CoroutineScope.firstAfterPush(
+        flow: SharedFlow<T>,
+        type: String,
+        payload: String = "",
+    ): T = withTimeout(TIMEOUT_MS) {
+        val seen = async(start = CoroutineStart.UNDISPATCHED) { flow.first() }
+        push(type, payload)
+        seen.await()
+    }
+
     private fun quote(raw: String) = "\"" + raw.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
     // ── Connecting ───────────────────────────────────────────────────────
@@ -174,11 +191,7 @@ class ServerEventServiceLiveTest {
     fun `a schedule update reaches the schedule flow`() = liveTest {
         val svc = connected()
 
-        withTimeout<Unit>(TIMEOUT_MS) {
-            val seen = scope.launch { svc.scheduleUpdated.first() }
-            while (seen.isActive) push("schedule_updated")
-            seen.join()
-        }
+        firstAfterPush(svc.scheduleUpdated, "schedule_updated")
     }
 
     @Test
@@ -193,11 +206,7 @@ class ServerEventServiceLiveTest {
             "questions_updated" to svc.questionsUpdated,
             "display_cleared" to svc.displayCleared,
         )) {
-            withTimeout<Unit>(TIMEOUT_MS) {
-                val seen = scope.launch { flow.first() }
-                while (seen.isActive) push(type)
-                seen.join()
-            }
+            firstAfterPush(flow, type)
         }
     }
 
@@ -207,14 +216,7 @@ class ServerEventServiceLiveTest {
         // desktop instead.
         val svc = connected()
 
-        var index = -1
-        withTimeout<Unit>(TIMEOUT_MS) {
-            val seen = scope.launch { index = svc.songSectionSelected.first() }
-            while (seen.isActive) push("song_section_selected", "2")
-            seen.join()
-        }
-
-        assertEquals(2, index)
+        assertEquals(2, firstAfterPush(svc.songSectionSelected, "song_section_selected", "2"))
     }
 
     @Test
