@@ -1,5 +1,6 @@
 plugins {
     id("cp.kmp-module")
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
