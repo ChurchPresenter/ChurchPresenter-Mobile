@@ -52,16 +52,13 @@ import kotlin.test.Test
 class RecompositionTest {
 
     /**
-     * Composes [content] beside a counter, then moves the counter. [content] is handed the count so it
-     * re-runs, as a screen's body does; the components it calls get the same inputs as before.
+     * Composes [content], then moves the count it is handed. [content] shows the count with [Ticker],
+     * so it re-runs as a screen's body does, and the components it calls get the same inputs as before.
      */
     private fun ComposeUiTest.besideAChange(content: @Composable (tick: Int) -> Unit) {
         var tick by mutableIntStateOf(0)
         themed {
-            Column {
-                Text("tick $tick")
-                content(tick)
-            }
+            Column { content(tick) }
         }
         tick++
         waitForIdle()
@@ -70,7 +67,10 @@ class RecompositionTest {
 
     @Test
     fun aSliderKeepsItsValue() = runComposeUiTest {
-        besideAChange { Slider(value = 0.25f, onValueChange = {}) }
+        besideAChange { tick ->
+            Ticker(tick)
+            Slider(value = 0.25f, onValueChange = {})
+        }
 
         onNode(hasProgressBarRangeInfo(ProgressBarRangeInfo(0.25f, 0f..1f)))
             .assertIsDisplayed()
@@ -78,7 +78,10 @@ class RecompositionTest {
 
     @Test
     fun aSliderRowKeepsItsLabelAndReading() = runComposeUiTest {
-        besideAChange { SliderRow(label = "Font size", value = 0.5f, onValueChange = {}, valueText = "50%") }
+        besideAChange { tick ->
+            Ticker(tick)
+            SliderRow(label = "Font size", value = 0.5f, onValueChange = {}, valueText = "50%")
+        }
 
         onNodeWithText("Font size").assertIsDisplayed()
         onNodeWithText("50%").assertIsDisplayed()
@@ -86,14 +89,20 @@ class RecompositionTest {
 
     @Test
     fun anOpenMenuStaysOpen() = runComposeUiTest {
-        besideAChange { Menu(expanded = true, onDismiss = {}) { Text("Rename") } }
+        besideAChange { tick ->
+            Ticker(tick)
+            Menu(expanded = true, onDismiss = {}) {
+                Text("Rename")
+            }
+        }
 
         onNodeWithText("Rename").assertIsDisplayed()
     }
 
     @Test
     fun aDialogKeepsItsWords() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             AlertDialog(
                 title = "Delete song?",
                 onDismissRequest = {},
@@ -110,7 +119,8 @@ class RecompositionTest {
 
     @Test
     fun aDialogWithItsOwnContentKeepsIt() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             AlertDialog(title = "Pick a book", onDismissRequest = {}, confirm = { Text("Done") }) {
                 Text("Genesis")
             }
@@ -122,7 +132,8 @@ class RecompositionTest {
 
     @Test
     fun fieldsKeepWhatWasTyped() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             TextField(value = "Amazing Grace", onValueChange = {}, label = "Title")
             SearchField(query = "grace", onQueryChange = {}, placeholder = "Search", clearContentDescription = "Clear")
             PasswordField(
@@ -142,7 +153,8 @@ class RecompositionTest {
 
     @Test
     fun aHeaderKeepsItsTitleAndNavigation() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             ScreenHeader(
                 title = "Songs",
                 subtitle = "Hymns",
@@ -158,7 +170,10 @@ class RecompositionTest {
 
     @Test
     fun aSelectedRowStaysSelected() = runComposeUiTest {
-        besideAChange { ListRow(headline = "Amazing Grace", onClick = {}, supporting = "Hymn 42", selected = true) }
+        besideAChange { tick ->
+            Ticker(tick)
+            ListRow(headline = "Amazing Grace", onClick = {}, supporting = "Hymn 42", selected = true)
+        }
 
         onNodeWithText("Amazing Grace").assertIsDisplayed()
         onNodeWithText("Hymn 42").assertIsDisplayed()
@@ -166,7 +181,8 @@ class RecompositionTest {
 
     @Test
     fun buttonsKeepTheirLabels() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             val note = vectorResource(IconsRes.drawable.ic_music_note)
             FloatingActionButton(icon = note, contentDescription = "Add song", onClick = {}, badge = 2)
             IconButton(icon = note, contentDescription = "Play", onClick = {})
@@ -178,7 +194,8 @@ class RecompositionTest {
 
     @Test
     fun switchesKeepTheirState() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             ToggleRow(label = "Show chords", checked = true, onCheckedChange = {}, description = "On every slide")
             Switch(checked = false, onCheckedChange = {})
         }
@@ -189,7 +206,8 @@ class RecompositionTest {
 
     @Test
     fun aStepperKeepsItsNumber() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             Stepper(
                 value = 3,
                 onValueChange = {},
@@ -206,7 +224,8 @@ class RecompositionTest {
 
     @Test
     fun aSelectedTabAndChoiceStaySelected() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             Tab(label = "Bible", selected = true, onClick = {})
             ChoiceCard(title = "Remote", selected = true, onClick = {}, description = "Drive the desktop")
             OptionTile(title = "Standalone", selected = false, onClick = {})
@@ -219,11 +238,16 @@ class RecompositionTest {
 
     @Test
     fun progressKeepsItsReading() = runComposeUiTest {
-        besideAChange {
+        besideAChange { tick ->
+            Ticker(tick)
             CircularProgress(progress = 0.4f, status = ProgressStatus.Running)
             ProgressSpinner(contentDescription = "Loading")
         }
 
         onNodeWithContentDescription("Loading").assertIsDisplayed()
     }
+
+    /** A line that changes on every tick, beside the component under test. */
+    @Composable
+    private fun Ticker(tick: Int) = Text("tick $tick")
 }
