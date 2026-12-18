@@ -202,13 +202,19 @@ internal fun QAAdminContent(
             if (displayedList.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        if (selectedTab == 0) stringResource(Res.string.qa_admin_no_incoming)
-                        else stringResource(Res.string.qa_admin_no_finished),
+                        if (selectedTab == 0) {
+                            stringResource(Res.string.qa_admin_no_incoming)
+                        } else {
+                            stringResource(Res.string.qa_admin_no_finished)
+                        },
                         color = colors.muted,
                         style = AppTheme.typography.labelLargeRegular,
                         modifier = Modifier.testTag(
-                            if (selectedTab == 0) UiTags.QA_EMPTY_INCOMING
-                            else UiTags.QA_EMPTY_FINISHED,
+                            if (selectedTab == 0) {
+                                UiTags.QA_EMPTY_INCOMING
+                            } else {
+                                UiTags.QA_EMPTY_FINISHED
+                            },
                         ),
                     )
                 }

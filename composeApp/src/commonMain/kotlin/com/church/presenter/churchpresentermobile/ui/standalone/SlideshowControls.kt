@@ -67,7 +67,8 @@ internal fun SlideshowControls(
         ) {
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {
-                SlideshowState.STOPPED -> if (canStart) StandardButton(
+                SlideshowState.STOPPED -> if (canStart) {
+                    StandardButton(
                     text = stringResource(Res.string.slideshow_start),
                     onClick = onStart,
                     modifier = main,
@@ -76,6 +77,7 @@ internal fun SlideshowControls(
                     icon = vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
                     fullWidth = true,
                 )
+                }
                 SlideshowState.PLAYING ->
                     StandardButton(
                         text = stringResource(Res.string.slideshow_pause),

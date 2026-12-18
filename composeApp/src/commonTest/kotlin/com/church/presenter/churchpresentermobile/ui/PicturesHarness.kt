@@ -91,9 +91,13 @@ internal class FakePictureDesktop(
         } else {
             folderRequests += path
             val body = folder
-            if (folderStatus != HttpStatusCode.OK) respond("boom", folderStatus)
-            else if (body == null) respond("{}")
-            else respond(json.encodeToString(PicturesFolder.serializer(), body))
+            if (folderStatus != HttpStatusCode.OK) {
+                respond("boom", folderStatus)
+            } else if (body == null) {
+                respond("{}")
+            } else {
+                respond(json.encodeToString(PicturesFolder.serializer(), body))
+            }
         }
     })
 

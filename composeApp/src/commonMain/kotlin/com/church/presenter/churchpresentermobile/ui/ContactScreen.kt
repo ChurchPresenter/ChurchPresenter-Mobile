@@ -136,8 +136,11 @@ fun ContactScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             StandardButton(
-                text = if (status is SendStatus.Sending) stringResource(Res.string.contact_sending)
-                        else stringResource(Res.string.contact_send),
+                text = if (status is SendStatus.Sending) {
+                    stringResource(Res.string.contact_sending)
+                } else {
+                    stringResource(Res.string.contact_send)
+                },
                 onClick = { vm.send(errorText, networkText, rateLimitedText) },
                 modifier = Modifier.weight(1f).testTag(UiTags.CONTACT_SEND),
                 hierarchy = ButtonHierarchy.Secondary,

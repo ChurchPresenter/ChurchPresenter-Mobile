@@ -44,8 +44,11 @@ class BibleSyncScreenshotTest {
         }
         val client = HttpClient(MockEngine { request ->
             if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                if (manifestStatus != HttpStatusCode.OK) respond("boom", manifestStatus)
-                else respond(manifest, HttpStatusCode.OK)
+                if (manifestStatus != HttpStatusCode.OK) {
+                    respond("boom", manifestStatus)
+                } else {
+                    respond(manifest, HttpStatusCode.OK)
+                }
             } else {
                 respond(module("King James Version"))
             }

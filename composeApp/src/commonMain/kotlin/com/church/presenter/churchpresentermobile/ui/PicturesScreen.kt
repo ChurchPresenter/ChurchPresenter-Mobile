@@ -126,18 +126,16 @@ fun PicturesScreen(
             PicturesViewModel(appSettings, ServerEventService(appSettings), isDemoMode)
         }
 
-    // React to settings changes – rebuild the service and reload
-    LaunchedEffect(settingsSaveToken) {
-        if (settingsSaveToken > 0) viewModel.onSettingsSaved()
-    }
-
-    // React to schedule navigation – load the specific folder and scroll to the image
-    LaunchedEffect(pendingNavFolderId, pendingNavImageIndex) {
-        if (pendingNavFolderId != null || pendingNavImageIndex != null) {
-            viewModel.navigateTo(pendingNavFolderId, pendingNavImageIndex)
+    PicturesNavigationEffects(
+        settingsSaveToken = settingsSaveToken,
+        pendingNavFolderId = pendingNavFolderId,
+        pendingNavImageIndex = pendingNavImageIndex,
+        onSettingsSaved = { viewModel.onSettingsSaved() },
+        onNavigate = { folderId, imageIndex ->
+            viewModel.navigateTo(folderId, imageIndex)
             onPendingNavHandled()
-        }
-    }
+        },
+    )
 
     val folder by viewModel.folder.collectAsState()
     val selectedImage by viewModel.selectedImage.collectAsState()
@@ -146,7 +144,6 @@ fun PicturesScreen(
     val error by viewModel.error.collectAsState()
     val isProjecting by viewModel.isProjecting.collectAsState()
     val pendingRequests by viewModel.pendingRequests.collectAsState()
-    val scheduleAdded by viewModel.scheduleAdded.collectAsState()
     val isUploading by viewModel.isUploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
     val uploadPhotoIndex by viewModel.uploadPhotoIndex.collectAsState()
@@ -164,19 +161,13 @@ fun PicturesScreen(
     // Grid state for programmatic scrolling when navigating from schedule
     val gridState = rememberLazyGridState()
 
-    // Scroll to + auto-select the pending image once the folder data arrives.
-    LaunchedEffect(pendingScrollIndex, folder) {
-        val idx = pendingScrollIndex ?: return@LaunchedEffect
-        val currentFolder = folder ?: return@LaunchedEffect
-        val image = currentFolder.allImages.find { it.index == idx }
-        val listPos = if (image != null) currentFolder.allImages.indexOf(image) else -1
-        if (listPos >= 0) {
-            // +1 because the first grid item is the folder-header span row
-            gridState.animateScrollToItem(listPos + 1)
-        }
-        if (image != null) viewModel.selectPicture(image)
-        viewModel.onPendingScrollHandled()
-    }
+    PicturesScrollEffect(
+        pendingScrollIndex = pendingScrollIndex,
+        folder = folder,
+        gridState = gridState,
+        onSelect = { image -> viewModel.selectPicture(image) },
+        onScrollHandled = { viewModel.onPendingScrollHandled() },
+    )
 
     val colors = LocalAppColors.current
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
@@ -212,8 +203,11 @@ fun PicturesScreen(
             scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
             isProjecting = isProjecting,
             onToggleProjecting = {
-                if (isProjecting) viewModel.clearDisplay()
-                else selectedImage?.let { viewModel.selectPicture(it) }
+                if (isProjecting) {
+                    viewModel.clearDisplay()
+                } else {
+                    selectedImage?.let { viewModel.selectPicture(it) }
+                }
             },
             onAddToSchedule = { viewModel.addToSchedule() },
             onPhotoPicked = { photos ->
@@ -238,6 +232,51 @@ fun PicturesScreen(
             )
         }
     } // end Box
+}
+
+/** Scrolls to and selects the image a schedule navigation asked for, once the folder has arrived. */
+@Composable
+private fun PicturesScrollEffect(
+    pendingScrollIndex: Int?,
+    folder: PicturesFolder?,
+    gridState: LazyGridState,
+    onSelect: (PictureImage) -> Unit,
+    onScrollHandled: () -> Unit,
+) {
+    LaunchedEffect(pendingScrollIndex, folder) {
+        val idx = pendingScrollIndex ?: return@LaunchedEffect
+        val currentFolder = folder ?: return@LaunchedEffect
+        val image = currentFolder.allImages.find { it.index == idx }
+        val listPos = if (image != null) currentFolder.allImages.indexOf(image) else -1
+        if (listPos >= 0) {
+            // +1 because the first grid item is the folder-header span row
+            gridState.animateScrollToItem(listPos + 1)
+        }
+        if (image != null) onSelect(image)
+        onScrollHandled()
+    }
+}
+
+/**
+ * The effects that react to the screen's inputs: a settings save rebuilds the service and reloads,
+ * and a schedule navigation loads the folder and scrolls to the image.
+ */
+@Composable
+private fun PicturesNavigationEffects(
+    settingsSaveToken: Int,
+    pendingNavFolderId: String?,
+    pendingNavImageIndex: Int?,
+    onSettingsSaved: () -> Unit,
+    onNavigate: (folderId: String?, imageIndex: Int?) -> Unit,
+) {
+    LaunchedEffect(settingsSaveToken) {
+        if (settingsSaveToken > 0) onSettingsSaved()
+    }
+    LaunchedEffect(pendingNavFolderId, pendingNavImageIndex) {
+        if (pendingNavFolderId != null || pendingNavImageIndex != null) {
+            onNavigate(pendingNavFolderId, pendingNavImageIndex)
+        }
+    }
 }
 
 @Composable
@@ -319,8 +358,11 @@ private fun PicturesContent(
                         apiKey = appSettings.apiKey,
                         deviceId = appSettings.deviceId,
                         isSelected = selectedImage?.let { sel ->
-                            if (sel.fileName != null && image.fileName != null) sel.fileName == image.fileName
-                            else sel.index == image.index
+                            if (sel.fileName != null && image.fileName != null) {
+                                sel.fileName == image.fileName
+                            } else {
+                                sel.index == image.index
+                            }
                         } ?: false,
                         onTap = { onSelect(image) },
                         modifier = Modifier.testTag(UiTags.pictureCell(image.index)),
@@ -422,7 +464,9 @@ private fun PicturesActionButtons(
 private fun PicturesUploadOverlay(progress: Float?, photoIndex: Int, photoTotal: Int) {
     val detail = if (photoTotal > 1) {
         stringResource(Res.string.upload_overlay_photo_counter, photoIndex, photoTotal)
-    } else null
+    } else {
+        null
+    }
     UploadOverlay(
         title = stringResource(Res.string.pictures_uploading),
         progress = progress,
@@ -485,8 +529,11 @@ private fun PictureCell(
             .semantics { selected = isSelected }
             .clickable { onTap() }
             .then(
-                if (isSelected) Modifier.border(3.dp, selectedBorderColor, AppTheme.shapes.radius08)
-                else Modifier,
+                if (isSelected) {
+                    Modifier.border(3.dp, selectedBorderColor, AppTheme.shapes.radius08)
+                } else {
+                    Modifier
+                },
             ),
     ) {
         val state by painter.state.collectAsState()

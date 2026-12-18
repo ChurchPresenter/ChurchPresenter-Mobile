@@ -253,8 +253,11 @@ private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: 
         Spacer(Modifier.width(AppTheme.spacing.spacing08))
         IconButton(
             icon = vectorResource(
-                if (synced) IconsRes.drawable.ic_cloud_done_outlined
-                else IconsRes.drawable.ic_cloud_off_outlined,
+                if (synced) {
+                    IconsRes.drawable.ic_cloud_done_outlined
+                } else {
+                    IconsRes.drawable.ic_cloud_off_outlined
+                },
             ),
             contentDescription = stringResource(Res.string.calendar_sync_cd),
             onClick = onSync,

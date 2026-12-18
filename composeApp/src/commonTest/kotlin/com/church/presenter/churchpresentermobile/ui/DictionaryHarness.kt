@@ -154,13 +154,19 @@ internal class FakeDesktop(
             path.endsWith("/verses") -> {
                 recordedVerseRequests.update { it + params }
                 val body = verses
-                if (body == null) respond("not found", HttpStatusCode.NotFound)
-                else respond(json.encodeToString(DictionaryVersesResponse.serializer(), body))
+                if (body == null) {
+                    respond("not found", HttpStatusCode.NotFound)
+                } else {
+                    respond(json.encodeToString(DictionaryVersesResponse.serializer(), body))
+                }
             }
             path.endsWith("/dictionary") -> {
                 recordedSearches.update { it + params }
-                if (searchStatus != HttpStatusCode.OK) respond("boom", searchStatus)
-                else respond(json.encodeToString(entriesSerializer, entries))
+                if (searchStatus != HttpStatusCode.OK) {
+                    respond("boom", searchStatus)
+                } else {
+                    respond(json.encodeToString(entriesSerializer, entries))
+                }
             }
             else -> {
                 recordedLookups.update { it + path.substringAfterLast('/') }

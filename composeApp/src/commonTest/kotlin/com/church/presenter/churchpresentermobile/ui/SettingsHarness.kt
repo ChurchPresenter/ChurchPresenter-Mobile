@@ -105,8 +105,11 @@ internal fun olderDesktopStatusVm(settings: AppSettings): StatusViewModel =
             apiKey = it.apiKey,
             deviceId = it.deviceId,
             client = mockClient { path ->
-                if (path.endsWith("/status")) respond("nope", HttpStatusCode.NotFound)
-                else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                if (path.endsWith("/status")) {
+                    respond("nope", HttpStatusCode.NotFound)
+                } else {
+                    respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                }
             },
         )
     }

@@ -173,6 +173,9 @@ internal fun connectionSummary(state: StatusUiState): ConnectionSummary = when (
     is StatusUiState.NotChurchPresenter ->
         ConnectionSummary(Res.string.settings_connection_wrong_server, ConnectionTone.BAD)
     is StatusUiState.Success ->
-        if (state.warnings.isEmpty()) ConnectionSummary(Res.string.settings_connection_connected, ConnectionTone.GOOD)
-        else ConnectionSummary(Res.string.settings_connection_limited, ConnectionTone.WARNING)
+        if (state.warnings.isEmpty()) {
+            ConnectionSummary(Res.string.settings_connection_connected, ConnectionTone.GOOD)
+        } else {
+            ConnectionSummary(Res.string.settings_connection_limited, ConnectionTone.WARNING)
+        }
 }

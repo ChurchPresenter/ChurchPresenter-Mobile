@@ -224,8 +224,11 @@ class BibleService(
             null
         } else {
             val isContiguous = numbers.zipWithNext().all { (a, b) -> b == a + 1 }
-            if (isContiguous) "${numbers.first()}-${numbers.last()}"
-            else numbers.joinToString(",")
+            if (isContiguous) {
+                "${numbers.first()}-${numbers.last()}"
+            } else {
+                numbers.joinToString(",")
+            }
         }
 
         val combinedText = sorted.joinToString("\n") { it.displayText }

@@ -65,8 +65,11 @@ class SongSyncScopeTest {
         val client = HttpClient(MockEngine { request ->
             val path = request.url.encodedPath
             if (path.endsWith("/songs")) {
-                if (catalogueStatus != HttpStatusCode.OK) respond("boom", catalogueStatus)
-                else respond(catalogue)
+                if (catalogueStatus != HttpStatusCode.OK) {
+                    respond("boom", catalogueStatus)
+                } else {
+                    respond(catalogue)
+                }
             } else {
                 delay(detailDelayMs)
                 respond(detail(path.substringAfterLast('/')))

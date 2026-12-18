@@ -321,8 +321,11 @@ internal fun LiveViewContent(viewModel: StandaloneViewModel, onCleared: () -> Un
                     onCleared()
                 },
             ) { viewModel.setLive(!isLive) }
-            if (deck.isEmpty) EmptyDeckHint(Modifier.testTag(StandaloneTags.EMPTY_DECK))
-            else SectionList(deck.title, deck.slides, index, viewModel::showSlide)
+            if (deck.isEmpty) {
+                EmptyDeckHint(Modifier.testTag(StandaloneTags.EMPTY_DECK))
+            } else {
+                SectionList(deck.title, deck.slides, index, viewModel::showSlide)
+            }
         }
     }
 }

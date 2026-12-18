@@ -110,8 +110,11 @@ internal fun LanguageButton(
         )
         Icon(
             vectorResource(
-                if (open) IconsRes.drawable.ic_keyboard_arrow_up
-                else IconsRes.drawable.ic_keyboard_arrow_down,
+                if (open) {
+                    IconsRes.drawable.ic_keyboard_arrow_up
+                } else {
+                    IconsRes.drawable.ic_keyboard_arrow_down
+                },
             ),
             contentDescription = null,
             tint = colors.muted,
@@ -251,12 +254,14 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Box(Modifier.width(16.dp)) {
-            if (chosen) Icon(
+            if (chosen) {
+                Icon(
                 vectorResource(IconsRes.drawable.ic_check),
                 contentDescription = null,
                 tint = colors.accent,
                 modifier = Modifier.size(14.dp),
             )
+            }
         }
         Text(
             option.name,

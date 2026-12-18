@@ -222,10 +222,12 @@ private fun LicenceFacts(
             }
             Box(Modifier.height(8.dp))
             if (source != null) FactLine(stringResource(Res.string.bible_catalog_license_field_source), source.label)
-            if (identifier.isNotBlank()) FactLine(
+            if (identifier.isNotBlank()) {
+                FactLine(
                 stringResource(Res.string.bible_catalog_license_field_identifier),
                 identifier,
             )
+            }
             FactLine(
                 stringResource(Res.string.bible_catalog_license_field_copyright),
                 copyright.ifBlank { stringResource(Res.string.bible_catalog_license_unknown) },

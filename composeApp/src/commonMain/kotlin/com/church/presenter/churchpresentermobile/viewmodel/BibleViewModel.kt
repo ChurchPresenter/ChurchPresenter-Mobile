@@ -107,8 +107,11 @@ class BibleViewModel(
 
     /** Books filtered by [bookSearchQuery]. */
     val books = combine(_allBooks, _bookSearchQuery) { books, query ->
-        if (query.isBlank()) books
-        else books.filter { it.displayName.contains(query.trim(), ignoreCase = true) }
+        if (query.isBlank()) {
+            books
+        } else {
+            books.filter { it.displayName.contains(query.trim(), ignoreCase = true) }
+        }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     // ── Navigation state ──────────────────────────────────────────────────────

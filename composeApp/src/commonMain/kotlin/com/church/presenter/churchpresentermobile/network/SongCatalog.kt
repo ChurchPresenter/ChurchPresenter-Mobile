@@ -98,11 +98,14 @@ class SongCatalog(
      * stands, and standing empty is a legitimate answer.
      */
     val localSongs: Flow<List<Song>> =
-        if (library == null) emptyFlow()
-        else combine(mode, library.library) { current, data ->
+        if (library == null) {
+            emptyFlow()
+        } else {
+            combine(mode, library.library) { current, data ->
             data.songs.map(LocalSongAdapter::toSong)
                 .takeIf { current == AppMode.STANDALONE }
         }.filterNotNull()
+        }
 
     /**
      * The song list.

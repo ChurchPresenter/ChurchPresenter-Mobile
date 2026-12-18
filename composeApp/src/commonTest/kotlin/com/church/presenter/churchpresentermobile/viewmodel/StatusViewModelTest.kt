@@ -46,8 +46,11 @@ class StatusViewModelTest {
     @Test
     fun reachableNoStatusEndpointIsConnectedSuccess() = runVmTestUnconfined {
         val vm = vm { path ->
-            if (isStatus(path)) respond("nope", HttpStatusCode.NotFound)
-            else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("nope", HttpStatusCode.NotFound)
+            } else {
+                respond("""{"song-book":[]}""", HttpStatusCode.OK)
+            }
         }
         val s = assertIs<StatusUiState.Success>(vm.settled())
         assertTrue(s.warnings.isEmpty())
@@ -63,8 +66,11 @@ class StatusViewModelTest {
     @Test
     fun NOT_CHURCH_PRESENTERMapsToNotChurchPresenter() = runVmTestUnconfined {
         val vm = vm { path ->
-            if (isStatus(path)) respond("nope", HttpStatusCode.NotFound)
-            else respond("<html>router</html>", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("nope", HttpStatusCode.NotFound)
+            } else {
+                respond("<html>router</html>", HttpStatusCode.OK)
+            }
         }
         assertIs<StatusUiState.NotChurchPresenter>(vm.settled())
     }
@@ -166,8 +172,11 @@ class StatusViewModelTest {
         val vm = refreshingVm(
             first = { respond("""{"appVersion":"1.0"}""", HttpStatusCode.OK) },
             second = { path ->
-                if (path.endsWith("/status")) respond("nope", HttpStatusCode.NotFound)
-                else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                if (path.endsWith("/status")) {
+                    respond("nope", HttpStatusCode.NotFound)
+                } else {
+                    respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                }
             },
         )
         try {
@@ -208,8 +217,11 @@ class StatusViewModelTest {
         val vm = refreshingVm(
             first = { respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["Hymns"]}""", HttpStatusCode.OK) },
             second = { path ->
-                if (path.endsWith("/status")) respond("nope", HttpStatusCode.NotFound)
-                else respond("<html>router</html>", HttpStatusCode.OK)
+                if (path.endsWith("/status")) {
+                    respond("nope", HttpStatusCode.NotFound)
+                } else {
+                    respond("<html>router</html>", HttpStatusCode.OK)
+                }
             },
         )
         try {

@@ -49,9 +49,13 @@ class QAAdminScreenTest {
         fun client() = HttpClient(MockEngine { request ->
             val path = request.url.encodedPath
             requests += path
-            if (status != HttpStatusCode.OK) respond("nope", status)
-            else if (path.endsWith("/status")) respond(statusBody)
-            else respond(questionsBody)
+            if (status != HttpStatusCode.OK) {
+                respond("nope", status)
+            } else if (path.endsWith("/status")) {
+                respond(statusBody)
+            } else {
+                respond(questionsBody)
+            }
         })
     }
 

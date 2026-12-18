@@ -52,10 +52,11 @@ class PicturesService(
      * Resolves all thumbnail URLs to absolute using scheme+host+port.
      */
     suspend fun getPictures(folderId: String? = null): Result<PicturesFolder> {
-        val url = if (!folderId.isNullOrBlank())
+        val url = if (!folderId.isNullOrBlank()) {
             "${settings.apiBaseUrl}/${ApiConstants.PICTURES_ENDPOINT}/$folderId"
-        else
+        } else {
             "${settings.apiBaseUrl}/${ApiConstants.PICTURES_ENDPOINT}"
+        }
         Logger.d(TAG, "getPictures — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }

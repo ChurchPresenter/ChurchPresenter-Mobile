@@ -223,11 +223,14 @@ class DictionaryViewModelTest {
     @Test
     fun `selecting an entry opens it and loads where it appears`() = runVmTestUnconfined {
         val vm = vm(dictionary = { path ->
-            if (path.contains("verses")) respond(
+            if (path.contains("verses")) {
+                respond(
                 """{"number":"H1254","total":1,"verses":[{"bookName":"Genesis","chapter":1,"verse":1,""" +
                     """"reference":"Genesis 1:1","text":"In the beginning"}]}""",
             )
-            else respond(entriesJson)
+            } else {
+                respond(entriesJson)
+            }
         })
         try {
             val entries = vm.entries.first { it.isNotEmpty() }
@@ -263,8 +266,11 @@ class DictionaryViewModelTest {
     fun `a tapped Strongs link opens that entry`() = runVmTestUnconfined {
         // Definitions carry H####/G#### cross-references the reader can follow.
         val vm = vm(dictionary = { path ->
-            if (path.contains("H430")) respond("""{"number":"H430","word":"elohim","definition":"God"}""")
-            else respond(entriesJson)
+            if (path.contains("H430")) {
+                respond("""{"number":"H430","word":"elohim","definition":"God"}""")
+            } else {
+                respond(entriesJson)
+            }
         })
         try {
             vm.entries.first { it.isNotEmpty() }
@@ -281,8 +287,11 @@ class DictionaryViewModelTest {
     @Test
     fun `a link to an entry the desktop does not have is reported`() = runVmTestUnconfined {
         val vm = vm(dictionary = { path ->
-            if (path.contains("H999")) respond("gone", HttpStatusCode.NotFound)
-            else respond(entriesJson)
+            if (path.contains("H999")) {
+                respond("gone", HttpStatusCode.NotFound)
+            } else {
+                respond(entriesJson)
+            }
         })
         try {
             vm.entries.first { it.isNotEmpty() }

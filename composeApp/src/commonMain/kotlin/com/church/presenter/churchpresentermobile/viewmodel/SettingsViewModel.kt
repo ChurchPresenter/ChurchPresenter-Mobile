@@ -202,7 +202,9 @@ class SettingsViewModel(
         // saving a theme change, with no field on screen to fix it.
         if (mode.value == AppMode.REMOTE &&
             !persistServerFields(emptyHostError, invalidPortError, invalidHostError)
-        ) return
+        ) {
+            return
+        }
 
         appSettings.themeMode = _themeMode.value
         _activeUrl.value = appSettings.apiBaseUrl

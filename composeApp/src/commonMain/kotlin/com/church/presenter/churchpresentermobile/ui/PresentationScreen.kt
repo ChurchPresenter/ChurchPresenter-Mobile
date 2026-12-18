@@ -146,7 +146,6 @@ fun PresentationScreen(
     val error by viewModel.error.collectAsState()
     val isProjecting by viewModel.isProjecting.collectAsState()
     val pendingRequests by viewModel.pendingRequests.collectAsState()
-    val scheduleAdded by viewModel.scheduleAdded.collectAsState()
     val isUploading by viewModel.isUploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
     val scheduleRefreshTrigger by viewModel.scheduleRefreshTrigger.collectAsState()
@@ -207,8 +206,9 @@ fun PresentationScreen(
             scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
             isProjecting = isProjecting,
             onToggleProjecting = {
-                if (isProjecting) viewModel.clearDisplay()
-                else {
+                if (isProjecting) {
+                    viewModel.clearDisplay()
+                } else {
                     val pres = selectedPresentation
                     val idx = selectedSlideIndex
                     if (pres != null && idx != null) viewModel.selectPresentation(pres, idx)
@@ -606,8 +606,11 @@ private fun SlideRow(
                     .aspectRatio(SCREEN_ASPECT_RATIO)
                     .clip(AppTheme.shapes.radius08)
                     .then(
-                        if (isSlideSelected) Modifier.border(2.5.dp, colors.accent, AppTheme.shapes.radius08)
-                        else Modifier,
+                        if (isSlideSelected) {
+                            Modifier.border(2.5.dp, colors.accent, AppTheme.shapes.radius08)
+                        } else {
+                            Modifier
+                        },
                     )
                     .testTag(UiTags.presentationSlide(presentationId, slide.slideIndex))
                     // The live slide is marked by a border and a chip; saying

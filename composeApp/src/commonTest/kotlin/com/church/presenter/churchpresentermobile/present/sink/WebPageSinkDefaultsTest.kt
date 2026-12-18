@@ -83,8 +83,11 @@ class WebPageSinkDefaultsTest {
 
         sink.attach()
 
-        if (sink.status.value.isAttached) assertEquals(sink.status.value.detail, handed)
-        else assertEquals("unset", handed)
+        if (sink.status.value.isAttached) {
+            assertEquals(sink.status.value.detail, handed)
+        } else {
+            assertEquals("unset", handed)
+        }
     }
 
     @Test

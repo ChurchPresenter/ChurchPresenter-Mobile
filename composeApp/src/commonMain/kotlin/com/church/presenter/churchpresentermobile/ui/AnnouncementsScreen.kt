@@ -245,8 +245,11 @@ fun AnnouncementsScreen(
                     }
                 }
                 AnnouncementType.CLOCK, AnnouncementType.COUNT_UP -> Text(
-                    if (form.type == AnnouncementType.CLOCK) stringResource(Res.string.announcements_clock_desc)
-                    else stringResource(Res.string.announcements_count_up_desc),
+                    if (form.type == AnnouncementType.CLOCK) {
+                        stringResource(Res.string.announcements_clock_desc)
+                    } else {
+                        stringResource(Res.string.announcements_count_up_desc)
+                    },
                     color = colors.muted,
                     style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.ANNOUNCE_TIMER_DESC),
@@ -386,8 +389,11 @@ fun AnnouncementsScreen(
             initial = parseHex(initial),
             onSave = { picked ->
                 val hex = picked.toRgbHex()
-                if (pickerTarget == "text") viewModel.update { it.copy(textColor = hex) }
-                else viewModel.update { it.copy(backgroundColor = hex) }
+                if (pickerTarget == "text") {
+                    viewModel.update { it.copy(textColor = hex) }
+                } else {
+                    viewModel.update { it.copy(backgroundColor = hex) }
+                }
                 pickerTarget = null
             },
             onCancel = { pickerTarget = null },
@@ -453,12 +459,14 @@ private fun SwatchGroup(
                     .clickable(onClick = onOpenPicker),
                 contentAlignment = Alignment.Center,
             ) {
-                if (!isCustom) Icon(
+                if (!isCustom) {
+                    Icon(
                     vectorResource(IconsRes.drawable.ic_palette_outlined),
                     contentDescription = stringResource(Res.string.cd_custom_color),
                     tint = colors.muted,
                     modifier = Modifier.size(16.dp),
                 )
+                }
             }
         }
     }

@@ -68,11 +68,17 @@ class SongSyncOutcomeTest {
             val path = request.url.encodedPath
             when {
                 path.endsWith("/songs") ->
-                    if (catalogueStatus != HttpStatusCode.OK) respond("boom", catalogueStatus)
-                    else respond(catalogue)
+                    if (catalogueStatus != HttpStatusCode.OK) {
+                        respond("boom", catalogueStatus)
+                    } else {
+                        respond(catalogue)
+                    }
                 else ->
-                    if (detailStatus != HttpStatusCode.OK) respond("boom", detailStatus)
-                    else respond(detail(path.substringAfterLast('/')))
+                    if (detailStatus != HttpStatusCode.OK) {
+                        respond("boom", detailStatus)
+                    } else {
+                        respond(detail(path.substringAfterLast('/')))
+                    }
             }
         })
         val service = SongService(settings, FakeWsSender(), client)

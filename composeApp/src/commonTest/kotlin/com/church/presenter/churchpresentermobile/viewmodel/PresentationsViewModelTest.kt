@@ -451,8 +451,11 @@ class PresentationsViewModelTest {
     @Test
     fun `navigating fetches just the presentation that was tapped`() = runVmTestUnconfined {
         val vm = liveVm { path ->
-            if (path.endsWith("/p1")) respond("""{"id":"p1","file-name":"Sermon.pptx"}""")
-            else respond(listJson)
+            if (path.endsWith("/p1")) {
+                respond("""{"id":"p1","file-name":"Sermon.pptx"}""")
+            } else {
+                respond(listJson)
+            }
         }
         try {
             vm.presentations.first { it.isNotEmpty() }
@@ -470,8 +473,11 @@ class PresentationsViewModelTest {
     @Test
     fun `a failed navigation is reported`() = runVmTestUnconfined {
         val vm = liveVm { path ->
-            if (path.endsWith("/p9")) respond("gone", HttpStatusCode.NotFound)
-            else respond(listJson)
+            if (path.endsWith("/p9")) {
+                respond("gone", HttpStatusCode.NotFound)
+            } else {
+                respond(listJson)
+            }
         }
         try {
             vm.presentations.first { it.isNotEmpty() }
@@ -832,8 +838,11 @@ class PresentationsViewModelTest {
         var polls = 0
         val vm = pollingVm {
             polls += 1
-            if (polls == 1) HttpStatusCode.InternalServerError to "boom"
-            else HttpStatusCode.OK to withUploaded
+            if (polls == 1) {
+                HttpStatusCode.InternalServerError to "boom"
+            } else {
+                HttpStatusCode.OK to withUploaded
+            }
         }
         try {
             vm.uploadPresentationFile(file())

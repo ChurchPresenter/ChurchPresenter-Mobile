@@ -86,13 +86,16 @@ internal class FakeDeckDesktop(
             }
             path.endsWith("/presentations") -> {
                 listRequests += path
-                if (listStatus != HttpStatusCode.OK) respond("boom", listStatus)
-                else respond(
+                if (listStatus != HttpStatusCode.OK) {
+                    respond("boom", listStatus)
+                } else {
+                    respond(
                     json.encodeToString(
                         PresentationsResponse.serializer(),
                         PresentationsResponse(presentations = decks, total = decks.size),
                     ),
                 )
+                }
             }
             else -> {
                 listRequests += path

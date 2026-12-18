@@ -145,8 +145,11 @@ class LocalBibleRepository(
             val remaining = current.bibles.filterNot { it.id == id }
             current.copy(
                 bibles = remaining,
-                activeId = if (current.activeId == id) remaining.firstOrNull()?.id.orEmpty()
-                           else current.activeId,
+                activeId = if (current.activeId == id) {
+                    remaining.firstOrNull()?.id.orEmpty()
+                } else {
+                    current.activeId
+                },
             )
         }
     }

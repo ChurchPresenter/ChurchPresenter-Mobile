@@ -138,8 +138,11 @@ class LibrarySyncServiceTest {
             repository,
             Result.success(listOf(catalogueSong("1"), catalogueSong("2"), catalogueSong("3"))),
             details = { song ->
-                if (song.number == "2") Result.failure(IllegalStateException("500"))
-                else Result.success(detail(song.number, "words"))
+                if (song.number == "2") {
+                    Result.failure(IllegalStateException("500"))
+                } else {
+                    Result.success(detail(song.number, "words"))
+                }
             },
         ).sync()
 
@@ -308,8 +311,11 @@ class LibrarySyncServiceTest {
             repository(),
             Result.success(catalogue),
             details = { song ->
-                if (song.number.toInt() % 3 == 0) Result.failure(Exception("unreadable"))
-                else Result.success(detail(song.number, "words"))
+                if (song.number.toInt() % 3 == 0) {
+                    Result.failure(Exception("unreadable"))
+                } else {
+                    Result.success(detail(song.number, "words"))
+                }
             },
         ).sync()
 
@@ -432,8 +438,11 @@ class LibrarySyncServiceTest {
             repository,
             Result.success(listOf(catalogueSong("1"), catalogueSong("2"))),
             details = { song ->
-                if (song.number == "2") Result.failure(RuntimeException("no lyrics"))
-                else Result.success(detail(song.number, "words"))
+                if (song.number == "2") {
+                    Result.failure(RuntimeException("no lyrics"))
+                } else {
+                    Result.success(detail(song.number, "words"))
+                }
             },
         ).sync()
 

@@ -1230,8 +1230,11 @@ class BibleViewModelTest {
         val reader = object : BibleReader {
             override suspend fun getBooks(): Result<List<BibleBook>> {
                 asked.value = ++attempt
-                return if (attempt == 1) Result.failure(Exception("Connect timeout has expired"))
-                else Result.success(listOf(BibleBook(name = "Genesis", chapterTotal = 50, bookId = 1)))
+                return if (attempt == 1) {
+                    Result.failure(Exception("Connect timeout has expired"))
+                } else {
+                    Result.success(listOf(BibleBook(name = "Genesis", chapterTotal = 50, bookId = 1)))
+                }
             }
             override suspend fun getChapter(bookNumber: Int, chapter: Int) =
                 Result.success(emptyList<BibleVerse>())

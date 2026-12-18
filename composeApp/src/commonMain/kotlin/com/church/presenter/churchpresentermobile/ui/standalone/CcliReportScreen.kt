@@ -136,7 +136,9 @@ private fun ReportStacked(report: ReportData) {
             }
             ReportTab.BIBLE -> {
                 ReportTiles(report)
-                if (report.verses.isEmpty()) EmptyRange() else {
+                if (report.verses.isEmpty()) {
+                    EmptyRange()
+                } else {
                     BookBars(report.books)
                     VerseRows(report.verses)
                 }

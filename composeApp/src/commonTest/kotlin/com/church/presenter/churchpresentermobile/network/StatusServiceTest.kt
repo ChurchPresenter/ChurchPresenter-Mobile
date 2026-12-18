@@ -75,8 +75,11 @@ class StatusServiceTest {
     @Test
     fun emptyStatusBodyProbesSongsAndConfirmsChurchPresenter() = runTest {
         val svc = service { path ->
-            if (isStatus(path)) respond("{}", HttpStatusCode.OK)
-            else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("{}", HttpStatusCode.OK)
+            } else {
+                respond("""{"song-book":[]}""", HttpStatusCode.OK)
+            }
         }
         assertIs<StatusProbeResult.ReachableNoStatusEndpoint>(svc.fetchStatus().getOrThrow())
     }
@@ -84,8 +87,11 @@ class StatusServiceTest {
     @Test
     fun emptyStatusBodyWithNonChurchPresenterSongsIsNotChurchPresenter() = runTest {
         val svc = service { path ->
-            if (isStatus(path)) respond("{}", HttpStatusCode.OK)
-            else respond("""{"tracks":[]}""", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("{}", HttpStatusCode.OK)
+            } else {
+                respond("""{"tracks":[]}""", HttpStatusCode.OK)
+            }
         }
         assertIs<StatusProbeResult.NotChurchPresenter>(svc.fetchStatus().getOrThrow())
     }
@@ -95,8 +101,11 @@ class StatusServiceTest {
     @Test
     fun statusMissingButSongsConfirmsChurchPresenter() = runTest {
         val svc = service { path ->
-            if (isStatus(path)) respond("Not Found", HttpStatusCode.NotFound)
-            else respond("""{"song-book":[{"book-name":"Hymns","song-total":0,"songs":[]}]}""", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("Not Found", HttpStatusCode.NotFound)
+            } else {
+                respond("""{"song-book":[{"book-name":"Hymns","song-total":0,"songs":[]}]}""", HttpStatusCode.OK)
+            }
         }
         assertIs<StatusProbeResult.ReachableNoStatusEndpoint>(svc.fetchStatus().getOrThrow())
     }
@@ -104,8 +113,11 @@ class StatusServiceTest {
     @Test
     fun statusMissingAndSongsUnrecognizedIsNotChurchPresenter() = runTest {
         val svc = service { path ->
-            if (isStatus(path)) respond("Not Found", HttpStatusCode.NotFound)
-            else respond("<html>router admin</html>", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("Not Found", HttpStatusCode.NotFound)
+            } else {
+                respond("<html>router admin</html>", HttpStatusCode.OK)
+            }
         }
         val r = assertIs<StatusProbeResult.NotChurchPresenter>(svc.fetchStatus().getOrThrow())
         assertTrue(r.detail.isNotBlank())
@@ -114,8 +126,11 @@ class StatusServiceTest {
     @Test
     fun statusMissingAndSongsErrorIsNotChurchPresenter() = runTest {
         val svc = service { path ->
-            if (isStatus(path)) respond("Not Found", HttpStatusCode.NotFound)
-            else respond("boom", HttpStatusCode.InternalServerError)
+            if (isStatus(path)) {
+                respond("Not Found", HttpStatusCode.NotFound)
+            } else {
+                respond("boom", HttpStatusCode.InternalServerError)
+            }
         }
         val r = assertIs<StatusProbeResult.NotChurchPresenter>(svc.fetchStatus().getOrThrow())
         assertTrue(r.detail.contains("500"))
@@ -140,8 +155,11 @@ class StatusServiceTest {
     @Test
     fun statusMissingAndSongsUnauthorizedIsUnauthorized() = runTest {
         val svc = service { path ->
-            if (isStatus(path)) respond("Not Found", HttpStatusCode.NotFound)
-            else respond("", HttpStatusCode.Unauthorized)
+            if (isStatus(path)) {
+                respond("Not Found", HttpStatusCode.NotFound)
+            } else {
+                respond("", HttpStatusCode.Unauthorized)
+            }
         }
         assertIs<StatusProbeResult.Unauthorized>(svc.fetchStatus().getOrThrow())
     }

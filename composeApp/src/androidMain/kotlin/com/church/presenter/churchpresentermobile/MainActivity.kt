@@ -85,9 +85,11 @@ class MainActivity : ComponentActivity() {
                 RemoteConfigKeys.RELAY_CONFIG_URL to RemoteConfigDefaults.RELAY_CONFIG_URL,
             ),
             fetchIntervalSeconds =
-                if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0)
+                if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
                     RemoteConfigDefaults.FETCH_INTERVAL_DEBUG
-                else RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION,
+                } else {
+                    RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION
+                },
         )
         RemoteConfig.fetchAndActivate { activated ->
             CrashReporting.log("RemoteConfig fetchAndActivate — activated=$activated")

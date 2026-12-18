@@ -207,8 +207,11 @@ private fun LayerRow(
         }
         IconButton(
             icon = vectorResource(
-                if (element.hidden) IconsRes.drawable.ic_visibility_off_outlined
-                else IconsRes.drawable.ic_visibility_outlined,
+                if (element.hidden) {
+                    IconsRes.drawable.ic_visibility_off_outlined
+                } else {
+                    IconsRes.drawable.ic_visibility_outlined
+                },
             ),
             contentDescription = stringResource(if (element.hidden) Res.string.canvas_show else Res.string.canvas_hide),
             onClick = { onIntent(CanvasIntent.ToggleHidden(element.id)) },

@@ -52,7 +52,9 @@ actual fun MediaFilePicker(
                             val n = if (nameCol >= 0) cursor.getString(nameCol) else null
                             val s = if (sizeCol >= 0) cursor.getLong(sizeCol) else -1L
                             Pair(n, s)
-                        } else Pair(null, -1L)
+                        } else {
+                            Pair(null, -1L)
+                        }
                     } ?: Pair(null, -1L)
             }
             val fileName = meta.first ?: "media_${System.currentTimeMillis()}.mp4"

@@ -62,7 +62,9 @@ class SyncOutcomeCardTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val client = HttpClient(MockEngine { request ->
             val path = request.url.encodedPath
-            if (path.endsWith("/songs")) respond(catalogue) else {
+            if (path.endsWith("/songs")) {
+                respond(catalogue)
+            } else {
                 delay(detailDelayMs)
                 respond(songDetail(path.substringAfterLast('/')))
             }
@@ -224,8 +226,11 @@ class SyncOutcomeCardTest {
                 if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
                     val call = manifestCalls++
                     val status = manifestStatuses.getOrElse(call) { manifestStatuses.last() }
-                    if (status != HttpStatusCode.OK) respond("boom", status)
-                    else respond(manifests.getOrElse(call) { manifests.last() }, HttpStatusCode.OK)
+                    if (status != HttpStatusCode.OK) {
+                        respond("boom", status)
+                    } else {
+                        respond(manifests.getOrElse(call) { manifests.last() }, HttpStatusCode.OK)
+                    }
                 } else {
                     delay(delayMs)
                     respond(body)

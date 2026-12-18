@@ -119,18 +119,21 @@ internal fun SettingsPage(
             .verticalScrollbar(scroll)
             .verticalScroll(scroll)
             .padding(
-                if (twoPane) PaddingValues(
+                if (twoPane) {
+                    PaddingValues(
                     start = AppTheme.spacing.spacing40,
                     end = AppTheme.spacing.spacing40,
                     top = AppTheme.spacing.spacing28,
                     bottom = AppTheme.spacing.spacing40,
                 )
-                else PaddingValues(
+                } else {
+                    PaddingValues(
                     start = AppTheme.spacing.spacing20,
                     end = AppTheme.spacing.spacing20,
                     top = AppTheme.spacing.spacing10,
                     bottom = AppTheme.spacing.spacing32,
-                ),
+                )
+                },
             ),
     ) {
         Column(

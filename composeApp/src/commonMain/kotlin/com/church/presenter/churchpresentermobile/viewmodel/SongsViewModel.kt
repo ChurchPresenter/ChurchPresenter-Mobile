@@ -182,8 +182,9 @@ class SongsViewModel(
             .filter { song -> book == null || song.bookName == book }
             .filter { song ->
                 val trimmedQuery = query.trim()
-                if (query.isBlank()) true
-                else {
+                if (query.isBlank()) {
+                    true
+                } else {
                     val numericMatch = trimmedQuery.toIntOrNull()?.let { queryNum ->
                         song.number.toIntOrNull()?.toString()?.startsWith(queryNum.toString()) == true
                     } == true

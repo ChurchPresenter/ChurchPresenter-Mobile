@@ -102,8 +102,11 @@ internal fun MusicControls(vm: MusicViewModel) {
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                     icon = vectorResource(
-                        if (playing) IconsRes.drawable.ic_pause_outlined
-                        else IconsRes.drawable.ic_play_arrow_outlined,
+                        if (playing) {
+                            IconsRes.drawable.ic_pause_outlined
+                        } else {
+                            IconsRes.drawable.ic_play_arrow_outlined
+                        },
                     ),
                     fullWidth = true,
                 )

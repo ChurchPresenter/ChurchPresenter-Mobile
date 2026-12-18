@@ -996,7 +996,8 @@ fun App(
             )
         }
         val liveChip: (@Composable () -> Unit)? =
-            if (appMode == AppMode.STANDALONE && liveBarCollapsed) ({
+            if (appMode == AppMode.STANDALONE && liveBarCollapsed) {
+                ({
                 LiveChip(
                     engine = standaloneEngine,
                     registry = sinkRegistry,
@@ -1005,7 +1006,10 @@ fun App(
                     videos = videoLibrary,
                     onExpand = { liveBarCollapsed = false; appSettings.liveBarCollapsed = false },
                 )
-            }) else null
+            })
+            } else {
+                null
+            }
         // The app, with or without the schedule drawer around it. Calendar mode has no drawer, and an
         // empty one is not harmless: at zero width its open and closed positions coincide, the drawer
         // reads as open, and its invisible scrim swallowed every tap after a switch to that mode.
@@ -1027,9 +1031,11 @@ fun App(
                         onSettings = paneSettings,
                     )
                     inBibleDetail -> ScreenHeader(
-                        title = if (bibleChapter != null)
+                        title = if (bibleChapter != null) {
                             "${bibleBook!!.displayName} · $chapterLabel $bibleChapter"
-                        else bibleBook!!.displayName,
+                        } else {
+                            bibleBook!!.displayName
+                        },
                         subtitle = if (bibleChapter == null) "Select a chapter" else null,
                         onBack = { bibleNavigateBack?.invoke() },
                         // Null on the rail layout, whose one gear sits in the window's corner.
@@ -1394,12 +1400,14 @@ fun App(
 
                 if (useRail) {
                     Row(modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) {
-                        if (showsTabBar(tabs) || hasDrawer) NavRail(
+                        if (showsTabBar(tabs) || hasDrawer) {
+                            NavRail(
                             selectedTab = selectedTab,
                             tabs = if (showsTabBar(tabs)) tabs else emptyList(),
                             onTabSelected = selectTab,
                             onMenu = if (hasDrawer) ({ coroutineScope.launch { drawerState.open() } }) else null,
                         )
+                        }
                         Box(modifier = Modifier.weight(1f).fillMaxSize()) {
                             // The one gear for the whole window, in its top-right
                             // corner, over whichever header happens to be there. The
@@ -1421,7 +1429,8 @@ fun App(
                                     if (showsLiveBar) liveBar()
                                 }
                             }
-                            if (!calendarOpen) Row(
+                            if (!calendarOpen) {
+                                Row(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
                                     .statusBarsPadding()
@@ -1434,6 +1443,7 @@ fun App(
                                     onClick = { showSettings = true },
                                     modifier = Modifier.testTag(UiTags.HEADER_SETTINGS),
                                 )
+                            }
                             }
                         }
                     }

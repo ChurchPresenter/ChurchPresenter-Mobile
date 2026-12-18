@@ -435,10 +435,11 @@ fun ServerStatusDialog(
         is StatusUiState.Error -> stringResource(Res.string.status_error_title)
         is StatusUiState.Unauthorized -> stringResource(Res.string.status_unauthorized_title)
         is StatusUiState.NotChurchPresenter -> stringResource(Res.string.status_not_churchpresenter_title)
-        is StatusUiState.Success -> if (s.warnings.isEmpty())
+        is StatusUiState.Success -> if (s.warnings.isEmpty()) {
             stringResource(Res.string.status_connected)
-        else
+        } else {
             stringResource(Res.string.status_limited_functionality)
+        }
     }
 
     FullScreenDialog(onDismissRequest = onDismiss) {

@@ -512,10 +512,13 @@ class LibrarySyncViewModelTest {
 
         init {
             val client = mockClient { path ->
-                if (path.contains("/songs/")) respond(
+                if (path.contains("/songs/")) {
+                    respond(
                     """{"number":"1","title":"Amazing Grace","verses":[{"lines":["Amazing grace"]}]}""",
                 )
-                else respond(SyncFixture.CATALOGUE)
+                } else {
+                    respond(SyncFixture.CATALOGUE)
+                }
             }
             viewModel = LibrarySyncViewModel(repository, settings, SongService(settings, FakeWsSender(), client))
         }

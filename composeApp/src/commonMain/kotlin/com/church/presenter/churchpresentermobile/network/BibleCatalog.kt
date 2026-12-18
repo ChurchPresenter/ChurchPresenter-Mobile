@@ -62,8 +62,11 @@ class BibleCatalog(
      * first download, or the last removal, which move remote mode between the two sources.
      */
     val isLocalSource: Flow<Boolean> =
-        if (bibles == null) flowOf(false)
-        else combine(mode, bibles.index) { current, index -> current == AppMode.STANDALONE || index.active != null }
+        if (bibles == null) {
+            flowOf(false)
+        } else {
+            combine(mode, bibles.index) { current, index -> current == AppMode.STANDALONE || index.active != null }
+        }
 
     /**
      * Which translation this device is reading, as a stream. Empty when the text comes from a
@@ -81,9 +84,12 @@ class BibleCatalog(
      * finishing a download opens the tab without the app being restarted.
      */
     val hasNoBible: Flow<Boolean> =
-        if (bibles == null) mode.map { it == AppMode.STANDALONE }
-        else combine(mode, bibles.index) { current, index ->
+        if (bibles == null) {
+            mode.map { it == AppMode.STANDALONE }
+        } else {
+            combine(mode, bibles.index) { current, index ->
             current == AppMode.STANDALONE && index.isEmpty
+        }
         }
 
     /**

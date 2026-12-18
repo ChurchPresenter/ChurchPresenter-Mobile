@@ -167,15 +167,21 @@ fun SongsListScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .testTag(
-                            if (hasActiveFilter) UiTags.SONGS_EMPTY_NO_MATCH
-                            else UiTags.SONGS_EMPTY_NO_SONGS,
+                            if (hasActiveFilter) {
+                                UiTags.SONGS_EMPTY_NO_MATCH
+                            } else {
+                                UiTags.SONGS_EMPTY_NO_SONGS
+                            },
                         )
                         .padding(AppTheme.spacing.spacing32),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (hasActiveFilter) stringResource(Res.string.songs_table_no_match)
-                               else stringResource(Res.string.songs_table_no_songs),
+                        text = if (hasActiveFilter) {
+                            stringResource(Res.string.songs_table_no_match)
+                        } else {
+                            stringResource(Res.string.songs_table_no_songs)
+                        },
                         color = colors.muted,
                         style = AppTheme.typography.labelLargeRegular,
                     )

@@ -271,8 +271,11 @@ private fun PermissionLine(label: String, granted: Boolean, last: Boolean = fals
     ) {
         Icon(
             imageVector = vectorResource(
-                if (granted) IconsRes.drawable.ic_check_circle
-                else IconsRes.drawable.ic_warning,
+                if (granted) {
+                    IconsRes.drawable.ic_check_circle
+                } else {
+                    IconsRes.drawable.ic_warning
+                },
             ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,

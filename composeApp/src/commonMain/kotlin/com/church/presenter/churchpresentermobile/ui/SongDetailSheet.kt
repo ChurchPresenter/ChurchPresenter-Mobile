@@ -312,11 +312,13 @@ private fun VerseCard(
             )
             if (cue != null) SectionCueChip(cue, Modifier.weight(1f, fill = false).testTag(UiTags.verseCue(index)))
             Spacer(modifier = Modifier.weight(1f))
-            if (isSelected) Tag(
+            if (isSelected) {
+                Tag(
                 text = stringResource(Res.string.label_live),
                 modifier = Modifier.testTag(UiTags.verseLivePill(index)),
                 intent = TagIntent.Success,
             )
+            }
         }
         Spacer(modifier = Modifier.height(AppTheme.spacing.spacing08))
         // Songs copied from the computer still carry their chord markup, so the

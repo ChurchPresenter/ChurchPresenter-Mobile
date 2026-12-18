@@ -65,8 +65,11 @@ class BibleSyncShapesTest {
             val client = HttpClient(MockEngine { request ->
                 val path = request.url.encodedPath
                 if (path.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                    if (manifestStatus != HttpStatusCode.OK) respond("boom", manifestStatus)
-                    else respond(manifest, HttpStatusCode.OK)
+                    if (manifestStatus != HttpStatusCode.OK) {
+                        respond("boom", manifestStatus)
+                    } else {
+                        respond(manifest, HttpStatusCode.OK)
+                    }
                 } else {
                     delay(delayMs)
                     val index = path.substringAfterLast('/').toIntOrNull() ?: 0

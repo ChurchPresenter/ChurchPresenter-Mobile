@@ -839,8 +839,11 @@ class SongsViewModelTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
         val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond("boom", HttpStatusCode.InternalServerError)
-            else respond(catalogueJson)
+            if (path.contains("/songs/")) {
+                respond("boom", HttpStatusCode.InternalServerError)
+            } else {
+                respond(catalogueJson)
+            }
         })
         val vm = SongsViewModel(
             appSettings = settings,
@@ -1017,7 +1020,9 @@ class SongsViewModelTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
         val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond(detailJson) else {
+            if (path.contains("/songs/")) {
+                respond(detailJson)
+            } else {
                 requests.value += 1
                 respond(catalogueJson)
             }
@@ -1047,7 +1052,9 @@ class SongsViewModelTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
         val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond(detailJson) else {
+            if (path.contains("/songs/")) {
+                respond(detailJson)
+            } else {
                 requests.value += 1
                 respond(catalogueJson)
             }

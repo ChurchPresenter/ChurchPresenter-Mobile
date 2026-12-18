@@ -139,8 +139,11 @@ object SlideDeckBuilder {
         val included = verses
             .filter { it.displayText.isNotBlank() }
             .let { all ->
-                if (selectedVerses.isEmpty()) all
-                else all.filter { it.number in selectedVerses }.ifEmpty { all }
+                if (selectedVerses.isEmpty()) {
+                    all
+                } else {
+                    all.filter { it.number in selectedVerses }.ifEmpty { all }
+                }
             }
 
         val pieces = included.flatMap { verse ->

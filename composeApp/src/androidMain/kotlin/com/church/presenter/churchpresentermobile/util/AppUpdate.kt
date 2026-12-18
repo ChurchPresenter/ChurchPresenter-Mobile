@@ -74,8 +74,11 @@ object AppUpdate {
             .addOnSuccessListener { info ->
                 val type = when (info.updateAvailability()) {
                     UpdateAvailability.UPDATE_AVAILABLE ->
-                        if (info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE))
-                            AppUpdateType.FLEXIBLE else AppUpdateType.IMMEDIATE
+                        if (info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                            AppUpdateType.FLEXIBLE
+                        } else {
+                            AppUpdateType.IMMEDIATE
+                        }
                     // Resume an immediate update that was interrupted
                     UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS -> AppUpdateType.IMMEDIATE
                     else -> {

@@ -352,12 +352,14 @@ private fun TranslationRow(bible: InstalledBible, chosen: Boolean, compact: Bool
                 )
             }
         }
-        if (chosen) Icon(
+        if (chosen) {
+            Icon(
             vectorResource(IconsRes.drawable.ic_check),
             contentDescription = null,
             tint = colors.accent,
             modifier = Modifier.size(16.dp),
         )
+        }
     }
 }
 

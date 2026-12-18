@@ -156,7 +156,9 @@ class SongService(
                     Logger.d(TAG, "flexibleScan — found plain lyrics under key='$key' (${text.length} chars)")
                 }
                 ?.second
-        } else null
+        } else {
+            null
+        }
 
         return if (versesFromScan != null || plainFromScan != null) {
             base.copy(

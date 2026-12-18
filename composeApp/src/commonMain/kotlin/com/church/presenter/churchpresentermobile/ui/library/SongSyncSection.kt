@@ -273,7 +273,9 @@ internal fun SongSyncSection(
                     }
                     val kept = if (result.keptLocal > 0) {
                         "\n" + stringResource(Res.string.sync_kept_local, result.keptLocal.toString())
-                    } else ""
+                    } else {
+                        ""
+                    }
                     (headline + kept) to if (result.failedCount > 0) colors.amber else colors.accent
                 }
                 is SyncOutcome.Failed ->

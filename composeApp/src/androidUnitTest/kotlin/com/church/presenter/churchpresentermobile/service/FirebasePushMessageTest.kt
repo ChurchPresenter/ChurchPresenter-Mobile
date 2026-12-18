@@ -56,10 +56,13 @@ class FirebasePushMessageTest {
         every { from } returns "/topics/all"
         every { getData() } returns data.toMutableMap()
         every { notification } returns
-            if (notificationTitle == null && notificationBody == null) null
-            else mockk(relaxed = true) {
+            if (notificationTitle == null && notificationBody == null) {
+                null
+            } else {
+                mockk(relaxed = true) {
                 every { title } returns notificationTitle
                 every { body } returns notificationBody
+            }
             }
     }
 

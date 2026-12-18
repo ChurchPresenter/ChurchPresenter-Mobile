@@ -77,7 +77,9 @@ internal fun SlidePreview(slide: Slide, total: Int, index: Int, modifier: Modifi
                     (index + 1).toString(),
                     total.toString(),
                 )
-            } else null,
+            } else {
+                null
+            },
         )
         Box(
             modifier = Modifier

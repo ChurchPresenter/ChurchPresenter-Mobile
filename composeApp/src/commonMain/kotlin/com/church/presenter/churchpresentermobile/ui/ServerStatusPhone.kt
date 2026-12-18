@@ -181,8 +181,11 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         StatusLabel(stringResource(Res.string.settings_status_bibles))
         Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
-            text = if (status.bibles.isEmpty()) stringResource(Res.string.settings_status_none)
-                   else status.bibles.joinToString("\n") { "• $it" },
+            text = if (status.bibles.isEmpty()) {
+                stringResource(Res.string.settings_status_none)
+            } else {
+                status.bibles.joinToString("\n") { "• $it" }
+            },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.secondary,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_BIBLES),
@@ -191,8 +194,11 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         StatusLabel(stringResource(Res.string.settings_status_songbooks))
         Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
-            text = if (status.songbooks.isEmpty()) stringResource(Res.string.settings_status_none)
-                   else status.songbooks.joinToString("\n") { "• $it" },
+            text = if (status.songbooks.isEmpty()) {
+                stringResource(Res.string.settings_status_none)
+            } else {
+                status.songbooks.joinToString("\n") { "• $it" }
+            },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.secondary,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
@@ -230,29 +236,37 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
 private fun PhoneVerdictCard(state: StatusUiState.Success) {
     val status = state.status
     val warnings = state.warnings
-    val headerColor = if (warnings.isEmpty())
+    val headerColor = if (warnings.isEmpty()) {
         AppTheme.colors.surface
-    else
+    } else {
         AppTheme.colors.warningContainer
+    }
     StatusCard(containerColor = headerColor) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 vectorResource(
-                    if (warnings.isEmpty()) IconsRes.drawable.ic_check_circle
-                    else IconsRes.drawable.ic_warning,
+                    if (warnings.isEmpty()) {
+                        IconsRes.drawable.ic_check_circle
+                    } else {
+                        IconsRes.drawable.ic_warning
+                    },
                 ),
                 null,
-                tint = if (warnings.isEmpty()) AppTheme.colors.accent
-                       else AppTheme.colors.warning,
+                tint = if (warnings.isEmpty()) {
+                    AppTheme.colors.accent
+                } else {
+                    AppTheme.colors.warning
+                },
                 modifier = Modifier.size(28.dp),
             )
             Spacer(Modifier.size(AppTheme.spacing.spacing12))
             Column {
                 Text(
-                    text = if (warnings.isEmpty())
+                    text = if (warnings.isEmpty()) {
                         stringResource(Res.string.status_connected)
-                    else
-                        stringResource(Res.string.status_limited_functionality),
+                    } else {
+                        stringResource(Res.string.status_limited_functionality)
+                    },
                     style = AppTheme.typography.titleSmall,
                     modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CONNECTED),
                 )

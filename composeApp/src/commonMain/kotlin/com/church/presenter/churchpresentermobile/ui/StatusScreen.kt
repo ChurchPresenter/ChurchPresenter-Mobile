@@ -773,8 +773,11 @@ private fun PermissionRow(label: String, granted: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
             imageVector = vectorResource(
-                if (granted) IconsRes.drawable.ic_check_circle
-                else IconsRes.drawable.ic_warning,
+                if (granted) {
+                    IconsRes.drawable.ic_check_circle
+                } else {
+                    IconsRes.drawable.ic_warning
+                },
             ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
