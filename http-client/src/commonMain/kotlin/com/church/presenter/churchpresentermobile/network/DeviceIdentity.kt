@@ -47,7 +47,7 @@ private const val BYTE_MASK = 0xFF
  * treats a value with no `%` as already-decoded, so an older client that sends a
  * plain name still works and this can ship on either side first.
  */
-internal fun encodeDeviceName(name: String): String {
+fun encodeDeviceName(name: String): String {
     if (name.all { it.code in FIRST_PRINTABLE_ASCII..LAST_PRINTABLE_ASCII && it != '%' }) return name
     return buildString {
         for (byte in name.encodeToByteArray()) {

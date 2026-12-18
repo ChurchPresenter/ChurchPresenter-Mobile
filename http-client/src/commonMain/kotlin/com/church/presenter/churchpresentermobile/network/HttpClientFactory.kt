@@ -29,6 +29,12 @@ expect fun createWebSocketClient(): HttpClient
  * a Result.failure and logged as an error.
  */
 inline fun <T> apiRunCatching(block: () -> T): Result<T> =
-    runCatching(block).also { result ->
-        result.exceptionOrNull()?.let { if (it is CancellationException) throw it }
-    }
+    runCatching(block).also { rethrowCancellation(it) }
+
+/**
+ * Throws the [CancellationException] [result] holds, if it holds one. Public only because
+ * [apiRunCatching], which calls it, is a public inline function.
+ */
+fun rethrowCancellation(result: Result<*>) {
+    (result.exceptionOrNull() as? CancellationException)?.let { throw it }
+}
