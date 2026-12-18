@@ -13,6 +13,8 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -39,34 +41,17 @@ fun Modifier.verticalScrollbar(
     drawWithContent {
         drawContent()
         if (!needsScrollbar) return@drawWithContent
-
-        val info          = state.layoutInfo
-        val totalItems    = info.totalItemsCount.toFloat()
-        val visible       = info.visibleItemsInfo
-        val viewportH     = info.viewportSize.height.toFloat()
-        if (viewportH == 0f || visible.isEmpty()) return@drawWithContent
-
-        val avgItemH      = visible.map { it.size }.average().toFloat().coerceAtLeast(1f)
-        val firstIndex    = state.firstVisibleItemIndex.toFloat()
-        val firstOffset   = state.firstVisibleItemScrollOffset.toFloat()
-        val visibleCount  = visible.size.toFloat()
-
-        val thumbFraction = (visibleCount / totalItems).coerceIn(0f, 1f)
-        val thumbH        = max(viewportH * thumbFraction, minThumbHeight.toPx())
-
-        val scrollProgress = ((firstIndex + firstOffset / avgItemH) /
-                (totalItems - visibleCount).coerceAtLeast(1f)).coerceIn(0f, 1f)
-        val thumbTop = scrollProgress * (viewportH - thumbH)
-
-        drawRoundRect(
-            color       = thumbColor,
-            // Trailing edge, not "the right": in a right-to-left locale the
-            // content's own edge is on the left, and a thumb pinned to the right
-            // sits over the text instead of beside it.
-            topLeft     = Offset(thumbX(layoutDirection, size.width, width.toPx()), thumbTop),
-            size        = Size(width.toPx(), thumbH),
-            cornerRadius = CornerRadius(width.toPx() / 2)
-        )
+        val info = state.layoutInfo
+        val thumb = lazyListThumb(
+            viewportHeight = info.viewportSize.height.toFloat(),
+            scroll = LazyScroll(info.totalItemsCount, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset),
+            visibleItemSizes = info.visibleItemsInfo.map { it.size },
+            minThumbHeight = minThumbHeight.toPx(),
+        ) ?: return@drawWithContent
+        // Trailing edge, not "the right": in a right-to-left locale the
+        // content's own edge is on the left, and a thumb pinned to the right
+        // sits over the text instead of beside it.
+        drawThumb(thumb, width.toPx(), thumbColor)
     }
 }
 
@@ -88,37 +73,15 @@ fun Modifier.verticalScrollbar(
     drawWithContent {
         drawContent()
         if (!needsScrollbar) return@drawWithContent
-
-        val info       = state.layoutInfo
-        val totalItems = info.totalItemsCount.toFloat()
-        val visible    = info.visibleItemsInfo
-        val viewportH  = info.viewportSize.height.toFloat()
-        if (viewportH == 0f || visible.isEmpty()) return@drawWithContent
-
-        // Estimate columns from first-row items
-        val firstRow = visible.firstOrNull()?.row ?: 0
-        val columns  = visible.count { it.row == firstRow }.toFloat().coerceAtLeast(1f)
-        val avgRowH  = visible.firstOrNull()?.size?.height?.toFloat()?.coerceAtLeast(1f) ?: 1f
-
-        val totalRows   = (totalItems / columns).coerceAtLeast(1f)
-        val visibleRows = (viewportH / avgRowH).coerceAtLeast(1f)
-
-        val firstIndex  = state.firstVisibleItemIndex.toFloat()
-        val firstOffset = state.firstVisibleItemScrollOffset.toFloat()
-        val firstRow2   = (firstIndex / columns)
-
-        val thumbFraction  = (visibleRows / totalRows).coerceIn(0f, 1f)
-        val thumbH         = max(viewportH * thumbFraction, minThumbHeight.toPx())
-        val scrollProgress = ((firstRow2 + firstOffset / avgRowH) /
-                (totalRows - visibleRows).coerceAtLeast(1f)).coerceIn(0f, 1f)
-        val thumbTop = scrollProgress * (viewportH - thumbH)
-
-        drawRoundRect(
-            color        = thumbColor,
-            topLeft      = Offset(thumbX(layoutDirection, size.width, width.toPx()), thumbTop),
-            size         = Size(width.toPx(), thumbH),
-            cornerRadius = CornerRadius(width.toPx() / 2)
-        )
+        val info = state.layoutInfo
+        val thumb = lazyGridThumb(
+            viewportHeight = info.viewportSize.height.toFloat(),
+            scroll = LazyScroll(info.totalItemsCount, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset),
+            visibleRows = info.visibleItemsInfo.map { it.row },
+            visibleHeights = info.visibleItemsInfo.map { it.size.height },
+            minThumbHeight = minThumbHeight.toPx(),
+        ) ?: return@drawWithContent
+        drawThumb(thumb, width.toPx(), thumbColor)
     }
 }
 
@@ -146,13 +109,7 @@ fun Modifier.verticalScrollbar(
             scrollOffset = state.value.toFloat(),
             minThumbHeight = minThumbHeight.toPx(),
         ) ?: return@drawWithContent
-
-        drawRoundRect(
-            color        = thumbColor,
-            topLeft      = Offset(thumbX(layoutDirection, size.width, width.toPx()), thumb.top),
-            size         = Size(width.toPx(), thumb.height),
-            cornerRadius = CornerRadius(width.toPx() / 2)
-        )
+        drawThumb(thumb, width.toPx(), thumbColor)
     }
 }
 
@@ -192,6 +149,73 @@ internal fun scrollThumb(
         .coerceAtMost(viewportHeight)
     val top = (scrollOffset / maxScroll).coerceIn(0f, 1f) * (viewportHeight - height)
     return ScrollThumb(top = top, height = height)
+}
+
+/**
+ * Where a lazy list or grid is scrolled to: how many items it has, the first one
+ * on screen, and how far that one has scrolled off the top, in pixels.
+ */
+internal data class LazyScroll(val totalItems: Int, val firstIndex: Int, val firstOffset: Int)
+
+/**
+ * The thumb for a lazy list, or `null` before it has a laid-out viewport or any
+ * visible item.
+ *
+ * The thumb's share of the viewport is the visible items' share of all of them,
+ * and its travel is how far the first visible item is through the items that can
+ * scroll past, measured in average item heights.
+ */
+internal fun lazyListThumb(
+    viewportHeight: Float,
+    scroll: LazyScroll,
+    visibleItemSizes: List<Int>,
+    minThumbHeight: Float,
+): ScrollThumb? {
+    if (viewportHeight == 0f || visibleItemSizes.isEmpty()) return null
+    val total = scroll.totalItems.toFloat()
+    val visibleCount = visibleItemSizes.size.toFloat()
+    val avgItemHeight = visibleItemSizes.average().toFloat().coerceAtLeast(1f)
+    val height = max(viewportHeight * (visibleCount / total).coerceIn(0f, 1f), minThumbHeight)
+    val progress = ((scroll.firstIndex + scroll.firstOffset / avgItemHeight) /
+        (total - visibleCount).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    return ScrollThumb(top = progress * (viewportHeight - height), height = height)
+}
+
+/**
+ * The thumb for a lazy grid, or `null` before it has a laid-out viewport or any
+ * visible item.
+ *
+ * Works in rows: the columns are the items sharing the first visible item's row,
+ * and a row is as tall as that first item. [visibleRows] and [visibleHeights] are
+ * the row and height of each visible item, in order.
+ */
+internal fun lazyGridThumb(
+    viewportHeight: Float,
+    scroll: LazyScroll,
+    visibleRows: List<Int>,
+    visibleHeights: List<Int>,
+    minThumbHeight: Float,
+): ScrollThumb? {
+    if (viewportHeight == 0f || visibleRows.isEmpty()) return null
+    val firstRow = visibleRows.first()
+    val columns = visibleRows.count { it == firstRow }.toFloat().coerceAtLeast(1f)
+    val rowHeight = visibleHeights.first().toFloat().coerceAtLeast(1f)
+    val totalRows = (scroll.totalItems / columns).coerceAtLeast(1f)
+    val visibleRowCount = (viewportHeight / rowHeight).coerceAtLeast(1f)
+    val height = max(viewportHeight * (visibleRowCount / totalRows).coerceIn(0f, 1f), minThumbHeight)
+    val progress = ((scroll.firstIndex / columns + scroll.firstOffset / rowHeight) /
+        (totalRows - visibleRowCount).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    return ScrollThumb(top = progress * (viewportHeight - height), height = height)
+}
+
+/** Draws [thumb] as a rounded bar [thumbWidth] wide on the trailing edge. */
+private fun DrawScope.drawThumb(thumb: ScrollThumb, thumbWidth: Float, color: Color) {
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(thumbX(layoutDirection, size.width, thumbWidth), thumb.top),
+        size = Size(thumbWidth, thumb.height),
+        cornerRadius = CornerRadius(thumbWidth / 2),
+    )
 }
 
 /**

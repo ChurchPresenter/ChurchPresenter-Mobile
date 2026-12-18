@@ -39,7 +39,7 @@ internal val TwoPaneMinWidth: Dp = 1000.dp
  * beside it is still usable, which is why they are narrower than the design's
  * own figures at 1366dp.
  */
-internal val ListPaneWidth: Dp = 380.dp
+val ListPaneWidth: Dp = 380.dp
 
 /**
  * Narrowest a More tile may be before its title and subtitle stop fitting.
@@ -54,19 +54,19 @@ internal val ListPaneWidth: Dp = 380.dp
  * "Announcements" broke in two. At 300 that pane is one column and a landscape
  * phone gets two, both wide enough for a subtitle on one or two lines.
  */
-internal val MoreTileMinWidth: Dp = 300.dp
+val MoreTileMinWidth: Dp = 300.dp
 
 /** Fixed width of the More launcher pane; the open tool takes what is left. */
-internal val MoreTilePaneWidth: Dp = 480.dp
+val MoreTilePaneWidth: Dp = 480.dp
 
 /** Fixed width of the Library list pane; the editor takes what is left. */
-internal val LibraryListPaneWidth: Dp = 420.dp
+val LibraryListPaneWidth: Dp = 420.dp
 
 /** Fixed width of the Media tab's send-and-load pane; the player takes the rest. */
-internal val MediaSendPaneWidth: Dp = 340.dp
+val MediaSendPaneWidth: Dp = 340.dp
 
 /** Fixed width of the Bible books pane, leftmost of that tab's three. */
-internal val BibleBooksPaneWidth: Dp = 280.dp
+val BibleBooksPaneWidth: Dp = 280.dp
 
 /**
  * Fixed width of the Bible chapter-number pane, between the books and the verses.
@@ -75,7 +75,7 @@ internal val BibleBooksPaneWidth: Dp = 280.dp
  * the grid's own 16dp of side padding is 168, and the extra 12 keeps it off the
  * dividers rather than exactly against them.
  */
-internal val BibleChaptersPaneWidth: Dp = 180.dp
+val BibleChaptersPaneWidth: Dp = 180.dp
 
 /**
  * Widest the startup status screen's content grows; beyond it the column is
@@ -83,26 +83,26 @@ internal val BibleChaptersPaneWidth: Dp = 180.dp
  * content a phone shows stacked — so the phone layout is simply this column at
  * a width where nothing sits beside anything.
  */
-internal val StatusContentMaxWidth: Dp = 1000.dp
+val StatusContentMaxWidth: Dp = 1000.dp
 
 /**
  * Fixed width of the permissions column on the Limited Functionality screen,
  * beside the two-column grid of issues. Buttons go under the permissions, where
  * they sit on a phone too.
  */
-internal val StatusPermissionsPaneWidth: Dp = 400.dp
+val StatusPermissionsPaneWidth: Dp = 400.dp
 
 /** Widest the connected screen's two summary cards, and the Continue under them, grow. */
-internal val StatusSummaryMaxWidth: Dp = 920.dp
+val StatusSummaryMaxWidth: Dp = 920.dp
 
 /** Widest the Retry / Open Settings pair grows on a connection-error screen. */
-internal val StatusActionsMaxWidth: Dp = 640.dp
+val StatusActionsMaxWidth: Dp = 640.dp
 
 /** Fixed width of the Settings section list; the fields take what is left. */
-internal val SettingsSectionPaneWidth: Dp = 330.dp
+val SettingsSectionPaneWidth: Dp = 330.dp
 
 /** Width of the side rail. Matches the design's 216px at iPad-Pro scale. */
-internal val NavRailWidth: Dp = 216.dp
+val NavRailWidth: Dp = 216.dp
 
 /**
  * Narrowest a *detail pane* may be before the verse grid uses two columns.
@@ -125,7 +125,7 @@ internal val TwoVerseColumnsMinWidth: Dp = 520.dp
  * a fourth and fifth column of four-line verses is not more readable, only
  * smaller.
  */
-internal fun verseColumns(paneWidth: Dp): Int =
+fun verseColumns(paneWidth: Dp): Int =
     if (paneWidth >= TwoVerseColumnsMinWidth) 2 else 1
 
 /**
@@ -134,10 +134,10 @@ internal fun verseColumns(paneWidth: Dp): Int =
  * Pulled out of the layout, with the width as a plain value, so the breakpoint
  * is testable without a Skia surface — see AGENT.md, "reach for a seam".
  */
-internal fun usesNavRail(width: Dp): Boolean = width >= NavRailMinWidth
+fun usesNavRail(width: Dp): Boolean = width >= NavRailMinWidth
 
 /** Whether [width] gets list and detail side by side. Implies [usesNavRail]. */
-internal fun usesTwoPaneLayout(width: Dp): Boolean = width >= TwoPaneMinWidth
+fun usesTwoPaneLayout(width: Dp): Boolean = width >= TwoPaneMinWidth
 
 /**
  * The shortest side a window needs to be a tablet: Android's `sw600dp`. Read off
@@ -150,4 +150,4 @@ internal val TabletMinShortSide: Dp = 600.dp
  * the tablet-only tools such as the canvas need, unlike the two-pane split, which
  * an iPad held upright is too narrow for. A phone on its side is still a phone.
  */
-internal fun isTabletWindow(width: Dp, height: Dp): Boolean = minOf(width, height) >= TabletMinShortSide
+fun isTabletWindow(width: Dp, height: Dp): Boolean = minOf(width, height) >= TabletMinShortSide

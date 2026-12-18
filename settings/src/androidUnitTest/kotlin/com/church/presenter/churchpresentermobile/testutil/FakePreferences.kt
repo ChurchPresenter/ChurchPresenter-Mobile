@@ -30,8 +30,7 @@ class FakePreferences : SharedPreferences {
         values[key] as? String ?: defValue
 
     override fun getStringSet(key: String?, defValues: MutableSet<String>?): MutableSet<String>? =
-        @Suppress("UNCHECKED_CAST")
-        (values[key] as? MutableSet<String>) ?: defValues
+        (values[key] as? Set<*>)?.filterIsInstance<String>()?.toMutableSet() ?: defValues
 
     override fun getInt(key: String?, defValue: Int): Int = values[key] as? Int ?: defValue
 

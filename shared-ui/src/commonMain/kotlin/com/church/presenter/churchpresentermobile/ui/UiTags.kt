@@ -15,7 +15,7 @@ import com.church.presenter.churchpresentermobile.model.MoreDestination
  * index into the semantics tree turns any layout change into a failure
  * somewhere unrelated.
  */
-internal object UiTags {
+object UiTags {
 
     // ── Songs list ───────────────────────────────────────────────────────
     const val SONGS_SEARCH = "songs:search"
@@ -396,8 +396,8 @@ internal object UiTags {
     /** One segment of the mode control (Remote / Standalone). */
     fun settingsMode(index: Int) = "settings:mode:$index"
 
-    // One entry of the tablet's section list: UiTags.settingsSection, beside SettingsSection in
-    // :composeApp, since the sections are the app's.
+    /** One entry of the tablet's section list beside the form, by its `SettingsSection` name. */
+    fun settingsSection(sectionName: String) = "settings:section:${sectionName.lowercase()}"
 
     // ── The first-run mode picker ────────────────────────────────────────
     /** One mode's card, on a phone or a tablet. */

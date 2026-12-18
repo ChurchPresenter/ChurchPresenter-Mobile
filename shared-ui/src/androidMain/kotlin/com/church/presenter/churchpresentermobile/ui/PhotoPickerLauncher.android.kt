@@ -10,10 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import kotlin.coroutines.CoroutineContext
 
 private const val TAG = "PhotoPickerLauncher"
 
@@ -36,16 +38,7 @@ actual fun PhotoPickerLauncher(
         // at once, and a large multi-select ran the heap out (OutOfMemoryError).
         // The lookup is still IPC, so it stays off the main thread
         // (CHURCH-PRESENTER-MOBILE-25); the answer arrives on the main thread.
-        scope.launch {
-            val photos = withContext(Dispatchers.IO) {
-                uris.map { uri ->
-                    PickedPhoto(displayName(resolver, uri) ?: "photo_${System.currentTimeMillis()}.jpg") {
-                        readPhoto(resolver, uri)
-                    }
-                }
-            }
-            onPhotoPicked(photos)
-        }
+        scope.deliverPhotos(Dispatchers.IO, resolver, uris, onPhotoPicked)
     }
 
     content {
@@ -53,7 +46,29 @@ actual fun PhotoPickerLauncher(
     }
 }
 
-private fun displayName(resolver: ContentResolver, uri: Uri): String? =
+/**
+ * Looks up each picked photo's name on [io] and hands them over, their bytes still unread.
+ * Internal, like [displayName] and [readPhoto], for the Android unit tests.
+ */
+internal fun CoroutineScope.deliverPhotos(
+    io: CoroutineContext,
+    resolver: ContentResolver,
+    uris: List<Uri>,
+    onPhotoPicked: OnPhotoPickedCallback,
+) {
+    launch {
+        val photos = withContext(io) {
+            uris.map { uri ->
+                PickedPhoto(displayName(resolver, uri) ?: "photo_${System.currentTimeMillis()}.jpg") {
+                    readPhoto(io, resolver, uri)
+                }
+            }
+        }
+        onPhotoPicked(photos)
+    }
+}
+
+internal fun displayName(resolver: ContentResolver, uri: Uri): String? =
     resolver.query(uri, null, null, null, null)?.use { cursor ->
         val col = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
         if (col >= 0 && cursor.moveToFirst()) cursor.getString(col) else null
@@ -63,7 +78,7 @@ private fun displayName(resolver: ContentResolver, uri: Uri): String? =
  * One photo's bytes, or null when it cannot be read. A single photo too big for
  * the heap is skipped rather than taking the app down with it.
  */
-private suspend fun readPhoto(resolver: ContentResolver, uri: Uri): ByteArray? = withContext(Dispatchers.IO) {
+internal suspend fun readPhoto(io: CoroutineContext, resolver: ContentResolver, uri: Uri): ByteArray? = withContext(io) {
     try {
         resolver.openInputStream(uri)?.use { it.readBytes() }
     } catch (e: IOException) {

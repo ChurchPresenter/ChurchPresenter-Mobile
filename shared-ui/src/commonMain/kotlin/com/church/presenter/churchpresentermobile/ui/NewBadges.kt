@@ -4,7 +4,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 
 /** The More tools that have just arrived, and carry a "New" badge until it has been seen. */
-internal val NewFeatures: Set<MoreDestination> = setOf(MoreDestination.CALENDAR, MoreDestination.CANVAS)
+val NewFeatures: Set<MoreDestination> = setOf(MoreDestination.CALENDAR, MoreDestination.CANVAS)
 
 /**
  * Which "New" badges to show, and the record of which have been seen.

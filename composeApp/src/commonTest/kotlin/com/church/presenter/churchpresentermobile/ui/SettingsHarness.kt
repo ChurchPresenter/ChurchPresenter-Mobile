@@ -154,7 +154,7 @@ internal fun ComposeUiTest.showSettings(
 
 /** Taps [section] in the menu (or, on a tablet, in the list beside the page). */
 @OptIn(ExperimentalTestApi::class)
-internal fun ComposeUiTest.openSection(section: SettingsSection) = click(UiTags.settingsSection(section))
+internal fun ComposeUiTest.openSection(section: SettingsSection) = click(UiTags.settingsSection(section.name))
 
 /** Taps the back arrow on a phone's page, returning to the menu. */
 @OptIn(ExperimentalTestApi::class)

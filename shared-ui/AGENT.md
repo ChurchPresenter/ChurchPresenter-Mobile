@@ -31,9 +31,8 @@ The package is `com.church.presenter.churchpresentermobile.ui`, the one these fi
 - **What belongs here:** code that two or more screens use and that needs nothing of the app's.
   A component any screen could use, with no app words or app data in it, belongs in
   `:composables` instead; a helper only one screen uses belongs with that screen.
-- **A tag that names an app type stays in the app.** `UiTags.settingsSection(SettingsSection)` is
-  an extension declared beside `SettingsSection` in `:composeApp`, read the same way as every
-  other tag.
+- **Tags take plain values, not app types.** `UiTags` cannot see `:composeApp`, so a tag for an
+  app type takes its name: `UiTags.settingsSection(section.name)`.
 - **`ThemeTokensOnly` applies here**, unlike in `:composeApp`: no Material components, no literal
   colors, shapes or text sizes.
 - **Known overlap:** `EmptyState` here and `:composables`' `feedback/EmptyState` do the same job.
@@ -44,7 +43,8 @@ The package is `com.church.presenter.churchpresentermobile.ui`, the one these fi
 | Source set | Covers |
 |---|---|
 | `commonTest` | which "new" badges show, and that each shows once (`NewBadgesTest`) |
-| `jvmTest` | the header's buttons, the empty state's actions, the toast host (they compose, so they need the JVM's Skia surface) |
+| `commonTest` | the breakpoints and pane widths (`AdaptiveLayoutTest`), the scrollbar thumb's size and position (`ScrollbarThumbTest`) |
+| `jvmTest` | the header's buttons, the empty state's actions, the toast host (they compose, so they need the JVM's Skia surface); `UiHarness` is a copy of the app's helpers they use |
 
 Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the
 `Shared UI` row in `.github/ci/plan_ci.py`.

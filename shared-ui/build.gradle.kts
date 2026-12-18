@@ -39,6 +39,11 @@ kotlin {
         jvmTest {
             languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
         }
+        // MockK for what no seam reaches: the stub android.jar's ContentResolver, Cursor and Uri.
+        androidUnitTest.dependencies {
+            implementation(libs.mockk)
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
 
