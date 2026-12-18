@@ -12,8 +12,6 @@ import com.church.presenter.churchpresentermobile.model.HighlightPalette
 import com.church.presenter.churchpresentermobile.model.PALETTE_SIZE
 import com.church.presenter.churchpresentermobile.model.ShapeFill
 import com.church.presenter.churchpresentermobile.model.inkPalette
-import com.church.presenter.churchpresentermobile.ui.theme.DarkCanvasColors
-import com.church.presenter.churchpresentermobile.ui.theme.LightCanvasColors
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -22,36 +20,37 @@ import kotlin.test.assertTrue
 /** The colors each ink and highlighter color stands for, what they are called, and each shape's outline. */
 class CanvasPaletteColorsTest {
 
-    private val boards = listOf(DarkCanvasColors, LightCanvasColors)
+    /** Each board, by whether it is the dark one. */
+    private val boards = listOf(true, false)
 
     @Test
     fun `the ten palette inks are ten different swatches on either board`() {
-        boards.forEach { board ->
-            val row = inkPalette(board.isDark)
-            assertEquals(PALETTE_SIZE, row.map { board.inkSwatch(it) }.toSet().size)
-            assertEquals(PALETTE_SIZE, row.map { board.inkColor(it) }.toSet().size)
+        boards.forEach { isDark ->
+            val row = inkPalette(isDark)
+            assertEquals(PALETTE_SIZE, row.map { inkSwatch(it, isDark) }.toSet().size)
+            assertEquals(PALETTE_SIZE, row.map { inkColor(it, isDark) }.toSet().size)
         }
     }
 
     @Test
     fun `the bright inks drop a shade on the white board so a thin line still reads`() {
         listOf(CanvasInk.GRAY, CanvasInk.ORANGE, CanvasInk.YELLOW, CanvasInk.BLUE, CanvasInk.PURPLE).forEach { ink ->
-            assertNotEquals(DarkCanvasColors.inkColor(ink), LightCanvasColors.inkColor(ink), "$ink")
+            assertNotEquals(inkColor(ink, isDark = true), inkColor(ink, isDark = false), "$ink")
         }
     }
 
     @Test
     fun `contrast ink is the board's own text color and inverse is the other way round`() {
-        boards.forEach { board ->
-            assertEquals(board.text, board.inkColor(CanvasInk.CONTRAST))
-            assertNotEquals(board.inkColor(CanvasInk.CONTRAST), board.inkColor(CanvasInk.INVERSE))
+        boards.forEach { isDark ->
+            assertEquals(inkSwatch(CanvasInk.CONTRAST, isDark), inkColor(CanvasInk.CONTRAST, isDark))
+            assertNotEquals(inkColor(CanvasInk.CONTRAST, isDark), inkColor(CanvasInk.INVERSE, isDark))
         }
     }
 
     @Test
     fun `a mixed color takes the place of the named ink`() {
-        assertNotEquals(DarkCanvasColors.inkColor(CanvasInk.RED), DarkCanvasColors.inkColor(CanvasInk.RED, "#00FF00"))
-        assertEquals(DarkCanvasColors.inkColor(CanvasInk.RED), DarkCanvasColors.inkColor(CanvasInk.RED, null))
+        assertNotEquals(inkColor(CanvasInk.RED, isDark = true), inkColor(CanvasInk.RED, "#00FF00", isDark = true))
+        assertEquals(inkColor(CanvasInk.RED, isDark = true), inkColor(CanvasInk.RED, null, isDark = true))
     }
 
     @Test
@@ -61,8 +60,8 @@ class CanvasPaletteColorsTest {
 
     @Test
     fun `every ink and highlighter color is named, and no two in a row share a name`() {
-        boards.forEach { board ->
-            assertEquals(PALETTE_SIZE, inkPalette(board.isDark).map { it.label(board.isDark) }.toSet().size)
+        boards.forEach { isDark ->
+            assertEquals(PALETTE_SIZE, inkPalette(isDark).map { it.label(isDark) }.toSet().size)
         }
         assertEquals(PALETTE_SIZE, HighlightPalette.map { it.label() }.toSet().size)
         assertEquals(CanvasInk.CONTRAST.label(isDark = true), CanvasInk.INVERSE.label(isDark = false))
@@ -80,8 +79,8 @@ class CanvasPaletteColorsTest {
             0xFFFAFAFA, 0xFF18181B, 0xFF9CA3AF, 0xFFEF4444, 0xFFF97316,
             0xFFFACC15, 0xFF86EFAC, 0xFF38BDF8, 0xFF3B82F6, 0xFFA855F7,
         ).map { Color(it) }
-        boards.forEach { board ->
-            assertEquals(design, inkPalette(board.isDark).map { board.inkSwatch(it) }, "board dark=${board.isDark}")
+        boards.forEach { isDark ->
+            assertEquals(design, inkPalette(isDark).map { inkSwatch(it, isDark) }, "board dark=$isDark")
         }
     }
 

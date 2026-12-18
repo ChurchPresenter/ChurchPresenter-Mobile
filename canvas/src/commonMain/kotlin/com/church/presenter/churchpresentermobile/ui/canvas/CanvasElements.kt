@@ -58,8 +58,8 @@ import com.church.presenter.churchpresentermobile.strings.canvas_image_clipboard
 import com.church.presenter.churchpresentermobile.strings.canvas_image_file
 import com.church.presenter.churchpresentermobile.strings.canvas_image_photo
 import com.church.presenter.churchpresentermobile.strings.canvas_pasted_image
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource

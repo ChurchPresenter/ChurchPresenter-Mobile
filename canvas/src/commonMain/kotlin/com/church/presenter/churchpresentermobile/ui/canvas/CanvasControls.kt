@@ -25,9 +25,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.AppElevation
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 
 /*
  * The parts every canvas panel is built from — the design's toggle rows, sliders,
