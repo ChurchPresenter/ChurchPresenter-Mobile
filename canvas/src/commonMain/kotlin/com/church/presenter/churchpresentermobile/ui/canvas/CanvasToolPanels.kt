@@ -186,7 +186,7 @@ private fun PanelPointer(modifier: Modifier) {
         modifier = modifier
             .size(12.dp)
             .rotate(POINTER_TURN)
-            .background(colors.surfaceElevated)
+            .background(colors.surface)
             .drawBehind {
                 val stroke = 1.dp.toPx()
                 drawLine(colors.border, Offset(0f, 0f), Offset(0f, size.height), stroke)

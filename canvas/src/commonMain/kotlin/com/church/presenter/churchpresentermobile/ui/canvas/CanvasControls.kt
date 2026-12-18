@@ -39,7 +39,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 internal fun Modifier.floatingPanel(colors: AppColors, elevation: AppElevation, shape: Shape): Modifier = this
     .shadow(elevation.level3, shape)
     .clip(shape)
-    .background(colors.surfaceElevated)
+    .background(colors.surface)
     .border(1.dp, colors.border, shape)
     .keepsTouches()
 

@@ -89,7 +89,7 @@ internal fun ColorSwatch(
     onClick: () -> Unit,
     size: Dp,
     shape: Shape = AppTheme.shapes.full,
-    gap: Color = AppTheme.colors.surfaceElevated,
+    gap: Color = AppTheme.colors.surface,
     ringWidth: Dp = 2.dp,
     modifier: Modifier = Modifier,
 ) {
@@ -132,7 +132,7 @@ internal fun CustomColorSwatch(
     Box(
         modifier = Modifier
             .size(size)
-            .selectedRing(mixed != null, AppTheme.shapes.full, colors.surfaceElevated, colors.accent, 2.dp)
+            .selectedRing(mixed != null, AppTheme.shapes.full, colors.surface, colors.accent, 2.dp)
             .clip(AppTheme.shapes.full)
             .then(
                 if (mixed != null) {
@@ -191,7 +191,7 @@ internal fun NoFillSwatch(selected: Boolean, description: String, size: Dp, onCl
     Box(
         modifier = Modifier
             .size(size)
-            .selectedRing(selected, AppTheme.shapes.full, colors.surfaceElevated, colors.accent, 2.dp)
+            .selectedRing(selected, AppTheme.shapes.full, colors.surface, colors.accent, 2.dp)
             .clip(AppTheme.shapes.full)
             .border(1.dp, CanvasShades.swatchEdge, AppTheme.shapes.full)
             .drawBehind {
@@ -269,7 +269,7 @@ internal fun <T> PaletteSwatch(
     onPick: (T) -> Unit,
     onReuse: (String) -> Unit,
     size: Dp,
-    gap: Color = AppTheme.colors.surfaceElevated,
+    gap: Color = AppTheme.colors.surface,
     ringWidth: Dp = 2.dp,
 ) {
     when (slot) {
