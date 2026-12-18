@@ -248,6 +248,17 @@ class ServerEventServiceSessionTest {
     }
 
     @Test
+    fun `a send that fails with no message on every session still fails`() = runTest {
+        val sessions = alwaysThere { FakeSession(onSend = { throw object : IllegalStateException() {} }) }
+
+        val result = svc.sendAction(WsMessageType.PROJECT, "{}")
+
+        assertTrue(result.isFailure)
+        assertEquals(null, result.exceptionOrNull()?.message)
+        assertEquals(3, sessions.count { it.job.isCancelled })
+    }
+
+    @Test
     fun `backgrounding the app while an approval waits fails it without sending it again`() = runTest {
         val session = open(FakeSession())
 
@@ -257,6 +268,22 @@ class ServerEventServiceSessionTest {
 
         assertEquals("Paused", pending.await().exceptionOrNull()?.message)
         assertEquals(1, session.sent.size)
+        assertFalse(svc.connected.value)
+    }
+
+    @Test
+    fun `closing the client while an approval waits ends the wait instead of leaving it hanging`() = runTest {
+        // closeClient runs when the app is torn down; an action still waiting on the operator must
+        // not keep its caller suspended for the full two-minute approval window.
+        val session = open(FakeSession())
+
+        val pending = async { svc.sendAction(WsMessageType.PROJECT, "{}") }
+        runCurrent()
+        svc.closeClient()
+        runCurrent()
+
+        assertTrue(pending.isCompleted)
+        assertEquals(1, session.sent.size, "the frame already sent is not sent again")
         assertFalse(svc.connected.value)
     }
 

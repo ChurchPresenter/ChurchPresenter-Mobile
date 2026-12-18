@@ -111,6 +111,25 @@ private val json = Json {
 }
 
 /** The desktop's name for showing nothing. */
+/** What a failed or dropped connection was, and so how loudly [ServerEventService] reports it. */
+internal enum class ListenFailure {
+    /** The first connect failed for a reason a missing or unreachable desktop does not explain. */
+    UNEXPECTED_FIRST_CONNECT,
+
+    /** The first connect failed the way it does when the desktop is off or out of reach. */
+    EXPECTED_FIRST_CONNECT,
+
+    /** A session that had connected went away. */
+    SESSION_DROPPED,
+}
+
+/** Which [ListenFailure] [e] is, given whether this loop had [everConnected]. */
+internal fun listenFailureOf(e: Exception, everConnected: Boolean): ListenFailure = when {
+    everConnected -> ListenFailure.SESSION_DROPPED
+    e.isExpectedConnectivityError() -> ListenFailure.EXPECTED_FIRST_CONNECT
+    else -> ListenFailure.UNEXPECTED_FIRST_CONNECT
+}
+
 internal const val LIVE_NOTHING = "NONE"
 
 /**
@@ -560,29 +579,31 @@ class ServerEventService(
         }
     }
 
-    /** Logs a dropped or failed connection; only a first connect that fails unexpectedly is reported as an error. */
-    private fun reportListenFailure(e: Exception, everConnected: Boolean, reconnectDelay: Long) {
+    /**
+     * Logs a dropped or failed connection; only a first connect that fails unexpectedly is reported as
+     * an error. `internal`, not private, so a test can run each kind without a socket.
+     */
+    internal fun reportListenFailure(e: Exception, everConnected: Boolean, reconnectDelay: Long) {
         Logger.e(TAG, "listen — connection lost: ${e.message} — retrying in ${reconnectDelay}ms", e)
         val errorMsg = e.message?.take(200) ?: "unknown"
-        if (!everConnected && !e.isExpectedConnectivityError()) {
-            CrashReporting.log(
-                "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
-                    "$errorMsg url=${settings.wsBaseUrl}",
+        val errorType = e::class.simpleName ?: "Exception"
+        when (listenFailureOf(e, everConnected)) {
+            ListenFailure.UNEXPECTED_FIRST_CONNECT -> {
+                CrashReporting.log(
+                    "[$TAG] listen — initial connect FAILED ($errorType): $errorMsg url=${settings.wsBaseUrl}",
+                )
+                CrashReporting.setCustomKey("network_tag", TAG)
+                CrashReporting.setCustomKey("network_operation", "listen/connect")
+                CrashReporting.setCustomKey("network_error_type", errorType)
+                CrashReporting.setCustomKey("network_error_msg", errorMsg)
+                CrashReporting.setCustomKey("ws_server_url", settings.wsBaseUrl)
+                CrashReporting.recordException(e)
+            }
+            ListenFailure.EXPECTED_FIRST_CONNECT -> CrashReporting.log(
+                "[$TAG] listen — initial connect FAILED ($errorType): $errorMsg url=${settings.wsBaseUrl}",
             )
-            CrashReporting.setCustomKey("network_tag", TAG)
-            CrashReporting.setCustomKey("network_operation", "listen/connect")
-            CrashReporting.setCustomKey("network_error_type", e::class.simpleName ?: "Exception")
-            CrashReporting.setCustomKey("network_error_msg", errorMsg)
-            CrashReporting.setCustomKey("ws_server_url", settings.wsBaseUrl)
-            CrashReporting.recordException(e)
-        } else if (!everConnected) {
-            // Expected connectivity failure on first connect — log only.
-            CrashReporting.log(
-                "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
-                    "$errorMsg url=${settings.wsBaseUrl}",
-            )
-        } else {
-            CrashReporting.log("[$TAG] listen — session dropped (${e::class.simpleName}): $errorMsg")
+            ListenFailure.SESSION_DROPPED ->
+                CrashReporting.log("[$TAG] listen — session dropped ($errorType): $errorMsg")
         }
     }
 
