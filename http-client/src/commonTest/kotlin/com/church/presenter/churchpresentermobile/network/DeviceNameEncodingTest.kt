@@ -76,4 +76,14 @@ class DeviceNameEncodingTest {
     private companion object {
         val PRINTABLE_ASCII = 0x20..0x7E
     }
+
+    @Test
+    fun `a percent sign beside a non-ASCII name is escaped too`() {
+        assertEquals("50%25 %D0%96", encodeDeviceName("50% Ж"))
+    }
+
+    @Test
+    fun `a control character is escaped like any other unprintable byte`() {
+        assertEquals("Stage%09left", encodeDeviceName("Stage\tleft"))
+    }
 }
