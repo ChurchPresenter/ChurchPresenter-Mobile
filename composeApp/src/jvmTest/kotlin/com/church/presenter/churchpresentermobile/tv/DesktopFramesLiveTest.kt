@@ -1,8 +1,10 @@
 package com.church.presenter.churchpresentermobile.tv
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.okhttp.OkHttp
@@ -25,6 +27,7 @@ import kotlinx.coroutines.withTimeout
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import javax.imageio.ImageIO
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -44,6 +47,14 @@ import io.ktor.server.websocket.WebSockets as ServerWebSockets
  * a virtual clock. On the JVM because it needs a real bitmap and a server.
  */
 class DesktopFramesLiveTest {
+
+    /**
+     * Compose 1.13 installs its Skia graphics when a window or a Compose test starts; these tests
+     * make pictures with neither, so they install it themselves. Installing it twice is a no-op.
+     */
+    @OptIn(InternalComposeUiApi::class)
+    @BeforeTest
+    fun installComposeGraphics() = registerSkikoComposeImplementation()
 
     private fun liveTest(block: suspend CoroutineScope.() -> Unit) =
         runBlocking { withTimeout(TEST_BUDGET_MS) { block() } }
