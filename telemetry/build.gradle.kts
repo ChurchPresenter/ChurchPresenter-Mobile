@@ -62,3 +62,11 @@ kotlin {
         }
     }
 }
+
+dependencies {
+    constraints {
+        add("androidMainImplementation", libs.guava) {
+            because("Firebase brings an older Guava with GHSA-xxph-c9ww-hj94; 33.7.2 fixes it")
+        }
+    }
+}
