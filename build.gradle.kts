@@ -22,6 +22,16 @@ plugins {
     alias(libs.plugins.detekt) apply false
 }
 
+// AGP's lint tool brings Bouncy Castle 1.80.2 into every module (GHSA-9pwp-9qqc-pr26,
+// GHSA-qp49-qgx5-5m26); the buildscript constraint above holds the plugin classpath.
+subprojects {
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.bouncycastle") useVersion(libs.versions.bouncycastle.get())
+        }
+    }
+}
+
 // What every module used to repeat -- detekt and its plugins, the JaCoCo floor, the test
 // conventions -- lives in build-logic/ as convention plugins (`cp.*`), applied by each module's own
 // `plugins { }` block, as in the desktop app. See AGENT.md.
