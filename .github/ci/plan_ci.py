@@ -31,6 +31,7 @@ MODULES = [
     ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
     ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
+    ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
     # No floor until it is re-synced from the Signage repo (see its build file).
     ("signage-core", "Signage core", 0.1, [":signage-core:test"]),
 ]

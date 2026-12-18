@@ -299,4 +299,12 @@ class RemoteConfigStubTest {
     fun `a key of an empty string still reads back its default`() {
         assertEquals("fallback", RemoteConfig.getString("", "fallback"))
     }
+
+    @Test
+    fun `asked with no default a missing value is empty false or zero`() {
+        // Callers that leave the default out get the type's empty value, never a crash.
+        assertEquals("", RemoteConfig.getString("never_set_string"))
+        assertEquals(false, RemoteConfig.getBoolean("never_set_boolean"))
+        assertEquals(0L, RemoteConfig.getLong("never_set_long"))
+    }
 }
