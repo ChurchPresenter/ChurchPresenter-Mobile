@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -65,16 +66,19 @@ fun Slider(
     onValueChangeFinished: () -> Unit = {},
 ) {
     val colors = boardSliderColors()
+    // Material's state-based Slider: the state follows the caller's value, like its
+    // deprecated value overload did.
+    val state = remember(steps, valueRange) { SliderState(value, steps, valueRange) }
+    state.value = value
     WithRipple(AppTheme.colors.text) {
         Slider(
-            value = value,
+            state = state,
             onValueChange = onValueChange,
             modifier = modifier.fillMaxWidth().height(MobileSliderDefaults.TouchHeight),
             enabled = enabled,
             onValueChangeFinished = onValueChangeFinished,
             colors = colors,
             interactionSource = interactionSource,
-            steps = steps,
             thumb = { SliderThumb(value, interactionSource, enabled, valueLabel) },
             track = { state ->
                 SliderDefaults.Track(
@@ -88,7 +92,6 @@ fun Slider(
                     trackInsideCornerSize = MobileSliderDefaults.Track / 2,
                 )
             },
-            valueRange = valueRange,
         )
     }
 }

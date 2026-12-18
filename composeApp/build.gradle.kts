@@ -324,12 +324,15 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 // below itself. 85 is the ceiling on the FLOOR, not on the ambition — coverage
 // above it is welcome, it simply does not ratchet the gate any higher.
 //
-// Measured when set (2026-09-07): instruction 90.4, branch 80.0, line 93.1,
-// complexity 78.2, method 85.2, class 91.5.
+// Measured when set (2026-12-18): instruction 90.2, branch 78.8, line 92.8,
+// complexity 76.8, method 86.3, class 92.2.
+// Re-based with the owner's OK for Compose 1.13 / Kotlin 2.4 (#140): its compiler emits
+// about twice the skip-recomposition branches in the same composables, so the same suite
+// measured branch 82.3 -> 78.8 and complexity 79.7 -> 76.8 with no source change.
 // Merged over cp.coverage-floors' 85% default: only the counters still below it are named.
 extra["coverageFloors"] = mapOf(
-    "BRANCH" to "0.80",
-    "COMPLEXITY" to "0.79",
+    "BRANCH" to "0.78",
+    "COMPLEXITY" to "0.76",
 )
 
 // Prints the headline numbers and a clickable file:// link so the report doesn't have to be hunted
@@ -975,6 +978,7 @@ fun signingProp(key: String, gradleKey: String = "android.signing.$key"): String
 android {
     namespace = "com.church.presenter.churchpresentermobile"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "com.church.presenter.churchpresentermobile"

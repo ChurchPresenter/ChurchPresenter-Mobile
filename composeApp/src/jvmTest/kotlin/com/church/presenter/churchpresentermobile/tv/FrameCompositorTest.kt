@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.tv
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -14,6 +17,14 @@ import kotlin.test.assertSame
  * runtime does not have.
  */
 class FrameCompositorTest {
+
+    /**
+     * Compose 1.13 installs its Skia graphics when a window or a Compose test starts; these tests
+     * make pictures with neither, so they install it themselves. Installing it twice is a no-op.
+     */
+    @OptIn(InternalComposeUiApi::class)
+    @BeforeTest
+    fun installComposeGraphics() = registerSkikoComposeImplementation()
 
     private val painted = mutableListOf<FrameHeader>()
     private var created = 0
