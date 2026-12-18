@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.bibleimport
 
 /** A document this reader could not make sense of: unterminated markup, a stray `<`, and so on. */
-internal class XmlFormatException(message: String) : IllegalArgumentException(message)
+class XmlFormatException(message: String) : IllegalArgumentException(message)
 
 /** What [XmlPullReader.next] just read. */
 internal enum class XmlEvent { START, END, TEXT, EOF }

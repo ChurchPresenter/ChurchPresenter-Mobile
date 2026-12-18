@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.bibleimport
 
 /** The file is XML, but none of the three Bible dialects — or not XML at all. */
-internal class NotABibleException(message: String) : IllegalArgumentException(message)
+class NotABibleException(message: String) : IllegalArgumentException(message)
 
 /**
  * What the caller knows about a file before reading it, which wins over what the file says.
@@ -14,7 +14,7 @@ internal class NotABibleException(message: String) : IllegalArgumentException(me
  *   Russian while sitting in the archive's Ukrainian folder.
  * @param bookNames USFX book code to name, from the `BookNames.xml` eBible ships alongside.
  */
-internal data class ImportHints(
+data class ImportHints(
     val language: String? = null,
     val name: String = "",
     val rights: String = "",
@@ -30,7 +30,7 @@ internal data class ImportHints(
  * The phone's port of the desktop's `XmlToSpbConverter.parse` / `UsfxToSpbConverter.parse`: the
  * same rules for book names, languages and verse patches, over [XmlPullReader] instead of a DOM.
  */
-internal object BibleXmlReader {
+object BibleXmlReader {
 
     /** Progress is reported in about a hundred steps, however large the file. */
     internal const val PROGRESS_STEP = 0.01f

@@ -848,6 +848,8 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
+            // Reading and writing Bible files (see bible-formats/AGENT.md).
+            implementation(project(":bible-formats"))
             // The shared components, restyled Material3 (see composables/AGENT.md).
             implementation(project(":composables"))
             // The app's plain data (see core-models/AGENT.md).

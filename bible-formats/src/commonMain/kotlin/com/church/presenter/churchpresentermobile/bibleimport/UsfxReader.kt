@@ -14,7 +14,7 @@ import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlReader.tex
  * the earliest manuscripts publish the disputed verses (Matthew 17:21, Acts 8:37…) as a marker
  * whose text is a footnote, and writing those out would put blank slides on the screen.
  */
-internal object UsfxReader {
+object UsfxReader {
 
     /** USFM book codes for the 66-book canon, in order. */
     private val BOOK_NUMBERS: Map<String, Int> = listOf(
@@ -44,7 +44,7 @@ internal object UsfxReader {
     /** eBible's ISO 639-3 codes are lowercase; the app keys everything on uppercase. */
     private const val LANGUAGE_CODE_ELEMENT = "languageCode"
 
-    fun read(reader: XmlPullReader, hints: ImportHints, progress: ProgressReporter): SourceBible {
+    internal fun read(reader: XmlPullReader, hints: ImportHints, progress: ProgressReporter): SourceBible {
         val collector = Collector(hints.bookNames, hints.language?.trim()?.uppercase()?.ifBlank { null })
         while (true) {
             val event = reader.next()

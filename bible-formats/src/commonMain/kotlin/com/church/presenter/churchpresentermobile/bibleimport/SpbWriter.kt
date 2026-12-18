@@ -18,7 +18,7 @@ package com.church.presenter.churchpresentermobile.bibleimport
  * Psalter it is written in Hebrew numbering, and a psalm whose first verse is nothing but its title
  * codes that title as verse 0 — so the verses under it line up with a Hebrew-numbered translation.
  */
-internal object SpbWriter {
+object SpbWriter {
 
     /** Longer than this and a psalm's first verse is content, whatever it opens with. */
     private const val MAX_SUPERSCRIPTION_LENGTH = 200

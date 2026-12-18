@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.bibleimport
 import com.church.presenter.churchpresentermobile.library.StoredZip
 
 /** One file inside a zip, located by its central-directory record but not yet extracted. */
-internal class ZipEntry internal constructor(
+class ZipEntry internal constructor(
     val name: String,
     val compressedSize: Int,
     val size: Int,
@@ -23,7 +23,7 @@ internal class ZipEntry internal constructor(
  * the archive, so a hostile entry name ("../../x") has nowhere to go. The limits below are the
  * desktop's: 64 entries and 256 MB extracted, which no Bible comes near and a zip bomb does.
  */
-internal class ZipReader(private val bytes: ByteArray) {
+class ZipReader(private val bytes: ByteArray) {
 
     val entries: List<ZipEntry> = readCentralDirectory()
 

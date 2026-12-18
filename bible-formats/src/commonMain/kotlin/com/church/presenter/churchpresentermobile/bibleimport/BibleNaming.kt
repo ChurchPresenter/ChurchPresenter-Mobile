@@ -7,7 +7,7 @@ package com.church.presenter.churchpresentermobile.bibleimport
  * same file name it would on the desktop — which is what lets "Installed" be decided by name, and
  * what a translation shared between the two will one day be matched on.
  */
-internal object BibleNaming {
+object BibleNaming {
 
     /** Used when a module carries no usable language code. */
     const val UNKNOWN_LANGUAGE = "UND"

@@ -24,6 +24,7 @@ import sys
 
 # (directory, JUnit check name, CI minutes of its suite, tasks)
 MODULES = [
+    ("bible-formats", "Bible formats", 0.5, [":bible-formats:jacocoTestCoverageVerification"]),
     ("composables", "Composables", 1.0, [":composables:jacocoTestCoverageVerification"]),
     ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
