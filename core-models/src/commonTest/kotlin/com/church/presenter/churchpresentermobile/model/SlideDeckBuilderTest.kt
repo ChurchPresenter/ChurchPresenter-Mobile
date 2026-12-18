@@ -775,4 +775,119 @@ class SlideDeckBuilderTest {
         assertEquals(listed.size, deck.slides.size)
         assertEquals(listed.map { Chords.stripChords(it.displayText).trim() }, deck.slides.map { it.body })
     }
+
+    // ── Credits and chords ───────────────────────────────────────────────
+
+    @Test
+    fun `a song with chords projects clean words and keeps the chart alongside`() {
+        val detail = SongDetail(verses = listOf(SongVerse(number = 1, text = "[G]Amazing [C]grace")))
+
+        val slide = SlideDeckBuilder.fromSong(amazingGrace, detail).slides.single()
+
+        assertFalse(slide.body.contains("[G]"))
+        assertTrue(slide.body.contains("Amazing"))
+        assertEquals("[G]Amazing [C]grace", slide.chordBody)
+    }
+
+    @Test
+    fun `a library song is credited by its own id and the catalogue's author when the detail has none`() {
+        val song = amazingGrace.copy(localId = "uuid-42", author = "John Newton")
+        val detail = SongDetail(verses = listOf(SongVerse(number = 1, text = "Amazing grace")))
+
+        val credit = SlideDeckBuilder.fromSong(song, detail).slides.single().songCredit
+
+        assertEquals("uuid-42", credit?.id)
+        assertEquals("John Newton", credit?.author)
+        assertEquals("Hymns", credit?.songbook)
+        assertEquals("42", credit?.number)
+    }
+
+    @Test
+    fun `a desktop song with no author anywhere is credited with a blank author`() {
+        val detail = SongDetail(verses = listOf(SongVerse(number = 1, text = "Amazing grace")))
+
+        val credit = SlideDeckBuilder.fromSong(amazingGrace, detail).slides.single().songCredit
+
+        assertEquals("", credit?.id)
+        assertEquals("", credit?.author)
+    }
+
+    @Test
+    fun `a blank copyright puts no footer on a local song`() {
+        val song = localSong(listOf(LocalSongSection(SectionType.VERSE, "Amazing grace"))).copy(copyright = "  ")
+
+        assertNull(SlideDeckBuilder.fromLocalSong(song).slides.single().footer)
+    }
+
+    // ── Links, videos, photos, canvas ────────────────────────────────────
+
+    @Test
+    fun `a web page the operator named keeps its name`() {
+        assertEquals("Giving", SlideDeckBuilder.fromWebPage("https://example.org/give", title = "Giving").title)
+    }
+
+    @Test
+    fun `a video link plays on the output and is named by its address when untitled`() {
+        val deck = SlideDeckBuilder.fromVideo("  https://example.org/clip.mp4 ")
+        val slide = deck.slides.single()
+
+        assertEquals(SlideKind.VIDEO, deck.kind)
+        assertEquals("https://example.org/clip.mp4", deck.title)
+        assertEquals("https://example.org/clip.mp4", slide.mediaUrl)
+        assertEquals(1, slide.total)
+        assertEquals("Welcome", SlideDeckBuilder.fromVideo("https://example.org/clip.mp4", "Welcome").title)
+    }
+
+    @Test
+    fun `a video link that cannot be projected makes no slide`() {
+        val deck = SlideDeckBuilder.fromVideo("javascript:alert(1)", title = "Bad")
+
+        assertTrue(deck.slides.isEmpty())
+        assertEquals("Bad", deck.title)
+    }
+
+    @Test
+    fun `a video on this device plays from its own file and is named by its id`() {
+        val deck = SlideDeckBuilder.fromLocalVideo("file:///data/videos/v1.mp4", title = "Welcome", sourceId = "v1")
+        val slide = deck.slides.single()
+
+        assertEquals("Welcome", deck.title)
+        assertEquals(SlideKind.VIDEO, slide.kind)
+        assertEquals("file:///data/videos/v1.mp4", slide.mediaUrl)
+        assertEquals("v1", slide.sourceId)
+        assertEquals(1, SlideDeckBuilder.fromLocalVideo("http://127.0.0.1:8080/v/v1", "W", "v1").slides.size)
+    }
+
+    @Test
+    fun `a device video address with no scheme or a foreign one makes no slide`() {
+        assertTrue(SlideDeckBuilder.fromLocalVideo("/data/videos/v1.mp4", "Welcome", "v1").slides.isEmpty())
+        assertTrue(SlideDeckBuilder.fromLocalVideo("content://media/1", "Welcome", "v1").slides.isEmpty())
+        assertEquals("Welcome", SlideDeckBuilder.fromLocalVideo("content://media/1", "Welcome", "v1").title)
+    }
+
+    @Test
+    fun `a photo with no address is dropped and the rest are counted without it`() {
+        val deck = SlideDeckBuilder.fromPhotos(listOf("http://phone/photo/a", " ", "http://phone/photo/b"), "Easter")
+
+        assertEquals("Easter", deck.title)
+        assertEquals(listOf("http://phone/photo/a", "http://phone/photo/b"), deck.slides.map { it.backdropUrl })
+        assertEquals(listOf(2, 2), deck.slides.map { it.total })
+    }
+
+    @Test
+    fun `a canvas page is one picture framed by its paper`() {
+        val deck = SlideDeckBuilder.fromCanvas("http://phone/canvas/1.png", paper = "#FAF7F0")
+        val slide = deck.slides.single()
+
+        assertEquals(SlideKind.CANVAS, deck.kind)
+        assertEquals("", deck.title)
+        assertEquals("http://phone/canvas/1.png", slide.mediaUrl)
+        assertEquals("#FAF7F0", slide.paper)
+        assertEquals("Sketch", SlideDeckBuilder.fromCanvas("u", "#000000", title = "Sketch").title)
+    }
+
+    @Test
+    fun `an untitled list of announcements has no deck title`() {
+        assertEquals("", SlideDeckBuilder.fromAnnouncements(listOf("Welcome")).title)
+    }
 }

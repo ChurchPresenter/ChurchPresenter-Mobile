@@ -55,4 +55,17 @@ class SectionSplitTest {
     fun aLimitThatIsNotPositiveIsRefused() {
         assertFailsWith<IllegalArgumentException> { splitToFit("abc", limit = 0) }
     }
+
+    @Test
+    fun byDefaultEveryPieceIsShortEnoughToSave() {
+        val stanza = "Amazing grace how sweet the sound\n".repeat(40)
+        val text = List(4) { stanza }.joinToString("\n")
+
+        val pieces = splitToFit(text)
+
+        assertTrue(text.length > LibraryValidation.MAX_SECTION_CHARS)
+        assertTrue(pieces.size > 1)
+        assertTrue(pieces.all { it.length <= LibraryValidation.MAX_SECTION_CHARS })
+        assertEquals(listOf("short"), splitToFit("short"))
+    }
 }

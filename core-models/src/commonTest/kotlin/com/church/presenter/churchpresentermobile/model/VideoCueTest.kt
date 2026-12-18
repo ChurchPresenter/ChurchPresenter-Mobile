@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.model
 
+import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -67,5 +68,34 @@ class VideoCueTest {
         assertTrue(ended.endedToBlack)
         assertFalse(ended.copy(endAction = VideoEndAction.HOLD).endedToBlack)
         assertEquals(0f, ended.copy(muted = true).effectiveVolume)
+    }
+
+    @Test
+    fun `a looping clip of unknown length measures the plain gap`() {
+        // With no duration there is no seam to measure round, so a wide gap is a wide gap.
+        val loop = VideoCue(playing = true, endAction = VideoEndAction.LOOP, durationMs = 0L)
+
+        assertTrue(shouldSeek(currentMs = 0L, targetMs = 29_900L, cue = loop))
+        assertFalse(shouldSeek(currentMs = 0L, targetMs = 400L, cue = loop))
+    }
+
+    @Test
+    fun `a cue carried in a slide keeps its sequence, volume and mute`() {
+        val cue = Json.decodeFromString<VideoCue>(
+            """{"playing":true,"positionMs":1000,"durationMs":60000,"seq":7,"endAction":"LOOP","volume":0.4,"muted":true}""",
+        )
+
+        assertEquals(7L, cue.seq)
+        assertEquals(VideoEndAction.LOOP, cue.endAction)
+        assertEquals(0.4f, cue.volume)
+        assertTrue(cue.muted)
+        assertEquals(0f, cue.effectiveVolume)
+        assertEquals(0.4f, cue.copy(muted = false).effectiveVolume)
+    }
+
+    @Test
+    fun `a volume out of range is clamped for the player`() {
+        assertEquals(1f, VideoCue(volume = 1.7f).effectiveVolume)
+        assertEquals(0f, VideoCue(volume = -0.2f).effectiveVolume)
     }
 }

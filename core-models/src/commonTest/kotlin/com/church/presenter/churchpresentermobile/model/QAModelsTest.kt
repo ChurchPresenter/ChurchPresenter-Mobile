@@ -1,7 +1,10 @@
 package com.church.presenter.churchpresentermobile.model
 
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 
 /** Tests [QuestionDto.toQuestion], especially the status enum fallback. */
 class QAModelsTest {
@@ -40,5 +43,32 @@ class QAModelsTest {
         assertEquals(QuestionStatus.PENDING, dto("something-else").toQuestion().status)
         assertEquals(QuestionStatus.PENDING, dto("approved").toQuestion().status) // valueOf is case-sensitive
         assertEquals(QuestionStatus.PENDING, dto("").toQuestion().status)
+    }
+
+    @Test
+    fun aQuestionWithOnlyItsRequiredFieldsIsPendingAnonymousAndUnvoted() {
+        val q = Question(id = "q2", text = "When is lunch?", timestamp = 5L)
+
+        assertEquals(QuestionStatus.PENDING, q.status)
+        assertEquals("", q.submitterName)
+        assertEquals(0, q.upvotes)
+        assertEquals(0, q.downvotes)
+        assertEquals(q, QuestionDto(id = "q2", text = "When is lunch?", timestamp = 5L, status = "PENDING").toQuestion())
+    }
+
+    @Test
+    fun aSessionStatusBuiltFromTheFlagAloneMatchesWhatTheDesktopsSilenceMeans() {
+        val status = QAStatusResponse(sessionActive = true)
+
+        assertEquals(30, status.cooldownSeconds)
+        assertFalse(status.votingEnabled)
+        assertEquals(status, Json.decodeFromString<QAStatusResponse>("""{"sessionActive":true}"""))
+    }
+
+    @Test
+    fun anAnonymousQuestionSendsNoName() {
+        // Defaults are not encoded, so the desktop sees no name rather than an empty one.
+        assertEquals("""{"text":"Why?"}""", Json.encodeToString(QATextRequest("Why?")))
+        assertEquals("", Json.decodeFromString<QATextRequest>("""{"text":"Why?"}""").name)
     }
 }

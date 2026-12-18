@@ -4,6 +4,7 @@ import com.church.presenter.churchpresentermobile.model.CanvasLogicFixtures.imag
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** What each placing tool puts on the page, built from its options. */
@@ -160,5 +161,88 @@ class CanvasPlacingTest {
         assertEquals(90f, adjusted(picture, ImageAdjust.ROTATE).angle)
         assertEquals(0f, (1..4).fold(picture) { p, _ -> adjusted(p, ImageAdjust.ROTATE) }.angle)
         assertTrue(adjusted(picture, ImageAdjust.REMOVE_BACKGROUND).cutOut)
+    }
+
+    @Test
+    fun `the remaining fills pick their outline family too`() {
+        assertEquals(CanvasInk.PURPLE, outlineFor(ShapeFill.VIOLET))
+        assertEquals(CanvasInk.ORANGE, outlineFor(ShapeFill.ORANGE))
+        assertEquals(CanvasInk.PINK, outlineFor(ShapeFill.ROSE))
+        assertEquals(CanvasInk.GRAY, outlineFor(ShapeFill.GRAY))
+        assertEquals(CanvasInk.CONTRAST, outlineFor(ShapeFill.BLACK))
+    }
+
+    @Test
+    fun `a fitted wide picture fills the frame's width and keeps its shape`() {
+        val (width, height) = pictureSize(StoredPicture("p", 1200, 400), ImagePlacement.FIT)
+        assertEquals(300f, width, TOLERANCE)
+        assertEquals(100f, height, TOLERANCE)
+    }
+
+    @Test
+    fun `a fitted tall picture fills the frame's height and keeps its shape`() {
+        val (width, height) = pictureSize(StoredPicture("p", 400, 800), ImagePlacement.FIT)
+        assertEquals(105f, width, TOLERANCE)
+        assertEquals(210f, height, TOLERANCE)
+    }
+
+    @Test
+    fun `a filled picture is placed larger than a fitted one, in the same shape`() {
+        val picture = StoredPicture("p", 1600, 900)
+        val (fitW, fitH) = pictureSize(picture, ImagePlacement.FIT)
+        val (fillW, fillH) = pictureSize(picture, ImagePlacement.FILL)
+        assertTrue(fillW > fitW && fillH > fitH)
+        assertEquals(1600f / 900f, fillW / fillH, TOLERANCE)
+        assertTrue(fillW <= 420f && fillH <= 295f, "inside the Fill frame: $fillW x $fillH")
+    }
+
+    @Test
+    fun `a small original picture is placed pixel for pixel`() {
+        assertEquals(320f to 200f, pictureSize(StoredPicture("p", 320, 200), ImagePlacement.ORIGINAL))
+    }
+
+    @Test
+    fun `a large original picture shrinks until its longest edge fits the page`() {
+        val (width, height) = pictureSize(StoredPicture("p", 1280, 3200), ImagePlacement.ORIGINAL)
+        assertEquals(256f, width, TOLERANCE)
+        assertEquals(640f, height, TOLERANCE)
+    }
+
+    @Test
+    fun `a picture that reports no size is still placed at a finite size`() {
+        ImagePlacement.entries.forEach { placement ->
+            val (width, height) = pictureSize(StoredPicture("p", 0, -5), placement)
+            assertTrue(width.isFinite() && width > 0f, "$placement width $width")
+            assertTrue(height.isFinite() && height > 0f, "$placement height $height")
+        }
+    }
+
+    @Test
+    fun `a stored picture is placed at its own shape, centred, showing its key`() {
+        val picture = StoredPicture(key = "photo-7", width = 1200, height = 400)
+        val image = imageElement("i", CanvasPoint(500f, 500f), ImageSource.CAMERA, ImageOptions(), picture)
+        assertEquals("photo-7", image.photo)
+        assertEquals(300f, image.width, TOLERANCE)
+        assertEquals(100f, image.height, TOLERANCE)
+        assertEquals(350f, image.x, TOLERANCE)
+        assertEquals(450f, image.y, TOLERANCE)
+    }
+
+    @Test
+    fun `a placeholder picture has no photo`() {
+        assertNull(imageElement("i", CanvasPoint(0f, 0f), ImageSource.FILES, ImageOptions()).photo)
+    }
+
+    @Test
+    fun `cropping a tall picture trims top and bottom`() {
+        val cropped = adjusted(image("i", x = 0f, y = 0f, width = 100f, height = 300f), ImageAdjust.CROP)
+        assertEquals(100f, cropped.width)
+        assertEquals(100f, cropped.height)
+        assertEquals(0f, cropped.x)
+        assertEquals(100f, cropped.y)
+    }
+
+    private companion object {
+        const val TOLERANCE = 0.001f
     }
 }

@@ -2,6 +2,8 @@ package com.church.presenter.churchpresentermobile.model
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertSame
 
 /**
@@ -71,5 +73,73 @@ class PlannedServiceTest {
     @Test
     fun sectionHeadingsAreNotCountedAsItems() {
         assertEquals(3, service.itemCount)
+    }
+
+    // ── Adding and editing a row ─────────────────────────────────────────
+
+    @Test
+    fun `a row with no timing of its own is cued by hand`() {
+        assertEquals(RowTiming.DEFAULT, service.timingFor("a"))
+        assertEquals(RowTiming(repeats = 2), service.timingFor("b"))
+    }
+
+    @Test
+    fun `a row with no planned length has none`() {
+        assertEquals(240, service.plannedSecondsFor("a"))
+        assertNull(service.plannedSecondsFor("s"))
+    }
+
+    @Test
+    fun `a new row goes at the end by default`() {
+        val added = service.withRow(PlanRow.Ministry("m", "Prayer"), seconds = 60, rowTiming = RowTiming.DEFAULT)
+
+        assertEquals(listOf("s", "a", "b", "c", "m"), added.ids())
+        assertEquals(60, added.plannedSecondsFor("m"))
+        assertFalse("m" in added.timing)
+    }
+
+    @Test
+    fun `a new row goes where it is asked to`() {
+        val added = service.withRow(
+            PlanRow.Bible("p", "Psalm 100"),
+            seconds = null,
+            rowTiming = RowTiming.DEFAULT,
+            at = 1,
+        )
+
+        assertEquals(listOf("s", "p", "a", "b", "c"), added.ids())
+        assertNull(added.plannedSecondsFor("p"))
+    }
+
+    @Test
+    fun `a position outside the list is clamped to its ends`() {
+        val row = PlanRow.Ministry("m", "Prayer")
+
+        assertEquals("m", service.withRow(row, null, RowTiming.DEFAULT, at = -5).rows.first().id)
+        assertEquals("m", service.withRow(row, null, RowTiming.DEFAULT, at = 99).rows.last().id)
+    }
+
+    @Test
+    fun `saving a known row replaces it in place and keeps its position`() {
+        val edited = service.withRow(
+            PlanRow.Song("a", "Opening (key of G)"),
+            seconds = 200,
+            rowTiming = RowTiming(followsPrevious = true),
+            at = 0,
+        )
+
+        assertEquals(listOf("s", "a", "b", "c"), edited.ids())
+        assertEquals("Opening (key of G)", edited.rows[1].title)
+        assertEquals(200, edited.plannedSecondsFor("a"))
+        assertEquals(RowTiming(followsPrevious = true), edited.timingFor("a"))
+    }
+
+    @Test
+    fun `clearing a rows length and timing drops them from the maps`() {
+        val cleared = service.withRow(PlanRow.Song("b", "Second"), seconds = null, rowTiming = RowTiming.DEFAULT)
+
+        assertEquals(mapOf("a" to 240), cleared.plannedSeconds)
+        assertEquals(emptyMap(), cleared.timing)
+        assertEquals(RowTiming.DEFAULT, cleared.timingFor("b"))
     }
 }

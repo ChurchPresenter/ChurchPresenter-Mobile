@@ -56,4 +56,48 @@ class VerseSplitTest {
         assertEquals(2, deck.slideOfVerse(10))
         assertNull(deck.slideOfVerse(11))
     }
+
+    private val esther = SlideDeckBuilder.fromBibleChapter(
+        BibleBook(name = "Esther"),
+        8,
+        listOf(
+            BibleVerse(verse = 9, text = "word ".repeat(30) + "end; " + "more ".repeat(30)),
+            BibleVerse(verse = 10, text = "x"),
+        ),
+    )
+
+    @Test
+    fun theSecondHalfOfALongVerseIsTheSlideAfterItsFirst() {
+        assertEquals(0, esther.slideOfVerse(9, part = 0))
+        assertEquals(1, esther.slideOfVerse(9, part = 1))
+    }
+
+    @Test
+    fun aHalfTheVerseDoesNotHaveFallsBackToItsFirstSlide() {
+        // Verse 10 is one slide; its "second half" would be past the end of the deck.
+        assertEquals(2, esther.slideOfVerse(10, part = 1))
+        // Verse 9's third part would land on verse 10.
+        assertEquals(0, esther.slideOfVerse(9, part = 2))
+        assertNull(esther.slideOfVerse(11, part = 0))
+    }
+
+    @Test
+    fun eachSlideKnowsWhichHalfOfItsVerseItIs() {
+        assertEquals(listOf(0, 1, 0), esther.slides.indices.map { esther.verseHalfAt(it) })
+        assertNull(esther.verseHalfAt(3))
+        assertNull(esther.verseHalfAt(-1))
+    }
+
+    @Test
+    fun aDeckThatIsNotScriptureHoldsNoVerses() {
+        val notices = SlideDeckBuilder.fromAnnouncements(listOf("Welcome", "Lunch after"))
+
+        assertNull(notices.slideOfVerse(1))
+        assertNull(notices.verseHalfAt(0))
+    }
+
+    @Test
+    fun aTinyLimitStillCutsAfterPunctuationNotBeforeTheFirstCharacter() {
+        assertEquals(listOf("a.", "b"), splitVerse("a.b", limit = 1))
+    }
 }

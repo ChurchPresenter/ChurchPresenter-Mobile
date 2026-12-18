@@ -146,4 +146,38 @@ class LibraryModelsTest {
         assertEquals(entry, json.decodeFromString<LocalSetlistEntry>(json.encodeToString(entry)))
         assertEquals("John:3:16-18", entry.reference)
     }
+
+    @Test
+    fun `a stored library reads back each item's fields`() {
+        val stored = """
+            {"version":1,
+             "songs":[{"id":"s1","number":"42a","title":"Amazing Grace","origin":"DESKTOP","updatedAt":7}],
+             "announcements":[{"id":"a1","title":"Welcome","body":"Coffee after","origin":"LOCAL_OVERRIDE","updatedAt":8}],
+             "setlists":[{"id":"set1","name":"Sunday","updatedAt":9,
+                          "entries":[{"type":"SONG","reference":"s1","title":"Amazing Grace"}]}]}
+        """.trimIndent()
+
+        val library = json.decodeFromString<LibraryData>(stored)
+        val song = library.songs.single()
+        val notice = library.announcements.single()
+        val set = library.setlists.single()
+
+        assertEquals("42a", song.number)
+        assertEquals("Amazing Grace", song.title)
+        assertEquals(ContentOrigin.DESKTOP, song.origin)
+        assertEquals("Welcome", notice.title)
+        assertEquals(ContentOrigin.LOCAL_OVERRIDE, notice.origin)
+        assertEquals(8L, notice.updatedAt)
+        assertEquals("set1", set.id)
+        assertEquals(9L, set.updatedAt)
+        assertEquals("Amazing Grace", set.entries.single().title)
+        assertEquals(3, library.itemCount)
+    }
+
+    @Test
+    fun `a setlist entry stored without a title has a blank one`() {
+        val entry = json.decodeFromString<LocalSetlistEntry>("""{"type":"BIBLE","reference":"John:3:16"}""")
+
+        assertEquals("", entry.title)
+    }
 }

@@ -262,4 +262,81 @@ class SlideTest {
 
         assertEquals(SlideTransition.FADE, old.transition)
     }
+
+    @Test
+    fun `each kind of slide asks its own reference switch`() {
+        val noSongHeading = SlideTheme(showSongReference = false)
+        val noBibleHeading = SlideTheme(showBibleReference = false)
+        val noOtherHeading = SlideTheme(showOtherReference = false)
+
+        assertFalse(Slide(kind = SlideKind.SONG, theme = noSongHeading).showsReference())
+        assertTrue(Slide(kind = SlideKind.BIBLE, theme = noSongHeading).showsReference())
+        assertFalse(Slide(kind = SlideKind.BIBLE, theme = noBibleHeading).showsReference())
+        assertTrue(Slide(kind = SlideKind.SONG, theme = noBibleHeading).showsReference())
+        assertFalse(Slide(kind = SlideKind.ANNOUNCEMENT, theme = noOtherHeading).showsReference())
+        assertFalse(Slide(kind = SlideKind.IMAGE, theme = noOtherHeading).showsReference())
+        assertTrue(Slide(kind = SlideKind.SONG, theme = noOtherHeading).showsReference())
+    }
+
+    @Test
+    fun `a theme sent with every setting reads each one back`() {
+        val body = """
+            {"brandLine":"Grace Church","showClock":false,"showSongReference":false,"showBibleReference":true,
+             "showOtherReference":false,"showChords":true,"textAlign":"LEFT","verticalAlign":"BOTTOM",
+             "margin":"THICK","cameraSongs":false,"cameraBible":false,"cameraLowerThird":false}
+        """.trimIndent()
+
+        val theme = json.decodeFromString<SlideTheme>(body)
+
+        assertEquals("Grace Church", theme.brandLine)
+        assertFalse(theme.showClock)
+        assertFalse(theme.showSongReference)
+        assertTrue(theme.showBibleReference)
+        assertFalse(theme.showOtherReference)
+        assertTrue(theme.showChords)
+        assertEquals(SlideTextAlign.LEFT, theme.textAlign)
+        assertEquals(SlideVerticalAlign.BOTTOM, theme.verticalAlign)
+        assertEquals(SlideMargin.THICK, theme.margin)
+        assertFalse(theme.cameraSongs)
+        assertFalse(theme.cameraBible)
+        assertFalse(theme.cameraLowerThird)
+    }
+
+    @Test
+    fun `a theme from before these settings shows every heading, the clock and no chords`() {
+        val theme = json.decodeFromString<SlideTheme>("{}")
+
+        assertNull(theme.brandLine)
+        assertTrue(theme.showClock)
+        assertFalse(theme.showChords)
+        assertEquals(SlideTextAlign.CENTER, theme.textAlign)
+        assertEquals(SlideVerticalAlign.TOP, theme.verticalAlign)
+        assertEquals(SlideMargin.MEDIUM, theme.margin)
+        assertTrue(theme.cameraSongs && theme.cameraBible && theme.cameraLowerThird)
+    }
+
+    @Test
+    fun `margins grow from thin to thick and medium is what every output used before`() {
+        assertEquals(0.08f, SlideMargin.MEDIUM.horizontal)
+        assertEquals(0.06f, SlideMargin.MEDIUM.vertical)
+        val order = listOf(SlideMargin.THIN, SlideMargin.MEDIUM, SlideMargin.THICK)
+        assertTrue(order.zipWithNext().all { (a, b) -> a.horizontal < b.horizontal && a.vertical < b.vertical })
+    }
+
+    @Test
+    fun `a slide carries its chord chart, canvas paper and video cue across the wire`() {
+        val slide = Slide(
+            kind = SlideKind.VIDEO,
+            chordBody = "[G]Amazing grace",
+            paper = "#FAF7F0",
+            video = VideoCue(playing = true, positionMs = 2_000L, seq = 3L),
+        )
+
+        val read = json.decodeFromString<Slide>(json.encodeToString(slide))
+
+        assertEquals("[G]Amazing grace", read.chordBody)
+        assertEquals("#FAF7F0", read.paper)
+        assertEquals(3L, read.video?.seq)
+        assertEquals(2_000L, read.video?.positionMs)
+    }
 }

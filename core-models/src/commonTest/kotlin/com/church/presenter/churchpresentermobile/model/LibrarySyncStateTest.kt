@@ -113,4 +113,30 @@ class LibrarySyncStateTest {
         // Cancelling keeps whatever had already been written.
         assertEquals(80, SyncOutcome.Cancelled(80).songCount)
     }
+
+    @Test
+    fun `a stored state keeps when it last synced`() {
+        val state = Json.decodeFromString<LibrarySyncState>("""{"lastSyncEpochMs":1700000000000}""")
+
+        assertEquals(1_700_000_000_000L, state.lastSyncEpochMs)
+    }
+
+    @Test
+    fun `progress names how far it has got and what it is copying`() {
+        val progress = SyncProgress(done = 3, total = 12, currentTitle = "Amazing Grace", isRunning = true)
+
+        assertEquals(3, progress.done)
+        assertEquals(12, progress.total)
+        assertEquals("Amazing Grace", progress.currentTitle)
+        assertEquals(0.25f, progress.fraction)
+    }
+
+    @Test
+    fun `a finished sync reports what it copied, missed and left alone`() {
+        val success = SyncOutcome.Success(songCount = 240, failedCount = 2, keptLocal = 5)
+
+        assertEquals(240, success.songCount)
+        assertEquals(2, success.failedCount)
+        assertEquals(5, success.keptLocal)
+    }
 }

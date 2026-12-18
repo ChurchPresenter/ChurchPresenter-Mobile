@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.model
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -100,5 +101,44 @@ class PlayLogTest {
 
         assertEquals("X", log.songs.single().credit.title)
         assertEquals(5L, log.songs.single().at)
+    }
+
+    @Test
+    fun `a log with only verses in it is not empty`() {
+        val log = PlayLog(verses = listOf(VersePlay(ReportFixtures.john316, at = 9L)))
+
+        assertFalse(log.isEmpty)
+        assertEquals(9L, log.earliest)
+    }
+
+    @Test
+    fun `a play recorded with no details is undated and credits nothing`() {
+        assertEquals(0L, SongPlay().at)
+        assertEquals(SongCredit(), SongPlay().credit)
+        assertEquals(0L, VersePlay().at)
+        assertEquals(VerseCredit(), VersePlay().credit)
+    }
+
+    @Test
+    fun `a stored log keeps every field the report prints`() {
+        val text = """
+            {"version":1,
+             "songs":[{"credit":{"id":"s1","number":"42","title":"Amazing Grace","author":"John Newton",
+                                 "songbook":"Hymns","ccliNumber":"22025"},"at":5}],
+             "verses":[{"credit":{"bibleName":"KJV","bookName":"John","chapter":3,"verse":16},"at":6}]}
+        """.trimIndent()
+
+        val log = json.decodeFromString(PlayLog.serializer(), text)
+        val song = log.songs.single().credit
+        val verse = log.verses.single().credit
+
+        assertEquals(PLAY_LOG_SCHEMA_VERSION, log.version)
+        assertEquals("42", song.number)
+        assertEquals("Amazing Grace", song.title)
+        assertEquals("John Newton", song.author)
+        assertEquals("Hymns", song.songbook)
+        assertEquals("22025", song.ccliNumber)
+        assertEquals(3, verse.chapter)
+        assertEquals("John 3:16", verse.reference)
     }
 }

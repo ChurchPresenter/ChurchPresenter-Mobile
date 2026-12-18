@@ -104,4 +104,49 @@ class BibleLibraryTest {
 
         assertEquals(books, bible("kjv").copy(books = books).books)
     }
+
+    private fun withBooks(vararg ids: Int) = bible("kjv").copy(books = ids.map { InstalledBibleBook(it, "Book $it", 1) })
+
+    @Test
+    fun `a translation's coverage comes from the books it carries`() {
+        assertEquals("OT-NT", withBooks(1, 40).coverage)
+        assertEquals("OT", withBooks(1, 39).coverage)
+        assertEquals("NT", withBooks(43, 66).coverage)
+    }
+
+    @Test
+    fun `a translation with no books, or only books outside the canon, claims no coverage`() {
+        assertEquals("", withBooks().coverage)
+        assertEquals("", withBooks(67, 0).coverage)
+    }
+
+    @Test
+    fun `a downloaded translation keeps where it came from and what it is`() {
+        val stored = """
+            {"bibles":[{"id":"lsg","fileName":"fr_LSG.spb","title":"Louis Segond","verseCount":31102,
+              "sizeBytes":4600000,"abbreviation":"LSG","languageName":"French","origin":"eBible.org",
+              "license":"Public domain","catalogKey":"ebible:fraLSG",
+              "books":[{"bookId":43,"name":"Jean","chapterCount":21}]}],
+             "activeId":"lsg"}
+        """.trimIndent()
+
+        val index = json.decodeFromString<BibleLibraryIndex>(stored)
+        val lsg = index.bibles.single()
+        val john = lsg.books.single()
+
+        assertEquals("lsg", index.activeId)
+        assertEquals("fr_LSG.spb", lsg.fileName)
+        assertEquals("Louis Segond", lsg.title)
+        assertEquals(31_102, lsg.verseCount)
+        assertEquals(4_600_000L, lsg.sizeBytes)
+        assertEquals("LSG", lsg.abbreviation)
+        assertEquals("French", lsg.languageName)
+        assertEquals("eBible.org", lsg.origin)
+        assertEquals("Public domain", lsg.license)
+        assertEquals("ebible:fraLSG", lsg.catalogKey)
+        assertEquals(43, john.bookId)
+        assertEquals("Jean", john.name)
+        assertEquals(21, john.chapterCount)
+        assertEquals("NT", lsg.coverage)
+    }
 }
