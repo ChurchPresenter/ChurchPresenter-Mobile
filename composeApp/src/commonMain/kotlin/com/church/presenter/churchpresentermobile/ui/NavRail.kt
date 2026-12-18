@@ -92,11 +92,13 @@ fun NavRail(
                     modifier = Modifier.padding(bottom = AppTheme.spacing.spacing12).testTag(UiTags.HEADER_MENU),
                 )
             }
-            BrandMark(modifier = Modifier.padding(
+            BrandMark(
+                modifier = Modifier.padding(
                 start = AppTheme.spacing.spacing10,
                 end = AppTheme.spacing.spacing10,
                 bottom = AppTheme.spacing.spacing24,
-            ))
+            ),
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
                 visibleSpecs.forEach { spec ->

@@ -17,7 +17,10 @@ private const val TAG = "ScheduleService"
 /** How much of a response body the debug log shows. */
 private const val BODY_LOG_CHARS = 500
 
-private val lenientJson = Json { ignoreUnknownKeys = true; isLenient = true }
+private val lenientJson = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 /**
  * Fetches the service schedule from GET /api/schedule.

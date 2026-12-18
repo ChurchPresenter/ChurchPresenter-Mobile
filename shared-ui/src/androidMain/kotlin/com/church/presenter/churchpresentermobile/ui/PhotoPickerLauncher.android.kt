@@ -32,7 +32,10 @@ actual fun PhotoPickerLauncher(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(),
     ) { uris ->
-        if (uris.isEmpty()) { onPhotoPicked(emptyList()); return@rememberLauncherForActivityResult }
+        if (uris.isEmpty()) {
+            onPhotoPicked(emptyList())
+        return@rememberLauncherForActivityResult
+        }
         // Only the names are looked up here. The bytes are read when the caller asks
         // for each photo: reading every original up front held them all in memory
         // at once, and a large multi-select ran the heap out (OutOfMemoryError).

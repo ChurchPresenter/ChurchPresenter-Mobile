@@ -29,7 +29,10 @@ import kotlinx.serialization.json.contentOrNull
  */
 object SongBatchParser {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    }
 
     private val separator = Regex(
         """^\s*(?:-{3,}|={3,}|\*{3,}|#{3,}|\{\s*(?:new_song|ns)\s*\})\s*$""",

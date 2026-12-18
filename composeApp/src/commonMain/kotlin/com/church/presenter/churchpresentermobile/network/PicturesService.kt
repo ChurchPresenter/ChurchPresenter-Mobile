@@ -24,7 +24,10 @@ private const val TAG = "PicturesService"
 private const val BODY_LOG_CHARS = 300
 private const val UPLOAD_BODY_LOG_CHARS = 200
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 /**
  * Handles REST communication with the pictures endpoint.

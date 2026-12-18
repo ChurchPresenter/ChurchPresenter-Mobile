@@ -79,11 +79,15 @@ class ChipsScreenshotTest {
             }
         }
         screenshot("tag__colors") {
-            Sheet { ChipColor.entries.forEach { Tag(
+            Sheet {
+                ChipColor.entries.forEach {
+                    Tag(
                 it.name,
                 color = it,
                 icon = vectorResource(IconsRes.drawable.ic_music_note),
-            ) } }
+            )
+                }
+            }
         }
         screenshot("number-pill__rest") {
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {

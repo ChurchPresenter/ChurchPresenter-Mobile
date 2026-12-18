@@ -38,7 +38,10 @@ class CalendarSyncEngineTest {
         deviceToken = "devicetokendevicetoken",
         instanceKey = key,
     )
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     /** The relay, as far as one phone can tell: records by id, a revision counter, the keys it expects. */
     private inner class Relay {
@@ -208,7 +211,10 @@ class CalendarSyncEngineTest {
         val websiteHttp = HttpClient(MockEngine { respond("{}", HttpStatusCode.OK) })
         val relayHttp = HttpClient(MockEngine { request -> relay.handle(this, request) })
         val book = CatalogRecord("Hymnal", songs = listOf(CatalogSong("42", "Here I Am to Worship", 270)))
-        val json = Json { encodeDefaults = true; explicitNulls = false }
+        val json = Json {
+            encodeDefaults = true
+        explicitNulls = false
+        }
         val box = sealing().sealText(json.encodeToString(CatalogRecord.serializer(), book), "catalog:Hymnal-cf49adf4")
         relay.rev += 1
         val hymnalId = "catalog:Hymnal-cf49adf4"

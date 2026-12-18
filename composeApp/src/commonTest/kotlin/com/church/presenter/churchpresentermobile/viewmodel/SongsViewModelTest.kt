@@ -81,10 +81,12 @@ class SongsViewModelTest {
         advanceUntilIdle()
         val res = vm.songs.value
         assertTrue(res.any { it.number == sample.number })
-        assertTrue(res.all {
+        assertTrue(
+            res.all {
             it.number.startsWith(sample.number, ignoreCase = true) ||
                 it.title.contains(sample.number, ignoreCase = true)
-        })
+        },
+        )
     }
 
     @Test
@@ -127,10 +129,12 @@ class SongsViewModelTest {
         advanceUntilIdle()
         val res = vm.songs.value
         assertTrue(res.any { it.title == sample.title })
-        assertTrue(res.all {
+        assertTrue(
+            res.all {
             it.number.startsWith(fragment, ignoreCase = true) ||
                 it.title.contains(fragment, ignoreCase = true)
-        })
+        },
+        )
     }
 
     @Test
@@ -352,9 +356,13 @@ class SongsViewModelTest {
 
     private fun liveVm(ws: WsSender = FakeWsSender()): SongsViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
-        val reader = SongService(settings, ws, mockClient { path ->
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
             if (path.contains("/songs/")) respond(detailJson) else respond(catalogueJson)
-        })
+        },
+        )
         return SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -636,7 +644,14 @@ class SongsViewModelTest {
         val asked = MutableStateFlow(0)
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { asked.value += 1; respond(catalogueJson) })
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient {
+                asked.value += 1
+                respond(catalogueJson)
+            },
+        )
         val vm = SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -838,13 +853,17 @@ class SongsViewModelTest {
         // sheet rather than to the whole tab.
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { path ->
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
             if (path.contains("/songs/")) {
                 respond("boom", HttpStatusCode.InternalServerError)
             } else {
                 respond(catalogueJson)
             }
-        })
+        },
+        )
         val vm = SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -1019,14 +1038,18 @@ class SongsViewModelTest {
         val requests = MutableStateFlow(0)
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { path ->
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
             if (path.contains("/songs/")) {
                 respond(detailJson)
             } else {
                 requests.value += 1
                 respond(catalogueJson)
             }
-        })
+        },
+        )
         val vm = SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -1051,14 +1074,18 @@ class SongsViewModelTest {
     private fun countingVm(requests: MutableStateFlow<Int>): SongsViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { path ->
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
             if (path.contains("/songs/")) {
                 respond(detailJson)
             } else {
                 requests.value += 1
                 respond(catalogueJson)
             }
-        })
+        },
+        )
         return SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),

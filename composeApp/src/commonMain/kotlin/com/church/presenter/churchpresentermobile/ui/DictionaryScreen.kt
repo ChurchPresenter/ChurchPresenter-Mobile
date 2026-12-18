@@ -389,7 +389,10 @@ private fun RefDropdown(
             options.forEachIndexed { idx, opt ->
                 MenuItem(
                     text = opt,
-                    onClick = { onSelect(idx); expanded = false },
+                    onClick = {
+                        onSelect(idx)
+                    expanded = false
+                    },
                     modifier = Modifier.testTag(UiTags.refOption(tag, idx)),
                     selected = opt == selectedLabel,
                 )

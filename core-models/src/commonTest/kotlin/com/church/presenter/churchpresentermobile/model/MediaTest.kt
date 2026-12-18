@@ -19,7 +19,11 @@ import kotlin.test.assertTrue
 class MediaTest {
 
     /** The encoder the services use — `encodeDefaults` is what keeps `type` on the wire. */
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    encodeDefaults = true
+    }
 
     // ── MediaItemPayload ─────────────────────────────────────────────────
 

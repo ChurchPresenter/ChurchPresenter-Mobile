@@ -231,7 +231,9 @@ private fun PreviewCard(url: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
         ) {
-            Dot(colors.windowClose); Dot(colors.windowMinimise); Dot(colors.windowZoom)
+            Dot(colors.windowClose)
+            Dot(colors.windowMinimise)
+            Dot(colors.windowZoom)
         }
         Column(Modifier.padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16)) {
             Text(

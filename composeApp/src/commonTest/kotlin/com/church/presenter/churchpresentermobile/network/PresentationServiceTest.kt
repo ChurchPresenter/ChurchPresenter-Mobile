@@ -187,10 +187,12 @@ class PresentationServiceTest {
         AppSettings(InMemorySettingsStorage()),
         FakeWsSender(),
         mockClient { respond("{}") },
-        uploadClient = HttpClient(MockEngine { request ->
+        uploadClient = HttpClient(
+            MockEngine { request ->
             capture(request.body.toByteArray().decodeToString())
             respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
-        }),
+        },
+        ),
     )
 
     @Test

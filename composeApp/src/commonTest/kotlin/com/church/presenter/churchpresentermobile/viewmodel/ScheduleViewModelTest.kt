@@ -203,7 +203,10 @@ class ScheduleViewModelTest {
     @Test
     fun `an explicit reload asks again`() = runVmTestUnconfined {
         val asked = MutableStateFlow(0)
-        val vm = liveVm { asked.value += 1; respond(scheduleJson) }
+        val vm = liveVm {
+            asked.value += 1
+        respond(scheduleJson)
+        }
         try {
             vm.items.first { it.isNotEmpty() }
             val before = asked.value

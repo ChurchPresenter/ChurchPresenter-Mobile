@@ -31,7 +31,12 @@ class SettingsStatusDialogTest {
     @Composable
     private fun Dialog(vm: StatusViewModel, onDismiss: () -> Unit) {
         var open by remember { mutableStateOf(true) }
-        if (open) ServerStatusDialog(statusViewModel = vm, onDismiss = { open = false; onDismiss() })
+        if (open) {
+            ServerStatusDialog(statusViewModel = vm, onDismiss = {
+            open = false
+        onDismiss()
+        })
+        }
     }
 
     private fun ComposeUiTest.showDialog(vm: StatusViewModel, onDismiss: () -> Unit = {}) =

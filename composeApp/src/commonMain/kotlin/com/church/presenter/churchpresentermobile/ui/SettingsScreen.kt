@@ -154,30 +154,28 @@ fun SettingsScreen(
     val statusViewModel: StatusViewModel = providedStatusViewModel
         ?: viewModel(key = "settings_status") { StatusViewModel(appSettings) }
 
-    // Directly observe the global deep-link counter.
-    // This fires reliably even when the dialog is open — no token-passing required.
-    val deepLinkCount by DeepLinkHandler.appliedCount.collectAsState()
-    LaunchedEffect(deepLinkCount) { if (deepLinkCount > 0) viewModel.reloadFromStorage() }
+    ReloadOnDeepLink(onApplied = viewModel::reloadFromStorage)
 
     val emptyHostError = stringResource(Res.string.settings_host_empty)
     val invalidPortError = stringResource(Res.string.settings_invalid_port)
     val invalidHostError = stringResource(Res.string.settings_invalid_host)
 
     val appMode by AppModeHolder.mode.collectAsState()
-    pendingMode?.let { target ->
-        ModeSwitchDialog(
-            target = target,
-            onConfirm = { AppModeHolder.set(appSettings, target); pendingMode = null },
-            onDismiss = { pendingMode = null },
-        )
-    }
+    PendingModeSwitch(pendingMode, appSettings, onDone = { pendingMode = null })
 
-    val dismiss = { viewModel.cancel(); onDismiss() }
+    val dismiss = {
+        viewModel.cancel()
+        onDismiss()
+    }
     val save = {
         viewModel.save(
             // The status shown beside the form describes the address it was checked against;
             // after a new one is saved, "Connected" would be a claim about the old server.
-            onSuccess = { statusViewModel.recheck(); onSaved(); onDismiss() },
+            onSuccess = {
+                statusViewModel.recheck()
+                onSaved()
+                onDismiss()
+            },
             emptyHostError = emptyHostError,
             invalidPortError = invalidPortError,
             invalidHostError = invalidHostError,
@@ -228,13 +226,7 @@ fun SettingsScreen(
         )
     }
     SettingsSheet(
-        sections = settingsSections(
-            hasDesktop = hasDesktop,
-            supportsStandalone = supportsStandalone,
-            canLeaveMode = appMode != AppMode.REMOTE,
-            usesComputer = appMode != AppMode.CALENDAR,
-            hasDisplay = appMode == AppMode.STANDALONE,
-        ),
+        sections = settingsSectionsIn(appMode),
         status = statusState.takeIf { hasDesktop },
         address = ServerDraft(host, port, apiKey, customDeviceName, displayName).address(saved = appSettings),
         appMode = appMode,
@@ -243,6 +235,39 @@ fun SettingsScreen(
         onDismiss = dismiss,
         onSave = save,
         page = page,
+    )
+}
+
+/** The sections Settings offers in [appMode]; only remote has a desktop to show the status of. */
+private fun settingsSectionsIn(appMode: AppMode): List<SettingsSection> = settingsSections(
+    hasDesktop = appMode == AppMode.REMOTE,
+    supportsStandalone = supportsStandalone,
+    canLeaveMode = appMode != AppMode.REMOTE,
+    usesComputer = appMode != AppMode.CALENDAR,
+    hasDisplay = appMode == AppMode.STANDALONE,
+)
+
+/**
+ * Directly observes the global deep-link counter and calls [onApplied] each time a link is applied.
+ * This fires reliably even when the dialog is open — no token-passing required.
+ */
+@Composable
+private fun ReloadOnDeepLink(onApplied: () -> Unit) {
+    val deepLinkCount by DeepLinkHandler.appliedCount.collectAsState()
+    LaunchedEffect(deepLinkCount) { if (deepLinkCount > 0) onApplied() }
+}
+
+/** Asks before switching to [target], the mode tapped but not yet confirmed; [onDone] forgets it either way. */
+@Composable
+private fun PendingModeSwitch(target: AppMode?, appSettings: AppSettings, onDone: () -> Unit) {
+    if (target == null) return
+    ModeSwitchDialog(
+        target = target,
+        onConfirm = {
+            AppModeHolder.set(appSettings, target)
+            onDone()
+        },
+        onDismiss = onDone,
     )
 }
 

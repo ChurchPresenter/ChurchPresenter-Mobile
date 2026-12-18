@@ -32,7 +32,10 @@ class LibrarySyncViewModel(
     private val songService: SongService,
 ) : ViewModel() {
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     private val service = LibrarySyncService(
         repository = repository,

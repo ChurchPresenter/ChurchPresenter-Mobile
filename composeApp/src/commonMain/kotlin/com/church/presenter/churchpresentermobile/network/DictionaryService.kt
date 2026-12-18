@@ -17,7 +17,10 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private const val TAG = "DictionaryService"
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 /** Language/testament filter for dictionary search. */
 enum class DictionaryFilter(val apiValue: String) {

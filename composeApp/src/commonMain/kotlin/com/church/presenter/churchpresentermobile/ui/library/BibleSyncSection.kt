@@ -294,7 +294,10 @@ internal fun BibleSyncSection(
             confirm = {
                 StandardButton(
                     text = stringResource(Res.string.bible_sync_remove),
-                    onClick = { viewModel.remove(id); pendingRemoval = null },
+                    onClick = {
+                        viewModel.remove(id)
+                    pendingRemoval = null
+                    },
                     modifier = Modifier.testTag(LibraryTags.BIBLE_SYNC_REMOVE_CONFIRM),
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,

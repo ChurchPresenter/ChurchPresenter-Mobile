@@ -20,7 +20,10 @@ class LatestOnlyTest {
     private val renderer = LatestOnly(scope) { mainQueue.addLast(it) }
 
     private fun submit(slide: String) = renderer.submit(
-        work = { drawn += slide; "picture of $slide" },
+        work = {
+            drawn += slide
+        "picture of $slide"
+        },
         deliver = { delivered += it },
     )
 

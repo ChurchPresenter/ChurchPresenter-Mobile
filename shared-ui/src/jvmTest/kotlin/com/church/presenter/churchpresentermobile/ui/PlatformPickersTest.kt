@@ -96,7 +96,12 @@ class PlatformPickersTest {
         var written = 0
         showScreen {
             TextDocumentExporter(onError = { errors += it }) { share ->
-                Launcher { share({ emit -> written++; emit("data") }, "Sunday.cpset") }
+                Launcher {
+                    share({ emit ->
+                    written++
+                emit("data")
+                }, "Sunday.cpset")
+                }
             }
         }
 
@@ -111,7 +116,10 @@ class PlatformPickersTest {
         var shared = 0
         showScreen {
             BinaryDocumentExporter(onError = { errors += it }) { share ->
-                Launcher { share(byteArrayOf(1, 2), "report.csv", "text/csv"); shared++ }
+                Launcher {
+                    share(byteArrayOf(1, 2), "report.csv", "text/csv")
+                shared++
+                }
             }
         }
 
@@ -126,7 +134,12 @@ class PlatformPickersTest {
         val answers = mutableListOf<List<PickedPhoto>>()
         var launched = 0
         showScreen {
-            PhotoPickerLauncher(onPhotoPicked = { answers += it }) { launch -> Launcher { launch(); launched++ } }
+            PhotoPickerLauncher(onPhotoPicked = { answers += it }) { launch ->
+                Launcher {
+                launch()
+            launched++
+            }
+            }
         }
 
         press()

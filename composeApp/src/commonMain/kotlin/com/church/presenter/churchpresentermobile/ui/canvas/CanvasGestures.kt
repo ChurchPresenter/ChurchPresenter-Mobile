@@ -83,7 +83,10 @@ internal fun ToolGestures(
             }
             GestureLayer(
                 key = state.tool,
-                onTap = { onLasso(emptyList()); onIntent(CanvasIntent.Select(null)) },
+                onTap = {
+                    onLasso(emptyList())
+                onIntent(CanvasIntent.Select(null))
+                },
                 onDragEnd = { points, _ -> pick(points) },
             ) { points -> drawLasso(points, rectangle, colors.accent) }
         }

@@ -33,7 +33,10 @@ private const val TAG = "SongService"
 private const val BODY_LOG_CHARS = 500
 private const val PLAIN_TEXT_LOG_CHARS = 80
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 /**
  * Handles all REST communication with the ChurchPresenter companion API.

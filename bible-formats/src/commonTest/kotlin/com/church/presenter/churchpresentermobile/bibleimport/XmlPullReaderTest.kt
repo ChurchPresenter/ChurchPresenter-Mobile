@@ -13,7 +13,8 @@ class XmlPullReaderTest {
         val out = mutableListOf<String>()
         while (true) {
             when (reader.next()) {
-                XmlEvent.START -> out += "<${reader.name}" +
+                XmlEvent.START ->
+                    out += "<${reader.name}" +
                     attributes.mapNotNull { key -> reader.attribute(key)?.let { " $key=$it" } }.joinToString("") + ">"
                 XmlEvent.END -> out += "</${reader.name}>"
                 XmlEvent.TEXT -> out += "\"${reader.text}\""

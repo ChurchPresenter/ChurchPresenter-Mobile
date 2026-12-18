@@ -453,7 +453,10 @@ class SignagePlayerTest {
     @Test
     fun `a changed manifest is fetched from the desktop that said so`() = runTest {
         val asked = ArrayList<String>()
-        val player = SignagePlayer(store, sync = { asked += it; SyncResult.UpToDate }, now = { Instant.EPOCH })
+        val player = SignagePlayer(store, sync = {
+            asked += it
+        SyncResult.UpToDate
+        }, now = { Instant.EPOCH })
 
         assertEquals(SessionNext.STAY, player.handle(ServerMessage.ManifestChanged("v2"), "10.0.0.7:8765"))
 
@@ -464,7 +467,10 @@ class SignagePlayerTest {
     fun `a wipe deletes everything here and fetches the manifest again`() = runTest {
         holding(manifest(image("a")), "a")
         val asked = ArrayList<String>()
-        val player = SignagePlayer(store, sync = { asked += it; SyncResult.UpToDate }, now = { Instant.EPOCH })
+        val player = SignagePlayer(store, sync = {
+            asked += it
+        SyncResult.UpToDate
+        }, now = { Instant.EPOCH })
 
         player.handle(ServerMessage.Wipe, "a:1")
 

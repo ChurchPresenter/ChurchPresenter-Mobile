@@ -29,7 +29,10 @@ class BibleCatalogTest {
         var verses: Result<List<BibleVerse>> = Result.success(listOf(BibleVerse(verse = 1, text = "from the desktop"))),
     ) : BibleReader {
         var bookCalls = 0
-        override suspend fun getBooks(): Result<List<BibleBook>> { bookCalls++; return books }
+        override suspend fun getBooks(): Result<List<BibleBook>> {
+            bookCalls++
+        return books
+        }
         override suspend fun getChapter(bookNumber: Int, chapter: Int) = verses
     }
 

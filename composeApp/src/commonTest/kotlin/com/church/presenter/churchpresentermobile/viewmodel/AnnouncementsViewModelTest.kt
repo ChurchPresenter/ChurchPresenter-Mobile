@@ -117,14 +117,16 @@ class AnnouncementsViewModelTest {
     @Test
     fun preloadStructuredFieldsOverrideLabelDigits() {
         val (vm, _) = vmWith()
-        vm.preload(item(
+        vm.preload(
+            item(
             displayText = "Timer 01:05:30",
             isTimer = true,
             timerMode = "duration",
             timerHours = 2,
             timerMinutes = 3,
             timerSeconds = 4,
-        ))
+        ),
+        )
         vm.form.value.let {
             assertEquals(2, it.hours)
             assertEquals(3, it.minutes)

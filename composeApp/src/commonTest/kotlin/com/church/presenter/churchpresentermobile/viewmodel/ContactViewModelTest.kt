@@ -156,7 +156,10 @@ class ContactViewModelTest {
     @Test
     fun aFailedSendCanBeCorrectedAndRetried() = runVmTest {
         val sent = mutableListOf<ContactReporter.ContactRequest>()
-        val vm = ContactViewModel { request -> sent += request; ContactReporter.Outcome.NetworkError }
+        val vm = ContactViewModel { request ->
+            sent += request
+        ContactReporter.Outcome.NetworkError
+        }
         try {
             vm.setName("Ada")
             vm.setMessage("Hello")

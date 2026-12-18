@@ -51,7 +51,10 @@ class ContactEmailTest {
     @Test
     fun aBadAddressHoldsTheMessageBackAndShowsWhy() = runVmTest {
         var sent = 0
-        val viewModel = ContactViewModel(submit = { sent++; ContactReporter.Outcome.Success })
+        val viewModel = ContactViewModel(submit = {
+            sent++
+        ContactReporter.Outcome.Success
+        })
         try {
             viewModel.setName("Ann")
             viewModel.setMessage("Hello")

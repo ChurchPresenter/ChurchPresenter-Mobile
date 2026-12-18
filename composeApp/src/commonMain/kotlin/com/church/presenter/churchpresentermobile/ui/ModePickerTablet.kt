@@ -181,12 +181,14 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
 @Composable
 internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
-    Column(modifier = modifier.padding(
+    Column(
+        modifier = modifier.padding(
         start = AppTheme.spacing.spacing28,
         end = AppTheme.spacing.spacing28,
         top = AppTheme.spacing.spacing28,
         bottom = AppTheme.spacing.spacing28,
-    )) {
+    ),
+    ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
@@ -210,10 +212,12 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             style = AppTheme.typography.bodyLarge,
             modifier = Modifier.padding(top = AppTheme.spacing.spacing16),
         )
-        Box(Modifier.padding(
+        Box(
+            Modifier.padding(
             top = AppTheme.spacing.spacing20,
             bottom = AppTheme.spacing.spacing16,
-        )) { HorizontalDivider() }
+        ),
+        ) { HorizontalDivider() }
         Eyebrow(stringResource(Res.string.start_great_for), tint)
         Column(
             modifier = Modifier.padding(top = AppTheme.spacing.spacing12),

@@ -62,7 +62,8 @@ class SongSyncScopeTest {
         repository: LibraryRepository = LibraryRepository(InMemoryFileStorage()) { 1_000L },
     ): LibrarySyncViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
-        val client = HttpClient(MockEngine { request ->
+        val client = HttpClient(
+            MockEngine { request ->
             val path = request.url.encodedPath
             if (path.endsWith("/songs")) {
                 if (catalogueStatus != HttpStatusCode.OK) {
@@ -74,7 +75,8 @@ class SongSyncScopeTest {
                 delay(detailDelayMs)
                 respond(detail(path.substringAfterLast('/')))
             }
-        })
+        },
+        )
         return LibrarySyncViewModel(repository, settings, SongService(settings, FakeWsSender(), client))
     }
 

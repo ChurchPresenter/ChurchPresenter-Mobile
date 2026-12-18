@@ -110,7 +110,10 @@ internal fun LearnSection(
         isLoading = isLoading,
         failed = failed,
         onShowBlog = { showsBlog = it },
-        onBlogCategory = { blogCategory = it; blogShown = BLOG_PAGE_SIZE },
+        onBlogCategory = {
+            blogCategory = it
+        blogShown = BLOG_PAGE_SIZE
+        },
         onLoadMore = { blogShown += BLOG_PAGE_SIZE },
         onRetry = vm::load,
         onOpen = onOpen,

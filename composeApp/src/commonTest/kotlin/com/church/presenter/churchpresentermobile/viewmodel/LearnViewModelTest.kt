@@ -41,7 +41,8 @@ class LearnViewModelTest {
         private val lock = Mutex()
         val asked = mutableListOf<String>()
         val service = LearnService(
-            HttpClient(MockEngine { request ->
+            HttpClient(
+                MockEngine { request ->
                 val path = request.url.encodedPath
                 lock.withLock { asked += path }
                 val body = answers[path]
@@ -50,7 +51,8 @@ class LearnViewModelTest {
                 } else {
                     respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
                 }
-            }),
+            },
+            ),
         )
     }
 

@@ -195,9 +195,12 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
                 .also { analysis ->
-                    analysis.setAnalyzer(analysisExecutor, QrAnalyzer { value ->
+                    analysis.setAnalyzer(
+                        analysisExecutor,
+                        QrAnalyzer { value ->
                         mainExecutor.execute { currentOnScanned(value) }
-                    })
+                    },
+                    )
                 }
             var disposed = false
 

@@ -76,7 +76,10 @@ private class PickerDelegate : NSObject(), UIDocumentPickerDelegateProtocol {
         didPickDocumentsAtURLs: List<*>,
     ) {
         val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL
-        if (url == null) { onPicked?.invoke(null); return }
+        if (url == null) {
+            onPicked?.invoke(null)
+        return
+        }
 
         // A picked file lives outside the app sandbox until access is claimed.
         val claimed = url.startAccessingSecurityScopedResource()
@@ -133,7 +136,10 @@ private class BinaryPickerDelegate : NSObject(), UIDocumentPickerDelegateProtoco
         didPickDocumentsAtURLs: List<*>,
     ) {
         val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL
-        if (url == null) { onPicked?.invoke(null); return }
+        if (url == null) {
+            onPicked?.invoke(null)
+        return
+        }
 
         val claimed = url.startAccessingSecurityScopedResource()
         try {

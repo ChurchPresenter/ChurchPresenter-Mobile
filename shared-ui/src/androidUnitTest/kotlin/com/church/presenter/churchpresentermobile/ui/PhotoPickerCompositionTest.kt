@@ -26,7 +26,10 @@ class PhotoPickerCompositionTest {
         val done = CompletableDeferred<Unit>()
         var launch: () -> Unit = {}
         val composition = composeOnce(backgroundScope.coroutineContext, context, registry) {
-            PhotoPickerLauncher(onPhotoPicked = { picked += it; done.complete(Unit) }) { launch = it }
+            PhotoPickerLauncher(onPhotoPicked = {
+                picked += it
+            done.complete(Unit)
+            }) { launch = it }
         }
 
         launch()

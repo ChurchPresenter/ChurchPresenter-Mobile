@@ -97,7 +97,10 @@ internal fun AddToServiceSheet(
             serviceStart = serviceStart,
             sources = sources,
             newRowId = newRowId,
-            onAdd = { row, seconds, timing -> onAdd(row, seconds, timing); onDismiss() },
+            onAdd = { row, seconds, timing ->
+                onAdd(row, seconds, timing)
+            onDismiss()
+            },
             onDismiss = onDismiss,
             modifier = Modifier.fillMaxHeight(SHEET_HEIGHT_FRACTION),
         )
@@ -153,7 +156,11 @@ internal fun AddToServiceContent(
             modifier = Modifier.testTag(PickerTags.PICKER_SEARCH),
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing10))
-        PickerTabRow(tab, onTab = { tab = it; query = ""; picker.clearSelection() })
+        PickerTabRow(tab, onTab = {
+            tab = it
+        query = ""
+        picker.clearSelection()
+        })
         Spacer(Modifier.height(AppTheme.spacing.spacing10))
         // The timing panel scrolls with the list rather than sitting under it: with the keyboard
         // up, a fixed panel left the list a few pixels tall. Only the Add button stays pinned.
@@ -356,9 +363,15 @@ internal class PickerState {
     fun pickVerse(verse: Int) {
         val from = verseFrom
         when {
-            from == null || verseTo != null -> { verseFrom = verse; verseTo = null }
+            from == null || verseTo != null -> {
+                verseFrom = verse
+            verseTo = null
+            }
             verse > from -> verseTo = verse
-            else -> { verseFrom = verse; verseTo = null }
+            else -> {
+                verseFrom = verse
+            verseTo = null
+            }
         }
     }
 
@@ -400,11 +413,13 @@ internal class PickerState {
         newId: () -> String,
         durations: SongDurations = SongDurations.NONE,
     ): PickedRow? = when (tab) {
-        PickerTab.SONGS -> song?.let { songRow(
+        PickerTab.SONGS -> song?.let {
+            songRow(
             it,
             newId,
             durations.secondsFor(it),
-        ) } ?: reference?.let { bibleRow(it, newId) }
+        )
+        } ?: reference?.let { bibleRow(it, newId) }
         PickerTab.PRESETS -> preset?.let { presetRow(it, newId) }
         PickerTab.BIBLE -> pendingPassage(reference, newId)
         PickerTab.SECTION -> query.trim().takeIf { it.isNotEmpty() }?.let {

@@ -57,10 +57,12 @@ class SyncProgressTest {
     /** A desktop that answers slowly, so the sheet can be seen mid-copy. */
     private fun slowSongVm(delayMs: Long): LibrarySyncViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
-        val client = HttpClient(MockEngine { request ->
+        val client = HttpClient(
+            MockEngine { request ->
             delay(delayMs)
             if (request.url.encodedPath.endsWith("/songs")) respond(catalogue) else respond(songDetail)
-        })
+        },
+        )
         return LibrarySyncViewModel(
             LibraryRepository(InMemoryFileStorage()) { 1_000L },
             settings,
@@ -92,14 +94,16 @@ class SyncProgressTest {
                 -----
                 B001C001V001 1 1 1 In the beginning.
             """.trimIndent()
-            val client = HttpClient(MockEngine { request ->
+            val client = HttpClient(
+                MockEngine { request ->
                 if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
                     respond("""["en_KJV.spb"]""", HttpStatusCode.OK)
                 } else {
                     delay(delayMs)
                     respond(body, HttpStatusCode.OK)
                 }
-            })
+            },
+            )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
         }
     }

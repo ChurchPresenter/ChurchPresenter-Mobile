@@ -325,4 +325,8 @@ private fun carryOldReferenceSetting(theme: SlideTheme, storedJson: String): Sli
 
 private const val TAG = "StandaloneViewModel"
 
-private val themeJson = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+private val themeJson = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+encodeDefaults = true
+}

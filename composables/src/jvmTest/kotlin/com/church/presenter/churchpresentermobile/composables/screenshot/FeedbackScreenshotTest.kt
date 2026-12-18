@@ -89,12 +89,14 @@ class FeedbackScreenshotTest {
                 text = "Your edits will be lost.",
                 onDismissRequest = {},
                 dismiss = { StandardButton("Keep editing", {}, hierarchy = ButtonHierarchy.Tertiary) },
-                confirm = { StandardButton(
+                confirm = {
+                    StandardButton(
                     "Discard",
                     {},
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,
-                ) },
+                )
+                },
             )
         }
         screenshot("alert-dialog__own-body", surface = WINDOW, popup = true) {

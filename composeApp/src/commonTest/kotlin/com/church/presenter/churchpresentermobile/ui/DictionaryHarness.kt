@@ -36,7 +36,10 @@ import kotlinx.serialization.json.Json
  * the reference filter is only correct if the book, chapter and verse the
  * operator picked actually reach the server.
  */
-private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+encodeDefaults = true
+}
 
 internal fun strongs(
     number: String,
@@ -147,7 +150,8 @@ internal class FakeDesktop(
     private fun paramsOf(url: Url): Map<String, String> =
         url.parameters.names().associateWith { url.parameters[it].orEmpty() }
 
-    private fun dictionaryClient() = HttpClient(MockEngine { request ->
+    private fun dictionaryClient() = HttpClient(
+        MockEngine { request ->
         val path = request.url.encodedPath
         val params = paramsOf(request.url)
         when {
@@ -178,9 +182,11 @@ internal class FakeDesktop(
                 }
             }
         }
-    })
+    },
+    )
 
-    private fun bibleClient() = HttpClient(MockEngine { request ->
+    private fun bibleClient() = HttpClient(
+        MockEngine { request ->
         // getBooks and getChapter share /api/bible; only the chapter request
         // carries a chapter parameter.
         if (request.url.parameters["chapter"] == null) {
@@ -191,7 +197,8 @@ internal class FakeDesktop(
             )
             respond(json.encodeToString(BibleChapterResponse.serializer(), chapter))
         }
-    })
+    },
+    )
 
     fun viewModel(): DictionaryViewModel {
         val settings = AppSettings(InMemorySettingsStorage())

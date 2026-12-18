@@ -39,7 +39,10 @@ actual fun MediaFilePicker(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onFilePicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onFilePicked(null)
+        return@rememberLauncherForActivityResult
+        }
 
         scope.launch {
             val meta = withContext(Dispatchers.IO) {
@@ -62,7 +65,9 @@ actual fun MediaFilePicker(
 
             val ext = fileName.substringAfterLast('.', "").lowercase()
             if (ext !in extensions) {
-                onFilePicked(null); onError("Unsupported file type: .$ext"); return@launch
+                onFilePicked(null)
+                onError("Unsupported file type: .$ext")
+                return@launch
             }
             if (sizeBytes > maxBytes) {
                 val mb = sizeBytes / (1024 * 1024)

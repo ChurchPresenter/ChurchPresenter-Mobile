@@ -60,12 +60,14 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
     val colors = LocalAppColors.current
     Column {
         GroupLabel(stringResource(Res.string.settings_this_device))
-        LookCard(padding = PaddingValues(
+        LookCard(
+            padding = PaddingValues(
             start = AppTheme.spacing.spacing20,
             end = AppTheme.spacing.spacing20,
             top = AppTheme.spacing.spacing06,
             bottom = AppTheme.spacing.spacing10,
-        )) {
+        ),
+        ) {
             TextField(
                 value = draft.customDeviceName,
                 onValueChange = edits.onCustomDeviceName,

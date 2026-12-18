@@ -129,12 +129,22 @@ internal fun RunOfShowScreen(
                         onOpen = { editingRowId = clocked.row.id },
                         handle = Modifier.dragHandle(drag, clocked.row.id) { currentIds },
                         onMoveUp = if (inline && index > 0) {
-                            ({ holdScroll(listState); actions.rows.onMove(index, index - 1) })
+                            (
+                                {
+                                holdScroll(listState)
+                            actions.rows.onMove(index, index - 1)
+                            }
+                            )
                         } else {
                             null
                         },
                         onMoveDown = if (inline && index < service.rows.lastIndex) {
-                            ({ holdScroll(listState); actions.rows.onMove(index, index + 1) })
+                            (
+                                {
+                                holdScroll(listState)
+                            actions.rows.onMove(index, index + 1)
+                            }
+                            )
                         } else {
                             null
                         },
@@ -156,6 +166,20 @@ internal fun RunOfShowScreen(
         )
     }
 
+    RunOfShowSheet(sheet, service, sources, newRowId, actions, onClose = { sheet = OpenSheet.NONE })
+    editingRowId?.let { id -> RowEditor(service, id, actions.rows, onClose = { editingRowId = null }) }
+}
+
+/** The sheet [sheet] names, over [service]; [onClose] puts it away. */
+@Composable
+private fun RunOfShowSheet(
+    sheet: OpenSheet,
+    service: PlannedService,
+    sources: PickerSources,
+    newRowId: () -> String,
+    actions: RunOfShowActions,
+    onClose: () -> Unit,
+) {
     when (sheet) {
         OpenSheet.ADD -> AddToServiceSheet(
             serviceName = service.name,
@@ -163,22 +187,30 @@ internal fun RunOfShowScreen(
             sources = sources,
             newRowId = newRowId,
             onAdd = actions.rows.onAdd,
-            onDismiss = { sheet = OpenSheet.NONE },
+            onDismiss = onClose,
         )
         OpenSheet.COPY -> CopyServiceSheet(
             service = service,
-            onCopy = { actions.onCopy(it); sheet = OpenSheet.NONE },
-            onDismiss = { sheet = OpenSheet.NONE },
+            onCopy = {
+                actions.onCopy(it)
+                onClose()
+            },
+            onDismiss = onClose,
         )
         OpenSheet.EDIT_SERVICE -> EditServiceSheet(
             service = service,
-            onSave = { actions.onUpdateService(it); sheet = OpenSheet.NONE },
-            onDelete = { sheet = OpenSheet.NONE; actions.onDelete() },
-            onDismiss = { sheet = OpenSheet.NONE },
+            onSave = {
+                actions.onUpdateService(it)
+                onClose()
+            },
+            onDelete = {
+                onClose()
+                actions.onDelete()
+            },
+            onDismiss = onClose,
         )
         OpenSheet.NONE -> Unit
     }
-    editingRowId?.let { id -> RowEditor(service, id, actions.rows, onClose = { editingRowId = null }) }
 }
 
 /** The editor for the row [rowId], while that row is still in [service]. */
@@ -189,9 +221,15 @@ private fun RowEditor(service: PlannedService, rowId: String, rows: RowListActio
     RowEditorSheet(
         service = service,
         row = editing,
-        onSave = { rows.onUpdate(it); onClose() },
+        onSave = {
+            rows.onUpdate(it)
+        onClose()
+        },
         onMove = { delta -> rows.onMove(index, index + delta) },
-        onRemove = { rows.onRemove(editing.id); onClose() },
+        onRemove = {
+            rows.onRemove(editing.id)
+        onClose()
+        },
         onDismiss = onClose,
     )
 }

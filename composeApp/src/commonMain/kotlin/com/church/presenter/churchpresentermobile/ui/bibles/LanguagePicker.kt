@@ -130,7 +130,10 @@ internal fun LanguageSheet(view: CatalogView, language: String?, onPick: (String
         LanguagePicker(
             view = view,
             language = language,
-            onPick = { onPick(it); onDismiss() },
+            onPick = {
+                onPick(it)
+            onDismiss()
+            },
             onDone = onDismiss,
             modifier = Modifier.padding(
                 horizontal = AppTheme.spacing.spacing16,

@@ -31,7 +31,10 @@ private const val TAG = "RemoteCanvasProjector"
 /** What the desktop calls a canvas page on its outputs, in `live_state_changed`. */
 internal const val DESKTOP_DRAWING = "DRAWING"
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 /**
  * Puts a canvas page on the desktop's outputs in remote mode.

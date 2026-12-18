@@ -82,7 +82,10 @@ private class IosMediaPickerDelegate(
 
         @Suppress("UNCHECKED_CAST")
         val urls = didPickDocumentsAtURLs as List<NSURL>
-        val url = urls.firstOrNull() ?: run { onFilePicked(null); return }
+        val url = urls.firstOrNull() ?: run {
+            onFilePicked(null)
+        return
+        }
 
         NSOperationQueue().addOperationWithBlock {
             val rawName = url.lastPathComponent ?: "media_${time(null)}.mp4"

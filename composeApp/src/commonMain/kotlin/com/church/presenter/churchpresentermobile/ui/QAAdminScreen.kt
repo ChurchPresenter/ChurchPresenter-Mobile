@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -166,7 +167,6 @@ internal fun QAAdminContent(
     onClearDisplay: () -> Unit,
     votingEnabled: Boolean = false,
 ) {
-    val colors = LocalAppColors.current
     var selectedTab by remember { mutableStateOf(0) }
     var showAddDialog by remember { mutableStateOf(false) }
     var editingQuestion by remember { mutableStateOf<Question?>(null) }
@@ -200,28 +200,11 @@ internal fun QAAdminContent(
             val displayedList = if (selectedTab == 0) incoming else finished
 
             if (displayedList.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        if (selectedTab == 0) {
-                            stringResource(Res.string.qa_admin_no_incoming)
-                        } else {
-                            stringResource(Res.string.qa_admin_no_finished)
-                        },
-                        color = colors.muted,
-                        style = AppTheme.typography.labelLargeRegular,
-                        modifier = Modifier.testTag(
-                            if (selectedTab == 0) {
-                                UiTags.QA_EMPTY_INCOMING
-                            } else {
-                                UiTags.QA_EMPTY_FINISHED
-                            },
-                        ),
-                    )
-                }
+                EmptyQuestionList(incoming = selectedTab == 0)
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                    contentPadding = PaddingValues(
                         start = AppTheme.spacing.spacing16,
                         end = AppTheme.spacing.spacing16,
                         bottom = 90.dp,
@@ -259,7 +242,10 @@ internal fun QAAdminContent(
     if (showAddDialog) {
         AddQuestionDialog(
             askForName = askForName,
-            onConfirm = { text, name -> onAddQuestion(text, name); showAddDialog = false },
+            onConfirm = { text, name ->
+                onAddQuestion(text, name)
+                showAddDialog = false
+            },
             onDismiss = { showAddDialog = false },
         )
     }
@@ -267,9 +253,32 @@ internal fun QAAdminContent(
     editingQuestion?.let { q ->
         EditQuestionSheet(
             question = q,
-            onSave = { text -> onEdit(q.id, text); editingQuestion = null },
-            onDelete = { onDelete(q.id); editingQuestion = null },
+            onSave = { text ->
+                onEdit(q.id, text)
+                editingQuestion = null
+            },
+            onDelete = {
+                onDelete(q.id)
+                editingQuestion = null
+            },
             onDismiss = { editingQuestion = null },
+        )
+    }
+}
+
+/** What a tab with no questions says: [incoming] picks the Incoming tab's words over Answered's. */
+@Composable
+private fun EmptyQuestionList(incoming: Boolean) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            if (incoming) {
+                stringResource(Res.string.qa_admin_no_incoming)
+            } else {
+                stringResource(Res.string.qa_admin_no_finished)
+            },
+            color = LocalAppColors.current.muted,
+            style = AppTheme.typography.labelLargeRegular,
+            modifier = Modifier.testTag(if (incoming) UiTags.QA_EMPTY_INCOMING else UiTags.QA_EMPTY_FINISHED),
         )
     }
 }

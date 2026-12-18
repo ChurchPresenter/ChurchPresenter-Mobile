@@ -21,7 +21,10 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private const val TAG = "QAService"
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 class QAService(
     private val settings: AppSettings,

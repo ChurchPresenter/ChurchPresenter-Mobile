@@ -244,7 +244,8 @@ class CatalogEdgeCasesTest {
             |{"path":"zefania-sharp-sourceforge-backup/Bibles/DEU/luther/Luther_1545.zip",
             |"type":"blob","sha":"a","size":1},
             |{"path":"zefania-sharp-sourceforge-backup/Bibles/loose.zip",
-            |"type":"blob","sha":"b","size":1}]}""".trimMargin()
+            |"type":"blob","sha":"b","size":1}]}
+""".trimMargin()
         val rows = ZefaniaCatalog.parse(tree, emptyMap())!!
         assertEquals(listOf("Luther 1545"), rows.map { it.displayName })
         assertEquals("1545", rows.single().identifier)

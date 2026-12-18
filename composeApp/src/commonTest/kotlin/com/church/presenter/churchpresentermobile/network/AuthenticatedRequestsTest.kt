@@ -36,14 +36,16 @@ class AuthenticatedRequestsTest {
     private class Recorder {
         var seen: Headers = Headers.Empty
 
-        fun client() = HttpClient(MockEngine { request ->
+        fun client() = HttpClient(
+            MockEngine { request ->
             seen = request.headers
             respond(
                 content = BODIES,
                 status = HttpStatusCode.OK,
                 headers = headersOf(HttpHeaders.ContentType, "application/json"),
             )
-        })
+        },
+        )
     }
 
     private fun settings(apiKey: String = "", deviceName: String = "") =

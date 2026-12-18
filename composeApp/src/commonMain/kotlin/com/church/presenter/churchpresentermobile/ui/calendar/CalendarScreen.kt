@@ -114,9 +114,7 @@ fun CalendarScreen(
     var newServiceSheet by remember { mutableStateOf(false) }
     ReportRunOfShow(showing = openService != null && !twoPane)
 
-    val runActions: (PlannedService) -> RunOfShowActions = { service ->
-        runOfShowActions(viewModel, service)
-    }
+    val runActions = { service: PlannedService -> runOfShowActions(viewModel, service) }
 
     val monthServices = document.services.filter { parseStoredDate(it.date)?.let(month::contains) == true }
     val dayServices = document.servicesOn(storedDate(selectedDate))
@@ -171,14 +169,11 @@ fun CalendarScreen(
             status = syncStatus,
             flow = enrollFlow,
             canReachDesktop = settings.host.isNotBlank(),
-            actions = SyncActions(
-                onEnroll = viewModel.pairing::start,
-                onScanned = viewModel.pairing::complete,
-                onReset = viewModel.pairing::reset,
-                onSyncNow = viewModel.pairing::syncNow,
-                onLeave = { viewModel.pairing.leave(); syncSheet = false },
-            ),
-            onDismiss = { syncSheet = false; viewModel.pairing.reset() },
+            actions = syncActions(viewModel.pairing, onLeft = { syncSheet = false }),
+            onDismiss = {
+                syncSheet = false
+                viewModel.pairing.reset()
+            },
         )
     }
 
@@ -348,6 +343,18 @@ private fun calendarViewModel(
         saveEnrollment = saveSync,
     )
 }
+
+/** What the sync sheet's buttons do; [onLeft] closes the sheet once this phone has left. */
+private fun syncActions(pairing: CalendarViewModel.Pairing, onLeft: () -> Unit): SyncActions = SyncActions(
+    onEnroll = pairing::start,
+    onScanned = pairing::complete,
+    onReset = pairing::reset,
+    onSyncNow = pairing::syncNow,
+    onLeave = {
+        pairing.leave()
+        onLeft()
+    },
+)
 
 /** Everything one service's run of show can ask for, pointed at that service. */
 private fun runOfShowActions(

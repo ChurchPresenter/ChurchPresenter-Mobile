@@ -75,7 +75,10 @@ class PicturesServiceTest {
         val service = PicturesService(
             settings,
             FakeWsSender(),
-            mockClient { path -> requested = path; respond("""{"folder-name":"F"}""") },
+            mockClient { path ->
+                requested = path
+            respond("""{"folder-name":"F"}""")
+            },
         )
 
         service.getPictures("f7").getOrThrow()
@@ -90,7 +93,10 @@ class PicturesServiceTest {
         val service = PicturesService(
             settings,
             FakeWsSender(),
-            mockClient { path -> requested = path; respond("""{"folder-name":"F"}""") },
+            mockClient { path ->
+                requested = path
+            respond("""{"folder-name":"F"}""")
+            },
         )
 
         service.getPictures("   ").getOrThrow()
@@ -204,10 +210,12 @@ class PicturesServiceTest {
             settings,
             FakeWsSender(),
             mockClient { respond("{}") },
-            uploadClient = HttpClient(MockEngine { request ->
+            uploadClient = HttpClient(
+                MockEngine { request ->
                 capture(request.body.toByteArray().decodeToString())
                 respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
-            }),
+            },
+            ),
         )
     }
 

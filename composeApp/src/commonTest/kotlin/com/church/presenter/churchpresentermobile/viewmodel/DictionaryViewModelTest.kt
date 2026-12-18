@@ -104,7 +104,10 @@ class DictionaryViewModelTest {
         // A StateFlow rather than a list: `first { }` only resumes on a new
         // emission, and appending to a plain list produces none.
         val asked = MutableStateFlow(0)
-        val vm = vm(dictionary = { asked.value += 1; respond(entriesJson) })
+        val vm = vm(dictionary = {
+            asked.value += 1
+        respond(entriesJson)
+        })
         try {
             vm.entries.first { it.isNotEmpty() }
             val before = asked.value
@@ -417,7 +420,10 @@ class DictionaryViewModelTest {
     @Test
     fun `saving settings re-runs the search against the new server`() = runVmTestUnconfined {
         val asked = MutableStateFlow(0)
-        val vm = vm(dictionary = { asked.value += 1; respond(entriesJson) })
+        val vm = vm(dictionary = {
+            asked.value += 1
+        respond(entriesJson)
+        })
         try {
             vm.entries.first { it.isNotEmpty() }
             val before = asked.value
@@ -457,14 +463,16 @@ class DictionaryViewModelTest {
         val verses = """{"verses":[${(1..chapterVerses).joinToString(",") { """{"verse":$it,"text":"v$it"}""" }}]}"""
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val bibleClient = HttpClient(MockEngine { request ->
+        val bibleClient = HttpClient(
+            MockEngine { request ->
             val isChapter = request.url.parameters["chapter"] != null
             when {
                 isChapter && chapterFails -> respond("no", HttpStatusCode.InternalServerError)
                 isChapter -> respond(verses, headers = headersOf(HttpHeaders.ContentType, "application/json"))
                 else -> respond(books, headers = headersOf(HttpHeaders.ContentType, "application/json"))
             }
-        })
+        },
+        )
         return DictionaryViewModel(
             settings,
             ws,

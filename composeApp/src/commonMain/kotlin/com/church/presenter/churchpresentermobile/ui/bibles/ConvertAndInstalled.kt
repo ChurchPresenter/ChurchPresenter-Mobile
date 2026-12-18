@@ -458,7 +458,10 @@ internal fun InstalledList(
             confirm = {
                 StandardButton(
                     text = stringResource(Res.string.bibles_remove),
-                    onClick = { onRemove(bible.id); confirming = null },
+                    onClick = {
+                        onRemove(bible.id)
+                    confirming = null
+                    },
                     modifier = Modifier.testTag(BiblesTags.REMOVE_CONFIRM),
                     hierarchy = ButtonHierarchy.Tertiary,
                     intent = ButtonIntent.Critical,

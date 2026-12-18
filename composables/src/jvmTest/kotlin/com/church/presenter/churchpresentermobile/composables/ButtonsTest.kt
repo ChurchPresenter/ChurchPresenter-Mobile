@@ -141,7 +141,10 @@ class ButtonsTest {
         themed { StandardButton("Cast", onClick = { presses++ }, hierarchy = ButtonHierarchy.Secondary) }
         onNodeWithText("Cast").performMouseInput { enter(center) }
         waitForIdle()
-        onNodeWithText("Cast").performMouseInput { press(); release() }
+        onNodeWithText("Cast").performMouseInput {
+            press()
+        release()
+        }
         assertEquals(1, presses)
     }
 

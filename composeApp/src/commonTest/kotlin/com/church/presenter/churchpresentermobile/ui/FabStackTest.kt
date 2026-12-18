@@ -50,9 +50,11 @@ class FabStackTest {
         var selects = 0
         var adds = 0
         var casts = 0
-        setContent(themed {
+        setContent(
+            themed {
             FabStack(onSelect = { selects++ }, onAddToSchedule = { adds++ }, onCast = { casts++ })
-        })
+        },
+        )
 
         val nodes = onAllNodes(hasClickAction())
         nodes[0].performClick()

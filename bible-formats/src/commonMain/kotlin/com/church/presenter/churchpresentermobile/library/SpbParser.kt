@@ -100,7 +100,10 @@ object SpbParser {
                 }
                 // The rule is consumed here; a line starting with B ends the header but is still
                 // a verse and must fall through to be read as one.
-                if (line.startsWith(SEPARATOR)) { headerDone = true; continue }
+                if (line.startsWith(SEPARATOR)) {
+                    headerDone = true
+                continue
+                }
                 if (line.startsWith("B")) headerDone = true
             }
             if (line.startsWith(SEPARATOR)) continue

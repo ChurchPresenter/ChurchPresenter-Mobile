@@ -116,7 +116,10 @@ fun CcliReportScreen(
 
     if (confirmingClear) {
         ClearStatisticsDialog(
-            onConfirm = { vm.clearStatistics(); confirmingClear = false },
+            onConfirm = {
+                vm.clearStatistics()
+            confirmingClear = false
+            },
             onDismiss = { confirmingClear = false },
         )
     }

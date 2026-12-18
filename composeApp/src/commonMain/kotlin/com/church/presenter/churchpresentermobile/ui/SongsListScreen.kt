@@ -256,14 +256,20 @@ private fun SongsOverline(
             Menu(expanded = expanded, onDismiss = { expanded = false }) {
                 MenuItem(
                     text = allBooksLabel,
-                    onClick = { onBookSelected(null); expanded = false },
+                    onClick = {
+                        onBookSelected(null)
+                    expanded = false
+                    },
                     modifier = Modifier.testTag(UiTags.bookOption(null)),
                     selected = selectedBook == null,
                 )
                 availableBooks.forEach { book ->
                     MenuItem(
                         text = book,
-                        onClick = { onBookSelected(book); expanded = false },
+                        onClick = {
+                            onBookSelected(book)
+                        expanded = false
+                        },
                         modifier = Modifier.testTag(UiTags.bookOption(book)),
                         selected = book == selectedBook,
                     )

@@ -895,10 +895,16 @@ fun App(
         }
     }
     LaunchedEffect(pendingWebUrl) {
-        pendingWebUrl?.let { webViewModel.setUrl(it); pendingWebUrl = null }
+        pendingWebUrl?.let {
+            webViewModel.setUrl(it)
+        pendingWebUrl = null
+        }
     }
     LaunchedEffect(pendingAnnouncement) {
-        pendingAnnouncement?.let { announcementsViewModel.preload(it); pendingAnnouncement = null }
+        pendingAnnouncement?.let {
+            announcementsViewModel.preload(it)
+        pendingAnnouncement = null
+        }
     }
     LaunchedEffect(pendingDictionaryQuery) {
         pendingDictionaryQuery?.let {
@@ -954,7 +960,10 @@ fun App(
             StatusScreen(
                 viewModel = statusViewModel,
                 onContinue = { showStatusScreen = false },
-                onOpenSettings = { showStatusScreen = false; showSettings = true },
+                onOpenSettings = {
+                    showStatusScreen = false
+                showSettings = true
+                },
                 twoPane = twoPane,
             )
             return@AppTheme
@@ -991,22 +1000,33 @@ fun App(
                 settings = appSettings,
                 photos = photoLibrary,
                 videos = videoLibrary,
-                onCollapse = { liveBarCollapsed = true; appSettings.liveBarCollapsed = true },
-                onOpenScreens = { settingsSection = SettingsSection.DISPLAY; showSettings = true },
+                onCollapse = {
+                    liveBarCollapsed = true
+                appSettings.liveBarCollapsed = true
+                },
+                onOpenScreens = {
+                    settingsSection = SettingsSection.DISPLAY
+                showSettings = true
+                },
             )
         }
         val liveChip: (@Composable () -> Unit)? =
             if (appMode == AppMode.STANDALONE && liveBarCollapsed) {
-                ({
+                (
+                    {
                 LiveChip(
                     engine = standaloneEngine,
                     registry = sinkRegistry,
                     settings = appSettings,
                     photos = photoLibrary,
                     videos = videoLibrary,
-                    onExpand = { liveBarCollapsed = false; appSettings.liveBarCollapsed = false },
+                    onExpand = {
+                        liveBarCollapsed = false
+                    appSettings.liveBarCollapsed = false
+                    },
                 )
-            })
+            }
+                )
             } else {
                 null
             }
@@ -1047,8 +1067,10 @@ fun App(
                     inMoreDetail && moreDestination == MoreDestination.CALENDAR -> Unit
                     // A Library editor draws its own header, with the back arrow that closes it.
                     selectedTab == AppTab.LIBRARY &&
-                        (editingSongId != null || creatingSong ||
-                            editingAnnouncementId != null || creatingAnnouncement) -> Unit
+                        (
+                            editingSongId != null || creatingSong ||
+                            editingAnnouncementId != null || creatingAnnouncement
+                        ) -> Unit
                     selectedTab == AppTab.CALENDAR -> Unit
                     inMoreDetail -> ScreenHeader(
                         title = moreDestinationTitle(moreDestination),
@@ -1347,22 +1369,32 @@ fun App(
                             // what the tablet's right-hand pane shows as "nothing
                             // being edited" and what the phone shows as the list.
                             val libraryEditor: (@Composable () -> Unit)? = when {
-                                editingSongId != null || creatingSong -> ({
+                                editingSongId != null || creatingSong -> (
+                                    {
                                     SongEditorScreen(
                                         repository = libraryRepository,
                                         songId = editingSongId,
-                                        onClose = { editingSongId = null; creatingSong = false },
+                                        onClose = {
+                                            editingSongId = null
+                                        creatingSong = false
+                                        },
                                         modifier = Modifier.fillMaxSize(),
                                     )
-                                })
-                                editingAnnouncementId != null || creatingAnnouncement -> ({
+                                }
+                                )
+                                editingAnnouncementId != null || creatingAnnouncement -> (
+                                    {
                                     AnnouncementEditorScreen(
                                         repository = libraryRepository,
                                         announcementId = editingAnnouncementId,
-                                        onClose = { editingAnnouncementId = null; creatingAnnouncement = false },
+                                        onClose = {
+                                            editingAnnouncementId = null
+                                        creatingAnnouncement = false
+                                        },
                                         modifier = Modifier.fillMaxSize(),
                                     )
-                                })
+                                }
+                                )
                                 else -> null
                             }
                             val libraryList: @Composable () -> Unit = {

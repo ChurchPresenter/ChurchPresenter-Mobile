@@ -114,7 +114,10 @@ fun MediaScreen(
             progress = progress,
             scrubbing = scrubbing,
             scrubValue = scrubValue,
-            onScrub = { scrubbing = true; scrubValue = it },
+            onScrub = {
+                scrubbing = true
+            scrubValue = it
+            },
             onScrubFinished = {
                 viewModel.seekTo((scrubValue * durationMs).toLong())
                 scrubbing = false

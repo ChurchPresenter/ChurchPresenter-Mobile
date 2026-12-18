@@ -128,7 +128,8 @@ class BibleService(
         bookId: Int = 0,
     ): Result<Unit> {
         return apiRunCatching {
-            val payload = json.encodeToString(BibleSelectRequest(
+            val payload = json.encodeToString(
+                BibleSelectRequest(
                 bookName = bookName,
                 chapter = chapter,
                 verseNumber = verseNumber,
@@ -138,7 +139,8 @@ class BibleService(
                 bibleAbbreviation = source?.abbreviation.orEmpty(),
                 useClientText = source != null,
                 bookId = bookId,
-            ))
+            ),
+            )
             Logger.d(TAG, "selectBibleVerse ▶ WS select_bible_verse  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_BIBLE_VERSE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e) }

@@ -101,10 +101,12 @@ internal fun ServerStatusTablet(
 ) {
     CompositionLocalProvider(LocalStatusMetrics provides StatusMetrics.Tablet) {
         val scroll = rememberScrollState()
-        Column(modifier = Modifier.fillMaxSize().padding(
+        Column(
+            modifier = Modifier.fillMaxSize().padding(
             horizontal = AppTheme.spacing.spacing28,
             vertical = AppTheme.spacing.spacing28,
-        )) {
+        ),
+        ) {
             // The verdict scrolls if it must; Recheck stays put at the foot.
             Box(
                 modifier = Modifier

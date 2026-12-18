@@ -199,13 +199,15 @@ class MediaCastServiceTest {
     ): MediaCastService = MediaCastService(
         AppSettings(InMemorySettingsStorage()),
         FakeWsSender(),
-        uploadClient = HttpClient(MockEngine { request ->
+        uploadClient = HttpClient(
+            MockEngine { request ->
             capture(request.url.toString())
             // MockEngine does not drain a WriteChannelContent on its own, so the
             // streaming body — and with it the progress callback — would never run.
             (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
             respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
-        }),
+        },
+        ),
     )
 
     private fun picked(name: String = "clip.mp4", size: Long = 300L) =

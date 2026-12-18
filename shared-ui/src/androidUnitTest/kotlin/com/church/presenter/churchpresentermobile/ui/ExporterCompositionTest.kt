@@ -53,7 +53,10 @@ class ExporterCompositionTest {
         every { share.context.startActivity(any()) } answers { shared.complete(Unit) }
         var press: (TextDocumentWriter, String) -> Unit = { _, _ -> }
         val composition = composeOnce(backgroundScope.coroutineContext, share.context, registry) {
-            TextDocumentExporter(onError = { errors += it; reported.complete(Unit) }) { press = it }
+            TextDocumentExporter(onError = {
+                errors += it
+            reported.complete(Unit)
+            }) { press = it }
         }
 
         press({ error("disk full") }, "songs.json")

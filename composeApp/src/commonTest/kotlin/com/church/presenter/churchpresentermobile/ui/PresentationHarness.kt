@@ -26,7 +26,10 @@ import kotlinx.serialization.json.Json
  * waits on a socket. What is asserted is which slide the tap named — the desktop
  * jumps a live deck to it.
  */
-private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+encodeDefaults = true
+}
 
 internal fun deck(
     id: String? = "sermon",
@@ -71,7 +74,8 @@ internal class FakeDeckDesktop(
     fun payloadsOf(type: String): List<String> =
         sender.calls.filter { it.first == type }.map { it.second }
 
-    private fun client() = HttpClient(MockEngine { request ->
+    private fun client() = HttpClient(
+        MockEngine { request ->
         val path = request.url.encodedPath
         when {
             path.endsWith("/upload") -> {
@@ -107,7 +111,8 @@ internal class FakeDeckDesktop(
                 }
             }
         }
-    })
+    },
+    )
 
     fun viewModel(): PresentationsViewModel {
         val settings = AppSettings(InMemorySettingsStorage())

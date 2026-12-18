@@ -51,7 +51,10 @@ class BibleSyncServiceTest {
         val asked = mutableListOf<Int>()
         val (sync, _) = service(
             catalogue = { Result.success(listOf("de_LUT.spb", "en_KJV.spb")) },
-            download = { index -> asked += index; Result.success(module("Module $index")) },
+            download = { index ->
+                asked += index
+            Result.success(module("Module $index"))
+            },
         )
 
         sync.sync(listOf("en_KJV.spb"))
@@ -65,7 +68,10 @@ class BibleSyncServiceTest {
         val asked = mutableListOf<Int>()
         val (sync, repository) = service(
             catalogue = { Result.success(listOf("de_LUT.spb")) },
-            download = { index -> asked += index; Result.success(module("Module $index")) },
+            download = { index ->
+                asked += index
+            Result.success(module("Module $index"))
+            },
         )
 
         val outcome = assertIs<BibleSyncOutcome.Success>(sync.sync(listOf("en_KJV.spb")))

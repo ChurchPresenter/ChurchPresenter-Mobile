@@ -120,12 +120,14 @@ private fun TabletNav(
     val colors = LocalAppColors.current
     val installed by choiceVm.installed.collectAsState()
     Column(Modifier.width(TABLET_NAV_WIDTH).fillMaxHeight()) {
-        Column(Modifier.padding(
+        Column(
+            Modifier.padding(
             start = AppTheme.spacing.spacing24,
             end = AppTheme.spacing.spacing24,
             top = AppTheme.spacing.spacing24,
             bottom = AppTheme.spacing.spacing20,
-        )) {
+        ),
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
@@ -305,12 +307,14 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
     val shownKey = sheetKey ?: selectedKey
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.width(TABLET_CATALOG_WIDTH).fillMaxHeight()) {
-            Column(Modifier.padding(
+            Column(
+                Modifier.padding(
                 start = AppTheme.spacing.spacing24,
                 end = AppTheme.spacing.spacing24,
                 top = AppTheme.spacing.spacing20,
                 bottom = AppTheme.spacing.spacing16,
-            )) {
+            ),
+            ) {
                 SourceTabs(ui.filter.source, vm::setSource)
                 Box(Modifier.height(12.dp))
                 SearchField(
@@ -338,7 +342,10 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                                 LanguagePicker(
                                     ui.view,
                                     ui.filter.language,
-                                    onPick = { vm.setLanguage(it); picking = false },
+                                    onPick = {
+                                        vm.setLanguage(it)
+                                    picking = false
+                                    },
                                     onDone = null,
                                 )
                             }
@@ -353,7 +360,10 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                     vm::setSource,
                     vm::setQuery,
                     vm::setLanguage,
-                    { row -> selectedKey = row.bible.key; vm.sheet.hide() },
+                    { row ->
+                        selectedKey = row.bible.key
+                    vm.sheet.hide()
+                    },
                 ) { vm.load(refresh = true) },
                 Modifier.weight(1f),
                 horizontalPadding = 22,

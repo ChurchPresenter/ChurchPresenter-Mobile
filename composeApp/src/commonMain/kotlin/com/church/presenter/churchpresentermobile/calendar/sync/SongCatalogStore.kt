@@ -31,7 +31,11 @@ private data class StoredCatalog(val records: Map<String, CatalogRecord> = empty
  * Its own file: the catalog is rewritten only when a book changes, never on a plan edit.
  */
 class SongCatalogStore(private val storage: FileStore = createFileStore()) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    explicitNulls = false
+    }
 
     private val _records = MutableStateFlow<Map<String, CatalogRecord>>(emptyMap())
     val records: StateFlow<Map<String, CatalogRecord>> = _records.asStateFlow()

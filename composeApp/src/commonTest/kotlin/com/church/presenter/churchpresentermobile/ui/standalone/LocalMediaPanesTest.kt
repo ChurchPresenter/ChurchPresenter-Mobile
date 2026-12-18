@@ -64,7 +64,8 @@ class LocalMediaPanesTest {
         phoneSoundAvailable: Boolean = true,
         actions: MutableList<VideoAction> = mutableListOf(),
     ): MutableList<VideoAction> {
-        setContent(themed {
+        setContent(
+            themed {
             Column {
                 LocalPlayerPane(
                     state = state,
@@ -78,7 +79,8 @@ class LocalMediaPanesTest {
                     phoneSoundAvailable = phoneSoundAvailable,
                 )
             }
-        })
+        },
+        )
         return actions
     }
 
@@ -189,7 +191,8 @@ class LocalMediaPanesTest {
 
     @Test
     fun aStillIsShownBeforeTheClipStarts() = runComposeUiTest {
-        setContent(themed {
+        setContent(
+            themed {
             Column {
                 LocalPlayerPane(
                     state = loaded,
@@ -202,7 +205,8 @@ class LocalMediaPanesTest {
                     onAction = {},
                 )
             }
-        })
+        },
+        )
         assertTrue(exists(VideoTags.PLAY_OVERLAY))
     }
 
@@ -226,7 +230,8 @@ class LocalMediaPanesTest {
         selected: MutableList<LocalVideo> = mutableListOf(),
         deleted: MutableList<LocalVideo> = mutableListOf(),
     ) {
-        setContent(themed {
+        setContent(
+            themed {
             Column {
                 LocalVideoListPane(
                     videos = videos,
@@ -241,7 +246,8 @@ class LocalMediaPanesTest {
                     onPickError = {},
                 )
             }
-        })
+        },
+        )
     }
 
     @Test

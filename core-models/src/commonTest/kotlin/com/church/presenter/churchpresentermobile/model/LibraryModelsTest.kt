@@ -13,7 +13,11 @@ import kotlin.test.assertTrue
  */
 class LibraryModelsTest {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    encodeDefaults = true
+    }
 
     private fun song(id: String = "s1", number: String = "", title: String = "") =
         LocalSong(id = id, number = number, title = title)

@@ -213,7 +213,10 @@ internal fun ColumnScope.LocalPlayerPane(
         enabled = loaded,
         scrubbing = scrubbing,
         scrubValue = scrubValue,
-        onScrub = { scrubbing = true; scrubValue = it },
+        onScrub = {
+            scrubbing = true
+        scrubValue = it
+        },
         onScrubFinished = {
             onAction(VideoAction.SeekTo((scrubValue * duration).toLong()))
             scrubbing = false

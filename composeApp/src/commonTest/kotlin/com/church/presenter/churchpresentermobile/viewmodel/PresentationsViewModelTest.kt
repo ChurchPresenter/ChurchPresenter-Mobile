@@ -532,9 +532,11 @@ class PresentationsViewModelTest {
                 it,
                 ws,
                 mockClient { respond(listBody()) },
-                uploadClient = HttpClient(MockEngine {
+                uploadClient = HttpClient(
+                    MockEngine {
                     respond(uploadBody, uploadStatus, headersOf(HttpHeaders.ContentType, "application/json"))
-                }),
+                },
+                ),
             )
         }
     }
@@ -761,13 +763,15 @@ class PresentationsViewModelTest {
                     val (status, body) = answer()
                     respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
                 },
-                uploadClient = HttpClient(MockEngine {
+                uploadClient = HttpClient(
+                    MockEngine {
                     respond(
                         """{"ok":true,"id":"p9","name":"Sermon.pptx"}""",
                         HttpStatusCode.OK,
                         headersOf(HttpHeaders.ContentType, "application/json"),
                     )
-                }),
+                },
+                ),
             )
         }
     }

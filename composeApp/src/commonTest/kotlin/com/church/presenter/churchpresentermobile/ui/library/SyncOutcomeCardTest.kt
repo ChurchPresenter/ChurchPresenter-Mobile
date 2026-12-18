@@ -60,7 +60,8 @@ class SyncOutcomeCardTest {
 
     private fun songVm(detailDelayMs: Long = 0L): LibrarySyncViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
-        val client = HttpClient(MockEngine { request ->
+        val client = HttpClient(
+            MockEngine { request ->
             val path = request.url.encodedPath
             if (path.endsWith("/songs")) {
                 respond(catalogue)
@@ -68,7 +69,8 @@ class SyncOutcomeCardTest {
                 delay(detailDelayMs)
                 respond(songDetail(path.substringAfterLast('/')))
             }
-        })
+        },
+        )
         return LibrarySyncViewModel(
             LibraryRepository(InMemoryFileStorage()) { 1_000L },
             settings,
@@ -222,7 +224,8 @@ class SyncOutcomeCardTest {
         private var manifestCalls = 0
 
         init {
-            val client = HttpClient(MockEngine { request ->
+            val client = HttpClient(
+                MockEngine { request ->
                 if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
                     val call = manifestCalls++
                     val status = manifestStatuses.getOrElse(call) { manifestStatuses.last() }
@@ -235,7 +238,8 @@ class SyncOutcomeCardTest {
                     delay(delayMs)
                     respond(body)
                 }
-            })
+            },
+            )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
             choice = BibleChoiceViewModel(repository)
         }

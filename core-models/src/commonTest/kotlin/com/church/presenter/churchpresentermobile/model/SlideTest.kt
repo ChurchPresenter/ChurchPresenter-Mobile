@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 
 class SlideTest {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    }
 
     // ── Slide ────────────────────────────────────────────────────────────
 

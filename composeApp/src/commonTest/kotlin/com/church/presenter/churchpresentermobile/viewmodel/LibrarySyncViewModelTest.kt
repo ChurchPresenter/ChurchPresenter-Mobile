@@ -268,7 +268,8 @@ class LibrarySyncViewModelTest {
     @Test
     fun `a stored sync state is read back`() = runVmTestUnconfined {
         val stored = """{"lastSyncEpochMs":1700000000000,"sourceHost":"office-mac","songCount":240,
-            "failedCount":2,"keptLocalCount":5}""".trimIndent()
+            "failedCount":2,"keptLocalCount":5}
+""".trimIndent()
         val f = fixture(storedState = stored)
         try {
             val state = f.viewModel.state.value
@@ -355,7 +356,8 @@ class LibrarySyncViewModelTest {
                     detailFails && path.contains("/songs/") -> respond("no", HttpStatusCode.ServiceUnavailable)
                     path.contains("/songs/") -> respond(
                         """{"number":"1","title":"Amazing Grace",
-                           "verses":[{"label":"Verse 1","lines":["Amazing grace"]}]}""".trimIndent(),
+                           "verses":[{"label":"Verse 1","lines":["Amazing grace"]}]}
+""".trimIndent(),
                     )
                     else -> respond(CATALOGUE)
                 }

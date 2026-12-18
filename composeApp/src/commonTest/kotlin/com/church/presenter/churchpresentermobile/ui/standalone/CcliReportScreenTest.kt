@@ -42,8 +42,14 @@ class CcliReportScreenTest {
 
         init {
             if (seeded) {
-                ReportFixtures.log.songs.forEach { clock = it.at; repository.recordSong(it.credit) }
-                ReportFixtures.log.verses.forEach { clock = it.at; repository.recordVerse(it.credit) }
+                ReportFixtures.log.songs.forEach {
+                    clock = it.at
+                repository.recordSong(it.credit)
+                }
+                ReportFixtures.log.verses.forEach {
+                    clock = it.at
+                repository.recordVerse(it.credit)
+                }
                 clock = now
             }
             viewModel = CcliReportViewModel(repository, now = { clock }, zone = ReportFixtures.zone)

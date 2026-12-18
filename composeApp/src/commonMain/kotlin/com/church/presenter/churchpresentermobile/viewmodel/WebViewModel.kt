@@ -75,9 +75,13 @@ class WebViewModel(
     /** Saves the current URL as a bookmark (deduped by normalised URL). */
     fun addBookmark() {
         val full = normalizeUrl(_url.value)
-        if (full.isBlank()) { _message.value = "Enter a URL first"; return }
+        if (full.isBlank()) {
+            _message.value = "Enter a URL first"
+        return
+        }
         if (_bookmarks.value.any { it.url.equals(full, ignoreCase = true) }) {
-            _message.value = "Already bookmarked"; return
+            _message.value = "Already bookmarked"
+            return
         }
         val id = "b${appSettings.deviceId.take(4)}-${nextId++}-${_bookmarks.value.size}"
         _bookmarks.value = _bookmarks.value + Bookmark(id, domainOf(full).ifBlank { full }, full)
@@ -97,7 +101,10 @@ class WebViewModel(
 
     private fun buildPayload(): WebsiteItemPayload? {
         val full = normalizeUrl(_url.value)
-        if (full.isBlank()) { _message.value = "Enter a URL first"; return null }
+        if (full.isBlank()) {
+            _message.value = "Enter a URL first"
+        return null
+        }
         return WebsiteItemPayload(
             id = "",
             url = full,

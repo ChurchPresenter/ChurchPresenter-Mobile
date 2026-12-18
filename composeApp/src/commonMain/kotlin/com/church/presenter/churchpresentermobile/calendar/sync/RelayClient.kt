@@ -22,7 +22,10 @@ import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import kotlinx.serialization.json.Json
 
-private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+encodeDefaults = true
+}
 
 /** Why a relay call did not go through, as the sync engine tells them apart. */
 sealed class RelayFailure(message: String) : Exception(message) {

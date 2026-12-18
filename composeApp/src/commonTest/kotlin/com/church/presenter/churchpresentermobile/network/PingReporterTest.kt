@@ -220,10 +220,12 @@ class PingReporterTest {
         connected: Boolean,
     ): io.ktor.client.request.HttpRequestData = coroutineScope {
         var seen: io.ktor.client.request.HttpRequestData? = null
-        val client = HttpClient(MockEngine { request ->
+        val client = HttpClient(
+            MockEngine { request ->
             seen = request
             respond("", HttpStatusCode.OK)
-        })
+        },
+        )
         PingReporter.send(installId, connected, client, this).join()
         client.close()
         assertNotNull(seen)

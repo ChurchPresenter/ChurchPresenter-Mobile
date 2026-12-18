@@ -132,10 +132,12 @@ private fun ReportTable(
     val colors = LocalAppColors.current
     val sideways = rememberScrollState()
     Column(modifier = Modifier.fillMaxSize().horizontalScroll(sideways)) {
-        Row(modifier = Modifier.background(colors.surface).padding(
+        Row(
+            modifier = Modifier.background(colors.surface).padding(
             horizontal = AppTheme.spacing.spacing16,
             vertical = AppTheme.spacing.spacing10,
-        )) {
+        ),
+        ) {
             columns.forEach { column ->
                 Text(
                     text = column.title.uppercase(),
@@ -148,10 +150,12 @@ private fun ReportTable(
         HorizontalDivider()
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             itemsIndexed(List(rowCount) { it }) { index, _ ->
-                Row(modifier = Modifier.testTag(tagFor(index + 1)).padding(
+                Row(
+                    modifier = Modifier.testTag(tagFor(index + 1)).padding(
                     horizontal = AppTheme.spacing.spacing16,
                     vertical = AppTheme.spacing.spacing10,
-                )) {
+                ),
+                ) {
                     cells(index).forEachIndexed { columnIndex, cell ->
                         val column = columns[columnIndex]
                         val tint = emphasis(columnIndex)

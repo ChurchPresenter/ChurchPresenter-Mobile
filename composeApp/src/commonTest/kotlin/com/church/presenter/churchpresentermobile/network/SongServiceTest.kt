@@ -82,12 +82,16 @@ class SongServiceTest {
     @Test
     fun getSongCatalogReadsTheDesktopsSongbooks() = runTest {
         var requested = ""
-        val svc = SongService(AppSettings(InMemorySettingsStorage()), FakeWsSender(), mockClient { path ->
+        val svc = SongService(
+            AppSettings(InMemorySettingsStorage()),
+            FakeWsSender(),
+            mockClient { path ->
             requested = path
             respond(
                 """{"books":[{"songbook":"Hymnal","songs":[{"n":"42","t":"Grace","s":270},{"n":"7","t":"Unsung"}]}]}""",
             )
-        })
+        },
+        )
 
         val books = svc.getSongCatalog().getOrThrow()
 
@@ -104,10 +108,14 @@ class SongServiceTest {
     fun getSongDetailAsksForTheNumberedSong() = runTest {
         var requested = ""
         val settings = AppSettings(InMemorySettingsStorage())
-        val svc = SongService(settings, FakeWsSender(), mockClient { path ->
+        val svc = SongService(
+            settings,
+            FakeWsSender(),
+            mockClient { path ->
             requested = path
             respond("""{"number":"42","title":"Grace","text":"line"}""")
-        })
+        },
+        )
 
         svc.getSongDetail("42", null, -1, null).getOrThrow()
 
@@ -120,10 +128,14 @@ class SongServiceTest {
         // instead, and the path still has to be well-formed.
         var requested = ""
         val settings = AppSettings(InMemorySettingsStorage())
-        val svc = SongService(settings, FakeWsSender(), mockClient { path ->
+        val svc = SongService(
+            settings,
+            FakeWsSender(),
+            mockClient { path ->
             requested = path
             respond("""{"title":"Grace","text":"line"}""")
-        })
+        },
+        )
 
         svc.getSongDetail("", null, -1, "Grace").getOrThrow()
 

@@ -24,11 +24,13 @@ class BibleDownloadServiceTest {
         status: HttpStatusCode = HttpStatusCode.OK,
         settings: AppSettings = AppSettings(InMemorySettingsStorage()),
     ): BibleDownloadService {
-        val client = HttpClient(MockEngine { request ->
+        val client = HttpClient(
+            MockEngine { request ->
             paths += request.url.encodedPath
             keys += request.headers[ApiConstants.API_KEY_HEADER]
             respond(body, status)
-        })
+        },
+        )
         return BibleDownloadService(settings, client)
     }
 

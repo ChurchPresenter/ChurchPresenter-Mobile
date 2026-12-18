@@ -41,7 +41,10 @@ actual fun TextDocumentPicker(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onPicked(null)
+        return@rememberLauncherForActivityResult
+        }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that file", onPicked, onError) {
             readTextDocument(context.contentResolver, uri)
@@ -63,7 +66,10 @@ actual fun BinaryDocumentPicker(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onPicked(null)
+        return@rememberLauncherForActivityResult
+        }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that file", onPicked, onError) {
             readBinaryDocument(context.contentResolver, uri)
@@ -86,7 +92,10 @@ actual fun MultiDocumentPicker(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
-        if (uris.isEmpty()) { onPicked(emptyList()); return@rememberLauncherForActivityResult }
+        if (uris.isEmpty()) {
+            onPicked(emptyList())
+        return@rememberLauncherForActivityResult
+        }
 
         scope.deliverHymnFiles(Dispatchers.IO, context.contentResolver, uris, onPicked, onError)
     }
@@ -106,7 +115,10 @@ actual fun ImageFilePicker(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onPicked(null)
+        return@rememberLauncherForActivityResult
+        }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that picture", onPicked, onError) {
             readImageFile(context.contentResolver, uri)

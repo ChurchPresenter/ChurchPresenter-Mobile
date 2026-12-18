@@ -198,7 +198,10 @@ private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit,
             years.forEach { year ->
                 MenuItem(
                     text = year.toString(),
-                    onClick = { onPick(year); expanded = false },
+                    onClick = {
+                        onPick(year)
+                    expanded = false
+                    },
                     modifier = Modifier.testTag(ReportTags.year(year)),
                 )
             }
@@ -235,7 +238,10 @@ private fun DateButton(
     if (picking) {
         DatePickerDialog(
             initial = day,
-            onPick = { onPick(it); picking = false },
+            onPick = {
+                onPick(it)
+            picking = false
+            },
             onDismiss = { picking = false },
             labels = DatePickerLabels(
                 title = pickTitle,
@@ -272,14 +278,20 @@ private fun ContentFilterMenu(
         Menu(expanded = expanded, onDismiss = { expanded = false }) {
             MenuItem(
                 text = allLabel,
-                onClick = { onPick(null); expanded = false },
+                onClick = {
+                    onPick(null)
+                expanded = false
+                },
                 modifier = Modifier.testTag(ReportTags.filterOption(null)),
                 selected = selected == null,
             )
             options.forEach { option ->
                 MenuItem(
                     text = nameOf(option),
-                    onClick = { onPick(option); expanded = false },
+                    onClick = {
+                        onPick(option)
+                    expanded = false
+                    },
                     modifier = Modifier.testTag(ReportTags.filterOption(option)),
                     selected = option == selected,
                 )

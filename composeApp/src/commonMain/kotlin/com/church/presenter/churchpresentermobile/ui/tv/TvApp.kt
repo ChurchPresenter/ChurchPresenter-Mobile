@@ -151,10 +151,12 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }, onExit: (() -> Uni
                 TvHome(
                 onLive = { page = TvPage.Pick },
                 onSignage = if (signageOffered()) {
-                    ({
+                    (
+                        {
                     settings.tvSignageOn = true
                     page = TvPage.Signage
-                })
+                }
+                    )
                 } else {
                     null
                 },
@@ -346,7 +348,10 @@ private fun AddressEntry(
         )
         TextField(
             value = text,
-            onValueChange = { text = it; invalid = false },
+            onValueChange = {
+                text = it
+            invalid = false
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (focus != null) Modifier.focusRequester(focus) else Modifier)

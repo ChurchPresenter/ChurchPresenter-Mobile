@@ -198,7 +198,10 @@ class CalendarSyncEngine(
         val doc = repository.document.value
         val done = HashSet<String>()
         for (id in doc.pendingPush) {
-            val service = doc.serviceById(id) ?: run { done += id; continue }
+            val service = doc.serviceById(id) ?: run {
+                done += id
+            continue
+            }
             try {
                 client.putRecord(sealing.seal(service), ifRev = service.rev)
                 done += id

@@ -107,7 +107,10 @@ internal fun Modifier.draggableRow(state: RowDragState, id: String, ids: () -> L
         .pointerInput(id) {
             detectDragGesturesAfterLongPress(
                 onDragStart = { state.start(id, ids()) },
-                onDrag = { change, amount -> change.consume(); state.drag(amount.y) },
+                onDrag = { change, amount ->
+                    change.consume()
+                state.drag(amount.y)
+                },
                 onDragEnd = state::end,
                 onDragCancel = state::reset,
             )
@@ -118,7 +121,10 @@ internal fun Modifier.dragHandle(state: RowDragState, id: String, ids: () -> Lis
     pointerInput(id) {
         detectDragGestures(
             onDragStart = { state.start(id, ids()) },
-            onDrag = { change, amount -> change.consume(); state.drag(amount.y) },
+            onDrag = { change, amount ->
+                change.consume()
+            state.drag(amount.y)
+            },
             onDragEnd = state::end,
             onDragCancel = state::reset,
         )

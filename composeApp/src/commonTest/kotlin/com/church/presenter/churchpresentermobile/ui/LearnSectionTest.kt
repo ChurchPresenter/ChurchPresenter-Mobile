@@ -44,7 +44,8 @@ class LearnSectionTest {
             """"videos":[{"key":"install","youtubeId":"abc","title":"Install"}]}]}"""
 
     private fun site() = LearnService(
-        HttpClient(MockEngine { request ->
+        HttpClient(
+            MockEngine { request ->
             val body = when {
                 request.url.encodedPath.contains("/api/tutorials/") -> tutorialsJson
                 request.url.encodedPath.contains("/api/blog/") -> blogJson
@@ -55,7 +56,8 @@ class LearnSectionTest {
             } else {
                 respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
             }
-        }),
+        },
+        ),
     )
 
     private fun androidx.compose.ui.test.ComposeUiTest.showPage(opened: MutableList<String>) {

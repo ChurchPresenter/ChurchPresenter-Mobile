@@ -235,7 +235,10 @@ fun LibraryScreen(
                 )
                 BibleChip(
                     bibles = bibles,
-                    onCopyBible = { syncSection = SyncSection.BIBLE; showSync = true },
+                    onCopyBible = {
+                        syncSection = SyncSection.BIBLE
+                    showSync = true
+                    },
                     modifier = Modifier.testTag(LibraryTags.BIBLE_CHIP),
                 )
                 ShareChip(
@@ -280,7 +283,10 @@ fun LibraryScreen(
 
             when {
                 library.isEmpty -> EmptyLibraryHint(
-                    onCopyFromComputer = { syncSection = SyncSection.SONGS; showSync = true },
+                    onCopyFromComputer = {
+                        syncSection = SyncSection.SONGS
+                    showSync = true
+                    },
                     onWriteSong = { onEditSong(null) },
                     modifier = Modifier.testTag(LibraryTags.EMPTY_LIBRARY),
                 )
@@ -330,8 +336,14 @@ fun LibraryScreen(
 
         if (showAddChoices) {
             AddChoiceDialog(
-                onSong = { showAddChoices = false; onEditSong(null) },
-                onAnnouncement = { showAddChoices = false; onEditAnnouncement(null) },
+                onSong = {
+                    showAddChoices = false
+                onEditSong(null)
+                },
+                onAnnouncement = {
+                    showAddChoices = false
+                onEditAnnouncement(null)
+                },
                 onDismiss = { showAddChoices = false },
             )
         }
@@ -525,12 +537,14 @@ private fun AddChoiceDialog(
     AlertDialog(
         title = stringResource(Res.string.library_add),
         onDismissRequest = onDismiss,
-        confirm = { StandardButton(
+        confirm = {
+            StandardButton(
             text = stringResource(Res.string.library_new_song),
             onClick = onSong,
             modifier = Modifier.testTag(LibraryTags.ADD_SONG),
             hierarchy = ButtonHierarchy.Tertiary,
-        ) },
+        )
+        },
         text = stringResource(Res.string.library_empty_body),
         dismiss = {
             StandardButton(

@@ -105,7 +105,10 @@ object WsMessageType {
     const val MEDIA_MUTE_TOGGLE = "media_mute_toggle"
 }
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+}
 
 /** The desktop's name for showing nothing. */
 internal const val LIVE_NOTHING = "NONE"

@@ -27,7 +27,11 @@ private const val UPLOAD_BODY_LOG_CHARS = 200
 // encodeDefaults = true is REQUIRED: mediaType defaults to "url", and without this kotlinx omits
 // any field equal to its default — so "mediaType":"url" would never reach the desktop, which then
 // falls back to "local" and tries to open the URL as a file path (nothing plays).
-private val json = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+isLenient = true
+encodeDefaults = true
+}
 
 /**
  * Sends media to the desktop: a network URL over the shared WebSocket (same

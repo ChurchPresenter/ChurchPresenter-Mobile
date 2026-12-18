@@ -77,13 +77,15 @@ class MoreScreenTest {
     fun theScreenTileOpensTheReceiverAndPicksNoDestination() = runComposeUiTest {
         var opened = 0
         var picked: MoreDestination? = null
-        setContent(themed {
+        setContent(
+            themed {
             MoreScreen(
                 mode = AppMode.STANDALONE,
                 onSelect = { picked = it },
                 onUseAsScreen = { opened++ },
             )
-        })
+        },
+        )
 
         onNodeWithTag(UiTags.MORE_SCREEN).performClick()
 

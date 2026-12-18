@@ -36,7 +36,10 @@ actual fun PresentationFilePicker(
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onFilePicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onFilePicked(null)
+        return@rememberLauncherForActivityResult
+        }
 
         scope.launch {
             val result = withContext(Dispatchers.IO) {
@@ -76,7 +79,10 @@ actual fun PresentationFilePicker(
 
             when (result) {
                 is PickedFile -> onFilePicked(result)
-                is String -> { onFilePicked(null); onError(result) }
+                is String -> {
+                    onFilePicked(null)
+                onError(result)
+                }
                 else -> onFilePicked(null)
             }
         }

@@ -173,12 +173,14 @@ internal fun ServerSection(
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }
-        LookCard(padding = PaddingValues(
+        LookCard(
+            padding = PaddingValues(
             start = AppTheme.spacing.spacing20,
             end = AppTheme.spacing.spacing20,
             top = AppTheme.spacing.spacing06,
             bottom = AppTheme.spacing.spacing10,
-        )) {
+        ),
+        ) {
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
                 TextField(
                     value = draft.host,
@@ -524,11 +526,13 @@ private fun LibraryRow(label: String, names: List<String>) {
 @Composable
 private fun DraftUrlPreview(draftBaseUrl: String) {
     val colors = LocalAppColors.current
-    Column(modifier = Modifier.padding(
+    Column(
+        modifier = Modifier.padding(
         top = AppTheme.spacing.spacing10,
         start = AppTheme.spacing.spacing04,
         end = AppTheme.spacing.spacing04,
-    )) {
+    ),
+    ) {
         Text(
             stringResource(Res.string.settings_draft_url_label),
             style = AppTheme.typography.caption,

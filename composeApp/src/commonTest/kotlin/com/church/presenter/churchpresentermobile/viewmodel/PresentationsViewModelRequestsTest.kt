@@ -82,7 +82,13 @@ class PresentationsViewModelRequestsTest {
         val settings = AppSettings(InMemorySettingsStorage())
         AppModeHolder.set(settings, AppMode.CALENDAR)
         var requests = 0
-        val vm = vm(settings = settings, client = mockClient { requests++; respond(listJson) })
+        val vm = vm(
+            settings = settings,
+            client = mockClient {
+            requests++
+        respond(listJson)
+        },
+        )
         try {
             advanceUntilIdle()
 

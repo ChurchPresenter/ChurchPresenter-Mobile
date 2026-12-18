@@ -36,8 +36,14 @@ class CcliReportScreenshotTest {
         var clock = today
         val repository = PlayLogRepository(InMemoryFileStorage()) { clock }
         if (seeded) {
-            ReportFixtures.log.songs.forEach { clock = it.at; repository.recordSong(it.credit) }
-            ReportFixtures.log.verses.forEach { clock = it.at; repository.recordVerse(it.credit) }
+            ReportFixtures.log.songs.forEach {
+                clock = it.at
+            repository.recordSong(it.credit)
+            }
+            ReportFixtures.log.verses.forEach {
+                clock = it.at
+            repository.recordVerse(it.credit)
+            }
             clock = today
         }
         val viewModel = CcliReportViewModel(repository, now = { clock }, zone = ReportFixtures.zone)
