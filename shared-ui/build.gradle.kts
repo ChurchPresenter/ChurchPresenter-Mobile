@@ -19,12 +19,12 @@ kotlin {
             api(projects.icons)
             api(projects.settings)
             api(projects.strings)
-            implementation(projects.diagnostics)
-            implementation(libs.compose.runtime)
-            implementation(libs.compose.foundation)
-            implementation(libs.compose.ui)
-            implementation(libs.compose.material3)
             implementation(libs.compose.components.resources)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.ui)
+            implementation(projects.diagnostics)
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
@@ -32,17 +32,17 @@ kotlin {
         // The tests that compose need a Skia surface, which the desktop JVM has and the js Karma
         // runtime does not, so they live here (as in :theme and :composables).
         jvmTest.dependencies {
-            implementation(libs.kotlinx.coroutines.test)
-            implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
+            implementation(libs.compose.ui.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
         jvmTest {
             languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
         }
         // MockK for what no seam reaches: the stub android.jar's ContentResolver, Cursor and Uri.
         androidUnitTest.dependencies {
-            implementation(libs.mockk)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.mockk)
         }
     }
 }

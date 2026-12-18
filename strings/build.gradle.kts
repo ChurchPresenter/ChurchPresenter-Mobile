@@ -36,9 +36,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.compose.runtime)
             // api: callers use StringResource and stringResource() directly.
             api(libs.compose.components.resources)
+            implementation(libs.compose.runtime)
         }
     }
 }

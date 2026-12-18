@@ -53,9 +53,9 @@ kotlin {
             implementation(projects.diagnostics)
         }
         androidMain.dependencies {
-            implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.analytics)
             implementation(libs.firebase.config)
+            implementation(project.dependencies.platform(libs.firebase.bom))
         }
         androidUnitTest.dependencies {
             implementation(libs.mockk)

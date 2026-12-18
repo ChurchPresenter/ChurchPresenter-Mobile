@@ -39,9 +39,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.compose.runtime)
             // api: callers use DrawableResource and vectorResource() directly.
             api(libs.compose.components.resources)
+            implementation(libs.compose.runtime)
         }
     }
 }

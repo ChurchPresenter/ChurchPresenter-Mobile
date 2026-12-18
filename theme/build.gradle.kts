@@ -17,21 +17,21 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // ThemeMode, which AppTheme takes, is plain data and lives in :core-models.
-            api(projects.coreModels)
-            implementation(libs.compose.runtime)
-            implementation(libs.compose.foundation)
+            api(libs.compose.material3)
             // api: callers use Color, Shape, Dp and TextStyle from the tokens directly,
             // and AppTheme sets up Material's own theme.
             api(libs.compose.ui)
-            api(libs.compose.material3)
+            // ThemeMode, which AppTheme takes, is plain data and lives in :core-models.
+            api(projects.coreModels)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.runtime)
         }
         // The two tests that compose AppTheme need a Skia surface, which the
         // desktop JVM has and the js Karma runtime does not, so they live here.
         jvmTest.dependencies {
-            implementation(libs.kotlinx.coroutines.test)
-            implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
+            implementation(libs.compose.ui.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
         androidUnitTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
