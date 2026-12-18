@@ -110,14 +110,12 @@ class LocalMediaViewModelBranchesTest {
     }
 
     @Test
-    fun `a file of unknown size imports without a progress fraction`() = runVmTest {
+    fun `a file of unknown size still imports and loads`() = runVmTest {
         withHarness { h ->
-            val progress = mutableListOf<Float?>()
             h.viewModel.import(picked("a.mp4", size = 0L))
-            progress += h.viewModel.importProgress.value
+            assertEquals(0f, h.viewModel.importProgress.value)
             runCurrent()
 
-            assertEquals(listOf<Float?>(0f), progress)
             assertNull(h.viewModel.importProgress.value)
             assertEquals("a", h.viewModel.transportState.value.video?.title)
         }
