@@ -1,9 +1,17 @@
+// AGP brings Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26) and Guava 33.4.0
+// (GHSA-xxph-c9ww-hj94) onto the build classpath, and into every module through its lint tool. Both
+// are held at the catalog's patched versions here, in every module below, and in build-logic; Guava
+// keeps the flavor (-jre or -android) that was asked for.
 buildscript {
-    dependencies {
-        constraints {
-            classpath(libs.bouncycastle.bcpkix) { because("AGP brings 1.80.2: GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26") }
-            classpath(libs.bouncycastle.bcprov) { because("AGP brings 1.80.2: GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26") }
-            classpath(libs.bouncycastle.bcutil) { because("AGP brings 1.80.2: GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26") }
+    configurations.classpath {
+        resolutionStrategy.eachDependency {
+            when (requested.group) {
+                "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "com.google.guava" -> if (requested.name == "guava") {
+                    val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
+                    useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
+                }
+            }
         }
     }
 }
@@ -22,12 +30,16 @@ plugins {
     alias(libs.plugins.detekt) apply false
 }
 
-// AGP's lint tool brings Bouncy Castle 1.80.2 into every module (GHSA-9pwp-9qqc-pr26,
-// GHSA-qp49-qgx5-5m26); the buildscript constraint above holds the plugin classpath.
 subprojects {
     configurations.configureEach {
         resolutionStrategy.eachDependency {
-            if (requested.group == "org.bouncycastle") useVersion(libs.versions.bouncycastle.get())
+            when (requested.group) {
+                "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "com.google.guava" -> if (requested.name == "guava") {
+                    val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
+                    useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
+                }
+            }
         }
     }
 }

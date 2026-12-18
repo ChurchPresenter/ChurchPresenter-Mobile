@@ -16,12 +16,17 @@ dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
 }
 
-// AGP brings Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26); the root build holds
-// its own classpath the same way.
+// AGP brings Bouncy Castle 1.80.2 and Guava 33.4.0; the root build says why and holds them the same way.
 configurations.configureEach {
     if (isCanBeResolved) {
         resolutionStrategy.eachDependency {
-            if (requested.group == "org.bouncycastle") useVersion(libs.versions.bouncycastle.get())
+            when (requested.group) {
+                "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "com.google.guava" -> if (requested.name == "guava") {
+                    val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
+                    useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
+                }
+            }
         }
     }
 }
