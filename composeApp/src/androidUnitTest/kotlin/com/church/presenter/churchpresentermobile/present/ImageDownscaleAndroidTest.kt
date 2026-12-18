@@ -211,4 +211,9 @@ class ImageDownscaleAndroidTest {
         // 1920 is a 1080p projector or TV; nothing downstream is larger.
         assertEquals(1920, PHOTO_MAX_EDGE)
     }
+
+    @Test
+    fun `a projected canvas frame is held to the same limit as a photo`() {
+        assertEquals(PHOTO_MAX_EDGE, CANVAS_FRAME_MAX_EDGE)
+    }
 }

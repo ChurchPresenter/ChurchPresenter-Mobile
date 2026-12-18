@@ -35,6 +35,7 @@ dependencyResolutionManagement {
 
 include(":bible-formats")
 include(":calendar-core")
+include(":canvas")
 include(":composables")
 include(":composeApp")
 include(":core-models")
