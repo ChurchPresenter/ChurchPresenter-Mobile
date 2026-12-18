@@ -510,4 +510,98 @@ class NetworkErrorMapperTest {
         val long = "x".repeat(300)
         assertEquals(120, Exception(long).toFriendlyNetworkMessage().length)
     }
+
+    // ── Each Darwin wording on its own ───────────────────────────────────
+    //
+    // iOS reports the same failure sometimes by code and sometimes only in words,
+    // depending on the OS version, so either half alone must still be recognised.
+
+    private fun darwin(inner: String) = Exception("Exception in http request: $inner").toFriendlyNetworkMessage()
+
+    @Test
+    fun `the Darwin offline code alone is no network`() {
+        assertEquals("No network connection.", darwin("Error Domain=NSURLErrorDomain Code=-1009"))
+    }
+
+    @Test
+    fun `a lost Darwin connection is recognised by its code or its words`() {
+        val lost = "Connection lost. Check your Wi-Fi and the server."
+        assertEquals(lost, darwin("Error Domain=NSURLErrorDomain Code=-1005"))
+        assertEquals(lost, darwin("the network connection was lost"))
+    }
+
+    @Test
+    fun `a Darwin proxy refusal is recognised by its code or its words`() {
+        val proxy = "The Wi-Fi's proxy blocked the connection. Check its proxy settings."
+        assertEquals(proxy, darwin("Error Domain=kCFErrorDomainCFNetwork Code=306 (null)"))
+        assertEquals(proxy, darwin("a problem with the web proxy server"))
+    }
+
+    @Test
+    fun `an unreachable Darwin server is recognised by its code or its words`() {
+        assertEquals(unreachable, darwin("Error Domain=NSURLErrorDomain Code=-1004"))
+        assertEquals(unreachable, darwin("Could not connect to the server."))
+    }
+
+    @Test
+    fun `a Darwin error with nothing after its prefix shows nothing rather than the prefix`() {
+        assertEquals("", darwin(""))
+    }
+
+    @Test
+    fun `an unknown Darwin error shows only its first line`() {
+        assertEquals("Something odd", darwin("Something odd\nUserInfo={...}"))
+    }
+
+    // ── Statuses outside the named ones ──────────────────────────────────
+
+    @Test
+    fun `a status past the server-error range is shown by number`() {
+        assertEquals("Server error (600).", ApiException(600).toFriendlyNetworkMessage())
+        assertEquals("Server error (418).", ApiException(418).toFriendlyNetworkMessage())
+    }
+
+    @Test
+    fun `a request timeout status says the server was slow`() {
+        assertEquals("The server took too long to respond.", ApiException(408).toFriendlyNetworkMessage())
+    }
+
+    // ── Odd exception shapes ─────────────────────────────────────────────
+
+    @Test
+    fun `an exception with no message is a plain connection error`() {
+        assertEquals("Connection error", RuntimeException().toFriendlyNetworkMessage())
+    }
+
+    @Test
+    fun `recording an exception with no message still returns the friendly text`() {
+        // An anonymous class has no simple name; the report must still be filed and the UI told something.
+        val nameless = object : RuntimeException() {}
+
+        assertTrue(nameless.shouldReportAsNonFatal())
+        assertEquals("Connection error", nameless.recordNetworkError("Test", "load"))
+    }
+
+    @Test
+    fun `recording an expected failure returns the same text as mapping it`() {
+        val refused = Exception("Connection refused")
+
+        assertEquals(refused.toFriendlyNetworkMessage(), refused.recordNetworkError("Test", "load"))
+    }
+
+    @Test
+    fun `a cause with no message is passed over on the way to one that marks a bad address`() {
+        val chain = RuntimeException(null, IllegalArgumentException("Invalid URL port: \"99999\""))
+
+        assertTrue(chain.isUnusableAddressError())
+    }
+
+    @Test
+    fun `a bad address buried deeper than eight causes is not looked for`() {
+        // The depth limit is what stops a cause cycle spinning for ever.
+        var chain: Throwable = IllegalArgumentException("Invalid URL host: \"x y\"")
+        repeat(8) { chain = RuntimeException("wrapper", chain) }
+
+        assertFalse(chain.isUnusableAddressError())
+    }
 }
