@@ -140,12 +140,14 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                         color = colors.accent,
                         style = AppTheme.typography.overline,
                     )
-                } else if (clocked.seconds != null) {
-                    Text(
-                        text = formatDuration(clocked.seconds),
-                        color = colors.text,
-                        style = AppTheme.typography.labelSmall,
-                    )
+                } else {
+                    clocked.seconds?.let { seconds ->
+                        Text(
+                            text = formatDuration(seconds),
+                            color = colors.text,
+                            style = AppTheme.typography.labelSmall,
+                        )
+                    }
                 }
             }
             Row(
