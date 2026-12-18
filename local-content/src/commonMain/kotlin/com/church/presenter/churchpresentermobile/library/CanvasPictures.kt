@@ -1,9 +1,7 @@
 package com.church.presenter.churchpresentermobile.library
 
 import com.church.presenter.churchpresentermobile.model.StoredPicture
-import com.church.presenter.churchpresentermobile.present.downscaleImage
 import com.church.presenter.churchpresentermobile.util.Logger
-import org.jetbrains.compose.resources.decodeToImageBitmap
 import kotlin.io.encoding.Base64
 
 private const val TAG = "CanvasPictures"
@@ -16,8 +14,12 @@ internal const val CANVAS_PICTURE_PREFIX = "canvas-picture-"
  *
  * The canvas file names a picture by key and this store holds its bytes: a photo
  * is far too large to rewrite into the canvas's JSON on every stroke. Each is
- * shrunk to [downscaleImage]'s size on the way in — the board and the screens it
- * goes to are no larger — and kept as Base64 text, which is what [FileStore] holds.
+ * shrunk by [prepare] on the way in — the board and the screens it goes to are no
+ * larger than a photo's screen size — and kept as Base64 text, which is what
+ * [FileStore] holds.
+ *
+ * Shrinking and measuring are the platform's image pipeline, so the app supplies
+ * both; this module holds no platform code.
  *
  * @param newKey A fresh, unique key for each picture put in.
  * @param prepare Shrinks a picked picture before it is kept.
@@ -27,8 +29,8 @@ internal const val CANVAS_PICTURE_PREFIX = "canvas-picture-"
 class CanvasPictures(
     private val storage: FileStore = createFileStore(),
     private val newKey: () -> String,
-    private val prepare: (ByteArray) -> ByteArray = { downscaleImage(it) },
-    private val measure: (ByteArray) -> Pair<Int, Int>? = ::decodedSize,
+    private val prepare: (ByteArray) -> ByteArray,
+    private val measure: (ByteArray) -> Pair<Int, Int>?,
 ) {
     private val cache = HashMap<String, ByteArray>()
 
@@ -66,7 +68,3 @@ class CanvasPictures(
             }
     }
 }
-
-/** [bytes]' size as a decoded picture, or null when they will not decode. */
-private fun decodedSize(bytes: ByteArray): Pair<Int, Int>? =
-    runCatching { bytes.decodeToImageBitmap() }.getOrNull()?.let { it.width to it.height }

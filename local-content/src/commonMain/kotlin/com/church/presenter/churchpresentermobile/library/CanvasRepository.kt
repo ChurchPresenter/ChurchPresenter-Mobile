@@ -9,7 +9,7 @@ import kotlinx.serialization.json.Json
 private const val TAG = "CanvasRepository"
 
 /** The file the canvas is kept in, beside the library and the play log. */
-internal const val CANVAS_FILE = "canvas.json"
+const val CANVAS_FILE = "canvas.json"
 
 /**
  * Everything about the canvas worth finding again after the app is closed: the
