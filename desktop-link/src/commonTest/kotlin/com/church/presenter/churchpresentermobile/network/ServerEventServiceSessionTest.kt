@@ -302,6 +302,31 @@ class ServerEventServiceSessionTest {
     }
 
     @Test
+    fun `an answer whose fields cannot be read still lets the waiting action through`() = runTest {
+        val session = open(FakeSession())
+
+        val pending = async { svc.sendAction(WsMessageType.PROJECT, "{}") }
+        runCurrent()
+        session.push("""{"ok":"yes please"}""")
+
+        assertTrue(pending.await().isSuccess)
+        assertEquals(1, session.sent.size)
+    }
+
+    @Test
+    fun `the media state follows the desktop and one that cannot be read is ignored`() = runTest {
+        val session = open(FakeSession())
+        session.push("""{"type":"media_state_changed","payload":"{\"isLoaded\":true,\"title\":\"Sermon\"}"}""")
+        runCurrent()
+
+        session.push("""{"type":"media_state_changed","payload":"not json"}""")
+        runCurrent()
+
+        assertEquals("Sermon", svc.mediaState.value?.title)
+        assertEquals(true, svc.mediaState.value?.isLoaded)
+    }
+
+    @Test
     fun `a section index that is not a number is ignored`() = runTest {
         val session = open(FakeSession())
         val sections = collected(svc.songSectionSelected)

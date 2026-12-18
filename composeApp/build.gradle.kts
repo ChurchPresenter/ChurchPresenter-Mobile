@@ -862,6 +862,7 @@ kotlin {
             implementation(projects.calendarCore)
             implementation(projects.composables)
             implementation(projects.coreModels)
+            implementation(projects.desktopLink)
             implementation(projects.fileStore)
             implementation(projects.httpClient)
             implementation(projects.icons)
