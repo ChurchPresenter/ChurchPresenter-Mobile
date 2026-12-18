@@ -60,7 +60,9 @@ class TransformFieldTest {
     @Test
     fun `typing what is there already changes nothing`() {
         assertNull(edit(TransformField.X, 100f))
+        assertNull(edit(TransformField.Y, 50f))
         assertNull(edit(TransformField.WIDTH, 200f))
+        assertNull(edit(TransformField.HEIGHT, 120f))
         assertNull(edit(TransformField.ROTATION, 390f), "390 is the same turn as 30")
     }
 }

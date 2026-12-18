@@ -108,7 +108,8 @@ private fun textStyleFor(element: CanvasElement.Text): TextStyle {
     return formatStyle(format, inkColor(format.ink, format.custom, colors.isDark))
 }
 
-private fun formatStyle(format: TextOptions, color: Color): TextStyle = TextStyle(
+/** How typed text with [format] is drawn, in [color]. `internal`, not private, for its test. */
+internal fun formatStyle(format: TextOptions, color: Color): TextStyle = TextStyle(
     color = color,
     fontSize = format.size.sp,
     lineHeight = (format.size * LINE_HEIGHT).sp,

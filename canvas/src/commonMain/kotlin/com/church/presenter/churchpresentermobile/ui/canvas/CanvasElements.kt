@@ -206,8 +206,8 @@ private fun PicturePlaceholder(element: CanvasElement.Image, modifier: Modifier)
     }
 }
 
-/** What a picture brought in from [this] is called until it has a file name of its own. */
-private fun ImageSource.placeholderName() = when (this) {
+/** What a picture brought in from [this] is called until it has a file name of its own. `internal` for its test. */
+internal fun ImageSource.placeholderName() = when (this) {
     ImageSource.CLIPBOARD -> Res.string.canvas_image_clipboard
     ImageSource.PHOTOS -> Res.string.canvas_image_photo
     ImageSource.CAMERA -> Res.string.canvas_image_camera
