@@ -16,7 +16,7 @@ private enum AppConstants {
     static let appStoreLookupUrl  = "https://itunes.apple.com/lookup?bundleId=\(bundleId)"
     static let appOpenCountKey    = "app_open_count"
     static let fcmTokenKey        = "fcm_token"
-    // Keep in sync with KEY_TELEMETRY_ENABLED in model/AppSettings.kt (commonMain) —
+    // Keep in sync with KEY_TELEMETRY_ENABLED in settings/…/model/AppSettings.kt (commonMain) —
     // read directly from UserDefaults here so Sentry can be gated before Kotlin runs.
     static let telemetryEnabledKey = "telemetry_enabled"
     // Keep in sync with SENTRY_DSN in util/SentryConfig.kt (commonMain).

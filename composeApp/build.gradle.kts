@@ -890,6 +890,8 @@ kotlin {
             implementation(project(":song-chords"))
             // The app's plain data (see core-models/AGENT.md).
             implementation(project(":core-models"))
+            // What the operator chose, and where it is kept (see settings/AGENT.md).
+            implementation(project(":settings"))
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
