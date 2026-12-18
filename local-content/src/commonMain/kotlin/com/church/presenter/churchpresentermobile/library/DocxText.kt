@@ -10,7 +10,7 @@ import com.church.presenter.churchpresentermobile.bibleimport.ZipReader
  * which is all a hymn needs. A blank paragraph is kept as a blank line — it is what separates
  * stanzas.
  */
-internal object DocxText {
+object DocxText {
 
     private val paragraphs = Regex("""<w:p[ >][\s\S]*?</w:p>|<w:p/>""")
     private val breaks = Regex("""<w:br\s*/>|<w:cr\s*/>""")

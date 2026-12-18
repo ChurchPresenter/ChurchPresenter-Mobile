@@ -86,6 +86,8 @@ import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.createPhotoFiles
 import com.church.presenter.churchpresentermobile.present.createVideoFiles
 import com.church.presenter.churchpresentermobile.present.cueFor
+import com.church.presenter.churchpresentermobile.present.decodedImageSize
+import com.church.presenter.churchpresentermobile.present.downscaleImage
 import com.church.presenter.churchpresentermobile.present.reportNowShowing
 import com.church.presenter.churchpresentermobile.present.runVideoClock
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
@@ -342,7 +344,13 @@ fun App(
     val desktopConnected by eventService.connected.collectAsState()
     // The canvas on this device's disk, kept apart from the library like the play log.
     val canvasRepository = remember { CanvasRepository() }
-    val canvasPictures = remember { CanvasPictures(newKey = { generateUUID() }) }
+    val canvasPictures = remember {
+        CanvasPictures(
+            newKey = { generateUUID() },
+            prepare = { downscaleImage(it) },
+            measure = ::decodedImageSize,
+        )
+    }
     val projectionRouter = remember(standaloneEngine) {
         ProjectionRouter(AppModeHolder.mode, eventService, standaloneEngine)
     }
