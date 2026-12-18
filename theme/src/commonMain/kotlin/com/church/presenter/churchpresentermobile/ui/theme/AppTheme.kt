@@ -162,15 +162,18 @@ fun AppTheme(
 object AppTheme {
     /** The palette for the current light or dark mode. */
     val colors: AppColors
-        @Composable @ReadOnlyComposable get() = LocalAppColors.current
+        @Composable @ReadOnlyComposable
+        get() = LocalAppColors.current
 
     /** The type scale. */
     val typography: AppTypography
-        @Composable @ReadOnlyComposable get() = LocalAppTypography.current
+        @Composable @ReadOnlyComposable
+        get() = LocalAppTypography.current
 
     /** Shadow elevations, and the dark-mode hairline; use with `Modifier.shadow`. */
     val elevation: AppElevation
-        @Composable @ReadOnlyComposable get() = LocalAppElevation.current
+        @Composable @ReadOnlyComposable
+        get() = LocalAppElevation.current
 
     /** Corner radii, as [androidx.compose.ui.unit.Dp]. */
     val radius: AppRadius get() = AppRadius
