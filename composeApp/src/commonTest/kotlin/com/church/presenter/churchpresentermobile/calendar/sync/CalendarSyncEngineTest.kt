@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.calendar.sync
 import kotlinx.io.IOException
 import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.CalendarDocument
 import com.church.presenter.churchpresentermobile.model.PlanRow
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.model.PresetSummary
@@ -15,6 +16,8 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
 import io.ktor.client.request.HttpResponseData
 import io.ktor.content.TextContent
+import io.ktor.http.Headers
+import io.ktor.http.headersOf
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.test.runTest
@@ -52,9 +55,13 @@ class CalendarSyncEngineTest {
         val nameBoxes = ArrayList<String>()
         val calls = ArrayList<String>()
 
+        /** An answer that stands in for the usual one on the paths it names: a status, a body and a `cf-ray`. */
+        var refuse: (path: String) -> Refusal? = { null }
+
         fun handle(scope: MockRequestHandleScope, request: HttpRequestData): HttpResponseData = with(scope) {
             val path = request.url.encodedPath.removePrefix("/i/inst-1/")
             calls += "${request.method.value} $path"
+            refuse(path)?.let { return respond(it.body, it.status, it.headers) }
             if (request.headers["X-Client-Key"] != clientKey) {
                 return respond("""{"error":"client_key"}""", HttpStatusCode.Unauthorized)
             }
@@ -540,6 +547,210 @@ class CalendarSyncEngineTest {
         assertTrue(engine().sync())
         assertEquals(listOf("svc-1"), repository.document.value.services.map { it.id })
     }
+
+    // ── What the person holding the phone is told when a round fails ─────
+
+    private suspend fun failedWith(refusal: Refusal): SyncStatus.Failed {
+        relay.refuse = { path -> refusal.takeIf { path == "changes" } }
+        val engine = engine()
+        assertFalse(engine.sync())
+        assertTrue(state.isEnrolled, "a refusal is not a reason to forget the enrollment")
+        assertEquals(0L, state.cursor, "nothing was read, so the cursor stays put")
+        return assertIs<SyncStatus.Failed>(engine.status.value)
+    }
+
+    @Test
+    fun `a rate limited relay is reported as too many requests`() = runTest {
+        assertEquals(SyncFailReason.TOO_MANY, failedWith(Refusal(HttpStatusCode.TooManyRequests)).reason)
+    }
+
+    @Test
+    fun `a network blocked for the day is reported as blocked`() = runTest {
+        val status = failedWith(Refusal(HttpStatusCode.Forbidden, """{"error":"banned"}"""))
+
+        assertEquals(SyncFailReason.BLOCKED, status.reason)
+    }
+
+    @Test
+    fun `a relay that is down is reported as a service problem`() = runTest {
+        assertEquals(SyncFailReason.SERVICE, failedWith(Refusal(HttpStatusCode.ServiceUnavailable)).reason)
+    }
+
+    @Test
+    fun `a server error fails the round with its status in the message`() = runTest {
+        val status = failedWith(
+            Refusal(HttpStatusCode.InternalServerError, "worker threw", headersOf("cf-ray", "8f00aa-LHR")),
+        )
+
+        assertEquals(SyncFailReason.OTHER, status.reason)
+        assertTrue("500" in status.message, status.message)
+        assertTrue("worker threw" in status.message, status.message)
+    }
+
+    @Test
+    fun `a server error with no ray id fails the round the same way`() = runTest {
+        val status = failedWith(Refusal(HttpStatusCode.BadGateway, "bad gateway"))
+
+        assertEquals(SyncFailReason.OTHER, status.reason)
+        assertTrue("502" in status.message, status.message)
+    }
+
+    @Test
+    fun `a refused key the website cannot replace fails the round once`() = runTest {
+        // The website answers with something that is not a key: there is nothing to retry with.
+        relay.clientKey = "rotatedkeyrotatedkey"
+        websiteKey = "not a key"
+        val engine = engine()
+
+        assertFalse(engine.sync())
+
+        assertEquals(SyncFailReason.SERVICE, assertIs<SyncStatus.Failed>(engine.status.value).reason)
+        assertEquals(listOf("GET changes"), relay.calls, "no second round without a new key")
+        assertEquals("clientkeyclientkey01", settings.relayClientKey)
+    }
+
+    @Test
+    fun `a relay that cannot be reached is reported as a connection problem`() = runTest {
+        val unreachable = HttpClient(MockEngine { throw IOException("Connection refused") })
+        val engine = CalendarSyncEngine(
+            repository,
+            state = { state },
+            saveState = { state = it },
+            clientKeys = ClientKeySource(settings, unreachable, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
+            clientFor = { s, k -> RelayClient(s, k, unreachable) },
+        )
+
+        assertFalse(engine.sync())
+
+        assertEquals(SyncFailReason.CONNECTION, assertIs<SyncStatus.Failed>(engine.status.value).reason)
+    }
+
+    // ── Push token ───────────────────────────────────────────────────────
+
+    @Test
+    fun `a push token the relay refuses is tried again next round`() = runTest {
+        pushToken = "fcm-1"
+        var refusing = true
+        relay.refuse = { path ->
+            Refusal(HttpStatusCode.ServiceUnavailable).takeIf { refusing && path == "devices/me/push" }
+        }
+        val engine = engine()
+
+        assertTrue(engine.sync(), "the token is a courtesy; the round itself still succeeds")
+        assertEquals("", state.registeredPushToken)
+
+        refusing = false
+        assertTrue(engine.sync())
+        assertEquals(listOf("fcm-1"), relay.pushTokens)
+        assertEquals("fcm-1", state.registeredPushToken)
+    }
+
+    // ── Deletions ────────────────────────────────────────────────────────
+
+    @Test
+    fun `a deletion recorded without its time or version is still sent sealed`() = runTest {
+        // calendar.json written before deletions carried their time and version.
+        repository.replaceAll(CalendarDocument(pendingDeletes = setOf("svc-old")))
+
+        assertTrue(engine().sync())
+
+        val sent = sealing().open(relay.records.getValue("svc-old"))
+        assertEquals(true, sent?.deleted)
+        assertEquals(1L, sent?.version)
+        assertTrue(repository.document.value.pendingDeletes.isEmpty())
+    }
+
+    @Test
+    fun `a refused deletion that outranks the relays copy is sent again`() = runTest {
+        // Deleted here against a copy the relay has since moved past: the first write is refused,
+        // the pull brings the relay's revision, and the deletion goes again against that.
+        relay.desktopWrote(service("svc-1", "Sunday").copy(version = 1, editedAt = "2026-09-20T08:00:00Z"))
+        repository.replaceAll(
+            CalendarDocument(
+                pendingDeletes = setOf("svc-1"),
+                deletedServices = mapOf("svc-1" to "2026-09-20T09:30:00Z"),
+                deletedVersions = mapOf("svc-1" to 5L),
+            ),
+        )
+        val engine = engine()
+
+        assertTrue(engine.sync())
+        assertEquals(false, sealing().open(relay.records.getValue("svc-1"))?.deleted, "the first write was refused")
+        assertEquals(setOf("svc-1"), repository.document.value.pendingDeletes)
+
+        assertTrue(engine.sync())
+        assertEquals(true, sealing().open(relay.records.getValue("svc-1"))?.deleted)
+        assertTrue(repository.document.value.pendingDeletes.isEmpty())
+        assertNull(repository.service("svc-1"))
+    }
+
+    // ── What the pull leaves out ─────────────────────────────────────────
+
+    @Test
+    fun `a songbook that does not open under this key is left out`() = runTest {
+        val catalogStore = SongCatalogStore(InMemoryFileStorage())
+        val relayHttp = HttpClient(MockEngine { request -> relay.handle(this, request) })
+        relay.rev += 1
+        val unreadable = SealedRecord("catalog:Hymnal-1", "2026-12-01", "bm90IGEgYm94", rev = relay.rev)
+        relay.records[unreadable.id] = unreadable
+        relay.desktopWrote(service("svc-1", "Sunday"))
+        val engine = CalendarSyncEngine(
+            repository,
+            state = { state },
+            saveState = { state = it },
+            clientKeys = ClientKeySource(settings, relayHttp, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
+            clientFor = { s, k -> RelayClient(s, k, relayHttp) },
+            catalogStore = catalogStore,
+        )
+
+        assertTrue(engine.sync())
+
+        assertTrue(catalogStore.records.value.isEmpty())
+        assertEquals(listOf("svc-1"), repository.document.value.services.map { it.id })
+    }
+
+    @Test
+    fun `a sealed deletion naming an id this phone would never keep deletes nothing`() = runTest {
+        relay.desktopWrote(service("svc-1", "Sunday"))
+        relay.desktopWrote(deletion("not a valid id!", version = 3))
+
+        val engine = engine()
+
+        assertTrue(engine.sync())
+
+        assertEquals(listOf("svc-1"), repository.document.value.services.map { it.id })
+        assertEquals(1, assertIs<SyncStatus.Synced>(engine.status.value).pulled)
+        assertTrue("not a valid id!" !in repository.document.value.deletedServices)
+    }
+
+    @Test
+    fun `presets that do not open under this key leave the ones here alone`() = runTest {
+        repository.replaceAll(CalendarDocument(presets = listOf(PresetSummary("p1", "Countdown", kind = "timer"))))
+        relay.rev += 1
+        relay.presetsBox = "bm90IGEgYm94"
+
+        assertTrue(engine().sync())
+
+        assertEquals(listOf(PresetSummary("p1", "Countdown", kind = "timer")), repository.document.value.presets)
+    }
+
+    @Test
+    fun `a relay with more pages than one round reads fails and keeps what it read`() = runTest {
+        repeat(51) { relay.desktopWrote(service("svc-$it", "Service $it")) }
+        relay.pageSize = 1
+        val engine = engine()
+
+        assertFalse(engine.sync())
+
+        val status = assertIs<SyncStatus.Failed>(engine.status.value)
+        assertTrue("more changes" in status.message, status.message)
+        assertEquals(50, relay.calls.count { it == "GET changes" })
+        assertEquals(60L, state.cursor, "the cursor stops on the last page read, short but safe")
+        assertEquals(50, repository.document.value.services.size)
+    }
 }
+
+/** What [CalendarSyncEngineTest]'s relay answers instead, for a path it refuses. */
+private data class Refusal(val status: HttpStatusCode, val body: String = "{}", val headers: Headers = headersOf())
 
 private const val TEST_CONFIG_URL = "https://keys.example/k3v9q"

@@ -465,15 +465,9 @@ class ServerEventService(
                         }
                     }
                 ) {
-                    Logger.d(TAG, "listen — connected")
-                    activeSession = this
-                    connectionReady.value = true
                     everConnected = true
                     reconnectDelay = INITIAL_RECONNECT_DELAY_MS
-                    for (frame in incoming) {
-                        if (frame is Frame.Text) handleFrame(frame.readText())
-                    }
-                    Logger.d(TAG, "listen — session closed normally")
+                    runSession(this)
                 }
             } catch (e: CancellationException) {
                 Logger.d(TAG, "listen — cancelled")
@@ -496,6 +490,23 @@ class ServerEventService(
                 (reconnectDelay * 2).coerceAtMost(MAX_RECONNECT_DELAY_MS)
             }
         }
+    }
+
+    /**
+     * One open session: makes it the one actions go out on, then routes every text frame until it
+     * closes. What happens after it closes is [listenLoop]'s.
+     *
+     * `internal`, not private, only so a test can hand it a stand-in session and drive the send path
+     * — timeouts, retries, a send that hangs or throws — on virtual time, without a socket.
+     */
+    internal suspend fun runSession(session: DefaultWebSocketSession) {
+        Logger.d(TAG, "listen — connected")
+        activeSession = session
+        connectionReady.value = true
+        for (frame in session.incoming) {
+            if (frame is Frame.Text) handleFrame(frame.readText())
+        }
+        Logger.d(TAG, "listen — session closed normally")
     }
 
     /** One text frame from the desktop: the answer to a waiting action, or a push event. */

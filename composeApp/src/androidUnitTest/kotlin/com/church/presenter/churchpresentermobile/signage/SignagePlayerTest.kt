@@ -1,15 +1,22 @@
 package com.church.presenter.churchpresentermobile.signage
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.churchpresenter.signage.core.Features
+import org.churchpresenter.signage.core.IdleCard
 import org.churchpresenter.signage.core.Manifest
 import org.churchpresenter.signage.core.MediaKind
+import org.churchpresenter.signage.core.OverrideAction
 import org.churchpresenter.signage.core.Platform
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.signage.core.Playlist
 import org.churchpresenter.signage.core.PlaylistItem
+import org.churchpresenter.signage.core.ScreenOverride
 import org.churchpresenter.signage.core.ScreenSettings
 import org.churchpresenter.signage.core.ServerMessage
+import org.churchpresenter.signage.core.Until
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
@@ -291,5 +298,214 @@ class SignagePlayerTest {
     @Test
     fun `a desktop that speaks another protocol is left alone for a while`() = runTest {
         assertEquals(SessionNext.WAIT_LONG, player().handle(ServerMessage.Unsupported(9), "a:1"))
+    }
+
+    // ── What is on screen ────────────────────────────────────────────────
+
+    /** Stores [manifest] as if synced, with [files] already downloaded. */
+    private fun holding(manifest: Manifest, vararg files: String) {
+        paired()
+        files.forEach { store.files.put(sha(it), ByteArrayInputStream(it.toByteArray())) }
+        assertTrue(store.commit(StoredManifest("v1", manifest)))
+    }
+
+    @Test
+    fun `a stream with no address is not playable`() {
+        val playlist = Playlist(
+            "p",
+            "P",
+            listOf(PlaylistItem(kind = MediaKind.STREAM), PlaylistItem(kind = MediaKind.STREAM, url = " ")),
+        )
+
+        assertTrue(playableItems(playlist) { true }.isEmpty())
+    }
+
+    @Test
+    fun `an empty playlist has nothing to show and nothing to move on to`() {
+        val cursor = PlaylistCursor()
+
+        cursor.itemEnded(emptyList(), 0)
+
+        assertNull(cursor.current("p", emptyList(), 0))
+    }
+
+    @Test
+    fun `a video given a time moves on when the time is up`() {
+        val video = PlaylistItem(sha256 = sha("v"), kind = MediaKind.VIDEO, durationMs = 2_000)
+        val items = listOf(video, image("a"))
+        val cursor = PlaylistCursor()
+
+        assertEquals(video, cursor.current("p", items, 0))
+        assertEquals(items[1], cursor.current("p", items, 2_000))
+    }
+
+    @Test
+    fun `a picture with no time stays up for ten seconds`() {
+        val items = listOf(image("a", durationMs = null), image("b"))
+        val cursor = PlaylistCursor()
+        cursor.current("p", items, 0)
+
+        assertEquals(items[0], cursor.current("p", items, DEFAULT_IMAGE_MS - 1))
+        assertEquals(items[1], cursor.current("p", items, DEFAULT_IMAGE_MS))
+    }
+
+    @Test
+    fun `a paired TV with no manifest yet shows the idle card`() {
+        paired()
+        val player = player()
+
+        player.tick()
+
+        assertEquals(SignageScreen.Idle("", null), player.screen.value)
+    }
+
+    @Test
+    fun `a playlist with nothing to play shows the church's idle card with its logo`() {
+        holding(manifest().copy(idleCard = IdleCard("First Church", sha("logo"))), "logo")
+        val player = player()
+
+        player.tick()
+
+        assertEquals(SignageScreen.Idle("First Church", store.files.file(sha("logo"))), player.screen.value)
+    }
+
+    @Test
+    fun `an idle card with no logo shows just the name`() {
+        holding(manifest().copy(idleCard = IdleCard("First Church")))
+        val player = player()
+
+        player.tick()
+
+        assertEquals(SignageScreen.Idle("First Church", null), player.screen.value)
+    }
+
+    @Test
+    fun `a stream plays from its address with no file`() {
+        val stream = PlaylistItem(kind = MediaKind.STREAM, url = "https://example.org/live")
+        holding(manifest(stream))
+        val player = player()
+
+        player.tick()
+
+        assertEquals(SignageScreen.Playing(stream, null), player.screen.value)
+    }
+
+    @Test
+    fun `switching the TV off from the desktop blanks the screen and holds`() = runTest {
+        holding(manifest(image("a")), "a")
+        val player = player()
+        val off = ScreenOverride(OverrideAction.TvOff, Until.Released, setAtMs = 0)
+
+        assertEquals(SessionNext.STAY, player.handle(ServerMessage.SetOverride(off), "a:1"))
+
+        assertEquals(SignageScreen.Blank, player.screen.value)
+        assertEquals(off, store.override, "kept so it holds with the computer off")
+    }
+
+    @Test
+    fun `releasing the switch goes back to the schedule`() = runTest {
+        holding(manifest(image("a")), "a")
+        store.override = ScreenOverride(OverrideAction.TvOff, Until.Released, setAtMs = 0)
+        val player = player()
+
+        player.handle(ServerMessage.SetOverride(null), "a:1")
+
+        assertIs<SignageScreen.Playing>(player.screen.value)
+        assertNull(store.override)
+    }
+
+    @Test
+    fun `when a video ends the next item plays`() {
+        val video = PlaylistItem(sha256 = sha("v"), kind = MediaKind.VIDEO)
+        holding(manifest(video, image("a")), "v", "a")
+        val player = player()
+        player.tick()
+
+        player.itemEnded()
+
+        assertEquals(image("a"), assertIs<SignageScreen.Playing>(player.screen.value).item)
+    }
+
+    @Test
+    fun `the status names the playlist on screen and when it last synced`() = runTest {
+        holding(manifest(image("a")), "a")
+        val player = player(now = Instant.ofEpochMilli(42_000))
+        assertNull(player.status().lastSyncMs, "never synced")
+
+        player.syncFrom("a:1")
+
+        val status = player.status()
+        assertEquals("p1", status.showingPlaylistId)
+        assertEquals(42_000L, status.lastSyncMs)
+    }
+
+    @Test
+    fun `a sync that failed does not count as the last sync`() = runTest {
+        val player = SignagePlayer(store, sync = { SyncResult.Failed("offline") }, now = { Instant.EPOCH })
+
+        player.syncFrom("a:1")
+
+        assertNull(player.status().lastSyncMs)
+    }
+
+    // ── More messages ────────────────────────────────────────────────────
+
+    @Test
+    fun `a changed manifest is fetched from the desktop that said so`() = runTest {
+        val asked = ArrayList<String>()
+        val player = SignagePlayer(store, sync = { asked += it; SyncResult.UpToDate }, now = { Instant.EPOCH })
+
+        assertEquals(SessionNext.STAY, player.handle(ServerMessage.ManifestChanged("v2"), "10.0.0.7:8765"))
+
+        assertEquals(listOf("10.0.0.7:8765"), asked)
+    }
+
+    @Test
+    fun `a wipe deletes everything here and fetches the manifest again`() = runTest {
+        holding(manifest(image("a")), "a")
+        val asked = ArrayList<String>()
+        val player = SignagePlayer(store, sync = { asked += it; SyncResult.UpToDate }, now = { Instant.EPOCH })
+
+        player.handle(ServerMessage.Wipe, "a:1")
+
+        assertNull(store.manifest())
+        assertFalse(store.files.has(sha("a")))
+        assertTrue(store.identity().isPaired, "a wipe keeps the TV paired")
+        assertEquals(listOf("a:1"), asked)
+        assertEquals(SignageScreen.Idle("", null), player.screen.value)
+    }
+
+    @Test
+    fun `a TV with no way to take a picture answers no preview request`() = runTest {
+        val player = player()
+
+        player.handle(ServerMessage.PreviewRequest(480), "a:1")
+
+        assertTrue(player.outgoing.tryReceive().isFailure)
+    }
+
+    @Test
+    fun `a message the TV has no use for changes nothing`() = runTest {
+        val player = player()
+
+        assertEquals(SessionNext.STAY, player.handle(ServerMessage.Refresh, "a:1"))
+        assertEquals(SignageScreen.Searching, player.screen.value)
+    }
+
+    @Test
+    fun `identify shows the screen's name until its time is up`() = runTest {
+        holding(manifest(image("a")), "a")
+        var clock = 0L
+        val player = SignagePlayer(store, sync = { SyncResult.UpToDate }, now = { Instant.ofEpochMilli(clock) })
+        backgroundScope.launch { player.runScreen() }
+
+        player.handle(ServerMessage.Identify(seconds = 5), "a:1")
+        runCurrent()
+        assertEquals("Lobby", player.identify.value)
+
+        clock = 5_000
+        advanceTimeBy(TICK_MS + 1)
+
+        assertNull(player.identify.value)
     }
 }

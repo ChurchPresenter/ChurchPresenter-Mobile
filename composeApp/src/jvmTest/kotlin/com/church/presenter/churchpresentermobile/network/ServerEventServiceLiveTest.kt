@@ -5,6 +5,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.testutil.FakeDesktop
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -418,6 +419,29 @@ class ServerEventServiceLiveTest {
 
         withTimeout<Int>(RECONNECT_TIMEOUT_MS) { desktop.awaitConnections(2) }
         assertTrue(withTimeout(RECONNECT_TIMEOUT_MS) { svc.connected.first { it } })
+    }
+
+    @Test
+    fun `a phone switched from standalone to remote connects without a restart`() = liveTest {
+        // The operator flips the mode in Settings. A loop started in standalone
+        // waits without opening anything, and connects as soon as it may.
+        val port = desktop.start()
+        settings = AppSettings(InMemorySettingsStorage()).apply {
+            host = "127.0.0.1"
+            this.port = port
+        }
+        val mode = MutableStateFlow(AppMode.STANDALONE)
+        val svc = ServerEventService(settings, mode)
+        service = svc
+        // Undispatched: by the time launch returns the loop has parked on the mode.
+        listening = scope.launch(start = CoroutineStart.UNDISPATCHED) { svc.listen() }
+        assertEquals(0, desktop.connections.value)
+
+        mode.value = AppMode.REMOTE
+
+        assertTrue(withTimeout(TIMEOUT_MS) { svc.connected.first { it } })
+        // Awaited, not read: the phone's flag can beat the desktop's counter.
+        assertEquals(1, withTimeout<Int>(TIMEOUT_MS) { desktop.awaitConnections(1) })
     }
 
     @Test

@@ -6,33 +6,26 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.Icon
 import android.os.Build
-import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.strings.R as StringsR
-import com.church.presenter.churchpresentermobile.model.AUTO_FIT_FLOOR
 import com.church.presenter.churchpresentermobile.model.BODY_LINE_HEIGHT
 import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
 import com.church.presenter.churchpresentermobile.model.FOOTER_WIDTH_FRACTION
 import com.church.presenter.churchpresentermobile.model.REFERENCE_GAP
 import com.church.presenter.churchpresentermobile.model.REFERENCE_TRACKING
 import com.church.presenter.churchpresentermobile.model.Slide
-import com.church.presenter.churchpresentermobile.model.SlideTextAlign
-import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.model.displayBody
 import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
-import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.widthFraction
 import com.church.presenter.churchpresentermobile.present.NowShowing
-import com.church.presenter.churchpresentermobile.present.ScreenState
 
 /** The size of the picture; the system's media player crops it to its own shape. */
 private const val ART_WIDTH = 800
@@ -40,9 +33,9 @@ private const val ART_HEIGHT = 450
 
 /**
  * Shown as the player's title while a slide is up. A blank one would make the
- * system write "ChurchPresenter is running" across the picture.
+ * system write "ChurchPresenter is running" across the picture. `internal` so a test can tell it apart.
  */
-private const val NO_TITLE = "\u200B"
+internal const val NO_TITLE = "\u200B"
 
 /**
  * The presenting notification: a media player with the slide as its album art and
@@ -129,7 +122,7 @@ private fun drawSlide(canvas: Canvas, nowShowing: NowShowing, width: Float, heig
 
     val slide = nowShowing.slide
     val words = slide.displayBody()
-    if (nowShowing.state != ScreenState.LIVE || words.isBlank()) return
+    if (!showsWords(nowShowing.state, words)) return
 
     val marginX = width * slide.theme.margin.horizontal
     val marginY = height * slide.theme.margin.vertical
@@ -139,18 +132,14 @@ private fun drawSlide(canvas: Canvas, nowShowing: NowShowing, width: Float, heig
     val zoneHeight = height - 2 * marginY - height * (REFERENCE_GAP + FOOTER_GAP) - referenceHeight - footerHeight
 
     val layout = fittedWords(words, nowShowing, textWidth, width, zoneHeight)
-    val top = marginY + when (slide.theme.verticalAlign) {
-        SlideVerticalAlign.TOP -> 0f
-        SlideVerticalAlign.MIDDLE -> (zoneHeight - layout.height) / 2
-        SlideVerticalAlign.BOTTOM -> zoneHeight - layout.height
-    }
+    val top = marginY + wordsTop(slide.theme.verticalAlign, zoneHeight, layout.height)
     canvas.save()
     canvas.clipRect(0f, marginY, width, marginY + zoneHeight)
     canvas.translate(marginX, top)
     layout.draw(canvas)
     canvas.restore()
 
-    val reference = slide.reference?.takeIf { it.isNotBlank() && slide.showsReference() } ?: return
+    val reference = shownReference(slide) ?: return
     canvas.translate(marginX, marginY + zoneHeight + height * REFERENCE_GAP)
     referenceLine(reference.uppercase(), slide, textWidth, width).draw(canvas)
 }
@@ -171,7 +160,7 @@ private fun fittedWords(
         typeface = if (nowShowing.serif) Typeface.SERIF else Typeface.SANS_SERIF
     }
     var layout = textLayout(words, paint, textWidth, slide, BODY_LINE_HEIGHT)
-    while (slide.theme.autoFitText && layout.height > zoneHeight && paint.textSize > full * AUTO_FIT_FLOOR) {
+    while (shrinksFurther(slide.theme.autoFitText, layout.height, zoneHeight, paint.textSize, full)) {
         paint.textSize *= AUTO_FIT_STEP
         layout = textLayout(words, paint, textWidth, slide, BODY_LINE_HEIGHT)
     }
@@ -192,19 +181,10 @@ private fun referenceLine(reference: String, slide: Slide, textWidth: Int, slide
 private fun textLayout(text: String, paint: TextPaint, width: Int, slide: Slide, lineHeight: Float): StaticLayout =
     StaticLayout.Builder
         .obtain(text, 0, text.length, paint, width.coerceAtLeast(1))
-        .setAlignment(
-            when (slide.theme.textAlign) {
-                SlideTextAlign.LEFT -> Layout.Alignment.ALIGN_NORMAL
-                SlideTextAlign.CENTER -> Layout.Alignment.ALIGN_CENTER
-                SlideTextAlign.RIGHT -> Layout.Alignment.ALIGN_OPPOSITE
-            }
-        )
+        .setAlignment(alignmentOf(slide.theme.textAlign))
         .setLineSpacing(0f, lineHeight)
         .setIncludePad(false)
         .build()
-
-private fun parseColor(hex: String, fallback: Int): Int =
-    runCatching { Color.parseColor(hex) }.getOrDefault(fallback)
 
 /** A line of small text, as a multiple of its size. */
 private const val LINE_HEIGHT_OF_ONE = 1.2f
