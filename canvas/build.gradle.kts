@@ -29,6 +29,7 @@ kotlin {
         jvmTest.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.ui.test)
+            implementation(libs.roborazzi.composeDesktop)
         }
         jvmTest {
             languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
@@ -38,4 +39,40 @@ kotlin {
 
 compose.resources {
     generateResClass = never
+}
+
+// The goldens in canvas/screenshots are recorded on Linux by the Tests workflow's record run, never
+// on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
+val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
+
+tasks.withType<AbstractTestTask>().configureEach {
+    if (name != "screenshotTest") filter.excludeTestsMatching(screenshotTestPackage)
+}
+
+val recordScreenshots = providers.gradleProperty("record").isPresent
+
+tasks.register<Test>("screenshotTest") {
+    group = "verification"
+    description = "Renders the canvas in every state and diffs it against the committed golden."
+
+    val jvmTestCompilation = kotlin.targets.getByName("jvm").compilations.getByName("test")
+    testClassesDirs = jvmTestCompilation.output.classesDirs
+    classpath = jvmTestCompilation.output.allOutputs + (jvmTestCompilation.runtimeDependencyFiles ?: files())
+    filter.includeTestsMatching(screenshotTestPackage)
+
+    // Read inside the test JVM: set on the command line they would reach only the daemon.
+    systemProperty("roborazzi.test.record", recordScreenshots.toString())
+    systemProperty("roborazzi.test.verify", (!recordScreenshots).toString())
+    systemProperty("roborazzi.test.compare", (!recordScreenshots).toString())
+    systemProperty("roborazzi.output.dir", layout.buildDirectory.dir("outputs/roborazzi").get().asFile.path)
+
+    // The goldens are the input when verifying, so an edited PNG re-runs the task.
+    if (recordScreenshots) {
+        outputs.upToDateWhen { false }
+    } else {
+        inputs.dir(layout.projectDirectory.dir("screenshots"))
+            .withPropertyName("goldens")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    }
+    maxParallelForks = 1
 }

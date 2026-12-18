@@ -98,7 +98,7 @@ fun CanvasScreen(
  * any state without a ViewModel.
  */
 @Composable
-fun CanvasEditor(
+internal fun CanvasEditor(
     state: CanvasUiState,
     onIntent: (CanvasIntent) -> Unit,
     onBack: () -> Unit,

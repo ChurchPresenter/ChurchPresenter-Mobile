@@ -10,7 +10,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.SelectionAction
  * tests so a rename cannot drift. Labels come from compose-resources, which render
  * empty on the wasmJs test runtime — see AGENT.md, "tag it, don't count it".
  */
-object CanvasTags {
+internal object CanvasTags {
     const val SCREEN = "canvas:screen"
     const val BACK = "canvas:back"
     const val UNDO = "canvas:undo"

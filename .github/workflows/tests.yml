@@ -340,7 +340,7 @@ jobs:
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest --continue
+        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest :canvas:screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
@@ -351,6 +351,7 @@ jobs:
           path: |
             composeApp/build/outputs/roborazzi/
             composables/build/outputs/roborazzi/
+            canvas/build/outputs/roborazzi/
           if-no-files-found: ignore
       - name: Keep the results for the report
         if: ${{ !cancelled() && !inputs.record }}
@@ -362,13 +363,14 @@ jobs:
           path: |
             composeApp/build/test-results/screenshotTest/
             composables/build/test-results/screenshotTest/
+            canvas/build/test-results/screenshotTest/
 
       # The record path, run by hand from the Actions tab when a change is MEANT to move the pixels:
       # it redraws every golden on this runner and uploads them. Deliberately NOT a push back to the
       # branch: goldens are the thing being reviewed.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest :canvas:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -382,6 +384,13 @@ jobs:
         with:
           name: composables-screenshots-linux
           path: composables/screenshots/
+          if-no-files-found: error
+      - name: Upload recorded canvas goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: canvas-screenshots-linux
+          path: canvas/screenshots/
           if-no-files-found: error
 
   # The Gradle build's resolved dependency graph, submitted to GitHub so Dependabot alerts cover it (a

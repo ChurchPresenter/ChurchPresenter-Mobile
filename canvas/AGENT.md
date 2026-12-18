@@ -36,10 +36,19 @@ Keep them.
 |---|---|
 | `commonTest` | the reducer, the view model (history, saving, pictures, Go Live and End Live), the projection router |
 | `jvmTest` | the editor's UI tests (they compose, so they need Skia) and projecting captured frames, which needs Skia's PNG encoder |
+| `jvmTest`, `screenshot` package | golden images of the editor in every state, against `canvas/screenshots/`; only `:canvas:screenshotTest` runs them |
 
 `present/FakeCanvasProjection` stands in for the app's projectors. `testutil/` (`runVmTest`,
 `InMemoryFileStorage`) and `ui/UiHarness.kt` are copies of the app's, and `model/CanvasLogicFixtures`
-has a copy in `:local-content`; change them together. The canvas's screenshot tests stay in `:composeApp`, with the other goldens.
+has a copy in `:local-content`; change them together.
+
+### Screenshots
+
+`screenshot/Screenshots.kt` is a cut-down copy of the app's harness, framed the same way, so the
+goldens compare like the app's. They are Linux images: re-record them on CI as the root
+`AGENT.md` describes, and take this module's set from the `canvas-screenshots-linux` artifact
+(`gh run download <run-id> -n canvas-screenshots-linux -D /tmp/canvas-goldens`, then copy it over
+`canvas/screenshots/`). Never commit a Mac `-Precord`.
 
 Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Canvas` row
 in `.github/ci/plan_ci.py`.
