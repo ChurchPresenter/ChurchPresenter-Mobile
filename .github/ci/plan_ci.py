@@ -26,6 +26,7 @@ import sys
 MODULES = [
     ("bible-formats", "Bible formats", 0.5, [":bible-formats:jacocoTestCoverageVerification"]),
     ("calendar-core", "Calendar core", 0.5, [":calendar-core:jacocoTestCoverageVerification"]),
+    ("canvas", "Canvas", 1.5, [":canvas:jacocoTestCoverageVerification"]),
     ("composables", "Composables", 1.0, [":composables:jacocoTestCoverageVerification"]),
     ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
     ("desktop-link", "Desktop link", 0.5, [":desktop-link:jacocoTestCoverageVerification"]),
