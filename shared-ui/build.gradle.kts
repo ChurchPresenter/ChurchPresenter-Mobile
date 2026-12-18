@@ -14,7 +14,6 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // api, as on the desktop: callers see the same Res and the same components.
             api(projects.composables)
             api(projects.icons)
             api(projects.settings)

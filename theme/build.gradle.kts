@@ -18,10 +18,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.compose.material3)
-            // api: callers use Color, Shape, Dp and TextStyle from the tokens directly,
-            // and AppTheme sets up Material's own theme.
             api(libs.compose.ui)
-            // ThemeMode, which AppTheme takes, is plain data and lives in :core-models.
             api(projects.coreModels)
             implementation(libs.compose.foundation)
             implementation(libs.compose.runtime)

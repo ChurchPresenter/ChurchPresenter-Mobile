@@ -802,7 +802,6 @@ kotlin {
         }
 
         getByName("mobileMain").dependencies {
-            // Embedded presentation server — standalone mode only.
             implementation(libs.ktor.server.cio)
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.websockets)
@@ -812,17 +811,13 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
-            // QR code scanner — built into the app, no Play Services: CameraX for the camera,
-            // ZXing to decode
             implementation(libs.androidx.camera.camera2)
             implementation(libs.androidx.camera.lifecycle)
             implementation(libs.androidx.camera.view)
             implementation(libs.androidx.core.splashscreen)
-            // Animates a GIF backdrop; without it Coil draws only the first frame.
             implementation(libs.coil.gif)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.cryptography.provider.jdk)
-            // Firebase — BOM version is enforced via the top-level dependencies block
             implementation(libs.firebase.analytics)
             implementation(libs.firebase.config)
             implementation(libs.firebase.crashlytics)
@@ -843,7 +838,6 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
-            // `api` because the iOS framework exports both: Swift sets their bridges (see `export` above).
             api(projects.diagnostics)
             api(projects.telemetry)
             implementation(libs.androidx.lifecycle.runtimeCompose)
@@ -857,14 +851,12 @@ kotlin {
             implementation(libs.compose.ui)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.cryptography.core)
-            // Calendar maths for the CCLI report: local-date ranges, month buckets, labels.
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization)
             implementation(libs.ktor.client.contentNegotiation)
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.websockets)
             implementation(libs.ktor.serialization.json)
-            // QR generation for the standalone display URL (QrScanButton only scans).
             implementation(libs.qrose)
             implementation(projects.bibleFormats)
             implementation(projects.composables)
@@ -909,7 +901,6 @@ kotlin {
         // Kept out of commonTest for exactly that reason — jsBrowserTest, the main
         // gate, must not pick them up. Run with :composeApp:wasmJsBrowserTest.
         jvmMain.dependencies {
-            // The calendar relay's AES-GCM: one API in commonMain, the platform's own crypto behind it.
             implementation(libs.cryptography.provider.jdk)
         }
         // Compose UI tests live in commonTest with the rest of the suite, and need
@@ -947,10 +938,6 @@ kotlin {
             implementation(libs.ktor.server.cio)
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.websockets)
-            // Screenshot testing. Roborazzi's compose-desktop artifact captures the
-            // Skia surface a runComposeUiTest already renders on, so the golden
-            // images come from the same runtime — and the same composables — as the
-            // behavioural UI tests next to them. No Robolectric: see AGENT.md.
             implementation(libs.roborazzi.composeDesktop)
         }
     }

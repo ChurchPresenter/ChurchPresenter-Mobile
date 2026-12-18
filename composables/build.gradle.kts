@@ -33,7 +33,6 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            // api: every component is drawn from it, and callers theme their screens with it.
             api(projects.theme)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
@@ -41,7 +40,6 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.ui)
             implementation(libs.kotlinx.datetime)
-            // The glyphs the components draw themselves: error, warning, back, menu.
             implementation(projects.icons)
         }
         commonTest.dependencies {
@@ -53,7 +51,6 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.ui.test)
             implementation(libs.kotlinx.coroutines.test)
-            // Screenshot goldens; only `screenshotTest` runs them (below).
             implementation(libs.roborazzi.composeDesktop)
         }
         // The screenshot harness passes ComposeUiTest blocks around; declared once, as in :composeApp.
