@@ -152,3 +152,13 @@ tasks.register<Test>("screenshotTest") {
     }
     maxParallelForks = 1
 }
+
+// Below cp.coverage-floors' 85% default only because Kotlin 2.5 (#132) puts throwOnFailure ahead
+// of each suspend lambda's state switch, which JaCoCo (0.8.16 included) no longer filters as
+// compiler-made. Same suite, same lines covered. Re-based with the owner's OK (2026-12-18), at the
+// measured figure rounded down; remove when JaCoCo filters it.
+// Measured: branch 83.8, complexity 84.1.
+extra["coverageFloors"] = mapOf(
+    "BRANCH" to "0.83",
+    "COMPLEXITY" to "0.84",
+)
