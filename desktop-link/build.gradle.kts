@@ -26,12 +26,3 @@ kotlin {
         }
     }
 }
-
-// Below cp.coverage-floors' 85% default only because Kotlin 2.5 (#132) puts throwOnFailure ahead
-// of each suspend lambda's state switch, which JaCoCo (0.8.16 included) no longer filters as
-// compiler-made. Same suite, same lines covered. Re-based with the owner's OK (2026-12-18), at the
-// measured figure rounded down; remove when JaCoCo filters it.
-// Measured: complexity 80.9 (85 or more on Kotlin 2.4).
-extra["coverageFloors"] = mapOf(
-    "COMPLEXITY" to "0.80",
-)
