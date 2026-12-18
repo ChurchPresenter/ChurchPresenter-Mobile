@@ -33,15 +33,16 @@ dependencyResolutionManagement {
     }
 }
 
+include(":composables")
 include(":composeApp")
-include(":signage-core")
+include(":core-models")
 include(":detekt-rules")
 include(":diagnostics")
-include(":song-chords")
-include(":core-models")
-include(":settings")
-include(":telemetry")
-include(":strings")
 include(":icons")
+include(":settings")
+include(":shared-ui")
+include(":signage-core")
+include(":song-chords")
+include(":strings")
+include(":telemetry")
 include(":theme")
-include(":composables")

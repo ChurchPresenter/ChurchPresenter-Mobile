@@ -111,9 +111,9 @@ class SettingsModeTest {
         AppModeHolder.set(settings, AppMode.STANDALONE)
         showSettings(settings, section = null)
 
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.COMPUTER)))
-        assertFalse(exists(UiTags.settingsSection(SettingsSection.SERVER)))
-        assertFalse(exists(UiTags.settingsSection(SettingsSection.DEVICE)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.COMPUTER.name)))
+        assertFalse(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
+        assertFalse(exists(UiTags.settingsSection(SettingsSection.DEVICE.name)))
     }
 
     @Test

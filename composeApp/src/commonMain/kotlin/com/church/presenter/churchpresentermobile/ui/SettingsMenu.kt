@@ -93,7 +93,7 @@ internal fun SettingsSectionList(
                         tint = colors.groupTint(group, appMode),
                         selected = section == current,
                         onClick = { onSelect(section) },
-                        modifier = Modifier.testTag(UiTags.settingsSection(section)),
+                        modifier = Modifier.testTag(UiTags.settingsSection(section.name)),
                     )
                 }
             }
@@ -186,7 +186,7 @@ internal fun SettingsMenu(
                         section = section,
                         tint = colors.groupTint(group, appMode),
                         onClick = { onSelect(section) },
-                        modifier = Modifier.testTag(UiTags.settingsSection(section)),
+                        modifier = Modifier.testTag(UiTags.settingsSection(section.name)),
                     )
                 }
             }
@@ -230,7 +230,7 @@ private fun MenuTop(
             appMode = appMode,
             selected = modeSelected,
             onClick = { onSelect(SettingsSection.MODE) },
-            modifier = Modifier.testTag(UiTags.settingsSection(SettingsSection.MODE)),
+            modifier = Modifier.testTag(UiTags.settingsSection(SettingsSection.MODE.name)),
         )
     }
     if (status != null) {

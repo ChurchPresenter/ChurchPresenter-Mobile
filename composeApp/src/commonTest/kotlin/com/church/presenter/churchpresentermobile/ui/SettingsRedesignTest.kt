@@ -108,7 +108,7 @@ class SettingsRedesignTest {
 
         backToMenu()
 
-        awaitThat { exists(UiTags.settingsSection(SettingsSection.SERVER)) }
+        awaitThat { exists(UiTags.settingsSection(SettingsSection.SERVER.name)) }
         assertFalse(exists(UiTags.SETTINGS_BACK))
     }
 
@@ -160,8 +160,8 @@ class SettingsRedesignTest {
     fun theTabletListsEveryPageBesideTheOneOpen() = runComposeUiTest {
         showSettings(storedSettings(host = "192.168.1.10"), section = SettingsSection.ABOUT, twoPane = true)
 
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER)))
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.DIAGNOSTICS)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.DIAGNOSTICS.name)))
         assertFalse(exists(UiTags.SETTINGS_BACK))
     }
 }

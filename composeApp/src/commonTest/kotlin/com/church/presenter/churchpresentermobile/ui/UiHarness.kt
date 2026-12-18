@@ -20,6 +20,9 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 /**
  * Shared setup for the app screens' UI tests.
  *
+ * :shared-ui keeps a copy of showScreen, isShowing and awaitThat (shared-ui/src/jvmTest/.../ui/UiHarness.kt)
+ * for its own tests; change both together.
+ *
  * Controls are reached by their [UiTags], not by position — see the
  * "tag it, don't count it" section of AGENT.md. Content the operator or the
  * desktop supplied (a song title, an error message) is plain data and is
