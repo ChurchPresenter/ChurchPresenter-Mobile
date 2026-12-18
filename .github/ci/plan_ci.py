@@ -32,6 +32,7 @@ MODULES = [
     ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
     ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
     ("http-client", "HTTP client", 0.3, [":http-client:jacocoTestCoverageVerification"]),
+    ("local-content", "Local content", 1, [":local-content:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
     ("shared-ui", "Shared UI", 1, [":shared-ui:jacocoTestCoverageVerification"]),
     ("signage-core", "Signage core", 0.1, [":signage-core:jacocoTestCoverageVerification"]),

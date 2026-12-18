@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.present
 
+import org.jetbrains.compose.resources.decodeToImageBitmap
+
 /**
  * The longest edge a photo is kept at, in pixels.
  *
@@ -21,3 +23,7 @@ const val PHOTO_MAX_EDGE: Int = 1920
  * be, which is a far better failure than a blank slide mid-service.
  */
 expect fun downscaleImage(bytes: ByteArray, maxEdge: Int = PHOTO_MAX_EDGE): ByteArray
+
+/** [bytes]' size as a decoded picture, or null when they will not decode. */
+fun decodedImageSize(bytes: ByteArray): Pair<Int, Int>? =
+    runCatching { bytes.decodeToImageBitmap() }.getOrNull()?.let { it.width to it.height }

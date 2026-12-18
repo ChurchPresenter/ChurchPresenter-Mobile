@@ -865,6 +865,7 @@ kotlin {
             implementation(projects.fileStore)
             implementation(projects.httpClient)
             implementation(projects.icons)
+            implementation(projects.localContent)
             implementation(projects.settings)
             implementation(projects.sharedUi)
             implementation(projects.songChords)
