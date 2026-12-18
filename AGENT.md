@@ -423,12 +423,11 @@ detekt's own rules that is:
   `BlockingCallOnEventThread` (disk, network, decode or sleep inside a
   composable) and `ThemeTokensOnly` (a color, shape, radius, text size or font
   literal). See `detekt-rules/AGENT.md`.
-- ⏳ **Not gated yet, on purpose, each to be closed as the app is broken up:**
+- ⏳ **Not gated yet, on purpose, to be closed as the app is broken up:**
   `ThemeTokensOnly` skips `composeApp` (it had 373 findings when the rule
   arrived — 181 Material imports, the rest literals) — a screen comes under it
-  when it moves into its own module, so fix its findings then; and
-  `:signage-core` has no coverage floor until it is re-synced from Signage.
-  Never add another module to either list.
+  when it moves into its own module, so fix its findings then. Never add
+  another module to that list.
 
 ### NEVER add a detekt baseline entry — fix the finding
 

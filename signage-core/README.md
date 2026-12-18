@@ -8,4 +8,4 @@ The desktop keeps its own copy (`ChurchPresenter/signage-core`) the same way. **
 Signage repo first**, then copy the files here and to the desktop; a change made only here is lost
 at the next copy.
 
-Copied from Signage `0178bf6`, plus `Platform.ANDROID_TV`.
+Copied from Signage `07a463c`, reformatted by this build's ktlint rules.
