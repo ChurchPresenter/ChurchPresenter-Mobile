@@ -1,0 +1,27 @@
+plugins {
+    id("cp.kmp-module")
+}
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.ktor.client.core)
+            implementation(libs.kotlinx.serialization)
+            implementation(libs.ktor.client.websockets)
+            implementation(projects.coreModels)
+            implementation(projects.diagnostics)
+            implementation(projects.httpClient)
+            implementation(projects.settings)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.client.mock)
+        }
+        jvmTest.dependencies {
+            implementation(libs.ktor.client.okhttp)
+            implementation(libs.ktor.server.cio)
+            implementation(libs.ktor.server.core)
+            implementation(libs.ktor.server.websockets)
+        }
+    }
+}

@@ -28,6 +28,7 @@ MODULES = [
     ("calendar-core", "Calendar core", 0.5, [":calendar-core:jacocoTestCoverageVerification"]),
     ("composables", "Composables", 1.0, [":composables:jacocoTestCoverageVerification"]),
     ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
+    ("desktop-link", "Desktop link", 0.5, [":desktop-link:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
     ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
     ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
