@@ -739,9 +739,9 @@ kotlin {
             isStatic = true
             // Swift reaches into :diagnostics (IosCrashlyticsReporterBridge), so its classes are
             // exported under their own names rather than hidden behind a module prefix.
-            export(project(":diagnostics"))
+            export(projects.diagnostics)
             // Likewise IosAnalyticsBridge, set from iOSApp.swift.
-            export(project(":telemetry"))
+            export(projects.telemetry)
             freeCompilerArgs += listOf("-Xbinary=bundleId=com.church.presenter.churchpresentermobile")
         }
     }
@@ -814,7 +814,7 @@ kotlin {
 
 
         androidMain.dependencies {
-            implementation(project(":signage-core"))
+            implementation(projects.signageCore)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.okhttp)
@@ -848,30 +848,19 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
-            // Reading and writing Bible files (see bible-formats/AGENT.md).
-            implementation(project(":bible-formats"))
-            // The shared components, restyled Material3 (see composables/AGENT.md).
-            implementation(project(":composables"))
-            // The app's plain data (see core-models/AGENT.md).
-            implementation(project(":core-models"))
-            // Logging, crash reporting and the platform basics. `api` because the iOS framework
-            // exports it: Swift sets IosCrashlyticsReporterBridge.reporter (see the framework below).
-            api(project(":diagnostics"))
-            // The app's icons as vector XML (see icons/build.gradle.kts).
-            implementation(project(":icons"))
-            // What the operator chose, and where it is kept (see settings/AGENT.md).
-            implementation(project(":settings"))
-            // The UI helpers several screens share (see shared-ui/AGENT.md).
-            implementation(project(":shared-ui"))
-            // What a chord is (see song-chords/AGENT.md).
-            implementation(project(":song-chords"))
-            // Every user-facing string, in every locale (see strings/build.gradle.kts).
-            implementation(project(":strings"))
-            // Analytics and remote config. `api` because the iOS framework exports it: Swift sets
-            // IosAnalyticsBridge.reporter (see the framework below).
-            api(project(":telemetry"))
-            // Design tokens and AppTheme (see theme/build.gradle.kts).
-            implementation(project(":theme"))
+            // `api` because the iOS framework exports both: Swift sets their bridges (see `export` above).
+            api(projects.diagnostics)
+            api(projects.telemetry)
+            implementation(projects.bibleFormats)
+            implementation(projects.composables)
+            implementation(projects.coreModels)
+            implementation(projects.fileStore)
+            implementation(projects.icons)
+            implementation(projects.settings)
+            implementation(projects.sharedUi)
+            implementation(projects.songChords)
+            implementation(projects.strings)
+            implementation(projects.theme)
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

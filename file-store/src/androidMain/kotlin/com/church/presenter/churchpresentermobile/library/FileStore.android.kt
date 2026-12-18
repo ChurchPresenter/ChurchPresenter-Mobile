@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.library
 
-import com.church.presenter.churchpresentermobile.model.getAppContext
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.util.appContext
 import java.io.File
 
 private const val TAG = "FileStorage"
@@ -11,7 +11,7 @@ private const val DIRECTORY = "library"
 class AndroidFileStore : FileStore {
 
     private val root: File?
-        get() = getAppContext()?.filesDir?.let { File(it, DIRECTORY).apply { mkdirs() } }
+        get() = appContext()?.filesDir?.let { File(it, DIRECTORY).apply { mkdirs() } }
 
     override fun read(name: String): String? = runCatching {
         val file = File(root ?: return null, name)

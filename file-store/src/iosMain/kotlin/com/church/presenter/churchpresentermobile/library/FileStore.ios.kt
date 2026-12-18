@@ -72,8 +72,7 @@ class IosFileStore : FileStore {
 
     override fun list(): List<String> = runCatching {
         val path = root ?: return emptyList()
-        @Suppress("UNCHECKED_CAST")
-        (manager.contentsOfDirectoryAtPath(path, error = null) as? List<String>).orEmpty()
+        manager.contentsOfDirectoryAtPath(path, error = null).orEmpty().filterIsInstance<String>()
     }.getOrDefault(emptyList())
 
     override fun sizeBytes(name: String): Long = runCatching {

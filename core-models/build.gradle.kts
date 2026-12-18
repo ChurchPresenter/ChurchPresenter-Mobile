@@ -15,7 +15,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(project(":song-chords"))
+            api(projects.songChords)
             api(libs.kotlinx.serialization)
             api(libs.kotlinx.datetime)
         }

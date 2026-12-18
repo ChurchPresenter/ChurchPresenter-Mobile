@@ -15,11 +15,11 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             // api, as on the desktop: callers see the same Res and the same components.
-            api(project(":composables"))
-            api(project(":icons"))
-            api(project(":settings"))
-            api(project(":strings"))
-            implementation(project(":diagnostics"))
+            api(projects.composables)
+            api(projects.icons)
+            api(projects.settings)
+            api(projects.strings)
+            implementation(projects.diagnostics)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
