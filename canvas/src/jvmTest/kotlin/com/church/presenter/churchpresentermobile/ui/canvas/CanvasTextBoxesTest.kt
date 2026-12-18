@@ -9,7 +9,10 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.CanvasDocument
 import com.church.presenter.churchpresentermobile.model.CanvasElement
+import com.church.presenter.churchpresentermobile.model.CanvasInk
 import com.church.presenter.churchpresentermobile.model.CanvasPage
+import com.church.presenter.churchpresentermobile.model.CanvasShape
+import com.church.presenter.churchpresentermobile.model.ShapeFill
 import com.church.presenter.churchpresentermobile.model.TextOptions
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_type_here
@@ -24,7 +27,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** The words on the page: a bulleted list, a highlighted line, plain body text, and an empty box being typed in. */
+/** The words on the page: a bulleted list, a highlighted line, plain body text, a shape's label, and an empty box being typed in. */
 @OptIn(ExperimentalTestApi::class)
 class CanvasTextBoxesTest {
 
@@ -48,6 +51,18 @@ class CanvasTextBoxesTest {
         )
         onNode(hasTestTag(CanvasTags.element("h")) and hasText("Marked"), useUnmergedTree = true).assertExists()
         onNodeWithText("Body words").assertExists()
+    }
+
+    @Test
+    fun aShapeShowsItsWordsFilledOrNot() = runComposeUiTest {
+        showCanvas(
+            page(
+                CanvasElement.Shape("f", 100f, 100f, 300f, 160f, CanvasShape.RECTANGLE, CanvasInk.RED, text = "Filled", fill = ShapeFill.GREEN),
+                CanvasElement.Shape("o", 100f, 400f, 300f, 160f, CanvasShape.ELLIPSE, CanvasInk.RED, text = "Outline"),
+            ),
+        )
+        onNodeWithText("Filled").assertExists()
+        onNodeWithText("Outline").assertExists()
     }
 
     @Test
