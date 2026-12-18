@@ -1,3 +1,13 @@
+buildscript {
+    dependencies {
+        constraints {
+            classpath(libs.bouncycastle.bcpkix) { because("AGP brings 1.80.2: GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26") }
+            classpath(libs.bouncycastle.bcprov) { because("AGP brings 1.80.2: GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26") }
+            classpath(libs.bouncycastle.bcutil) { because("AGP brings 1.80.2: GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26") }
+        }
+    }
+}
+
 plugins {
     // this is necessary to avoid the plugins to be loaded multiple times
     // in each subproject's classloader
