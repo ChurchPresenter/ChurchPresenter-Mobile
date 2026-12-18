@@ -396,8 +396,8 @@ internal object UiTags {
     /** One segment of the mode control (Remote / Standalone). */
     fun settingsMode(index: Int) = "settings:mode:$index"
 
-    /** One entry of the tablet's section list beside the form. */
-    fun settingsSection(section: SettingsSection) = "settings:section:${section.name.lowercase()}"
+    // One entry of the tablet's section list: UiTags.settingsSection, beside SettingsSection in
+    // :composeApp, since the sections are the app's.
 
     // ── The first-run mode picker ────────────────────────────────────────
     /** One mode's card, on a phone or a tablet. */

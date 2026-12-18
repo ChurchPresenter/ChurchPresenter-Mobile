@@ -24,16 +24,17 @@ import sys
 
 # (directory, JUnit check name, CI minutes of its suite, tasks)
 MODULES = [
-    ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
     ("composables", "Composables", 1.0, [":composables:jacocoTestCoverageVerification"]),
+    ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
     ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
-    ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
-    ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
-    ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
+    ("shared-ui", "Shared UI", 1, [":shared-ui:jacocoTestCoverageVerification"]),
     # No floor until it is re-synced from the Signage repo (see its build file).
     ("signage-core", "Signage core", 0.1, [":signage-core:test"]),
+    ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
+    ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
+    ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
 ]
 
 # Modules in the graph that are not in MODULES on purpose: the app runs on every change, and the

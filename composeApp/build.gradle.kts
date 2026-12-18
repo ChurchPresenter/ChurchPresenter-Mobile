@@ -848,30 +848,32 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
-            // Every user-facing string, in every locale (see strings/build.gradle.kts).
-            implementation(project(":strings"))
+            // The shared components, restyled Material3 (see composables/AGENT.md).
+            implementation(project(":composables"))
+            // The app's plain data (see core-models/AGENT.md).
+            implementation(project(":core-models"))
             // Logging, crash reporting and the platform basics. `api` because the iOS framework
             // exports it: Swift sets IosCrashlyticsReporterBridge.reporter (see the framework below).
             api(project(":diagnostics"))
-            // What a chord is (see song-chords/AGENT.md).
-            implementation(project(":song-chords"))
-            // The app's plain data (see core-models/AGENT.md).
-            implementation(project(":core-models"))
+            // The app's icons as vector XML (see icons/build.gradle.kts).
+            implementation(project(":icons"))
             // What the operator chose, and where it is kept (see settings/AGENT.md).
             implementation(project(":settings"))
+            // The UI helpers several screens share (see shared-ui/AGENT.md).
+            implementation(project(":shared-ui"))
+            // What a chord is (see song-chords/AGENT.md).
+            implementation(project(":song-chords"))
+            // Every user-facing string, in every locale (see strings/build.gradle.kts).
+            implementation(project(":strings"))
             // Analytics and remote config. `api` because the iOS framework exports it: Swift sets
             // IosAnalyticsBridge.reporter (see the framework below).
             api(project(":telemetry"))
+            // Design tokens and AppTheme (see theme/build.gradle.kts).
+            implementation(project(":theme"))
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
-            // The app's icons as vector XML (see icons/build.gradle.kts).
-            implementation(project(":icons"))
-            // Design tokens and AppTheme (see theme/build.gradle.kts).
-            implementation(project(":theme"))
-            // The shared components, restyled Material3 (see composables/AGENT.md).
-            implementation(project(":composables"))
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor)
             implementation(libs.compose.ui)

@@ -33,10 +33,10 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            // api: every component is drawn from it, and callers theme their screens with it.
-            api(project(":theme"))
             // The glyphs the components draw themselves: error, warning, back, menu.
             implementation(project(":icons"))
+            // api: every component is drawn from it, and callers theme their screens with it.
+            api(project(":theme"))
             implementation(libs.compose.components.resources)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

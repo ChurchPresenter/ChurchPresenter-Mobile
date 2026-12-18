@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,17 +46,13 @@ fun EmptyState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
         ) {
-            Text(
+            BasicText(
                 text = title,
-                color = colors.text,
-                style = AppTheme.typography.labelLarge,
-                textAlign = TextAlign.Center,
+                style = AppTheme.typography.labelLarge.copy(color = colors.text, textAlign = TextAlign.Center),
             )
-            Text(
+            BasicText(
                 text = body,
-                color = colors.muted,
-                style = AppTheme.typography.caption,
-                textAlign = TextAlign.Center,
+                style = AppTheme.typography.caption.copy(color = colors.muted, textAlign = TextAlign.Center),
             )
             if (actionLabel != null && actionIcon != null && onAction != null) {
                 // Bounded so the button does not stretch the width of a tablet.

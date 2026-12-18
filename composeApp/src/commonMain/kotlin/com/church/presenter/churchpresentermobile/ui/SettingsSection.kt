@@ -175,3 +175,10 @@ internal fun connectionSummary(state: StatusUiState): ConnectionSummary = when (
         if (state.warnings.isEmpty()) ConnectionSummary(Res.string.settings_connection_connected, ConnectionTone.GOOD)
         else ConnectionSummary(Res.string.settings_connection_limited, ConnectionTone.WARNING)
 }
+
+/**
+ * The test tag of one entry of the tablet's section list beside the form. Lives beside the sections,
+ * not in [UiTags] itself, because [UiTags] is in :shared-ui and the sections are the app's.
+ */
+@Suppress("UnusedReceiverParameter") // Read as UiTags.settingsSection(…), like every other tag.
+fun UiTags.settingsSection(section: SettingsSection) = "settings:section:${section.name.lowercase()}"
