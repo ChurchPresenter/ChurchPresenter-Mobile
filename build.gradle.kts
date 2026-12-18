@@ -1,3 +1,21 @@
+// AGP brings Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26) and Guava 33.4.0
+// (GHSA-xxph-c9ww-hj94) onto the build classpath, and into every module through its lint tool. Both
+// are held at the catalog's patched versions here, in every module below, and in build-logic; Guava
+// keeps the flavor (-jre or -android) that was asked for.
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.eachDependency {
+            when (requested.group) {
+                "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "com.google.guava" -> if (requested.name == "guava") {
+                    val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
+                    useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
+                }
+            }
+        }
+    }
+}
+
 plugins {
     // this is necessary to avoid the plugins to be loaded multiple times
     // in each subproject's classloader
@@ -10,6 +28,20 @@ plugins {
     alias(libs.plugins.googleServices) apply false
     alias(libs.plugins.firebaseCrashlytics) apply false
     alias(libs.plugins.detekt) apply false
+}
+
+subprojects {
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            when (requested.group) {
+                "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "com.google.guava" -> if (requested.name == "guava") {
+                    val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
+                    useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
+                }
+            }
+        }
+    }
 }
 
 // What every module used to repeat -- detekt and its plugins, the JaCoCo floor, the test
