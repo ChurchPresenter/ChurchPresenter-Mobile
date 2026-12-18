@@ -191,27 +191,27 @@ data class SongDetail(
     val title: String? = null,
     val tune: String? = null,
     val author: String? = null,
-    @SerialName("book-name")    val bookNameKebab: String? = null,
-    @SerialName("bookName")     val bookNameCamel: String? = null,
-    @SerialName("book_name")    val bookNameSnake: String? = null,
-    @SerialName("songbook")     val songbook: String? = null,
-    @SerialName("song-book")    val songBookKebab: String? = null,
+    @SerialName("book-name") val bookNameKebab: String? = null,
+    @SerialName("bookName") val bookNameCamel: String? = null,
+    @SerialName("book_name") val bookNameSnake: String? = null,
+    @SerialName("songbook") val songbook: String? = null,
+    @SerialName("song-book") val songBookKebab: String? = null,
     // Verse arrays — every common container name
     val verses: List<SongVerse>? = null,
     val sections: List<SongVerse>? = null,
     val lyrics: List<SongVerse>? = null,
     val slides: List<SongVerse>? = null,
     val stanzas: List<SongVerse>? = null,
-    @SerialName("song-verses")  val songVersesKebab: List<SongVerse>? = null,
-    @SerialName("songVerses")   val songVersesCamel: List<SongVerse>? = null,
-    @SerialName("verse-list")   val verseListKebab: List<SongVerse>? = null,
+    @SerialName("song-verses") val songVersesKebab: List<SongVerse>? = null,
+    @SerialName("songVerses") val songVersesCamel: List<SongVerse>? = null,
+    @SerialName("verse-list") val verseListKebab: List<SongVerse>? = null,
     // Plain-text fallbacks
     val text: String? = null,
     val content: String? = null,
     val words: String? = null,
     val body: String? = null,
-    @SerialName("lyrics-text")  val lyricsTextKebab: String? = null,
-    @SerialName("lyricsText")   val lyricsTextCamel: String? = null,
+    @SerialName("lyrics-text") val lyricsTextKebab: String? = null,
+    @SerialName("lyricsText") val lyricsTextCamel: String? = null,
     /** The order the song is sung in, by section [SongVerse.key]; empty when sung as written. */
     val order: List<String> = emptyList(),
     /** The operator's notes on the song, for the team; never presented. */
@@ -281,5 +281,3 @@ data class SongDetail(
         get() = listOfNotNull(text, content, words, body, lyricsTextKebab, lyricsTextCamel)
             .firstOrNull { it.isNotBlank() }
 }
-
-

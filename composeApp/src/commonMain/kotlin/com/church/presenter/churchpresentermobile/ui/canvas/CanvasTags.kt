@@ -54,7 +54,6 @@ internal object CanvasTags {
 
     fun element(id: String) = "canvas:element:$id"
 
-
     /** A named color in a palette row — an ink or highlighter color by its enum name. */
     fun preset(name: String) = "canvas:preset:${name.lowercase()}"
 

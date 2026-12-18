@@ -77,7 +77,6 @@ internal val BibleBooksPaneWidth: Dp = 280.dp
  */
 internal val BibleChaptersPaneWidth: Dp = 180.dp
 
-
 /**
  * Widest the startup status screen's content grows; beyond it the column is
  * centred. The design draws it at 1000px on a 1366px tablet, with the same

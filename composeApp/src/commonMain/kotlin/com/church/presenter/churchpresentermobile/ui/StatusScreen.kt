@@ -703,7 +703,6 @@ private const val AUTO_ADVANCE_MS = 3000L
 /** How long the check may spin before the screen offers a way out. */
 private const val ESCAPE_HATCH_MS = 5000L
 
-
 /** A tinted, bordered notice: an icon, a bold title, and a line or two under it. */
 @Composable
 private fun NoticeCard(

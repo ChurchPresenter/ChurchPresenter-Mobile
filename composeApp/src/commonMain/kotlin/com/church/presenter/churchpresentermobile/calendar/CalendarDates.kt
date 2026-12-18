@@ -51,4 +51,3 @@ fun monthName(month: Month): String = month.name.lowercase().replaceFirstChar { 
 fun monthTitle(month: YearMonthRef): String = "${monthName(Month(month.month))} ${month.year}"
 
 fun nowIso(): String = Clock.System.now().toString()
-

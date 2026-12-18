@@ -178,9 +178,7 @@ fun PicturesScreen(
 
     val colors = LocalAppColors.current
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
-
         Column(modifier = Modifier.fillMaxSize()) {
-
         // ── Error banner ──────────────────────────────────────────────
         if (error != null) {
             Row(

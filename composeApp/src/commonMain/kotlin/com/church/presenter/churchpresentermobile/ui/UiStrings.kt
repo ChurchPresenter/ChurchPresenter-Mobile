@@ -22,7 +22,6 @@ object UiStrings {
     const val TOAST_NO_SONG_SELECTED    = "No song selected"
 
     fun toastSongAddedToSchedule(title: String) = "\"$title\" added to schedule"
-    fun toastFailedToProject(reason: String)     = "Failed to project song: $reason"
+    fun toastFailedToProject(reason: String) = "Failed to project song: $reason"
     fun toastFailedToAddSchedule(reason: String) = "Failed to add to schedule: $reason"
 }
-

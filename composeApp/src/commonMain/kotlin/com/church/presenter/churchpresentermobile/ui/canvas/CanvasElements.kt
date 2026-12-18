@@ -319,7 +319,6 @@ private fun Modifier.skewed(xDegrees: Float, yDegrees: Float): Modifier =
 
 private const val HALF_TURN = 180f
 
-
 @Composable
 private fun StickyElement(
     element: CanvasElement.Sticky,

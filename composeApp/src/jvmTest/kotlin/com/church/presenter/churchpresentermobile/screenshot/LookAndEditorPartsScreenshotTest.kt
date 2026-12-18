@@ -63,11 +63,6 @@ class LookAndEditorPartsScreenshotTest {
 
     // ── Editor parts ─────────────────────────────────────────────────────
 
-
-
-
-
-
     @Test
     fun problemTextError() = screenshot("problem-text__error") {
         Padded { ProblemText(message = "A song needs a number", isError = true) }

@@ -310,7 +310,6 @@ private fun rememberNewBadges(
     return { destination -> label.takeIf { destination in badged } }
 }
 
-
 @Composable
 private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current

@@ -96,7 +96,6 @@ fun SongsListScreen(
     }
 
     Column(modifier = modifier.fillMaxWidth().background(colors.background)) {
-
         // ── Error banner ──────────────────────────────────────────────────
         if (error != null) ErrorBanner(error, onRefresh)
 

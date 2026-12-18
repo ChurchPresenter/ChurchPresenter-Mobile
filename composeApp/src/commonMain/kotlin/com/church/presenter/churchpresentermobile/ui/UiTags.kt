@@ -23,6 +23,7 @@ internal object UiTags {
     const val SONGS_RETRY = "songs:retry"
     const val SONGS_BOOK_FILTER = "songs:bookFilter"
     const val SONGS_COUNT = "songs:count"
+
     /**
      * The three ways the list can be empty, tagged apart.
      *
@@ -432,7 +433,6 @@ internal object UiTags {
     const val ANNOUNCE_TARGET_HOUR = "announce:targetHour"
     const val ANNOUNCE_TARGET_MINUTE = "announce:targetMinute"
 
-
     /** One preset color, by the swatch group it belongs to and its hex. */
     fun announceSwatch(group: String, hex: String) = "announce:swatch:$group:$hex"
 
@@ -469,6 +469,7 @@ internal object UiTags {
     fun learnPost(slug: String) = "learn:post:$slug"
     const val LEARN_LOAD_MORE = "learn:load-more"
     const val LEARN_NOTE = "learn:note"
+
     /** A blog category chip; null is All. */
     fun learnCategory(key: String?) = "learn:category:${key ?: "all"}"
 }

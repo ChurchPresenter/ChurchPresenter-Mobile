@@ -10,4 +10,3 @@ actual object Logger {
         throwable?.printStackTrace()
     }
 }
-

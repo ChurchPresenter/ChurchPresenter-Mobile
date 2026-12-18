@@ -27,4 +27,3 @@ expect fun PhotoPickerLauncher(
     onPhotoPicked: OnPhotoPickedCallback,
     content: @Composable (launch: () -> Unit) -> Unit,
 )
-

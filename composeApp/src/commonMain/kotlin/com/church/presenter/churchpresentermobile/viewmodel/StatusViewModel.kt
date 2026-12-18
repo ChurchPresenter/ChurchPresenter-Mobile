@@ -21,15 +21,19 @@ private const val TAG = "StatusViewModel"
 /** UI state for the startup status / compatibility screen. */
 sealed class StatusUiState {
     data object Loading : StatusUiState()
+
     /** Status fetched successfully. [warnings] may be empty (all good) or contain issues. */
     data class Success(
         val status: ServerStatus,
         val warnings: List<StatusWarning>,
     ) : StatusUiState()
+
     /** Network/parse error — could not reach the server at all. */
     data class Error(val message: String) : StatusUiState()
+
     /** Reached a host, but it rejected the request (HTTP 401/403 — API key issue). */
     data class Unauthorized(val httpStatus: Int) : StatusUiState()
+
     /** A host answered HTTP at this address, but it is not a ChurchPresenter server. */
     data class NotChurchPresenter(val detail: String) : StatusUiState()
 }
@@ -141,4 +145,3 @@ class StatusViewModel(
         service.closeClient()
     }
 }
-

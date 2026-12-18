@@ -43,6 +43,7 @@ class CalendarSyncEngineTest {
         val records = LinkedHashMap<String, SealedRecord>()
         val tombstones = ArrayList<RemoteTombstone>()
         var presetsBox = ""
+
         /** Records per `changes` page; a smaller number than the records held makes the relay answer `more`. */
         var pageSize = Int.MAX_VALUE
         var clientKey = "clientkeyclientkey01"

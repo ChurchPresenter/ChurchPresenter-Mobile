@@ -42,12 +42,16 @@ private const val MAX_RECONNECT_DELAY_MS = 30_000L
 
 /** Maximum number of attempts for a single [ServerEventService.sendAction] call. */
 private const val WS_MAX_ATTEMPTS = 3
+
 /** Delay between retry attempts in milliseconds. */
 private const val WS_RETRY_DELAY_MS = 500L
+
 /** Timeout for waiting for an approval response (2 minutes — approval dialog may stay open). */
 private const val ACTION_RESPONSE_TIMEOUT_MS = 120_000L
+
 /** Maximum time sendAction() will wait for the WebSocket connection to become ready. */
 private const val WS_CONNECTION_TIMEOUT_MS = 10_000L
+
 /** Maximum time allowed for the actual WebSocket frame write — guards against a hung send on iOS. */
 private const val WS_SEND_TIMEOUT_MS = 5_000L
 
@@ -80,6 +84,7 @@ object WsMessageType {
     const val PROJECT             = "project"
     const val ADD_TO_SCHEDULE     = "add_to_schedule"
     const val ADD_BATCH_TO_SCHEDULE = "add_batch_to_schedule"
+
     // Instant actions (no approval dialog)
     const val SELECT_SONG         = "select_song"
     const val SELECT_SONG_SECTION = "select_song_section"
@@ -88,6 +93,7 @@ object WsMessageType {
     const val SELECT_SLIDE        = "select_slide"
     const val CLEAR               = "clear"
     const val BIBLE_HOLD          = "bible_hold"
+
     // Media transport controls
     const val MEDIA_PLAY_PAUSE    = "media_play_pause"
     const val MEDIA_STOP          = "media_stop"
@@ -197,34 +203,42 @@ class ServerEventService(
     private var pendingResponse: CompletableDeferred<WsResponse>? = null
 
     private val _scheduleUpdated = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `schedule_updated` event. */
     val scheduleUpdated: SharedFlow<Unit> = _scheduleUpdated.asSharedFlow()
 
     private val _songsUpdated = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `songs_updated` event. */
     val songsUpdated: SharedFlow<Unit> = _songsUpdated.asSharedFlow()
 
     private val _displayCleared = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `display_cleared` event. */
     val displayCleared: SharedFlow<Unit> = _displayCleared.asSharedFlow()
 
     private val _bibleUpdated = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `bible_updated` event (e.g. translation switched). */
     val bibleUpdated: SharedFlow<Unit> = _bibleUpdated.asSharedFlow()
 
     private val _presentationUpdated = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `presentation_updated` event. */
     val presentationUpdated: SharedFlow<Unit> = _presentationUpdated.asSharedFlow()
 
     private val _picturesUpdated = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `pictures_updated` event. */
     val picturesUpdated: SharedFlow<Unit> = _picturesUpdated.asSharedFlow()
 
     private val _songSectionSelected = MutableSharedFlow<Int>(extraBufferCapacity = 1)
+
     /** Emits the section index each time the server pushes a `song_section_selected` event. */
     val songSectionSelected: SharedFlow<Int> = _songSectionSelected.asSharedFlow()
 
     private val _questionsUpdated = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     /** Emits [Unit] each time the server pushes a `questions_updated` event (Q&A question added/changed). */
     val questionsUpdated: SharedFlow<Unit> = _questionsUpdated.asSharedFlow()
 
@@ -238,6 +252,7 @@ class ServerEventService(
     val liveSlide: StateFlow<String?> = _liveSlide.asStateFlow()
 
     private val _mediaState = MutableStateFlow<MediaPlaybackState?>(null)
+
     /** Latest desktop media-player state pushed via `media_state_changed` (null when never reported). */
     val mediaState: StateFlow<MediaPlaybackState?> = _mediaState.asStateFlow()
 

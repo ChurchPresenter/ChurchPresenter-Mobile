@@ -15,8 +15,8 @@ plugins {
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.detekt)
-    jacoco
+    id("cp.detekt")
+    id("cp.kmp-coverage")
 }
 
 kotlin {
@@ -80,18 +80,7 @@ android {
     }
 }
 
-// The same detekt ruleset and baseline as :composeApp (see its build file).
-detekt {
-    buildUponDefaultConfig = true
-    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
-    baseline = rootProject.file("config/detekt/baseline.xml")
-    source.setFrom("src")
-    parallel = true
-}
-
-tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
-    jvmTarget = "11"
-}
+// detekt: cp.detekt (build-logic), the same config, baseline and plugins as every module.
 
 // ---------------------------------------------------------------------------
 // Coverage (JaCoCo), set up as in :composeApp (see its build file for the why).
@@ -104,10 +93,6 @@ tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
 // excluded but generated code. Never lower a floor or add an exclusion to make
 // this green: add tests (AGENT.md).
 // ---------------------------------------------------------------------------
-jacoco {
-    toolVersion = libs.versions.jacoco.get()
-}
-
 val jacocoGeneratedExcludes = listOf("**/ComposableSingletons*")
 val jacocoClassesDir = layout.buildDirectory.dir("tmp/jacocoClasses")
 
@@ -149,32 +134,4 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     }
 }
 
-// 85% on every counter: the bar the owner set for this module.
-val coverageFloors = mapOf(
-    "INSTRUCTION" to "0.85",
-    "BRANCH" to "0.85",
-    "LINE" to "0.85",
-    "COMPLEXITY" to "0.85",
-    "METHOD" to "0.85",
-    "CLASS" to "0.85",
-)
-
-tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
-    group = "verification"
-    description = "Fails the build when the theme's coverage drops below the floors."
-    dependsOn("jacocoTestReport")
-    executionData.setFrom(tasks.named<JacocoReport>("jacocoTestReport").map { it.executionData })
-    classDirectories.setFrom(tasks.named<JacocoReport>("jacocoTestReport").map { it.classDirectories })
-    sourceDirectories.setFrom(tasks.named<JacocoReport>("jacocoTestReport").map { it.sourceDirectories })
-    violationRules {
-        rule {
-            coverageFloors.forEach { (counterName, floor) ->
-                limit {
-                    counter = counterName
-                    value = "COVEREDRATIO"
-                    minimum = floor.toBigDecimal()
-                }
-            }
-        }
-    }
-}
+// The floor is cp.kmp-coverage: 85% on all six counters.

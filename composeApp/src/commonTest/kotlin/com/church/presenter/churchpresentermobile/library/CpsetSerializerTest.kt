@@ -25,7 +25,6 @@ class CpsetSerializerTest {
 
     private val encodeWithDefaults = Json { encodeDefaults = true }
 
-
     private fun song(
         id: String,
         number: String = "42",

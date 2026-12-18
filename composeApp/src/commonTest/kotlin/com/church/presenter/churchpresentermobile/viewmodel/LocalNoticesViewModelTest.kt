@@ -52,7 +52,6 @@ class LocalNoticesViewModelTest {
         // is not an empty list that fills in a moment later.
         val f = Fixture(notices = listOf(welcome, giving))
         try {
-
             assertEquals(listOf("a1", "a2"), f.viewModel.notices.value.map { it.id })
         } finally {
             tearDown(f.viewModel)
@@ -63,7 +62,6 @@ class LocalNoticesViewModelTest {
     fun `a notice written in the Library tab appears here without a reload`() = runVmTest {
         val f = Fixture(notices = listOf(welcome))
         try {
-
             f.repository.upsertAnnouncement(giving)
             // The list is stateIn(viewModelScope, Eagerly); let its collector run.
             advanceUntilIdle()
@@ -78,7 +76,6 @@ class LocalNoticesViewModelTest {
     fun `nothing is live before anything is pressed`() = runVmTest {
         val f = Fixture(notices = listOf(welcome))
         try {
-
             assertNull(f.viewModel.liveId.value)
         } finally {
             tearDown(f.viewModel)
@@ -91,7 +88,6 @@ class LocalNoticesViewModelTest {
     fun `projecting a notice puts it on the screen and marks it live`() = runVmTest {
         val f = Fixture(notices = listOf(welcome))
         try {
-
             f.viewModel.project(welcome)
 
             assertEquals("a1", f.viewModel.liveId.value)
@@ -106,7 +102,6 @@ class LocalNoticesViewModelTest {
     fun `the projected slide carries the notice's own words`() = runVmTest {
         val f = Fixture(notices = listOf(welcome))
         try {
-
             f.viewModel.project(welcome)
 
             assertTrue(
@@ -123,7 +118,6 @@ class LocalNoticesViewModelTest {
         // The title is optional; a blank one must not become an empty heading slide.
         val f = Fixture(notices = listOf(giving))
         try {
-
             f.viewModel.project(giving)
 
             assertEquals("a2", f.viewModel.liveId.value)
@@ -186,7 +180,6 @@ class LocalNoticesViewModelTest {
     fun `clearing when nothing is live is harmless`() = runVmTest {
         val f = Fixture(notices = listOf(welcome))
         try {
-
             f.viewModel.clear()
 
             assertNull(f.viewModel.liveId.value)
@@ -203,7 +196,6 @@ class LocalNoticesViewModelTest {
         // live when nothing can possibly be showing it.
         val f = Fixture(notices = listOf(welcome), withPresenter = false)
         try {
-
             f.viewModel.project(welcome)
 
             assertNull(f.viewModel.liveId.value)
@@ -217,7 +209,6 @@ class LocalNoticesViewModelTest {
     fun `with no presenter, clearing is still safe`() = runVmTest {
         val f = Fixture(notices = listOf(welcome), withPresenter = false)
         try {
-
             f.viewModel.clear()
 
             assertNull(f.viewModel.liveId.value)

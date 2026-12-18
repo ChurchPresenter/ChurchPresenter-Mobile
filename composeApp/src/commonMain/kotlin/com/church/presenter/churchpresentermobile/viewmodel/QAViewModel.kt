@@ -40,6 +40,7 @@ class QAViewModel(
     val actionError = _actionError.asStateFlow()
 
     private val _needsAuthorName = MutableStateFlow(appSettings.displayName.isBlank())
+
     /**
      * True while nobody has said who they are, so the add-question dialog should
      * ask. It asks once: the first name given is remembered in Settings, where it
@@ -99,6 +100,7 @@ class QAViewModel(
     fun markDone(id: String) = runAdminAction { service.markDone(id) }
     fun displayQuestion(id: String) = runAdminAction { service.displayQuestion(id) }
     fun deleteQuestion(id: String) = runAdminAction { service.deleteQuestion(id) }
+
     /**
      * Submits a question, attributed to whoever is asking.
      *

@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-
 /** 1,248 — digits grouped by thousands, which common Kotlin has no formatter for. */
 internal fun grouped(value: Int): String {
     val digits = value.toString()

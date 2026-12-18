@@ -63,7 +63,7 @@ actual fun PresentationFilePicker(
                 if (sizeBytes > MAX_FILE_BYTES) {
                     val sizeMb = sizeBytes / (1024 * 1024)
                     val limitMb = MAX_FILE_BYTES / (1024 * 1024)
-                    return@withContext "File is too large (${sizeMb} MB). Maximum supported size is ${limitMb} MB."
+                    return@withContext "File is too large ($sizeMb MB). Maximum supported size is $limitMb MB."
                 }
 
                 val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }

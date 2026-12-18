@@ -30,4 +30,3 @@ expect fun QrScanButton(
  */
 @Composable
 expect fun hasCameraAvailable(): Boolean
-

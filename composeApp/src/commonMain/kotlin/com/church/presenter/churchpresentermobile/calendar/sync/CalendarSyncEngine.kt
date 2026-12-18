@@ -25,8 +25,10 @@ sealed class SyncStatus {
     data object Syncing : SyncStatus()
     data class Synced(val at: String, val pulled: Int, val pushed: Int) : SyncStatus()
     data class Failed(val message: String, val reason: SyncFailReason = SyncFailReason.OTHER) : SyncStatus()
+
     /** The relay no longer accepts this phone: revoked, or the desktop started over with a new key. */
     data object Unauthorized : SyncStatus()
+
     /**
      * The relay refused this phone before it ever synced: the invite it scanned expired before it was
      * used, or another phone used it first. A new invite is the way on, not "enroll again".

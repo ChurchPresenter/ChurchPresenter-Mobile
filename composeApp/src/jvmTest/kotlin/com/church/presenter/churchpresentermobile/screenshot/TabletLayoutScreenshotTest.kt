@@ -444,5 +444,4 @@ class TabletLayoutScreenshotTest {
         positionMs = 42_000,
         mediaType = "video",
     )
-
 }

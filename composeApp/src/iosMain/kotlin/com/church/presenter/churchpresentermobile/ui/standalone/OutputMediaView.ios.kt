@@ -248,7 +248,6 @@ private class CuePlayer {
     private companion object {
         const val MS_PER_SECOND = 1000.0
         const val SEEK_TIMESCALE = 600
-
     }
 }
 

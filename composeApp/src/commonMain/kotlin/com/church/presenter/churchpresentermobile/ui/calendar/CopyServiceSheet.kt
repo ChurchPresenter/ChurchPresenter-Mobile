@@ -149,7 +149,6 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
             modifier = Modifier.weight(CONFIRM_WIDTH).testTag(SheetTags.COPY_CONFIRM),
         )
     }
-
 }
 
 /** How many copies, asked only when the repeat makes more than one. */

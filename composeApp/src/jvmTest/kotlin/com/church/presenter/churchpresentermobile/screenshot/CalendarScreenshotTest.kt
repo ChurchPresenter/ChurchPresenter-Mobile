@@ -45,6 +45,7 @@ class CalendarScreenshotTest {
         val SEPTEMBER = YearMonthRef(2026, 9)
         val SUNDAY = LocalDate(2026, 9, 20)
         val TODAY = LocalDate(2026, 9, 17)
+
         /** The sync line's clock, pinned so the countdown in a golden never moves. */
         val SYNC_NOW: Instant = Instant.parse("2026-09-20T10:00:00Z")
     }

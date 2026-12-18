@@ -6,4 +6,3 @@ import androidx.compose.runtime.Composable
 actual fun AppBackHandler(enabled: Boolean, onBack: () -> Unit) {
     // Web browsers have no system back button to intercept; no-op here.
 }
-

@@ -267,4 +267,3 @@ internal object QaBadge {
     const val DENIED = "denied"
     const val ANSWERED = "answered"
 }
-

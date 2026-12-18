@@ -100,7 +100,6 @@ class LocalSongAdapterTest {
     private fun labels(vararg sections: LocalSongSection): List<String> =
         LocalSongAdapter.sectionLabels(LocalSongAdapter.usableSections(sections.toList()))
 
-
     @Test
     fun `each section type has its own default heading`() {
         val result = labels(
@@ -139,7 +138,6 @@ class LocalSongAdapterTest {
 
         assertEquals(listOf("Verse 1", "Verse 2a", "Verse 3"), result)
     }
-
 
     @Test
     fun `a song with no usable sections has no headings`() {

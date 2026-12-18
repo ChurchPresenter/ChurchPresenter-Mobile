@@ -47,5 +47,3 @@ internal fun SheetTitle(title: String, onClose: () -> Unit, modifier: Modifier =
         )
     }
 }
-
-

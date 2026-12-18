@@ -10,4 +10,3 @@ actual fun PhotoPickerLauncher(
 ) {
     content { /* no-op on web */ }
 }
-

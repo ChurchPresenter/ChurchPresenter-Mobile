@@ -108,4 +108,3 @@ fun GearButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         size = IconButtonSize.Small,
     )
 }
-

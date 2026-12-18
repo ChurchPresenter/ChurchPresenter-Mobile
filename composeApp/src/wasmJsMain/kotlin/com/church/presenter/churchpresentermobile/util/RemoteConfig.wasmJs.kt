@@ -8,4 +8,3 @@ actual object RemoteConfig {
     actual fun getBoolean(key: String, default: Boolean): Boolean = (store[key] as? Boolean) ?: default
     actual fun getLong(key: String, default: Long): Long = (store[key] as? Long) ?: default
 }
-

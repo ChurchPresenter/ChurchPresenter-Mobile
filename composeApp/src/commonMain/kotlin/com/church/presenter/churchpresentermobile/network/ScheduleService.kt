@@ -77,4 +77,3 @@ class ScheduleService(
         client.close()
     }
 }
-

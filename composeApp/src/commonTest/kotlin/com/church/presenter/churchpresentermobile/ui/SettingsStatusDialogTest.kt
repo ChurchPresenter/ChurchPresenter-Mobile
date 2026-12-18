@@ -312,5 +312,4 @@ class SettingsStatusDialogTest {
 
         awaitThat { exists(UiTags.STATUS_DIALOG_CONNECTED) }
     }
-
 }

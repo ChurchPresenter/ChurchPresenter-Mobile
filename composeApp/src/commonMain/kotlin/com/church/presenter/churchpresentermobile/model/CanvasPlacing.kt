@@ -227,4 +227,3 @@ internal fun adjusted(image: CanvasElement.Image, adjust: ImageAdjust): CanvasEl
     ImageAdjust.ROTATE -> image.copy(angle = quarterTurned(image.angle))
     ImageAdjust.REMOVE_BACKGROUND -> image.copy(cutOut = !image.cutOut)
 }
-

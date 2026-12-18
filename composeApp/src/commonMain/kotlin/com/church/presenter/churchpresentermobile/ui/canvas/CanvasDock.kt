@@ -285,4 +285,3 @@ internal fun PageStrip(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit, m
         )
     }
 }
-

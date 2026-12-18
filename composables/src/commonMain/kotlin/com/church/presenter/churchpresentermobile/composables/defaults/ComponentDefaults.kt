@@ -152,6 +152,7 @@ internal object EmptyStateDefaults {
 internal object MobileAlertDialogDefaults {
     /** An alert dialog's widest, so a sentence of body text runs across rather than down. */
     val MaxWidth: Dp = 560.dp
+
     /** A picker dialog's widest: the color picker's sliders and swatches are laid out for it. */
     val PickerMaxWidth: Dp = 400.dp
     val ScreenMargin: Dp = AppSpacing.spacing24
@@ -334,6 +335,7 @@ internal object StepperDefaults {
 internal object MobileMenuDefaults {
     val MinWidth: Dp = 200.dp
     val MaxWidth: Dp = 320.dp
+
     /** 5.5 rows of 48dp with their 2dp gaps, plus the 6dp padding: the half row says it scrolls. */
     val MaxHeight: Dp = 287.dp
     val Padding: Dp = 6.dp
@@ -357,6 +359,7 @@ internal object MobileDatePickerDefaults {
     /** Material's header padding round the "Select date" caption, which the title slot replaces. */
     val HeaderPadding: PaddingValues =
         PaddingValues(start = AppSpacing.spacing24, end = AppSpacing.spacing12, top = AppSpacing.spacing16)
+
     /** Material's padding round the picked date, which the headline slot replaces. */
     val HeadlinePadding: PaddingValues =
         PaddingValues(start = AppSpacing.spacing24, end = AppSpacing.spacing12, bottom = AppSpacing.spacing12)
@@ -371,6 +374,7 @@ internal object MobileBottomSheetDefaults {
     val BottomPadding: Dp = AppSpacing.spacing24
     val Gap: Dp = 10.dp
     val TextInset: Dp = AppSpacing.spacing08
+
     /** The handle's 4dp from the top, itself, and the space under it; the whole sheet drags. */
     val HandleArea: Dp = AppSpacing.spacing20
     val HandleTop: Dp = AppSpacing.spacing04

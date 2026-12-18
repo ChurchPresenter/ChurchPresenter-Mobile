@@ -161,9 +161,11 @@ class CanvasOptionsPanelsTest {
 
         const val PEN_SLIDERS = 3
         const val SLIDER_AT = 0.5f
+
         /** Half-way along the pen's 0–14dp width slider. */
         const val PEN_WIDTH_AT_SLIDER = 7f
         const val ARRANGE_BUTTONS = 5
+
         /** Photos and Files: the sources this device can pick from. */
         const val INSERT_SOURCES = 2
         const val QUARTER_TURN = 90f

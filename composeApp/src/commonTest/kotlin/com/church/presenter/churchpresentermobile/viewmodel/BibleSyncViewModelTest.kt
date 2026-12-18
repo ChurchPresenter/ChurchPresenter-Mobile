@@ -131,5 +131,4 @@ class BibleSyncViewModelTest {
         assertTrue(repository.index.value.isEmpty)
         assertFalse(viewModel.choices.value.first { it.fileName == "en_KJV.spb" }.isInstalled)
     }
-
 }

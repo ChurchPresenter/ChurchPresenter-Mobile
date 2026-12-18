@@ -11,4 +11,3 @@ actual fun PresentationFilePicker(
 ) {
     content { /* no-op on web */ }
 }
-

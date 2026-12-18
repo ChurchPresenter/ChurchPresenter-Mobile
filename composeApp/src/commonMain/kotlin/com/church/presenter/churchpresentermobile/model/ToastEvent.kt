@@ -11,6 +11,7 @@ sealed class ToastEvent {
     data object NoSongSelected    : ToastEvent()
     data object RequestDenied     : ToastEvent()
     data object SessionBlocked    : ToastEvent()
+
     /** A request reached the desktop and is waiting there — likely on its operator's approval. */
     data object WaitingForDesktop : ToastEvent()
 
@@ -25,7 +26,7 @@ sealed class ToastEvent {
     data object BibleLive                                  : ToastEvent()
     data class BibleAddedToSchedule(val reference: String) : ToastEvent()
     data class FailedToProjectBible(val reason: String)    : ToastEvent()
-    data class FailedToAddBibleSchedule(val reason: String): ToastEvent()
+    data class FailedToAddBibleSchedule(val reason: String) : ToastEvent()
 
     // ── Presentation-specific messages ────────────────────────────────────────
     data class FailedToSelectPresentation(val reason: String)      : ToastEvent()

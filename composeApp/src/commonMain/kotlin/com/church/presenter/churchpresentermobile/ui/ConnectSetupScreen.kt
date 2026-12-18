@@ -151,7 +151,6 @@ fun ConnectSetupScreen(
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
         ) {
-
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -400,4 +399,3 @@ private fun ConnectStep(
         }
     }
 }
-

@@ -11,10 +11,13 @@ enum class AppTab {
     BIBLE,
     MEDIA,
     PRESENTATION,
+
     /** Standalone-only: the songs and notices on this device, and copying from a computer. */
     LIBRARY,
+
     /** Standalone-only: puts a notice written in the Library on this device's own outputs. */
     ANNOUNCEMENTS,
+
     /** Calendar-mode only: the planner as the whole app, rather than a More entry. */
     CALENDAR,
     MORE;
@@ -49,6 +52,7 @@ enum class AppTab {
 enum class MoreDestination {
     /** Planned services on a month grid, each with a run of show. Works with or without a desktop. */
     CALENDAR,
+
     /** Tablet-only: a whiteboard of pages to sketch on. Needs no desktop, so both modes have it. */
     CANVAS,
     PICTURES,
@@ -56,6 +60,7 @@ enum class MoreDestination {
     DICTIONARY,
     ANNOUNCEMENTS,
     WEB,
+
     /** Standalone-only: the CCLI report of what this device has projected. */
     REPORT,
     CONTACT;

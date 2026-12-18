@@ -86,11 +86,9 @@ fun CertSetupScreen(
     onDone: () -> Unit,
     onSkip: () -> Unit,
 ) {
-
     val platformName = remember { getPlatform().name }
     val isIos = platformName.startsWith("iOS", ignoreCase = true)
     val isAndroid = platformName.startsWith("Android", ignoreCase = true)
-
 
     Scaffold(
         topBar = {
@@ -118,7 +116,6 @@ fun CertSetupScreen(
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
         ) {
-
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -150,7 +147,6 @@ fun CertSetupScreen(
 
             // ── Step 1 — Scan QR code ──────────────────────────────────────────
             SetupStep(number = "1", title = stringResource(Res.string.cert_setup_scan_title)) {
-
                 // Short instruction — where to find the QR code on desktop
                 Text(
                     text = stringResource(Res.string.cert_setup_scan_desktop_hint),

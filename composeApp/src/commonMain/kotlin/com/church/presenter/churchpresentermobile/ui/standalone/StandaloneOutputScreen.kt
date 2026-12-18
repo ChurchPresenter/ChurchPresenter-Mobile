@@ -222,7 +222,6 @@ private fun SlideText(slide: Slide, boxWidth: Dp, boxHeight: Dp, scaleWidth: Dp,
             modifier = Modifier.padding(top = boxHeight * FOOTER_GAP),
         )
     }
-
 }
 
 /** The words, with their chords when asked for; auto-fit shrinks them to the height they are given. */

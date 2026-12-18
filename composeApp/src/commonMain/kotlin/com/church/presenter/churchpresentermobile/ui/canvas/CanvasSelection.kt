@@ -117,6 +117,7 @@ private fun Modifier.turnedAbout(box: CanvasBounds, angle: Float): Modifier =
 /** The stalk runs from this far above the frame… */
 private const val STALK_TOP = 34f
 private const val STALK_LENGTH = 22f
+
 /** …to the knob, centred this far above it. */
 internal const val KNOB_CENTRE = 37f
 private const val KNOB = 18f

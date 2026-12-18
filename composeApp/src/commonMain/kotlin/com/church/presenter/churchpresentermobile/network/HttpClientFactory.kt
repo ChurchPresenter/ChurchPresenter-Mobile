@@ -32,4 +32,3 @@ inline fun <T> apiRunCatching(block: () -> T): Result<T> =
     runCatching(block).also { result ->
         result.exceptionOrNull()?.let { if (it is CancellationException) throw it }
     }
-

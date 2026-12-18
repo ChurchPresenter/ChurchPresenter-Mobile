@@ -69,8 +69,6 @@ class SmallPartsScreenshotTest {
         }
     }
 
-
-
     @Test
     fun colorSwatch() = screenshot("color-swatch__filled", width = null) {
         Padded { ColorSwatch(color = Color(0xFF2ECC71), onClick = {}) }

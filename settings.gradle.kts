@@ -2,6 +2,8 @@ rootProject.name = "churchpresentermobile"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
+    // The convention plugins (`cp.*`): see build-logic/.
+    includeBuild("build-logic")
     repositories {
         google {
             mavenContent {
@@ -33,6 +35,7 @@ dependencyResolutionManagement {
 
 include(":composeApp")
 include(":signage-core")
+include(":detekt-rules")
 include(":strings")
 include(":icons")
 include(":theme")

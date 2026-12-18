@@ -131,4 +131,3 @@ internal fun LookCard(
         content = content,
     )
 }
-

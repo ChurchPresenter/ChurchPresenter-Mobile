@@ -219,4 +219,3 @@ private val typeLabels: List<Pair<ContactType, StringResource>> = listOf(
     ContactType.TESTIMONIAL to Res.string.contact_type_testimonial,
     ContactType.BUG to Res.string.contact_type_bug,
 )
-

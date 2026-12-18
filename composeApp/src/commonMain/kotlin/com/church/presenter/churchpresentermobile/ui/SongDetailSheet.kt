@@ -87,7 +87,6 @@ fun SongDetailScreen(
 ) {
     val colors = LocalAppColors.current
     Box(modifier = modifier.fillMaxSize()) {
-
         // ── Main content ──────────────────────────────────────────────────
         Column(
             modifier = Modifier
@@ -365,4 +364,3 @@ private fun ChordChart(text: String) {
         }
     }
 }
-

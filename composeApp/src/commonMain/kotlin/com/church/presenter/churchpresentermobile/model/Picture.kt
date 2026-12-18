@@ -55,4 +55,3 @@ data class UploadPhotoResponse(
     @SerialName("image-index") val imageIndex: Int,
     @SerialName("file-name") val fileName: String? = null,
 )
-

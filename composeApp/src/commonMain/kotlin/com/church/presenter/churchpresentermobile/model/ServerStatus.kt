@@ -16,13 +16,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class DevicePermissions(
     /** Whether this device is allowed to control the presentation (project/clear/select). */
-    @SerialName("canPresent")         val canPresent: Boolean        = true,
+    @SerialName("canPresent") val canPresent: Boolean        = true,
     /** Whether this device is allowed to add items to the schedule. */
-    @SerialName("canAddToSchedule")   val canAddToSchedule: Boolean  = true,
+    @SerialName("canAddToSchedule") val canAddToSchedule: Boolean  = true,
     /** Whether this device is allowed to upload files (presentations, pictures). */
-    @SerialName("canUploadFiles")     val canUploadFiles: Boolean    = true,
+    @SerialName("canUploadFiles") val canUploadFiles: Boolean    = true,
     /** Max media-file upload size (MB) the desktop will accept. */
-    @SerialName("maxMediaUploadMb")   val maxMediaUploadMb: Int      = 700,
+    @SerialName("maxMediaUploadMb") val maxMediaUploadMb: Int      = 700,
 )
 
 /**
@@ -34,23 +34,23 @@ data class DevicePermissions(
 @Serializable
 data class ServerStatus(
     /** Version string of the desktop app, e.g. "1.4.2". */
-    @SerialName("appVersion")      val appVersion: String?          = null,
+    @SerialName("appVersion") val appVersion: String?          = null,
     /** List of API endpoint paths the server exposes, e.g. ["songs","bible","schedule"]. */
-    @SerialName("endpoints")       val endpoints: List<String>      = emptyList(),
+    @SerialName("endpoints") val endpoints: List<String>      = emptyList(),
     /** API-key policy: "none" means no key is configured on the server. */
-    @SerialName("apiKeyStatus")    val apiKeyStatus: String?        = null,
+    @SerialName("apiKeyStatus") val apiKeyStatus: String?        = null,
     /** Bible translation names available on the server. */
-    @SerialName("bibles")          val bibles: List<String>         = emptyList(),
+    @SerialName("bibles") val bibles: List<String>         = emptyList(),
     /** Song-book names available on the server. */
-    @SerialName("songbooks")       val songbooks: List<String>      = emptyList(),
+    @SerialName("songbooks") val songbooks: List<String>      = emptyList(),
     /** Feature flags / capability strings the server advertises. */
-    @SerialName("features")        val features: List<String>       = emptyList(),
+    @SerialName("features") val features: List<String>       = emptyList(),
     /**
      * Per-device permission flags for the device that sent the request.
      * Defaults to fully permissive so older servers that omit this field
      * do not incorrectly restrict functionality.
      */
-    @SerialName("permissions")     val permissions: DevicePermissions = DevicePermissions(),
+    @SerialName("permissions") val permissions: DevicePermissions = DevicePermissions(),
     /**
      * NOT part of the wire format — set by [StatusService] to `false` when the
      * `/api/status` endpoint returned a non-2xx response (e.g. 404 because the
@@ -80,10 +80,13 @@ data class ServerStatus(
 sealed class StatusProbeResult {
     /** `/api/status` replied 2xx with a ChurchPresenter-shaped body. */
     data class Verified(val status: ServerStatus) : StatusProbeResult()
+
     /** `/api/status` was missing/odd, but `/api/songs` confirmed a ChurchPresenter server. */
     data object ReachableNoStatusEndpoint : StatusProbeResult()
+
     /** Reachable, but the server rejected the request (HTTP 401 or 403). */
     data class Unauthorized(val httpStatus: Int) : StatusProbeResult()
+
     /** A host answered HTTP at this address, but it is not a ChurchPresenter server. */
     data class NotChurchPresenter(val detail: String) : StatusProbeResult()
 }
@@ -92,18 +95,25 @@ sealed class StatusProbeResult {
 sealed class StatusWarning {
     /** The server has no API key configured — certain protective endpoints will reject requests. */
     data object NoApiKey : StatusWarning()
+
     /** No Bible translations are available on the server. */
     data object NoBibles : StatusWarning()
+
     /** No song books are available on the server. */
     data object NoSongbooks : StatusWarning()
+
     /** This device is not permitted to control the presentation. */
     data object PresentBlocked : StatusWarning()
+
     /** This device is not permitted to add items to the schedule. */
     data object ScheduleBlocked : StatusWarning()
+
     /** This device is not permitted to upload files. */
     data object UploadBlocked : StatusWarning()
+
     /** The server is reachable but returned an unexpected / very old version string. */
     data class UnknownVersion(val version: String?) : StatusWarning()
+
     /** A specific expected API endpoint is missing from the server's reported list. */
     data class MissingEndpoint(val endpoint: String) : StatusWarning()
 }
@@ -139,4 +149,3 @@ fun ServerStatus.deriveWarnings(): List<StatusWarning> {
 
     return warnings
 }
-

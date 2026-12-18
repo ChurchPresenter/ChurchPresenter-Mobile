@@ -39,4 +39,3 @@ expect object RemoteConfig {
     /** Returns the remote Long value for [key], or [default] if not set. */
     fun getLong(key: String, default: Long = 0L): Long
 }
-

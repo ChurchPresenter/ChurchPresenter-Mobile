@@ -67,4 +67,3 @@ object DeepLinkHandler {
         return true
     }
 }
-

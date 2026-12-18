@@ -121,4 +121,3 @@ object AnalyticsParam {
     const val VERSE_INDEX = "verse_index"
     const val SLIDE_INDEX = "slide_index"
 }
-

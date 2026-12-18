@@ -12,10 +12,13 @@ enum class SlideKind {
     BIBLE,
     ANNOUNCEMENT,
     IMAGE,
+
     /** A web page, shown live on the output rather than captured. */
     WEB,
+
     /** A video played on the output. */
     VIDEO,
+
     /**
      * A canvas page, sent as a picture of itself in [Slide.mediaUrl]. A picture
      * rather than a photo slide: a drawing must not be dimmed by the scrim that

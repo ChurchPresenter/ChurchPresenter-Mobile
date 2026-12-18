@@ -67,6 +67,7 @@ class BibleDownloads(
 ) {
     private val installer = BibleInstaller(fetcher, clock)
     private val oneAtATime = Mutex()
+
     /** Touched only from the caller's thread — [install] and [cancel] — never from an install. */
     private val jobs = mutableMapOf<String, Job>()
 

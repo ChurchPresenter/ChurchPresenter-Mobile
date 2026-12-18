@@ -7,6 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     kotlin("jvm")
     kotlin("plugin.serialization") version "2.3.0"
+    id("cp.detekt")
 }
 
 java {
@@ -20,4 +21,14 @@ kotlin {
 
 dependencies {
     implementation(libs.kotlinx.serialization)
+
+    // The desktop copy's tests that describe this older copy of the protocol.
+    testImplementation(kotlin("test"))
+}
+
+// No coverage floor yet: this copy is older than the Signage repo's, and only half of the desktop
+// copy's tests fit it (52% of instructions covered). Re-syncing from Signage brings its tests, and
+// cp.test with them -- a separate change. Until then the suite runs, ungated.
+tasks.test {
+    useJUnitPlatform()
 }

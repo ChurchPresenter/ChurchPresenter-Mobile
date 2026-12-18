@@ -213,7 +213,7 @@ class SyncAgeTest {
     fun aReadStateFeedsTheBucketDirectly() {
         // The two halves are used together, and a state that reads back wrong
         // would report the wrong age with no other symptom.
-        val state = readSyncState("""{"lastSyncEpochMs":${day}}""")
+        val state = readSyncState("""{"lastSyncEpochMs":$day}""")
 
         assertEquals(SyncAge.Bucket.DAYS, bucketAt(state, day + 3 * day))
     }

@@ -319,4 +319,3 @@ internal fun ToastEvent.songToastMessage(): String = when (this) {
     is ToastEvent.RequestRejectedWithReason -> stringResource(Res.string.toast_request_rejected_reason, reason)
     else                                    -> "" // Bible-specific events handled in BibleScreen
 }
-

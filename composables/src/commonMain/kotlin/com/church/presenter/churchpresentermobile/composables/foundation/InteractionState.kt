@@ -20,8 +20,6 @@ import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-
-
 /** How strongly the content color is laid over a fill to show an interaction. */
 internal object StateAlpha {
     /** Hovered: only with a pointer (tablet with mouse, trackpad or stylus hover). */
