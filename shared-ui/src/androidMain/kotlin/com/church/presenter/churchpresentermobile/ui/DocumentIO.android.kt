@@ -39,9 +39,12 @@ actual fun TextDocumentPicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onPicked(null)
+            return@rememberLauncherForActivityResult
+        }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that file", onPicked, onError) {
             readTextDocument(context.contentResolver, uri)
@@ -61,9 +64,12 @@ actual fun BinaryDocumentPicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onPicked(null)
+            return@rememberLauncherForActivityResult
+        }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that file", onPicked, onError) {
             readBinaryDocument(context.contentResolver, uri)
@@ -84,9 +90,12 @@ actual fun MultiDocumentPicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenMultipleDocuments()
+        ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
-        if (uris.isEmpty()) { onPicked(emptyList()); return@rememberLauncherForActivityResult }
+        if (uris.isEmpty()) {
+            onPicked(emptyList())
+            return@rememberLauncherForActivityResult
+        }
 
         scope.deliverHymnFiles(Dispatchers.IO, context.contentResolver, uris, onPicked, onError)
     }
@@ -104,9 +113,12 @@ actual fun ImageFilePicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onPicked(null)
+            return@rememberLauncherForActivityResult
+        }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that picture", onPicked, onError) {
             readImageFile(context.contentResolver, uri)
@@ -191,6 +203,6 @@ internal fun startShare(context: Context, file: File, suggestedName: String, mim
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(
-        Intent.createChooser(intent, suggestedName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        Intent.createChooser(intent, suggestedName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
     )
 }

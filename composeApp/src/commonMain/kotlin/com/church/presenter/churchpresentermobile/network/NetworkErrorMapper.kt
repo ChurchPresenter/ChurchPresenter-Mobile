@@ -36,10 +36,10 @@ fun Throwable.recordNetworkError(tag: String, operation: String): String {
 
     if (shouldReportAsNonFatal()) {
         // Custom keys — pinned to the session for every subsequent report
-        CrashReporting.setCustomKey("network_tag",        tag)
-        CrashReporting.setCustomKey("network_operation",  operation)
+        CrashReporting.setCustomKey("network_tag", tag)
+        CrashReporting.setCustomKey("network_operation", operation)
         CrashReporting.setCustomKey("network_error_type", this::class.simpleName ?: "Throwable")
-        CrashReporting.setCustomKey("network_error_msg",  errorMsg)
+        CrashReporting.setCustomKey("network_error_msg", errorMsg)
         CrashReporting.recordException(this)
     }
     return toFriendlyNetworkMessage()
@@ -97,8 +97,8 @@ fun Throwable.isServerNotReady(): Boolean =
  * calls while ignoring it for the socket was simply inconsistent.
  */
 private val REPORTABLE_SERVER_FAULT_STATUSES = setOf(
-    500,   // Internal Server Error
-    502,   // Bad Gateway
+    500, // Internal Server Error
+    502, // Bad Gateway
 )
 
 /**
@@ -173,27 +173,27 @@ fun Throwable.toFriendlyNetworkMessage(): String {
         val inner = raw.removePrefix("Exception in http request:").trim()
         return when {
             inner.contains("Code=-1200") ||
-            inner.contains("TLS", ignoreCase = true) ||
-            inner.contains("SSL", ignoreCase = true) ||
-            inner.contains("secure connection", ignoreCase = true) ->
+                inner.contains("TLS", ignoreCase = true) ||
+                inner.contains("SSL", ignoreCase = true) ||
+                inner.contains("secure connection", ignoreCase = true) ->
                 "SSL error: could not establish a secure connection. Check server settings."
             inner.contains("Code=-1009") ||
-            inner.contains("offline", ignoreCase = true) ->
+                inner.contains("offline", ignoreCase = true) ->
                 "No network connection."
             inner.contains("Code=-1005") ||
-            inner.contains("network connection was lost", ignoreCase = true) ->
+                inner.contains("network connection was lost", ignoreCase = true) ->
                 "Connection lost. Check your Wi-Fi and the server."
             inner.contains("Code=306 ") ||
-            inner.contains("web proxy server", ignoreCase = true) ->
+                inner.contains("web proxy server", ignoreCase = true) ->
                 "The Wi-Fi's proxy blocked the connection. Check its proxy settings."
             inner.contains("Code=-1004") ||
-            inner.contains("Could not connect", ignoreCase = true) ->
+                inner.contains("Could not connect", ignoreCase = true) ->
                 "Server not reachable. Check the IP address and port."
             inner.contains("Code=-1001") ||
-            inner.contains("timed out", ignoreCase = true) ->
+                inner.contains("timed out", ignoreCase = true) ->
                 "Connection timed out. Make sure the server is running."
             inner.contains("Code=-1003") ||
-            inner.contains("hostname", ignoreCase = true) ->
+                inner.contains("hostname", ignoreCase = true) ->
                 "Invalid server address. Check the IP address."
             // Fallback: first line only, capped at 120 chars
             else -> inner.lines().firstOrNull()?.take(MAX_FALLBACK_MESSAGE_CHARS) ?: "Connection error"
@@ -203,28 +203,28 @@ fun Throwable.toFriendlyNetworkMessage(): String {
     // ── Android / OkHttp patterns ────────────────────────────────────────────
     return when {
         raw.contains("Handshake failed", ignoreCase = true) ||
-        raw.contains("PKIX path", ignoreCase = true) ||
-        raw.contains("Trust anchor", ignoreCase = true) ||
-        raw.contains("CertPathValidatorException", ignoreCase = true) ->
+            raw.contains("PKIX path", ignoreCase = true) ||
+            raw.contains("Trust anchor", ignoreCase = true) ||
+            raw.contains("CertPathValidatorException", ignoreCase = true) ->
             "SSL error: could not establish a secure connection. Check server settings."
 
         raw.contains("Connection refused", ignoreCase = true) ||
-        raw.contains("ECONNREFUSED") ||
-        raw.contains("Connection reset", ignoreCase = true) ||
-        raw.contains("ECONNRESET") ||
-        raw.contains("Software caused connection abort", ignoreCase = true) ||
-        raw.contains("Broken pipe", ignoreCase = true) ||
-        raw.contains("Network is unreachable", ignoreCase = true) ||
-        raw.contains("EHOSTUNREACH") ||
-        raw.contains("No route to host", ignoreCase = true) ->
+            raw.contains("ECONNREFUSED") ||
+            raw.contains("Connection reset", ignoreCase = true) ||
+            raw.contains("ECONNRESET") ||
+            raw.contains("Software caused connection abort", ignoreCase = true) ||
+            raw.contains("Broken pipe", ignoreCase = true) ||
+            raw.contains("Network is unreachable", ignoreCase = true) ||
+            raw.contains("EHOSTUNREACH") ||
+            raw.contains("No route to host", ignoreCase = true) ->
             "Server not reachable. Check the IP address and port."
 
         raw.contains("Unable to resolve host", ignoreCase = true) ||
-        raw.contains("UnresolvedAddressException") ->
+            raw.contains("UnresolvedAddressException") ->
             "Invalid server address. Check the IP address."
 
         raw.contains("SocketTimeoutException") ||
-        raw.contains("timeout", ignoreCase = true) ->
+            raw.contains("timeout", ignoreCase = true) ->
             "Connection timed out. Make sure the server is running."
 
         raw.contains("NetworkOnMainThreadException") ->

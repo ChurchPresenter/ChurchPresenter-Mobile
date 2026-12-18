@@ -2,8 +2,8 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -176,8 +176,10 @@ internal fun lazyListThumb(
     val visibleCount = visibleItemSizes.size.toFloat()
     val avgItemHeight = visibleItemSizes.average().toFloat().coerceAtLeast(1f)
     val height = max(viewportHeight * (visibleCount / total).coerceIn(0f, 1f), minThumbHeight)
-    val progress = ((scroll.firstIndex + scroll.firstOffset / avgItemHeight) /
-        (total - visibleCount).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    val progress = (
+        (scroll.firstIndex + scroll.firstOffset / avgItemHeight) /
+            (total - visibleCount).coerceAtLeast(1f)
+        ).coerceIn(0f, 1f)
     return ScrollThumb(top = progress * (viewportHeight - height), height = height)
 }
 
@@ -203,8 +205,10 @@ internal fun lazyGridThumb(
     val totalRows = (scroll.totalItems / columns).coerceAtLeast(1f)
     val visibleRowCount = (viewportHeight / rowHeight).coerceAtLeast(1f)
     val height = max(viewportHeight * (visibleRowCount / totalRows).coerceIn(0f, 1f), minThumbHeight)
-    val progress = ((scroll.firstIndex / columns + scroll.firstOffset / rowHeight) /
-        (totalRows - visibleRowCount).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    val progress = (
+        (scroll.firstIndex / columns + scroll.firstOffset / rowHeight) /
+            (totalRows - visibleRowCount).coerceAtLeast(1f)
+        ).coerceIn(0f, 1f)
     return ScrollThumb(top = progress * (viewportHeight - height), height = height)
 }
 

@@ -87,7 +87,10 @@ class LocalPhotosViewModelTest {
         }
         val shrunkOnWorker = mutableListOf<Boolean>()
         var next = 0
-        val library = PhotoLibrary(newId = { "photo-${next++}" }, downscale = { shrunkOnWorker += onWorker; it })
+        val library = PhotoLibrary(newId = { "photo-${next++}" }, downscale = {
+            shrunkOnWorker += onWorker
+            it
+        })
         val vm = LocalPhotosViewModel(library, engine(), imageWork = worker)
 
         vm.addPicked(listOf(PickedPhoto(bytes(1), "first.jpg"), PickedPhoto(bytes(2), "second.jpg")))

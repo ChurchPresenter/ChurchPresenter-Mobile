@@ -6,11 +6,15 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.pingInterval
-import kotlin.time.Duration.Companion.seconds
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import kotlin.time.Duration.Companion.seconds
 
-private val lenientJson = Json { prettyPrint = true; isLenient = true; ignoreUnknownKeys = true }
+private val lenientJson = Json {
+    prettyPrint = true
+    isLenient = true
+    ignoreUnknownKeys = true
+}
 
 actual fun createHttpClient(): HttpClient = HttpClient(Darwin) {
     install(HttpTimeout) {
@@ -24,8 +28,8 @@ actual fun createHttpClient(): HttpClient = HttpClient(Darwin) {
 actual fun createActionHttpClient(): HttpClient = HttpClient(Darwin) {
     install(HttpTimeout) {
         connectTimeoutMillis = ApiConstants.CONNECT_TIMEOUT_MS
-        requestTimeoutMillis = null  // no timeout — waits for user Allow/Deny
-        socketTimeoutMillis  = null
+        requestTimeoutMillis = null // no timeout — waits for user Allow/Deny
+        socketTimeoutMillis = null
     }
     install(ContentNegotiation) { json(lenientJson) }
 }

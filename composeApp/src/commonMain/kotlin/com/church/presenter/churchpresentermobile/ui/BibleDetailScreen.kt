@@ -1,11 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,14 +14,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,21 +30,24 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.model.BibleBook
+import com.church.presenter.churchpresentermobile.model.BibleVerse
+import com.church.presenter.churchpresentermobile.model.splitVerse
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.bible_multi_select_count
 import com.church.presenter.churchpresentermobile.strings.bible_no_verses
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
-import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.model.BibleVerse
-import com.church.presenter.churchpresentermobile.model.splitVerse
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -103,9 +103,9 @@ fun BibleDetailScreen(
         )
     } else {
         ChaptersGrid(
-            book            = book,
+            book = book,
             onChapterSelect = onChapterSelect,
-            modifier        = modifier
+            modifier = modifier,
         )
     }
 }
@@ -149,7 +149,7 @@ internal fun BibleVersesPane(
     run {
         val totalChapters = if (book.totalChapters > 0) book.totalChapters else 150
         val pagerState = rememberPagerState(
-            initialPage = (selectedChapter - 1).coerceIn(0, totalChapters - 1)
+            initialPage = (selectedChapter - 1).coerceIn(0, totalChapters - 1),
         ) { totalChapters }
 
         // Always holds the latest selectedChapter value inside coroutines
@@ -176,27 +176,27 @@ internal fun BibleVersesPane(
         Box(modifier = modifier.fillMaxSize()) {
             // ── Swipeable chapter pages ────────────────────────────────────
             HorizontalPager(
-                state    = pagerState,
-                modifier = Modifier.fillMaxSize()
+                state = pagerState,
+                modifier = Modifier.fillMaxSize(),
             ) { page ->
                 val isCurrentPage = page + 1 == currentChapterRef.value
                 if (isCurrentPage && (!isLoading || verses.isNotEmpty())) {
                     VersesList(
-                        verses               = verses,
-                        isProjecting         = isProjecting,
-                        isMultiSelectMode    = isMultiSelectMode,
+                        verses = verses,
+                        isProjecting = isProjecting,
+                        isMultiSelectMode = isMultiSelectMode,
                         selectedVerseIndices = selectedVerseIndices,
-                        projectedVerseIndex  = projectedVerseIndex,
-                        onVerseToggle        = onVerseToggleSelection,
-                        modifier             = Modifier.fillMaxSize(),
-                        splitsLongVerses     = splitsLongVerses,
-                        projectedHalf        = projectedHalf,
-                        onVerseHalfTap       = onVerseHalfTap,
+                        projectedVerseIndex = projectedVerseIndex,
+                        onVerseToggle = onVerseToggleSelection,
+                        modifier = Modifier.fillMaxSize(),
+                        splitsLongVerses = splitsLongVerses,
+                        projectedHalf = projectedHalf,
+                        onVerseHalfTap = onVerseHalfTap,
                     )
                 } else {
                     Box(
-                        modifier         = Modifier.fillMaxSize().background(colors.background),
-                        contentAlignment = Alignment.Center
+                        modifier = Modifier.fillMaxSize().background(colors.background),
+                        contentAlignment = Alignment.Center,
                     ) {
                         ProgressSpinner(
                             size = SpinnerSize.Large,
@@ -207,17 +207,17 @@ internal fun BibleVersesPane(
 
             // ── Action buttons (bottom-right, overlaid on the pager) ──────
             ContentActionButtons(
-                isProjecting       = isProjecting,
+                isProjecting = isProjecting,
                 onToggleProjecting = onToggleProjecting,
-                onAddToSchedule    = onAddToSchedule,
-                modifier           = Modifier.align(Alignment.BottomEnd),
-                castBadgeCount     = selectedVerseIndices.size,
-                isHolding          = isHolding,
-                onToggleHold       = onToggleHold,
-                onClearDisplay     = onClearDisplay,
+                onAddToSchedule = onAddToSchedule,
+                modifier = Modifier.align(Alignment.BottomEnd),
+                castBadgeCount = selectedVerseIndices.size,
+                isHolding = isHolding,
+                onToggleHold = onToggleHold,
+                onClearDisplay = onClearDisplay,
                 onToggleMultiSelect = onToggleMultiSelect,
-                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
+                projectBusy = DesktopRequest.PROJECT in pendingRequests,
+                scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
             )
         }
     }
@@ -257,7 +257,7 @@ internal fun ChaptersGrid(
             .verticalScrollbar(gridState),
         contentPadding = PaddingValues(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         items(count) { index ->
             val chapter = index + 1
@@ -275,12 +275,12 @@ internal fun ChaptersGrid(
                         shape = shape,
                     )
                     .clickable { onChapterSelect(chapter) },
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = "$chapter",
                     style = if (isSelected) AppTheme.typography.labelLarge else AppTheme.typography.labelLargeMedium,
-                    color = if (isSelected) colors.accent else colors.text
+                    color = if (isSelected) colors.accent else colors.text,
                 )
             }
         }
@@ -304,12 +304,13 @@ private fun VersesList(
     if (verses.isEmpty()) {
         Box(
             modifier = modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_VERSES).background(colors.background),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = stringResource(Res.string.bible_no_verses),
                 color = colors.muted,
-                style = AppTheme.typography.labelLargeRegular)
+                style = AppTheme.typography.labelLargeRegular,
+            )
         }
         return
     }
@@ -324,15 +325,15 @@ private fun VersesList(
                     .fillMaxWidth()
                     .testTag(UiTags.BIBLE_MULTI_SELECT_COUNT)
                     .background(colors.accentTint)
-                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
+                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
             )
         }
 
         val listState = rememberLazyListState()
         LazyColumn(
-            state          = listState,
-            modifier       = Modifier.weight(1f).fillMaxWidth().verticalScrollbar(listState),
-            contentPadding = PaddingValues(bottom = 200.dp) // clear FABs above snackbar
+            state = listState,
+            modifier = Modifier.weight(1f).fillMaxWidth().verticalScrollbar(listState),
+            contentPadding = PaddingValues(bottom = 200.dp), // clear FABs above snackbar
         ) {
             itemsIndexed(verses) { index, verse ->
                 val isProjected = isProjecting && projectedVerseIndex == index

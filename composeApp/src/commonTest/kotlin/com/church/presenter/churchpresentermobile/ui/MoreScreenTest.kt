@@ -1,20 +1,20 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.MoreDestination
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -77,13 +77,15 @@ class MoreScreenTest {
     fun theScreenTileOpensTheReceiverAndPicksNoDestination() = runComposeUiTest {
         var opened = 0
         var picked: MoreDestination? = null
-        setContent(themed {
-            MoreScreen(
-                mode = AppMode.STANDALONE,
-                onSelect = { picked = it },
-                onUseAsScreen = { opened++ },
-            )
-        })
+        setContent(
+            themed {
+                MoreScreen(
+                    mode = AppMode.STANDALONE,
+                    onSelect = { picked = it },
+                    onUseAsScreen = { opened++ },
+                )
+            },
+        )
 
         onNodeWithTag(UiTags.MORE_SCREEN).performClick()
 

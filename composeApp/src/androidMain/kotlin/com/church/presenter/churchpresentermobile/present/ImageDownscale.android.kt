@@ -27,12 +27,16 @@ actual fun downscaleImage(bytes: ByteArray, maxEdge: Int): ByteArray = runCatchi
     }
     val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return bytes
     val scale = maxEdge.toFloat() / max(decoded.width, decoded.height)
-    val scaled = if (scale >= 1f) decoded else Bitmap.createScaledBitmap(
-        decoded,
-        (decoded.width * scale).roundToInt().coerceAtLeast(1),
-        (decoded.height * scale).roundToInt().coerceAtLeast(1),
-        true,
-    )
+    val scaled = if (scale >= 1f) {
+        decoded
+    } else {
+        Bitmap.createScaledBitmap(
+            decoded,
+            (decoded.width * scale).roundToInt().coerceAtLeast(1),
+            (decoded.height * scale).roundToInt().coerceAtLeast(1),
+            true,
+        )
+    }
     val out = ByteArrayOutputStream()
     scaled.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, out)
     if (scaled !== decoded) decoded.recycle()

@@ -13,7 +13,10 @@ class PickedFilesTest {
     @Test
     fun `a photo is not read until asked — and is read again each time`() = runTest {
         var reads = 0
-        val photo = PickedPhoto("IMG_0042.jpg") { reads++; byteArrayOf(7) }
+        val photo = PickedPhoto("IMG_0042.jpg") {
+            reads++
+            byteArrayOf(7)
+        }
 
         assertEquals(0, reads, "picking alone must not load the bytes")
         assertContentEquals(byteArrayOf(7), photo.readBytes())

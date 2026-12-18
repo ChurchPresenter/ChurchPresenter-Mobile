@@ -11,7 +11,11 @@ import kotlinx.serialization.json.Json
 /** OkHttp's overall in-flight cap, raised along with the per-host one. */
 private const val MAX_IMAGE_REQUESTS = 64
 
-private val lenientJson = Json { prettyPrint = true; isLenient = true; ignoreUnknownKeys = true }
+private val lenientJson = Json {
+    prettyPrint = true
+    isLenient = true
+    ignoreUnknownKeys = true
+}
 
 actual fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
     install(HttpTimeout) {
@@ -25,8 +29,8 @@ actual fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
 actual fun createActionHttpClient(): HttpClient = HttpClient(OkHttp) {
     install(HttpTimeout) {
         connectTimeoutMillis = ApiConstants.CONNECT_TIMEOUT_MS
-        requestTimeoutMillis = null  // no timeout — waits for user Allow/Deny
-        socketTimeoutMillis  = null
+        requestTimeoutMillis = null // no timeout — waits for user Allow/Deny
+        socketTimeoutMillis = null
     }
     install(ContentNegotiation) { json(lenientJson) }
 }
@@ -44,10 +48,12 @@ actual fun createImageHttpClient(): HttpClient = HttpClient(OkHttp) {
         // grid that loads many thumbnails from the same server at once (queued
         // requests then time out). Raise the per-host cap so the grid fills in.
         config {
-            dispatcher(okhttp3.Dispatcher().apply {
-                maxRequests = MAX_IMAGE_REQUESTS
-                maxRequestsPerHost = ApiConstants.IMAGE_MAX_CONNECTIONS_PER_HOST
-            })
+            dispatcher(
+                okhttp3.Dispatcher().apply {
+                    maxRequests = MAX_IMAGE_REQUESTS
+                    maxRequestsPerHost = ApiConstants.IMAGE_MAX_CONNECTIONS_PER_HOST
+                },
+            )
         }
     }
     // No ContentNegotiation — lets Coil read raw image bytes without interference

@@ -15,12 +15,12 @@ import com.church.presenter.churchpresentermobile.present.VIDEO_SKIP_MS
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
-import com.church.presenter.churchpresentermobile.present.togglePlay
-import com.church.presenter.churchpresentermobile.present.toggleLoop
-import com.church.presenter.churchpresentermobile.present.stop
-import com.church.presenter.churchpresentermobile.present.skip
-import com.church.presenter.churchpresentermobile.present.pause
 import com.church.presenter.churchpresentermobile.present.cue
+import com.church.presenter.churchpresentermobile.present.pause
+import com.church.presenter.churchpresentermobile.present.skip
+import com.church.presenter.churchpresentermobile.present.stop
+import com.church.presenter.churchpresentermobile.present.toggleLoop
+import com.church.presenter.churchpresentermobile.present.togglePlay
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

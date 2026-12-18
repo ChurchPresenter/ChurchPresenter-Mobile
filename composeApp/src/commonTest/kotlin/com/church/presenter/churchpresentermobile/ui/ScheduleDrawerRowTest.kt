@@ -54,7 +54,7 @@ class ScheduleDrawerRowTest {
     @Test
     fun theDesktopsOwnDetailLineIsShownWhenItSendsOne() = runComposeUiTest {
         val vm = drawerVm(
-            """[{"id":"a","type":"song","displayText":"Amazing Grace","details":"Verse 1 of 4"}]"""
+            """[{"id":"a","type":"song","displayText":"Amazing Grace","details":"Verse 1 of 4"}]""",
         )
         showDrawer(vm)
 
@@ -76,7 +76,7 @@ class ScheduleDrawerRowTest {
     fun aBlankDetailLineFallsBackToTheType() = runComposeUiTest {
         // The desktop sends "" rather than omitting the field for some types.
         val vm = drawerVm(
-            """[{"id":"a","type":"bible","displayText":"John 3:16","details":"   "}]"""
+            """[{"id":"a","type":"bible","displayText":"John 3:16","details":"   "}]""",
         )
         showDrawer(vm)
 
@@ -97,7 +97,7 @@ class ScheduleDrawerRowTest {
     @Test
     fun theTitleIsShownAlongsideTheDetailLine() = runComposeUiTest {
         val vm = drawerVm(
-            """[{"id":"a","type":"song","displayText":"Amazing Grace","details":"Verse 1"}]"""
+            """[{"id":"a","type":"song","displayText":"Amazing Grace","details":"Verse 1"}]""",
         )
         showDrawer(vm)
 

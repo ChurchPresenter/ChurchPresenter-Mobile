@@ -102,12 +102,12 @@ object ApiConstants {
     const val SCHEDULE_ENDPOINT = "schedule"
     const val CLEAR_ENDPOINT = "clear"
     const val STATUS_ENDPOINT = "status"
-    const val DICTIONARY_ENDPOINT       = "dictionary"
-    const val QA_STATUS_ENDPOINT        = "qa/status"
-    const val QA_QUESTIONS_ENDPOINT     = "qa/questions"
-    const val QA_ADD_ENDPOINT           = "qa/add"
+    const val DICTIONARY_ENDPOINT = "dictionary"
+    const val QA_STATUS_ENDPOINT = "qa/status"
+    const val QA_QUESTIONS_ENDPOINT = "qa/questions"
+    const val QA_ADD_ENDPOINT = "qa/add"
     const val QA_CLEAR_DISPLAY_ENDPOINT = "qa/clear-display"
-    const val API_KEY_HEADER        = "X-Api-Key"
+    const val API_KEY_HEADER = "X-Api-Key"
 
     /**
      * Header the server's Q&A admin endpoints authenticate with (see the desktop
@@ -115,7 +115,7 @@ object ApiConstants {
      * sets the Q&A admin password to the API key, so we send the same value here.
      */
     const val QA_ADMIN_PASSWORD_HEADER = "X-QA-Password"
-    const val DEVICE_ID_HEADER      = "X-Device-Id"
+    const val DEVICE_ID_HEADER = "X-Device-Id"
 
     /**
      * What this device calls itself, so the desktop can name it in an approval
@@ -131,7 +131,7 @@ object ApiConstants {
      * handshake. Mobile sends both: the header for HTTP and the parameter for
      * the handshake, which costs nothing and covers this app's own web build.
      */
-    const val DEVICE_NAME_HEADER    = "X-Device-Name"
-    const val APP_VERSION_HEADER    = "X-App-Version"
+    const val DEVICE_NAME_HEADER = "X-Device-Name"
+    const val APP_VERSION_HEADER = "X-App-Version"
     const val SERVER_VERSION_HEADER = "X-Server-Version"
 }

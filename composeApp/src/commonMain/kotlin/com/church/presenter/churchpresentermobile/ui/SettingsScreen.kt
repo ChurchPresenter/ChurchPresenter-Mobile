@@ -1,37 +1,22 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Arrangement
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.HeaderNavigation
-import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
-import com.church.presenter.churchpresentermobile.icons.ic_refresh
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -43,16 +28,32 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.util.Analytics
-import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.DeepLinkHandler
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.HeaderNavigation
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.AppModeHolder
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.supportsStandalone
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_close
@@ -77,17 +78,16 @@ import com.church.presenter.churchpresentermobile.strings.status_error_title
 import com.church.presenter.churchpresentermobile.strings.status_limited_functionality
 import com.church.presenter.churchpresentermobile.strings.status_not_churchpresenter_title
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
-import com.church.presenter.churchpresentermobile.DeepLinkHandler
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
-import com.church.presenter.churchpresentermobile.model.AppModeHolder
-import com.church.presenter.churchpresentermobile.model.supportsStandalone
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
+import com.church.presenter.churchpresentermobile.util.Analytics
+import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import com.church.presenter.churchpresentermobile.viewmodel.SettingsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Settings screen
@@ -133,52 +133,50 @@ fun SettingsScreen(
 ) {
     val viewModel: SettingsViewModel = providedViewModel
         ?: viewModel { SettingsViewModel(appSettings) }
-    val host         by viewModel.host.collectAsState()
-    val port         by viewModel.port.collectAsState()
-    val apiKey       by viewModel.apiKey.collectAsState()
-    val displayName  by viewModel.displayName.collectAsState()
+    val host by viewModel.host.collectAsState()
+    val port by viewModel.port.collectAsState()
+    val apiKey by viewModel.apiKey.collectAsState()
+    val displayName by viewModel.displayName.collectAsState()
     val customDeviceName by viewModel.customDeviceName.collectAsState()
-    val hostError    by viewModel.hostError.collectAsState()
-    val portError    by viewModel.portError.collectAsState()
-    val activeUrl    by viewModel.activeUrl.collectAsState()
+    val hostError by viewModel.hostError.collectAsState()
+    val portError by viewModel.portError.collectAsState()
+    val activeUrl by viewModel.activeUrl.collectAsState()
     val draftBaseUrl by viewModel.draftBaseUrl.collectAsState()
-    val urlChanged   by viewModel.urlChanged.collectAsState()
-    val themeMode    by viewModel.themeMode.collectAsState()
+    val urlChanged by viewModel.urlChanged.collectAsState()
+    val themeMode by viewModel.themeMode.collectAsState()
     val telemetryEnabled by viewModel.telemetryEnabled.collectAsState()
 
     // Mode the user has tapped but not yet confirmed. Switching mode redirects
     // where everything projects, so it asks first.
-    var pendingMode      by remember { mutableStateOf<AppMode?>(null) }
+    var pendingMode by remember { mutableStateOf<AppMode?>(null) }
 
     // Inline server-status check
     val statusViewModel: StatusViewModel = providedStatusViewModel
         ?: viewModel(key = "settings_status") { StatusViewModel(appSettings) }
 
-    // Directly observe the global deep-link counter.
-    // This fires reliably even when the dialog is open — no token-passing required.
-    val deepLinkCount by DeepLinkHandler.appliedCount.collectAsState()
-    LaunchedEffect(deepLinkCount) { if (deepLinkCount > 0) viewModel.reloadFromStorage() }
+    ReloadOnDeepLink(onApplied = viewModel::reloadFromStorage)
 
-    val emptyHostError   = stringResource(Res.string.settings_host_empty)
+    val emptyHostError = stringResource(Res.string.settings_host_empty)
     val invalidPortError = stringResource(Res.string.settings_invalid_port)
     val invalidHostError = stringResource(Res.string.settings_invalid_host)
 
     val appMode by AppModeHolder.mode.collectAsState()
-    pendingMode?.let { target ->
-        ModeSwitchDialog(
-            target = target,
-            onConfirm = { AppModeHolder.set(appSettings, target); pendingMode = null },
-            onDismiss = { pendingMode = null },
-        )
-    }
+    PendingModeSwitch(pendingMode, appSettings, onDone = { pendingMode = null })
 
-    val dismiss = { viewModel.cancel(); onDismiss() }
+    val dismiss = {
+        viewModel.cancel()
+        onDismiss()
+    }
     val save = {
         viewModel.save(
             // The status shown beside the form describes the address it was checked against;
             // after a new one is saved, "Connected" would be a claim about the old server.
-            onSuccess        = { statusViewModel.recheck(); onSaved(); onDismiss() },
-            emptyHostError   = emptyHostError,
+            onSuccess = {
+                statusViewModel.recheck()
+                onSaved()
+                onDismiss()
+            },
+            emptyHostError = emptyHostError,
             invalidPortError = invalidPortError,
             invalidHostError = invalidHostError,
         )
@@ -228,13 +226,7 @@ fun SettingsScreen(
         )
     }
     SettingsSheet(
-        sections = settingsSections(
-            hasDesktop = hasDesktop,
-            supportsStandalone = supportsStandalone,
-            canLeaveMode = appMode != AppMode.REMOTE,
-            usesComputer = appMode != AppMode.CALENDAR,
-            hasDisplay = appMode == AppMode.STANDALONE,
-        ),
+        sections = settingsSectionsIn(appMode),
         status = statusState.takeIf { hasDesktop },
         address = ServerDraft(host, port, apiKey, customDeviceName, displayName).address(saved = appSettings),
         appMode = appMode,
@@ -243,6 +235,39 @@ fun SettingsScreen(
         onDismiss = dismiss,
         onSave = save,
         page = page,
+    )
+}
+
+/** The sections Settings offers in [appMode]; only remote has a desktop to show the status of. */
+private fun settingsSectionsIn(appMode: AppMode): List<SettingsSection> = settingsSections(
+    hasDesktop = appMode == AppMode.REMOTE,
+    supportsStandalone = supportsStandalone,
+    canLeaveMode = appMode != AppMode.REMOTE,
+    usesComputer = appMode != AppMode.CALENDAR,
+    hasDisplay = appMode == AppMode.STANDALONE,
+)
+
+/**
+ * Directly observes the global deep-link counter and calls [onApplied] each time a link is applied.
+ * This fires reliably even when the dialog is open — no token-passing required.
+ */
+@Composable
+private fun ReloadOnDeepLink(onApplied: () -> Unit) {
+    val deepLinkCount by DeepLinkHandler.appliedCount.collectAsState()
+    LaunchedEffect(deepLinkCount) { if (deepLinkCount > 0) onApplied() }
+}
+
+/** Asks before switching to [target], the mode tapped but not yet confirmed; [onDone] forgets it either way. */
+@Composable
+private fun PendingModeSwitch(target: AppMode?, appSettings: AppSettings, onDone: () -> Unit) {
+    if (target == null) return
+    ModeSwitchDialog(
+        target = target,
+        onConfirm = {
+            AppModeHolder.set(appSettings, target)
+            onDone()
+        },
+        onDismiss = onDone,
     )
 }
 
@@ -431,14 +456,15 @@ fun ServerStatusDialog(
     val uiState by statusViewModel.uiState.collectAsState()
 
     val subtitle = when (val s = uiState) {
-        is StatusUiState.Loading           -> stringResource(Res.string.status_connecting)
-        is StatusUiState.Error             -> stringResource(Res.string.status_error_title)
-        is StatusUiState.Unauthorized      -> stringResource(Res.string.status_unauthorized_title)
+        is StatusUiState.Loading -> stringResource(Res.string.status_connecting)
+        is StatusUiState.Error -> stringResource(Res.string.status_error_title)
+        is StatusUiState.Unauthorized -> stringResource(Res.string.status_unauthorized_title)
         is StatusUiState.NotChurchPresenter -> stringResource(Res.string.status_not_churchpresenter_title)
-        is StatusUiState.Success -> if (s.warnings.isEmpty())
+        is StatusUiState.Success -> if (s.warnings.isEmpty()) {
             stringResource(Res.string.status_connected)
-        else
+        } else {
             stringResource(Res.string.status_limited_functionality)
+        }
     }
 
     FullScreenDialog(onDismissRequest = onDismiss) {
@@ -462,7 +488,7 @@ fun ServerStatusDialog(
                             )
                         },
                     )
-                }
+                },
             ) { innerPadding ->
                 if (twoPane) {
                     Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
@@ -492,10 +518,10 @@ internal fun ModeSwitchDialog(
 ) {
     AlertDialog(
         title = when (target) {
-                    AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_title)
-                    AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_title)
-                    AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_title)
-                },
+            AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_title)
+            AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_title)
+            AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_title)
+        },
         onDismissRequest = onDismiss,
         confirm = {
             StandardButton(
@@ -506,10 +532,10 @@ internal fun ModeSwitchDialog(
             )
         },
         text = when (target) {
-                        AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_body)
-                        AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_body)
-                        AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_body)
-                    },
+            AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_body)
+            AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_body)
+            AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_body)
+        },
         dismiss = {
             StandardButton(
                 text = stringResource(Res.string.mode_switch_cancel),

@@ -17,7 +17,11 @@ import kotlin.test.assertEquals
 class WebsiteTest {
 
     /** The same encoder [WebService] uses — `encodeDefaults` is what puts `type` on the wire. */
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        encodeDefaults = true
+    }
 
     @Test
     fun `a request serialises to the shape the desktop reads`() {

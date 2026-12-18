@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,6 +9,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.clockText
+import com.church.presenter.churchpresentermobile.calendar.dayName
+import com.church.presenter.churchpresentermobile.calendar.dayOverline
+import com.church.presenter.churchpresentermobile.calendar.minutesText
+import com.church.presenter.churchpresentermobile.calendar.shortDate
+import com.church.presenter.churchpresentermobile.calendar.totalSeconds
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -17,15 +31,8 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.model.ServiceKind
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_service
 import com.church.presenter.churchpresentermobile.strings.calendar_copy_last
@@ -33,18 +40,11 @@ import com.church.presenter.churchpresentermobile.strings.calendar_empty_hint
 import com.church.presenter.churchpresentermobile.strings.calendar_nothing_planned
 import com.church.presenter.churchpresentermobile.strings.calendar_service_count_one
 import com.church.presenter.churchpresentermobile.strings.calendar_service_count_other
-import com.church.presenter.churchpresentermobile.calendar.clockText
-import com.church.presenter.churchpresentermobile.calendar.dayName
-import com.church.presenter.churchpresentermobile.calendar.dayOverline
-import com.church.presenter.churchpresentermobile.calendar.minutesText
-import com.church.presenter.churchpresentermobile.calendar.shortDate
-import com.church.presenter.churchpresentermobile.calendar.totalSeconds
-import com.church.presenter.churchpresentermobile.model.PlannedService
-import com.church.presenter.churchpresentermobile.model.ServiceKind
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** The selected day's services as cards, or the empty day with its two ways out. */
 @Composable

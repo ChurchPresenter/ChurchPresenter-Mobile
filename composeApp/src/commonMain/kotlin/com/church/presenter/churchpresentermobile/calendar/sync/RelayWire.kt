@@ -115,7 +115,10 @@ data class CalendarSyncState(
     fun toJson(): String = stateJson.encodeToString(serializer(), this)
 
     companion object {
-        private val stateJson = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        private val stateJson = Json {
+            ignoreUnknownKeys = true
+            encodeDefaults = true
+        }
 
         fun fromJson(text: String): CalendarSyncState =
             runCatching { stateJson.decodeFromString(serializer(), text) }.getOrDefault(CalendarSyncState())

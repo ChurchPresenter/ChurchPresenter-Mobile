@@ -8,8 +8,8 @@ import com.church.presenter.churchpresentermobile.composables.feedback.badgeText
 import com.church.presenter.churchpresentermobile.composables.feedback.messageColor
 import com.church.presenter.churchpresentermobile.composables.feedback.messageIcon
 import com.church.presenter.churchpresentermobile.composables.model.MessageIntent
-import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.model.NavigationSuiteType
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
 import com.church.presenter.churchpresentermobile.composables.navigation.navigationColors
 import com.church.presenter.churchpresentermobile.composables.navigation.navigationSuiteType
 import com.church.presenter.churchpresentermobile.composables.progress.filledFraction

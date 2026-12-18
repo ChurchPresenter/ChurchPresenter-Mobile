@@ -222,11 +222,16 @@ class ScheduleItemTest {
         // Partial references would read as "John null:16".
         assertEquals("b1", ScheduleItem(id = "b1", type = "bible", bookNameCamel = "John", chapter = 3).displayTitle)
         assertEquals("b1", ScheduleItem(id = "b1", type = "bible", chapter = 3, verseNumberCamel = 16).displayTitle)
-        assertEquals("b1", ScheduleItem(id = "b1",
-            type = "bible",
-            bookNameCamel = "John",
-            verseNumberCamel = 16)
-            .displayTitle)
+        assertEquals(
+            "b1",
+            ScheduleItem(
+                id = "b1",
+                type = "bible",
+                bookNameCamel = "John",
+                verseNumberCamel = 16,
+            )
+                .displayTitle,
+        )
     }
 
     // ── Precedence for everything else ───────────────────────────────────

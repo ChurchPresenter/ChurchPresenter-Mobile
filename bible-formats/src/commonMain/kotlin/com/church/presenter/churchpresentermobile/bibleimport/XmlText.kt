@@ -87,8 +87,11 @@ object XmlText {
 
     /** Windows-1252: Latin-1 with printable characters where Latin-1 has C1 controls. */
     private fun windows1252(byte: Int): Char =
-        if (byte in UPPER_CONTROL_START until UPPER_CONTROL_END) WINDOWS_1252_HIGH[byte - UPPER_CONTROL_START]
-        else byte.toChar()
+        if (byte in UPPER_CONTROL_START until UPPER_CONTROL_END) {
+            WINDOWS_1252_HIGH[byte - UPPER_CONTROL_START]
+        } else {
+            byte.toChar()
+        }
 
     /** Windows-1251: ASCII, then Cyrillic — `А`…`я` contiguous from 0xC0. */
     private fun windows1251(byte: Int): Char = when {

@@ -304,7 +304,7 @@ class SongEditorValidationTest {
                     number = "42",
                     title = "Amazing Grace",
                     sections = listOf(LocalSongSection(SectionType.TAG, "Praise him")),
-                )
+                ),
             )
         }
 
@@ -323,7 +323,7 @@ class SongEditorValidationTest {
                     number = "42",
                     title = "Amazing Grace",
                     sections = listOf(LocalSongSection(SectionType.ENDING, "Amen")),
-                )
+                ),
             )
         }
 
@@ -346,7 +346,7 @@ class SongEditorValidationTest {
                         LocalSongSection(SectionType.CHORUS, "Praise him"),
                         LocalSongSection(SectionType.ENDING, "Amen"),
                     ),
-                )
+                ),
             )
         }
         showSongEditor(repo, songId = "s1")

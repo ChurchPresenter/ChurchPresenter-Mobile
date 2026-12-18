@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 /** The play log's models: what identifies a song, what a CCLI number looks like, what survives disk. */
 class PlayLogTest {
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     // ── Identity ─────────────────────────────────────────────────────────
 

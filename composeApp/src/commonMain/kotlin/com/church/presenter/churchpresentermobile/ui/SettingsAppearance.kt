@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,10 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,6 +24,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
+import com.church.presenter.churchpresentermobile.deviceName
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_device_name_hint
 import com.church.presenter.churchpresentermobile.strings.settings_device_name_label
@@ -47,25 +47,27 @@ import com.church.presenter.churchpresentermobile.strings.settings_theme_light
 import com.church.presenter.churchpresentermobile.strings.settings_theme_system
 import com.church.presenter.churchpresentermobile.strings.settings_theme_title
 import com.church.presenter.churchpresentermobile.strings.settings_this_device
-import com.church.presenter.churchpresentermobile.deviceName
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.appColorsFor
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
     val colors = LocalAppColors.current
     Column {
         GroupLabel(stringResource(Res.string.settings_this_device))
-        LookCard(padding = PaddingValues(
-            start = AppTheme.spacing.spacing20,
-            end = AppTheme.spacing.spacing20,
-            top = AppTheme.spacing.spacing06,
-            bottom = AppTheme.spacing.spacing10,
-        )) {
+        LookCard(
+            padding = PaddingValues(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing06,
+                bottom = AppTheme.spacing.spacing10,
+            ),
+        ) {
             TextField(
                 value = draft.customDeviceName,
                 onValueChange = edits.onCustomDeviceName,

@@ -59,7 +59,7 @@ class LibraryRowsTest {
     @Test
     fun aSongRowNamesItsAuthor() = runComposeUiTest {
         showLibrary(
-            libraryOf(songs = listOf(amazingGrace().copy(author = "John Newton")))
+            libraryOf(songs = listOf(amazingGrace().copy(author = "John Newton"))),
         )
 
         assertTrue(isShowing("John Newton"))
@@ -68,7 +68,7 @@ class LibraryRowsTest {
     @Test
     fun aSongRowNamesItsBook() = runComposeUiTest {
         showLibrary(
-            libraryOf(songs = listOf(amazingGrace().copy(bookName = "Hymns")))
+            libraryOf(songs = listOf(amazingGrace().copy(bookName = "Hymns"))),
         )
 
         assertTrue(isShowing("Hymns"))
@@ -126,7 +126,7 @@ class LibraryRowsTest {
     @Test
     fun aNoticeRowShowsItsFirstLine() = runComposeUiTest {
         showLibrary(
-            libraryOf(notices = listOf(notice("n1", "Welcome", body = "Coffee in the hall")))
+            libraryOf(notices = listOf(notice("n1", "Welcome", body = "Coffee in the hall"))),
         )
 
         assertTrue(isShowing("Coffee in the hall"))
@@ -136,7 +136,7 @@ class LibraryRowsTest {
     fun anUntitledNoticeIsNamedByItsFirstLine() = runComposeUiTest {
         // Better than an empty row the operator cannot identify.
         showLibrary(
-            libraryOf(notices = listOf(notice("n1", title = "", body = "Coffee in the hall")))
+            libraryOf(notices = listOf(notice("n1", title = "", body = "Coffee in the hall"))),
         )
 
         assertTrue(isShowing("Coffee in the hall"))
@@ -152,7 +152,7 @@ class LibraryRowsTest {
     @Test
     fun aMultiLineNoticeShowsOnlyItsFirstLine() = runComposeUiTest {
         showLibrary(
-            libraryOf(notices = listOf(notice("n1", "Welcome", body = "First line\nSecond line")))
+            libraryOf(notices = listOf(notice("n1", "Welcome", body = "First line\nSecond line"))),
         )
 
         assertTrue(isShowing("First line"))
@@ -180,7 +180,7 @@ class LibraryRowsTest {
     fun anEditedCopySaysSo() = runComposeUiTest {
         // The distinction that decides whether the next copy may replace it.
         showLibrary(
-            libraryOf(songs = listOf(amazingGrace().copy(origin = ContentOrigin.LOCAL_OVERRIDE)))
+            libraryOf(songs = listOf(amazingGrace().copy(origin = ContentOrigin.LOCAL_OVERRIDE))),
         )
 
         assertTrue(exists(LibraryTags.row("s1")))
@@ -193,8 +193,8 @@ class LibraryRowsTest {
                 songs = listOf(
                     amazingGrace().copy(origin = ContentOrigin.DESKTOP),
                     song("s2", "43", "How Great").copy(origin = ContentOrigin.LOCAL_OVERRIDE),
-                )
-            )
+                ),
+            ),
         )
 
         assertTrue(exists(LibraryTags.row("s1")))
@@ -204,7 +204,7 @@ class LibraryRowsTest {
     @Test
     fun aNoticeCarriesItsOriginToo() = runComposeUiTest {
         showLibrary(
-            libraryOf(notices = listOf(notice("n1", "Welcome").copy(origin = ContentOrigin.DESKTOP)))
+            libraryOf(notices = listOf(notice("n1", "Welcome").copy(origin = ContentOrigin.DESKTOP))),
         )
 
         assertTrue(exists(LibraryTags.row("n1")))

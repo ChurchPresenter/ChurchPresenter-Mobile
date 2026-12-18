@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,16 +18,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_wifi
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -40,12 +30,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.DeepLinkHandler
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_wifi
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.connect_setup_connected
 import com.church.presenter.churchpresentermobile.strings.connect_setup_done_button
@@ -64,18 +65,17 @@ import com.church.presenter.churchpresentermobile.strings.connect_setup_step3_bo
 import com.church.presenter.churchpresentermobile.strings.connect_setup_step3_title
 import com.church.presenter.churchpresentermobile.strings.connect_setup_subtitle
 import com.church.presenter.churchpresentermobile.strings.connect_setup_title
+import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
+import com.church.presenter.churchpresentermobile.strings.settings_api_key_placeholder
 import com.church.presenter.churchpresentermobile.strings.settings_host_empty
 import com.church.presenter.churchpresentermobile.strings.settings_host_label
 import com.church.presenter.churchpresentermobile.strings.settings_host_placeholder
-import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
-import com.church.presenter.churchpresentermobile.strings.settings_api_key_placeholder
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_port
 import com.church.presenter.churchpresentermobile.strings.settings_port_label
 import com.church.presenter.churchpresentermobile.strings.settings_port_placeholder
-import com.church.presenter.churchpresentermobile.DeepLinkHandler
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Full-screen onboarding screen that walks users through scanning the
@@ -108,7 +108,7 @@ fun ConnectSetupScreen(
     var manualHostError by remember { mutableStateOf<String?>(null) }
     var manualPortError by remember { mutableStateOf<String?>(null) }
 
-    val hostEmptyError   = stringResource(Res.string.settings_host_empty)
+    val hostEmptyError = stringResource(Res.string.settings_host_empty)
     val invalidPortError = stringResource(Res.string.settings_invalid_port)
 
     fun applyManualEntry() {
@@ -141,7 +141,7 @@ fun ConnectSetupScreen(
                     )
                 },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -149,32 +149,32 @@ fun ConnectSetupScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
             ) {
                 Box(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(AppTheme.shapes.full)
                         .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_wifi),
                         contentDescription = null,
                         tint = AppTheme.colors.accent,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 Text(
                     text = stringResource(Res.string.connect_setup_intro),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.text,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -185,7 +185,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step1_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
             }
 
@@ -194,7 +194,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step2_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
             }
 
@@ -203,7 +203,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step3_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
@@ -218,7 +218,7 @@ fun ConnectSetupScreen(
                                 scannedPort = appSettings.port
                             }
                         },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                     Spacer(Modifier.height(AppTheme.spacing.spacing06))
                     StandardButton(
@@ -273,7 +273,7 @@ fun ConnectSetupScreen(
                     Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         StandardButton(
                             text = stringResource(Res.string.connect_setup_manual_apply_button),
@@ -296,7 +296,7 @@ fun ConnectSetupScreen(
                     Surface(
                         shape = AppTheme.shapes.radius08,
                         color = AppTheme.colors.surface,
-                        modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED)
+                        modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED),
                     ) {
                         Row(
                             modifier = Modifier.padding(
@@ -304,22 +304,22 @@ fun ConnectSetupScreen(
                                 vertical = AppTheme.spacing.spacing10,
                             ),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+                            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                         ) {
                             Icon(
                                 imageVector = vectorResource(IconsRes.drawable.ic_check),
                                 contentDescription = null,
                                 tint = AppTheme.colors.accent,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp),
                             )
                             Text(
                                 text = stringResource(
                                     Res.string.connect_setup_connected,
                                     scannedHost,
-                                    scannedPort.toString()
+                                    scannedPort.toString(),
                                 ),
                                 style = AppTheme.typography.labelMedium,
-                                color = AppTheme.colors.text
+                                color = AppTheme.colors.text,
                             )
                         }
                     }
@@ -350,7 +350,7 @@ fun ConnectSetupScreen(
                 text = stringResource(Res.string.connect_setup_skip_note),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.secondary.copy(alpha = 0.6f),
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
 
             Spacer(Modifier.height(AppTheme.spacing.spacing08))
@@ -364,13 +364,13 @@ fun ConnectSetupScreen(
 private fun ConnectStep(
     number: String,
     title: String,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Box(
                 modifier = Modifier
@@ -378,12 +378,13 @@ private fun ConnectStep(
                     .clip(AppTheme.shapes.full)
                     .background(AppTheme.colors.accentTint)
                     .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = AppTheme.colors.accent)
+                    color = AppTheme.colors.accent,
+                )
             }
             Text(
                 text = title,
@@ -391,7 +392,7 @@ private fun ConnectStep(
                 color = AppTheme.colors.text,
                 modifier = Modifier.weight(1f),
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 2
+                maxLines = 2,
             )
         }
         Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {

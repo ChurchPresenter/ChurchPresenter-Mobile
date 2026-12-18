@@ -11,7 +11,6 @@ import com.church.presenter.churchpresentermobile.model.CanvasLogicFixtures.stic
 import com.church.presenter.churchpresentermobile.model.CanvasLogicFixtures.text
 import com.church.presenter.churchpresentermobile.model.CanvasPage
 import com.church.presenter.churchpresentermobile.model.CanvasPoint
-import com.church.presenter.churchpresentermobile.model.StoredPicture
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.EraserMode
 import com.church.presenter.churchpresentermobile.model.ImageAdjust
@@ -20,6 +19,7 @@ import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.model.PenType
 import com.church.presenter.churchpresentermobile.model.ShapeFill
 import com.church.presenter.churchpresentermobile.model.StickyColor
+import com.church.presenter.churchpresentermobile.model.StoredPicture
 import com.church.presenter.churchpresentermobile.model.TextOptions
 import kotlin.test.Test
 import kotlin.test.assertEquals

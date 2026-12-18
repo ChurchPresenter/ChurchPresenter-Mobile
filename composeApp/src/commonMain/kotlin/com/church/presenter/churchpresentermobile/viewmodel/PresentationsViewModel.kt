@@ -225,7 +225,7 @@ class PresentationsViewModel(
                     Logger.d(TAG, "selectPresentation — success")
                     Analytics.logEvent(
                         AnalyticsEvent.SLIDE_SELECTED,
-                        mapOf(AnalyticsParam.SLIDE_INDEX to slideIndex.toString())
+                        mapOf(AnalyticsParam.SLIDE_INDEX to slideIndex.toString()),
                     )
                 }
                 .onFailure { e ->
@@ -322,7 +322,7 @@ class PresentationsViewModel(
             _isUploading.value = true
             // Published only once the spinner is down, so whoever sees the toast sees the upload over.
             var outcome: ToastEvent? = null
-            _uploadProgress.value = null   // indeterminate — byte-level tracking not available cross-platform
+            _uploadProgress.value = null // indeterminate — byte-level tracking not available cross-platform
             _error.value = null
             presentationService.uploadPresentation(file.bytes, file.fileName)
                 .onSuccess { uploaded ->
@@ -366,7 +366,7 @@ class PresentationsViewModel(
                             .onSuccess { _presentations.value = it }
                             .onFailure { e ->
                                 outcome = ToastEvent.UploadReloadFailed(
-                                    e.recordNetworkError(TAG, "uploadPresentationFile/reload")
+                                    e.recordNetworkError(TAG, "uploadPresentationFile/reload"),
                                 )
                             }
                     }

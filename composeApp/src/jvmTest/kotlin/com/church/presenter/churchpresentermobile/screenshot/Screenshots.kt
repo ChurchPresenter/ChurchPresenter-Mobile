@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalFixedClock
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,11 +28,12 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.BottomTabBar
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.NavRail
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalFixedClock
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import io.github.takahirom.roborazzi.captureRoboImage
 
 /** The time on every output in a golden, whenever it is taken. */

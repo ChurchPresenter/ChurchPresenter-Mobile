@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.library
 
 import com.church.presenter.churchpresentermobile.model.CcliReport
+import com.church.presenter.churchpresentermobile.model.PlayLog
 import com.church.presenter.churchpresentermobile.model.ReportActivity
 import com.church.presenter.churchpresentermobile.model.ReportFixtures
 import com.church.presenter.churchpresentermobile.model.ReportFixtures.firstQuarter
@@ -8,7 +9,6 @@ import com.church.presenter.churchpresentermobile.model.ReportFixtures.log
 import com.church.presenter.churchpresentermobile.model.ReportFixtures.zone
 import com.church.presenter.churchpresentermobile.model.SongCredit
 import com.church.presenter.churchpresentermobile.model.SongPlay
-import com.church.presenter.churchpresentermobile.model.PlayLog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -83,7 +83,8 @@ class CcliExportTest {
     @Test
     fun `numbers are numbers and text is inline text`() {
         val sheet = XlsxSheet(
-            "S", listOf("H"),
+            "S",
+            listOf("H"),
             listOf(listOf(XlsxCell.Number(4.0), XlsxCell.Text("a & b"), XlsxCell.Number(2.5))),
         )
 

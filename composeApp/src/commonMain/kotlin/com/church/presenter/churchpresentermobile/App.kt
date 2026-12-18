@@ -1,26 +1,25 @@
 package com.church.presenter.churchpresentermobile
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHost
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.runtime.collectAsState
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.rememberDrawerState
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,159 +27,160 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.ImageLoader
 import coil3.compose.LocalPlatformContext
 import coil3.network.ktor3.KtorNetworkFetcherFactory
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.app_title
-import com.church.presenter.churchpresentermobile.strings.bible_chapter_label
-import com.church.presenter.churchpresentermobile.strings.deep_link_connected
-import com.church.presenter.churchpresentermobile.strings.media_title
-import com.church.presenter.churchpresentermobile.strings.tab_bible
-import com.church.presenter.churchpresentermobile.strings.tab_more
-import com.church.presenter.churchpresentermobile.strings.announcements_title
-import com.church.presenter.churchpresentermobile.strings.tab_library
-import com.church.presenter.churchpresentermobile.strings.tab_presentation
-import com.church.presenter.churchpresentermobile.strings.tab_songs
 import coil3.request.crossfade
-import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.model.AppModeHolder
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleDownloads
+import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleWebCatalog
+import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
+import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHost
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.library.CanvasPictures
 import com.church.presenter.churchpresentermobile.library.CanvasRepository
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.library.ServiceOrder
-import com.church.presenter.churchpresentermobile.present.reportNowShowing
-import com.church.presenter.churchpresentermobile.present.PresentationKeepAlive
-import com.church.presenter.churchpresentermobile.present.CanvasOutput
-import com.church.presenter.churchpresentermobile.present.CanvasProjectionRouter
-import com.church.presenter.churchpresentermobile.present.CanvasProjector
-import com.church.presenter.churchpresentermobile.present.RemoteCanvasProjector
-import com.church.presenter.churchpresentermobile.present.PhotoLibrary
-import com.church.presenter.churchpresentermobile.present.ProjectionRouter
-import com.church.presenter.churchpresentermobile.present.PlayRecorder
-import com.church.presenter.churchpresentermobile.present.SinkRegistry
-import kotlinx.coroutines.Dispatchers
-import com.church.presenter.churchpresentermobile.present.createPhotoFiles
-import com.church.presenter.churchpresentermobile.present.StandaloneEngine
-import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
-import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
+import com.church.presenter.churchpresentermobile.library.createFileStore
+import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.AppModeHolder
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.ScheduleItem
 import com.church.presenter.churchpresentermobile.model.supportsEmbeddedServer
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
-import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.network.createImageHttpClient
+import com.church.presenter.churchpresentermobile.network.BibleCatalog
+import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.PingReporter
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.network.SongCatalog
+import com.church.presenter.churchpresentermobile.network.SongService
+import com.church.presenter.churchpresentermobile.network.createImageHttpClient
+import com.church.presenter.churchpresentermobile.present.CanvasOutput
+import com.church.presenter.churchpresentermobile.present.CanvasProjectionRouter
+import com.church.presenter.churchpresentermobile.present.CanvasProjector
+import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
+import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.PlayRecorder
+import com.church.presenter.churchpresentermobile.present.PresentationKeepAlive
+import com.church.presenter.churchpresentermobile.present.ProjectionRouter
+import com.church.presenter.churchpresentermobile.present.RemoteCanvasProjector
+import com.church.presenter.churchpresentermobile.present.SinkRegistry
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
+import com.church.presenter.churchpresentermobile.present.VideoTransport
+import com.church.presenter.churchpresentermobile.present.createPhotoFiles
+import com.church.presenter.churchpresentermobile.present.createVideoFiles
+import com.church.presenter.churchpresentermobile.present.cueFor
+import com.church.presenter.churchpresentermobile.present.reportNowShowing
+import com.church.presenter.churchpresentermobile.present.runVideoClock
+import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
+import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
+import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.announcements_title
+import com.church.presenter.churchpresentermobile.strings.app_title
+import com.church.presenter.churchpresentermobile.strings.bible_chapter_label
+import com.church.presenter.churchpresentermobile.strings.deep_link_connected
+import com.church.presenter.churchpresentermobile.strings.media_title
+import com.church.presenter.churchpresentermobile.strings.tab_bible
+import com.church.presenter.churchpresentermobile.strings.tab_library
+import com.church.presenter.churchpresentermobile.strings.tab_more
+import com.church.presenter.churchpresentermobile.strings.tab_presentation
+import com.church.presenter.churchpresentermobile.strings.tab_songs
 import com.church.presenter.churchpresentermobile.ui.AnnouncementsScreen
-import com.church.presenter.churchpresentermobile.ui.MediaScreen
-import com.church.presenter.churchpresentermobile.ui.WebScreen
 import com.church.presenter.churchpresentermobile.ui.AppBackHandler
 import com.church.presenter.churchpresentermobile.ui.BibleScreen
 import com.church.presenter.churchpresentermobile.ui.BottomTabBar
+import com.church.presenter.churchpresentermobile.ui.ConnectSetupScreen
+import com.church.presenter.churchpresentermobile.ui.ContactOverlay
+import com.church.presenter.churchpresentermobile.ui.ContactScreen
 import com.church.presenter.churchpresentermobile.ui.DictionaryScreen
-import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
-import com.church.presenter.churchpresentermobile.ui.calendar.CalendarScreen
+import com.church.presenter.churchpresentermobile.ui.GearButton
+import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
+import com.church.presenter.churchpresentermobile.ui.MediaScreen
+import com.church.presenter.churchpresentermobile.ui.ModeBadge
+import com.church.presenter.churchpresentermobile.ui.ModePickerScreen
 import com.church.presenter.churchpresentermobile.ui.MoreScreen
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
-import com.church.presenter.churchpresentermobile.ui.moreDestinationTitle
 import com.church.presenter.churchpresentermobile.ui.NavRail
-import com.church.presenter.churchpresentermobile.ui.GearButton
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.Alignment
-import com.church.presenter.churchpresentermobile.ui.UiTags
-import com.church.presenter.churchpresentermobile.ui.usesNavRail
-import com.church.presenter.churchpresentermobile.ui.usesTwoPaneLayout
-import com.church.presenter.churchpresentermobile.ui.isTabletWindow
 import com.church.presenter.churchpresentermobile.ui.NewBadges
-import com.church.presenter.churchpresentermobile.ui.ScreenHeader
-import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
-import com.church.presenter.churchpresentermobile.ui.ModeBadge
-import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
-import com.church.presenter.churchpresentermobile.ui.SettingsSection
-import com.church.presenter.churchpresentermobile.ui.ConnectSetupScreen
 import com.church.presenter.churchpresentermobile.ui.PicturesScreen
 import com.church.presenter.churchpresentermobile.ui.PresentationScreen
 import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
+import com.church.presenter.churchpresentermobile.ui.ScreenHeader
+import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SettingsScreen
+import com.church.presenter.churchpresentermobile.ui.SettingsSection
 import com.church.presenter.churchpresentermobile.ui.SongsTable
-import com.church.presenter.churchpresentermobile.ui.ModePickerScreen
 import com.church.presenter.churchpresentermobile.ui.SplashScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.CcliReportScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
-import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
-import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
-import com.church.presenter.churchpresentermobile.ui.ContactOverlay
+import com.church.presenter.churchpresentermobile.ui.StatusScreen
+import com.church.presenter.churchpresentermobile.ui.UiTags
+import com.church.presenter.churchpresentermobile.ui.WebScreen
+import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
+import com.church.presenter.churchpresentermobile.ui.bibles.BiblesScreen
+import com.church.presenter.churchpresentermobile.ui.calendar.CalendarScreen
 import com.church.presenter.churchpresentermobile.ui.canvas.CanvasScreen
-import com.church.presenter.churchpresentermobile.ui.ContactScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
+import com.church.presenter.churchpresentermobile.ui.isTabletWindow
 import com.church.presenter.churchpresentermobile.ui.library.AnnouncementEditorScreen
 import com.church.presenter.churchpresentermobile.ui.library.LibraryScreen
 import com.church.presenter.churchpresentermobile.ui.library.LibraryTwoPane
 import com.church.presenter.churchpresentermobile.ui.library.SongEditorScreen
+import com.church.presenter.churchpresentermobile.ui.moreDestinationTitle
+import com.church.presenter.churchpresentermobile.ui.standalone.CcliReportScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
+import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
+import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.util.isDebugBuild
-import com.church.presenter.churchpresentermobile.util.RemoteConfig
-import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
-import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
-import com.church.presenter.churchpresentermobile.util.Logger
-import com.church.presenter.churchpresentermobile.util.CrashReporting
+import com.church.presenter.churchpresentermobile.ui.usesNavRail
+import com.church.presenter.churchpresentermobile.ui.usesTwoPaneLayout
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.AnalyticsParam
-import com.church.presenter.churchpresentermobile.network.ServerEventService
-import com.church.presenter.churchpresentermobile.network.BibleCatalog
-import com.church.presenter.churchpresentermobile.network.BibleService
-import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
-import com.church.presenter.churchpresentermobile.network.SongCatalog
-import com.church.presenter.churchpresentermobile.network.SongService
+import com.church.presenter.churchpresentermobile.util.CrashReporting
+import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.util.RemoteConfig
+import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
+import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
+import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
-import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.DictionaryViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
+import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.PicturesViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.PresentationsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ScheduleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.SongsViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
-import com.church.presenter.churchpresentermobile.ui.StatusScreen
-import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleDownloads
-import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleWebCatalog
-import com.church.presenter.churchpresentermobile.library.createFileStore
-import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
-import com.church.presenter.churchpresentermobile.present.VideoLibrary
-import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
-import com.church.presenter.churchpresentermobile.present.VideoTransport
-import com.church.presenter.churchpresentermobile.present.cueFor
-import com.church.presenter.churchpresentermobile.present.createVideoFiles
-import com.church.presenter.churchpresentermobile.present.runVideoClock
-import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
-import com.church.presenter.churchpresentermobile.ui.bibles.BiblesScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
-import kotlin.time.Clock
+import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Clock
 
 /**
  * The whole app.
@@ -237,7 +237,7 @@ fun App(
                     RemoteConfigKeys.IS_DEMO_MODE,
                     RemoteConfigDefaults.IS_DEMO_MODE,
                 ),
-            )
+            ),
         )
     }
     // On debug builds the LaunchedEffect is omitted entirely — we never call
@@ -385,7 +385,7 @@ fun App(
                     },
                     // Videos stream from the same server, a range at a time.
                     videos = videoLibrary.source,
-                )
+                ),
             )
         }
         // Sinks report asynchronously — a display can appear seconds after
@@ -422,7 +422,7 @@ fun App(
     DisposableEffect(lifecycleOwner, eventService) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_STOP  -> eventService.pause()
+                Lifecycle.Event.ON_STOP -> eventService.pause()
                 Lifecycle.Event.ON_START -> eventService.resume()
                 else -> Unit
             }
@@ -450,7 +450,10 @@ fun App(
     val serviceOrder = remember(libraryRepository) { ServiceOrder(libraryRepository) }
     val bibleViewModel: BibleViewModel = viewModel(key = "bible_$isDemoMode") {
         BibleViewModel(
-            appSettings, projectionRouter, isDemoMode, standaloneEngine,
+            appSettings,
+            projectionRouter,
+            isDemoMode,
+            standaloneEngine,
             catalog = bibleCatalog,
             service = serviceOrder,
         )
@@ -468,8 +471,13 @@ fun App(
     }
     val songsViewModel: SongsViewModel = viewModel(key = "songs_$isDemoMode") {
         SongsViewModel(
-            appSettings, eventService, isDemoMode, projectionRouter, standaloneEngine,
-            service = serviceOrder, catalog = songCatalog,
+            appSettings,
+            eventService,
+            isDemoMode,
+            projectionRouter,
+            standaloneEngine,
+            service = serviceOrder,
+            catalog = songCatalog,
         )
     }
     val picturesViewModel: PicturesViewModel = viewModel(key = "pictures_$isDemoMode") {
@@ -592,8 +600,11 @@ fun App(
     // Apply deep-linked settings and notify screens to reload.
     // deepLinkConnectedMsg is evaluated in composable scope so it picks up the
     // fresh host/port values written by DeepLinkHandler before recomposition.
-    val deepLinkConnectedMsg = stringResource(Res.string.deep_link_connected,
-        appSettings.host, appSettings.port.toString())
+    val deepLinkConnectedMsg = stringResource(
+        Res.string.deep_link_connected,
+        appSettings.host,
+        appSettings.port.toString(),
+    )
     LaunchedEffect(deepLinkCount) {
         if (deepLinkCount > 0) {
             settingsSaveToken++
@@ -610,13 +621,13 @@ fun App(
     // ── Schedule-item navigation (drawer → content screen) ────────────────
     // Bible
     var pendingBibleBookName by remember { mutableStateOf<String?>(null) }
-    var pendingBibleChapter  by remember { mutableStateOf<Int?>(null) }
-    var pendingBibleVerses   by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    var pendingBibleChapter by remember { mutableStateOf<Int?>(null) }
+    var pendingBibleVerses by remember { mutableStateOf<Set<Int>>(emptySet()) }
     // Song
     var pendingSongTitle by remember { mutableStateOf<String?>(null) }
-    var pendingSongBook  by remember { mutableStateOf<String?>(null) }
+    var pendingSongBook by remember { mutableStateOf<String?>(null) }
     // Picture
-    var pendingPictureFolderId   by remember { mutableStateOf<String?>(null) }
+    var pendingPictureFolderId by remember { mutableStateOf<String?>(null) }
     var pendingPictureImageIndex by remember { mutableStateOf<Int?>(null) }
     // Presentation
     var pendingPresentationId by remember { mutableStateOf<String?>(null) }
@@ -739,7 +750,7 @@ fun App(
     // ── Pager state — drives swipe-between-tabs ───────────────────────────
     val pagerState = rememberPagerState(
         initialPage = pageForTab(selectedTab, tabs),
-        pageCount = { tabs.size }
+        pageCount = { tabs.size },
     )
 
     // Swipe → update selected tab (settledPage avoids emitting intermediate pages
@@ -770,7 +781,7 @@ fun App(
         }
         Analytics.logEvent(
             AnalyticsEvent.TAB_SELECTED,
-            mapOf(AnalyticsParam.TAB_NAME to selectedTab.name.lowercase())
+            mapOf(AnalyticsParam.TAB_NAME to selectedTab.name.lowercase()),
         )
         // Breadcrumb only — doesn't count against Sentry's event quota, but gives
         // crash reports a trail of which tabs were visited leading up to the crash.
@@ -884,10 +895,16 @@ fun App(
         }
     }
     LaunchedEffect(pendingWebUrl) {
-        pendingWebUrl?.let { webViewModel.setUrl(it); pendingWebUrl = null }
+        pendingWebUrl?.let {
+            webViewModel.setUrl(it)
+            pendingWebUrl = null
+        }
     }
     LaunchedEffect(pendingAnnouncement) {
-        pendingAnnouncement?.let { announcementsViewModel.preload(it); pendingAnnouncement = null }
+        pendingAnnouncement?.let {
+            announcementsViewModel.preload(it)
+            pendingAnnouncement = null
+        }
     }
     LaunchedEffect(pendingDictionaryQuery) {
         pendingDictionaryQuery?.let {
@@ -941,10 +958,13 @@ fun App(
         // the user switched mode after one of them was queued.
         if (showStatusScreen && appMode == AppMode.REMOTE) {
             StatusScreen(
-                viewModel      = statusViewModel,
-                onContinue     = { showStatusScreen = false },
-                onOpenSettings = { showStatusScreen = false; showSettings = true },
-                twoPane        = twoPane,
+                viewModel = statusViewModel,
+                onContinue = { showStatusScreen = false },
+                onOpenSettings = {
+                    showStatusScreen = false
+                    showSettings = true
+                },
+                twoPane = twoPane,
             )
             return@AppTheme
         }
@@ -958,14 +978,14 @@ fun App(
                     appSettings.isSetupComplete = true
                     settingsSaveToken++
                     showConnectSetup = false
-                    showStatusScreen = true   // now check server status
+                    showStatusScreen = true // now check server status
                 },
                 onSkip = {
                     appSettings.isConnectSetupDone = true
                     appSettings.isSetupComplete = true
                     showConnectSetup = false
-                    showStatusScreen = true   // still check status even if skipped
-                }
+                    showStatusScreen = true // still check status even if skipped
+                },
             )
             return@AppTheme
         }
@@ -980,21 +1000,36 @@ fun App(
                 settings = appSettings,
                 photos = photoLibrary,
                 videos = videoLibrary,
-                onCollapse = { liveBarCollapsed = true; appSettings.liveBarCollapsed = true },
-                onOpenScreens = { settingsSection = SettingsSection.DISPLAY; showSettings = true },
+                onCollapse = {
+                    liveBarCollapsed = true
+                    appSettings.liveBarCollapsed = true
+                },
+                onOpenScreens = {
+                    settingsSection = SettingsSection.DISPLAY
+                    showSettings = true
+                },
             )
         }
         val liveChip: (@Composable () -> Unit)? =
-            if (appMode == AppMode.STANDALONE && liveBarCollapsed) ({
-                LiveChip(
-                    engine = standaloneEngine,
-                    registry = sinkRegistry,
-                    settings = appSettings,
-                    photos = photoLibrary,
-                    videos = videoLibrary,
-                    onExpand = { liveBarCollapsed = false; appSettings.liveBarCollapsed = false },
-                )
-            }) else null
+            if (appMode == AppMode.STANDALONE && liveBarCollapsed) {
+                (
+                    {
+                        LiveChip(
+                            engine = standaloneEngine,
+                            registry = sinkRegistry,
+                            settings = appSettings,
+                            photos = photoLibrary,
+                            videos = videoLibrary,
+                            onExpand = {
+                                liveBarCollapsed = false
+                                appSettings.liveBarCollapsed = false
+                            },
+                        )
+                    }
+                    )
+            } else {
+                null
+            }
         // The app, with or without the schedule drawer around it. Calendar mode has no drawer, and an
         // empty one is not harmless: at zero width its open and closed positions coincide, the drawer
         // reads as open, and its invisible scrim swallowed every tap after a switch to that mode.
@@ -1016,9 +1051,11 @@ fun App(
                         onSettings = paneSettings,
                     )
                     inBibleDetail -> ScreenHeader(
-                        title = if (bibleChapter != null)
+                        title = if (bibleChapter != null) {
                             "${bibleBook!!.displayName} · $chapterLabel $bibleChapter"
-                        else bibleBook!!.displayName,
+                        } else {
+                            bibleBook!!.displayName
+                        },
                         subtitle = if (bibleChapter == null) "Select a chapter" else null,
                         onBack = { bibleNavigateBack?.invoke() },
                         // Null on the rail layout, whose one gear sits in the window's corner.
@@ -1030,55 +1067,57 @@ fun App(
                     inMoreDetail && moreDestination == MoreDestination.CALENDAR -> Unit
                     // A Library editor draws its own header, with the back arrow that closes it.
                     selectedTab == AppTab.LIBRARY &&
-                        (editingSongId != null || creatingSong ||
-                            editingAnnouncementId != null || creatingAnnouncement) -> Unit
+                        (
+                            editingSongId != null || creatingSong ||
+                                editingAnnouncementId != null || creatingAnnouncement
+                            ) -> Unit
                     selectedTab == AppTab.CALENDAR -> Unit
                     inMoreDetail -> ScreenHeader(
                         title = moreDestinationTitle(moreDestination),
                         onBack = { moreDestination = null },
                         // Q&A keeps the settings gear; the dictionary header (screen 11) has none.
-                        onSettings = if (moreDestination == MoreDestination.QA) paneSettings else null
+                        onSettings = if (moreDestination == MoreDestination.QA) paneSettings else null,
                     )
                     else -> when (selectedTab) {
                         AppTab.LIBRARY -> ScreenHeader(
                             title = stringResource(Res.string.tab_library),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.ANNOUNCEMENTS -> ScreenHeader(
                             title = stringResource(Res.string.announcements_title),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.SONGS -> ScreenHeader(
                             title = stringResource(Res.string.tab_songs),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.BIBLE -> ScreenHeader(
                             title = bibleTitle,
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.MEDIA -> ScreenHeader(
                             title = stringResource(Res.string.media_title),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.PRESENTATION -> ScreenHeader(
                             title = stringResource(Res.string.tab_presentation),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.MORE -> ScreenHeader(
                             title = stringResource(Res.string.tab_more),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         else -> ScreenHeader(
                             title = appTitle,
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                     }
                 }
@@ -1099,7 +1138,7 @@ fun App(
                             )
                         }
                     }
-                }
+                },
             ) { innerPadding ->
                 // Consumed as well as applied: the bars stay behind the keyboard, so an
                 // editor's imePadding counts only the part of the keyboard above them.
@@ -1132,12 +1171,12 @@ fun App(
                             },
                             onScheduleRefresh = { scheduleRefreshToken++ },
                             pendingNavSongTitle = pendingSongTitle,
-                            pendingNavSongBook  = pendingSongBook,
+                            pendingNavSongBook = pendingSongBook,
                             onPendingNavHandled = {
                                 pendingSongTitle = null
-                                pendingSongBook  = null
+                                pendingSongBook = null
                             },
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         AppTab.BIBLE -> BibleScreen(
                             providedViewModel = bibleViewModel,
@@ -1155,17 +1194,17 @@ fun App(
                                 bibleNavigateBack = action
                             },
                             pendingNavBookName = pendingBibleBookName,
-                            pendingNavChapter  = pendingBibleChapter,
-                            pendingNavVerses   = pendingBibleVerses,
+                            pendingNavChapter = pendingBibleChapter,
+                            pendingNavVerses = pendingBibleVerses,
                             onPendingNavHandled = {
                                 pendingBibleBookName = null
-                                pendingBibleChapter  = null
-                                pendingBibleVerses   = emptySet()
+                                pendingBibleChapter = null
+                                pendingBibleVerses = emptySet()
                             },
                             onScheduleRefresh = { scheduleRefreshToken++ },
                             bibles = bibleRepository,
                             onOpenBibles = if (bibleDownloadsSupported) ({ biblesPage = it }) else null,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         // Standalone plays videos stored on this phone; remote drives the desktop's player.
                         AppTab.MEDIA if appMode == AppMode.STANDALONE -> LocalMediaScreen(
@@ -1188,7 +1227,7 @@ fun App(
                             twoPane = twoPane,
                             onMenu = paneMenu,
                             onSettings = paneSettings,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         AppTab.PRESENTATION -> PresentationScreen(
                             appSettings = appSettings,
@@ -1199,7 +1238,7 @@ fun App(
                             onPendingNavHandled = { pendingPresentationId = null },
                             canUploadFiles = canUploadFiles,
                             providedViewModel = presentationsViewModel,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         // Calendar mode's whole app. The same screen More opens in the
                         // other modes, given the gear instead of a Back arrow because
@@ -1252,27 +1291,27 @@ fun App(
                                         pendingNavFolderId = pendingPictureFolderId,
                                         pendingNavImageIndex = pendingPictureImageIndex,
                                         onPendingNavHandled = {
-                                            pendingPictureFolderId   = null
+                                            pendingPictureFolderId = null
                                             pendingPictureImageIndex = null
                                         },
                                         onScheduleRefresh = { scheduleRefreshToken++ },
                                         canUploadFiles = canUploadFiles,
                                         providedViewModel = picturesViewModel,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.QA -> QAAdminScreen(
                                         viewModel = qaViewModel,
                                         settingsSaveToken = settingsSaveToken,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.DICTIONARY -> DictionaryScreen(
                                         viewModel = dictionaryViewModel,
                                         settingsSaveToken = settingsSaveToken,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.ANNOUNCEMENTS -> AnnouncementsScreen(
                                         viewModel = announcementsViewModel,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     // Standalone only: what this device itself has projected.
                                     MoreDestination.REPORT -> CcliReportScreen(
@@ -1282,11 +1321,11 @@ fun App(
                                     // Drawn over the whole window instead; see canvasOpen.
                                     MoreDestination.CANVAS -> Unit
                                     MoreDestination.CONTACT -> ContactScreen(
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.WEB -> WebScreen(
                                         viewModel = webViewModel,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     null -> Unit
                                 }
@@ -1330,22 +1369,32 @@ fun App(
                             // what the tablet's right-hand pane shows as "nothing
                             // being edited" and what the phone shows as the list.
                             val libraryEditor: (@Composable () -> Unit)? = when {
-                                editingSongId != null || creatingSong -> ({
-                                    SongEditorScreen(
-                                        repository = libraryRepository,
-                                        songId = editingSongId,
-                                        onClose = { editingSongId = null; creatingSong = false },
-                                        modifier = Modifier.fillMaxSize()
+                                editingSongId != null || creatingSong -> (
+                                    {
+                                        SongEditorScreen(
+                                            repository = libraryRepository,
+                                            songId = editingSongId,
+                                            onClose = {
+                                                editingSongId = null
+                                                creatingSong = false
+                                            },
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    }
                                     )
-                                })
-                                editingAnnouncementId != null || creatingAnnouncement -> ({
-                                    AnnouncementEditorScreen(
-                                        repository = libraryRepository,
-                                        announcementId = editingAnnouncementId,
-                                        onClose = { editingAnnouncementId = null; creatingAnnouncement = false },
-                                        modifier = Modifier.fillMaxSize()
+                                editingAnnouncementId != null || creatingAnnouncement -> (
+                                    {
+                                        AnnouncementEditorScreen(
+                                            repository = libraryRepository,
+                                            announcementId = editingAnnouncementId,
+                                            onClose = {
+                                                editingAnnouncementId = null
+                                                creatingAnnouncement = false
+                                            },
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    }
                                     )
-                                })
                                 else -> null
                             }
                             val libraryList: @Composable () -> Unit = {
@@ -1362,7 +1411,7 @@ fun App(
                                         editingAnnouncementId = id
                                         creatingAnnouncement = id == null
                                     },
-                                    modifier = Modifier.fillMaxSize()
+                                    modifier = Modifier.fillMaxSize(),
                                 )
                             }
 
@@ -1383,12 +1432,14 @@ fun App(
 
                 if (useRail) {
                     Row(modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) {
-                        if (showsTabBar(tabs) || hasDrawer) NavRail(
-                            selectedTab = selectedTab,
-                            tabs = if (showsTabBar(tabs)) tabs else emptyList(),
-                            onTabSelected = selectTab,
-                            onMenu = if (hasDrawer) ({ coroutineScope.launch { drawerState.open() } }) else null,
-                        )
+                        if (showsTabBar(tabs) || hasDrawer) {
+                            NavRail(
+                                selectedTab = selectedTab,
+                                tabs = if (showsTabBar(tabs)) tabs else emptyList(),
+                                onTabSelected = selectTab,
+                                onMenu = if (hasDrawer) ({ coroutineScope.launch { drawerState.open() } }) else null,
+                            )
+                        }
                         Box(modifier = Modifier.weight(1f).fillMaxSize()) {
                             // The one gear for the whole window, in its top-right
                             // corner, over whichever header happens to be there. The
@@ -1410,19 +1461,21 @@ fun App(
                                     if (showsLiveBar) liveBar()
                                 }
                             }
-                            if (!calendarOpen) Row(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .statusBarsPadding()
-                                    .padding(top = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-                            ) {
-                                LocalHeaderAccessory.current?.invoke()
-                                GearButton(
-                                    onClick = { showSettings = true },
-                                    modifier = Modifier.testTag(UiTags.HEADER_SETTINGS),
-                                )
+                            if (!calendarOpen) {
+                                Row(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .statusBarsPadding()
+                                        .padding(top = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+                                ) {
+                                    LocalHeaderAccessory.current?.invoke()
+                                    GearButton(
+                                        onClick = { showSettings = true },
+                                        modifier = Modifier.testTag(UiTags.HEADER_SETTINGS),
+                                    )
+                                }
                             }
                         }
                     }
@@ -1434,7 +1487,7 @@ fun App(
                         state = pagerState,
                         userScrollEnabled = !inSongDetail && !inBibleDetail && !inMoreDetail,
                         modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding),
-                        beyondViewportPageCount = 0  // only compose the visible page
+                        beyondViewportPageCount = 0, // only compose the visible page
                     ) { page ->
                         renderTab(tabs.getOrNull(page) ?: tabs.first())
                     }
@@ -1564,12 +1617,12 @@ fun App(
                         scheduleRefreshToken = scheduleRefreshToken,
                         providedViewModel = scheduleViewModel,
                         onClose = { coroutineScope.launch { drawerState.close() } },
-                                        onItemClick = { item ->
-                                            coroutineScope.launch {
-                                                drawerState.close()
-                                                openScheduleItem(destinationFor(item))
-                                            }
-                                        }
+                        onItemClick = { item ->
+                            coroutineScope.launch {
+                                drawerState.close()
+                                openScheduleItem(destinationFor(item))
+                            }
+                        },
                     )
                 },
             ) { chippedShell() }

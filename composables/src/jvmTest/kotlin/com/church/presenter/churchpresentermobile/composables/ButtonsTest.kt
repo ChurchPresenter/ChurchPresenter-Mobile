@@ -30,9 +30,9 @@ import com.church.presenter.churchpresentermobile.composables.model.SegmentedOpt
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.jetbrains.compose.resources.vectorResource
 
 class ButtonsTest {
 
@@ -141,7 +141,10 @@ class ButtonsTest {
         themed { StandardButton("Cast", onClick = { presses++ }, hierarchy = ButtonHierarchy.Secondary) }
         onNodeWithText("Cast").performMouseInput { enter(center) }
         waitForIdle()
-        onNodeWithText("Cast").performMouseInput { press(); release() }
+        onNodeWithText("Cast").performMouseInput {
+            press()
+            release()
+        }
         assertEquals(1, presses)
     }
 
@@ -177,12 +180,27 @@ class ButtonsTest {
         var presses = 0
         themed {
             androidx.compose.foundation.layout.Column {
-                FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Add to schedule", { presses++ },
-                    intent = ButtonIntent.Warning, badge = 3)
-                FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Select", {},
-                    intent = ButtonIntent.Neutral, badge = 120)
-                FloatingActionButton(vectorResource(IconsRes.drawable.ic_add), "Clear", {},
-                    intent = ButtonIntent.Critical, enabled = false)
+                FloatingActionButton(
+                    vectorResource(IconsRes.drawable.ic_add),
+                    "Add to schedule",
+                    { presses++ },
+                    intent = ButtonIntent.Warning,
+                    badge = 3,
+                )
+                FloatingActionButton(
+                    vectorResource(IconsRes.drawable.ic_add),
+                    "Select",
+                    {},
+                    intent = ButtonIntent.Neutral,
+                    badge = 120,
+                )
+                FloatingActionButton(
+                    vectorResource(IconsRes.drawable.ic_add),
+                    "Clear",
+                    {},
+                    intent = ButtonIntent.Critical,
+                    enabled = false,
+                )
             }
         }
         onNodeWithText("3").assertExists()

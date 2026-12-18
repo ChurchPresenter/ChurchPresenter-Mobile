@@ -60,17 +60,17 @@ internal fun looksLikeEmulator(
     hardware: String?,
 ): Boolean =
     fingerprint?.startsWith("generic") == true ||
-    fingerprint?.startsWith("unknown") == true ||
-    model?.contains("google_sdk") == true ||
-    model?.contains("Emulator") == true ||
-    model?.contains("Android SDK built for") == true ||
-    manufacturer?.contains("Genymotion") == true ||
-    brand?.startsWith("generic") == true ||
-    device?.startsWith("generic") == true ||
-    product?.contains("sdk_gphone") == true ||
-    product?.contains("vbox86p") == true ||
-    hardware == "goldfish" ||
-    hardware == "ranchu"
+        fingerprint?.startsWith("unknown") == true ||
+        model?.contains("google_sdk") == true ||
+        model?.contains("Emulator") == true ||
+        model?.contains("Android SDK built for") == true ||
+        manufacturer?.contains("Genymotion") == true ||
+        brand?.startsWith("generic") == true ||
+        device?.startsWith("generic") == true ||
+        product?.contains("sdk_gphone") == true ||
+        product?.contains("vbox86p") == true ||
+        hardware == "goldfish" ||
+        hardware == "ranchu"
 
 /**
  * On Android: returns 10.0.2.2 when running in the emulator (routes to host machine),

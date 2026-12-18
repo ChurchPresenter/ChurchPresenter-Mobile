@@ -8,8 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
-import io.ktor.http.HttpStatusCode
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
+import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -31,7 +31,12 @@ class SettingsStatusDialogTest {
     @Composable
     private fun Dialog(vm: StatusViewModel, onDismiss: () -> Unit) {
         var open by remember { mutableStateOf(true) }
-        if (open) ServerStatusDialog(statusViewModel = vm, onDismiss = { open = false; onDismiss() })
+        if (open) {
+            ServerStatusDialog(statusViewModel = vm, onDismiss = {
+                open = false
+                onDismiss()
+            })
+        }
     }
 
     private fun ComposeUiTest.showDialog(vm: StatusViewModel, onDismiss: () -> Unit = {}) =

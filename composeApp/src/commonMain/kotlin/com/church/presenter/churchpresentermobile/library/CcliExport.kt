@@ -70,8 +70,14 @@ object CcliExport {
         rows = verses.mapIndexed { rank, verse ->
             val c = verse.credit
             listOf(
-                number(rank + 1), text(c.bibleName), text(c.bookName), number(c.chapter), number(c.verse),
-                number(verse.count), text(date(verse.firstUsed, zone)), text(date(verse.lastUsed, zone)),
+                number(rank + 1),
+                text(c.bibleName),
+                text(c.bookName),
+                number(c.chapter),
+                number(c.verse),
+                number(verse.count),
+                text(date(verse.firstUsed, zone)),
+                text(date(verse.lastUsed, zone)),
             )
         },
     )

@@ -1,7 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTypography
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -9,8 +7,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -21,24 +19,26 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.LinearGradientShader
-import com.church.presenter.churchpresentermobile.ui.theme.SplashField
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.RadialGradientShader
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.AppTypography
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.ui.theme.SplashField
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -59,12 +59,18 @@ private class SplashMetrics(
 
     companion object {
         val Phone = SplashMetrics(
-            crossWidth = 56.dp, title = AppTypography::displayMedium, tagline = AppTypography::overline,
-            gapAfterCross = AppTheme.spacing.spacing36, gapAfterTitle = AppTheme.spacing.spacing16,
+            crossWidth = 56.dp,
+            title = AppTypography::displayMedium,
+            tagline = AppTypography::overline,
+            gapAfterCross = AppTheme.spacing.spacing36,
+            gapAfterTitle = AppTheme.spacing.spacing16,
         )
         val Tablet = SplashMetrics(
-            crossWidth = 86.dp, title = AppTypography::displayLarge, tagline = AppTypography::labelLarge,
-            gapAfterCross = AppTheme.spacing.spacing52, gapAfterTitle = AppTheme.spacing.spacing24,
+            crossWidth = 86.dp,
+            title = AppTypography::displayLarge,
+            tagline = AppTypography::labelLarge,
+            gapAfterCross = AppTheme.spacing.spacing52,
+            gapAfterTitle = AppTheme.spacing.spacing24,
         )
     }
 }
@@ -148,7 +154,7 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
             .fillMaxSize()
             .background(colors.splashBackground)
             .splashField(colors.splashField),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             modifier = Modifier.graphicsLayer {
@@ -157,11 +163,11 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
                 scaleY = scale.value
             },
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             CrossIcon(
                 brush = colors.crossBrush,
-                modifier = Modifier.size(width = m.crossWidth, height = m.crossHeight)
+                modifier = Modifier.size(width = m.crossWidth, height = m.crossHeight),
             )
 
             Spacer(modifier = Modifier.height(m.gapAfterCross))
@@ -169,7 +175,7 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
             Text(
                 text = stringResource(Res.string.app_title),
                 style = m.title(AppTheme.typography),
-                color = colors.splashTitle
+                color = colors.splashTitle,
             )
 
             Spacer(modifier = Modifier.height(m.gapAfterTitle))
@@ -191,7 +197,7 @@ private fun TaglineWord(text: String, color: Color, m: SplashMetrics) {
     Text(
         text = text,
         style = m.tagline(AppTheme.typography),
-        color = color
+        color = color,
     )
 }
 
@@ -200,7 +206,7 @@ private fun TaglineDot(color: Color, m: SplashMetrics) {
     Text(
         text = "  ·  ",
         style = m.tagline(AppTheme.typography),
-        color = color
+        color = color,
     )
 }
 

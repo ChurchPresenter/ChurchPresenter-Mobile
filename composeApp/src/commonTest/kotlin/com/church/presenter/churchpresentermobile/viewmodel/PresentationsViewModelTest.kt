@@ -3,26 +3,26 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DemoData
 import com.church.presenter.churchpresentermobile.model.Presentation
-import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
-import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.testutil.runVmTest
-import com.church.presenter.churchpresentermobile.testutil.tearDown
-import kotlinx.coroutines.test.advanceUntilIdle
 import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.network.PresentationService
 import com.church.presenter.churchpresentermobile.network.WsMessageType
+import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
+import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
+import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
-import io.ktor.client.engine.mock.MockRequestHandleScope
-import io.ktor.client.engine.mock.respond
-import io.ktor.client.request.HttpResponseData
+import com.church.presenter.churchpresentermobile.testutil.tearDown
 import com.church.presenter.churchpresentermobile.ui.PickedFile
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.MockRequestHandleScope
+import io.ktor.client.engine.mock.respond
+import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpHeaders
-import io.ktor.http.headersOf
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -451,8 +451,11 @@ class PresentationsViewModelTest {
     @Test
     fun `navigating fetches just the presentation that was tapped`() = runVmTestUnconfined {
         val vm = liveVm { path ->
-            if (path.endsWith("/p1")) respond("""{"id":"p1","file-name":"Sermon.pptx"}""")
-            else respond(listJson)
+            if (path.endsWith("/p1")) {
+                respond("""{"id":"p1","file-name":"Sermon.pptx"}""")
+            } else {
+                respond(listJson)
+            }
         }
         try {
             vm.presentations.first { it.isNotEmpty() }
@@ -470,8 +473,11 @@ class PresentationsViewModelTest {
     @Test
     fun `a failed navigation is reported`() = runVmTestUnconfined {
         val vm = liveVm { path ->
-            if (path.endsWith("/p9")) respond("gone", HttpStatusCode.NotFound)
-            else respond(listJson)
+            if (path.endsWith("/p9")) {
+                respond("gone", HttpStatusCode.NotFound)
+            } else {
+                respond(listJson)
+            }
         }
         try {
             vm.presentations.first { it.isNotEmpty() }
@@ -526,9 +532,11 @@ class PresentationsViewModelTest {
                 it,
                 ws,
                 mockClient { respond(listBody()) },
-                uploadClient = HttpClient(MockEngine {
-                    respond(uploadBody, uploadStatus, headersOf(HttpHeaders.ContentType, "application/json"))
-                }),
+                uploadClient = HttpClient(
+                    MockEngine {
+                        respond(uploadBody, uploadStatus, headersOf(HttpHeaders.ContentType, "application/json"))
+                    },
+                ),
             )
         }
     }
@@ -755,13 +763,15 @@ class PresentationsViewModelTest {
                     val (status, body) = answer()
                     respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
                 },
-                uploadClient = HttpClient(MockEngine {
-                    respond(
-                        """{"ok":true,"id":"p9","name":"Sermon.pptx"}""",
-                        HttpStatusCode.OK,
-                        headersOf(HttpHeaders.ContentType, "application/json"),
-                    )
-                }),
+                uploadClient = HttpClient(
+                    MockEngine {
+                        respond(
+                            """{"ok":true,"id":"p9","name":"Sermon.pptx"}""",
+                            HttpStatusCode.OK,
+                            headersOf(HttpHeaders.ContentType, "application/json"),
+                        )
+                    },
+                ),
             )
         }
     }
@@ -832,8 +842,11 @@ class PresentationsViewModelTest {
         var polls = 0
         val vm = pollingVm {
             polls += 1
-            if (polls == 1) HttpStatusCode.InternalServerError to "boom"
-            else HttpStatusCode.OK to withUploaded
+            if (polls == 1) {
+                HttpStatusCode.InternalServerError to "boom"
+            } else {
+                HttpStatusCode.OK to withUploaded
+            }
         }
         try {
             vm.uploadPresentationFile(file())

@@ -2,12 +2,12 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
-import com.church.presenter.churchpresentermobile.present.SlideshowState
-import com.church.presenter.churchpresentermobile.present.Slideshow
-import com.church.presenter.churchpresentermobile.present.DEFAULT_SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
+import com.church.presenter.churchpresentermobile.present.DEFAULT_SLIDESHOW_SECONDS
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.Slideshow
+import com.church.presenter.churchpresentermobile.present.SlideshowState
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.PickedPhoto

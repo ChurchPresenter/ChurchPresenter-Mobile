@@ -42,7 +42,12 @@ object SpbWriter {
 
     /** The psalms numbered differently in the two traditions, LXX chapter to Hebrew chapter. */
     private val LXX_PSALM_EXCEPTIONS = mapOf(
-        9 to 9, 113 to 114, 114 to 116, 115 to 116, 146 to 147, 147 to 147,
+        9 to 9,
+        113 to 114,
+        114 to 116,
+        115 to 116,
+        146 to 147,
+        147 to 147,
     )
 
     /** The runs where the Septuagint is exactly one behind the Hebrew numbering. */

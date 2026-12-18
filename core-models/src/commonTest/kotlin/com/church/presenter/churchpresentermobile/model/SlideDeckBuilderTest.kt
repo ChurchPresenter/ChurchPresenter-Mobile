@@ -134,8 +134,12 @@ class SlideDeckBuilderTest {
 
     @Test
     fun `song slides carry a book and number source id`() {
-        val detail = SongDetail(number = "42", title = "Amazing Grace", songbook = "Hymns",
-            verses = listOf(SongVerse(number = 1, text = "one")))
+        val detail = SongDetail(
+            number = "42",
+            title = "Amazing Grace",
+            songbook = "Hymns",
+            verses = listOf(SongVerse(number = 1, text = "one")),
+        )
 
         assertEquals("Hymns:42", SlideDeckBuilder.fromSong(amazingGrace, detail).slides[0].sourceId)
     }
@@ -143,8 +147,11 @@ class SlideDeckBuilderTest {
     @Test
     fun `song detail fields win over the catalogue entry`() {
         val stale = Song(number = "1", title = "Old Title", bookName = "Hymns")
-        val detail = SongDetail(number = "42", title = "Amazing Grace",
-            verses = listOf(SongVerse(number = 1, text = "one")))
+        val detail = SongDetail(
+            number = "42",
+            title = "Amazing Grace",
+            verses = listOf(SongVerse(number = 1, text = "one")),
+        )
 
         val deck = SlideDeckBuilder.fromSong(stale, detail)
 
@@ -176,8 +183,8 @@ class SlideDeckBuilderTest {
                     LocalSongSection(SectionType.CHORUS, "chorus"),
                     LocalSongSection(SectionType.VERSE, "two"),
                     LocalSongSection(SectionType.BRIDGE, "bridge"),
-                )
-            )
+                ),
+            ),
         )
 
         assertEquals(
@@ -199,8 +206,8 @@ class SlideDeckBuilderTest {
                     LocalSongSection(SectionType.VERSE, "one"),
                     LocalSongSection(SectionType.CHORUS, "chorus"),
                     LocalSongSection(SectionType.VERSE, "two"),
-                )
-            )
+                ),
+            ),
         )
         assertEquals("Amazing Grace · Verse 2", deck.slides[2].reference)
     }
@@ -209,7 +216,7 @@ class SlideDeckBuilderTest {
     @Test
     fun `a custom section label wins over the generated one`() {
         val deck = SlideDeckBuilder.fromLocalSong(
-            localSong(listOf(LocalSongSection(SectionType.VERSE, "words", label = "Verse 1a")))
+            localSong(listOf(LocalSongSection(SectionType.VERSE, "words", label = "Verse 1a"))),
         )
         assertEquals("Amazing Grace · Verse 1a", deck.slides.single().reference)
     }
@@ -221,8 +228,8 @@ class SlideDeckBuilderTest {
                 listOf(
                     LocalSongSection(SectionType.VERSE, "real"),
                     LocalSongSection(SectionType.VERSE, "  "),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(1, deck.slides.size)
         assertEquals(1, deck.slides.single().total)
@@ -233,7 +240,7 @@ class SlideDeckBuilderTest {
         assertEquals(
             "42 Amazing Grace",
             SlideDeckBuilder.fromLocalSong(
-                localSong(listOf(LocalSongSection(SectionType.VERSE, "words")))
+                localSong(listOf(LocalSongSection(SectionType.VERSE, "words"))),
             ).title,
         )
     }
@@ -260,7 +267,9 @@ class SlideDeckBuilderTest {
     @Test
     fun `a chapter becomes one slide per verse`() {
         val deck = SlideDeckBuilder.fromBibleChapter(
-            john, 3, verses(14 to "And as Moses", 15 to "That whosoever", 16 to "For God so loved"),
+            john,
+            3,
+            verses(14 to "And as Moses", 15 to "That whosoever", 16 to "For God so loved"),
         )
 
         assertEquals(SlideKind.BIBLE, deck.kind)
@@ -274,7 +283,10 @@ class SlideDeckBuilderTest {
     @Test
     fun `a verse selection narrows the deck to the chosen passage`() {
         val deck = SlideDeckBuilder.fromBibleChapter(
-            john, 3, verses(14 to "a", 15 to "b", 16 to "c", 17 to "d"), selectedVerses = setOf(16, 17),
+            john,
+            3,
+            verses(14 to "a", 15 to "b", 16 to "c", 17 to "d"),
+            selectedVerses = setOf(16, 17),
         )
 
         assertEquals(2, deck.slides.size)
@@ -286,7 +298,10 @@ class SlideDeckBuilderTest {
     @Test
     fun `a selection that matches nothing falls back to the whole chapter`() {
         val deck = SlideDeckBuilder.fromBibleChapter(
-            john, 3, verses(14 to "a", 15 to "b"), selectedVerses = setOf(99),
+            john,
+            3,
+            verses(14 to "a", 15 to "b"),
+            selectedVerses = setOf(99),
         )
 
         assertEquals(2, deck.slides.size, "an empty deck mid-service is worse than too many verses")
@@ -349,7 +364,8 @@ class SlideDeckBuilderTest {
     @Test
     fun `a list of announcements becomes a steppable deck`() {
         val deck = SlideDeckBuilder.fromAnnouncements(
-            listOf("Welcome", "  ", "Prayer meeting", "Offering"), title = "Notices",
+            listOf("Welcome", "  ", "Prayer meeting", "Offering"),
+            title = "Notices",
         )
 
         assertEquals("Notices", deck.title)
@@ -746,8 +762,8 @@ class SlideDeckBuilderTest {
                 listOf(
                     LocalSongSection(SectionType.VERSE, "one\n[---]\ntwo"),
                     LocalSongSection(SectionType.CHORUS, "chorus"),
-                )
-            )
+                ),
+            ),
         )
 
         assertEquals(listOf("one", "two", "chorus"), deck.slides.map { it.body })
@@ -766,7 +782,7 @@ class SlideDeckBuilderTest {
                 LocalSongSection(SectionType.VERSE, "[G] [C]"),
                 LocalSongSection(SectionType.VERSE, "one\n[---]\ntwo"),
                 LocalSongSection(SectionType.CHORUS, "chorus"),
-            )
+            ),
         )
 
         val deck = SlideDeckBuilder.fromLocalSong(song)

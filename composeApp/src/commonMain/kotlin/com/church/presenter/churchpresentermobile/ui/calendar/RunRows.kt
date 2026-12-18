@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,15 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_drag_indicator
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +22,24 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.ClockedRow
+import com.church.presenter.churchpresentermobile.calendar.clockText
+import com.church.presenter.churchpresentermobile.calendar.formatDuration
+import com.church.presenter.churchpresentermobile.calendar.minutesOfDay
+import com.church.presenter.churchpresentermobile.calendar.timeFromMinutes
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_drag_indicator
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
+import com.church.presenter.churchpresentermobile.model.PlanRow
+import com.church.presenter.churchpresentermobile.model.RowEnd
+import com.church.presenter.churchpresentermobile.model.RowKind
+import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_chip_after_prev
 import com.church.presenter.churchpresentermobile.strings.calendar_chip_blank
@@ -42,18 +50,10 @@ import com.church.presenter.churchpresentermobile.strings.calendar_chip_on_time
 import com.church.presenter.churchpresentermobile.strings.calendar_move_down
 import com.church.presenter.churchpresentermobile.strings.calendar_move_up
 import com.church.presenter.churchpresentermobile.strings.calendar_remove_row
-import com.church.presenter.churchpresentermobile.calendar.ClockedRow
-import com.church.presenter.churchpresentermobile.calendar.clockText
-import com.church.presenter.churchpresentermobile.calendar.formatDuration
-import com.church.presenter.churchpresentermobile.calendar.minutesOfDay
-import com.church.presenter.churchpresentermobile.calendar.timeFromMinutes
-import com.church.presenter.churchpresentermobile.model.PlanRow
-import com.church.presenter.churchpresentermobile.model.RowEnd
-import com.church.presenter.churchpresentermobile.model.RowKind
-import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** A section heading: a drag handle, a color bar and the name in small caps. */
 @Composable

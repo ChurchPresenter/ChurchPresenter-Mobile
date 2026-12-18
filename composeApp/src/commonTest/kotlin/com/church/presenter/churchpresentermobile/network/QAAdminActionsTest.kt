@@ -5,9 +5,9 @@ import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStora
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import io.ktor.http.HttpHeaders
 import io.ktor.utils.io.ByteReadChannel
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -32,14 +32,16 @@ class QAAdminActionsTest {
         val requests = mutableListOf<Pair<String, String>>()
 
         fun service(body: String = "{}"): QAService {
-            val client = HttpClient(MockEngine { request ->
-                requests += request.method.value to request.url.encodedPath
-                respond(
-                    ByteReadChannel(body),
-                    status,
-                    headersOf(HttpHeaders.ContentType, "application/json"),
-                )
-            })
+            val client = HttpClient(
+                MockEngine { request ->
+                    requests += request.method.value to request.url.encodedPath
+                    respond(
+                        ByteReadChannel(body),
+                        status,
+                        headersOf(HttpHeaders.ContentType, "application/json"),
+                    )
+                },
+            )
             return QAService(AppSettings(InMemorySettingsStorage()), client)
         }
 

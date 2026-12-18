@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +36,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.tv_address_hint
@@ -56,7 +57,6 @@ import com.church.presenter.churchpresentermobile.strings.tv_pick_title
 import com.church.presenter.churchpresentermobile.strings.tv_signage_body
 import com.church.presenter.churchpresentermobile.strings.tv_signage_soon
 import com.church.presenter.churchpresentermobile.strings.tv_signage_title
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.FoundService
 import com.church.presenter.churchpresentermobile.tv.PHONE_SERVICE_TYPE
@@ -67,12 +67,12 @@ import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.tv.parseAddress
 import com.church.presenter.churchpresentermobile.ui.AppBackHandler
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.util.RemoteConfig
 import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
 import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 
 /** Where the TV is. */
@@ -109,7 +109,7 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }, onExit: (() -> Uni
             when {
                 settings.tvSignageOn && signageOffered() -> TvPage.Signage
                 else -> settings.tvLastSource?.let { TvPage.Live(it) } ?: TvPage.Home
-            }
+            },
         )
     }
     var startOnBoot by remember { mutableStateOf(settings.tvStartOnBoot) }
@@ -149,16 +149,22 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }, onExit: (() -> Uni
                 // On a phone the receiver is a visit: Back from its home leaves it.
                 if (onExit != null) AppBackHandler(onBack = onExit)
                 TvHome(
-                onLive = { page = TvPage.Pick },
-                onSignage = if (signageOffered()) ({
-                    settings.tvSignageOn = true
-                    page = TvPage.Signage
-                }) else null,
-                startOnBoot = startOnBoot,
-                onToggleBoot = {
-                    startOnBoot = !startOnBoot
-                    settings.tvStartOnBoot = startOnBoot
-                },
+                    onLive = { page = TvPage.Pick },
+                    onSignage = if (signageOffered()) {
+                        (
+                            {
+                                settings.tvSignageOn = true
+                                page = TvPage.Signage
+                            }
+                            )
+                    } else {
+                        null
+                    },
+                    startOnBoot = startOnBoot,
+                    onToggleBoot = {
+                        startOnBoot = !startOnBoot
+                        settings.tvStartOnBoot = startOnBoot
+                    },
                 )
             }
             TvPage.Signage -> {
@@ -230,7 +236,7 @@ private fun TvHome(
             TvCard(
                 title = stringResource(Res.string.tv_signage_title),
                 body = stringResource(
-                    if (onSignage != null) Res.string.tv_signage_body else Res.string.tv_signage_soon
+                    if (onSignage != null) Res.string.tv_signage_body else Res.string.tv_signage_soon,
                 ),
                 onClick = onSignage,
                 modifier = Modifier.weight(1f).testTag(TvTags.HOME_SIGNAGE),
@@ -283,8 +289,11 @@ private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
                     TvCard(
                         title = source.name,
                         body = stringResource(
-                            if (source.kind == SourceKind.DESKTOP) Res.string.tv_kind_computer
-                            else Res.string.tv_kind_phone
+                            if (source.kind == SourceKind.DESKTOP) {
+                                Res.string.tv_kind_computer
+                            } else {
+                                Res.string.tv_kind_phone
+                            },
                         ),
                         onClick = { onPick(source) },
                         modifier = Modifier
@@ -339,7 +348,10 @@ private fun AddressEntry(
         )
         TextField(
             value = text,
-            onValueChange = { text = it; invalid = false },
+            onValueChange = {
+                text = it
+                invalid = false
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (focus != null) Modifier.focusRequester(focus) else Modifier)
@@ -382,8 +394,11 @@ internal fun TvCard(
             .background(if (focused) colors.accentTint else colors.surface)
             .border(if (focused) 4.dp else 1.dp, if (focused) colors.accent else colors.border, shape)
             .then(
-                if (onClick == null) Modifier
-                else Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
+                if (onClick == null) {
+                    Modifier
+                } else {
+                    Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
+                },
             )
             .padding(AppTheme.spacing.spacing24),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),

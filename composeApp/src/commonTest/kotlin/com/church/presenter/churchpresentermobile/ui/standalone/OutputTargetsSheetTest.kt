@@ -142,7 +142,7 @@ class OutputTargetsSheetTest {
                 listOf(
                     browser(state = SinkState.ATTACHED),
                     external(state = SinkState.DETACHED),
-                )
+                ),
             )
         }
 
@@ -215,7 +215,7 @@ class OutputTargetsSheetTest {
         // Two sinks, one address: it must be the serving one's.
         showScreen {
             OutputTargetsContent(
-                listOf(browser(), external(state = SinkState.ATTACHED, detail = "1920×1080"))
+                listOf(browser(), external(state = SinkState.ATTACHED, detail = "1920×1080")),
             )
         }
 
@@ -266,7 +266,7 @@ class OutputTargetsSheetTest {
     fun anAttachedListNeverCarriesMirroringInstructions() = runComposeUiTest {
         showScreen {
             OutputTargetsContent(
-                listOf(browser(), external(state = SinkState.ATTACHED, detail = "1920×1080"))
+                listOf(browser(), external(state = SinkState.ATTACHED, detail = "1920×1080")),
             )
         }
 

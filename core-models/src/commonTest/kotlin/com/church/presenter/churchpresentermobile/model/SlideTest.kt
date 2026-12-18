@@ -10,7 +10,10 @@ import kotlin.test.assertTrue
 
 class SlideTest {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+    }
 
     // ── Slide ────────────────────────────────────────────────────────────
 
@@ -79,7 +82,7 @@ class SlideTest {
     @Test
     fun `unknown fields from a newer sender are ignored`() {
         val decoded = json.decodeFromString<Slide>(
-            """{"kind":"SONG","body":"Amazing grace","transition":"crossfade","opacity":0.5}"""
+            """{"kind":"SONG","body":"Amazing grace","transition":"crossfade","opacity":0.5}""",
         )
         assertEquals(SlideKind.SONG, decoded.kind)
         assertEquals("Amazing grace", decoded.body)

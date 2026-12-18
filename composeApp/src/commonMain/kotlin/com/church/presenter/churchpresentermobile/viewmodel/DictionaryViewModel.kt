@@ -256,7 +256,7 @@ class DictionaryViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "projectSelected failed: ${e.message}", e)
                     _actionError.value = e.message ?: "Failed to project"
-                }
+                },
             )
         }
     }
@@ -269,7 +269,7 @@ class DictionaryViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "addSelectedToSchedule failed: ${e.message}", e)
                     _actionError.value = e.message ?: "Failed to add to schedule"
-                }
+                },
             )
         }
     }

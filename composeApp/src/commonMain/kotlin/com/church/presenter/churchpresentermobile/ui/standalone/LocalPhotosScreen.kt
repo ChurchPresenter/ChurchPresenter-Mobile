@@ -1,9 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
-import com.church.presenter.churchpresentermobile.ui.OnPhotoPickedCallback
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,15 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_visibility
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,29 +23,41 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.compose.AsyncImage
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_visibility
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.SlideshowState
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
 import com.church.presenter.churchpresentermobile.strings.cd_delete
 import com.church.presenter.churchpresentermobile.strings.pictures_no_items
 import com.church.presenter.churchpresentermobile.strings.pictures_pick_from_device
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
-import coil3.compose.AsyncImage
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.present.SlideshowState
-import com.church.presenter.churchpresentermobile.present.PhotoLibrary
-import com.church.presenter.churchpresentermobile.present.StandaloneEngine
-import com.church.presenter.churchpresentermobile.present.StoredPhoto
+import com.church.presenter.churchpresentermobile.ui.OnPhotoPickedCallback
 import com.church.presenter.churchpresentermobile.ui.PhotoPickerLauncher
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalPhotosViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Photos from this device, projected by this device.

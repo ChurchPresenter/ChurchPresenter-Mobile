@@ -10,14 +10,14 @@ import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStora
 import com.church.presenter.churchpresentermobile.testutil.mockClient
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import com.church.presenter.churchpresentermobile.testutil.tearDown
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
-import io.ktor.client.HttpClient
-import io.ktor.client.engine.mock.MockEngine
 import io.ktor.http.HttpHeaders
-import io.ktor.http.headersOf
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlin.test.Test
@@ -104,7 +104,10 @@ class DictionaryViewModelTest {
         // A StateFlow rather than a list: `first { }` only resumes on a new
         // emission, and appending to a plain list produces none.
         val asked = MutableStateFlow(0)
-        val vm = vm(dictionary = { asked.value += 1; respond(entriesJson) })
+        val vm = vm(dictionary = {
+            asked.value += 1
+            respond(entriesJson)
+        })
         try {
             vm.entries.first { it.isNotEmpty() }
             val before = asked.value
@@ -223,11 +226,14 @@ class DictionaryViewModelTest {
     @Test
     fun `selecting an entry opens it and loads where it appears`() = runVmTestUnconfined {
         val vm = vm(dictionary = { path ->
-            if (path.contains("verses")) respond(
-                """{"number":"H1254","total":1,"verses":[{"bookName":"Genesis","chapter":1,"verse":1,""" +
-                    """"reference":"Genesis 1:1","text":"In the beginning"}]}""",
-            )
-            else respond(entriesJson)
+            if (path.contains("verses")) {
+                respond(
+                    """{"number":"H1254","total":1,"verses":[{"bookName":"Genesis","chapter":1,"verse":1,""" +
+                        """"reference":"Genesis 1:1","text":"In the beginning"}]}""",
+                )
+            } else {
+                respond(entriesJson)
+            }
         })
         try {
             val entries = vm.entries.first { it.isNotEmpty() }
@@ -263,8 +269,11 @@ class DictionaryViewModelTest {
     fun `a tapped Strongs link opens that entry`() = runVmTestUnconfined {
         // Definitions carry H####/G#### cross-references the reader can follow.
         val vm = vm(dictionary = { path ->
-            if (path.contains("H430")) respond("""{"number":"H430","word":"elohim","definition":"God"}""")
-            else respond(entriesJson)
+            if (path.contains("H430")) {
+                respond("""{"number":"H430","word":"elohim","definition":"God"}""")
+            } else {
+                respond(entriesJson)
+            }
         })
         try {
             vm.entries.first { it.isNotEmpty() }
@@ -281,8 +290,11 @@ class DictionaryViewModelTest {
     @Test
     fun `a link to an entry the desktop does not have is reported`() = runVmTestUnconfined {
         val vm = vm(dictionary = { path ->
-            if (path.contains("H999")) respond("gone", HttpStatusCode.NotFound)
-            else respond(entriesJson)
+            if (path.contains("H999")) {
+                respond("gone", HttpStatusCode.NotFound)
+            } else {
+                respond(entriesJson)
+            }
         })
         try {
             vm.entries.first { it.isNotEmpty() }
@@ -408,7 +420,10 @@ class DictionaryViewModelTest {
     @Test
     fun `saving settings re-runs the search against the new server`() = runVmTestUnconfined {
         val asked = MutableStateFlow(0)
-        val vm = vm(dictionary = { asked.value += 1; respond(entriesJson) })
+        val vm = vm(dictionary = {
+            asked.value += 1
+            respond(entriesJson)
+        })
         try {
             vm.entries.first { it.isNotEmpty() }
             val before = asked.value
@@ -448,14 +463,16 @@ class DictionaryViewModelTest {
         val verses = """{"verses":[${(1..chapterVerses).joinToString(",") { """{"verse":$it,"text":"v$it"}""" }}]}"""
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val bibleClient = HttpClient(MockEngine { request ->
-            val isChapter = request.url.parameters["chapter"] != null
-            when {
-                isChapter && chapterFails -> respond("no", HttpStatusCode.InternalServerError)
-                isChapter -> respond(verses, headers = headersOf(HttpHeaders.ContentType, "application/json"))
-                else -> respond(books, headers = headersOf(HttpHeaders.ContentType, "application/json"))
-            }
-        })
+        val bibleClient = HttpClient(
+            MockEngine { request ->
+                val isChapter = request.url.parameters["chapter"] != null
+                when {
+                    isChapter && chapterFails -> respond("no", HttpStatusCode.InternalServerError)
+                    isChapter -> respond(verses, headers = headersOf(HttpHeaders.ContentType, "application/json"))
+                    else -> respond(books, headers = headersOf(HttpHeaders.ContentType, "application/json"))
+                }
+            },
+        )
         return DictionaryViewModel(
             settings,
             ws,

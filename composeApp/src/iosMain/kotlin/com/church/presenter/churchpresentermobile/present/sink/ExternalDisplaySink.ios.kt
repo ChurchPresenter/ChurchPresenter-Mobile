@@ -53,7 +53,7 @@ private class IosExternalDisplaySink : OutputSink {
     override val id: String = EXTERNAL_DISPLAY_SINK_ID
 
     private val _status = MutableStateFlow(
-        SinkStatus(id = EXTERNAL_DISPLAY_SINK_ID, displayName = DEFAULT_NAME)
+        SinkStatus(id = EXTERNAL_DISPLAY_SINK_ID, displayName = DEFAULT_NAME),
     )
     override val status: StateFlow<SinkStatus> = _status.asStateFlow()
 

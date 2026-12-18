@@ -117,7 +117,10 @@ internal object BebliaReader {
                 state.inVerse = false
                 val text = VersePatches.apply(
                     state.verseText.toString().normalizeSpace(),
-                    state.language, state.bookNumber, state.chapterNumber, state.verseNumber,
+                    state.language,
+                    state.bookNumber,
+                    state.chapterNumber,
+                    state.verseNumber,
                 )
                 state.verses.add(SourceVerse(state.verseNumber, text))
             }

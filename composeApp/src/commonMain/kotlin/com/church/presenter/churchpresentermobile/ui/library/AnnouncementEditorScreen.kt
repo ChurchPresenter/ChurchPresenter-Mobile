@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,13 +18,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_field_body
 import com.church.presenter.churchpresentermobile.strings.editor_field_title
 import com.church.presenter.churchpresentermobile.strings.editor_notice_edit_title
 import com.church.presenter.churchpresentermobile.strings.editor_notice_new_title
-import com.church.presenter.churchpresentermobile.library.LibraryRepository
-import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -62,7 +62,10 @@ fun AnnouncementEditorScreen(
 
     if (showDiscardPrompt) {
         DiscardDialog(
-            onDiscard = { showDiscardPrompt = false; onClose() },
+            onDiscard = {
+                showDiscardPrompt = false
+                onClose()
+            },
             onKeepEditing = { showDiscardPrompt = false },
         )
     }
@@ -70,8 +73,11 @@ fun AnnouncementEditorScreen(
     Column(modifier = modifier.fillMaxSize().background(colors.background).imePadding()) {
         ScreenHeader(
             title = stringResource(
-                if (announcementId == null) Res.string.editor_notice_new_title
-                else Res.string.editor_notice_edit_title
+                if (announcementId == null) {
+                    Res.string.editor_notice_new_title
+                } else {
+                    Res.string.editor_notice_edit_title
+                },
             ),
             onBack = close,
         )

@@ -33,7 +33,8 @@ class ReaderEdgeCasesTest {
     @Test
     fun `every INFORMATION field is read and the caller's win`() {
         val info = """<INFORMATION><identifier> ID </identifier><source> src </source><rights>r</rights>
-            |<description>d</description><publisher>ignored</publisher></INFORMATION>""".trimMargin()
+            |<description>d</description><publisher>ignored</publisher></INFORMATION>
+        """.trimMargin()
         val bible = BibleXmlReader.read(zefania(info))
         assertEquals("ID", bible.identifier)
         assertEquals("src", bible.source)

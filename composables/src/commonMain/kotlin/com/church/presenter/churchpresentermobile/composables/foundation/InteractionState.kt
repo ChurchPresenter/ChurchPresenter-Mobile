@@ -78,7 +78,10 @@ internal class KeyboardFocusTracker {
                 focused = true
                 if (pressThisFrame) byPointer = true
                 focusThisFrame = true
-                scope.launch { withFrameNanos {}; focusThisFrame = false }
+                scope.launch {
+                    withFrameNanos {}
+                    focusThisFrame = false
+                }
             }
             is FocusInteraction.Unfocus -> {
                 focused = false
@@ -87,7 +90,10 @@ internal class KeyboardFocusTracker {
             is PressInteraction.Press -> {
                 if (focusThisFrame) byPointer = true
                 pressThisFrame = true
-                scope.launch { withFrameNanos {}; pressThisFrame = false }
+                scope.launch {
+                    withFrameNanos {}
+                    pressThisFrame = false
+                }
             }
         }
     }

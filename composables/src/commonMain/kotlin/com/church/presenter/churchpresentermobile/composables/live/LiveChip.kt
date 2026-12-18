@@ -61,11 +61,13 @@ fun LiveChip(
                     )
                 }
             },
-            modifier = modifier.height(LiveDefaults.ChipHeight).then(rememberFocusRing(
-                interactionSource,
-                true,
-                null,
-                height = LiveDefaults.ChipHeight),
+            modifier = modifier.height(LiveDefaults.ChipHeight).then(
+                rememberFocusRing(
+                    interactionSource,
+                    true,
+                    null,
+                    height = LiveDefaults.ChipHeight,
+                ),
             ),
             leadingIcon = {
                 val dot = if (live) colors.live else colors.muted

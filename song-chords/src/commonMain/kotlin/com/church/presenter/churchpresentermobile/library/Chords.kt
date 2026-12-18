@@ -25,11 +25,11 @@ object Chords {
      * vanish out of the lyric line.
      */
     private val CHORD = Regex(
-        "^[A-G][#b]?" +                                  // root
-            "(maj|min|dim|aug|sus|add|m|M)?" +           // quality
-            "[0-9]*" +                                   // extension
-            "(sus[24]|add[0-9]+|dim|aug)?" +             // trailing modifier
-            "(/[A-G][#b]?)?$"                            // slash bass
+        "^[A-G][#b]?" + // root
+            "(maj|min|dim|aug|sus|add|m|M)?" + // quality
+            "[0-9]*" + // extension
+            "(sus[24]|add[0-9]+|dim|aug)?" + // trailing modifier
+            "(/[A-G][#b]?)?$", // slash bass
     )
 
     /** Everything in brackets, chord or not. */

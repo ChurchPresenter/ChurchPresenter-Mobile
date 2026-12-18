@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.network.MediaCastService
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.network.ServerEventService
@@ -9,13 +10,12 @@ import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import com.church.presenter.churchpresentermobile.testutil.tearDown
-import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
+import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.respondError
 import io.ktor.client.request.HttpResponseData
-import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.content.OutgoingContent
 import io.ktor.utils.io.ByteChannel
@@ -23,8 +23,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -591,12 +591,14 @@ class MediaViewModelTest {
     ): Pair<MediaViewModel, FakeWsSender> {
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val client = HttpClient(MockEngine { request ->
-            // MockEngine never reads a streamed body on its own, so drain it here
-            // or the progress callback never fires.
-            (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
-            answer()
-        })
+        val client = HttpClient(
+            MockEngine { request ->
+                // MockEngine never reads a streamed body on its own, so drain it here
+                // or the progress callback never fires.
+                (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
+                answer()
+            },
+        )
         val vm = MediaViewModel(
             settings,
             ServerEventService(settings),

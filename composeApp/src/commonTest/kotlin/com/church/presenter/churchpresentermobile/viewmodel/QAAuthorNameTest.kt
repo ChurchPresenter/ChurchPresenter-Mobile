@@ -32,20 +32,22 @@ class QAAuthorNameTest {
         private val addBody = CompletableDeferred<String>()
 
         val viewModel: QAViewModel by lazy {
-            val client = HttpClient(MockEngine { request ->
-                val path = request.url.encodedPath
-                when {
-                    path.endsWith("/qa/add") -> {
-                        addBody.complete((request.body as TextContent).text)
-                        respond(
-                            """{"id":"q9","text":"hi","timestamp":5,"status":"PENDING"}""",
-                            HttpStatusCode.OK,
-                        )
+            val client = HttpClient(
+                MockEngine { request ->
+                    val path = request.url.encodedPath
+                    when {
+                        path.endsWith("/qa/add") -> {
+                            addBody.complete((request.body as TextContent).text)
+                            respond(
+                                """{"id":"q9","text":"hi","timestamp":5,"status":"PENDING"}""",
+                                HttpStatusCode.OK,
+                            )
+                        }
+                        path.endsWith("/status") -> respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+                        else -> respond("[]", HttpStatusCode.OK)
                     }
-                    path.endsWith("/status") -> respond("""{"sessionActive":true}""", HttpStatusCode.OK)
-                    else -> respond("[]", HttpStatusCode.OK)
-                }
-            })
+                },
+            )
             QAViewModel(settings, ServerEventService(settings)) { QAService(it, client) }
         }
 

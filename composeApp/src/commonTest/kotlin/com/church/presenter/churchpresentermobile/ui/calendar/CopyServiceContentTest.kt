@@ -10,8 +10,8 @@ import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
-import com.church.presenter.churchpresentermobile.ui.type
 import com.church.presenter.churchpresentermobile.ui.showScreen
+import com.church.presenter.churchpresentermobile.ui.type
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

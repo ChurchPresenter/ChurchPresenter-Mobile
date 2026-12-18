@@ -12,12 +12,12 @@ import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallPro
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.InstalledBible
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.ConvertPhase
 import com.church.presenter.churchpresentermobile.viewmodel.DetectedBible
 import com.church.presenter.churchpresentermobile.viewmodel.PickedBible
@@ -106,8 +106,14 @@ class BibleTabEntryTest {
     // ── The rest, in the light theme ────────────────────────────────────────
 
     private val bible = CatalogBible(
-        source = BibleSource.ZEFANIA, downloadKey = "x", sizeBytes = 1_500_000, language = "RUS",
-        languageName = "Russian", identifier = "RST", displayName = "Синодальный перевод", fileStem = "RUS_RST",
+        source = BibleSource.ZEFANIA,
+        downloadKey = "x",
+        sizeBytes = 1_500_000,
+        language = "RUS",
+        languageName = "Russian",
+        identifier = "RST",
+        displayName = "Синодальный перевод",
+        fileStem = "RUS_RST",
     )
 
     private val noActions = InstallActions({}, {}, {}, {}, {})

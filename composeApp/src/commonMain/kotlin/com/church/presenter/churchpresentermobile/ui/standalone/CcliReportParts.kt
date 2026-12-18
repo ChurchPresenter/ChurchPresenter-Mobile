@@ -20,6 +20,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.BookSummary
+import com.church.presenter.churchpresentermobile.model.SongSummary
+import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_bible_verses
 import com.church.presenter.churchpresentermobile.strings.report_busiest_period
@@ -32,9 +35,6 @@ import com.church.presenter.churchpresentermobile.strings.report_unique_songs
 import com.church.presenter.churchpresentermobile.strings.report_unique_verses
 import com.church.presenter.churchpresentermobile.strings.report_verses
 import com.church.presenter.churchpresentermobile.strings.report_verses_summary
-import com.church.presenter.churchpresentermobile.model.BookSummary
-import com.church.presenter.churchpresentermobile.model.SongSummary
-import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme

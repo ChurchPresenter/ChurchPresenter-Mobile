@@ -16,9 +16,9 @@ class SealingTest {
     /** `{"id":"svc-1",…}` sealed by the desktop's `Envelope` under [key] for instance `inst-1`. */
     private val desktopBox =
         "ZGVmZ2hpamtsbW5vMzm3AlvTdO1IAXLZ+ElImSO2YyixTsFCleeBeMKOl3+2xWKzOHPpcKmaFVrfeOj+K2Go1wJmY0abnMn0" +
-        "1aP2/2bounf2GF53/QaOJjOmE40NFnsWnef+s7GVV71ZP2wj4QbhXFEWw1zHg66ggDeam0dI9HauF5sYkBD3k+CWevYQs7rc" +
-        "AEYuTutzdFLm8i/q/7ffanIo6f5e41x3wjKSvtQCYR+yoc2bSSzYh4lWmezlnqPOFZ9wphwjK2qwsj3i6FtvnsRwVjtgNw4R" +
-        "IBq7KAEltnboeFvSgGtqvZzHPck9SMyc6+EJBDjkJbzGJrrrZOQl1q65edxW80n6T4qPOG+5jRODjA=="
+            "1aP2/2bounf2GF53/QaOJjOmE40NFnsWnef+s7GVV71ZP2wj4QbhXFEWw1zHg66ggDeam0dI9HauF5sYkBD3k+CWevYQs7rc" +
+            "AEYuTutzdFLm8i/q/7ffanIo6f5e41x3wjKSvtQCYR+yoc2bSSzYh4lWmezlnqPOFZ9wphwjK2qwsj3i6FtvnsRwVjtgNw4R" +
+            "IBq7KAEltnboeFvSgGtqvZzHPck9SMyc6+EJBDjkJbzGJrrrZOQl1q65edxW80n6T4qPOG+5jRODjA=="
 
     private val service = PlannedService(
         id = "svc-1",

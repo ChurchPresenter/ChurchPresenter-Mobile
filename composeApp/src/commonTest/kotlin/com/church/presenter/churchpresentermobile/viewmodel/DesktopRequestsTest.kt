@@ -42,7 +42,10 @@ class DesktopRequestsTest {
         val answer = CompletableDeferred<Unit>()
         var sent = 0
 
-        val first = requests.launch(backgroundScope, DesktopRequest.PROJECT) { sent++; answer.await() }
+        val first = requests.launch(backgroundScope, DesktopRequest.PROJECT) {
+            sent++
+            answer.await()
+        }
         val second = requests.launch(backgroundScope, DesktopRequest.PROJECT) { sent++ }
         runCurrent()
 

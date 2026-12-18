@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.church.presenter.churchpresentermobile.generateUUID
 import androidx.lifecycle.viewModelScope
+import com.church.presenter.churchpresentermobile.generateUUID
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
@@ -62,7 +62,7 @@ class LocalNoticesViewModel(
                 text = announcement.body,
                 title = announcement.title.takeIf { it.isNotBlank() },
                 id = announcement.id,
-            )
+            ),
         )
         _liveId.value = announcement.id
         Logger.d(TAG, "project — notice ${announcement.id} is live")

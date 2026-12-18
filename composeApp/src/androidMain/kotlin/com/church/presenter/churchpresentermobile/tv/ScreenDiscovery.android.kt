@@ -114,17 +114,20 @@ private object Resolver {
         val job = synchronized(waiting) {
             waiting.removeFirstOrNull().also { if (it == null) resolving = false }
         } ?: return
-        manager.resolveService(job.info, object : NsdManager.ResolveListener {
-            override fun onResolveFailed(info: NsdServiceInfo, error: Int) {
-                Logger.d(TAG, "could not resolve ${info.serviceName}: $error")
-                next(manager)
-            }
+        manager.resolveService(
+            job.info,
+            object : NsdManager.ResolveListener {
+                override fun onResolveFailed(info: NsdServiceInfo, error: Int) {
+                    Logger.d(TAG, "could not resolve ${info.serviceName}: $error")
+                    next(manager)
+                }
 
-            override fun onServiceResolved(info: NsdServiceInfo) {
-                info.host?.hostAddress?.let { job.onResolved(FoundService(info.serviceName, it, info.port)) }
-                next(manager)
-            }
-        })
+                override fun onServiceResolved(info: NsdServiceInfo) {
+                    info.host?.hostAddress?.let { job.onResolved(FoundService(info.serviceName, it, info.port)) }
+                    next(manager)
+                }
+            },
+        )
     }
 }
 

@@ -63,9 +63,9 @@ import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
 import com.church.presenter.churchpresentermobile.viewmodel.mediaKindFrom
 import com.church.presenter.churchpresentermobile.viewmodel.mediaTitleFrom
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.math.roundToInt
 
 /** The artwork box's shape. Metadata only — the video itself never comes here. */
 private const val ARTWORK_ASPECT = 16f / 9f

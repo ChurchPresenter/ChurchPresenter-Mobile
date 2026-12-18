@@ -10,12 +10,12 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 
 /**
  * The website's lists, read in one language. The two load together and fail apart, so a
@@ -41,16 +41,18 @@ class LearnViewModelTest {
         private val lock = Mutex()
         val asked = mutableListOf<String>()
         val service = LearnService(
-            HttpClient(MockEngine { request ->
-                val path = request.url.encodedPath
-                lock.withLock { asked += path }
-                val body = answers[path]
-                if (body == null) {
-                    respond("down", HttpStatusCode.InternalServerError)
-                } else {
-                    respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
-                }
-            }),
+            HttpClient(
+                MockEngine { request ->
+                    val path = request.url.encodedPath
+                    lock.withLock { asked += path }
+                    val body = answers[path]
+                    if (body == null) {
+                        respond("down", HttpStatusCode.InternalServerError)
+                    } else {
+                        respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+                    }
+                },
+            ),
         )
     }
 

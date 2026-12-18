@@ -74,7 +74,10 @@ private class IosDocumentPickerDelegate(
 
         @Suppress("UNCHECKED_CAST")
         val urls = didPickDocumentsAtURLs as List<NSURL>
-        val url = urls.firstOrNull() ?: run { onFilePicked(null); return }
+        val url = urls.firstOrNull() ?: run {
+            onFilePicked(null)
+            return
+        }
 
         // Read on a background thread, then dispatch result to main queue
         NSOperationQueue().addOperationWithBlock {

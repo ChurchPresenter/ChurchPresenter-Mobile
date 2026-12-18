@@ -34,9 +34,12 @@ actual fun PresentationFilePicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onFilePicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onFilePicked(null)
+            return@rememberLauncherForActivityResult
+        }
 
         scope.launch {
             val result = withContext(Dispatchers.IO) {
@@ -50,7 +53,9 @@ actual fun PresentationFilePicker(
                             val n = if (nameCol >= 0) cursor.getString(nameCol) else null
                             val s = if (sizeCol >= 0) cursor.getLong(sizeCol) else -1L
                             Pair(n, s)
-                        } else Pair(null, -1L)
+                        } else {
+                            Pair(null, -1L)
+                        }
                     } ?: Pair(null, -1L)
 
                 val fileName = name ?: "presentation_${System.currentTimeMillis()}.pptx"
@@ -74,8 +79,11 @@ actual fun PresentationFilePicker(
 
             when (result) {
                 is PickedFile -> onFilePicked(result)
-                is String     -> { onFilePicked(null); onError(result) }
-                else          -> onFilePicked(null)
+                is String -> {
+                    onFilePicked(null)
+                    onError(result)
+                }
+                else -> onFilePicked(null)
             }
         }
     }

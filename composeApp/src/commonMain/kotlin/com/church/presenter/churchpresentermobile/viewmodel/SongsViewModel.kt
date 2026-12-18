@@ -2,22 +2,22 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.church.presenter.churchpresentermobile.library.ServiceOrder
 import com.church.presenter.churchpresentermobile.model.ApiException
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DemoData
+import com.church.presenter.churchpresentermobile.model.SlideDeck
+import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.network.ServerEventService
-import com.church.presenter.churchpresentermobile.network.WsSender
-import com.church.presenter.churchpresentermobile.model.SlideDeck
-import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
-import com.church.presenter.churchpresentermobile.library.ServiceOrder
-import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.network.SongCatalog
 import com.church.presenter.churchpresentermobile.network.SongService
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.network.recordNetworkError
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.AnalyticsParam
@@ -25,12 +25,12 @@ import com.church.presenter.churchpresentermobile.util.Logger
 import com.church.presenter.churchpresentermobile.util.ReviewPrompt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -174,14 +174,17 @@ class SongsViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val songs = combine(
-        _allSongs, _searchQuery, _selectedBook
+        _allSongs,
+        _searchQuery,
+        _selectedBook,
     ) { songs, query, book ->
         songs
             .filter { song -> book == null || song.bookName == book }
             .filter { song ->
                 val trimmedQuery = query.trim()
-                if (query.isBlank()) true
-                else {
+                if (query.isBlank()) {
+                    true
+                } else {
                     val numericMatch = trimmedQuery.toIntOrNull()?.let { queryNum ->
                         song.number.toIntOrNull()?.toString()?.startsWith(queryNum.toString()) == true
                     } == true
@@ -317,27 +320,27 @@ class SongsViewModel(
     fun openSongByTitle(title: String, bookName: String?) {
         Logger.d(TAG, "openSongByTitle — title='$title' book='$bookName'")
         pendingOpenTitle = title
-        pendingOpenBook  = bookName
+        pendingOpenBook = bookName
         tryOpenPendingSong()
     }
 
     /** Processes [pendingOpenTitle] if songs are already loaded. */
     private fun tryOpenPendingSong() {
         val title = pendingOpenTitle ?: return
-        val book  = pendingOpenBook
+        val book = pendingOpenBook
         val songs = _allSongs.value
-        if (songs.isEmpty()) return  // Will be retried after loadSongs() succeeds
+        if (songs.isEmpty()) return // Will be retried after loadSongs() succeeds
 
         val song = songs.firstOrNull { s ->
             s.title.equals(title, ignoreCase = true) &&
-            (book == null || s.bookName?.equals(book, ignoreCase = true) == true)
+                (book == null || s.bookName?.equals(book, ignoreCase = true) == true)
         } ?: songs.firstOrNull { s ->
             s.title.equals(title, ignoreCase = true)
         }
 
         if (song != null) {
             pendingOpenTitle = null
-            pendingOpenBook  = null
+            pendingOpenBook = null
             openSongDetail(song)
         } else {
             Logger.d(TAG, "tryOpenPendingSong — '$title' not found in ${songs.size} songs")
@@ -372,7 +375,7 @@ class SongsViewModel(
                     presenter?.loadDeck(loaded.deck)
                     Logger.d(
                         TAG,
-                        "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}"
+                        "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}",
                     )
                 }
                 .onFailure { e ->
@@ -595,7 +598,7 @@ class SongsViewModel(
         _searchQuery.value = ""
         _songDetail.value = null
         pendingOpenTitle = null
-        pendingOpenBook  = null
+        pendingOpenBook = null
         loadSongs(forceReload = true)
     }
 
@@ -611,7 +614,7 @@ class SongsViewModel(
         presenter?.showSlide(index)
         Analytics.logEvent(
             AnalyticsEvent.SONG_VERSE_SELECTED,
-            mapOf(AnalyticsParam.VERSE_INDEX to index.toString())
+            mapOf(AnalyticsParam.VERSE_INDEX to index.toString()),
         )
         if (isDemoMode) {
             Logger.d(TAG, "selectVerse — DEMO MODE, skipping API call")
@@ -640,10 +643,10 @@ private fun Throwable.toToastEvent(fallback: () -> ToastEvent): ToastEvent =
     when (this) {
         is ApiException -> reason.let { why ->
             when (why?.lowercase()) {
-                "denied"  -> ToastEvent.RequestDenied
+                "denied" -> ToastEvent.RequestDenied
                 "blocked" -> ToastEvent.SessionBlocked
-                null      -> ToastEvent.RequestRejected(httpStatus)
-                else      -> ToastEvent.RequestRejectedWithReason(why)
+                null -> ToastEvent.RequestRejected(httpStatus)
+                else -> ToastEvent.RequestRejectedWithReason(why)
             }
         }
         else -> fallback()

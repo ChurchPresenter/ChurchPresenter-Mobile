@@ -21,8 +21,8 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
-import kotlin.test.Test
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** Rows, groups and the bars that work on a list. */
 class ListsScreenshotTest {

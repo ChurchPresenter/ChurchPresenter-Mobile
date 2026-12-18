@@ -16,13 +16,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class DevicePermissions(
     /** Whether this device is allowed to control the presentation (project/clear/select). */
-    @SerialName("canPresent") val canPresent: Boolean        = true,
+    @SerialName("canPresent") val canPresent: Boolean = true,
     /** Whether this device is allowed to add items to the schedule. */
-    @SerialName("canAddToSchedule") val canAddToSchedule: Boolean  = true,
+    @SerialName("canAddToSchedule") val canAddToSchedule: Boolean = true,
     /** Whether this device is allowed to upload files (presentations, pictures). */
-    @SerialName("canUploadFiles") val canUploadFiles: Boolean    = true,
+    @SerialName("canUploadFiles") val canUploadFiles: Boolean = true,
     /** Max media-file upload size (MB) the desktop will accept. */
-    @SerialName("maxMediaUploadMb") val maxMediaUploadMb: Int      = 700,
+    @SerialName("maxMediaUploadMb") val maxMediaUploadMb: Int = 700,
 )
 
 /**
@@ -34,17 +34,17 @@ data class DevicePermissions(
 @Serializable
 data class ServerStatus(
     /** Version string of the desktop app, e.g. "1.4.2". */
-    @SerialName("appVersion") val appVersion: String?          = null,
+    @SerialName("appVersion") val appVersion: String? = null,
     /** List of API endpoint paths the server exposes, e.g. ["songs","bible","schedule"]. */
-    @SerialName("endpoints") val endpoints: List<String>      = emptyList(),
+    @SerialName("endpoints") val endpoints: List<String> = emptyList(),
     /** API-key policy: "none" means no key is configured on the server. */
-    @SerialName("apiKeyStatus") val apiKeyStatus: String?        = null,
+    @SerialName("apiKeyStatus") val apiKeyStatus: String? = null,
     /** Bible translation names available on the server. */
-    @SerialName("bibles") val bibles: List<String>         = emptyList(),
+    @SerialName("bibles") val bibles: List<String> = emptyList(),
     /** Song-book names available on the server. */
-    @SerialName("songbooks") val songbooks: List<String>      = emptyList(),
+    @SerialName("songbooks") val songbooks: List<String> = emptyList(),
     /** Feature flags / capability strings the server advertises. */
-    @SerialName("features") val features: List<String>       = emptyList(),
+    @SerialName("features") val features: List<String> = emptyList(),
     /**
      * Per-device permission flags for the device that sent the request.
      * Defaults to fully permissive so older servers that omit this field

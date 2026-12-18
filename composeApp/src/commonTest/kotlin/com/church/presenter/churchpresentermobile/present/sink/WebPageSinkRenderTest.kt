@@ -260,8 +260,8 @@ class WebPageSinkRenderTest {
                     body = "x",
                     backdrop = SlideBackdrop.IMAGE,
                     backdropUrl = "http://192.168.1.50:8080/photo/p1",
-                )
-            )
+                ),
+            ),
         )
 
         assertTrue(server.published.single().contains("http://192.168.1.50:8080/photo/p1"))
@@ -275,8 +275,8 @@ class WebPageSinkRenderTest {
 
         sink.render(
             SlideEnvelope(
-                slide = Slide(kind = SlideKind.WEB, mediaUrl = "https://example.org/notices")
-            )
+                slide = Slide(kind = SlideKind.WEB, mediaUrl = "https://example.org/notices"),
+            ),
         )
 
         assertTrue(server.published.single().contains("https://example.org/notices"))

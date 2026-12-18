@@ -1,12 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
-import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
-import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,15 +13,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
+import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.camera_bible
 import com.church.presenter.churchpresentermobile.strings.camera_full_screen
 import com.church.presenter.churchpresentermobile.strings.camera_lower_third
 import com.church.presenter.churchpresentermobile.strings.camera_songs
-import com.church.presenter.churchpresentermobile.model.Slide
-import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
@@ -35,14 +35,16 @@ internal fun CameraSwitches(theme: SlideTheme, onThemeChange: ((SlideTheme) -> S
             label = stringResource(Res.string.camera_songs),
             checked = theme.cameraSongs,
             onCheckedChange = { on ->
-            onThemeChange { it.copy(cameraSongs = on) } },
+                onThemeChange { it.copy(cameraSongs = on) }
+            },
             modifier = Modifier.testTag(StandaloneTags.CAMERA_SONGS),
         )
         ToggleRow(
             label = stringResource(Res.string.camera_bible),
             checked = theme.cameraBible,
             onCheckedChange = { on ->
-            onThemeChange { it.copy(cameraBible = on) } },
+                onThemeChange { it.copy(cameraBible = on) }
+            },
             modifier = Modifier.testTag(StandaloneTags.CAMERA_BIBLE),
         )
         ToggleRow(

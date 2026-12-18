@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.network
 
+import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
+import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.LocalSong
@@ -7,18 +9,16 @@ import com.church.presenter.churchpresentermobile.model.LocalSongAdapter
 import com.church.presenter.churchpresentermobile.model.SlideDeck
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.model.SongDurations
-import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
-import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
 import com.church.presenter.churchpresentermobile.model.SongDetail
+import com.church.presenter.churchpresentermobile.model.SongDurations
 import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
@@ -98,11 +98,14 @@ class SongCatalog(
      * stands, and standing empty is a legitimate answer.
      */
     val localSongs: Flow<List<Song>> =
-        if (library == null) emptyFlow()
-        else combine(mode, library.library) { current, data ->
-            data.songs.map(LocalSongAdapter::toSong)
-                .takeIf { current == AppMode.STANDALONE }
-        }.filterNotNull()
+        if (library == null) {
+            emptyFlow()
+        } else {
+            combine(mode, library.library) { current, data ->
+                data.songs.map(LocalSongAdapter::toSong)
+                    .takeIf { current == AppMode.STANDALONE }
+            }.filterNotNull()
+        }
 
     /**
      * The song list.
@@ -175,7 +178,7 @@ class SongCatalog(
             ?: return Result.failure(NoSuchElementException("That song is no longer in your library"))
 
         return Result.success(
-            withContext(work) { LoadedSong(LocalSongAdapter.toDetail(match), SlideDeckBuilder.fromLocalSong(match)) }
+            withContext(work) { LoadedSong(LocalSongAdapter.toDetail(match), SlideDeckBuilder.fromLocalSong(match)) },
         )
     }
 

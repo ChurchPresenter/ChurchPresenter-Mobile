@@ -11,7 +11,7 @@ data class Question(
     val timestamp: Long,
     val status: QuestionStatus = QuestionStatus.PENDING,
     val upvotes: Int = 0,
-    val downvotes: Int = 0
+    val downvotes: Int = 0,
 )
 
 @Serializable
@@ -22,7 +22,7 @@ data class QuestionDto(
     val timestamp: Long,
     val status: String,
     val upvotes: Int = 0,
-    val downvotes: Int = 0
+    val downvotes: Int = 0,
 )
 
 @Serializable
@@ -30,7 +30,7 @@ data class QAStatusResponse(
     val sessionActive: Boolean,
     val cooldownSeconds: Int = 30,
     val displayedQuestionId: String = "",
-    val votingEnabled: Boolean = false
+    val votingEnabled: Boolean = false,
 )
 
 @Serializable
@@ -43,5 +43,5 @@ fun QuestionDto.toQuestion() = Question(
     timestamp = timestamp,
     status = try { QuestionStatus.valueOf(status) } catch (_: Exception) { QuestionStatus.PENDING },
     upvotes = upvotes,
-    downvotes = downvotes
+    downvotes = downvotes,
 )

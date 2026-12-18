@@ -11,8 +11,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import io.github.alexzhirkevich.qrose.rememberQrCodePainter
 
 /**
  * Renders [content] as a scannable QR code.

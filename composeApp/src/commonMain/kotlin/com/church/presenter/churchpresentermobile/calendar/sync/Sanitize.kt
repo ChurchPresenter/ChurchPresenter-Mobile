@@ -75,14 +75,13 @@ object Sanitize {
             name = text(service.name, NAME_CHARS).ifEmpty { DEFAULT_NAME },
             kind = ServiceKind.byId(service.kind).id,
             rows = rows,
-            plannedSeconds = service.plannedSeconds.filterKeys { it in ids }.mapValues { (
-                _,
-                s,
-            ) -> s.coerceIn(0, MAX_SECONDS) },
-            timing = service.timing.filterKeys { it in ids }.mapValues { (
-                _,
-                t,
-            ) -> timing(t) }.filterValues { !it.isDefault() },
+            plannedSeconds = service.plannedSeconds
+                .filterKeys { it in ids }
+                .mapValues { it.value.coerceIn(0, MAX_SECONDS) },
+            timing = service.timing
+                .filterKeys { it in ids }
+                .mapValues { timing(it.value) }
+                .filterValues { !it.isDefault() },
             seriesId = service.seriesId.takeIf(::isId).orEmpty(),
             updatedAt = instant(service.updatedAt),
             editedAt = instant(service.editedAt),
@@ -108,11 +107,13 @@ object Sanitize {
         // The picker keys its list by id, and a repeated key crashes it: one id, one preset.
         .distinctBy { it.id }
         .take(PRESETS_MAX)
-        .map { it.copy(
-            name = text(it.name, TITLE_CHARS).ifEmpty { DEFAULT_PRESET },
-            kind = text(it.kind, ID_CHARS),
-            detail = text(it.detail, DETAIL_CHARS),
-        ) }
+        .map {
+            it.copy(
+                name = text(it.name, TITLE_CHARS).ifEmpty { DEFAULT_PRESET },
+                kind = text(it.kind, ID_CHARS),
+                detail = text(it.detail, DETAIL_CHARS),
+            )
+        }
 
     private fun row(row: PlanRow): PlanRow = when (row) {
         is PlanRow.Section -> row.copy(

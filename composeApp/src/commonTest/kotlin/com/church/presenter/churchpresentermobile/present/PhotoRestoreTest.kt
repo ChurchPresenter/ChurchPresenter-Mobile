@@ -1,11 +1,11 @@
 package com.church.presenter.churchpresentermobile.present
 
+import kotlinx.coroutines.test.runTest
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlinx.coroutines.test.runTest
 
 /** Photos kept between launches. */
 class PhotoRestoreTest {

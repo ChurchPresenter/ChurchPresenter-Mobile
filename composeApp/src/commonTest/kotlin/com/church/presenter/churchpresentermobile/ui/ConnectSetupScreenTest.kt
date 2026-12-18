@@ -62,7 +62,10 @@ class ConnectSetupScreenTest {
 
     @Test
     fun theFieldsStartFromTheSavedSettings() = runComposeUiTest {
-        val settings = settings().apply { host = "192.168.1.50"; port = 9001 }
+        val settings = settings().apply {
+            host = "192.168.1.50"
+            port = 9001
+        }
 
         showConnect(settings)
 

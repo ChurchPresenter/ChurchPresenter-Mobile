@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.present
 
-import kotlin.random.Random
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SlideKind
@@ -10,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlin.concurrent.Volatile
+import kotlin.random.Random
 
 private const val TAG = "CanvasOutput"
 

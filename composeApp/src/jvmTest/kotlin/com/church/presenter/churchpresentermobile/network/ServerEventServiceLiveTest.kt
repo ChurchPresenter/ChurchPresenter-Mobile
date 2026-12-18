@@ -222,7 +222,7 @@ class ServerEventServiceLiveTest {
         val svc = connected()
 
         desktop.pushes.emit(
-            """{"type":"media_state_changed","payload":"{\"isLoaded\":true,\"title\":\"Sermon clip\"}"}"""
+            """{"type":"media_state_changed","payload":"{\"isLoaded\":true,\"title\":\"Sermon clip\"}"}""",
         )
         val state = withTimeout(TIMEOUT_MS) { svc.mediaState.first { it != null } }
 
@@ -235,7 +235,7 @@ class ServerEventServiceLiveTest {
         // the transport controls mid-playback.
         val svc = connected()
         desktop.pushes.emit(
-            """{"type":"media_state_changed","payload":"{\"isLoaded\":true,\"title\":\"Sermon clip\"}"}"""
+            """{"type":"media_state_changed","payload":"{\"isLoaded\":true,\"title\":\"Sermon clip\"}"}""",
         )
         withTimeout(TIMEOUT_MS) { svc.mediaState.first { it != null } }
 

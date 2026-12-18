@@ -52,14 +52,19 @@ class BibleSyncOutcomeTest {
         val choice: BibleChoiceViewModel
 
         init {
-            val client = HttpClient(MockEngine { request ->
-                if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                    respond(manifest, HttpStatusCode.OK)
-                } else {
-                    if (moduleStatus != HttpStatusCode.OK) respond("boom", moduleStatus)
-                    else respond(moduleBody)
-                }
-            })
+            val client = HttpClient(
+                MockEngine { request ->
+                    if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                        respond(manifest, HttpStatusCode.OK)
+                    } else {
+                        if (moduleStatus != HttpStatusCode.OK) {
+                            respond("boom", moduleStatus)
+                        } else {
+                            respond(moduleBody)
+                        }
+                    }
+                },
+            )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
             choice = BibleChoiceViewModel(repository)
         }

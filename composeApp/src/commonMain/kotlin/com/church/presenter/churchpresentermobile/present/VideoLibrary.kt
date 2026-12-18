@@ -101,7 +101,10 @@ class VideoLibrary(
     private val newId: () -> String,
     private val now: () -> Long,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     private val _videos = MutableStateFlow<List<LocalVideo>>(emptyList())
 

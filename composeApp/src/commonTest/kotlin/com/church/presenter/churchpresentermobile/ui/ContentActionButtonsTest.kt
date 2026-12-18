@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -30,9 +30,11 @@ class ContentActionButtonsTest {
 
     @Test
     fun theCastButtonIsAlwaysPresent() = runComposeUiTest {
-        setContent(themed {
-            ContentActionButtons(isProjecting = false, onToggleProjecting = {})
-        })
+        setContent(
+            themed {
+                ContentActionButtons(isProjecting = false, onToggleProjecting = {})
+            },
+        )
 
         assertTrue(countClickables(this) >= 1)
     }
@@ -40,18 +42,22 @@ class ContentActionButtonsTest {
     @Test
     fun addingToScheduleIsOfferedOnlyWithAHandler() = runComposeUiTest {
         var withHandler = 0
-        setContent(themed {
-            ContentActionButtons(
-                isProjecting = false,
-                onToggleProjecting = {},
-                onAddToSchedule = {},
-            )
-        })
+        setContent(
+            themed {
+                ContentActionButtons(
+                    isProjecting = false,
+                    onToggleProjecting = {},
+                    onAddToSchedule = {},
+                )
+            },
+        )
         withHandler = countClickables(this)
 
-        setContent(themed {
-            ContentActionButtons(isProjecting = false, onToggleProjecting = {})
-        })
+        setContent(
+            themed {
+                ContentActionButtons(isProjecting = false, onToggleProjecting = {})
+            },
+        )
         val withoutHandler = countClickables(this)
 
         assertTrue(withHandler > withoutHandler, "$withHandler vs $withoutHandler")
@@ -59,54 +65,66 @@ class ContentActionButtonsTest {
 
     @Test
     fun holdIsOfferedOnlyWithAHandler() = runComposeUiTest {
-        setContent(themed {
-            ContentActionButtons(
-                isProjecting = true,
-                onToggleProjecting = {},
-                onToggleHold = {},
-            )
-        })
+        setContent(
+            themed {
+                ContentActionButtons(
+                    isProjecting = true,
+                    onToggleProjecting = {},
+                    onToggleHold = {},
+                )
+            },
+        )
         val withHold = countClickables(this)
 
-        setContent(themed {
-            ContentActionButtons(isProjecting = true, onToggleProjecting = {})
-        })
+        setContent(
+            themed {
+                ContentActionButtons(isProjecting = true, onToggleProjecting = {})
+            },
+        )
 
         assertTrue(withHold > countClickables(this))
     }
 
     @Test
     fun clearDisplayIsOfferedOnlyWithAHandler() = runComposeUiTest {
-        setContent(themed {
-            ContentActionButtons(
-                isProjecting = true,
-                onToggleProjecting = {},
-                onClearDisplay = {},
-            )
-        })
+        setContent(
+            themed {
+                ContentActionButtons(
+                    isProjecting = true,
+                    onToggleProjecting = {},
+                    onClearDisplay = {},
+                )
+            },
+        )
         val withClear = countClickables(this)
 
-        setContent(themed {
-            ContentActionButtons(isProjecting = true, onToggleProjecting = {})
-        })
+        setContent(
+            themed {
+                ContentActionButtons(isProjecting = true, onToggleProjecting = {})
+            },
+        )
 
         assertTrue(withClear > countClickables(this))
     }
 
     @Test
     fun multiSelectIsOfferedOnlyWithAHandler() = runComposeUiTest {
-        setContent(themed {
-            ContentActionButtons(
-                isProjecting = false,
-                onToggleProjecting = {},
-                onToggleMultiSelect = {},
-            )
-        })
+        setContent(
+            themed {
+                ContentActionButtons(
+                    isProjecting = false,
+                    onToggleProjecting = {},
+                    onToggleMultiSelect = {},
+                )
+            },
+        )
         val withMulti = countClickables(this)
 
-        setContent(themed {
-            ContentActionButtons(isProjecting = false, onToggleProjecting = {})
-        })
+        setContent(
+            themed {
+                ContentActionButtons(isProjecting = false, onToggleProjecting = {})
+            },
+        )
 
         assertTrue(withMulti > countClickables(this))
     }
@@ -117,17 +135,19 @@ class ContentActionButtonsTest {
         // crash on the screen the operator uses most.
         for (projecting in listOf(true, false)) {
             for (holding in listOf(true, false)) {
-                setContent(themed {
-                    ContentActionButtons(
-                        isProjecting = projecting,
-                        onToggleProjecting = {},
-                        onAddToSchedule = {},
-                        isHolding = holding,
-                        onToggleHold = {},
-                        onClearDisplay = {},
-                        onToggleMultiSelect = {},
-                    )
-                })
+                setContent(
+                    themed {
+                        ContentActionButtons(
+                            isProjecting = projecting,
+                            onToggleProjecting = {},
+                            onAddToSchedule = {},
+                            isHolding = holding,
+                            onToggleHold = {},
+                            onClearDisplay = {},
+                            onToggleMultiSelect = {},
+                        )
+                    },
+                )
             }
         }
         assertTrue(countClickables(this) >= 1)
@@ -137,13 +157,15 @@ class ContentActionButtonsTest {
     fun extraLeadingContentIsRendered() = runComposeUiTest {
         // Screens slot their own control in above the stack.
         var composed = 0
-        setContent(themed {
-            ContentActionButtons(
-                isProjecting = false,
-                onToggleProjecting = {},
-                extraLeadingContent = { composed++ },
-            )
-        })
+        setContent(
+            themed {
+                ContentActionButtons(
+                    isProjecting = false,
+                    onToggleProjecting = {},
+                    extraLeadingContent = { composed++ },
+                )
+            },
+        )
 
         assertEquals(1, composed)
     }

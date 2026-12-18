@@ -5,8 +5,8 @@ import com.church.presenter.churchpresentermobile.network.QAService
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
-import com.church.presenter.churchpresentermobile.testutil.tearDown
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
+import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
@@ -15,10 +15,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertNotNull
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Tests [QAViewModel.loadQuestions] — the dual fetchStatus + fetchQuestions reduction. */
@@ -54,8 +54,11 @@ class QAViewModelTest {
     @Test
     fun statusFailureProducesError() = runVmTestUnconfined {
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("", HttpStatusCode.Unauthorized)
-            else respond("[]", HttpStatusCode.OK)
+            if (path.endsWith("/status")) {
+                respond("", HttpStatusCode.Unauthorized)
+            } else {
+                respond("[]", HttpStatusCode.OK)
+            }
         }
         assertIs<QAUiState.Error>(vm.settled())
     }
@@ -63,8 +66,11 @@ class QAViewModelTest {
     @Test
     fun questionsFailureProducesError() = runVmTestUnconfined {
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("""{"sessionActive":true}""", HttpStatusCode.OK)
-            else respond("boom", HttpStatusCode.InternalServerError)
+            if (path.endsWith("/status")) {
+                respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+            } else {
+                respond("boom", HttpStatusCode.InternalServerError)
+            }
         }
         assertIs<QAUiState.Error>(vm.settled())
     }
@@ -273,8 +279,11 @@ class QAViewModelTest {
     fun anEmptyQuestionListIsStillAnAdminScreen() = runVmTestUnconfined {
         // No questions yet is the ordinary state at the start of a service.
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("""{"sessionActive":true}""", HttpStatusCode.OK)
-            else respond("[]", HttpStatusCode.OK)
+            if (path.endsWith("/status")) {
+                respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+            } else {
+                respond("[]", HttpStatusCode.OK)
+            }
         }
         try {
             val admin = assertIs<QAUiState.Admin>(vm.settled())
@@ -290,8 +299,11 @@ class QAViewModelTest {
     fun aClosedSessionIsStillAnAdminScreen() = runVmTestUnconfined {
         // The operator needs to see the screen in order to open the session.
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("""{"sessionActive":false}""", HttpStatusCode.OK)
-            else respond("[]", HttpStatusCode.OK)
+            if (path.endsWith("/status")) {
+                respond("""{"sessionActive":false}""", HttpStatusCode.OK)
+            } else {
+                respond("[]", HttpStatusCode.OK)
+            }
         }
         try {
             val admin = assertIs<QAUiState.Admin>(vm.settled())
@@ -307,8 +319,11 @@ class QAViewModelTest {
         // A minimal status reply must not read as "voting is on" — that would put
         // an unvetted control in front of the congregation.
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("""{"sessionActive":true}""", HttpStatusCode.OK)
-            else respond("""[{"id":"q1","text":"Why?","timestamp":1,"status":"PENDING"}]""", HttpStatusCode.OK)
+            if (path.endsWith("/status")) {
+                respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+            } else {
+                respond("""[{"id":"q1","text":"Why?","timestamp":1,"status":"PENDING"}]""", HttpStatusCode.OK)
+            }
         }
         try {
             val admin = assertIs<QAUiState.Admin>(vm.settled())
@@ -325,8 +340,11 @@ class QAViewModelTest {
         // A newer desktop can name a state this build has never heard of; the safe
         // reading is "not yet approved".
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("""{"sessionActive":true}""", HttpStatusCode.OK)
-            else respond("""[{"id":"q1","text":"Why?","timestamp":1,"status":"ESCALATED"}]""", HttpStatusCode.OK)
+            if (path.endsWith("/status")) {
+                respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+            } else {
+                respond("""[{"id":"q1","text":"Why?","timestamp":1,"status":"ESCALATED"}]""", HttpStatusCode.OK)
+            }
         }
         try {
             val admin = assertIs<QAUiState.Admin>(vm.settled())
@@ -345,8 +363,11 @@ class QAViewModelTest {
         val vm = vm { path ->
             if (path.endsWith("/status")) {
                 probes += 1
-                if (probes <= 1) respond("", HttpStatusCode.InternalServerError)
-                else respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+                if (probes <= 1) {
+                    respond("", HttpStatusCode.InternalServerError)
+                } else {
+                    respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+                }
             } else {
                 respond("[]", HttpStatusCode.OK)
             }
@@ -468,8 +489,11 @@ class QAViewModelTest {
     fun aQuestionSentTwiceIsListedOnce() = runVmTestUnconfined {
         val question = """{"id":"q1","text":"Why?","timestamp":1,"status":"PENDING"}"""
         val vm = vm { path ->
-            if (path.endsWith("/status")) respond("""{"sessionActive":true}""", HttpStatusCode.OK)
-            else respond("[$question,$question]", HttpStatusCode.OK)
+            if (path.endsWith("/status")) {
+                respond("""{"sessionActive":true}""", HttpStatusCode.OK)
+            } else {
+                respond("[$question,$question]", HttpStatusCode.OK)
+            }
         }
         val admin = assertIs<QAUiState.Admin>(vm.settled())
         assertEquals(listOf("q1"), admin.questions.map { it.id })

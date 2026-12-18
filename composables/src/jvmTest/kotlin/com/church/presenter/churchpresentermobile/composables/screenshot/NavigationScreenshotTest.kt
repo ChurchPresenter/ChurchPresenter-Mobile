@@ -33,8 +33,8 @@ import com.church.presenter.churchpresentermobile.icons.ic_menu_book
 import com.church.presenter.churchpresentermobile.icons.ic_movie
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
-import kotlin.test.Test
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** The bar, rails, drawer, tabs, header and the scaffold that picks between them. */
 class NavigationScreenshotTest {

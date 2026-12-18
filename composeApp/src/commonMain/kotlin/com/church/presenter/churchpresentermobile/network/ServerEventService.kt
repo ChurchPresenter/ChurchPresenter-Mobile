@@ -7,6 +7,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.util.isExpectedConnectivityError
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.http.HttpStatusCode
@@ -15,6 +16,7 @@ import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,18 +26,16 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
-import com.church.presenter.churchpresentermobile.util.isExpectedConnectivityError
+import kotlinx.serialization.json.jsonPrimitive
 
 private const val TAG = "ServerEventService"
 private const val INITIAL_RECONNECT_DELAY_MS = 2_000L
@@ -82,30 +82,33 @@ private data class WsResponse(
 /** Message type constants matching the server's WebSocket protocol. */
 object WsMessageType {
     // Approval-required actions
-    const val PROJECT             = "project"
-    const val ADD_TO_SCHEDULE     = "add_to_schedule"
+    const val PROJECT = "project"
+    const val ADD_TO_SCHEDULE = "add_to_schedule"
     const val ADD_BATCH_TO_SCHEDULE = "add_batch_to_schedule"
 
     // Instant actions (no approval dialog)
-    const val SELECT_SONG         = "select_song"
+    const val SELECT_SONG = "select_song"
     const val SELECT_SONG_SECTION = "select_song_section"
-    const val SELECT_BIBLE_VERSE  = "select_bible_verse"
-    const val SELECT_PICTURE      = "select_picture"
-    const val SELECT_SLIDE        = "select_slide"
-    const val CLEAR               = "clear"
-    const val BIBLE_HOLD          = "bible_hold"
+    const val SELECT_BIBLE_VERSE = "select_bible_verse"
+    const val SELECT_PICTURE = "select_picture"
+    const val SELECT_SLIDE = "select_slide"
+    const val CLEAR = "clear"
+    const val BIBLE_HOLD = "bible_hold"
 
     // Media transport controls
-    const val MEDIA_PLAY_PAUSE    = "media_play_pause"
-    const val MEDIA_STOP          = "media_stop"
-    const val MEDIA_SEEK_FORWARD  = "media_seek_forward"
+    const val MEDIA_PLAY_PAUSE = "media_play_pause"
+    const val MEDIA_STOP = "media_stop"
+    const val MEDIA_SEEK_FORWARD = "media_seek_forward"
     const val MEDIA_SEEK_BACKWARD = "media_seek_backward"
-    const val MEDIA_SEEK_TO       = "media_seek_to"
-    const val MEDIA_SET_VOLUME    = "media_set_volume"
-    const val MEDIA_MUTE_TOGGLE   = "media_mute_toggle"
+    const val MEDIA_SEEK_TO = "media_seek_to"
+    const val MEDIA_SET_VOLUME = "media_set_volume"
+    const val MEDIA_MUTE_TOGGLE = "media_mute_toggle"
 }
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
 
 /** The desktop's name for showing nothing. */
 internal const val LIVE_NOTHING = "NONE"
@@ -312,7 +315,7 @@ class ServerEventService(
                     ?: throw Exception("WebSocket not connected to ${settings.wsBaseUrl}")
 
                 val envelope = json.encodeToString(
-                    WsOutboundMessage(type = type, payload = payloadJson)
+                    WsOutboundMessage(type = type, payload = payloadJson),
                 )
                 Logger.d(TAG, "sendAction ▶ sending frame: ${envelope.take(300)}")
 
@@ -392,13 +395,13 @@ class ServerEventService(
         val finalError = lastException ?: Exception("sendAction failed after $WS_MAX_ATTEMPTS attempts")
         if (finalError !is ApiException) {
             CrashReporting.log(
-                "WS sendAction FAILED after $WS_MAX_ATTEMPTS attempts  type=$type  url=${settings.wsBaseUrl}"
+                "WS sendAction FAILED after $WS_MAX_ATTEMPTS attempts  type=$type  url=${settings.wsBaseUrl}",
             )
             // Expected connectivity failures (server off, unreachable) are logged
             // but not reported as non-fatals — see isExpectedConnectivityError().
             if (!finalError.isExpectedConnectivityError()) {
-                CrashReporting.setCustomKey("ws_action_type",    type)
-                CrashReporting.setCustomKey("ws_server_url",     settings.wsBaseUrl)
+                CrashReporting.setCustomKey("ws_action_type", type)
+                CrashReporting.setCustomKey("ws_server_url", settings.wsBaseUrl)
                 CrashReporting.setCustomKey("network_error_type", finalError::class.simpleName ?: "Throwable")
                 CrashReporting.setCustomKey(
                     "network_error_msg",
@@ -463,7 +466,7 @@ class ServerEventService(
                             parameters.append(ApiConstants.DEVICE_ID_HEADER, settings.deviceId)
                             if (name.isNotBlank()) parameters.append(ApiConstants.DEVICE_NAME_HEADER, name)
                         }
-                    }
+                    },
                 ) {
                     everConnected = true
                     reconnectDelay = INITIAL_RECONNECT_DELAY_MS
@@ -531,18 +534,18 @@ class ServerEventService(
 
         Logger.d(TAG, "listen — event type=${event.type}")
         when (event.type) {
-            "schedule_updated"     -> _scheduleUpdated.tryEmit(Unit)
-            "songs_updated"        -> _songsUpdated.tryEmit(Unit)
-            "bible_updated"        -> _bibleUpdated.tryEmit(Unit)
-            "display_cleared"      -> {
+            "schedule_updated" -> _scheduleUpdated.tryEmit(Unit)
+            "songs_updated" -> _songsUpdated.tryEmit(Unit)
+            "bible_updated" -> _bibleUpdated.tryEmit(Unit)
+            "display_cleared" -> {
                 _displayCleared.tryEmit(Unit)
                 _liveSlide.value = LIVE_NOTHING
             }
-            "live_state_changed"   -> liveSlideOf(event.payload)?.let {
+            "live_state_changed" -> liveSlideOf(event.payload)?.let {
                 _liveSlide.value = it
             }
             "presentation_updated" -> _presentationUpdated.tryEmit(Unit)
-            "pictures_updated"     -> _picturesUpdated.tryEmit(Unit)
+            "pictures_updated" -> _picturesUpdated.tryEmit(Unit)
             "song_section_selected" -> {
                 val index = event.payload.toIntOrNull()
                 if (index != null) _songSectionSelected.tryEmit(index)
@@ -564,19 +567,19 @@ class ServerEventService(
         if (!everConnected && !e.isExpectedConnectivityError()) {
             CrashReporting.log(
                 "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
-                    "$errorMsg url=${settings.wsBaseUrl}"
+                    "$errorMsg url=${settings.wsBaseUrl}",
             )
-            CrashReporting.setCustomKey("network_tag",        TAG)
-            CrashReporting.setCustomKey("network_operation",  "listen/connect")
+            CrashReporting.setCustomKey("network_tag", TAG)
+            CrashReporting.setCustomKey("network_operation", "listen/connect")
             CrashReporting.setCustomKey("network_error_type", e::class.simpleName ?: "Exception")
-            CrashReporting.setCustomKey("network_error_msg",  errorMsg)
-            CrashReporting.setCustomKey("ws_server_url",      settings.wsBaseUrl)
+            CrashReporting.setCustomKey("network_error_msg", errorMsg)
+            CrashReporting.setCustomKey("ws_server_url", settings.wsBaseUrl)
             CrashReporting.recordException(e)
         } else if (!everConnected) {
             // Expected connectivity failure on first connect — log only.
             CrashReporting.log(
                 "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
-                    "$errorMsg url=${settings.wsBaseUrl}"
+                    "$errorMsg url=${settings.wsBaseUrl}",
             )
         } else {
             CrashReporting.log("[$TAG] listen — session dropped (${e::class.simpleName}): $errorMsg")

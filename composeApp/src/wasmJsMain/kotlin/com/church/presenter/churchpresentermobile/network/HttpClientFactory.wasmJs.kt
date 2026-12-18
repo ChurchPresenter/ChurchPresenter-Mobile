@@ -14,18 +14,26 @@ actual fun createHttpClient(): HttpClient {
             connectTimeoutMillis = ApiConstants.CONNECT_TIMEOUT_MS
         }
         install(ContentNegotiation) {
-            json(Json {
-                prettyPrint = true
-                isLenient = true
-                ignoreUnknownKeys = true
-            })
+            json(
+                Json {
+                    prettyPrint = true
+                    isLenient = true
+                    ignoreUnknownKeys = true
+                },
+            )
         }
     }
 }
 
 actual fun createActionHttpClient(): HttpClient = HttpClient {
     install(ContentNegotiation) {
-        json(Json { prettyPrint = true; isLenient = true; ignoreUnknownKeys = true })
+        json(
+            Json {
+                prettyPrint = true
+                isLenient = true
+                ignoreUnknownKeys = true
+            },
+        )
     }
 }
 

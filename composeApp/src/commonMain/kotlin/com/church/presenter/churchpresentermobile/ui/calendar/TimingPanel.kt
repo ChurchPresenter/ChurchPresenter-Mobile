@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,8 +11,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.clockText
+import com.church.presenter.churchpresentermobile.calendar.formatDuration
+import com.church.presenter.churchpresentermobile.calendar.minutesOfDay
+import com.church.presenter.churchpresentermobile.calendar.timeFromMinutes
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.model.RowEnd
+import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_at_end
 import com.church.presenter.churchpresentermobile.strings.calendar_chip_after_prev
@@ -41,12 +47,6 @@ import com.church.presenter.churchpresentermobile.strings.calendar_sum_starts_cu
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_blank
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_hold
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_next
-import com.church.presenter.churchpresentermobile.calendar.clockText
-import com.church.presenter.churchpresentermobile.calendar.formatDuration
-import com.church.presenter.churchpresentermobile.calendar.minutesOfDay
-import com.church.presenter.churchpresentermobile.calendar.timeFromMinutes
-import com.church.presenter.churchpresentermobile.model.RowEnd
-import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
@@ -91,7 +91,7 @@ data class TimingDraft(
             val rowMinutes = timing.startAt.takeIf { it.isNotEmpty() }?.let(::minutesOfDay)
             return TimingDraft(
                 startOffsetMinutes =
-                    if (rowMinutes != null && startMinutes != null) rowMinutes - startMinutes else null,
+                if (rowMinutes != null && startMinutes != null) rowMinutes - startMinutes else null,
                 followsPrevious = timing.followsPrevious,
                 runSeconds = plannedSeconds,
                 repeats = timing.repeats,

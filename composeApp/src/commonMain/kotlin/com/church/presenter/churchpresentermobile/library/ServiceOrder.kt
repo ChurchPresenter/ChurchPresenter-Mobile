@@ -60,12 +60,12 @@ class ServiceOrder(private val repository: LibraryRepository) {
             type = SetlistEntryType.SONG,
             reference = song.localId ?: song.number,
             title = song.title,
-        )
+        ),
     )
 
     /** Adds a song straight from the Library tab. */
     fun add(song: LocalSong) = append(
-        LocalSetlistEntry(type = SetlistEntryType.SONG, reference = song.id, title = song.title)
+        LocalSetlistEntry(type = SetlistEntryType.SONG, reference = song.id, title = song.title),
     )
 
     /** Adds an announcement straight from the Library tab. */
@@ -74,7 +74,7 @@ class ServiceOrder(private val repository: LibraryRepository) {
             type = SetlistEntryType.ANNOUNCEMENT,
             reference = announcement.id,
             title = announcement.title.ifBlank { announcement.body.lineSequence().first() },
-        )
+        ),
     )
 
     /**
@@ -84,7 +84,7 @@ class ServiceOrder(private val repository: LibraryRepository) {
      * @param title What the operator sees: `John 3:16-18`.
      */
     fun addPassage(reference: String, title: String) = append(
-        LocalSetlistEntry(type = SetlistEntryType.BIBLE, reference = reference, title = title)
+        LocalSetlistEntry(type = SetlistEntryType.BIBLE, reference = reference, title = title),
     )
 
     /** Removes the entry at [index]; out-of-range indices are ignored. */

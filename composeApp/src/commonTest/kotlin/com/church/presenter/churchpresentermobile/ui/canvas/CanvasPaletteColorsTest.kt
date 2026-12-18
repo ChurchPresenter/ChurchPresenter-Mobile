@@ -9,9 +9,9 @@ import com.church.presenter.churchpresentermobile.model.CanvasInk
 import com.church.presenter.churchpresentermobile.model.CanvasShape
 import com.church.presenter.churchpresentermobile.model.HighlightColor
 import com.church.presenter.churchpresentermobile.model.HighlightPalette
+import com.church.presenter.churchpresentermobile.model.PALETTE_SIZE
 import com.church.presenter.churchpresentermobile.model.ShapeFill
 import com.church.presenter.churchpresentermobile.model.inkPalette
-import com.church.presenter.churchpresentermobile.model.PALETTE_SIZE
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals

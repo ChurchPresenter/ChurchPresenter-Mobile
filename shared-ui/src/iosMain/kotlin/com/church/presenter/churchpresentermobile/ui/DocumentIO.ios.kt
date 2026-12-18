@@ -26,8 +26,8 @@ import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.writeToFile
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
-import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIDocumentPickerDelegateProtocol
+import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIViewController
 import platform.UIKit.popoverPresentationController
 import platform.darwin.NSObject
@@ -76,7 +76,10 @@ private class PickerDelegate : NSObject(), UIDocumentPickerDelegateProtocol {
         didPickDocumentsAtURLs: List<*>,
     ) {
         val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL
-        if (url == null) { onPicked?.invoke(null); return }
+        if (url == null) {
+            onPicked?.invoke(null)
+            return
+        }
 
         // A picked file lives outside the app sandbox until access is claimed.
         val claimed = url.startAccessingSecurityScopedResource()
@@ -133,7 +136,10 @@ private class BinaryPickerDelegate : NSObject(), UIDocumentPickerDelegateProtoco
         didPickDocumentsAtURLs: List<*>,
     ) {
         val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL
-        if (url == null) { onPicked?.invoke(null); return }
+        if (url == null) {
+            onPicked?.invoke(null)
+            return
+        }
 
         val claimed = url.startAccessingSecurityScopedResource()
         try {

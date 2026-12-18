@@ -64,17 +64,25 @@ class SongSyncOutcomeTest {
         repository: LibraryRepository = LibraryRepository(InMemoryFileStorage()) { 1_000L },
     ): Pair<LibrarySyncViewModel, LibraryRepository> {
         val settings = AppSettings(InMemorySettingsStorage())
-        val client = HttpClient(MockEngine { request ->
-            val path = request.url.encodedPath
-            when {
-                path.endsWith("/songs") ->
-                    if (catalogueStatus != HttpStatusCode.OK) respond("boom", catalogueStatus)
-                    else respond(catalogue)
-                else ->
-                    if (detailStatus != HttpStatusCode.OK) respond("boom", detailStatus)
-                    else respond(detail(path.substringAfterLast('/')))
-            }
-        })
+        val client = HttpClient(
+            MockEngine { request ->
+                val path = request.url.encodedPath
+                when {
+                    path.endsWith("/songs") ->
+                        if (catalogueStatus != HttpStatusCode.OK) {
+                            respond("boom", catalogueStatus)
+                        } else {
+                            respond(catalogue)
+                        }
+                    else ->
+                        if (detailStatus != HttpStatusCode.OK) {
+                            respond("boom", detailStatus)
+                        } else {
+                            respond(detail(path.substringAfterLast('/')))
+                        }
+                }
+            },
+        )
         val service = SongService(settings, FakeWsSender(), client)
         return LibrarySyncViewModel(repository, settings, service) to repository
     }
@@ -308,7 +316,7 @@ class SongSyncOutcomeTest {
                 bookName = "Hymns",
                 title = "My own words",
                 origin = ContentOrigin.LOCAL_OVERRIDE,
-            )
+            ),
         )
         val (vm, _) = fixture(repository = repo)
         showSongSync(vm)
@@ -329,7 +337,7 @@ class SongSyncOutcomeTest {
                 bookName = "Hymns",
                 title = "My own words",
                 origin = ContentOrigin.LOCAL_OVERRIDE,
-            )
+            ),
         )
         val (vm, _) = fixture(repository = repo)
         showSongSync(vm)
@@ -350,7 +358,7 @@ class SongSyncOutcomeTest {
                 bookName = "Hymns",
                 title = "My own words",
                 origin = ContentOrigin.LOCAL_OVERRIDE,
-            )
+            ),
         )
         val (vm, _) = fixture(repository = repo)
         showSongSync(vm)

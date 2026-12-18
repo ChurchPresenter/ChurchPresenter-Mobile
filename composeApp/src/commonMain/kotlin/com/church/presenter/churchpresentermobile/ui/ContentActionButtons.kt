@@ -4,22 +4,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_desktop_access_disabled
 import com.church.presenter.churchpresentermobile.icons.ic_pause
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
 import com.church.presenter.churchpresentermobile.strings.action_hold_display
 import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Shared FAB stack shown in the bottom-right corner of every content screen,
@@ -54,7 +54,7 @@ fun ContentActionButtons(
     Column(
         modifier = modifier.padding(end = AppTheme.spacing.spacing16, bottom = AppTheme.spacing.spacing16),
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         // ── Screen-specific extra buttons (e.g. photo picker) ─────────────
         extraLeadingContent()

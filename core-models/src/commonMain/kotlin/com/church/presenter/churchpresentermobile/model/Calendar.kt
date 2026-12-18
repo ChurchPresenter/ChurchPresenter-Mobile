@@ -260,7 +260,8 @@ object RowEnd {
 enum class ServiceKind(val id: String, val colorHex: String) {
     SUNDAY("sunday", "#5B9DF5"),
     MIDWEEK("midweek", "#A78BFA"),
-    SPECIAL("special", "#E8A33D");
+    SPECIAL("special", "#E8A33D"),
+    ;
 
     companion object {
         fun byId(id: String): ServiceKind = entries.firstOrNull { it.id == id } ?: SUNDAY

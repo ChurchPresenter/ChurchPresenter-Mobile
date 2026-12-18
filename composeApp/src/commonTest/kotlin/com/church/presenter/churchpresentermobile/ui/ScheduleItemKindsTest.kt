@@ -112,7 +112,7 @@ class ScheduleItemKindsTest {
     @Test
     fun anAnnouncementIsListed() = runComposeUiTest {
         val vm = drawerVm(
-            oneItem("id" to str("a"), "type" to str("announcement"), "displayText" to str("Coffee after"))
+            oneItem("id" to str("a"), "type" to str("announcement"), "displayText" to str("Coffee after")),
         )
         showDrawer(vm)
 
@@ -190,7 +190,7 @@ class ScheduleItemKindsTest {
             """
             [{"id":"a","type":"lower-third","displayText":"Hidden"},
              {"id":"b","type":"song","displayText":"Shown"}]
-            """.trimIndent()
+            """.trimIndent(),
         )
         showDrawer(vm)
 
@@ -215,7 +215,7 @@ class ScheduleItemKindsTest {
              {"id":"3","type":"picture","displayText":"A picture"},
              {"id":"4","type":"announcement","displayText":"A notice"},
              {"id":"5","type":"media","displayText":"A video"}]
-            """.trimIndent()
+            """.trimIndent(),
         )
         showDrawer(vm)
 
@@ -231,7 +231,7 @@ class ScheduleItemKindsTest {
     @Test
     fun anItemIsNamedByItsDisplayText() = runComposeUiTest {
         val vm = drawerVm(
-            oneItem("id" to str("a"), "type" to str("song"), "title" to str("Title"), "displayText" to str("Display"))
+            oneItem("id" to str("a"), "type" to str("song"), "title" to str("Title"), "displayText" to str("Display")),
         )
         showDrawer(vm)
 
@@ -249,7 +249,7 @@ class ScheduleItemKindsTest {
     @Test
     fun aBlankDisplayTextFallsBackToTheTitle() = runComposeUiTest {
         val vm = drawerVm(
-            oneItem("id" to str("a"), "type" to str("song"), "title" to str("Amazing Grace"), "displayText" to str(""))
+            oneItem("id" to str("a"), "type" to str("song"), "title" to str("Amazing Grace"), "displayText" to str("")),
         )
         showDrawer(vm)
 
@@ -260,9 +260,12 @@ class ScheduleItemKindsTest {
     fun aVerseIsNamedByItsReferenceWhenNothingElseIsSent() = runComposeUiTest {
         val vm = drawerVm(
             oneItem(
-                "id" to str("a"), "type" to str("bible"),
-                "bookName" to str("John"), "chapter" to "3", "verseNumber" to "16",
-            )
+                "id" to str("a"),
+                "type" to str("bible"),
+                "bookName" to str("John"),
+                "chapter" to "3",
+                "verseNumber" to "16",
+            ),
         )
         showDrawer(vm)
 
@@ -273,10 +276,13 @@ class ScheduleItemKindsTest {
     fun aVerseRangeIsNamedAsARange() = runComposeUiTest {
         val vm = drawerVm(
             oneItem(
-                "id" to str("a"), "type" to str("bible"),
-                "bookName" to str("John"), "chapter" to "3", "verseNumber" to "16",
+                "id" to str("a"),
+                "type" to str("bible"),
+                "bookName" to str("John"),
+                "chapter" to "3",
+                "verseNumber" to "16",
                 "verseRange" to str("16-18"),
-            )
+            ),
         )
         showDrawer(vm)
 
@@ -287,9 +293,11 @@ class ScheduleItemKindsTest {
     fun aPictureIsNamedByItsFolderAndFile() = runComposeUiTest {
         val vm = drawerVm(
             oneItem(
-                "id" to str("a"), "type" to str("image"),
-                "displayText" to str("sunset.jpg"), "folderName" to str("Advent"),
-            )
+                "id" to str("a"),
+                "type" to str("image"),
+                "displayText" to str("sunset.jpg"),
+                "folderName" to str("Advent"),
+            ),
         )
         showDrawer(vm)
 
@@ -299,7 +307,7 @@ class ScheduleItemKindsTest {
     @Test
     fun aPictureWithNoFolderIsNamedByItsFile() = runComposeUiTest {
         val vm = drawerVm(
-            oneItem("id" to str("a"), "type" to str("image"), "displayText" to str("sunset.jpg"))
+            oneItem("id" to str("a"), "type" to str("image"), "displayText" to str("sunset.jpg")),
         )
         showDrawer(vm)
 
@@ -309,7 +317,7 @@ class ScheduleItemKindsTest {
     @Test
     fun aPictureWithOnlyAFolderIsNamedByIt() = runComposeUiTest {
         val vm = drawerVm(
-            oneItem("id" to str("a"), "type" to str("image"), "folderName" to str("Advent"))
+            oneItem("id" to str("a"), "type" to str("image"), "folderName" to str("Advent")),
         )
         showDrawer(vm)
 
@@ -319,7 +327,7 @@ class ScheduleItemKindsTest {
     @Test
     fun aPictureWithNeitherFallsBackToItsTitle() = runComposeUiTest {
         val vm = drawerVm(
-            oneItem("id" to str("a"), "type" to str("image"), "title" to str("Untitled photo"))
+            oneItem("id" to str("a"), "type" to str("image"), "title" to str("Untitled photo")),
         )
         showDrawer(vm)
 
@@ -343,7 +351,7 @@ class ScheduleItemKindsTest {
             """
             [{"id":"a","type":"song","displayText":"First","isActive":false},
              {"id":"b","type":"song","displayText":"Second","isActive":true}]
-            """.trimIndent()
+            """.trimIndent(),
         )
         showDrawer(vm)
 
@@ -356,7 +364,7 @@ class ScheduleItemKindsTest {
             """
             [{"id":"a","type":"song","displayText":"First","isActive":false},
              {"id":"b","type":"song","displayText":"Second","isActive":true}]
-            """.trimIndent()
+            """.trimIndent(),
         )
         showDrawer(vm)
 
@@ -382,7 +390,7 @@ class ScheduleItemKindsTest {
                 "type" to str("song"),
                 "displayText" to str("First"),
                 "isActive" to "true",
-            )
+            ),
         )
         showDrawer(vm)
 
@@ -398,7 +406,7 @@ class ScheduleItemKindsTest {
             """
             [{"id":"a","type":"song","displayText":"First"},
              {"id":"b","type":"bible","displayText":"Second"}]
-            """.trimIndent()
+            """.trimIndent(),
         )
         showDrawer(vm, onItemClick = { tapped = it })
         awaitThat { exists(UiTags.scheduleRow(1)) }
@@ -416,7 +424,7 @@ class ScheduleItemKindsTest {
             """
             [{"id":"a","type":"song","displayText":"First"},
              {"id":"b","type":"bible","displayText":"Second"}]
-            """.trimIndent()
+            """.trimIndent(),
         )
         showDrawer(vm, onItemClick = { tapped = it })
         awaitThat { exists(UiTags.scheduleRow(0)) }

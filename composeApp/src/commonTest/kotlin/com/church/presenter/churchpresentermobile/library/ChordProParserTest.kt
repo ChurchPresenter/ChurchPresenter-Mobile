@@ -21,7 +21,7 @@ class ChordProParserTest {
             {title: Amazing Grace}
             {artist: John Newton}
             Amazing grace, how sweet the sound
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("Amazing Grace", song.title)
@@ -35,7 +35,7 @@ class ChordProParserTest {
             {t: Amazing Grace}
             {st: John Newton}
             Words
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("Amazing Grace", song.title)
@@ -51,7 +51,7 @@ class ChordProParserTest {
             {number: 42}
             {ccli: 12345}
             Words
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("Hymns", song.bookName)
@@ -81,7 +81,7 @@ class ChordProParserTest {
             {tempo: 72}
             {capo: 2}
             The only words
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(1, song.sections.size)
@@ -109,7 +109,7 @@ class ChordProParserTest {
             """
             [G] [D] [Em] [C]
             Amazing grace
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals("Amazing grace", song.sections.single().text.trim())
     }
@@ -125,7 +125,7 @@ class ChordProParserTest {
 
             verse two line one
             verse two line two
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(2, song.sections.size)
@@ -144,7 +144,7 @@ class ChordProParserTest {
             {end_of_chorus}
 
             more verse words
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(3, song.sections.size)
@@ -161,7 +161,7 @@ class ChordProParserTest {
             {soc}
             chorus words
             {eoc}
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(SectionType.CHORUS, song.sections.single().type)
     }
@@ -182,7 +182,7 @@ class ChordProParserTest {
 
             second half
             {end_of_chorus}
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(1, song.sections.size)
@@ -199,7 +199,7 @@ class ChordProParserTest {
 
             {comment: Verse 2}
             verse words
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(2, song.sections.size)

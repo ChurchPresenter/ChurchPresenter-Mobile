@@ -17,7 +17,10 @@ import kotlin.test.assertTrue
  */
 class WireContractTest {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+    }
 
     // ── Songs ────────────────────────────────────────────────────────────
 

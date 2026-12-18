@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import com.church.presenter.churchpresentermobile.model.DevicePermissions
+import com.church.presenter.churchpresentermobile.model.ServerStatus
+import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_connection_checking
 import com.church.presenter.churchpresentermobile.strings.settings_connection_connected
@@ -7,9 +10,6 @@ import com.church.presenter.churchpresentermobile.strings.settings_connection_li
 import com.church.presenter.churchpresentermobile.strings.settings_connection_rejected
 import com.church.presenter.churchpresentermobile.strings.settings_connection_unreachable
 import com.church.presenter.churchpresentermobile.strings.settings_connection_wrong_server
-import com.church.presenter.churchpresentermobile.model.DevicePermissions
-import com.church.presenter.churchpresentermobile.model.ServerStatus
-import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -88,7 +88,7 @@ class LibraryRepositoryTest {
     @Test
     fun `unknown fields from a newer app version are ignored`() {
         val storage = InMemoryFileStorage(
-            mapOf(LIBRARY_FILE to """{"version":1,"songs":[],"futureField":"whatever"}""")
+            mapOf(LIBRARY_FILE to """{"version":1,"songs":[],"futureField":"whatever"}"""),
         )
         val (repository, _) = repo(storage)
         assertTrue(repository.load().isEmpty)
@@ -183,7 +183,7 @@ class LibraryRepositoryTest {
         val storage = InMemoryFileStorage()
         val (repository, _) = repo(storage)
         repository.upsertAnnouncement(
-            LocalAnnouncement(id = "a1", title = "Welcome", body = "Hi", origin = ContentOrigin.DESKTOP)
+            LocalAnnouncement(id = "a1", title = "Welcome", body = "Hi", origin = ContentOrigin.DESKTOP),
         )
         repository.upsertAnnouncement(LocalAnnouncement(id = "a1", title = "Welcome", body = "Edited"))
 
@@ -276,7 +276,7 @@ class LibraryRepositoryTest {
                     LocalSetlistEntry(SetlistEntryType.BIBLE, "John:3:16", "John 3:16"),
                     LocalSetlistEntry(SetlistEntryType.ANNOUNCEMENT, "a1", "Welcome"),
                 ),
-            )
+            ),
         )
 
         repository.clearSongs()

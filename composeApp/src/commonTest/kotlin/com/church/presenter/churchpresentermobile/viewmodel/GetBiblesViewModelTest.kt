@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import com.church.presenter.churchpresentermobile.bibleimport.ConvertProgress
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BebliaCatalog
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleDownloads
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
@@ -13,7 +14,6 @@ import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallSta
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallStep
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.gitBlobSha1
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.ok
-import com.church.presenter.churchpresentermobile.bibleimport.ConvertProgress
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.InstalledBible
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage

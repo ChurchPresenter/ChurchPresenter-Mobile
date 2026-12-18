@@ -29,7 +29,7 @@ private const val UPLOAD_BODY_LOG_CHARS = 300
 private val json = Json {
     ignoreUnknownKeys = true
     isLenient = true
-    encodeDefaults = true  // ensure fields with default values (e.g. type="presentation") are always included
+    encodeDefaults = true // ensure fields with default values (e.g. type="presentation") are always included
 }
 
 /**
@@ -69,7 +69,7 @@ class PresentationService(
             presentation.copy(
                 slides = presentation.slides?.map { slide ->
                     slide.copy(thumbnailUrl = slide.thumbnailUrl?.let { "$imageBase$it" })
-                }
+                },
             ).also {
                 Logger.d(TAG, "getPresentationById — parsed '${it.displayName}' with ${it.totalSlides} slides")
             }
@@ -100,7 +100,7 @@ class PresentationService(
                     presentation.copy(
                         slides = presentation.slides?.map { slide ->
                             slide.copy(thumbnailUrl = slide.thumbnailUrl?.let { "$imageBase$it" })
-                        }
+                        },
                     )
                 }
             Logger.d(TAG, "getPresentations — parsed ${presentations.size} presentations")
@@ -152,11 +152,11 @@ class PresentationService(
             val payload = json.encodeToString(
                 PresentationScheduleAddRequest(
                     PresentationSchedulePayload(
-                        id          = presentation.displayId,
-                        title       = presentation.displayName,
+                        id = presentation.displayId,
+                        title = presentation.displayName,
                         displayText = presentation.displayName,
-                    )
-                )
+                    ),
+                ),
             )
             Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  id=${presentation.displayId}  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
@@ -192,7 +192,7 @@ class PresentationService(
         Logger.d(
             TAG,
             "uploadPresentation ▶ POST $url  name=$fileName  mime=$mimeType  " +
-                "bytes=${fileBytes.size}  bodyBytes=${body.contentLength}"
+                "bytes=${fileBytes.size}  bodyBytes=${body.contentLength}",
         )
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large files
@@ -225,8 +225,8 @@ class PresentationService(
 
 /** Maps a lowercase file extension to the appropriate presentation MIME type. */
 private fun mimeTypeForExtension(ext: String): String = when (ext) {
-    "pdf"  -> "application/pdf"
-    "ppt"  -> "application/vnd.ms-powerpoint"
-    "key"  -> "application/x-iwork-keynote-sffkey"
-    else   -> "application/vnd.openxmlformats-officedocument.presentationml.presentation" // pptx default
+    "pdf" -> "application/pdf"
+    "ppt" -> "application/vnd.ms-powerpoint"
+    "key" -> "application/x-iwork-keynote-sffkey"
+    else -> "application/vnd.openxmlformats-officedocument.presentationml.presentation" // pptx default
 }

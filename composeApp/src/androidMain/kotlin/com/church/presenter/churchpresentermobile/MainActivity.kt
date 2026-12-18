@@ -2,12 +2,10 @@ package com.church.presenter.churchpresentermobile
 
 import android.Manifest
 import android.content.Intent
-import com.church.presenter.churchpresentermobile.model.AppMode
-import kotlin.concurrent.thread
-import android.widget.Toast
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,13 +19,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.Preview
-import com.church.presenter.churchpresentermobile.tv.isTelevision
-import com.church.presenter.churchpresentermobile.ui.LocalUseAsScreen
-import com.church.presenter.churchpresentermobile.ui.tv.TvApp
+import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
+import com.church.presenter.churchpresentermobile.tv.isTelevision
+import com.church.presenter.churchpresentermobile.ui.LocalUseAsScreen
+import com.church.presenter.churchpresentermobile.ui.tv.TvApp
 import com.church.presenter.churchpresentermobile.util.ActivityHolder
 import com.church.presenter.churchpresentermobile.util.AppReview
 import com.church.presenter.churchpresentermobile.util.AppUpdate
@@ -35,6 +33,8 @@ import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.RemoteConfig
 import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
 import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
+import kotlin.concurrent.thread
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 class MainActivity : ComponentActivity() {
 
@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Register update launcher before super.onCreate()
         updateLauncher = registerForActivityResult(
-            ActivityResultContracts.StartIntentSenderForResult()
+            ActivityResultContracts.StartIntentSenderForResult(),
         ) { result ->
             if (result.resultCode != RESULT_OK) {
                 CrashReporting.log("Update flow not completed — resultCode=${result.resultCode}")
@@ -74,20 +74,22 @@ class MainActivity : ComponentActivity() {
         // Remote Config — set defaults and fetch latest values from Firebase
         RemoteConfig.init(
             defaults = mapOf(
-                RemoteConfigKeys.MAINTENANCE_MODE              to RemoteConfigDefaults.MAINTENANCE_MODE,
-                RemoteConfigKeys.MIN_APP_VERSION               to RemoteConfigDefaults.MIN_APP_VERSION,
-                RemoteConfigKeys.ANNOUNCEMENT_BANNER           to RemoteConfigDefaults.ANNOUNCEMENT_BANNER,
-                RemoteConfigKeys.FEATURE_BIBLE_ENABLED         to RemoteConfigDefaults.FEATURE_BIBLE_ENABLED,
-                RemoteConfigKeys.FEATURE_SONGS_ENABLED         to RemoteConfigDefaults.FEATURE_SONGS_ENABLED,
-                RemoteConfigKeys.FEATURE_PICTURES_ENABLED      to RemoteConfigDefaults.FEATURE_PICTURES_ENABLED,
-                RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED  to RemoteConfigDefaults.FEATURE_PRESENTATION_ENABLED,
-                RemoteConfigKeys.IS_DEMO_MODE                  to RemoteConfigDefaults.IS_DEMO_MODE,
-                RemoteConfigKeys.RELAY_CONFIG_URL              to RemoteConfigDefaults.RELAY_CONFIG_URL,
+                RemoteConfigKeys.MAINTENANCE_MODE to RemoteConfigDefaults.MAINTENANCE_MODE,
+                RemoteConfigKeys.MIN_APP_VERSION to RemoteConfigDefaults.MIN_APP_VERSION,
+                RemoteConfigKeys.ANNOUNCEMENT_BANNER to RemoteConfigDefaults.ANNOUNCEMENT_BANNER,
+                RemoteConfigKeys.FEATURE_BIBLE_ENABLED to RemoteConfigDefaults.FEATURE_BIBLE_ENABLED,
+                RemoteConfigKeys.FEATURE_SONGS_ENABLED to RemoteConfigDefaults.FEATURE_SONGS_ENABLED,
+                RemoteConfigKeys.FEATURE_PICTURES_ENABLED to RemoteConfigDefaults.FEATURE_PICTURES_ENABLED,
+                RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED to RemoteConfigDefaults.FEATURE_PRESENTATION_ENABLED,
+                RemoteConfigKeys.IS_DEMO_MODE to RemoteConfigDefaults.IS_DEMO_MODE,
+                RemoteConfigKeys.RELAY_CONFIG_URL to RemoteConfigDefaults.RELAY_CONFIG_URL,
             ),
             fetchIntervalSeconds =
-                if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0)
-                    RemoteConfigDefaults.FETCH_INTERVAL_DEBUG
-                else RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION
+            if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+                RemoteConfigDefaults.FETCH_INTERVAL_DEBUG
+            } else {
+                RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION
+            },
         )
         RemoteConfig.fetchAndActivate { activated ->
             CrashReporting.log("RemoteConfig fetchAndActivate — activated=$activated")
@@ -189,7 +191,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 requestPermissions(
                     arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                    RC_NOTIFICATION_PERMISSION
+                    RC_NOTIFICATION_PERMISSION,
                 )
             }
         }

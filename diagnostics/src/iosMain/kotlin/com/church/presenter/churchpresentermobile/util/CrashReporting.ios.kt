@@ -32,8 +32,8 @@ actual object CrashReporting {
         val bridge = IosCrashlyticsReporterBridge.reporter
         if (bridge != null) {
             bridge.recordError(
-                message    = throwable.message ?: "Unknown error",
-                type       = throwable::class.simpleName ?: "Throwable",
+                message = throwable.message ?: "Unknown error",
+                type = throwable::class.simpleName ?: "Throwable",
                 stackTrace = throwable.stackTraceToString().take(MAX_STACK_TRACE_CHARS),
             )
         } else {

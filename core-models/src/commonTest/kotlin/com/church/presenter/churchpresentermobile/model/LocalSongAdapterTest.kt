@@ -41,7 +41,7 @@ class LocalSongAdapterTest {
                 LocalSongSection(SectionType.BRIDGE, "bridge"),
                 LocalSongSection(SectionType.TAG, "tag"),
                 LocalSongSection(SectionType.ENDING, "ending"),
-            )
+            ),
         )
 
         assertEquals(listOf("Verse 1", "Chorus", "Verse 2", "Bridge", "Tag", "Ending"), labels)
@@ -53,7 +53,7 @@ class LocalSongAdapterTest {
             listOf(
                 LocalSongSection(SectionType.VERSE, "one", label = "Verse 1a"),
                 LocalSongSection(SectionType.VERSE, "two"),
-            )
+            ),
         )
 
         assertEquals(listOf("Verse 1a", "Verse 2"), labels)
@@ -66,7 +66,7 @@ class LocalSongAdapterTest {
                 LocalSongSection(SectionType.VERSE, "real words"),
                 LocalSongSection(SectionType.VERSE, "   "),
                 LocalSongSection(SectionType.VERSE, ""),
-            )
+            ),
         )
 
         assertEquals(1, detail.allVerses.size)

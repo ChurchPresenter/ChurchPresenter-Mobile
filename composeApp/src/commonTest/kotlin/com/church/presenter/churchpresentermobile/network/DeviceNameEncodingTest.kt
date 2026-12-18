@@ -51,7 +51,12 @@ class DeviceNameEncodingTest {
     fun everyByteSentIsOneAnHttpHeaderCanCarry() {
         // The property that matters, stated directly rather than inferred from the cases above.
         val names = listOf(
-            "Серёжин Pixel", "José's iPhone", "Sound desk 🎛", "100% volume", "Ω", "普通话平板",
+            "Серёжин Pixel",
+            "José's iPhone",
+            "Sound desk 🎛",
+            "100% volume",
+            "Ω",
+            "普通话平板",
         )
         for (name in names) {
             val encoded = encodeDeviceName(name)

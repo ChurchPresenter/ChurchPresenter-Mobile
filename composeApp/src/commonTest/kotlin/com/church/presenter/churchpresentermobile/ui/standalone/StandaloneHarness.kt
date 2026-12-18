@@ -10,9 +10,9 @@ import com.church.presenter.churchpresentermobile.model.SlideEnvelope
 import com.church.presenter.churchpresentermobile.model.SlideMessageType
 import com.church.presenter.churchpresentermobile.present.OutputSink
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
-import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
@@ -70,7 +70,7 @@ internal class TestSink(
     detail: String? = null,
 ) : OutputSink {
     private val _status = MutableStateFlow(
-        SinkStatus(id = id, displayName = displayName, state = state, detail = detail)
+        SinkStatus(id = id, displayName = displayName, state = state, detail = detail),
     )
     override val status: StateFlow<SinkStatus> = _status.asStateFlow()
 

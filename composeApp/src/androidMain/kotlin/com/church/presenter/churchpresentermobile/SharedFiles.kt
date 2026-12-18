@@ -47,7 +47,7 @@ private fun sharedUris(intent: Intent): List<Uri> = when (intent.action) {
             intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
         } else {
             intent.getParcelableExtra(Intent.EXTRA_STREAM)
-        }
+        },
     )
 }
 

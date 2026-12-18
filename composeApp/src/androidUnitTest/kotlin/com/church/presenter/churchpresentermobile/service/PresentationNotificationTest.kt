@@ -15,7 +15,6 @@ import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.present.NowShowing
 import com.church.presenter.churchpresentermobile.present.ScreenState
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkConstructor
@@ -30,6 +29,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 /**
  * The presenting notification: what it says with nothing loaded, the slide as its

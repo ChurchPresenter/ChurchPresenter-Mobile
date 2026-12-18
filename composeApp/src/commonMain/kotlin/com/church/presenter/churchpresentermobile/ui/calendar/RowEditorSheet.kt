@@ -1,19 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,7 +12,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.formatDuration
+import com.church.presenter.churchpresentermobile.calendar.parseDuration
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
+import com.church.presenter.churchpresentermobile.model.PlanRow
+import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.model.RowTiming
+import com.church.presenter.churchpresentermobile.model.SectionPalette
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_duration
 import com.church.presenter.churchpresentermobile.strings.calendar_move_down
@@ -32,15 +37,10 @@ import com.church.presenter.churchpresentermobile.strings.calendar_remove_row
 import com.church.presenter.churchpresentermobile.strings.calendar_save_row
 import com.church.presenter.churchpresentermobile.strings.calendar_section_hint
 import com.church.presenter.churchpresentermobile.strings.calendar_who_or_note
-import com.church.presenter.churchpresentermobile.calendar.formatDuration
-import com.church.presenter.churchpresentermobile.calendar.parseDuration
-import com.church.presenter.churchpresentermobile.model.PlanRow
-import com.church.presenter.churchpresentermobile.model.PlannedService
-import com.church.presenter.churchpresentermobile.model.RowTiming
-import com.church.presenter.churchpresentermobile.model.SectionPalette
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * A tapped row: its name where it can be renamed, its length, the timing panel, and the row's

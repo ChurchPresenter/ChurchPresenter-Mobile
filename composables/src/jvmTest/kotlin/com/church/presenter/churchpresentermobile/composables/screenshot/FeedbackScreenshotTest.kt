@@ -27,10 +27,10 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cloud_off_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import kotlin.test.Test
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** Messages, toasts, empty states, badges and the dialogs. */
 class FeedbackScreenshotTest {
@@ -89,12 +89,14 @@ class FeedbackScreenshotTest {
                 text = "Your edits will be lost.",
                 onDismissRequest = {},
                 dismiss = { StandardButton("Keep editing", {}, hierarchy = ButtonHierarchy.Tertiary) },
-                confirm = { StandardButton(
-                    "Discard",
-                    {},
-                    hierarchy = ButtonHierarchy.Tertiary,
-                    intent = ButtonIntent.Critical,
-                ) },
+                confirm = {
+                    StandardButton(
+                        "Discard",
+                        {},
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Critical,
+                    )
+                },
             )
         }
         screenshot("alert-dialog__own-body", surface = WINDOW, popup = true) {

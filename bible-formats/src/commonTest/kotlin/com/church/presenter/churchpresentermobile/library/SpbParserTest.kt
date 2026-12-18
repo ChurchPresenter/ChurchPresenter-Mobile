@@ -64,7 +64,7 @@ class SpbParserTest {
             1 Genesis 1
             -----
             B001C001V001 1 3 7 A verse the module shows at 3:7.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertTrue(bible.chapter(bookNumber = 1, chapter = 1).isEmpty())
@@ -112,7 +112,7 @@ class SpbParserTest {
             1 Genesis 1
             -----
             B001C001V001 1 1 1 In the beginning.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("", bible.title)
@@ -133,7 +133,7 @@ class SpbParserTest {
             the heavens and the earth.
             B001C001V002
             And the earth was without form.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         val verses = bible.chapter(bookNumber = 1, chapter = 1)
@@ -154,7 +154,7 @@ class SpbParserTest {
             -----
             B001C001V001 1 1 1 In the beginning
             B001C001V001 1 1 1 God created the heavens.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         val verses = bible.chapter(bookNumber = 1, chapter = 1)
@@ -169,7 +169,7 @@ class SpbParserTest {
             ##Title: No rule
             1 Genesis 1
             B001C001V001 1 1 1 In the beginning.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(listOf("Genesis"), bible.books.map { it.displayName })
@@ -185,7 +185,7 @@ class SpbParserTest {
             -----
             B001C001V001 1 1 1 In the beginning.
             B002C001V001 2 1 1 These are the names.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(2, bible.books.size)
@@ -202,7 +202,7 @@ class SpbParserTest {
             1 Genesis 1
             -----
             B001C001V001 1 1 1 In the beginning.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("Meta", bible.title)
@@ -229,7 +229,7 @@ class SpbParserTest {
             1 Genesis 1
             -----
             B001C001V001 1 1 1    And God said,  Let there be light.
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals("And God said,  Let there be light.", bible.chapter(1, 1).first().displayText)

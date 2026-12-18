@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.calendar.sync
 
-import kotlinx.io.IOException
 import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.CalendarDocument
@@ -17,10 +16,11 @@ import io.ktor.client.request.HttpRequestData
 import io.ktor.client.request.HttpResponseData
 import io.ktor.content.TextContent
 import io.ktor.http.Headers
-import io.ktor.http.headersOf
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.io.IOException
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -38,7 +38,10 @@ class CalendarSyncEngineTest {
         deviceToken = "devicetokendevicetoken",
         instanceKey = key,
     )
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
 
     /** The relay, as far as one phone can tell: records by id, a revision counter, the keys it expects. */
     private inner class Relay {
@@ -153,7 +156,13 @@ class CalendarSyncEngineTest {
         PlannedService(id, "2026-09-27", name, "10:00", rows = listOf(PlanRow.Section("r1", "Worship")), rev = rev)
 
     private fun deletion(id: String, version: Long) = PlannedService(
-        id, "2026-09-20", "", "", version = version, editedAt = "2026-09-20T09:00:00Z", deleted = true,
+        id,
+        "2026-09-20",
+        "",
+        "",
+        version = version,
+        editedAt = "2026-09-20T09:00:00Z",
+        deleted = true,
     )
 
     @Test
@@ -202,7 +211,10 @@ class CalendarSyncEngineTest {
         val websiteHttp = HttpClient(MockEngine { respond("{}", HttpStatusCode.OK) })
         val relayHttp = HttpClient(MockEngine { request -> relay.handle(this, request) })
         val book = CatalogRecord("Hymnal", songs = listOf(CatalogSong("42", "Here I Am to Worship", 270)))
-        val json = Json { encodeDefaults = true; explicitNulls = false }
+        val json = Json {
+            encodeDefaults = true
+            explicitNulls = false
+        }
         val box = sealing().sealText(json.encodeToString(CatalogRecord.serializer(), book), "catalog:Hymnal-cf49adf4")
         relay.rev += 1
         val hymnalId = "catalog:Hymnal-cf49adf4"

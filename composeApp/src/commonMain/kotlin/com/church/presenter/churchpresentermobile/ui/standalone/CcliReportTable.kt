@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,6 +18,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.model.SongSummary
+import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_col_author
 import com.church.presenter.churchpresentermobile.strings.report_col_bible
@@ -30,8 +32,6 @@ import com.church.presenter.churchpresentermobile.strings.report_col_songbook
 import com.church.presenter.churchpresentermobile.strings.report_col_title
 import com.church.presenter.churchpresentermobile.strings.report_col_used
 import com.church.presenter.churchpresentermobile.strings.report_col_verse
-import com.church.presenter.churchpresentermobile.model.SongSummary
-import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
@@ -66,9 +66,14 @@ internal fun SongTable(songs: List<SongSummary>) {
         cells = { index ->
             val song = songs[index]
             listOf(
-                (index + 1).toString(), song.credit.title, song.credit.author, song.credit.songbook,
-                song.credit.ccliNumber.ifBlank { "—" }, song.count.toString(),
-                reportDate(song.firstUsed), reportDate(song.lastUsed),
+                (index + 1).toString(),
+                song.credit.title,
+                song.credit.author,
+                song.credit.songbook,
+                song.credit.ccliNumber.ifBlank { "—" },
+                song.count.toString(),
+                reportDate(song.firstUsed),
+                reportDate(song.lastUsed),
             )
         },
         emphasis = { column -> if (column == USED_COLUMN_SONGS) accent else null },
@@ -94,8 +99,12 @@ internal fun VerseTable(verses: List<VerseSummary>) {
         cells = { index ->
             val verse = verses[index]
             listOf(
-                (index + 1).toString(), verse.credit.reference, verse.credit.bibleName, verse.count.toString(),
-                reportDate(verse.firstUsed), reportDate(verse.lastUsed),
+                (index + 1).toString(),
+                verse.credit.reference,
+                verse.credit.bibleName,
+                verse.count.toString(),
+                reportDate(verse.firstUsed),
+                reportDate(verse.lastUsed),
             )
         },
         emphasis = { column -> if (column == USED_COLUMN_VERSES) tint else null },
@@ -123,10 +132,12 @@ private fun ReportTable(
     val colors = LocalAppColors.current
     val sideways = rememberScrollState()
     Column(modifier = Modifier.fillMaxSize().horizontalScroll(sideways)) {
-        Row(modifier = Modifier.background(colors.surface).padding(
-            horizontal = AppTheme.spacing.spacing16,
-            vertical = AppTheme.spacing.spacing10,
-        )) {
+        Row(
+            modifier = Modifier.background(colors.surface).padding(
+                horizontal = AppTheme.spacing.spacing16,
+                vertical = AppTheme.spacing.spacing10,
+            ),
+        ) {
             columns.forEach { column ->
                 Text(
                     text = column.title.uppercase(),
@@ -139,10 +150,12 @@ private fun ReportTable(
         HorizontalDivider()
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             itemsIndexed(List(rowCount) { it }) { index, _ ->
-                Row(modifier = Modifier.testTag(tagFor(index + 1)).padding(
-                    horizontal = AppTheme.spacing.spacing16,
-                    vertical = AppTheme.spacing.spacing10,
-                )) {
+                Row(
+                    modifier = Modifier.testTag(tagFor(index + 1)).padding(
+                        horizontal = AppTheme.spacing.spacing16,
+                        vertical = AppTheme.spacing.spacing10,
+                    ),
+                ) {
                     cells(index).forEachIndexed { columnIndex, cell ->
                         val column = columns[columnIndex]
                         val tint = emphasis(columnIndex)

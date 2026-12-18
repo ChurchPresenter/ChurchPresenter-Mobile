@@ -87,7 +87,7 @@ data class SongItemPayload(
     val songNumber: Int,
     val title: String,
     val songbook: String? = null,
-    val displayText: String
+    val displayText: String,
 )
 
 /** Wrapper request body for both project and schedule-add endpoints. */
@@ -113,14 +113,14 @@ data class SelectSongPayload(
 data class SongBook(
     @SerialName("book-name") val bookName: String,
     @SerialName("song-total") val songTotal: Int,
-    val songs: List<Song>
+    val songs: List<Song>,
 )
 
 @Serializable
 data class SongsResponse(
     @SerialName("song-book") val songBook: List<SongBook>,
     val songBooks: Int? = null,
-    val total: Int? = null
+    val total: Int? = null,
 )
 
 /**
@@ -177,7 +177,7 @@ data class SongVerse(
             val linesList = lines ?: verseLinesKebab ?: verseLinesCamel
             if (!linesList.isNullOrEmpty()) return linesList.joinToString("\n")
             return listOfNotNull(
-                text, content, lyrics, words, body, verseTextKebab, verseTextCamel, slideText, lyricText
+                text, content, lyrics, words, body, verseTextKebab, verseTextCamel, slideText, lyricText,
             ).firstOrNull { it.isNotBlank() } ?: ""
         }
 }
@@ -230,7 +230,7 @@ data class SongDetail(
 
     val allVerses: List<SongVerse>
         get() = listOfNotNull(
-            verses, sections, lyrics, slides, stanzas, songVersesKebab, songVersesCamel, verseListKebab
+            verses, sections, lyrics, slides, stanzas, songVersesKebab, songVersesCamel, verseListKebab,
         ).firstOrNull { it.isNotEmpty() } ?: emptyList()
 
     /**

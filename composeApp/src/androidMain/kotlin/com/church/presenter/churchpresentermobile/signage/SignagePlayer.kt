@@ -221,7 +221,7 @@ internal class SignagePlayer(
         is ServerMessage.Unsupported -> SessionNext.WAIT_LONG
         is ServerMessage.Paired -> {
             store.saveIdentity(
-                store.identity().copy(token = message.token, ownerId = message.ownerId, ownerName = message.ownerName)
+                store.identity().copy(token = message.token, ownerId = message.ownerId, ownerName = message.ownerName),
             )
             SessionNext.RECONNECT
         }

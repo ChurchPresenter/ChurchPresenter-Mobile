@@ -316,10 +316,14 @@ class BibleDownloadsScreenshotTest {
     @Composable
     private fun convert(phase: ConvertPhase, replaces: Boolean = false) = ConvertForm(
         ConvertUi(
-            file = if (phase == ConvertPhase.Empty) null else PickedBible(
-                "SF_2009-01-20_UKR_UKROGIENKO.xml",
-                5_400_000,
-            ),
+            file = if (phase == ConvertPhase.Empty) {
+                null
+            } else {
+                PickedBible(
+                    "SF_2009-01-20_UKR_UKROGIENKO.xml",
+                    5_400_000,
+                )
+            },
             phase = phase,
             title = "Біблія (Огієнко)",
             abbreviation = "UKR_OGI",

@@ -1,20 +1,34 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
-import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallFailure
+import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_check
 import com.church.presenter.churchpresentermobile.icons.ic_error_outline_outlined
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.bibles_done
 import com.church.presenter.churchpresentermobile.strings.bibles_failed_title
 import com.church.presenter.churchpresentermobile.strings.bibles_failure_checksum
@@ -34,24 +48,10 @@ import com.church.presenter.churchpresentermobile.strings.bibles_license_not_sta
 import com.church.presenter.churchpresentermobile.strings.bibles_open_in_bible
 import com.church.presenter.churchpresentermobile.strings.bibles_ready_body
 import com.church.presenter.churchpresentermobile.strings.bibles_ready_title
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallFailure
-import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun FailureNote(state: InstallState.Failed) {

@@ -57,7 +57,9 @@ fun AlertDialog(
         dismiss = dismiss,
         icon = null,
         body = text?.let {
-            { Text(it, Modifier.verticalScroll(rememberScrollState()), style = AppTheme.typography.bodyMedium) }
+            {
+                Text(it, Modifier.verticalScroll(rememberScrollState()), style = AppTheme.typography.bodyMedium)
+            }
         },
     )
 }

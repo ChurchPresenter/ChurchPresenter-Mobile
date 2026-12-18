@@ -126,8 +126,11 @@ object LibraryValidation {
         }
         if (missing > 0) {
             warnings[LibraryField.ENTRIES] =
-                if (missing == 1) "1 item is no longer in your library"
-                else "$missing items are no longer in your library"
+                if (missing == 1) {
+                    "1 item is no longer in your library"
+                } else {
+                    "$missing items are no longer in your library"
+                }
         }
 
         return ValidationResult(errors, warnings)

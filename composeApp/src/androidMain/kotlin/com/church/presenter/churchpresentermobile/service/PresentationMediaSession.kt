@@ -35,7 +35,7 @@ internal class PresentationMediaSession(context: Context, onClose: () -> Unit) {
                     context.getString(StringsR.string.presentation_close_app),
                     android.R.drawable.ic_menu_close_clear_cancel,
                 )
-                .build()
+                .build(),
         )
         isActive = true
     }
@@ -48,7 +48,7 @@ internal class PresentationMediaSession(context: Context, onClose: () -> Unit) {
             MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
                 .putBitmap(MediaMetadata.METADATA_KEY_ART, art)
-                .build()
+                .build(),
         )
     }
 

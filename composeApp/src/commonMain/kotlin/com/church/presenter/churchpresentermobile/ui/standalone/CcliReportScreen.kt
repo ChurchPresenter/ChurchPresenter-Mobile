@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -26,12 +24,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_empty_body
 import com.church.presenter.churchpresentermobile.strings.report_empty_range
 import com.church.presenter.churchpresentermobile.strings.report_empty_title
 import com.church.presenter.churchpresentermobile.strings.report_export_failed
-import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.ui.BinaryDocumentExporter
 import com.church.presenter.churchpresentermobile.ui.EmptyState
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -116,7 +116,10 @@ fun CcliReportScreen(
 
     if (confirmingClear) {
         ClearStatisticsDialog(
-            onConfirm = { vm.clearStatistics(); confirmingClear = false },
+            onConfirm = {
+                vm.clearStatistics()
+                confirmingClear = false
+            },
             onDismiss = { confirmingClear = false },
         )
     }
@@ -136,7 +139,9 @@ private fun ReportStacked(report: ReportData) {
             }
             ReportTab.BIBLE -> {
                 ReportTiles(report)
-                if (report.verses.isEmpty()) EmptyRange() else {
+                if (report.verses.isEmpty()) {
+                    EmptyRange()
+                } else {
                     BookBars(report.books)
                     VerseRows(report.verses)
                 }

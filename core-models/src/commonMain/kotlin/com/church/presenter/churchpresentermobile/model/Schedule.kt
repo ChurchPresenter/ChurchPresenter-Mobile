@@ -105,10 +105,10 @@ data class ScheduleItem(
                 val fn = folderName?.takeIf { it.isNotBlank() }
                 return when {
                     dt != null && fn != null -> "$fn / $dt"
-                    dt != null               -> dt
-                    fn != null               -> fn
+                    dt != null -> dt
+                    fn != null -> fn
                     title != null && title.isNotBlank() -> title
-                    else                     -> id ?: "Untitled"
+                    else -> id ?: "Untitled"
                 }
             }
             // Prefer explicit displayText for other types
@@ -119,7 +119,7 @@ data class ScheduleItem(
             if (bookName != null && chapter != null && verseNumber != null) {
                 val ref = when {
                     !verseRange.isNullOrBlank() -> "$bookName $chapter:$verseRange"
-                    else                        -> "$bookName $chapter:$verseNumber"
+                    else -> "$bookName $chapter:$verseNumber"
                 }
                 return ref
             }
@@ -134,13 +134,13 @@ data class ScheduleItem(
     /** Icon emoji that represents the item type. */
     val typeIcon: String
         get() = when (type?.lowercase()) {
-            "song"         -> "🎵"
-            "bible"        -> "📖"
+            "song" -> "🎵"
+            "bible" -> "📖"
             "presentation" -> "📽"
             "image", "picture" -> "🖼"
-            "video"        -> "🎬"
+            "video" -> "🎬"
             "announcement" -> "📢"
-            else           -> "📄"
+            else -> "📄"
         }
 }
 

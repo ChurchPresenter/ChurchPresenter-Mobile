@@ -36,7 +36,7 @@ actual fun PhotoPickerLauncher(
 
     content {
         val config = PHPickerConfiguration()
-        config.selectionLimit = 0L          // 0 = unlimited multi-select
+        config.selectionLimit = 0L // 0 = unlimited multi-select
         config.filter = PHPickerFilter.imagesFilter
         val picker = PHPickerViewController(configuration = config)
         picker.delegate = delegate

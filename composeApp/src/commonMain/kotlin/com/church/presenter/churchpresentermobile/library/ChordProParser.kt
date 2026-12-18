@@ -47,10 +47,14 @@ object ChordProParser {
     )
 
     private val sectionEnds = setOf(
-        "end_of_chorus", "eoc",
-        "end_of_bridge", "eob",
-        "end_of_verse", "eov",
-        "end_of_tab", "eot",
+        "end_of_chorus",
+        "eoc",
+        "end_of_bridge",
+        "eob",
+        "end_of_verse",
+        "eov",
+        "end_of_tab",
+        "eot",
     )
 
     /**

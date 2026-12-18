@@ -65,7 +65,8 @@ object SpbParser {
         fun flushPending() {
             val code = pendingCode ?: return
             add(
-                chapters, chaptersSeen,
+                chapters,
+                chaptersSeen,
                 book = code.groupValues[1].toInt(),
                 chapter = code.groupValues[2].toInt(),
                 number = code.groupValues[3].toInt(),
@@ -99,7 +100,10 @@ object SpbParser {
                 }
                 // The rule is consumed here; a line starting with B ends the header but is still
                 // a verse and must fall through to be read as one.
-                if (line.startsWith(SEPARATOR)) { headerDone = true; continue }
+                if (line.startsWith(SEPARATOR)) {
+                    headerDone = true
+                    continue
+                }
                 if (line.startsWith("B")) headerDone = true
             }
             if (line.startsWith(SEPARATOR)) continue
@@ -111,7 +115,8 @@ object SpbParser {
                 // follow are what the reader is shown. File by the latter, or a Russian module
                 // lands its verses in the wrong chapter.
                 add(
-                    chapters, chaptersSeen,
+                    chapters,
+                    chaptersSeen,
                     book = verse.groupValues[2].toInt(),
                     chapter = verse.groupValues[3].toInt(),
                     number = verse.groupValues[4].toInt(),

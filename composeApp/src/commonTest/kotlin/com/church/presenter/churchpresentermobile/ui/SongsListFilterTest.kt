@@ -86,7 +86,10 @@ class SongsListFilterTest {
     fun pickingABookReportsIt() = runComposeUiTest {
         var picked: String? = null
         var reported = false
-        showSongs(onBookSelected = { picked = it; reported = true })
+        showSongs(onBookSelected = {
+            picked = it
+            reported = true
+        })
 
         click(UiTags.SONGS_BOOK_FILTER)
         click(UiTags.bookOption("Chorus Book"))
@@ -101,7 +104,10 @@ class SongsListFilterTest {
         // string would be looked up as a songbook of that name.
         var picked: String? = "Hymns"
         var reported = false
-        showSongs(selectedBook = "Hymns", onBookSelected = { picked = it; reported = true })
+        showSongs(selectedBook = "Hymns", onBookSelected = {
+            picked = it
+            reported = true
+        })
 
         click(UiTags.SONGS_BOOK_FILTER)
         click(UiTags.bookOption(null))

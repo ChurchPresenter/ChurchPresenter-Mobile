@@ -1,35 +1,20 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
-import com.church.presenter.churchpresentermobile.strings.canvas_color_mixed
-import com.church.presenter.churchpresentermobile.model.CanvasInk
-import com.church.presenter.churchpresentermobile.model.inkPalette
-import com.church.presenter.churchpresentermobile.model.PaletteSlot
-import com.church.presenter.churchpresentermobile.model.paletteSlots
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.canvas_color_custom
-import com.church.presenter.churchpresentermobile.strings.canvas_custom_color_title
-import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER
-import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
-import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
-import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -48,6 +33,21 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
+import com.church.presenter.churchpresentermobile.model.CanvasInk
+import com.church.presenter.churchpresentermobile.model.PaletteSlot
+import com.church.presenter.churchpresentermobile.model.inkPalette
+import com.church.presenter.churchpresentermobile.model.paletteSlots
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.canvas_color_custom
+import com.church.presenter.churchpresentermobile.strings.canvas_color_mixed
+import com.church.presenter.churchpresentermobile.strings.canvas_custom_color_title
+import com.church.presenter.churchpresentermobile.ui.standalone.COLOR_PICKER
+import com.church.presenter.churchpresentermobile.ui.standalone.colorPickerLabels
+import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
+import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The selected ring the design puts round a chosen swatch: a gap the color of

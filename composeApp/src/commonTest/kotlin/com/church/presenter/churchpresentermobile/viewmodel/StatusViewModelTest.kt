@@ -5,13 +5,13 @@ import com.church.presenter.churchpresentermobile.network.StatusService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
+import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.flow.first
-import com.church.presenter.churchpresentermobile.testutil.tearDown
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -46,8 +46,11 @@ class StatusViewModelTest {
     @Test
     fun reachableNoStatusEndpointIsConnectedSuccess() = runVmTestUnconfined {
         val vm = vm { path ->
-            if (isStatus(path)) respond("nope", HttpStatusCode.NotFound)
-            else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("nope", HttpStatusCode.NotFound)
+            } else {
+                respond("""{"song-book":[]}""", HttpStatusCode.OK)
+            }
         }
         val s = assertIs<StatusUiState.Success>(vm.settled())
         assertTrue(s.warnings.isEmpty())
@@ -63,8 +66,11 @@ class StatusViewModelTest {
     @Test
     fun NOT_CHURCH_PRESENTERMapsToNotChurchPresenter() = runVmTestUnconfined {
         val vm = vm { path ->
-            if (isStatus(path)) respond("nope", HttpStatusCode.NotFound)
-            else respond("<html>router</html>", HttpStatusCode.OK)
+            if (isStatus(path)) {
+                respond("nope", HttpStatusCode.NotFound)
+            } else {
+                respond("<html>router</html>", HttpStatusCode.OK)
+            }
         }
         assertIs<StatusUiState.NotChurchPresenter>(vm.settled())
     }
@@ -80,13 +86,18 @@ class StatusViewModelTest {
         var mode = "ok"
         val settings = AppSettings(InMemorySettingsStorage())
         val vm = StatusViewModel(settings) {
-            StatusService("http://t/api", "", "d", mockClient {
-                if (mode == "ok") {
-                    respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["H"]}""", HttpStatusCode.OK)
-                } else {
-                    respond("""{"appVersion":"2.0"}""", HttpStatusCode.OK) // verified but content-limited
-                }
-            })
+            StatusService(
+                "http://t/api",
+                "",
+                "d",
+                mockClient {
+                    if (mode == "ok") {
+                        respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["H"]}""", HttpStatusCode.OK)
+                    } else {
+                        respond("""{"appVersion":"2.0"}""", HttpStatusCode.OK) // verified but content-limited
+                    }
+                },
+            )
         }
         assertTrue(assertIs<StatusUiState.Success>(vm.settled()).warnings.isEmpty())
 
@@ -105,7 +116,15 @@ class StatusViewModelTest {
         val asked = MutableStateFlow(0)
         val vm = StatusViewModel(settings) {
             built++
-            StatusService("http://t/api", "", "d", mockClient { asked.value += 1; respond("{}") })
+            StatusService(
+                "http://t/api",
+                "",
+                "d",
+                mockClient {
+                    asked.value += 1
+                    respond("{}")
+                },
+            )
         }
         try {
             asked.first { it > 0 }
@@ -136,10 +155,15 @@ class StatusViewModelTest {
         val settings = AppSettings(InMemorySettingsStorage())
         var probes = 0
         return StatusViewModel(settings) {
-            StatusService("http://t/api", "", "d", mockClient { path ->
-                if (path.endsWith("/status")) probes += 1
-                if (probes <= 1) first(path) else second(path)
-            })
+            StatusService(
+                "http://t/api",
+                "",
+                "d",
+                mockClient { path ->
+                    if (path.endsWith("/status")) probes += 1
+                    if (probes <= 1) first(path) else second(path)
+                },
+            )
         }
     }
 
@@ -166,8 +190,11 @@ class StatusViewModelTest {
         val vm = refreshingVm(
             first = { respond("""{"appVersion":"1.0"}""", HttpStatusCode.OK) },
             second = { path ->
-                if (path.endsWith("/status")) respond("nope", HttpStatusCode.NotFound)
-                else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                if (path.endsWith("/status")) {
+                    respond("nope", HttpStatusCode.NotFound)
+                } else {
+                    respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                }
             },
         )
         try {
@@ -208,8 +235,11 @@ class StatusViewModelTest {
         val vm = refreshingVm(
             first = { respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["Hymns"]}""", HttpStatusCode.OK) },
             second = { path ->
-                if (path.endsWith("/status")) respond("nope", HttpStatusCode.NotFound)
-                else respond("<html>router</html>", HttpStatusCode.OK)
+                if (path.endsWith("/status")) {
+                    respond("nope", HttpStatusCode.NotFound)
+                } else {
+                    respond("<html>router</html>", HttpStatusCode.OK)
+                }
             },
         )
         try {
@@ -228,14 +258,19 @@ class StatusViewModelTest {
         val settings = AppSettings(InMemorySettingsStorage())
         var probes = 0
         val vm = StatusViewModel(settings) {
-            StatusService("http://t/api", "", "d", mockClient {
-                probes += 1
-                if (probes <= 1) {
-                    respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["Hymns"]}""", HttpStatusCode.OK)
-                } else {
-                    error("Connect timeout has expired")
-                }
-            })
+            StatusService(
+                "http://t/api",
+                "",
+                "d",
+                mockClient {
+                    probes += 1
+                    if (probes <= 1) {
+                        respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["Hymns"]}""", HttpStatusCode.OK)
+                    } else {
+                        error("Connect timeout has expired")
+                    }
+                },
+            )
         }
         try {
             val before = assertIs<StatusUiState.Success>(vm.settled())
@@ -270,7 +305,10 @@ class StatusViewModelTest {
 
     @Test
     fun recheckingATypedAddressProbesThatAddressNotTheSavedOne() = runVmTestUnconfined {
-        val settings = AppSettings(InMemorySettingsStorage()).apply { host = "192.168.1.10"; port = 8765 }
+        val settings = AppSettings(InMemorySettingsStorage()).apply {
+            host = "192.168.1.10"
+            port = 8765
+        }
         val probes = Probes()
         val vm = twoAddressVm(settings, probes)
         try {
@@ -287,7 +325,10 @@ class StatusViewModelTest {
 
     @Test
     fun recheckingTheSavedAddressUsesTheSavedConnection() = runVmTestUnconfined {
-        val settings = AppSettings(InMemorySettingsStorage()).apply { host = "192.168.1.10"; port = 8765 }
+        val settings = AppSettings(InMemorySettingsStorage()).apply {
+            host = "192.168.1.10"
+            port = 8765
+        }
         val probes = Probes()
         val vm = twoAddressVm(settings, probes)
         try {
@@ -306,7 +347,11 @@ class StatusViewModelTest {
     @Test
     fun aChangedKeyAtTheSavedAddressIsProbedWithThatKey() = runVmTestUnconfined {
         val settings = AppSettings(InMemorySettingsStorage())
-            .apply { host = "192.168.1.10"; port = 8765; apiKey = "old" }
+            .apply {
+                host = "192.168.1.10"
+                port = 8765
+                apiKey = "old"
+            }
         val probes = Probes()
         val vm = twoAddressVm(settings, probes)
         try {

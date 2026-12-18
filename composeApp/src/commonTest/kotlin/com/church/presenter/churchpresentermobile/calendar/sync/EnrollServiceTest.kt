@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.calendar.sync
 
-import kotlin.test.assertNull
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -14,6 +13,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class EnrollServiceTest {

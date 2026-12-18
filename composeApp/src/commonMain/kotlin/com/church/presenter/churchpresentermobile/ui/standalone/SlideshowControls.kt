@@ -1,23 +1,24 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
-import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_pause_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_stop_outlined
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.present.SLIDESHOW_SECONDS
+import com.church.presenter.churchpresentermobile.present.SlideshowState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.slideshow_pause
 import com.church.presenter.churchpresentermobile.strings.slideshow_resume
@@ -25,10 +26,9 @@ import com.church.presenter.churchpresentermobile.strings.slideshow_seconds
 import com.church.presenter.churchpresentermobile.strings.slideshow_shuffle
 import com.church.presenter.churchpresentermobile.strings.slideshow_start
 import com.church.presenter.churchpresentermobile.strings.slideshow_stop
-import com.church.presenter.churchpresentermobile.present.SLIDESHOW_SECONDS
-import com.church.presenter.churchpresentermobile.present.SlideshowState
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** Starts and runs the photo loop: time per picture, order, and play, pause and stop. */
 @Composable
@@ -67,15 +67,17 @@ internal fun SlideshowControls(
         ) {
             val main = Modifier.weight(1f).testTag(StandaloneTags.SLIDESHOW_PLAY)
             when (state) {
-                SlideshowState.STOPPED -> if (canStart) StandardButton(
-                    text = stringResource(Res.string.slideshow_start),
-                    onClick = onStart,
-                    modifier = main,
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
-                    icon = vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
-                    fullWidth = true,
-                )
+                SlideshowState.STOPPED -> if (canStart) {
+                    StandardButton(
+                        text = stringResource(Res.string.slideshow_start),
+                        onClick = onStart,
+                        modifier = main,
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
+                        icon = vectorResource(IconsRes.drawable.ic_play_arrow_outlined),
+                        fullWidth = true,
+                    )
+                }
                 SlideshowState.PLAYING ->
                     StandardButton(
                         text = stringResource(Res.string.slideshow_pause),

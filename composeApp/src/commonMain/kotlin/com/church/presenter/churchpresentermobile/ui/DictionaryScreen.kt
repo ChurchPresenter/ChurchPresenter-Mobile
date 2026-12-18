@@ -1,9 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
-import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -44,6 +40,8 @@ import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import com.church.presenter.churchpresentermobile.composables.menu.Menu
 import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
 import com.church.presenter.churchpresentermobile.composables.model.ChipColor
@@ -52,6 +50,7 @@ import com.church.presenter.churchpresentermobile.composables.model.IconButtonSt
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
@@ -61,6 +60,7 @@ import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
 import com.church.presenter.churchpresentermobile.model.StrongsEntry
 import com.church.presenter.churchpresentermobile.network.DictionaryFilter
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.action_go_live
 import com.church.presenter.churchpresentermobile.strings.dictionary_appears_in
 import com.church.presenter.churchpresentermobile.strings.dictionary_appears_in_count
@@ -230,7 +230,7 @@ private fun DictionaryFilterTabs(
                     1 -> DictionaryFilter.HEBREW
                     2 -> DictionaryFilter.GREEK
                     else -> DictionaryFilter.ALL
-                }
+                },
             )
         },
         modifier = modifier,
@@ -389,7 +389,10 @@ private fun RefDropdown(
             options.forEachIndexed { idx, opt ->
                 MenuItem(
                     text = opt,
-                    onClick = { onSelect(idx); expanded = false },
+                    onClick = {
+                        onSelect(idx)
+                        expanded = false
+                    },
                     modifier = Modifier.testTag(UiTags.refOption(tag, idx)),
                     selected = opt == selectedLabel,
                 )
@@ -651,7 +654,8 @@ internal fun EntryDetail(
                     Text(
                         stringResource(
                             Res.string.dictionary_appears_in_count,
-                            shown.grouped(), total.grouped()
+                            shown.grouped(),
+                            total.grouped(),
                         ),
                         color = colors.muted,
                         style = AppTheme.typography.labelSmall,
@@ -664,7 +668,7 @@ internal fun EntryDetail(
                 Column(
                     Modifier.fillMaxWidth()
                         .testTag(UiTags.dictAppearsVerse(v.reference))
-                        .padding(vertical = AppTheme.spacing.spacing06)
+                        .padding(vertical = AppTheme.spacing.spacing06),
                 ) {
                     Text(
                         v.reference,

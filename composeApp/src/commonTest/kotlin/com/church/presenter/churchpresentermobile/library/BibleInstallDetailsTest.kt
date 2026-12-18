@@ -55,7 +55,11 @@ class BibleInstallDetailsTest {
     }
 
     private fun withBooks(vararg ids: Int) = InstalledBible(
-        id = "x", fileName = "x.spb", title = "x", verseCount = 1, sizeBytes = 1,
+        id = "x",
+        fileName = "x.spb",
+        title = "x",
+        verseCount = 1,
+        sizeBytes = 1,
         books = ids.map { InstalledBibleBook(bookId = it, name = "Book $it", chapterCount = 1) },
     )
 

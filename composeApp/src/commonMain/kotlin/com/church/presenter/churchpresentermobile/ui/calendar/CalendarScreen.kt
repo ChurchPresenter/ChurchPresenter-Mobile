@@ -8,6 +8,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
+import com.church.presenter.churchpresentermobile.calendar.longDate
+import com.church.presenter.churchpresentermobile.calendar.parseStoredDate
+import com.church.presenter.churchpresentermobile.calendar.storedDate
+import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncEngine
+import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncState
+import com.church.presenter.churchpresentermobile.calendar.sync.ClientKeySource
+import com.church.presenter.churchpresentermobile.calendar.sync.EnrollService
+import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
+import com.church.presenter.churchpresentermobile.calendar.sync.SyncStatus
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -19,20 +42,10 @@ import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
 import com.church.presenter.churchpresentermobile.icons.ic_cloud_done_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_cloud_off_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.collectAsState
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.network.BibleCatalog
+import com.church.presenter.churchpresentermobile.network.SongCatalog
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_service
 import com.church.presenter.churchpresentermobile.strings.calendar_default_service_name
@@ -42,31 +55,18 @@ import com.church.presenter.churchpresentermobile.strings.calendar_title
 import com.church.presenter.churchpresentermobile.strings.calendar_today
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.cd_settings
+import com.church.presenter.churchpresentermobile.ui.AppBackHandler
 import com.church.presenter.churchpresentermobile.ui.GearButton
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.util.Analytics
-import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
 import com.church.presenter.churchpresentermobile.ui.UiTags
-import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
-import com.church.presenter.churchpresentermobile.calendar.longDate
-import com.church.presenter.churchpresentermobile.calendar.parseStoredDate
-import com.church.presenter.churchpresentermobile.calendar.storedDate
-import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncEngine
-import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
-import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncState
-import com.church.presenter.churchpresentermobile.calendar.sync.ClientKeySource
-import com.church.presenter.churchpresentermobile.calendar.sync.EnrollService
-import com.church.presenter.churchpresentermobile.calendar.sync.SyncStatus
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.PlannedService
-import com.church.presenter.churchpresentermobile.network.BibleCatalog
-import com.church.presenter.churchpresentermobile.network.SongCatalog
-import com.church.presenter.churchpresentermobile.ui.AppBackHandler
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.util.Analytics
+import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import com.church.presenter.churchpresentermobile.viewmodel.CalendarViewModel
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 internal val MonthPaneWidth = 320.dp
 
@@ -114,9 +114,7 @@ fun CalendarScreen(
     var newServiceSheet by remember { mutableStateOf(false) }
     ReportRunOfShow(showing = openService != null && !twoPane)
 
-    val runActions: (PlannedService) -> RunOfShowActions = { service ->
-        runOfShowActions(viewModel, service)
-    }
+    val runActions = { service: PlannedService -> runOfShowActions(viewModel, service) }
 
     val monthServices = document.services.filter { parseStoredDate(it.date)?.let(month::contains) == true }
     val dayServices = document.servicesOn(storedDate(selectedDate))
@@ -171,14 +169,11 @@ fun CalendarScreen(
             status = syncStatus,
             flow = enrollFlow,
             canReachDesktop = settings.host.isNotBlank(),
-            actions = SyncActions(
-                onEnroll = viewModel.pairing::start,
-                onScanned = viewModel.pairing::complete,
-                onReset = viewModel.pairing::reset,
-                onSyncNow = viewModel.pairing::syncNow,
-                onLeave = { viewModel.pairing.leave(); syncSheet = false },
-            ),
-            onDismiss = { syncSheet = false; viewModel.pairing.reset() },
+            actions = syncActions(viewModel.pairing, onLeft = { syncSheet = false }),
+            onDismiss = {
+                syncSheet = false
+                viewModel.pairing.reset()
+            },
         )
     }
 
@@ -253,8 +248,11 @@ private fun MonthHeaderButtons(onToday: () -> Unit, onSync: () -> Unit, status: 
         Spacer(Modifier.width(AppTheme.spacing.spacing08))
         IconButton(
             icon = vectorResource(
-                if (synced) IconsRes.drawable.ic_cloud_done_outlined
-                else IconsRes.drawable.ic_cloud_off_outlined,
+                if (synced) {
+                    IconsRes.drawable.ic_cloud_done_outlined
+                } else {
+                    IconsRes.drawable.ic_cloud_off_outlined
+                },
             ),
             contentDescription = stringResource(Res.string.calendar_sync_cd),
             onClick = onSync,
@@ -345,6 +343,18 @@ private fun calendarViewModel(
         saveEnrollment = saveSync,
     )
 }
+
+/** What the sync sheet's buttons do; [onLeft] closes the sheet once this phone has left. */
+private fun syncActions(pairing: CalendarViewModel.Pairing, onLeft: () -> Unit): SyncActions = SyncActions(
+    onEnroll = pairing::start,
+    onScanned = pairing::complete,
+    onReset = pairing::reset,
+    onSyncNow = pairing::syncNow,
+    onLeave = {
+        pairing.leave()
+        onLeft()
+    },
+)
 
 /** Everything one service's run of show can ask for, pointed at that service. */
 private fun runOfShowActions(

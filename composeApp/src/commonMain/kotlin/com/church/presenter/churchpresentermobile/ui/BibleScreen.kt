@@ -1,14 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.composables.field.SearchField
-import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,11 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,18 +23,29 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
-import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.BibleBook
+import com.church.presenter.churchpresentermobile.model.ToastEvent
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.bible_chapters_count
 import com.church.presenter.churchpresentermobile.strings.bible_no_books
 import com.church.presenter.churchpresentermobile.strings.bible_no_match
@@ -62,12 +60,14 @@ import com.church.presenter.churchpresentermobile.strings.toast_request_rejected
 import com.church.presenter.churchpresentermobile.strings.toast_request_rejected_reason
 import com.church.presenter.churchpresentermobile.strings.toast_session_blocked
 import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.model.ToastEvent
-import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
+import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
+import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Coordinator for the Bible tab.
@@ -106,7 +106,7 @@ fun BibleScreen(
     bibles: LocalBibleRepository? = null,
     /** Opens the Bibles screen on a page. Null where Bibles cannot be downloaded (the web). */
     onOpenBibles: ((BiblesPage) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Use the session-scoped ViewModel passed from App.kt when available.
     // The internal fallback is only here so the composable still works in
@@ -117,32 +117,36 @@ fun BibleScreen(
         }
 
     LaunchedEffect(settingsSaveToken) { if (settingsSaveToken > 0) vm.onSettingsSaved(settingsSaveToken) }
-    val books               by vm.books.collectAsState()
-    val bookSearchQuery     by vm.bookSearchQuery.collectAsState()
-    val selectedBook        by vm.selectedBook.collectAsState()
-    val selectedChapter     by vm.selectedChapter.collectAsState()
-    val verses              by vm.verses.collectAsState()
-    val isLoading           by vm.isLoading.collectAsState()
-    val error               by vm.error.collectAsState()
-    val isProjecting        by vm.isProjecting.collectAsState()
-    val pendingRequests     by vm.pendingRequests.collectAsState()
-    val isHolding           by vm.isHolding.collectAsState()
+    val books by vm.books.collectAsState()
+    val bookSearchQuery by vm.bookSearchQuery.collectAsState()
+    val selectedBook by vm.selectedBook.collectAsState()
+    val selectedChapter by vm.selectedChapter.collectAsState()
+    val verses by vm.verses.collectAsState()
+    val isLoading by vm.isLoading.collectAsState()
+    val error by vm.error.collectAsState()
+    val isProjecting by vm.isProjecting.collectAsState()
+    val pendingRequests by vm.pendingRequests.collectAsState()
+    val isHolding by vm.isHolding.collectAsState()
     val selectedVerseIndices by vm.selectedVerseIndices.collectAsState()
-    val projectedVerseIndex  by vm.projectedVerseIndex.collectAsState()
-    val splitsLongVerses    by vm.splitsLongVerses.collectAsState()
-    val projectedHalf       by vm.projectedHalf.collectAsState()
-    val isMultiSelectMode   by vm.isMultiSelectMode.collectAsState()
-    val hasNoLocalBibles    by vm.hasNoLocalBibles.collectAsState()
-    val scheduleAdded       by vm.scheduleAdded.collectAsState()
+    val projectedVerseIndex by vm.projectedVerseIndex.collectAsState()
+    val splitsLongVerses by vm.splitsLongVerses.collectAsState()
+    val projectedHalf by vm.projectedHalf.collectAsState()
+    val isMultiSelectMode by vm.isMultiSelectMode.collectAsState()
+    val hasNoLocalBibles by vm.hasNoLocalBibles.collectAsState()
+    val scheduleAdded by vm.scheduleAdded.collectAsState()
     val scheduleRefreshTrigger by vm.scheduleRefreshTrigger.collectAsState()
-    val toastEvent          by vm.toastEvent.collectAsState()
+    val toastEvent by vm.toastEvent.collectAsState()
     val toastState = remember { ToastHostState() }
 
     LaunchedEffect(scheduleRefreshTrigger) { if (scheduleRefreshTrigger > 0) onScheduleRefresh() }
     BibleToasts(toastEvent, toastState, vm::toastShown)
 
     ReportBibleNavigation(
-        selectedBook, selectedChapter, onNavigationChanged, onRegisterBackAction, vm::navigateBack,
+        selectedBook,
+        selectedChapter,
+        onNavigationChanged,
+        onRegisterBackAction,
+        vm::navigateBack,
     )
 
     // Intercept the system back button when a book (or chapter) is open. Not in
@@ -151,7 +155,11 @@ fun BibleScreen(
     AppBackHandler(enabled = selectedBook != null && !twoPane, onBack = vm::navigateBack)
 
     FollowScheduleNavigation(
-        pendingNavBookName, pendingNavChapter, pendingNavVerses, vm::navigateToBookAndChapter, onPendingNavHandled,
+        pendingNavBookName,
+        pendingNavChapter,
+        pendingNavVerses,
+        vm::navigateToBookAndChapter,
+        onPendingNavHandled,
     )
 
     val colors = LocalAppColors.current
@@ -165,7 +173,11 @@ fun BibleScreen(
     // the tablet shows all three at once.
     val booksPane: @Composable () -> Unit = {
         BibleBooksScreen(
-            books, bookSearchQuery, vm::setBookSearchQuery, vm::selectBook, isLoading,
+            books,
+            bookSearchQuery,
+            vm::setBookSearchQuery,
+            vm::selectBook,
+            isLoading,
             Modifier.fillMaxSize(),
             header = { bibles?.let { BibleTranslationPicker(it, twoPane, onOpenBibles) } },
         )
@@ -271,13 +283,13 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = error,
             color = colors.danger,
             style = AppTheme.typography.caption,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.bible_retry),
@@ -298,16 +310,16 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
  */
 @Composable
 internal fun ToastEvent.bibleToastMessage(): String = when (this) {
-    is ToastEvent.BibleLive                 -> stringResource(Res.string.toast_bible_live)
-    is ToastEvent.BibleAddedToSchedule      -> stringResource(Res.string.toast_bible_added_to_schedule, reference)
-    is ToastEvent.FailedToProjectBible      -> stringResource(Res.string.toast_failed_to_project_bible, reason)
-    is ToastEvent.FailedToAddBibleSchedule  -> stringResource(Res.string.toast_failed_to_add_bible_schedule, reason)
-    is ToastEvent.RequestDenied             -> stringResource(Res.string.toast_request_denied)
-    is ToastEvent.SessionBlocked            -> stringResource(Res.string.toast_session_blocked)
-    is ToastEvent.WaitingForDesktop         -> stringResource(Res.string.toast_waiting_for_desktop)
-    is ToastEvent.RequestRejected           -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
+    is ToastEvent.BibleLive -> stringResource(Res.string.toast_bible_live)
+    is ToastEvent.BibleAddedToSchedule -> stringResource(Res.string.toast_bible_added_to_schedule, reference)
+    is ToastEvent.FailedToProjectBible -> stringResource(Res.string.toast_failed_to_project_bible, reason)
+    is ToastEvent.FailedToAddBibleSchedule -> stringResource(Res.string.toast_failed_to_add_bible_schedule, reason)
+    is ToastEvent.RequestDenied -> stringResource(Res.string.toast_request_denied)
+    is ToastEvent.SessionBlocked -> stringResource(Res.string.toast_session_blocked)
+    is ToastEvent.WaitingForDesktop -> stringResource(Res.string.toast_waiting_for_desktop)
+    is ToastEvent.RequestRejected -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
     is ToastEvent.RequestRejectedWithReason -> stringResource(Res.string.toast_request_rejected_reason, reason)
-    else                                    -> ""
+    else -> ""
 }
 
 /** Opens the book and chapter a schedule row asked for, once, then says it is done. */
@@ -357,27 +369,29 @@ fun BibleBooksScreen(
         when {
             books.isEmpty() && searchQuery.isNotEmpty() -> Box(
                 modifier = Modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_MATCH),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(Res.string.bible_no_match),
                     color = colors.muted,
-                    style = AppTheme.typography.labelLargeRegular)
+                    style = AppTheme.typography.labelLargeRegular,
+                )
             }
             books.isEmpty() && !isLoading -> Box(
                 modifier = Modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_BOOKS),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(Res.string.bible_no_books),
                     color = colors.muted,
-                    style = AppTheme.typography.labelLargeRegular)
+                    style = AppTheme.typography.labelLargeRegular,
+                )
             }
             books.isNotEmpty() -> {
                 val listState = rememberLazyListState()
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().verticalScrollbar(listState)
+                    modifier = Modifier.fillMaxSize().verticalScrollbar(listState),
                 ) {
                     items(books) { book ->
                         BibleBookRow(book = book, onSelect = { onBookSelect(book) })
@@ -401,26 +415,26 @@ private fun BibleBookRow(book: BibleBook, onSelect: () -> Unit) {
             .height(60.dp)
             .padding(horizontal = AppTheme.spacing.spacing20),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Text(
             text = book.displayName,
             style = AppTheme.typography.bodyLargeMedium,
             color = colors.text,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         if (book.totalChapters > 0) {
             Text(
                 text = stringResource(Res.string.bible_chapters_count, book.totalChapters),
                 style = AppTheme.typography.caption,
-                color = colors.dim
+                color = colors.dim,
             )
         }
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.dim,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(20.dp),
         )
     }
 }

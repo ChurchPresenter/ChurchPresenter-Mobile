@@ -1,33 +1,33 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.update
-import com.church.presenter.churchpresentermobile.network.WsSender
-import kotlinx.coroutines.CompletableDeferred
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.network.ServerEventService
-import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.testutil.runVmTest
-import com.church.presenter.churchpresentermobile.testutil.tearDown
-import kotlinx.coroutines.test.advanceUntilIdle
 import com.church.presenter.churchpresentermobile.model.ApiException
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.ToastEvent
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.network.SongCatalog
 import com.church.presenter.churchpresentermobile.network.SongService
 import com.church.presenter.churchpresentermobile.network.WsMessageType
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
+import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
+import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
+import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
-import kotlin.test.assertIs
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -81,10 +81,12 @@ class SongsViewModelTest {
         advanceUntilIdle()
         val res = vm.songs.value
         assertTrue(res.any { it.number == sample.number })
-        assertTrue(res.all {
-            it.number.startsWith(sample.number, ignoreCase = true) ||
-                it.title.contains(sample.number, ignoreCase = true)
-        })
+        assertTrue(
+            res.all {
+                it.number.startsWith(sample.number, ignoreCase = true) ||
+                    it.title.contains(sample.number, ignoreCase = true)
+            },
+        )
     }
 
     @Test
@@ -127,10 +129,12 @@ class SongsViewModelTest {
         advanceUntilIdle()
         val res = vm.songs.value
         assertTrue(res.any { it.title == sample.title })
-        assertTrue(res.all {
-            it.number.startsWith(fragment, ignoreCase = true) ||
-                it.title.contains(fragment, ignoreCase = true)
-        })
+        assertTrue(
+            res.all {
+                it.number.startsWith(fragment, ignoreCase = true) ||
+                    it.title.contains(fragment, ignoreCase = true)
+            },
+        )
     }
 
     @Test
@@ -352,9 +356,13 @@ class SongsViewModelTest {
 
     private fun liveVm(ws: WsSender = FakeWsSender()): SongsViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
-        val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond(detailJson) else respond(catalogueJson)
-        })
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
+                if (path.contains("/songs/")) respond(detailJson) else respond(catalogueJson)
+            },
+        )
         return SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -636,7 +644,14 @@ class SongsViewModelTest {
         val asked = MutableStateFlow(0)
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { asked.value += 1; respond(catalogueJson) })
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient {
+                asked.value += 1
+                respond(catalogueJson)
+            },
+        )
         val vm = SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -838,10 +853,17 @@ class SongsViewModelTest {
         // sheet rather than to the whole tab.
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond("boom", HttpStatusCode.InternalServerError)
-            else respond(catalogueJson)
-        })
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
+                if (path.contains("/songs/")) {
+                    respond("boom", HttpStatusCode.InternalServerError)
+                } else {
+                    respond(catalogueJson)
+                }
+            },
+        )
         val vm = SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -1016,12 +1038,18 @@ class SongsViewModelTest {
         val requests = MutableStateFlow(0)
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond(detailJson) else {
-                requests.value += 1
-                respond(catalogueJson)
-            }
-        })
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
+                if (path.contains("/songs/")) {
+                    respond(detailJson)
+                } else {
+                    requests.value += 1
+                    respond(catalogueJson)
+                }
+            },
+        )
         val vm = SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),
@@ -1046,12 +1074,18 @@ class SongsViewModelTest {
     private fun countingVm(requests: MutableStateFlow<Int>): SongsViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
         val ws = FakeWsSender()
-        val reader = SongService(settings, ws, mockClient { path ->
-            if (path.contains("/songs/")) respond(detailJson) else {
-                requests.value += 1
-                respond(catalogueJson)
-            }
-        })
+        val reader = SongService(
+            settings,
+            ws,
+            mockClient { path ->
+                if (path.contains("/songs/")) {
+                    respond(detailJson)
+                } else {
+                    requests.value += 1
+                    respond(catalogueJson)
+                }
+            },
+        )
         return SongsViewModel(
             appSettings = settings,
             eventService = ServerEventService(settings),

@@ -64,7 +64,7 @@ class OutputBackdropTest {
     fun anImageBackdropStillShowsTheWords() = runComposeUiTest {
         showScreen {
             StandaloneOutputScreen(
-                slide(backdrop = SlideBackdrop.IMAGE, backdropUrl = "http://192.168.1.50:8080/p/1")
+                slide(backdrop = SlideBackdrop.IMAGE, backdropUrl = "http://192.168.1.50:8080/p/1"),
             )
         }
 
@@ -91,7 +91,7 @@ class OutputBackdropTest {
     fun aGradientWithCustomColoursStillShowsTheWords() = runComposeUiTest {
         showScreen {
             StandaloneOutputScreen(
-                slide(theme = SlideTheme(gradientTop = "#102030", gradientBottom = "#405060"))
+                slide(theme = SlideTheme(gradientTop = "#102030", gradientBottom = "#405060")),
             )
         }
 
@@ -104,7 +104,7 @@ class OutputBackdropTest {
         // take the audience screen down.
         showScreen {
             StandaloneOutputScreen(
-                slide(theme = SlideTheme(gradientTop = "not a color", gradientBottom = ""))
+                slide(theme = SlideTheme(gradientTop = "not a color", gradientBottom = "")),
             )
         }
 
@@ -116,7 +116,7 @@ class OutputBackdropTest {
         // Switching back to black must not keep drawing the old photo.
         showScreen {
             StandaloneOutputScreen(
-                slide(backdrop = SlideBackdrop.BLACK, backdropUrl = "http://192.168.1.50:8080/p/1")
+                slide(backdrop = SlideBackdrop.BLACK, backdropUrl = "http://192.168.1.50:8080/p/1"),
             )
         }
 
@@ -194,7 +194,7 @@ class OutputBackdropTest {
                     kind = SlideKind.WEB,
                     body = "https://example.org/notices",
                     mediaUrl = "https://example.org/notices",
-                )
+                ),
             )
         }
 
@@ -209,7 +209,7 @@ class OutputBackdropTest {
                     kind = SlideKind.VIDEO,
                     body = "https://example.org/sermon.mp4",
                     mediaUrl = "https://example.org/sermon.mp4",
-                )
+                ),
             )
         }
 
@@ -252,7 +252,7 @@ class OutputBackdropTest {
         // text.
         showScreen {
             StandaloneOutputScreen(
-                slide(kind = SlideKind.SONG, mediaUrl = "https://example.org/notices")
+                slide(kind = SlideKind.SONG, mediaUrl = "https://example.org/notices"),
             )
         }
 
@@ -297,7 +297,7 @@ class OutputBackdropTest {
                     mediaUrl = "https://example.org/notices",
                     backdrop = SlideBackdrop.IMAGE,
                     backdropUrl = "http://192.168.1.50:8080/p/1",
-                )
+                ),
             )
         }
 
@@ -313,7 +313,7 @@ class OutputBackdropTest {
                     body = "Sermon",
                     mediaUrl = "https://example.org/sermon.mp4",
                     backdrop = SlideBackdrop.BLACK,
-                )
+                ),
             )
         }
 
@@ -348,7 +348,7 @@ class OutputBackdropTest {
                     body = "",
                     backdrop = SlideBackdrop.IMAGE,
                     backdropUrl = "http://192.168.1.50:8080/p/1",
-                )
+                ),
             )
         }
 
@@ -365,7 +365,7 @@ class OutputBackdropTest {
                     body = "",
                     backdrop = SlideBackdrop.IMAGE,
                     backdropUrl = "http://192.168.1.50:8080/p/1",
-                )
+                ),
             )
         }
 
@@ -390,7 +390,7 @@ class OutputBackdropTest {
                     backdrop = SlideBackdrop.IMAGE,
                     backdropUrl = "http://192.168.1.50:8080/p/1",
                     theme = SlideTheme(),
-                )
+                ),
             )
         }
 

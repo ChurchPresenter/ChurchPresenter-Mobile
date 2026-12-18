@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.util
 
+import platform.Foundation.NSBundle
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.Platform
-import platform.Foundation.NSBundle
 
 @OptIn(ExperimentalNativeApi::class)
 actual val isDebugBuild: Boolean = Platform.isDebugBinary

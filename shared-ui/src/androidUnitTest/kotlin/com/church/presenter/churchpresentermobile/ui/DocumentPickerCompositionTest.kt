@@ -35,7 +35,10 @@ private class Picks<T> {
     val picked = mutableListOf<T>()
     val errors = mutableListOf<String>()
     val done = CompletableDeferred<Unit>()
-    val onPicked: (T) -> Unit = { picked += it; done.complete(Unit) }
+    val onPicked: (T) -> Unit = {
+        picked += it
+        done.complete(Unit)
+    }
     val onError: (String) -> Unit = { errors += it }
 }
 

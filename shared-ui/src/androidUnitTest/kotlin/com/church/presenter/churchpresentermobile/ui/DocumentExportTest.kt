@@ -28,7 +28,10 @@ class DocumentExportTest {
 
     @Test
     fun `writeExportFile streams every piece the writer emits into the file`() {
-        val result = writeExportFile(context, "library.cpset") { emit -> emit("{\"songs\":"); emit("[]}") }
+        val result = writeExportFile(context, "library.cpset") { emit ->
+            emit("{\"songs\":")
+            emit("[]}")
+        }
         assertEquals("{\"songs\":[]}", result.getOrThrow().readText())
     }
 

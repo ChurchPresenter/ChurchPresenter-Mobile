@@ -6,10 +6,10 @@ import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.CanvasElement
-import com.church.presenter.churchpresentermobile.model.CanvasTool
-import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.model.CanvasPoint
+import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.EraserMode
+import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -168,8 +168,11 @@ class CanvasSelectingGesturesTest {
             CanvasIntent.SetOptions(options.copy(pen = options.pen.copy(smoothing = 0f))),
             CanvasIntent.Stroke(
                 listOf(
-                    CanvasPoint(130f, 130f), CanvasPoint(470f, 130f), CanvasPoint(470f, 370f),
-                    CanvasPoint(130f, 370f), CanvasPoint(130f, 130f),
+                    CanvasPoint(130f, 130f),
+                    CanvasPoint(470f, 130f),
+                    CanvasPoint(470f, 370f),
+                    CanvasPoint(130f, 370f),
+                    CanvasPoint(130f, 130f),
                 ),
             ),
             CanvasIntent.PickTool(CanvasTool.SELECT),

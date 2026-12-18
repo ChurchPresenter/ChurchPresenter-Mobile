@@ -1,10 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -17,9 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,6 +26,19 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
+import com.church.presenter.churchpresentermobile.model.CanvasTool
+import com.church.presenter.churchpresentermobile.model.HighlightPalette
+import com.church.presenter.churchpresentermobile.model.HighlighterOptions
+import com.church.presenter.churchpresentermobile.model.PenOptions
+import com.church.presenter.churchpresentermobile.model.inkPalette
+import com.church.presenter.churchpresentermobile.model.mixedInto
+import com.church.presenter.churchpresentermobile.model.paletteSlots
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_add_page
 import com.church.presenter.churchpresentermobile.strings.canvas_opacity
@@ -41,19 +47,13 @@ import com.church.presenter.churchpresentermobile.strings.canvas_percent
 import com.church.presenter.churchpresentermobile.strings.canvas_width_medium
 import com.church.presenter.churchpresentermobile.strings.canvas_width_thick
 import com.church.presenter.churchpresentermobile.strings.canvas_width_thin
-import com.church.presenter.churchpresentermobile.model.CanvasTool
-import com.church.presenter.churchpresentermobile.model.HighlightPalette
-import com.church.presenter.churchpresentermobile.model.HighlighterOptions
-import com.church.presenter.churchpresentermobile.model.inkPalette
-import com.church.presenter.churchpresentermobile.model.mixedInto
-import com.church.presenter.churchpresentermobile.model.PenOptions
-import com.church.presenter.churchpresentermobile.model.paletteSlots
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 /**

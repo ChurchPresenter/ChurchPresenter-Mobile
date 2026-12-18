@@ -1,11 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
-import com.church.presenter.churchpresentermobile.ui.TopToastHost
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -16,10 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
-import com.church.presenter.churchpresentermobile.icons.ic_repeat
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -35,9 +26,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.media_cd_play
-import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
+import coil3.compose.AsyncImage
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_repeat
 import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.VideoSound
@@ -46,19 +41,24 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
+import com.church.presenter.churchpresentermobile.strings.media_cd_play
 import com.church.presenter.churchpresentermobile.ui.CircleControl
 import com.church.presenter.churchpresentermobile.ui.MediaArtwork
 import com.church.presenter.churchpresentermobile.ui.MediaSeekBar
 import com.church.presenter.churchpresentermobile.ui.MediaTransportRow
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
 import com.church.presenter.churchpresentermobile.ui.MediaVolume
+import com.church.presenter.churchpresentermobile.ui.TopToastHost
 import com.church.presenter.churchpresentermobile.ui.formatTime
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
-import coil3.compose.AsyncImage
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** How strongly the paused preview is dimmed under its play button. */
 private const val PAUSED_SCRIM_ALPHA = 0.25f
@@ -213,7 +213,10 @@ internal fun ColumnScope.LocalPlayerPane(
         enabled = loaded,
         scrubbing = scrubbing,
         scrubValue = scrubValue,
-        onScrub = { scrubbing = true; scrubValue = it },
+        onScrub = {
+            scrubbing = true
+            scrubValue = it
+        },
         onScrubFinished = {
             onAction(VideoAction.SeekTo((scrubValue * duration).toLong()))
             scrubbing = false

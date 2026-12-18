@@ -135,7 +135,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         type(LibraryTags.SEARCH, "Amazing")
@@ -168,7 +168,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         assertTrue(exists(LibraryTags.row("s1")))
@@ -181,7 +181,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         click(LibraryTags.filter(1))
@@ -196,7 +196,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         click(LibraryTags.filter(2))
@@ -221,7 +221,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
         click(LibraryTags.filter(1))
 
@@ -264,7 +264,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace(), song("s2", "43", "How Great")),
                 notices = listOf(notice("n1", "Amazing notice")),
-            )
+            ),
         )
 
         click(LibraryTags.filter(1))
@@ -312,7 +312,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         click(LibraryTags.filter(2))
@@ -327,7 +327,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         assertTrue(exists(LibraryTags.SONGS_HEADING))
@@ -340,7 +340,7 @@ class LibraryFiltersTest {
             libraryOf(
                 songs = listOf(amazingGrace()),
                 notices = listOf(notice("n1", "Welcome")),
-            )
+            ),
         )
 
         type(LibraryTags.SEARCH, "zzzzz")

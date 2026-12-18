@@ -32,7 +32,10 @@ import kotlinx.serialization.json.Json
  * immediately — no socket is opened, so no test waits on one. What a tile *looks*
  * like is not what these tests are about; which tile the operator tapped is.
  */
-private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
+}
 
 internal fun picture(index: Int, fileName: String? = "photo-$index.jpg") =
     PictureImage(index = index, fileName = fileName, thumbnailUrl = null)
@@ -77,25 +80,31 @@ internal class FakePictureDesktop(
     fun payloadsOf(type: String): List<String> =
         sender.calls.filter { it.first == type }.map { it.second }
 
-    private fun client() = HttpClient(MockEngine { request ->
-        val path = request.url.encodedPath
-        if (path.endsWith("/upload")) {
-            uploads += request.body.toString()
-            if (uploadDelayMs > 0) delay(uploadDelayMs)
-            val body = upload
-            if (uploadStatus != HttpStatusCode.OK || body == null) {
-                respond("upload refused", HttpStatusCode.InternalServerError)
+    private fun client() = HttpClient(
+        MockEngine { request ->
+            val path = request.url.encodedPath
+            if (path.endsWith("/upload")) {
+                uploads += request.body.toString()
+                if (uploadDelayMs > 0) delay(uploadDelayMs)
+                val body = upload
+                if (uploadStatus != HttpStatusCode.OK || body == null) {
+                    respond("upload refused", HttpStatusCode.InternalServerError)
+                } else {
+                    respond(json.encodeToString(UploadPhotoResponse.serializer(), body))
+                }
             } else {
-                respond(json.encodeToString(UploadPhotoResponse.serializer(), body))
+                folderRequests += path
+                val body = folder
+                if (folderStatus != HttpStatusCode.OK) {
+                    respond("boom", folderStatus)
+                } else if (body == null) {
+                    respond("{}")
+                } else {
+                    respond(json.encodeToString(PicturesFolder.serializer(), body))
+                }
             }
-        } else {
-            folderRequests += path
-            val body = folder
-            if (folderStatus != HttpStatusCode.OK) respond("boom", folderStatus)
-            else if (body == null) respond("{}")
-            else respond(json.encodeToString(PicturesFolder.serializer(), body))
-        }
-    })
+        },
+    )
 
     fun viewModel(): PicturesViewModel {
         val settings = AppSettings(InMemorySettingsStorage())

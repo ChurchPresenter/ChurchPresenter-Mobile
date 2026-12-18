@@ -58,8 +58,8 @@ object DeepLinkHandler {
             return false
         }
 
-        settings.host   = host
-        settings.port   = port
+        settings.host = host
+        settings.port = port
         params["apikey"]?.trim()?.let { settings.apiKey = it }
 
         Logger.d(TAG, "Applied deep link — host=$host port=$port apiKey=${params["apikey"] ?: "(none)"}")

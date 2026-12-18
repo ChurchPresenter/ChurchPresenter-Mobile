@@ -1,18 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
-import com.church.presenter.churchpresentermobile.composables.field.TextField
-import androidx.compose.ui.platform.testTag
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,15 +9,33 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.calendar.clockText
+import com.church.presenter.churchpresentermobile.calendar.longDate
+import com.church.presenter.churchpresentermobile.calendar.parseClockText
+import com.church.presenter.churchpresentermobile.calendar.storedTime
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.model.PlanRow
+import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.model.SavedTemplate
+import com.church.presenter.churchpresentermobile.model.ServiceKind
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_add_service
 import com.church.presenter.churchpresentermobile.strings.calendar_blank_service
@@ -50,16 +55,11 @@ import com.church.presenter.churchpresentermobile.strings.calendar_start_from
 import com.church.presenter.churchpresentermobile.strings.calendar_start_time
 import com.church.presenter.churchpresentermobile.strings.calendar_template_hint
 import com.church.presenter.churchpresentermobile.strings.calendar_type
-import com.church.presenter.churchpresentermobile.calendar.clockText
-import com.church.presenter.churchpresentermobile.calendar.longDate
-import com.church.presenter.churchpresentermobile.calendar.parseClockText
-import com.church.presenter.churchpresentermobile.calendar.storedTime
-import com.church.presenter.churchpresentermobile.model.PlanRow
-import com.church.presenter.churchpresentermobile.model.PlannedService
-import com.church.presenter.churchpresentermobile.model.SavedTemplate
-import com.church.presenter.churchpresentermobile.model.ServiceKind
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val DEFAULT_START = "10:00"
 

@@ -47,7 +47,10 @@ object ReportActivity {
         val buckets = when (granularityFor(days)) {
             ActivityGranularity.WEEKLY -> steps(range, zone, DateTimeUnit.WEEK, ReportDates::dayLabel)
             ActivityGranularity.MONTHLY -> steps(
-                range.copy(from = firstOfMonth(range.from)), zone, DateTimeUnit.MONTH, ReportDates::monthYearLabel,
+                range.copy(from = firstOfMonth(range.from)),
+                zone,
+                DateTimeUnit.MONTH,
+                ReportDates::monthYearLabel,
             )
             ActivityGranularity.YEARLY ->
                 steps(range.copy(from = LocalDate(range.from.year, 1, 1)), zone, DateTimeUnit.YEAR) {

@@ -4,8 +4,8 @@ import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertIs
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
@@ -108,7 +108,7 @@ class DesktopAddressTest {
     fun blankAndUnusableAreReportedApart() {
         // The field says different things for each, so they must not collapse.
         val blank = assertIs<DesktopAddress.Outcome.Invalid>(
-            DesktopAddress.save(settings(), host = "  ", port = "8765", apiKey = "")
+            DesktopAddress.save(settings(), host = "  ", port = "8765", apiKey = ""),
         )
         assertTrue(blank.hostBlank)
         assertFalse(blank.hostInvalid)
@@ -135,7 +135,10 @@ class DesktopAddressTest {
         val settings = settings()
 
         val outcome = DesktopAddress.save(
-            settings, host = "http://192.168.1.5/api", port = "8765", apiKey = "",
+            settings,
+            host = "http://192.168.1.5/api",
+            port = "8765",
+            apiKey = "",
         )
 
         assertIs<DesktopAddress.Outcome.Saved>(outcome)
@@ -154,7 +157,10 @@ class DesktopAddressTest {
         val settings = settings()
 
         val outcome = DesktopAddress.save(
-            settings, host = "http://192.168.1.5:9999/api", port = "8765", apiKey = "",
+            settings,
+            host = "http://192.168.1.5:9999/api",
+            port = "8765",
+            apiKey = "",
         )
 
         assertTrue(assertIs<DesktopAddress.Outcome.Invalid>(outcome).hostInvalid)
