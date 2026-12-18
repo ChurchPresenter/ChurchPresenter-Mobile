@@ -3,15 +3,15 @@ package com.church.presenter.churchpresentermobile.service
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
-import androidx.core.content.edit
 import androidx.core.app.NotificationCompat
+import androidx.core.content.edit
 import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
-import com.church.presenter.churchpresentermobile.icons.R as IconsR
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.util.Logger
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.church.presenter.churchpresentermobile.icons.R as IconsR
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 /**
  * Receives FCM tokens and pushed notices.
@@ -58,8 +58,10 @@ open class FirebasePushService : FirebaseMessagingService() {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
         val pendingIntent = PendingIntent.getActivity(
-            this, 0, openAppIntent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            this,
+            0,
+            openAppIntent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
@@ -69,7 +71,7 @@ open class FirebasePushService : FirebaseMessagingService() {
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)   // heads-up banner
+            .setPriority(NotificationCompat.PRIORITY_HIGH) // heads-up banner
             .build()
 
         val manager = getSystemService(NotificationManager::class.java)
@@ -105,11 +107,11 @@ open class FirebasePushService : FirebaseMessagingService() {
         internal fun notificationBody(fromNotification: String?, fromData: String?): String =
             fromNotification ?: fromData ?: ""
 
-        const val CHANNEL_ID     = "church_presenter_channel"
-        const val PREFS_NAME     = "church_presenter_prefs"
-        const val KEY_FCM_TOKEN  = "fcm_token"
+        const val CHANNEL_ID = "church_presenter_channel"
+        const val PREFS_NAME = "church_presenter_prefs"
+        const val KEY_FCM_TOKEN = "fcm_token"
         private const val KEY_DATA_TITLE = "title"
-        private const val KEY_DATA_BODY  = "body"
-        private const val TAG    = "FirebasePushService"
+        private const val KEY_DATA_BODY = "body"
+        private const val TAG = "FirebasePushService"
     }
 }

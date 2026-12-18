@@ -14,9 +14,9 @@ plugins {
 kotlin {
     sourceSets {
         androidMain.dependencies {
-            implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.crashlytics)
             implementation(libs.sentry.android)
+            implementation(project.dependencies.platform(libs.firebase.bom))
         }
         androidUnitTest.dependencies {
             implementation(libs.mockk)

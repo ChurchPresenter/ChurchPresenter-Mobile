@@ -64,7 +64,7 @@ class PresentationForegroundServiceTest {
             listOf(
                 service.onStartCommand(null, 0, START_ID),
                 service.onStartCommand(Intent(), 0, START_ID),
-            ).all { it == Service.START_NOT_STICKY }
+            ).all { it == Service.START_NOT_STICKY },
         )
     }
 

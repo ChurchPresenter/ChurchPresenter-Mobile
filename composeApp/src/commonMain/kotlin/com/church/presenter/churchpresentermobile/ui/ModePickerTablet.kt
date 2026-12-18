@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,11 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +32,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
+import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
 import com.church.presenter.churchpresentermobile.strings.start_great_for
@@ -45,10 +45,10 @@ import com.church.presenter.churchpresentermobile.strings.start_subtitle_tablet
 import com.church.presenter.churchpresentermobile.strings.start_switch_hint
 import com.church.presenter.churchpresentermobile.strings.start_title
 import com.church.presenter.churchpresentermobile.strings.start_welcome_to
-import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun TabletStart(selected: AppMode, onSelect: (AppMode) -> Unit, onContinue: () -> Unit) {
@@ -181,12 +181,14 @@ internal fun TabletModeCard(mode: AppMode, selected: Boolean, onClick: () -> Uni
 @Composable
 internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Modifier) {
     val look = LocalAppColors.current
-    Column(modifier = modifier.padding(
-        start = AppTheme.spacing.spacing28,
-        end = AppTheme.spacing.spacing28,
-        top = AppTheme.spacing.spacing28,
-        bottom = AppTheme.spacing.spacing28,
-    )) {
+    Column(
+        modifier = modifier.padding(
+            start = AppTheme.spacing.spacing28,
+            end = AppTheme.spacing.spacing28,
+            top = AppTheme.spacing.spacing28,
+            bottom = AppTheme.spacing.spacing28,
+        ),
+    ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
@@ -210,10 +212,12 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
             style = AppTheme.typography.bodyLarge,
             modifier = Modifier.padding(top = AppTheme.spacing.spacing16),
         )
-        Box(Modifier.padding(
-            top = AppTheme.spacing.spacing20,
-            bottom = AppTheme.spacing.spacing16,
-        )) { HorizontalDivider() }
+        Box(
+            Modifier.padding(
+                top = AppTheme.spacing.spacing20,
+                bottom = AppTheme.spacing.spacing16,
+            ),
+        ) { HorizontalDivider() }
         Eyebrow(stringResource(Res.string.start_great_for), tint)
         Column(
             modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
@@ -224,7 +228,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
                     Icon(
                         vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
-                                    modifier = Modifier.padding(top = AppTheme.spacing.spacing02).size(16.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing02).size(16.dp),
                     )
                     Text(
                         stringResource(line),

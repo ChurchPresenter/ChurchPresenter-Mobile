@@ -3,10 +3,10 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.network.StatusService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.SettingsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import io.ktor.client.engine.mock.respond
@@ -105,8 +105,11 @@ internal fun olderDesktopStatusVm(settings: AppSettings): StatusViewModel =
             apiKey = it.apiKey,
             deviceId = it.deviceId,
             client = mockClient { path ->
-                if (path.endsWith("/status")) respond("nope", HttpStatusCode.NotFound)
-                else respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                if (path.endsWith("/status")) {
+                    respond("nope", HttpStatusCode.NotFound)
+                } else {
+                    respond("""{"song-book":[]}""", HttpStatusCode.OK)
+                }
             },
         )
     }
@@ -154,7 +157,7 @@ internal fun ComposeUiTest.showSettings(
 
 /** Taps [section] in the menu (or, on a tablet, in the list beside the page). */
 @OptIn(ExperimentalTestApi::class)
-internal fun ComposeUiTest.openSection(section: SettingsSection) = click(UiTags.settingsSection(section))
+internal fun ComposeUiTest.openSection(section: SettingsSection) = click(UiTags.settingsSection(section.name))
 
 /** Taps the back arrow on a phone's page, returning to the menu. */
 @OptIn(ExperimentalTestApi::class)

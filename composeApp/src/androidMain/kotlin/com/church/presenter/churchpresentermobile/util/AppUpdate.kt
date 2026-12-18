@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.util
 
 import android.app.Activity
 import android.os.Build
-
 import android.os.RemoteException
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
@@ -12,8 +11,8 @@ import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
-import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.InstallException
+import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallErrorCode
 import com.google.android.play.core.install.model.UpdateAvailability
 
@@ -55,7 +54,7 @@ object AppUpdate {
      */
     fun checkAndPrompt(
         activity: ComponentActivity,
-        launcher: ActivityResultLauncher<IntentSenderRequest>
+        launcher: ActivityResultLauncher<IntentSenderRequest>,
     ) {
         // Play Core binds to a Play Store service on its own HandlerThread as soon
         // as appUpdateInfo() is called. On a device with no real Play Store to bind
@@ -75,8 +74,11 @@ object AppUpdate {
             .addOnSuccessListener { info ->
                 val type = when (info.updateAvailability()) {
                     UpdateAvailability.UPDATE_AVAILABLE ->
-                        if (info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE))
-                            AppUpdateType.FLEXIBLE else AppUpdateType.IMMEDIATE
+                        if (info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                            AppUpdateType.FLEXIBLE
+                        } else {
+                            AppUpdateType.IMMEDIATE
+                        }
                     // Resume an immediate update that was interrupted
                     UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS -> AppUpdateType.IMMEDIATE
                     else -> {

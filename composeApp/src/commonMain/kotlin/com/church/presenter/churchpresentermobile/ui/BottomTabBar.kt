@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -85,7 +85,7 @@ fun BottomTabBar(
                                 } else {
                                     androidx.compose.ui.graphics.Color.Transparent
                                 },
-                                shape = AppTheme.shapes.radius16
+                                shape = AppTheme.shapes.radius16,
                             )
                             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06),
                         contentAlignment = Alignment.Center,

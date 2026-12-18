@@ -1,22 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.layout.safeDrawingPadding
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_close
-import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +16,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.cd_close
@@ -35,9 +33,11 @@ import com.church.presenter.churchpresentermobile.strings.qr_camera_denied_body
 import com.church.presenter.churchpresentermobile.strings.qr_camera_denied_title
 import com.church.presenter.churchpresentermobile.strings.qr_camera_open_settings
 import com.church.presenter.churchpresentermobile.strings.qr_scan_button
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import platform.AVFoundation.AVAuthorizationStatusAuthorized
 import platform.AVFoundation.AVAuthorizationStatusNotDetermined
 import platform.AVFoundation.AVCaptureConnection
@@ -132,7 +132,7 @@ actual fun QrScanButton(
 
     if (showScanner) {
         // Keep AVFoundation objects alive for the lifetime of the overlay
-        val session  = remember { AVCaptureSession() }
+        val session = remember { AVCaptureSession() }
         val delegate = remember {
             QrMetadataDelegate { value ->
                 stopSession(session)
@@ -148,16 +148,16 @@ actual fun QrScanButton(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black)
+                    .background(Color.Black),
             ) {
                 UIKitView(
                     // Preview first, start second. Attaching the layer takes the session's
                     // configuration lock on the main thread; queued after a start, it waited
                     // out the whole of startRunning and hung the UI (CHURCH-PRESENTER-MOBILE-2A).
-                    factory  = {
+                    factory = {
                         CameraPreviewView(session).also { startSession(session, delegate) }
                     },
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
 
                 // Compose close button — positioned above any iOS status bar content
@@ -214,7 +214,7 @@ private fun CameraDeniedDialog(onDismiss: () -> Unit) {
                         UIApplication.sharedApplication.openURL(
                             url,
                             options = emptyMap<Any?, Any>(),
-                            completionHandler = null
+                            completionHandler = null,
                         )
                     }
                 },
@@ -325,7 +325,7 @@ private fun videoOrientationFor(orientation: UIInterfaceOrientation): AVCaptureV
 
 @OptIn(ExperimentalForeignApi::class)
 private class QrMetadataDelegate(
-    private val onDetected: (String) -> Unit
+    private val onDetected: (String) -> Unit,
 ) : NSObject(), AVCaptureMetadataOutputObjectsDelegateProtocol {
 
     // The session stops asynchronously, so a few more frames can still arrive
@@ -335,7 +335,7 @@ private class QrMetadataDelegate(
     override fun captureOutput(
         output: AVCaptureOutput,
         didOutputMetadataObjects: List<*>,
-        fromConnection: AVCaptureConnection
+        fromConnection: AVCaptureConnection,
     ) {
         if (delivered) return
         val obj = didOutputMetadataObjects.firstOrNull()

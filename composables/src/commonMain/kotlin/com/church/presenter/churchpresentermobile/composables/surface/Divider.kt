@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider as MaterialHorizontalDivider
-import androidx.compose.material3.VerticalDivider as MaterialVerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -16,6 +14,8 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileDividerDefaults
 import com.church.presenter.churchpresentermobile.composables.model.DividerInset
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import androidx.compose.material3.HorizontalDivider as MaterialHorizontalDivider
+import androidx.compose.material3.VerticalDivider as MaterialVerticalDivider
 
 /** The start and end inset for [inset], from the Divider board. */
 internal fun dividerPadding(inset: DividerInset): Pair<Dp, Dp> = when (inset) {

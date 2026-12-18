@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,22 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_upward
-import com.church.presenter.churchpresentermobile.icons.ic_call_split
-import com.church.presenter.churchpresentermobile.icons.ic_delete
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,9 +25,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_downward
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_upward
+import com.church.presenter.churchpresentermobile.icons.ic_call_split
+import com.church.presenter.churchpresentermobile.icons.ic_delete
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.model.LibraryField
+import com.church.presenter.churchpresentermobile.model.LibraryValidation
+import com.church.presenter.churchpresentermobile.model.SectionType
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_add_section
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
@@ -72,17 +75,14 @@ import com.church.presenter.churchpresentermobile.strings.section_chorus
 import com.church.presenter.churchpresentermobile.strings.section_ending
 import com.church.presenter.churchpresentermobile.strings.section_tag
 import com.church.presenter.churchpresentermobile.strings.section_verse
-import com.church.presenter.churchpresentermobile.library.LibraryRepository
-import com.church.presenter.churchpresentermobile.model.LibraryField
-import com.church.presenter.churchpresentermobile.model.LibraryValidation
-import com.church.presenter.churchpresentermobile.model.SectionType
-import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
+import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryEditorViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Creates and edits a song held on this device.
@@ -116,7 +116,10 @@ fun SongEditorScreen(
 
     if (showDiscardPrompt) {
         DiscardDialog(
-            onDiscard = { showDiscardPrompt = false; onClose() },
+            onDiscard = {
+                showDiscardPrompt = false
+                onClose()
+            },
             onKeepEditing = { showDiscardPrompt = false },
         )
     }
@@ -124,7 +127,7 @@ fun SongEditorScreen(
     Column(modifier = modifier.fillMaxSize().background(colors.background).imePadding()) {
         ScreenHeader(
             title = stringResource(
-                if (songId == null) Res.string.editor_song_new_title else Res.string.editor_song_edit_title
+                if (songId == null) Res.string.editor_song_new_title else Res.string.editor_song_edit_title,
             ),
             onBack = close,
         )

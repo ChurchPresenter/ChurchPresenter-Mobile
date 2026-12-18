@@ -3,22 +3,22 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DemoData
+import com.church.presenter.churchpresentermobile.network.ScheduleService
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.testutil.runVmTest
-import com.church.presenter.churchpresentermobile.testutil.tearDown
-import kotlinx.coroutines.test.advanceUntilIdle
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
-import com.church.presenter.churchpresentermobile.network.ScheduleService
 import com.church.presenter.churchpresentermobile.testutil.mockClient
+import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
+import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -203,7 +203,10 @@ class ScheduleViewModelTest {
     @Test
     fun `an explicit reload asks again`() = runVmTestUnconfined {
         val asked = MutableStateFlow(0)
-        val vm = liveVm { asked.value += 1; respond(scheduleJson) }
+        val vm = liveVm {
+            asked.value += 1
+            respond(scheduleJson)
+        }
         try {
             vm.items.first { it.isNotEmpty() }
             val before = asked.value

@@ -58,7 +58,10 @@ class WebPageSinkFailureTest {
             preferredPort = 8080,
             address = { null },
             loadAssets = { bundledAssets() },
-            serverFactory = { _, _ -> built++; FakeDisplayServer() },
+            serverFactory = { _, _ ->
+                built++
+                FakeDisplayServer()
+            },
         )
 
         sink.attach()
@@ -70,7 +73,10 @@ class WebPageSinkFailureTest {
     fun `a phone with no LAN address does not read the bundle`() = runTest {
         // There is nothing to serve it to.
         var loaded = 0
-        val sink = webSink(address = null, loadAssets = { loaded++; bundledAssets() })
+        val sink = webSink(address = null, loadAssets = {
+            loaded++
+            bundledAssets()
+        })
 
         sink.attach()
 
@@ -145,7 +151,10 @@ class WebPageSinkFailureTest {
             preferredPort = 8080,
             address = { "192.168.1.50" },
             loadAssets = { missingAssets() },
-            serverFactory = { _, _ -> built++; FakeDisplayServer() },
+            serverFactory = { _, _ ->
+                built++
+                FakeDisplayServer()
+            },
         )
 
         sink.attach()

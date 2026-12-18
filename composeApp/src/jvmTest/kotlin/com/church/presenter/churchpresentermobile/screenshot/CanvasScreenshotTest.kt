@@ -1,8 +1,5 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
-import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
-import com.church.presenter.churchpresentermobile.viewmodel.LiveNote
-import com.church.presenter.churchpresentermobile.model.CanvasShape
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
@@ -14,13 +11,16 @@ import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasFont
 import com.church.presenter.churchpresentermobile.model.CanvasInk
 import com.church.presenter.churchpresentermobile.model.CanvasPage
+import com.church.presenter.churchpresentermobile.model.CanvasShape
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
 import com.church.presenter.churchpresentermobile.model.TextOptions
 import com.church.presenter.churchpresentermobile.ui.canvas.CanvasEditor
 import com.church.presenter.churchpresentermobile.ui.canvas.CanvasTags
+import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasPanel
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
+import com.church.presenter.churchpresentermobile.viewmodel.LiveNote
 import com.church.presenter.churchpresentermobile.viewmodel.SaveStatus
 import kotlin.test.Test
 

@@ -1,10 +1,10 @@
 package com.church.presenter.churchpresentermobile
 
+import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
+import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.ScheduleItem
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
-import com.church.presenter.churchpresentermobile.model.AppTab
-import com.church.presenter.churchpresentermobile.model.MoreDestination
 
 /**
  * Where a tap on a schedule-drawer row takes the operator.

@@ -2,8 +2,8 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -13,15 +13,15 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.NamedTheme
-import com.church.presenter.churchpresentermobile.model.SlideFont
-import com.church.presenter.churchpresentermobile.model.SlideMargin
-import com.church.presenter.churchpresentermobile.model.SlideTextAlign
 import com.church.presenter.churchpresentermobile.model.SlideBackdropDim
 import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
+import com.church.presenter.churchpresentermobile.model.SlideFont
+import com.church.presenter.churchpresentermobile.model.SlideMargin
 import com.church.presenter.churchpresentermobile.model.SlideReferenceSize
-import com.church.presenter.churchpresentermobile.model.SlideTransition
+import com.church.presenter.churchpresentermobile.model.SlideTextAlign
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
+import com.church.presenter.churchpresentermobile.model.SlideTransition
 import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
@@ -81,11 +81,20 @@ class LookSheetTest {
                 )
                 LookSheetContent(
                     theme = theme,
-                    onThemeChange = { edit -> theme = edit(theme); state.theme = theme },
+                    onThemeChange = { edit ->
+                        theme = edit(theme)
+                        state.theme = theme
+                    },
                     showChords = chords,
-                    onShowChordsChange = { chords = it; state.showChords = it },
+                    onShowChordsChange = {
+                        chords = it
+                        state.showChords = it
+                    },
                     textSize = size,
-                    onTextSizeChange = { size = it; state.textSize = it },
+                    onTextSizeChange = {
+                        size = it
+                        state.textSize = it
+                    },
                     onSaveTheme = onSaveTheme,
                 )
             }

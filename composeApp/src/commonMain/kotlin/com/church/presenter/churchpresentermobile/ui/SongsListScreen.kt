@@ -1,9 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
 import com.church.presenter.churchpresentermobile.composables.menu.Menu
 import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
@@ -47,6 +45,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.book_filter_all_books
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_songs
 import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
@@ -58,6 +57,7 @@ import com.church.presenter.churchpresentermobile.strings.songs_table_no_songs
 import com.church.presenter.churchpresentermobile.strings.songs_table_retry
 import com.church.presenter.churchpresentermobile.strings.songs_table_search_placeholder
 import com.church.presenter.churchpresentermobile.ui.library.SyncSection
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -86,7 +86,7 @@ fun SongsListScreen(
     onRefresh: () -> Unit,
     /** True when the list comes from this device's library rather than a desktop. */
     showsLocalLibrary: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
 
@@ -116,7 +116,7 @@ fun SongsListScreen(
             availableBooks = availableBooks,
             count = sortedSongs.size,
             onBookSelected = onBookSelected,
-            modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
+            modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
         )
 
         // ── List body ─────────────────────────────────────────────────────
@@ -124,7 +124,7 @@ fun SongsListScreen(
         PullToRefresh(
             refreshing = isLoading,
             onRefresh = onRefresh,
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
             when {
                 sortedSongs.isNotEmpty() -> {
@@ -137,13 +137,13 @@ fun SongsListScreen(
                             top = AppTheme.spacing.spacing04,
                             bottom = AppTheme.spacing.spacing24,
                         ),
-                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                     ) {
                         items(sortedSongs) { song ->
                             SongCard(
                                 song = song,
                                 isSelected = selectedSong?.identity == song.identity,
-                                onClick = { onSongClick(song) }
+                                onClick = { onSongClick(song) },
                             )
                         }
                     }
@@ -167,15 +167,21 @@ fun SongsListScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .testTag(
-                            if (hasActiveFilter) UiTags.SONGS_EMPTY_NO_MATCH
-                            else UiTags.SONGS_EMPTY_NO_SONGS
+                            if (hasActiveFilter) {
+                                UiTags.SONGS_EMPTY_NO_MATCH
+                            } else {
+                                UiTags.SONGS_EMPTY_NO_SONGS
+                            },
                         )
                         .padding(AppTheme.spacing.spacing32),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (hasActiveFilter) stringResource(Res.string.songs_table_no_match)
-                               else stringResource(Res.string.songs_table_no_songs),
+                        text = if (hasActiveFilter) {
+                            stringResource(Res.string.songs_table_no_match)
+                        } else {
+                            stringResource(Res.string.songs_table_no_songs)
+                        },
                         color = colors.muted,
                         style = AppTheme.typography.labelLargeRegular,
                     )
@@ -203,13 +209,13 @@ private fun ErrorBanner(error: String, onRefresh: () -> Unit) {
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = error,
             color = colors.danger,
             style = AppTheme.typography.caption,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.songs_table_retry),
@@ -250,14 +256,20 @@ private fun SongsOverline(
             Menu(expanded = expanded, onDismiss = { expanded = false }) {
                 MenuItem(
                     text = allBooksLabel,
-                    onClick = { onBookSelected(null); expanded = false },
+                    onClick = {
+                        onBookSelected(null)
+                        expanded = false
+                    },
                     modifier = Modifier.testTag(UiTags.bookOption(null)),
                     selected = selectedBook == null,
                 )
                 availableBooks.forEach { book ->
                     MenuItem(
                         text = book,
-                        onClick = { onBookSelected(book); expanded = false },
+                        onClick = {
+                            onBookSelected(book)
+                            expanded = false
+                        },
                         modifier = Modifier.testTag(UiTags.bookOption(book)),
                         selected = book == selectedBook,
                     )
@@ -277,7 +289,7 @@ private fun SongsOverline(
 private fun SongCard(
     song: Song,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16
@@ -291,7 +303,7 @@ private fun SongCard(
             .border(1.dp, if (isSelected) colors.accent else colors.borderSubtle, shape)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         // Number chip
         Box(
@@ -300,7 +312,7 @@ private fun SongCard(
                 .clip(AppTheme.shapes.radius12)
                 .background(colors.accentTint)
                 .border(1.dp, colors.accent.copy(alpha = 0.5f), AppTheme.shapes.radius12),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = song.number,
@@ -317,9 +329,9 @@ private fun SongCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (!song.bookName.isNullOrBlank()) {
+            song.bookName?.takeIf { it.isNotBlank() }?.let { bookName ->
                 Text(
-                    text = song.bookName,
+                    text = bookName,
                     color = colors.muted,
                     style = AppTheme.typography.caption,
                     maxLines = 1,
@@ -331,7 +343,7 @@ private fun SongCard(
             imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.dim,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(20.dp),
         )
     }
 }

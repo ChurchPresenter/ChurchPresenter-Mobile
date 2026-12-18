@@ -247,10 +247,10 @@ class PicturesViewModel(
 
     /** Adds the currently selected picture to the schedule via POST /api/schedule/add. */
     fun addToSchedule() {
-        val folder   = _folder.value ?: return
-        val image    = _selectedImage.value ?: return
+        val folder = _folder.value ?: return
+        val image = _selectedImage.value ?: return
         val folderId = folder.folderId ?: return
-        val label    = image.fileName ?: "Image ${image.index}"
+        val label = image.fileName ?: "Image ${image.index}"
         if (isDemoMode) {
             Logger.d(TAG, "addToSchedule — DEMO MODE folderId=$folderId fileName=${image.fileName}")
             _scheduleAdded.value = true

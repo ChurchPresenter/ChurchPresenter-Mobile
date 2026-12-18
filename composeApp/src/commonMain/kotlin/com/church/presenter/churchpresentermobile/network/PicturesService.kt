@@ -24,7 +24,10 @@ private const val TAG = "PicturesService"
 private const val BODY_LOG_CHARS = 300
 private const val UPLOAD_BODY_LOG_CHARS = 200
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
 
 /**
  * Handles REST communication with the pictures endpoint.
@@ -52,10 +55,11 @@ class PicturesService(
      * Resolves all thumbnail URLs to absolute using scheme+host+port.
      */
     suspend fun getPictures(folderId: String? = null): Result<PicturesFolder> {
-        val url = if (!folderId.isNullOrBlank())
+        val url = if (!folderId.isNullOrBlank()) {
             "${settings.apiBaseUrl}/${ApiConstants.PICTURES_ENDPOINT}/$folderId"
-        else
+        } else {
             "${settings.apiBaseUrl}/${ApiConstants.PICTURES_ENDPOINT}"
+        }
         Logger.d(TAG, "getPictures — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
@@ -69,7 +73,7 @@ class PicturesService(
             val resolved = folder.copy(
                 images = folder.images?.map { image ->
                     image.copy(thumbnailUrl = image.thumbnailUrl?.let { "$imageBase$it" })
-                }
+                },
             )
             Logger.d(TAG, "getPictures — parsed ${resolved.totalImages} images in '${resolved.displayName}'")
             resolved
@@ -100,7 +104,7 @@ class PicturesService(
             )
             Logger.d(
                 TAG,
-                "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload"
+                "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload",
             )
             wsService.sendAction(WsMessageType.SELECT_PICTURE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e ->
@@ -127,8 +131,8 @@ class PicturesService(
         return apiRunCatching {
             val payload = json.encodeToString(
                 PictureScheduleAddRequest(
-                    PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText)
-                )
+                    PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText),
+                ),
             )
             Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
@@ -189,11 +193,11 @@ class PicturesService(
 
 /** Maps a lowercase file extension to the appropriate image MIME type. */
 private fun mimeTypeForExtension(ext: String): String = when (ext) {
-    "png"        -> "image/png"
-    "gif"        -> "image/gif"
-    "bmp"        -> "image/bmp"
-    "webp"       -> "image/webp"
-    "heic"       -> "image/heic"
-    "heif"       -> "image/heif"
-    else         -> "image/jpeg"   // jpg, jpeg, unknown → treat as JPEG
+    "png" -> "image/png"
+    "gif" -> "image/gif"
+    "bmp" -> "image/bmp"
+    "webp" -> "image/webp"
+    "heic" -> "image/heic"
+    "heif" -> "image/heif"
+    else -> "image/jpeg" // jpg, jpeg, unknown → treat as JPEG
 }

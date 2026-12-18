@@ -9,15 +9,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_movie
-import org.jetbrains.compose.resources.vectorResource
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,25 +25,19 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.church.presenter.churchpresentermobile.model.Slide
-import com.church.presenter.churchpresentermobile.model.SlideBackdrop
-import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_movie
 import com.church.presenter.churchpresentermobile.library.Chords
-import com.church.presenter.churchpresentermobile.model.showsReference
-import com.church.presenter.churchpresentermobile.model.displayBody
-import com.church.presenter.churchpresentermobile.model.SlideKind
-import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
-import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
 import com.church.presenter.churchpresentermobile.model.AUTO_FIT_FLOOR
 import com.church.presenter.churchpresentermobile.model.BODY_LINE_HEIGHT
 import com.church.presenter.churchpresentermobile.model.CORNER_WIDTH_FRACTION
@@ -54,9 +45,18 @@ import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
 import com.church.presenter.churchpresentermobile.model.FOOTER_WIDTH_FRACTION
 import com.church.presenter.churchpresentermobile.model.REFERENCE_GAP
 import com.church.presenter.churchpresentermobile.model.REFERENCE_TRACKING
+import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
+import com.church.presenter.churchpresentermobile.model.SlideBackdropFit
+import com.church.presenter.churchpresentermobile.model.SlideKind
+import com.church.presenter.churchpresentermobile.model.displayBody
+import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
+import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.widthFraction
+import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
 import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Renders one [Slide] full-bleed — the audience view.
@@ -289,9 +289,9 @@ private fun Backdrop(slide: Slide, liveCamera: Boolean) {
                     listOf(
                         parseHexColor(slide.theme.gradientTop, GRADIENT_TOP),
                         parseHexColor(slide.theme.gradientBottom, GRADIENT_BOTTOM),
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         )
 
         SlideBackdrop.CAMERA -> CameraBackdrop(slide, liveCamera)

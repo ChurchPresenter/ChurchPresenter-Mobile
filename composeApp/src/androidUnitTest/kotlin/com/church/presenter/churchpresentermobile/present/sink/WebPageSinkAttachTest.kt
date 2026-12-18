@@ -62,7 +62,10 @@ class WebPageSinkAttachTest {
 
     @AfterTest
     fun cleanUp() = runBlocking {
-        sinks.forEach { it.detach(); it.dispose() }
+        sinks.forEach {
+            it.detach()
+            it.dispose()
+        }
         client.close()
     }
 
@@ -434,10 +437,12 @@ class WebPageSinkAttachTest {
 
     @Test
     fun `a server that will not bind is reported with its reason`() = runBlocking {
-        val webSink = sinkOver(mockk(relaxed = true) {
-            every { clientCount } returns MutableStateFlow(0)
-            coEvery { start(any(), any()) } throws IllegalStateException("Could not bind any port")
-        })
+        val webSink = sinkOver(
+            mockk(relaxed = true) {
+                every { clientCount } returns MutableStateFlow(0)
+                coEvery { start(any(), any()) } throws IllegalStateException("Could not bind any port")
+            },
+        )
 
         webSink.attach()
 

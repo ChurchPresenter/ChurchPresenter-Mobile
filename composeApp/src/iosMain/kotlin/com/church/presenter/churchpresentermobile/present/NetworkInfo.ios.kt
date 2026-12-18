@@ -11,13 +11,13 @@ import kotlinx.cinterop.pointed
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
+import platform.darwin.freeifaddrs
+import platform.darwin.getifaddrs
+import platform.darwin.ifaddrs
 import platform.posix.AF_INET
 import platform.posix.NI_MAXHOST
 import platform.posix.NI_NUMERICHOST
-import platform.darwin.freeifaddrs
-import platform.darwin.getifaddrs
 import platform.posix.getnameinfo
-import platform.darwin.ifaddrs
 
 private const val TAG = "NetworkInfo"
 

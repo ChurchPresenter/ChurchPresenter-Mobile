@@ -13,6 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
@@ -20,8 +25,6 @@ import com.church.presenter.churchpresentermobile.composables.model.SegmentedOpt
 import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_arrow_right_alt_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_change_history_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_chat_bubble_outline_outlined
@@ -38,12 +41,22 @@ import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_out
 import com.church.presenter.churchpresentermobile.icons.ic_polyline_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_star_border_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_timeline_outlined
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.BorderStyle
+import com.church.presenter.churchpresentermobile.model.CanvasElement
+import com.church.presenter.churchpresentermobile.model.CanvasShape
+import com.church.presenter.churchpresentermobile.model.CanvasTextAlign
+import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
+import com.church.presenter.churchpresentermobile.model.ImageAdjust
+import com.church.presenter.churchpresentermobile.model.ImagePlacement
+import com.church.presenter.churchpresentermobile.model.ImageSource
+import com.church.presenter.churchpresentermobile.model.LineEnd
+import com.church.presenter.churchpresentermobile.model.LineStyle
+import com.church.presenter.churchpresentermobile.model.ShapeFill
+import com.church.presenter.churchpresentermobile.model.StickyColor
+import com.church.presenter.churchpresentermobile.model.StickyFont
+import com.church.presenter.churchpresentermobile.model.StickySize
+import com.church.presenter.churchpresentermobile.model.TextOptions
+import com.church.presenter.churchpresentermobile.model.mixedInto
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_align_center
 import com.church.presenter.churchpresentermobile.strings.canvas_align_left
@@ -54,13 +67,10 @@ import com.church.presenter.churchpresentermobile.strings.canvas_border_dashed
 import com.church.presenter.churchpresentermobile.strings.canvas_border_none
 import com.church.presenter.churchpresentermobile.strings.canvas_border_solid
 import com.church.presenter.churchpresentermobile.strings.canvas_border_width
-import com.church.presenter.churchpresentermobile.strings.canvas_degrees
-import com.church.presenter.churchpresentermobile.strings.canvas_section_skew
-import com.church.presenter.churchpresentermobile.strings.canvas_skew_horizontal
-import com.church.presenter.churchpresentermobile.strings.canvas_skew_vertical
 import com.church.presenter.churchpresentermobile.strings.canvas_bulleted_list
 import com.church.presenter.churchpresentermobile.strings.canvas_crop
 import com.church.presenter.churchpresentermobile.strings.canvas_dashed
+import com.church.presenter.churchpresentermobile.strings.canvas_degrees
 import com.church.presenter.churchpresentermobile.strings.canvas_drop_shadow
 import com.church.presenter.churchpresentermobile.strings.canvas_end_arrow
 import com.church.presenter.churchpresentermobile.strings.canvas_end_dot
@@ -94,8 +104,11 @@ import com.church.presenter.churchpresentermobile.strings.canvas_section_handwri
 import com.church.presenter.churchpresentermobile.strings.canvas_section_insert_from
 import com.church.presenter.churchpresentermobile.strings.canvas_section_shape
 import com.church.presenter.churchpresentermobile.strings.canvas_section_size
+import com.church.presenter.churchpresentermobile.strings.canvas_section_skew
 import com.church.presenter.churchpresentermobile.strings.canvas_section_style
 import com.church.presenter.churchpresentermobile.strings.canvas_section_when_placed
+import com.church.presenter.churchpresentermobile.strings.canvas_skew_horizontal
+import com.church.presenter.churchpresentermobile.strings.canvas_skew_vertical
 import com.church.presenter.churchpresentermobile.strings.canvas_snap_shapes
 import com.church.presenter.churchpresentermobile.strings.canvas_source_camera
 import com.church.presenter.churchpresentermobile.strings.canvas_source_clipboard
@@ -108,27 +121,14 @@ import com.church.presenter.churchpresentermobile.strings.canvas_strikethrough
 import com.church.presenter.churchpresentermobile.strings.canvas_tilt_notes
 import com.church.presenter.churchpresentermobile.strings.canvas_underline
 import com.church.presenter.churchpresentermobile.strings.canvas_width
-import com.church.presenter.churchpresentermobile.model.BorderStyle
-import com.church.presenter.churchpresentermobile.model.CanvasElement
-import com.church.presenter.churchpresentermobile.model.CanvasShape
-import com.church.presenter.churchpresentermobile.model.CanvasTextAlign
-import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
-import com.church.presenter.churchpresentermobile.model.ImageAdjust
-import com.church.presenter.churchpresentermobile.model.ImagePlacement
-import com.church.presenter.churchpresentermobile.model.ImageSource
-import com.church.presenter.churchpresentermobile.model.LineEnd
-import com.church.presenter.churchpresentermobile.model.LineStyle
-import com.church.presenter.churchpresentermobile.model.ShapeFill
-import com.church.presenter.churchpresentermobile.model.StickyColor
-import com.church.presenter.churchpresentermobile.model.StickyFont
-import com.church.presenter.churchpresentermobile.model.StickySize
-import com.church.presenter.churchpresentermobile.model.TextOptions
-import com.church.presenter.churchpresentermobile.model.mixedInto
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import com.church.presenter.churchpresentermobile.viewmodel.PickableSources
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 /*
@@ -210,8 +210,8 @@ internal fun ShapesPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
         label = stringResource(Res.string.canvas_snap_shapes),
         checked = shapes.snap,
         onCheckedChange = {
-        onOptions(options.copy(shapes = shapes.copy(snap = it)))
-    },
+            onOptions(options.copy(shapes = shapes.copy(snap = it)))
+        },
     )
 }
 
@@ -294,8 +294,8 @@ internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         label = stringResource(Res.string.canvas_dashed),
         checked = line.dashed,
         onCheckedChange = {
-        onOptions(options.copy(line = line.copy(dashed = it)))
-    },
+            onOptions(options.copy(line = line.copy(dashed = it)))
+        },
     )
 }
 
@@ -406,8 +406,8 @@ internal fun TextPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         label = stringResource(Res.string.canvas_background_highlight),
         checked = text.highlight,
         onCheckedChange = {
-        set(text.copy(highlight = it))
-    },
+            set(text.copy(highlight = it))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_bulleted_list),
@@ -460,8 +460,8 @@ internal fun StickyPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
         label = stringResource(Res.string.canvas_tilt_notes),
         checked = sticky.tilt,
         onCheckedChange = {
-        onOptions(options.copy(sticky = sticky.copy(tilt = it)))
-    },
+            onOptions(options.copy(sticky = sticky.copy(tilt = it)))
+        },
     )
 }
 
@@ -514,15 +514,15 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
         label = stringResource(Res.string.canvas_rounded_corners),
         checked = image.rounded,
         onCheckedChange = {
-        onOptions(options.copy(image = image.copy(rounded = it)))
-    },
+            onOptions(options.copy(image = image.copy(rounded = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_drop_shadow),
         checked = image.shadow,
         onCheckedChange = {
-        onOptions(options.copy(image = image.copy(shadow = it)))
-    },
+            onOptions(options.copy(image = image.copy(shadow = it)))
+        },
     )
     PercentSlider(Res.string.canvas_opacity, image.opacity) {
         onOptions(options.copy(image = image.copy(opacity = it)))

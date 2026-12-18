@@ -18,12 +18,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.LocalVideo
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.VideoSound
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import kotlin.test.Test
@@ -64,21 +64,23 @@ class LocalMediaPanesTest {
         phoneSoundAvailable: Boolean = true,
         actions: MutableList<VideoAction> = mutableListOf(),
     ): MutableList<VideoAction> {
-        setContent(themed {
-            Column {
-                LocalPlayerPane(
-                    state = state,
-                    status = LocalVideoStatus.READY,
-                    positionMs = positionMs,
-                    previewCue = null,
-                    thumbnailPath = null,
-                    onScreen = onScreen,
-                    blank = blank,
-                    onAction = { actions += it },
-                    phoneSoundAvailable = phoneSoundAvailable,
-                )
-            }
-        })
+        setContent(
+            themed {
+                Column {
+                    LocalPlayerPane(
+                        state = state,
+                        status = LocalVideoStatus.READY,
+                        positionMs = positionMs,
+                        previewCue = null,
+                        thumbnailPath = null,
+                        onScreen = onScreen,
+                        blank = blank,
+                        onAction = { actions += it },
+                        phoneSoundAvailable = phoneSoundAvailable,
+                    )
+                }
+            },
+        )
         return actions
     }
 
@@ -189,20 +191,22 @@ class LocalMediaPanesTest {
 
     @Test
     fun aStillIsShownBeforeTheClipStarts() = runComposeUiTest {
-        setContent(themed {
-            Column {
-                LocalPlayerPane(
-                    state = loaded,
-                    status = LocalVideoStatus.READY,
-                    positionMs = 0L,
-                    previewCue = null,
-                    thumbnailPath = "/data/videos/v1.jpg",
-                    onScreen = false,
-                    blank = true,
-                    onAction = {},
-                )
-            }
-        })
+        setContent(
+            themed {
+                Column {
+                    LocalPlayerPane(
+                        state = loaded,
+                        status = LocalVideoStatus.READY,
+                        positionMs = 0L,
+                        previewCue = null,
+                        thumbnailPath = "/data/videos/v1.jpg",
+                        onScreen = false,
+                        blank = true,
+                        onAction = {},
+                    )
+                }
+            },
+        )
         assertTrue(exists(VideoTags.PLAY_OVERLAY))
     }
 
@@ -226,22 +230,24 @@ class LocalMediaPanesTest {
         selected: MutableList<LocalVideo> = mutableListOf(),
         deleted: MutableList<LocalVideo> = mutableListOf(),
     ) {
-        setContent(themed {
-            Column {
-                LocalVideoListPane(
-                    videos = videos,
-                    loadedId = loadedId,
-                    loopingId = loopingId,
-                    supported = supported,
-                    importProgress = importProgress,
-                    thumbnailPath = { "/data/videos/${it.id}.jpg" },
-                    onSelect = { selected += it },
-                    onDelete = { deleted += it },
-                    onPicked = {},
-                    onPickError = {},
-                )
-            }
-        })
+        setContent(
+            themed {
+                Column {
+                    LocalVideoListPane(
+                        videos = videos,
+                        loadedId = loadedId,
+                        loopingId = loopingId,
+                        supported = supported,
+                        importProgress = importProgress,
+                        thumbnailPath = { "/data/videos/${it.id}.jpg" },
+                        onSelect = { selected += it },
+                        onDelete = { deleted += it },
+                        onPicked = {},
+                        onPickError = {},
+                    )
+                }
+            },
+        )
     }
 
     @Test

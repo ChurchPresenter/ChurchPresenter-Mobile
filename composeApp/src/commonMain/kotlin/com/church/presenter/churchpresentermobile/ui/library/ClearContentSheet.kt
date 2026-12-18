@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,9 +19,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.network.WsMessageType
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.library_clear_action
@@ -44,11 +49,6 @@ import com.church.presenter.churchpresentermobile.strings.library_clear_songs_co
 import com.church.presenter.churchpresentermobile.strings.library_clear_songs_confirm_title
 import com.church.presenter.churchpresentermobile.strings.library_clear_songs_detail
 import com.church.presenter.churchpresentermobile.strings.library_clear_title
-import com.church.presenter.churchpresentermobile.library.LibraryRepository
-import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.network.WsMessageType
-import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar

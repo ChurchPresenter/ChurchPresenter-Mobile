@@ -2,8 +2,8 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.church.presenter.churchpresentermobile.generateUUID
-import com.church.presenter.churchpresentermobile.library.DocxText
 import com.church.presenter.churchpresentermobile.library.CpsetSerializer
+import com.church.presenter.churchpresentermobile.library.DocxText
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.SongBatchParser
 import com.church.presenter.churchpresentermobile.model.CPSET_EXTENSION
@@ -91,7 +91,7 @@ class LibraryShareViewModel(
         }
 
         _uiState.value = ShareUiState.Previewing(
-            CpsetSerializer.preview(document, repository.library.value)
+            CpsetSerializer.preview(document, repository.library.value),
         )
     }
 

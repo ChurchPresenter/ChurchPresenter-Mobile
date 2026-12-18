@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.ImageSource
+import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import com.church.presenter.churchpresentermobile.viewmodel.SelectionAction
 
 /**

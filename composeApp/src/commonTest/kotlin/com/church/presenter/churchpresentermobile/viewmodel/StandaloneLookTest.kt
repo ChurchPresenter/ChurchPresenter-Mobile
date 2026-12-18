@@ -3,30 +3,30 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideKind
-import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
-import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
 import com.church.presenter.churchpresentermobile.model.SlideTheme
-import com.church.presenter.churchpresentermobile.model.SlideBackdrop
+import com.church.presenter.churchpresentermobile.model.SlideVerticalAlign
+import com.church.presenter.churchpresentermobile.model.showsReference
+import com.church.presenter.churchpresentermobile.network.PickedMediaFile
+import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
-import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
-import com.church.presenter.churchpresentermobile.network.PickedMediaFile
-import io.ktor.utils.io.writeFully
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColorOrNull
 import com.church.presenter.churchpresentermobile.ui.standalone.rgbToHex
 import com.church.presenter.churchpresentermobile.ui.standalone.toRgbHex
-import kotlin.math.roundToInt
+import io.ktor.utils.io.writeFully
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -230,8 +230,11 @@ class StandaloneLookTest {
         viewModel.setBackdrop(SlideBackdrop.GRADIENT)
         viewModel.setBackdrop(SlideBackdrop.IMAGE)
 
-        assertEquals("http://192.168.1.50:8080/photo/id-0", engine.backdropUrl.value,
-            "switching away and back must not lose the photo")
+        assertEquals(
+            "http://192.168.1.50:8080/photo/id-0",
+            engine.backdropUrl.value,
+            "switching away and back must not lose the photo",
+        )
     }
 
     @Test

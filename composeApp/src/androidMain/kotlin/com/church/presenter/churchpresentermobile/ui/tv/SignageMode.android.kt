@@ -30,10 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.tv_signage_pair_body
-import com.church.presenter.churchpresentermobile.strings.tv_signage_pair_title
-import com.church.presenter.churchpresentermobile.strings.tv_signage_searching
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.createWebSocketClient
@@ -45,6 +41,10 @@ import com.church.presenter.churchpresentermobile.signage.SignageConnection
 import com.church.presenter.churchpresentermobile.signage.SignagePlayer
 import com.church.presenter.churchpresentermobile.signage.SignageScreen
 import com.church.presenter.churchpresentermobile.signage.SignageStore
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.tv_signage_pair_body
+import com.church.presenter.churchpresentermobile.strings.tv_signage_pair_title
+import com.church.presenter.churchpresentermobile.strings.tv_signage_searching
 import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.KeepScreenOn
 import com.church.presenter.churchpresentermobile.tv.ServiceFinder

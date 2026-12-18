@@ -2,15 +2,15 @@ package com.church.presenter.churchpresentermobile.ui.bibles
 
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.CatalogSnapshot
+import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogFilter
-import com.church.presenter.churchpresentermobile.viewmodel.ConvertBibleViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.GetBiblesViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogRow
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogView
+import com.church.presenter.churchpresentermobile.viewmodel.ConvertBibleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ConvertPhase
+import com.church.presenter.churchpresentermobile.viewmodel.GetBiblesViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.PickedBible
-import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 
 /*
  * The plain state and callback bundles the Bible downloads screens are drawn from — gathered

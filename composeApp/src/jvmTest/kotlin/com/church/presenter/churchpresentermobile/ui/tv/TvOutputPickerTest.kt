@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
-import com.church.presenter.churchpresentermobile.ui.type
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -12,6 +11,7 @@ import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
+import com.church.presenter.churchpresentermobile.ui.type
 import kotlinx.coroutines.awaitCancellation
 import kotlin.test.Test
 import kotlin.test.assertEquals

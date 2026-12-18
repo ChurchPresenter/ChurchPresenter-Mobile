@@ -330,7 +330,10 @@ class WebPageSinkServingTest {
             photos = { _ -> null },
             address = { "192.168.1.50" },
             loadAssets = { bundledAssets() },
-            serverFactory = { _, _ -> sawPhotos = true; server },
+            serverFactory = { _, _ ->
+                sawPhotos = true
+                server
+            },
         )
 
         sink.attach()
@@ -346,7 +349,10 @@ class WebPageSinkServingTest {
             preferredPort = 8080,
             address = { "192.168.1.50" },
             loadAssets = { bundledAssets() },
-            serverFactory = { assets, _ -> handed = !assets.isEmpty; server },
+            serverFactory = { assets, _ ->
+                handed = !assets.isEmpty
+                server
+            },
         )
 
         sink.attach()
@@ -359,7 +365,10 @@ class WebPageSinkServingTest {
         // Building one for a bundle that has no page in it would bind a port to
         // serve nothing.
         var loaded = 0
-        val sink = webSink(loadAssets = { loaded++; bundledAssets() })
+        val sink = webSink(loadAssets = {
+            loaded++
+            bundledAssets()
+        })
 
         sink.attach()
 

@@ -1,16 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
-import kotlin.math.roundToInt
-import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
-import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
-import com.church.presenter.churchpresentermobile.composables.progress.UploadOverlay
-import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,19 +14,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add_photo_alternate
-import com.church.presenter.churchpresentermobile.icons.ic_block
-import org.jetbrains.compose.resources.vectorResource
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -44,25 +30,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.action_cancel
-import com.church.presenter.churchpresentermobile.strings.pictures_loading_error
-import com.church.presenter.churchpresentermobile.strings.pictures_no_items
-import com.church.presenter.churchpresentermobile.strings.pictures_photos
-import com.church.presenter.churchpresentermobile.strings.pictures_pick_from_device
-import com.church.presenter.churchpresentermobile.strings.pictures_retry
-import com.church.presenter.churchpresentermobile.strings.pictures_uploading
-import com.church.presenter.churchpresentermobile.strings.upload_blocked_toast
-import com.church.presenter.churchpresentermobile.strings.upload_overlay_photo_counter
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.ImageLoader
 import coil3.compose.AsyncImagePainter
 import coil3.compose.LocalPlatformContext
@@ -72,16 +45,45 @@ import coil3.network.httpHeaders
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import coil3.size.Scale
-import kotlinx.coroutines.launch
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
-import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.progress.UploadOverlay
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add_photo_alternate
+import com.church.presenter.churchpresentermobile.icons.ic_block
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.PictureImage
+import com.church.presenter.churchpresentermobile.model.PicturesFolder
 import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_cancel
+import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
+import com.church.presenter.churchpresentermobile.strings.pictures_loading_error
+import com.church.presenter.churchpresentermobile.strings.pictures_no_items
+import com.church.presenter.churchpresentermobile.strings.pictures_photos
+import com.church.presenter.churchpresentermobile.strings.pictures_pick_from_device
+import com.church.presenter.churchpresentermobile.strings.pictures_retry
+import com.church.presenter.churchpresentermobile.strings.pictures_uploading
+import com.church.presenter.churchpresentermobile.strings.upload_blocked_toast
+import com.church.presenter.churchpresentermobile.strings.upload_overlay_photo_counter
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.viewmodel.PicturesViewModel
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
+import kotlin.math.roundToInt
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 private const val GRID_COLUMNS = 3
 
@@ -114,7 +116,7 @@ fun PicturesScreen(
     onScheduleRefresh: () -> Unit = {},
     canUploadFiles: Boolean = false,
     providedViewModel: PicturesViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Use the session-scoped ViewModel passed from App.kt when available.
     // The internal fallback is only here so the composable still works in
@@ -124,18 +126,16 @@ fun PicturesScreen(
             PicturesViewModel(appSettings, ServerEventService(appSettings), isDemoMode)
         }
 
-    // React to settings changes – rebuild the service and reload
-    LaunchedEffect(settingsSaveToken) {
-        if (settingsSaveToken > 0) viewModel.onSettingsSaved()
-    }
-
-    // React to schedule navigation – load the specific folder and scroll to the image
-    LaunchedEffect(pendingNavFolderId, pendingNavImageIndex) {
-        if (pendingNavFolderId != null || pendingNavImageIndex != null) {
-            viewModel.navigateTo(pendingNavFolderId, pendingNavImageIndex)
+    PicturesNavigationEffects(
+        settingsSaveToken = settingsSaveToken,
+        pendingNavFolderId = pendingNavFolderId,
+        pendingNavImageIndex = pendingNavImageIndex,
+        onSettingsSaved = { viewModel.onSettingsSaved() },
+        onNavigate = { folderId, imageIndex ->
+            viewModel.navigateTo(folderId, imageIndex)
             onPendingNavHandled()
-        }
-    }
+        },
+    )
 
     val folder by viewModel.folder.collectAsState()
     val selectedImage by viewModel.selectedImage.collectAsState()
@@ -144,7 +144,6 @@ fun PicturesScreen(
     val error by viewModel.error.collectAsState()
     val isProjecting by viewModel.isProjecting.collectAsState()
     val pendingRequests by viewModel.pendingRequests.collectAsState()
-    val scheduleAdded by viewModel.scheduleAdded.collectAsState()
     val isUploading by viewModel.isUploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
     val uploadPhotoIndex by viewModel.uploadPhotoIndex.collectAsState()
@@ -162,7 +161,88 @@ fun PicturesScreen(
     // Grid state for programmatic scrolling when navigating from schedule
     val gridState = rememberLazyGridState()
 
-    // Scroll to + auto-select the pending image once the folder data arrives.
+    PicturesScrollEffect(
+        pendingScrollIndex = pendingScrollIndex,
+        folder = folder,
+        gridState = gridState,
+        onSelect = { image -> viewModel.selectPicture(image) },
+        onScrollHandled = { viewModel.onPendingScrollHandled() },
+    )
+
+    val colors = LocalAppColors.current
+    Box(modifier = modifier.fillMaxSize().background(colors.background)) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            // ── Error banner ──────────────────────────────────────────────
+            if (error != null) {
+                PicturesErrorBanner(error = error, onRetry = { viewModel.loadPictures() })
+            }
+
+            // ── Content ───────────────────────────────────────────────────
+            PullToRefresh(
+                refreshing = isLoading,
+                onRefresh = { viewModel.loadPictures(folder?.folderId) },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) {
+                PicturesContent(
+                    folder = folder,
+                    isLoading = isLoading,
+                    gridState = gridState,
+                    selectedImage = selectedImage,
+                    imageLoader = imageLoader,
+                    appSettings = appSettings,
+                    onSelect = { image -> viewModel.selectPicture(image) },
+                )
+            }
+        } // end Column
+
+        // ── Action buttons (bottom-right, above snackbar) ─────────────────
+        PicturesActionButtons(
+            canUploadFiles = canUploadFiles,
+            isUploading = isUploading,
+            projectBusy = DesktopRequest.PROJECT in pendingRequests,
+            scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
+            isProjecting = isProjecting,
+            onToggleProjecting = {
+                if (isProjecting) {
+                    viewModel.clearDisplay()
+                } else {
+                    selectedImage?.let { viewModel.selectPicture(it) }
+                }
+            },
+            onAddToSchedule = { viewModel.addToSchedule() },
+            onPhotoPicked = { photos ->
+                if (photos.isNotEmpty()) viewModel.uploadDevicePhotos(photos)
+            },
+            onUploadBlocked = {
+                coroutineScope.launch {
+                    toastState.show(uploadBlockedMsg)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomEnd),
+        )
+
+        // Non-dismissible upload overlay — shown until the upload completes
+        TopToastHost(toastState)
+
+        if (isUploading) {
+            PicturesUploadOverlay(
+                progress = uploadProgress,
+                photoIndex = uploadPhotoIndex,
+                photoTotal = uploadPhotoTotal,
+            )
+        }
+    } // end Box
+}
+
+/** Scrolls to and selects the image a schedule navigation asked for, once the folder has arrived. */
+@Composable
+private fun PicturesScrollEffect(
+    pendingScrollIndex: Int?,
+    folder: PicturesFolder?,
+    gridState: LazyGridState,
+    onSelect: (PictureImage) -> Unit,
+    onScrollHandled: () -> Unit,
+) {
     LaunchedEffect(pendingScrollIndex, folder) {
         val idx = pendingScrollIndex ?: return@LaunchedEffect
         val currentFolder = folder ?: return@LaunchedEffect
@@ -172,207 +252,235 @@ fun PicturesScreen(
             // +1 because the first grid item is the folder-header span row
             gridState.animateScrollToItem(listPos + 1)
         }
-        if (image != null) viewModel.selectPicture(image)
-        viewModel.onPendingScrollHandled()
+        if (image != null) onSelect(image)
+        onScrollHandled()
     }
+}
 
+/**
+ * The effects that react to the screen's inputs: a settings save rebuilds the service and reloads,
+ * and a schedule navigation loads the folder and scrolls to the image.
+ */
+@Composable
+private fun PicturesNavigationEffects(
+    settingsSaveToken: Int,
+    pendingNavFolderId: String?,
+    pendingNavImageIndex: Int?,
+    onSettingsSaved: () -> Unit,
+    onNavigate: (folderId: String?, imageIndex: Int?) -> Unit,
+) {
+    LaunchedEffect(settingsSaveToken) {
+        if (settingsSaveToken > 0) onSettingsSaved()
+    }
+    LaunchedEffect(pendingNavFolderId, pendingNavImageIndex) {
+        if (pendingNavFolderId != null || pendingNavImageIndex != null) {
+            onNavigate(pendingNavFolderId, pendingNavImageIndex)
+        }
+    }
+}
+
+@Composable
+private fun PicturesErrorBanner(error: String?, onRetry: () -> Unit) {
     val colors = LocalAppColors.current
-    Box(modifier = modifier.fillMaxSize().background(colors.background)) {
-        Column(modifier = Modifier.fillMaxSize()) {
-        // ── Error banner ──────────────────────────────────────────────
-        if (error != null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
-                    .clip(AppTheme.shapes.radius12)
-                    .background(colors.danger.copy(alpha = 0.12f))
-                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
+            .clip(AppTheme.shapes.radius12)
+            .background(colors.danger.copy(alpha = 0.12f))
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = error ?: stringResource(Res.string.pictures_loading_error),
+            color = colors.danger,
+            style = AppTheme.typography.caption,
+            modifier = Modifier.weight(1f).testTag(UiTags.PICTURES_ERROR),
+        )
+        StandardButton(
+            text = stringResource(Res.string.pictures_retry),
+            onClick = onRetry,
+            modifier = Modifier.testTag(UiTags.PICTURES_RETRY),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
+        )
+    }
+}
+
+@Composable
+private fun PicturesContent(
+    folder: PicturesFolder?,
+    isLoading: Boolean,
+    gridState: LazyGridState,
+    selectedImage: PictureImage?,
+    imageLoader: ImageLoader,
+    appSettings: AppSettings,
+    onSelect: (PictureImage) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    // Captured in a local val so the non-null smart cast holds inside
+    // all item/items lambdas, even if the StateFlow emits null mid-frame.
+    val currentFolder = folder
+    when {
+        currentFolder != null && currentFolder.allImages.isNotEmpty() -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(GRID_COLUMNS),
+                state = gridState,
+                modifier = Modifier.fillMaxSize().padding(horizontal = AppTheme.spacing.spacing12),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
             ) {
-                Text(
-                    text = error ?: stringResource(Res.string.pictures_loading_error),
-                    color = colors.danger,
-                    style = AppTheme.typography.caption,
-                    modifier = Modifier.weight(1f).testTag(UiTags.PICTURES_ERROR)
-                )
-                StandardButton(
-                    text = stringResource(Res.string.pictures_retry),
-                    onClick = { viewModel.loadPictures() },
-                    modifier = Modifier.testTag(UiTags.PICTURES_RETRY),
-                    hierarchy = ButtonHierarchy.Tertiary,
-                    intent = ButtonIntent.Critical,
-                )
-            }
-        }
-
-        // ── Content ───────────────────────────────────────────────────
-        PullToRefresh(
-            refreshing = isLoading,
-            onRefresh = { viewModel.loadPictures(folder?.folderId) },
-            modifier = Modifier.weight(1f).fillMaxWidth()
-        ) {
-            when {
-                folder != null && folder!!.allImages.isNotEmpty() -> {
-                    // Capture in a local val so the non-null smart cast holds inside
-                    // all item/items lambdas, even if the StateFlow emits null mid-frame.
-                    val currentFolder = folder!!
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(GRID_COLUMNS),
-                        state = gridState,
-                        modifier = Modifier.fillMaxSize().padding(horizontal = AppTheme.spacing.spacing12),
-                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
-                        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
-                    ) {
-                        // ── Folder header (overline) ──────────────────────
-                        item(span = { GridItemSpan(maxLineSpan) }) {
-                            OverlineRow(
-                                label = currentFolder.displayName,
-                                trailing = "${currentFolder.totalImages} ${stringResource(Res.string.pictures_photos)}",
-                                modifier = Modifier
-                                    .padding(
-                                        start = AppTheme.spacing.spacing08,
-                                        end = AppTheme.spacing.spacing08,
-                                        top = AppTheme.spacing.spacing04,
-                                        bottom = AppTheme.spacing.spacing08,
-                                    )
-                                    .testTag(UiTags.PICTURES_FOLDER)
+                // ── Folder header (overline) ──────────────────────
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    OverlineRow(
+                        label = currentFolder.displayName,
+                        trailing = "${currentFolder.totalImages} ${stringResource(Res.string.pictures_photos)}",
+                        modifier = Modifier
+                            .padding(
+                                start = AppTheme.spacing.spacing08,
+                                end = AppTheme.spacing.spacing08,
+                                top = AppTheme.spacing.spacing04,
+                                bottom = AppTheme.spacing.spacing08,
                             )
-                        }
-
-                        // ── Image grid ────────────────────────────────────
-                        items(
-                            items = currentFolder.allImages,
-                            key = { it.index }
-                        ) { image ->
-                            PictureCell(
-                                image = image,
-                                imageLoader = imageLoader,
-                                apiKey = appSettings.apiKey,
-                                deviceId = appSettings.deviceId,
-                                isSelected = selectedImage?.let { sel ->
-                                    if (sel.fileName != null && image.fileName != null) sel.fileName == image.fileName
-                                    else sel.index == image.index
-                                } ?: false,
-                                onTap = { viewModel.selectPicture(image) },
-                                modifier = Modifier.testTag(UiTags.pictureCell(image.index)),
-                            )
-                        }
-                    }
-                }
-                !isLoading -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
-                            text = stringResource(Res.string.pictures_no_items),
-                            color = colors.muted,
-                            style = AppTheme.typography.labelLargeRegular,
-                            modifier = Modifier.testTag(UiTags.PICTURES_EMPTY)
-                        )
-                    }
-                }
-                // else: isLoading with no data — PTR indicator handles visual feedback
-            }
-        }
-    }   // end Column
-
-        // ── Action buttons (bottom-right, above snackbar) ─────────────────
-        // When uploads are blocked the real PhotoPickerLauncher is never composed,
-        // so the OS photo picker cannot be presented under any timing condition.
-        if (canUploadFiles) {
-            PhotoPickerLauncher(
-                onPhotoPicked = { photos ->
-                    if (photos.isNotEmpty()) viewModel.uploadDevicePhotos(photos)
-                }
-            ) { launchPicker ->
-                ContentActionButtons(
-                    projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                    scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                    isProjecting       = isProjecting,
-                    onToggleProjecting = {
-                        if (isProjecting) viewModel.clearDisplay()
-                        else selectedImage?.let { viewModel.selectPicture(it) }
-                    },
-                    onAddToSchedule    = { viewModel.addToSchedule() },
-                    modifier           = Modifier.align(Alignment.BottomEnd),
-                    extraLeadingContent = {
-                        // From Device FAB — picker is live
-                        if (isUploading) {
-                            // Uploading: the same button, waiting, so it cannot start a second upload.
-                            FloatingActionButton(
-                                icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
-                                contentDescription = stringResource(Res.string.pictures_pick_from_device),
-                                intent = ButtonIntent.Neutral,
-                                onClick = {},
-                                modifier = Modifier.testTag(UiTags.PICTURES_UPLOADING),
-                                loading = true,
-                                loadingDescription = stringResource(Res.string.cd_waiting_for_desktop),
-                            )
-                        } else {
-                            FloatingActionButton(
-                                icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
-                                contentDescription = stringResource(Res.string.pictures_pick_from_device),
-                                intent = ButtonIntent.Neutral,
-                                onClick = { launchPicker() },
-                                modifier = Modifier.testTag(UiTags.PICTURES_PICK),
-                            )
-                        }
-                    }
-                )
-            }
-        } else {
-            // Upload blocked — render a standalone FAB with NO picker wired up.
-            // Tapping it shows the "upload disabled" snackbar; the OS picker is
-            // never registered and therefore can never be presented.
-            ContentActionButtons(
-                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                isProjecting       = isProjecting,
-                onToggleProjecting = {
-                    if (isProjecting) viewModel.clearDisplay()
-                    else selectedImage?.let { viewModel.selectPicture(it) }
-                },
-                onAddToSchedule    = { viewModel.addToSchedule() },
-                modifier           = Modifier.align(Alignment.BottomEnd),
-                extraLeadingContent = {
-                    FloatingActionButton(
-                        icon = vectorResource(IconsRes.drawable.ic_block),
-                        contentDescription = stringResource(Res.string.pictures_pick_from_device),
-                        intent = ButtonIntent.Neutral,
-                        modifier = Modifier.testTag(UiTags.PICTURES_PICK_BLOCKED),
-                        onClick = {
-                            coroutineScope.launch {
-                                toastState.show(uploadBlockedMsg)
-                            }
-                        },
+                            .testTag(UiTags.PICTURES_FOLDER),
                     )
                 }
+
+                // ── Image grid ────────────────────────────────────
+                items(
+                    items = currentFolder.allImages,
+                    key = { it.index },
+                ) { image ->
+                    PictureCell(
+                        image = image,
+                        imageLoader = imageLoader,
+                        apiKey = appSettings.apiKey,
+                        deviceId = appSettings.deviceId,
+                        isSelected = selectedImage?.let { sel ->
+                            if (sel.fileName != null && image.fileName != null) {
+                                sel.fileName == image.fileName
+                            } else {
+                                sel.index == image.index
+                            }
+                        } ?: false,
+                        onTap = { onSelect(image) },
+                        modifier = Modifier.testTag(UiTags.pictureCell(image.index)),
+                    )
+                }
+            }
+        }
+        !isLoading -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(
+                    text = stringResource(Res.string.pictures_no_items),
+                    color = colors.muted,
+                    style = AppTheme.typography.labelLargeRegular,
+                    modifier = Modifier.testTag(UiTags.PICTURES_EMPTY),
+                )
+            }
+        }
+        // else: isLoading with no data — PTR indicator handles visual feedback
+    }
+}
+
+/**
+ * The Go Live / schedule buttons plus the "from device" FAB. When uploads are
+ * blocked the real [PhotoPickerLauncher] is never composed, so the OS photo
+ * picker cannot be presented under any timing condition.
+ */
+@Composable
+private fun PicturesActionButtons(
+    canUploadFiles: Boolean,
+    isUploading: Boolean,
+    projectBusy: Boolean,
+    scheduleBusy: Boolean,
+    isProjecting: Boolean,
+    onToggleProjecting: () -> Unit,
+    onAddToSchedule: () -> Unit,
+    onPhotoPicked: OnPhotoPickedCallback,
+    onUploadBlocked: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (canUploadFiles) {
+        PhotoPickerLauncher(onPhotoPicked = onPhotoPicked) { launchPicker ->
+            ContentActionButtons(
+                projectBusy = projectBusy,
+                scheduleBusy = scheduleBusy,
+                isProjecting = isProjecting,
+                onToggleProjecting = onToggleProjecting,
+                onAddToSchedule = onAddToSchedule,
+                modifier = modifier,
+                extraLeadingContent = {
+                    // From Device FAB — picker is live
+                    if (isUploading) {
+                        // Uploading: the same button, waiting, so it cannot start a second upload.
+                        FloatingActionButton(
+                            icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
+                            contentDescription = stringResource(Res.string.pictures_pick_from_device),
+                            intent = ButtonIntent.Neutral,
+                            onClick = {},
+                            modifier = Modifier.testTag(UiTags.PICTURES_UPLOADING),
+                            loading = true,
+                            loadingDescription = stringResource(Res.string.cd_waiting_for_desktop),
+                        )
+                    } else {
+                        FloatingActionButton(
+                            icon = vectorResource(IconsRes.drawable.ic_add_photo_alternate),
+                            contentDescription = stringResource(Res.string.pictures_pick_from_device),
+                            intent = ButtonIntent.Neutral,
+                            onClick = { launchPicker() },
+                            modifier = Modifier.testTag(UiTags.PICTURES_PICK),
+                        )
+                    }
+                },
             )
         }
+    } else {
+        // Upload blocked — render a standalone FAB with NO picker wired up.
+        // Tapping it shows the "upload disabled" snackbar; the OS picker is
+        // never registered and therefore can never be presented.
+        ContentActionButtons(
+            projectBusy = projectBusy,
+            scheduleBusy = scheduleBusy,
+            isProjecting = isProjecting,
+            onToggleProjecting = onToggleProjecting,
+            onAddToSchedule = onAddToSchedule,
+            modifier = modifier,
+            extraLeadingContent = {
+                FloatingActionButton(
+                    icon = vectorResource(IconsRes.drawable.ic_block),
+                    contentDescription = stringResource(Res.string.pictures_pick_from_device),
+                    intent = ButtonIntent.Neutral,
+                    modifier = Modifier.testTag(UiTags.PICTURES_PICK_BLOCKED),
+                    onClick = onUploadBlocked,
+                )
+            },
+        )
+    }
+}
 
-        // Non-dismissible upload overlay — shown until the upload completes
-        TopToastHost(toastState)
-
-        if (isUploading) {
-            val detail = if (uploadPhotoTotal > 1) {
-                stringResource(Res.string.upload_overlay_photo_counter, uploadPhotoIndex, uploadPhotoTotal)
-            } else null
-            UploadOverlay(
-                title = stringResource(Res.string.pictures_uploading),
-                progress = uploadProgress,
-                status = ProgressStatus.Running,
-                labels = UploadOverlayLabels(
-                    retry = stringResource(Res.string.pictures_retry),
-                    cancel = stringResource(Res.string.action_cancel),
-                ),
-                onRetry = {},
-                onCancel = {},
-                detail = listOfNotNull(uploadProgress?.let { "${(it * PERCENT).roundToInt()}%" }, detail)
-                    .joinToString(" · ")
-                    .ifEmpty { null },
-            )
-        }
-    }   // end Box
+@Composable
+private fun PicturesUploadOverlay(progress: Float?, photoIndex: Int, photoTotal: Int) {
+    val detail = if (photoTotal > 1) {
+        stringResource(Res.string.upload_overlay_photo_counter, photoIndex, photoTotal)
+    } else {
+        null
+    }
+    UploadOverlay(
+        title = stringResource(Res.string.pictures_uploading),
+        progress = progress,
+        status = ProgressStatus.Running,
+        labels = UploadOverlayLabels(
+            retry = stringResource(Res.string.pictures_retry),
+            cancel = stringResource(Res.string.action_cancel),
+        ),
+        onRetry = {},
+        onCancel = {},
+        detail = listOfNotNull(progress?.let { "${(it * PERCENT).roundToInt()}%" }, detail)
+            .joinToString(" · ")
+            .ifEmpty { null },
+    )
 }
 
 @OptIn(ExperimentalTime::class)
@@ -421,19 +529,21 @@ private fun PictureCell(
             .semantics { selected = isSelected }
             .clickable { onTap() }
             .then(
-                if (isSelected) Modifier.border(3.dp, selectedBorderColor, AppTheme.shapes.radius08)
-                else Modifier
-            )
+                if (isSelected) {
+                    Modifier.border(3.dp, selectedBorderColor, AppTheme.shapes.radius08)
+                } else {
+                    Modifier
+                },
+            ),
     ) {
         val state by painter.state.collectAsState()
         when (state) {
-            is AsyncImagePainter.State.Loading,
-            AsyncImagePainter.State.Empty -> {
+            is AsyncImagePainter.State.Loading, AsyncImagePainter.State.Empty -> {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     ProgressSpinner(
                         size = SpinnerSize.Inline,
@@ -444,7 +554,7 @@ private fun PictureCell(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(colors.danger.copy(alpha = 0.12f))
+                        .background(colors.danger.copy(alpha = 0.12f)),
                 )
             }
             else -> SubcomposeAsyncImageContent()

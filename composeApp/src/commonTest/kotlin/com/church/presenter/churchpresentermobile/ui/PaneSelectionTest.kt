@@ -1,14 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.MoreDestination
-import androidx.compose.material3.Text
-import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.ui.library.LibraryTwoPane
 import kotlin.test.Test
 import kotlin.test.assertEquals

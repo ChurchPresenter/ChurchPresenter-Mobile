@@ -1,35 +1,35 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.LocalVideo
+import com.church.presenter.churchpresentermobile.model.NamedTheme
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideDeck
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.NamedTheme
-import com.church.presenter.churchpresentermobile.model.SlideThemePresets
-import com.church.presenter.churchpresentermobile.util.Logger
 import com.church.presenter.churchpresentermobile.model.SlideTheme
+import com.church.presenter.churchpresentermobile.model.SlideThemePresets
+import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.SinkRegistry
+import com.church.presenter.churchpresentermobile.present.SinkStatus
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.StoredPhoto
+import com.church.presenter.churchpresentermobile.present.VIDEO_ROUTE
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
+import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import androidx.lifecycle.viewModelScope
-import com.church.presenter.churchpresentermobile.present.PhotoLibrary
-import com.church.presenter.churchpresentermobile.present.StoredPhoto
-import com.church.presenter.churchpresentermobile.present.VIDEO_ROUTE
-import com.church.presenter.churchpresentermobile.present.VideoLibrary
-import com.church.presenter.churchpresentermobile.model.LocalVideo
-import com.church.presenter.churchpresentermobile.present.SinkRegistry
-import com.church.presenter.churchpresentermobile.present.SinkStatus
-import com.church.presenter.churchpresentermobile.present.StandaloneEngine
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 
 /**
  * Backs the standalone controller screen.
@@ -214,11 +214,11 @@ class StandaloneViewModel(
      */
     private fun restoreBackdrop(named: NamedTheme) {
         val media = named.backdropMedia
-        when (named.backdrop) {
+        when (val backdrop = named.backdrop) {
             null -> Unit
             SlideBackdrop.IMAGE -> backdropPhotos.value.firstOrNull { it.id == media }?.let(::setImageBackdrop)
             SlideBackdrop.VIDEO -> backdropVideos.value.firstOrNull { it.fileName == media }?.let(::setVideoBackdrop)
-            else -> engine.setBackdrop(named.backdrop)
+            else -> engine.setBackdrop(backdrop)
         }
     }
 
@@ -325,4 +325,8 @@ private fun carryOldReferenceSetting(theme: SlideTheme, storedJson: String): Sli
 
 private const val TAG = "StandaloneViewModel"
 
-private val themeJson = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+private val themeJson = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+    encodeDefaults = true
+}

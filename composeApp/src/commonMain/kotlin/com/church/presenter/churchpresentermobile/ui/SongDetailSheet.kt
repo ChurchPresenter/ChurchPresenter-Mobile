@@ -1,13 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
-import com.church.presenter.churchpresentermobile.composables.model.TagIntent
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,30 +17,36 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.library.Chords
+import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
+import com.church.presenter.churchpresentermobile.model.SongDetail
+import com.church.presenter.churchpresentermobile.model.SongVerse
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.label_live
 import com.church.presenter.churchpresentermobile.strings.song_detail_no_lyrics
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
-import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
-import com.church.presenter.churchpresentermobile.model.SongDetail
-import com.church.presenter.churchpresentermobile.model.SongVerse
-import com.church.presenter.churchpresentermobile.library.Chords
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import org.jetbrains.compose.resources.stringResource
 
 /** Verses are dimmed until projecting is on — a tap would not reach the screen. */
@@ -91,12 +91,12 @@ fun SongDetailScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(colors.background)
+                .background(colors.background),
         ) {
             when {
                 isLoading -> Box(
                     modifier = Modifier.fillMaxSize().testTag(UiTags.SONG_DETAIL_LOADING),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     ProgressSpinner(
                         size = SpinnerSize.Large,
@@ -107,12 +107,13 @@ fun SongDetailScreen(
                     modifier = Modifier.fillMaxSize().testTag(
                         UiTags.SONG_DETAIL_ERROR,
                     ).padding(AppTheme.spacing.spacing32),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = error,
                         color = colors.danger,
-                        style = AppTheme.typography.bodyMedium)
+                        style = AppTheme.typography.bodyMedium,
+                    )
                 }
 
                 detail != null -> {
@@ -137,14 +138,15 @@ fun SongDetailScreen(
                         LazyColumn(
                             state = plainState,
                             modifier = Modifier.fillMaxSize().verticalScrollbar(plainState),
-                            contentPadding = PaddingValues(AppTheme.spacing.spacing16)
+                            contentPadding = PaddingValues(AppTheme.spacing.spacing16),
                         ) {
                             item {
                                 Text(
                                     modifier = Modifier.testTag(UiTags.SONG_DETAIL_PLAIN_TEXT),
                                     text = detail.plainText!!,
                                     color = colors.secondary,
-                                    style = AppTheme.typography.bodyMedium)
+                                    style = AppTheme.typography.bodyMedium,
+                                )
                             }
                         }
                     } else {
@@ -152,13 +154,13 @@ fun SongDetailScreen(
                             modifier = Modifier.fillMaxSize().testTag(
                                 UiTags.SONG_DETAIL_NO_LYRICS,
                             ).padding(AppTheme.spacing.spacing32),
-                            contentAlignment = Alignment.Center
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 text = stringResource(Res.string.song_detail_no_lyrics),
                                 color = colors.muted,
                                 style = AppTheme.typography.bodyMedium,
-                                fontStyle = FontStyle.Italic
+                                fontStyle = FontStyle.Italic,
                             )
                         }
                     }
@@ -168,13 +170,13 @@ fun SongDetailScreen(
 
         // ── Action buttons (bottom-right, above snackbar) ─────────────────
         ContentActionButtons(
-            isProjecting       = isProjecting,
+            isProjecting = isProjecting,
             onToggleProjecting = onToggleProjecting,
-            onAddToSchedule    = onAddToSchedule,
-            onClearDisplay     = onClearDisplay,
-            modifier           = Modifier.align(Alignment.BottomEnd),
-            projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-            scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
+            onAddToSchedule = onAddToSchedule,
+            onClearDisplay = onClearDisplay,
+            modifier = Modifier.align(Alignment.BottomEnd),
+            projectBusy = DesktopRequest.PROJECT in pendingRequests,
+            scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
         )
     }
 }
@@ -210,7 +212,7 @@ private fun VerseGrid(
                 end = AppTheme.spacing.spacing16,
                 top = AppTheme.spacing.spacing16,
                 bottom = 200.dp,
-            )
+            ),
         ) {
             if (notes != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { SongNotesCard(notes) }
@@ -224,7 +226,7 @@ private fun VerseGrid(
                     isSelected = isProjecting && selectedVerseIndex == index,
                     isProjecting = isProjecting,
                     showChords = showChords,
-                    onClick = { onVerseSelected(index) }
+                    onClick = { onVerseSelected(index) },
                 )
             }
         }
@@ -278,7 +280,7 @@ private fun VerseCard(
     isSelected: Boolean,
     isProjecting: Boolean,
     showChords: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16
@@ -292,16 +294,16 @@ private fun VerseCard(
             .border(
                 width = if (isSelected) 1.5.dp else 1.dp,
                 color = if (isSelected) colors.accent else colors.borderSubtle,
-                shape = shape
+                shape = shape,
             )
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
             // A section the song's order leaves out is still listed, faded, so it can be called for.
-            .alpha(if (verse.skipped && !isSelected) SKIPPED_VERSE_ALPHA else 1f)
+            .alpha(if (verse.skipped && !isSelected) SKIPPED_VERSE_ALPHA else 1f),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = label.uppercase(),
@@ -310,11 +312,13 @@ private fun VerseCard(
             )
             if (cue != null) SectionCueChip(cue, Modifier.weight(1f, fill = false).testTag(UiTags.verseCue(index)))
             Spacer(modifier = Modifier.weight(1f))
-            if (isSelected) Tag(
-                text = stringResource(Res.string.label_live),
-                modifier = Modifier.testTag(UiTags.verseLivePill(index)),
-                intent = TagIntent.Success,
-            )
+            if (isSelected) {
+                Tag(
+                    text = stringResource(Res.string.label_live),
+                    modifier = Modifier.testTag(UiTags.verseLivePill(index)),
+                    intent = TagIntent.Success,
+                )
+            }
         }
         Spacer(modifier = Modifier.height(AppTheme.spacing.spacing08))
         // Songs copied from the computer still carry their chord markup, so the

@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_calendar_month_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
@@ -10,6 +9,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_more_horiz
 import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
+import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.announcements_title
 import com.church.presenter.churchpresentermobile.strings.tab_bible
@@ -19,7 +19,7 @@ import com.church.presenter.churchpresentermobile.strings.tab_media
 import com.church.presenter.churchpresentermobile.strings.tab_more
 import com.church.presenter.churchpresentermobile.strings.tab_present
 import com.church.presenter.churchpresentermobile.strings.tab_songs
-import com.church.presenter.churchpresentermobile.model.AppTab
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
 /** Label and icon for one tab, shared by the bottom strip and the side [NavRail]. */

@@ -6,9 +6,9 @@ import com.church.presenter.churchpresentermobile.model.BibleBooksResponse
 import com.church.presenter.churchpresentermobile.model.BibleChapterResponse
 import com.church.presenter.churchpresentermobile.model.BibleItemPayload
 import com.church.presenter.churchpresentermobile.model.BibleSelectRequest
-import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.ProjectBibleRequest
+import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.util.Logger
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
@@ -42,7 +42,7 @@ class BibleService(
     init {
         Logger.d(
             TAG,
-            "BibleService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}"
+            "BibleService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}",
         )
     }
 
@@ -128,17 +128,19 @@ class BibleService(
         bookId: Int = 0,
     ): Result<Unit> {
         return apiRunCatching {
-            val payload = json.encodeToString(BibleSelectRequest(
-                bookName    = bookName,
-                chapter     = chapter,
-                verseNumber = verseNumber,
-                verseText   = verseText,
-                verseRange  = verseRange,
-                bibleName = source?.name.orEmpty(),
-                bibleAbbreviation = source?.abbreviation.orEmpty(),
-                useClientText = source != null,
-                bookId = bookId,
-            ))
+            val payload = json.encodeToString(
+                BibleSelectRequest(
+                    bookName = bookName,
+                    chapter = chapter,
+                    verseNumber = verseNumber,
+                    verseText = verseText,
+                    verseRange = verseRange,
+                    bibleName = source?.name.orEmpty(),
+                    bibleAbbreviation = source?.abbreviation.orEmpty(),
+                    useClientText = source != null,
+                    bookId = bookId,
+                ),
+            )
             Logger.d(TAG, "selectBibleVerse ▶ WS select_bible_verse  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_BIBLE_VERSE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e) }
@@ -178,18 +180,18 @@ class BibleService(
         bookName: String,
         chapter: Int,
         verseNumber: Int,
-        verseText: String
+        verseText: String,
     ): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(
                 ProjectBibleRequest(
                     item = BibleItemPayload(
-                        bookName    = bookName,
-                        chapter     = chapter,
+                        bookName = bookName,
+                        chapter = chapter,
                         verseNumber = verseNumber,
-                        verseText   = verseText
-                    )
-                )
+                        verseText = verseText,
+                    ),
+                ),
             )
             Logger.d(TAG, "projectBibleVerse ▶ WS project  payload=$payload")
             wsService.sendAction(WsMessageType.PROJECT, payload).getOrThrow()
@@ -224,8 +226,11 @@ class BibleService(
             null
         } else {
             val isContiguous = numbers.zipWithNext().all { (a, b) -> b == a + 1 }
-            if (isContiguous) "${numbers.first()}-${numbers.last()}"
-            else numbers.joinToString(",")
+            if (isContiguous) {
+                "${numbers.first()}-${numbers.last()}"
+            } else {
+                numbers.joinToString(",")
+            }
         }
 
         val combinedText = sorted.joinToString("\n") { it.displayText }
@@ -234,17 +239,17 @@ class BibleService(
             val payload = json.encodeToString(
                 ProjectBibleRequest(
                     item = BibleItemPayload(
-                        bookName    = bookName,
-                        chapter     = chapter,
+                        bookName = bookName,
+                        chapter = chapter,
                         verseNumber = numbers.first(),
-                        verseText   = combinedText,
-                        verseRange  = verseRange,
+                        verseText = combinedText,
+                        verseRange = verseRange,
                         bibleName = source?.name.orEmpty(),
                         bibleAbbreviation = source?.abbreviation.orEmpty(),
                         useClientText = source != null,
                         bookId = bookId,
-                    )
-                )
+                    ),
+                ),
             )
             Logger.d(TAG, "addBibleToSchedule ▶ WS add_to_schedule  verseRange=$verseRange  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()

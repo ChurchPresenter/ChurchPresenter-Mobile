@@ -1,9 +1,9 @@
 package com.church.presenter.churchpresentermobile.present
 
 import kotlinx.coroutines.test.runTest
-import kotlin.test.assertNotNull
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -67,7 +67,7 @@ class WebAssetsTest {
         mapOf(
             "index.html" to WebAsset(byteArrayOf(1), "text/html"),
             "app.js" to WebAsset(byteArrayOf(2), "application/javascript"),
-        )
+        ),
     )
 
     @Test

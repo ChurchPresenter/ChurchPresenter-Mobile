@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_dns_outlined
@@ -36,10 +35,11 @@ import com.church.presenter.churchpresentermobile.strings.settings_section_displ
 import com.church.presenter.churchpresentermobile.strings.settings_section_learn_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_section_mode_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_section_server_subtitle
-import com.church.presenter.churchpresentermobile.strings.settings_server_section
 import com.church.presenter.churchpresentermobile.strings.settings_section_tvs_subtitle
+import com.church.presenter.churchpresentermobile.strings.settings_server_section
 import com.church.presenter.churchpresentermobile.strings.settings_tvs_section
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -111,7 +111,8 @@ enum class SettingsSection(
         Res.string.settings_about_section,
         Res.string.settings_section_about_subtitle,
         IconsRes.drawable.ic_info_outlined,
-    );
+    ),
+    ;
 
     /**
      * The page's name in the analytics "Pages and screens" report — "Server", not the
@@ -172,6 +173,9 @@ internal fun connectionSummary(state: StatusUiState): ConnectionSummary = when (
     is StatusUiState.NotChurchPresenter ->
         ConnectionSummary(Res.string.settings_connection_wrong_server, ConnectionTone.BAD)
     is StatusUiState.Success ->
-        if (state.warnings.isEmpty()) ConnectionSummary(Res.string.settings_connection_connected, ConnectionTone.GOOD)
-        else ConnectionSummary(Res.string.settings_connection_limited, ConnectionTone.WARNING)
+        if (state.warnings.isEmpty()) {
+            ConnectionSummary(Res.string.settings_connection_connected, ConnectionTone.GOOD)
+        } else {
+            ConnectionSummary(Res.string.settings_connection_limited, ConnectionTone.WARNING)
+        }
 }

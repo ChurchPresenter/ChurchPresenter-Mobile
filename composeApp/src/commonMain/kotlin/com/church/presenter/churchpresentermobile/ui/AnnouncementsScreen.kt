@@ -1,8 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
-import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -43,12 +40,15 @@ import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.dialog.ColorPickerDialog
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.input.Stepper
 import com.church.presenter.churchpresentermobile.composables.menu.Dropdown
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
@@ -103,9 +103,9 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementForm
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.math.roundToInt
 
 private const val LAST_HOUR = 23
 private const val LAST_MINUTE = 59
@@ -245,9 +245,13 @@ fun AnnouncementsScreen(
                     }
                 }
                 AnnouncementType.CLOCK, AnnouncementType.COUNT_UP -> Text(
-                    if (form.type == AnnouncementType.CLOCK) stringResource(Res.string.announcements_clock_desc)
-                    else stringResource(Res.string.announcements_count_up_desc),
-                    color = colors.muted, style = AppTheme.typography.caption,
+                    if (form.type == AnnouncementType.CLOCK) {
+                        stringResource(Res.string.announcements_clock_desc)
+                    } else {
+                        stringResource(Res.string.announcements_count_up_desc)
+                    },
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.testTag(UiTags.ANNOUNCE_TIMER_DESC),
                 )
             }
@@ -255,12 +259,22 @@ fun AnnouncementsScreen(
             Spacer(Modifier.height(AppTheme.spacing.spacing16))
             // ── Colors: TEXT + BACKGROUND (matches design) ────────────────
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24)) {
-                SwatchGroup(stringResource(Res.string.swatch_text), TEXT_SWATCHES, form.textColor,
+                SwatchGroup(
+                    stringResource(Res.string.swatch_text),
+                    TEXT_SWATCHES,
+                    form.textColor,
                     onSelect = { hex -> viewModel.update { it.copy(textColor = hex) } },
-                    onOpenPicker = { pickerTarget = "text" }, group = "text")
-                SwatchGroup(stringResource(Res.string.swatch_background), BG_SWATCHES, form.backgroundColor,
+                    onOpenPicker = { pickerTarget = "text" },
+                    group = "text",
+                )
+                SwatchGroup(
+                    stringResource(Res.string.swatch_background),
+                    BG_SWATCHES,
+                    form.backgroundColor,
                     onSelect = { hex -> viewModel.update { it.copy(backgroundColor = hex) } },
-                    onOpenPicker = { pickerTarget = "background" }, group = "background")
+                    onOpenPicker = { pickerTarget = "background" },
+                    group = "background",
+                )
             }
 
             Spacer(Modifier.height(AppTheme.spacing.spacing20))
@@ -375,8 +389,11 @@ fun AnnouncementsScreen(
             initial = parseHex(initial),
             onSave = { picked ->
                 val hex = picked.toRgbHex()
-                if (pickerTarget == "text") viewModel.update { it.copy(textColor = hex) }
-                else viewModel.update { it.copy(backgroundColor = hex) }
+                if (pickerTarget == "text") {
+                    viewModel.update { it.copy(textColor = hex) }
+                } else {
+                    viewModel.update { it.copy(backgroundColor = hex) }
+                }
                 pickerTarget = null
             },
             onCancel = { pickerTarget = null },
@@ -442,12 +459,14 @@ private fun SwatchGroup(
                     .clickable(onClick = onOpenPicker),
                 contentAlignment = Alignment.Center,
             ) {
-                if (!isCustom) Icon(
-                    vectorResource(IconsRes.drawable.ic_palette_outlined),
-                    contentDescription = stringResource(Res.string.cd_custom_color),
-                    tint = colors.muted,
-                    modifier = Modifier.size(16.dp),
-                )
+                if (!isCustom) {
+                    Icon(
+                        vectorResource(IconsRes.drawable.ic_palette_outlined),
+                        contentDescription = stringResource(Res.string.cd_custom_color),
+                        tint = colors.muted,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
             }
         }
     }
@@ -566,7 +585,7 @@ private fun announcementTypeLabel(type: AnnouncementType): String = stringResour
         AnnouncementType.COUNT_UP -> Res.string.announce_type_count_up
         AnnouncementType.CLOCK -> Res.string.announce_type_clock
         AnnouncementType.COUNTDOWN_TO_TIME -> Res.string.announce_type_countdown_to_time
-    }
+    },
 )
 
 @Composable
@@ -578,5 +597,5 @@ private fun announcementAnimationLabel(animation: AnnouncementAnimation): String
         AnnouncementAnimation.SLIDE_TOP -> Res.string.announce_anim_slide_down
         AnnouncementAnimation.SLIDE_LEFT -> Res.string.announce_anim_slide_left
         AnnouncementAnimation.SLIDE_RIGHT -> Res.string.announce_anim_slide_right
-    }
+    },
 )

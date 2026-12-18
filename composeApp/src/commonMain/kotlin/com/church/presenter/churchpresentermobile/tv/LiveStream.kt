@@ -15,7 +15,6 @@ import io.ktor.websocket.readText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 private const val TAG = "LiveStream"
@@ -23,48 +22,6 @@ private const val TAG = "LiveStream"
 /** Shortest and longest wait between reconnect attempts — the same as the browser page's. */
 internal const val RECONNECT_MIN_MS = 500L
 internal const val RECONNECT_MAX_MS = 5_000L
-
-/** What a TV shows, and so which of the two streams it reads. */
-enum class SourceKind {
-    /** A phone presenting standalone: slides as data, drawn by the TV. */
-    PHONE,
-
-    /** ChurchPresenter on a computer: an output's finished pictures, shown as they are. */
-    DESKTOP,
-}
-
-/**
- * Something a TV can show, as the TV reaches it.
- *
- * A phone is the display server it already runs for browsers, whose `/live`
- * socket pushes every slide. A desktop is one of its Browser Source outputs,
- * whose socket pushes the rendered output as pictures — so the TV matches the
- * projector exactly, with nothing to re-draw.
- *
- * @property output The desktop output to show, counted from 1 as Projection
- *   Settings counts them. Unused for a phone.
- * @property apiKey Needed only for an output with *Require API key* on.
- */
-@Serializable
-data class TvSource(
-    val name: String,
-    val host: String,
-    val port: Int,
-    val kind: SourceKind = SourceKind.PHONE,
-    val output: Int = 1,
-    val apiKey: String = "",
-) {
-    val liveUrl: String
-        get() = when (kind) {
-            SourceKind.PHONE -> "ws://$host:$port/live"
-            SourceKind.DESKTOP -> "ws://$host:$port/api/browser-source/$output/ws" + keyQuery
-        }
-
-    /** The output's page, which answers 200, 401 or 404 — how a TV learns what exists. */
-    fun outputPageUrl(number: Int): String = "http://$host:$port/browser-source/$number$keyQuery"
-
-    private val keyQuery: String get() = if (apiKey.isBlank()) "" else "?apiKey=$apiKey"
-}
 
 /**
  * An address typed on the TV — `10.1.10.162`, or `10.1.10.162:8767` when the
@@ -144,10 +101,11 @@ internal fun readEnvelope(text: String, lastRev: Long): Pair<EnvelopeOutcome, Lo
     if (envelope.v > SLIDE_PROTOCOL_VERSION) return EnvelopeOutcome.TooNew to lastRev
     if (envelope.rev < lastRev) return EnvelopeOutcome.Ignore to lastRev
     val rev = envelope.rev
+    val slide = envelope.slide
     return when {
         envelope.type == SlideMessageType.PING -> EnvelopeOutcome.Ignore
         envelope.type == SlideMessageType.BYE -> EnvelopeOutcome.Ended
-        envelope.slide != null -> EnvelopeOutcome.Show(envelope.slide)
+        slide != null -> EnvelopeOutcome.Show(slide)
         envelope.type == SlideMessageType.CLEAR -> EnvelopeOutcome.Show(Slide.BLANK)
         else -> EnvelopeOutcome.Ignore
     } to rev

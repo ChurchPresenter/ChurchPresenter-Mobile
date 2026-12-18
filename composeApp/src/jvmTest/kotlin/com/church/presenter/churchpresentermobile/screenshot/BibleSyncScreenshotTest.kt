@@ -42,14 +42,19 @@ class BibleSyncScreenshotTest {
         installed.forEachIndexed { i, title ->
             repository.install(fileName = "installed_$i.spb", text = module(title))
         }
-        val client = HttpClient(MockEngine { request ->
-            if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                if (manifestStatus != HttpStatusCode.OK) respond("boom", manifestStatus)
-                else respond(manifest, HttpStatusCode.OK)
-            } else {
-                respond(module("King James Version"))
-            }
-        })
+        val client = HttpClient(
+            MockEngine { request ->
+                if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                    if (manifestStatus != HttpStatusCode.OK) {
+                        respond("boom", manifestStatus)
+                    } else {
+                        respond(manifest, HttpStatusCode.OK)
+                    }
+                } else {
+                    respond(module("King James Version"))
+                }
+            },
+        )
         val viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
         val choice = BibleChoiceViewModel(repository)
         return {

@@ -1,13 +1,10 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,19 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,11 +28,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.model.Question
+import com.church.presenter.churchpresentermobile.model.QuestionStatus
 import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.qa_char_counter
-import com.church.presenter.churchpresentermobile.strings.qa_delete_question
-import com.church.presenter.churchpresentermobile.strings.qa_edit_question_title
-import com.church.presenter.churchpresentermobile.strings.qa_submitted_by
 import com.church.presenter.churchpresentermobile.strings.qa_admin_add_question
 import com.church.presenter.churchpresentermobile.strings.qa_admin_add_question_hint
 import com.church.presenter.churchpresentermobile.strings.qa_admin_add_question_name
@@ -61,12 +58,16 @@ import com.church.presenter.churchpresentermobile.strings.qa_admin_incoming_tab
 import com.church.presenter.churchpresentermobile.strings.qa_admin_no_finished
 import com.church.presenter.churchpresentermobile.strings.qa_admin_no_incoming
 import com.church.presenter.churchpresentermobile.strings.qa_admin_save
-import com.church.presenter.churchpresentermobile.model.Question
-import com.church.presenter.churchpresentermobile.model.QuestionStatus
+import com.church.presenter.churchpresentermobile.strings.qa_char_counter
+import com.church.presenter.churchpresentermobile.strings.qa_delete_question
+import com.church.presenter.churchpresentermobile.strings.qa_edit_question_title
+import com.church.presenter.churchpresentermobile.strings.qa_submitted_by
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.QAUiState
 import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun QAAdminScreen(
@@ -97,7 +98,7 @@ fun QAAdminScreen(
         when (val state = uiState) {
             is QAUiState.Loading -> Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ProgressSpinner(
                     modifier = Modifier.testTag(UiTags.QA_LOADING),
@@ -106,12 +107,12 @@ fun QAAdminScreen(
             }
             is QAUiState.Error -> Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-                    modifier = Modifier.padding(AppTheme.spacing.spacing24)
+                    modifier = Modifier.padding(AppTheme.spacing.spacing24),
                 ) {
                     Text(
                         state.message,
@@ -136,7 +137,7 @@ fun QAAdminScreen(
                 onAddQuestion = viewModel::addQuestion,
                 askForName = needsAuthorName,
                 onClearDisplay = viewModel::clearDisplay,
-                votingEnabled = state.votingEnabled
+                votingEnabled = state.votingEnabled,
             )
         }
 
@@ -164,9 +165,8 @@ internal fun QAAdminContent(
     onAddQuestion: (text: String, name: String) -> Unit,
     askForName: Boolean = false,
     onClearDisplay: () -> Unit,
-    votingEnabled: Boolean = false
+    votingEnabled: Boolean = false,
 ) {
-    val colors = LocalAppColors.current
     var selectedTab by remember { mutableStateOf(0) }
     var showAddDialog by remember { mutableStateOf(false) }
     var editingQuestion by remember { mutableStateOf<Question?>(null) }
@@ -200,25 +200,16 @@ internal fun QAAdminContent(
             val displayedList = if (selectedTab == 0) incoming else finished
 
             if (displayedList.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        if (selectedTab == 0) stringResource(Res.string.qa_admin_no_incoming)
-                        else stringResource(Res.string.qa_admin_no_finished),
-                        color = colors.muted,
-                        style = AppTheme.typography.labelLargeRegular,
-                        modifier = Modifier.testTag(
-                            if (selectedTab == 0) UiTags.QA_EMPTY_INCOMING
-                            else UiTags.QA_EMPTY_FINISHED
-                        ),
-                    )
-                }
+                EmptyQuestionList(incoming = selectedTab == 0)
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                        start = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing16, bottom = 90.dp
+                    contentPadding = PaddingValues(
+                        start = AppTheme.spacing.spacing16,
+                        end = AppTheme.spacing.spacing16,
+                        bottom = 90.dp,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                 ) {
                     items(displayedList, key = { it.id }) { question ->
                         QuestionCard(
@@ -251,17 +242,43 @@ internal fun QAAdminContent(
     if (showAddDialog) {
         AddQuestionDialog(
             askForName = askForName,
-            onConfirm = { text, name -> onAddQuestion(text, name); showAddDialog = false },
-            onDismiss = { showAddDialog = false }
+            onConfirm = { text, name ->
+                onAddQuestion(text, name)
+                showAddDialog = false
+            },
+            onDismiss = { showAddDialog = false },
         )
     }
 
     editingQuestion?.let { q ->
         EditQuestionSheet(
             question = q,
-            onSave = { text -> onEdit(q.id, text); editingQuestion = null },
-            onDelete = { onDelete(q.id); editingQuestion = null },
+            onSave = { text ->
+                onEdit(q.id, text)
+                editingQuestion = null
+            },
+            onDelete = {
+                onDelete(q.id)
+                editingQuestion = null
+            },
             onDismiss = { editingQuestion = null },
+        )
+    }
+}
+
+/** What a tab with no questions says: [incoming] picks the Incoming tab's words over Answered's. */
+@Composable
+private fun EmptyQuestionList(incoming: Boolean) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            if (incoming) {
+                stringResource(Res.string.qa_admin_no_incoming)
+            } else {
+                stringResource(Res.string.qa_admin_no_finished)
+            },
+            color = LocalAppColors.current.muted,
+            style = AppTheme.typography.labelLargeRegular,
+            modifier = Modifier.testTag(if (incoming) UiTags.QA_EMPTY_INCOMING else UiTags.QA_EMPTY_FINISHED),
         )
     }
 }
@@ -333,12 +350,14 @@ internal fun QuestionEditor(
                 } else {
                     ""
                 },
-                color = colors.muted, style = AppTheme.typography.caption,
+                color = colors.muted,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.QA_EDIT_SUBMITTER),
             )
             Text(
                 stringResource(Res.string.qa_char_counter, text.length),
-                color = colors.muted, style = AppTheme.typography.caption,
+                color = colors.muted,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.testTag(UiTags.QA_EDIT_COUNTER),
             )
         }
@@ -371,8 +390,10 @@ private fun QuestionEditorHeader(onSave: () -> Unit, onDismiss: () -> Unit) {
         )
         Text(
             stringResource(Res.string.qa_edit_question_title),
-            color = colors.text, style = AppTheme.typography.bodyLargeSemiBold,
-            textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
+            color = colors.text,
+            style = AppTheme.typography.bodyLargeSemiBold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.qa_admin_save),

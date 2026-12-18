@@ -56,10 +56,13 @@ class FirebasePushMessageTest {
         every { from } returns "/topics/all"
         every { getData() } returns data.toMutableMap()
         every { notification } returns
-            if (notificationTitle == null && notificationBody == null) null
-            else mockk(relaxed = true) {
-                every { title } returns notificationTitle
-                every { body } returns notificationBody
+            if (notificationTitle == null && notificationBody == null) {
+                null
+            } else {
+                mockk(relaxed = true) {
+                    every { title } returns notificationTitle
+                    every { body } returns notificationBody
+                }
             }
     }
 
@@ -116,7 +119,7 @@ class FirebasePushMessageTest {
                 notificationTitle = "From the notification",
                 notificationBody = "Notification body",
                 data = mapOf("title" to "From the data", "body" to "Data body"),
-            )
+            ),
         )
 
         assertEquals("From the notification", harness.title)

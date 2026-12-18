@@ -1,17 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
 import androidx.compose.foundation.Image
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.model.TagIntent
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import com.church.presenter.churchpresentermobile.model.SlideBackdrop
-import com.church.presenter.churchpresentermobile.model.Slide
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -33,19 +28,24 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
+import com.church.presenter.churchpresentermobile.network.createWebSocketClient
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_connecting
 import com.church.presenter.churchpresentermobile.strings.tv_ended
 import com.church.presenter.churchpresentermobile.strings.tv_reconnecting
 import com.church.presenter.churchpresentermobile.strings.tv_too_new
-import com.church.presenter.churchpresentermobile.network.createWebSocketClient
 import com.church.presenter.churchpresentermobile.tv.KeepScreenOn
 import com.church.presenter.churchpresentermobile.tv.LiveState
-import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.tv.SourceKind
+import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.tv.desktopLiveStates
 import com.church.presenter.churchpresentermobile.tv.phoneLiveStates
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 

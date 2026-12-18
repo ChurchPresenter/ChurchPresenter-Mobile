@@ -17,16 +17,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_lock
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -35,11 +26,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.getPlatform
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_done_button
 import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_body
 import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_title
@@ -49,8 +52,6 @@ import com.church.presenter.churchpresentermobile.strings.cert_setup_scan_deskto
 import com.church.presenter.churchpresentermobile.strings.cert_setup_scan_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_skip_button
 import com.church.presenter.churchpresentermobile.strings.cert_setup_skip_note
-import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_body
-import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_android_body
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_android_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_ios_body
@@ -59,10 +60,9 @@ import com.church.presenter.churchpresentermobile.strings.cert_setup_step3_ios_b
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step3_ios_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_subtitle
 import com.church.presenter.churchpresentermobile.strings.cert_setup_title
-import com.church.presenter.churchpresentermobile.getPlatform
-import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Full-screen onboarding screen that walks first-time users through downloading
@@ -106,7 +106,7 @@ fun CertSetupScreen(
                     )
                 },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -114,32 +114,32 @@ fun CertSetupScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
             ) {
                 Box(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(AppTheme.shapes.full)
                         .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_lock),
                         contentDescription = null,
                         tint = AppTheme.colors.accent,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 Text(
                     text = stringResource(Res.string.cert_setup_intro),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.text,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -151,7 +151,7 @@ fun CertSetupScreen(
                 Text(
                     text = stringResource(Res.string.cert_setup_scan_desktop_hint),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
 
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
@@ -163,7 +163,7 @@ fun CertSetupScreen(
                             openUrl(scanned)
                         }
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
 
@@ -175,7 +175,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_ios_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
 
@@ -183,7 +183,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step3_ios_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
             }
@@ -196,7 +196,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_android_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
 
@@ -207,7 +207,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_android_unknown_sources_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
             }
@@ -219,14 +219,14 @@ fun CertSetupScreen(
                 Text(
                     text = stringResource(Res.string.cert_setup_fingerprint_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
                 Spacer(Modifier.height(AppTheme.spacing.spacing06))
                 if (certFingerprint != null) {
                     Surface(
                         shape = AppTheme.shapes.radius08,
                         color = AppTheme.colors.inputBg,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
                             text = certFingerprint,
@@ -237,7 +237,7 @@ fun CertSetupScreen(
                             modifier = Modifier
                                 .testTag(UiTags.CERT_FINGERPRINT)
                                 .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing06)
-                                .fillMaxWidth()
+                                .fillMaxWidth(),
                         )
                     }
                 } else {
@@ -274,7 +274,7 @@ fun CertSetupScreen(
                 text = stringResource(Res.string.cert_setup_skip_note),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.secondary.copy(alpha = 0.6f),
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
 
             Spacer(Modifier.height(AppTheme.spacing.spacing08))
@@ -292,13 +292,13 @@ fun CertSetupScreen(
 private fun SetupStep(
     number: String,
     title: String,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Box(
                 modifier = Modifier
@@ -306,20 +306,21 @@ private fun SetupStep(
                     .clip(AppTheme.shapes.full)
                     .background(AppTheme.colors.accentTint)
                     .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = AppTheme.colors.accent)
+                    color = AppTheme.colors.accent,
+                )
             }
             Text(
                 text = title,
                 style = AppTheme.typography.titleSmallSemiBold,
                 color = AppTheme.colors.text,
-                modifier = Modifier.weight(1f),   // ← prevents overflow on narrow screens
+                modifier = Modifier.weight(1f), // ← prevents overflow on narrow screens
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 2
+                maxLines = 2,
             )
         }
         Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {

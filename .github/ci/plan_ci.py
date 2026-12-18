@@ -24,12 +24,22 @@ import sys
 
 # (directory, JUnit check name, CI minutes of its suite, tasks)
 MODULES = [
-    ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
+    ("bible-formats", "Bible formats", 0.5, [":bible-formats:jacocoTestCoverageVerification"]),
+    ("calendar-core", "Calendar core", 0.5, [":calendar-core:jacocoTestCoverageVerification"]),
     ("composables", "Composables", 1.0, [":composables:jacocoTestCoverageVerification"]),
+    ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
+    ("desktop-link", "Desktop link", 0.5, [":desktop-link:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
     ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
-    # No floor until it is re-synced from the Signage repo (see its build file).
-    ("signage-core", "Signage core", 0.1, [":signage-core:test"]),
+    ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
+    ("http-client", "HTTP client", 0.3, [":http-client:jacocoTestCoverageVerification"]),
+    ("local-content", "Local content", 1, [":local-content:jacocoTestCoverageVerification"]),
+    ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
+    ("shared-ui", "Shared UI", 1, [":shared-ui:jacocoTestCoverageVerification"]),
+    ("signage-core", "Signage core", 0.1, [":signage-core:jacocoTestCoverageVerification"]),
+    ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
+    ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
+    ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
 ]
 
 # Modules in the graph that are not in MODULES on purpose: the app runs on every change, and the

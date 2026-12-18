@@ -1,12 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.ui.platform.testTag
-import androidx.compose.foundation.lazy.rememberLazyListState
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.selection.Switch
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,12 +14,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
-import com.church.presenter.churchpresentermobile.icons.ic_content_copy_outlined
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,15 +24,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.calendar_add_item
-import com.church.presenter.churchpresentermobile.strings.calendar_armed
-import com.church.presenter.churchpresentermobile.strings.calendar_auto_starts
-import com.church.presenter.churchpresentermobile.strings.calendar_copy_service
-import com.church.presenter.churchpresentermobile.strings.calendar_run_empty_body
-import com.church.presenter.churchpresentermobile.strings.calendar_run_empty_title
-import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.calendar.autoStartCount
 import com.church.presenter.churchpresentermobile.calendar.clockText
 import com.church.presenter.churchpresentermobile.calendar.clockedRows
@@ -54,11 +35,30 @@ import com.church.presenter.churchpresentermobile.calendar.minutesText
 import com.church.presenter.churchpresentermobile.calendar.parseStoredDate
 import com.church.presenter.churchpresentermobile.calendar.timeFromMinutes
 import com.church.presenter.churchpresentermobile.calendar.totalSeconds
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.selection.Switch
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back
+import com.church.presenter.churchpresentermobile.icons.ic_content_copy_outlined
 import com.church.presenter.churchpresentermobile.model.PlanRow
 import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.calendar_add_item
+import com.church.presenter.churchpresentermobile.strings.calendar_armed
+import com.church.presenter.churchpresentermobile.strings.calendar_auto_starts
+import com.church.presenter.churchpresentermobile.strings.calendar_copy_service
+import com.church.presenter.churchpresentermobile.strings.calendar_run_empty_body
+import com.church.presenter.churchpresentermobile.strings.calendar_run_empty_title
+import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.ui.EmptyState
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private enum class OpenSheet { NONE, ADD, COPY, EDIT_SERVICE }
 
@@ -129,12 +129,22 @@ internal fun RunOfShowScreen(
                         onOpen = { editingRowId = clocked.row.id },
                         handle = Modifier.dragHandle(drag, clocked.row.id) { currentIds },
                         onMoveUp = if (inline && index > 0) {
-                            ({ holdScroll(listState); actions.rows.onMove(index, index - 1) })
+                            (
+                                {
+                                    holdScroll(listState)
+                                    actions.rows.onMove(index, index - 1)
+                                }
+                                )
                         } else {
                             null
                         },
                         onMoveDown = if (inline && index < service.rows.lastIndex) {
-                            ({ holdScroll(listState); actions.rows.onMove(index, index + 1) })
+                            (
+                                {
+                                    holdScroll(listState)
+                                    actions.rows.onMove(index, index + 1)
+                                }
+                                )
                         } else {
                             null
                         },
@@ -156,6 +166,20 @@ internal fun RunOfShowScreen(
         )
     }
 
+    RunOfShowSheet(sheet, service, sources, newRowId, actions, onClose = { sheet = OpenSheet.NONE })
+    editingRowId?.let { id -> RowEditor(service, id, actions.rows, onClose = { editingRowId = null }) }
+}
+
+/** The sheet [sheet] names, over [service]; [onClose] puts it away. */
+@Composable
+private fun RunOfShowSheet(
+    sheet: OpenSheet,
+    service: PlannedService,
+    sources: PickerSources,
+    newRowId: () -> String,
+    actions: RunOfShowActions,
+    onClose: () -> Unit,
+) {
     when (sheet) {
         OpenSheet.ADD -> AddToServiceSheet(
             serviceName = service.name,
@@ -163,22 +187,30 @@ internal fun RunOfShowScreen(
             sources = sources,
             newRowId = newRowId,
             onAdd = actions.rows.onAdd,
-            onDismiss = { sheet = OpenSheet.NONE },
+            onDismiss = onClose,
         )
         OpenSheet.COPY -> CopyServiceSheet(
             service = service,
-            onCopy = { actions.onCopy(it); sheet = OpenSheet.NONE },
-            onDismiss = { sheet = OpenSheet.NONE },
+            onCopy = {
+                actions.onCopy(it)
+                onClose()
+            },
+            onDismiss = onClose,
         )
         OpenSheet.EDIT_SERVICE -> EditServiceSheet(
             service = service,
-            onSave = { actions.onUpdateService(it); sheet = OpenSheet.NONE },
-            onDelete = { sheet = OpenSheet.NONE; actions.onDelete() },
-            onDismiss = { sheet = OpenSheet.NONE },
+            onSave = {
+                actions.onUpdateService(it)
+                onClose()
+            },
+            onDelete = {
+                onClose()
+                actions.onDelete()
+            },
+            onDismiss = onClose,
         )
         OpenSheet.NONE -> Unit
     }
-    editingRowId?.let { id -> RowEditor(service, id, actions.rows, onClose = { editingRowId = null }) }
 }
 
 /** The editor for the row [rowId], while that row is still in [service]. */
@@ -189,9 +221,15 @@ private fun RowEditor(service: PlannedService, rowId: String, rows: RowListActio
     RowEditorSheet(
         service = service,
         row = editing,
-        onSave = { rows.onUpdate(it); onClose() },
+        onSave = {
+            rows.onUpdate(it)
+            onClose()
+        },
         onMove = { delta -> rows.onMove(index, index + delta) },
-        onRemove = { rows.onRemove(editing.id); onClose() },
+        onRemove = {
+            rows.onRemove(editing.id)
+            onClose()
+        },
         onDismiss = onClose,
     )
 }

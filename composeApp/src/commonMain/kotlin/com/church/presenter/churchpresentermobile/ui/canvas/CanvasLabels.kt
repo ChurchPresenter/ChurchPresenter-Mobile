@@ -1,14 +1,21 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import com.church.presenter.churchpresentermobile.model.CanvasElement
+import com.church.presenter.churchpresentermobile.model.CanvasInk
+import com.church.presenter.churchpresentermobile.model.CanvasShape
+import com.church.presenter.churchpresentermobile.model.HighlightColor
+import com.church.presenter.churchpresentermobile.model.InkKind
+import com.church.presenter.churchpresentermobile.model.ShapeFill
+import com.church.presenter.churchpresentermobile.model.StickyColor
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_color_amber
 import com.church.presenter.churchpresentermobile.strings.canvas_color_black
 import com.church.presenter.churchpresentermobile.strings.canvas_color_blue
 import com.church.presenter.churchpresentermobile.strings.canvas_color_brown
-import com.church.presenter.churchpresentermobile.strings.canvas_color_light_blue
-import com.church.presenter.churchpresentermobile.strings.canvas_color_lime
 import com.church.presenter.churchpresentermobile.strings.canvas_color_gray
 import com.church.presenter.churchpresentermobile.strings.canvas_color_green
+import com.church.presenter.churchpresentermobile.strings.canvas_color_light_blue
+import com.church.presenter.churchpresentermobile.strings.canvas_color_lime
 import com.church.presenter.churchpresentermobile.strings.canvas_color_none
 import com.church.presenter.churchpresentermobile.strings.canvas_color_orange
 import com.church.presenter.churchpresentermobile.strings.canvas_color_pink
@@ -32,13 +39,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_shape_rounded
 import com.church.presenter.churchpresentermobile.strings.canvas_shape_speech
 import com.church.presenter.churchpresentermobile.strings.canvas_shape_star
 import com.church.presenter.churchpresentermobile.strings.canvas_shape_triangle
-import com.church.presenter.churchpresentermobile.model.CanvasElement
-import com.church.presenter.churchpresentermobile.model.CanvasInk
-import com.church.presenter.churchpresentermobile.model.CanvasShape
-import com.church.presenter.churchpresentermobile.model.HighlightColor
-import com.church.presenter.churchpresentermobile.model.InkKind
-import com.church.presenter.churchpresentermobile.model.ShapeFill
-import com.church.presenter.churchpresentermobile.model.StickyColor
 import org.jetbrains.compose.resources.StringResource
 
 /*

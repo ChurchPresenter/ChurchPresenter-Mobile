@@ -14,11 +14,11 @@ import io.mockk.mockkConstructor
 import io.mockk.slot
 import io.mockk.unmockkAll
 import io.mockk.verify
-import java.io.ByteArrayInputStream
-import java.io.IOException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.readByteArray
+import java.io.ByteArrayInputStream
+import java.io.IOException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

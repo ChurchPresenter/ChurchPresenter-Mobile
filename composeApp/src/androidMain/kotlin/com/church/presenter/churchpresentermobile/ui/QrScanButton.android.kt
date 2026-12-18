@@ -1,9 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -24,14 +20,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_close
-import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -46,6 +34,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.cd_close
@@ -53,6 +51,7 @@ import com.church.presenter.churchpresentermobile.strings.qr_camera_denied_body
 import com.church.presenter.churchpresentermobile.strings.qr_camera_denied_title
 import com.church.presenter.churchpresentermobile.strings.qr_camera_open_settings
 import com.church.presenter.churchpresentermobile.strings.qr_scan_button
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
 import com.google.zxing.PlanarYUVLuminanceSource
@@ -60,6 +59,7 @@ import com.google.zxing.ReaderException
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeReader
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -139,7 +139,7 @@ private fun CameraDeniedDialog(context: Context, onDismiss: () -> Unit) {
                     val appDetails = Uri.fromParts("package", context.packageName, null)
                     context.startActivity(
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, appDetails)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
                 },
                 hierarchy = ButtonHierarchy.Tertiary,
@@ -170,7 +170,7 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(Color.Black),
         ) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
 
@@ -195,9 +195,12 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
                 .also { analysis ->
-                    analysis.setAnalyzer(analysisExecutor, QrAnalyzer { value ->
-                        mainExecutor.execute { currentOnScanned(value) }
-                    })
+                    analysis.setAnalyzer(
+                        analysisExecutor,
+                        QrAnalyzer { value ->
+                            mainExecutor.execute { currentOnScanned(value) }
+                        },
+                    )
                 }
             var disposed = false
 
@@ -240,7 +243,14 @@ private class QrAnalyzer(private val onFound: (String) -> Unit) : ImageAnalysis.
             val luma = frame.planes[0]
             val bytes = ByteArray(luma.buffer.remaining()).also { luma.buffer.get(it) }
             val source = PlanarYUVLuminanceSource(
-                bytes, luma.rowStride, frame.height, 0, 0, frame.width, frame.height, false
+                bytes,
+                luma.rowStride,
+                frame.height,
+                0,
+                0,
+                frame.width,
+                frame.height,
+                false,
             )
             val text = try {
                 reader.decode(BinaryBitmap(HybridBinarizer(source)), hints).text

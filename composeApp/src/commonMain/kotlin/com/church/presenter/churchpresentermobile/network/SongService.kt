@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.network
 
+import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
+import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogRecordsResponse
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.ProjectSongRequest
 import com.church.presenter.churchpresentermobile.model.SelectSectionRequest
 import com.church.presenter.churchpresentermobile.model.SelectSongPayload
 import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
-import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogRecordsResponse
 import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.model.SongItemPayload
 import com.church.presenter.churchpresentermobile.model.SongVerse
@@ -33,7 +33,10 @@ private const val TAG = "SongService"
 private const val BODY_LOG_CHARS = 500
 private const val PLAIN_TEXT_LOG_CHARS = 80
 
-private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private val json = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
 
 /**
  * Handles all REST communication with the ChurchPresenter companion API.
@@ -48,7 +51,7 @@ class SongService(
     init {
         Logger.d(
             TAG,
-            "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}"
+            "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}",
         )
     }
 
@@ -156,12 +159,14 @@ class SongService(
                     Logger.d(TAG, "flexibleScan — found plain lyrics under key='$key' (${text.length} chars)")
                 }
                 ?.second
-        } else null
+        } else {
+            null
+        }
 
         return if (versesFromScan != null || plainFromScan != null) {
             base.copy(
                 verses = versesFromScan ?: base.verses,
-                text   = plainFromScan  ?: base.text
+                text = plainFromScan ?: base.text,
             )
         } else {
             Logger.d(TAG, "flexibleScan — no lyrics found in any field")
@@ -177,11 +182,11 @@ class SongService(
         return apiRunCatching {
             val payload = json.encodeToString(
                 SelectSongPayload(
-                    id         = song.number,
+                    id = song.number,
                     songNumber = song.number.toIntOrNull() ?: 0,
-                    title      = song.title,
-                    songbook   = song.bookName
-                )
+                    title = song.title,
+                    songbook = song.bookName,
+                ),
             )
             Logger.d(TAG, "selectSong ▶ WS select_song  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_SONG, payload, fireAndForget = true).getOrThrow()
@@ -241,12 +246,12 @@ class SongService(
 
     private fun Song.toProjectRequest() = ProjectSongRequest(
         item = SongItemPayload(
-            id          = number,
-            songNumber  = number.toIntOrNull() ?: 0,
-            title       = title,
-            songbook    = bookName,
-            displayText = if (number.isNotBlank()) "$number - $title" else title
-        )
+            id = number,
+            songNumber = number.toIntOrNull() ?: 0,
+            title = title,
+            songbook = bookName,
+            displayText = if (number.isNotBlank()) "$number - $title" else title,
+        ),
     )
 
     private fun HttpRequestBuilder.applyApiKey() {

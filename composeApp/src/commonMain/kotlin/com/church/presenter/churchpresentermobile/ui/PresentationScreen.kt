@@ -1,17 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
-import kotlin.math.roundToInt
-import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
-import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
-import com.church.presenter.churchpresentermobile.composables.progress.UploadOverlay
-import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.composables.model.TagIntent
-import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,16 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_block
-import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_upload_file
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -44,20 +26,48 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
-import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.ImageLoader
+import coil3.compose.AsyncImagePainter
+import coil3.compose.LocalPlatformContext
+import coil3.compose.SubcomposeAsyncImage
+import coil3.compose.SubcomposeAsyncImageContent
+import coil3.network.httpHeaders
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import coil3.size.Scale
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.model.UploadOverlayLabels
+import com.church.presenter.churchpresentermobile.composables.progress.UploadOverlay
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_block
+import com.church.presenter.churchpresentermobile.icons.ic_description_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_upload_file
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.Presentation
+import com.church.presenter.churchpresentermobile.model.PresentationSlide
+import com.church.presenter.churchpresentermobile.model.ToastEvent
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_cancel
+import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.presentation_loading_error
 import com.church.presenter.churchpresentermobile.strings.presentation_no_items
 import com.church.presenter.churchpresentermobile.strings.presentation_retry
@@ -71,29 +81,20 @@ import com.church.presenter.churchpresentermobile.strings.toast_presentation_fai
 import com.church.presenter.churchpresentermobile.strings.toast_upload_failed
 import com.church.presenter.churchpresentermobile.strings.toast_upload_file_too_large
 import com.church.presenter.churchpresentermobile.strings.toast_upload_reload_failed
-import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.toast_upload_server_error
 import com.church.presenter.churchpresentermobile.strings.toast_upload_unsupported
+import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.upload_blocked_toast
-import coil3.ImageLoader
-import coil3.compose.AsyncImagePainter
-import coil3.compose.LocalPlatformContext
-import coil3.compose.SubcomposeAsyncImage
-import coil3.compose.SubcomposeAsyncImageContent
-import coil3.network.httpHeaders
-import coil3.request.ImageRequest
-import coil3.request.crossfade
-import coil3.size.Scale
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.Presentation
-import com.church.presenter.churchpresentermobile.model.PresentationSlide
-import com.church.presenter.churchpresentermobile.model.ToastEvent
-import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.viewmodel.PresentationsViewModel
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
+import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
-import org.jetbrains.compose.resources.stringResource
 
 private const val SLIDE_COLUMNS = 2
 
@@ -120,25 +121,22 @@ fun PresentationScreen(
     onScheduleRefresh: () -> Unit = {},
     canUploadFiles: Boolean = false,
     providedViewModel: PresentationsViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val viewModel: PresentationsViewModel = providedViewModel
         ?: viewModel(key = isDemoMode.toString()) {
             PresentationsViewModel(appSettings, ServerEventService(appSettings), isDemoMode)
         }
 
-    // React to settings changes – rebuild the service and reload
-    LaunchedEffect(settingsSaveToken) {
-        if (settingsSaveToken > 0) viewModel.onSettingsSaved()
-    }
-
-    // React to schedule navigation – load the specific presentation by ID
-    LaunchedEffect(pendingNavPresentationId) {
-        if (!pendingNavPresentationId.isNullOrBlank()) {
-            viewModel.navigateTo(pendingNavPresentationId)
+    PresentationNavigationEffects(
+        settingsSaveToken = settingsSaveToken,
+        pendingNavPresentationId = pendingNavPresentationId,
+        onSettingsSaved = { viewModel.onSettingsSaved() },
+        onNavigate = { id ->
+            viewModel.navigateTo(id)
             onPendingNavHandled()
-        }
-    }
+        },
+    )
 
     val presentations by viewModel.presentations.collectAsState()
     val selectedPresentation by viewModel.selectedPresentation.collectAsState()
@@ -148,7 +146,6 @@ fun PresentationScreen(
     val error by viewModel.error.collectAsState()
     val isProjecting by viewModel.isProjecting.collectAsState()
     val pendingRequests by viewModel.pendingRequests.collectAsState()
-    val scheduleAdded by viewModel.scheduleAdded.collectAsState()
     val isUploading by viewModel.isUploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
     val scheduleRefreshTrigger by viewModel.scheduleRefreshTrigger.collectAsState()
@@ -158,11 +155,129 @@ fun PresentationScreen(
     val coroutineScope = rememberCoroutineScope()
     val uploadBlockedMsg = stringResource(Res.string.upload_blocked_toast)
 
+    val listState = rememberLazyListState()
+
+    PresentationEffects(
+        toastEvent = toastEvent,
+        toastState = toastState,
+        onToastShown = { viewModel.toastShown() },
+        scheduleRefreshTrigger = scheduleRefreshTrigger,
+        onScheduleRefresh = onScheduleRefresh,
+        pendingScrollToId = pendingScrollToId,
+        presentations = presentations,
+        listState = listState,
+        onScrollHandled = { viewModel.onPendingScrollHandled() },
+    )
+
+    val colors = LocalAppColors.current
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().background(colors.background)) {
+            // ── Error banner ──────────────────────────────────────────────
+            if (error != null) {
+                PresentationErrorBanner(error = error, onRetry = { viewModel.loadPresentations() })
+            }
+
+            // ── Content ───────────────────────────────────────────────────
+            PullToRefresh(
+                refreshing = isLoading,
+                onRefresh = { viewModel.loadPresentations() },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) {
+                PresentationContent(
+                    presentations = presentations,
+                    isLoading = isLoading,
+                    listState = listState,
+                    selectedPresentation = selectedPresentation,
+                    selectedSlideIndex = selectedSlideIndex,
+                    imageLoader = imageLoader,
+                    appSettings = appSettings,
+                    onSlideTap = { presentation, slideIndex ->
+                        viewModel.selectPresentation(presentation, slideIndex)
+                    },
+                )
+            }
+        } // end Column
+
+        // ── Action buttons (bottom-right, above snackbar) ─────────────────
+        PresentationActionButtons(
+            canUploadFiles = canUploadFiles,
+            isUploading = isUploading,
+            projectBusy = DesktopRequest.PROJECT in pendingRequests,
+            scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
+            isProjecting = isProjecting,
+            onToggleProjecting = {
+                if (isProjecting) {
+                    viewModel.clearDisplay()
+                } else {
+                    val pres = selectedPresentation
+                    val idx = selectedSlideIndex
+                    if (pres != null && idx != null) viewModel.selectPresentation(pres, idx)
+                }
+            },
+            onAddToSchedule = { viewModel.addToSchedule() },
+            onFilePicked = { file ->
+                if (file != null) viewModel.uploadPresentationFile(file)
+            },
+            onPickerError = { message -> viewModel.reportError(message) },
+            onUploadBlocked = {
+                coroutineScope.launch {
+                    toastState.show(uploadBlockedMsg)
+                }
+            },
+            modifier = Modifier.align(Alignment.BottomEnd),
+        )
+
+        TopToastHost(toastState)
+
+        // Non-dismissible upload overlay — shown until the upload completes
+        if (isUploading) {
+            PresentationUploadOverlay(progress = uploadProgress)
+        }
+    } // end Box
+}
+
+/**
+ * Reacts to settings changes (rebuild the service and reload) and to schedule
+ * navigation (load the specific presentation by ID).
+ */
+@Composable
+private fun PresentationNavigationEffects(
+    settingsSaveToken: Int,
+    pendingNavPresentationId: String?,
+    onSettingsSaved: () -> Unit,
+    onNavigate: (String) -> Unit,
+) {
+    LaunchedEffect(settingsSaveToken) {
+        if (settingsSaveToken > 0) onSettingsSaved()
+    }
+
+    LaunchedEffect(pendingNavPresentationId) {
+        if (!pendingNavPresentationId.isNullOrBlank()) onNavigate(pendingNavPresentationId)
+    }
+}
+
+/**
+ * Shows the view model's toast, forwards a schedule refresh to the parent, and
+ * scrolls [listState] to the header of the presentation [pendingScrollToId]
+ * names once the list updates.
+ */
+@Composable
+private fun PresentationEffects(
+    toastEvent: ToastEvent?,
+    toastState: ToastHostState,
+    onToastShown: () -> Unit,
+    scheduleRefreshTrigger: Int,
+    onScheduleRefresh: () -> Unit,
+    pendingScrollToId: String?,
+    presentations: List<Presentation>,
+    listState: LazyListState,
+    onScrollHandled: () -> Unit,
+) {
     val toastMessage = toastEvent?.presentationToastMessage()
     LaunchedEffect(toastEvent) {
         if (toastMessage != null) {
             toastState.show(toastMessage)
-            viewModel.toastShown()
+            onToastShown()
         }
     }
 
@@ -170,9 +285,6 @@ fun PresentationScreen(
         if (scheduleRefreshTrigger > 0) onScheduleRefresh()
     }
 
-    val listState = rememberLazyListState()
-
-    // Scroll to the navigated presentation once the list updates
     LaunchedEffect(pendingScrollToId, presentations) {
         val targetId = pendingScrollToId ?: return@LaunchedEffect
         if (presentations.isNotEmpty()) {
@@ -187,208 +299,203 @@ fun PresentationScreen(
                 }
                 listState.animateScrollToItem(flatIndex)
             }
-            viewModel.onPendingScrollHandled()
+            onScrollHandled()
         }
     }
+}
 
+@Composable
+private fun PresentationErrorBanner(error: String?, onRetry: () -> Unit) {
     val colors = LocalAppColors.current
-    Box(modifier = modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize().background(colors.background)) {
-        // ── Error banner ──────────────────────────────────────────────
-        if (error != null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
-                    .clip(AppTheme.shapes.radius12)
-                    .background(colors.danger.copy(alpha = 0.12f))
-                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06)
+            .clip(AppTheme.shapes.radius12)
+            .background(colors.danger.copy(alpha = 0.12f))
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = error ?: stringResource(Res.string.presentation_loading_error),
+            color = colors.danger,
+            style = AppTheme.typography.caption,
+            modifier = Modifier.weight(1f).testTag(UiTags.PRESENTATION_ERROR),
+        )
+        StandardButton(
+            text = stringResource(Res.string.presentation_retry),
+            onClick = onRetry,
+            modifier = Modifier.testTag(UiTags.PRESENTATION_RETRY),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
+        )
+    }
+}
+
+@Composable
+private fun PresentationContent(
+    presentations: List<Presentation>,
+    isLoading: Boolean,
+    listState: LazyListState,
+    selectedPresentation: Presentation?,
+    selectedSlideIndex: Int?,
+    imageLoader: ImageLoader,
+    appSettings: AppSettings,
+    onSlideTap: (Presentation, Int) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    when {
+        presentations.isNotEmpty() -> {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
             ) {
-                Text(
-                    text = error ?: stringResource(Res.string.presentation_loading_error),
-                    color = colors.danger,
-                    style = AppTheme.typography.caption,
-                    modifier = Modifier.weight(1f).testTag(UiTags.PRESENTATION_ERROR)
-                )
-                StandardButton(
-                    text = stringResource(Res.string.presentation_retry),
-                    onClick = { viewModel.loadPresentations() },
-                    modifier = Modifier.testTag(UiTags.PRESENTATION_RETRY),
-                    hierarchy = ButtonHierarchy.Tertiary,
-                    intent = ButtonIntent.Critical,
-                )
-            }
-        }
-
-        // ── Content ───────────────────────────────────────────────────
-        PullToRefresh(
-            refreshing = isLoading,
-            onRefresh = { viewModel.loadPresentations() },
-            modifier = Modifier.weight(1f).fillMaxWidth()
-        ) {
-            when {
-                presentations.isNotEmpty() -> {
-                    LazyColumn(
-                        state = listState,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        presentations.forEach { presentation ->
-                            // ── Presentation header ───────────────────────
-                            item(key = "header_${presentation.id}") {
-                                PresentationHeader(
-                                    presentation = presentation,
-                                    isSelected = presentation == selectedPresentation,
-                                    modifier = Modifier.testTag(
-                                        UiTags.presentationHeader(presentation.displayId)
-                                    ),
-                                )
-                            }
-
-                            // ── Slide grid rows ───────────────────────────
-                            val rows = presentation.slides.orEmpty().chunked(SLIDE_COLUMNS)
-                            items(
-                                items = rows,
-                                key = { row -> "slide_${presentation.id}_${row.first().slideIndex}" }
-                            ) { rowSlides ->
-                                SlideRow(
-                                    presentationId = presentation.displayId,
-                                    slides = rowSlides,
-                                    selectedPresentationId = selectedPresentation?.id,
-                                    thisPresentationId = presentation.id,
-                                    selectedSlideIndex = selectedSlideIndex,
-                                    imageLoader = imageLoader,
-                                    apiKey = appSettings.apiKey,
-                                    deviceId = appSettings.deviceId,
-                                    onSlideTap = { slideIndex ->
-                                        viewModel.selectPresentation(presentation, slideIndex)
-                                    }
-                                )
-                            }
-
-                            item(key = "divider_${presentation.id}") {
-                                Spacer(modifier = Modifier.size(AppTheme.spacing.spacing08))
-                            }
-                        }
-                    }
-                }
-                !isLoading -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(
-                            text = stringResource(Res.string.presentation_no_items),
-                            color = colors.muted,
-                            style = AppTheme.typography.labelLargeRegular,
-                            modifier = Modifier.testTag(UiTags.PRESENTATION_EMPTY)
+                presentations.forEach { presentation ->
+                    // ── Presentation header ───────────────────────
+                    item(key = "header_${presentation.id}") {
+                        PresentationHeader(
+                            presentation = presentation,
+                            isSelected = presentation == selectedPresentation,
+                            modifier = Modifier.testTag(
+                                UiTags.presentationHeader(presentation.displayId),
+                            ),
                         )
                     }
+
+                    // ── Slide grid rows ───────────────────────────
+                    val rows = presentation.slides.orEmpty().chunked(SLIDE_COLUMNS)
+                    items(
+                        items = rows,
+                        key = { row -> "slide_${presentation.id}_${row.first().slideIndex}" },
+                    ) { rowSlides ->
+                        SlideRow(
+                            presentationId = presentation.displayId,
+                            slides = rowSlides,
+                            selectedPresentationId = selectedPresentation?.id,
+                            thisPresentationId = presentation.id,
+                            selectedSlideIndex = selectedSlideIndex,
+                            imageLoader = imageLoader,
+                            apiKey = appSettings.apiKey,
+                            deviceId = appSettings.deviceId,
+                            onSlideTap = { slideIndex -> onSlideTap(presentation, slideIndex) },
+                        )
+                    }
+
+                    item(key = "divider_${presentation.id}") {
+                        Spacer(modifier = Modifier.size(AppTheme.spacing.spacing08))
+                    }
                 }
-                // else: isLoading with no data — PTR indicator handles visual feedback
             }
         }
-    }   // end Column
-
-        // ── Action buttons (bottom-right, above snackbar) ─────────────────
-        // When uploads are blocked the real PresentationFilePicker is never composed,
-        // so the OS document picker cannot be presented under any timing condition.
-        if (canUploadFiles) {
-            PresentationFilePicker(
-                onFilePicked = { file ->
-                    if (file != null) viewModel.uploadPresentationFile(file)
-                },
-                onError = { message -> viewModel.reportError(message) },
-            ) { launchPicker ->
-                ContentActionButtons(
-                    projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                    scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                    isProjecting       = isProjecting,
-                    onToggleProjecting = {
-                        if (isProjecting) viewModel.clearDisplay()
-                        else {
-                            val pres = selectedPresentation
-                            val idx  = selectedSlideIndex
-                            if (pres != null && idx != null) viewModel.selectPresentation(pres, idx)
-                        }
-                    },
-                    onAddToSchedule = { viewModel.addToSchedule() },
-                    modifier        = Modifier.align(Alignment.BottomEnd),
-                    extraLeadingContent = {
-                        // Upload Presentation FAB — picker is live
-                        if (isUploading) {
-                            // Uploading: the same button, waiting, so it cannot start a second upload.
-                            FloatingActionButton(
-                                icon = vectorResource(IconsRes.drawable.ic_upload_file),
-                                contentDescription = stringResource(Res.string.presentation_upload_file),
-                                intent = ButtonIntent.Neutral,
-                                onClick = {},
-                                modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOADING),
-                                loading = true,
-                                loadingDescription = stringResource(Res.string.cd_waiting_for_desktop),
-                            )
-                        } else {
-                            FloatingActionButton(
-                                icon = vectorResource(IconsRes.drawable.ic_upload_file),
-                                contentDescription = stringResource(Res.string.presentation_upload_file),
-                                intent = ButtonIntent.Neutral,
-                                onClick = { launchPicker() },
-                                modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD),
-                            )
-                        }
-                    }
+        !isLoading -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(
+                    text = stringResource(Res.string.presentation_no_items),
+                    color = colors.muted,
+                    style = AppTheme.typography.labelLargeRegular,
+                    modifier = Modifier.testTag(UiTags.PRESENTATION_EMPTY),
                 )
             }
-        } else {
-            // Upload blocked — render a standalone FAB with NO picker wired up.
-            // Tapping it shows the "upload disabled" snackbar; the OS picker is
-            // never registered and therefore can never be presented.
+        }
+        // else: isLoading with no data — PTR indicator handles visual feedback
+    }
+}
+
+/**
+ * The Go Live / schedule buttons plus the upload FAB. When uploads are blocked
+ * the real [PresentationFilePicker] is never composed, so the OS document picker
+ * cannot be presented under any timing condition.
+ */
+@Composable
+private fun PresentationActionButtons(
+    canUploadFiles: Boolean,
+    isUploading: Boolean,
+    projectBusy: Boolean,
+    scheduleBusy: Boolean,
+    isProjecting: Boolean,
+    onToggleProjecting: () -> Unit,
+    onAddToSchedule: () -> Unit,
+    onFilePicked: OnFilePickedCallback,
+    onPickerError: (String) -> Unit,
+    onUploadBlocked: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (canUploadFiles) {
+        PresentationFilePicker(
+            onFilePicked = onFilePicked,
+            onError = onPickerError,
+        ) { launchPicker ->
             ContentActionButtons(
-                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                isProjecting       = isProjecting,
-                onToggleProjecting = {
-                    if (isProjecting) viewModel.clearDisplay()
-                    else {
-                        val pres = selectedPresentation
-                        val idx  = selectedSlideIndex
-                        if (pres != null && idx != null) viewModel.selectPresentation(pres, idx)
+                projectBusy = projectBusy,
+                scheduleBusy = scheduleBusy,
+                isProjecting = isProjecting,
+                onToggleProjecting = onToggleProjecting,
+                onAddToSchedule = onAddToSchedule,
+                modifier = modifier,
+                extraLeadingContent = {
+                    // Upload Presentation FAB — picker is live
+                    if (isUploading) {
+                        // Uploading: the same button, waiting, so it cannot start a second upload.
+                        FloatingActionButton(
+                            icon = vectorResource(IconsRes.drawable.ic_upload_file),
+                            contentDescription = stringResource(Res.string.presentation_upload_file),
+                            intent = ButtonIntent.Neutral,
+                            onClick = {},
+                            modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOADING),
+                            loading = true,
+                            loadingDescription = stringResource(Res.string.cd_waiting_for_desktop),
+                        )
+                    } else {
+                        FloatingActionButton(
+                            icon = vectorResource(IconsRes.drawable.ic_upload_file),
+                            contentDescription = stringResource(Res.string.presentation_upload_file),
+                            intent = ButtonIntent.Neutral,
+                            onClick = { launchPicker() },
+                            modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD),
+                        )
                     }
                 },
-                onAddToSchedule = { viewModel.addToSchedule() },
-                modifier        = Modifier.align(Alignment.BottomEnd),
-                extraLeadingContent = {
-                    FloatingActionButton(
-                        icon = vectorResource(IconsRes.drawable.ic_block),
-                        contentDescription = stringResource(Res.string.presentation_upload_file),
-                        intent = ButtonIntent.Neutral,
-                        modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD_BLOCKED),
-                        onClick = {
-                            coroutineScope.launch {
-                                toastState.show(uploadBlockedMsg)
-                            }
-                        },
-                    )
-                }
             )
         }
+    } else {
+        // Upload blocked — render a standalone FAB with NO picker wired up.
+        // Tapping it shows the "upload disabled" snackbar; the OS picker is
+        // never registered and therefore can never be presented.
+        ContentActionButtons(
+            projectBusy = projectBusy,
+            scheduleBusy = scheduleBusy,
+            isProjecting = isProjecting,
+            onToggleProjecting = onToggleProjecting,
+            onAddToSchedule = onAddToSchedule,
+            modifier = modifier,
+            extraLeadingContent = {
+                FloatingActionButton(
+                    icon = vectorResource(IconsRes.drawable.ic_block),
+                    contentDescription = stringResource(Res.string.presentation_upload_file),
+                    intent = ButtonIntent.Neutral,
+                    modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD_BLOCKED),
+                    onClick = onUploadBlocked,
+                )
+            },
+        )
+    }
+}
 
-        TopToastHost(toastState)
-
-        // Non-dismissible upload overlay — shown until the upload completes
-        if (isUploading) {
-            UploadOverlay(
-                title = stringResource(Res.string.presentation_uploading),
-                progress = uploadProgress,
-                status = ProgressStatus.Running,
-                labels = UploadOverlayLabels(
-                    retry = stringResource(Res.string.presentation_retry),
-                    cancel = stringResource(Res.string.action_cancel),
-                ),
-                onRetry = {},
-                onCancel = {},
-                detail = uploadProgress?.let { "${(it * PERCENT).roundToInt()}%" },
-            )
-        }
-    }   // end Box
+@Composable
+private fun PresentationUploadOverlay(progress: Float?) {
+    UploadOverlay(
+        title = stringResource(Res.string.presentation_uploading),
+        progress = progress,
+        status = ProgressStatus.Running,
+        labels = UploadOverlayLabels(
+            retry = stringResource(Res.string.presentation_retry),
+            cancel = stringResource(Res.string.action_cancel),
+        ),
+        onRetry = {},
+        onCancel = {},
+        detail = progress?.let { "${(it * PERCENT).roundToInt()}%" },
+    )
 }
 
 /**
@@ -401,17 +508,17 @@ fun PresentationScreen(
  */
 @Composable
 internal fun ToastEvent.presentationToastMessage(): String = when (this) {
-    is ToastEvent.FailedToSelectPresentation     ->
+    is ToastEvent.FailedToSelectPresentation ->
         stringResource(Res.string.toast_failed_to_select_presentation, reason)
     is ToastEvent.FailedToAddPresentationSchedule ->
         stringResource(Res.string.toast_presentation_failed_to_add_schedule, reason)
-    is ToastEvent.UploadUnsupported               -> stringResource(Res.string.toast_upload_unsupported)
-    is ToastEvent.UploadFileTooLarge              -> stringResource(Res.string.toast_upload_file_too_large)
-    is ToastEvent.UploadServerError               -> stringResource(Res.string.toast_upload_server_error, msg)
-    is ToastEvent.UploadFailed                    -> stringResource(Res.string.toast_upload_failed, reason)
-    is ToastEvent.UploadReloadFailed              -> stringResource(Res.string.toast_upload_reload_failed, reason)
-    is ToastEvent.WaitingForDesktop               -> stringResource(Res.string.toast_waiting_for_desktop)
-    else                                          -> ""
+    is ToastEvent.UploadUnsupported -> stringResource(Res.string.toast_upload_unsupported)
+    is ToastEvent.UploadFileTooLarge -> stringResource(Res.string.toast_upload_file_too_large)
+    is ToastEvent.UploadServerError -> stringResource(Res.string.toast_upload_server_error, msg)
+    is ToastEvent.UploadFailed -> stringResource(Res.string.toast_upload_failed, reason)
+    is ToastEvent.UploadReloadFailed -> stringResource(Res.string.toast_upload_reload_failed, reason)
+    is ToastEvent.WaitingForDesktop -> stringResource(Res.string.toast_waiting_for_desktop)
+    else -> ""
 }
 
 // ── Sub-composables ────────────────────────────────────────────────────────────
@@ -433,13 +540,13 @@ private fun PresentationHeader(
                 bottom = AppTheme.spacing.spacing08,
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_description_outlined),
             contentDescription = null,
             tint = if (isSelected) colors.accent else colors.muted,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(16.dp),
         )
         Text(
             text = presentation.displayName,
@@ -467,7 +574,7 @@ private fun SlideRow(
     imageLoader: ImageLoader,
     apiKey: String,
     deviceId: String,
-    onSlideTap: (slideIndex: Int) -> Unit
+    onSlideTap: (slideIndex: Int) -> Unit,
 ) {
     val colors = LocalAppColors.current
     val isThisPresSelected = thisPresentationId != null && thisPresentationId == selectedPresentationId
@@ -477,7 +584,7 @@ private fun SlideRow(
             .fillMaxWidth()
             .background(colors.background)
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing04),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         val context = LocalPlatformContext.current
         val epochDay = Clock.System.now().toEpochMilliseconds() / 86_400_000L
@@ -499,34 +606,36 @@ private fun SlideRow(
                     .aspectRatio(SCREEN_ASPECT_RATIO)
                     .clip(AppTheme.shapes.radius08)
                     .then(
-                        if (isSlideSelected) Modifier.border(2.5.dp, colors.accent, AppTheme.shapes.radius08)
-                        else Modifier
+                        if (isSlideSelected) {
+                            Modifier.border(2.5.dp, colors.accent, AppTheme.shapes.radius08)
+                        } else {
+                            Modifier
+                        },
                     )
                     .testTag(UiTags.presentationSlide(presentationId, slide.slideIndex))
                     // The live slide is marked by a border and a chip; saying
                     // "selected" states the same thing to a screen reader.
                     .semantics { selected = isSlideSelected }
-                    .clickable { onSlideTap(slide.slideIndex) }
+                    .clickable { onSlideTap(slide.slideIndex) },
             ) {
                 SubcomposeAsyncImage(
                     model = request,
                     contentDescription = stringResource(Res.string.presentation_slide_desc, slide.slideIndex + 1),
                     imageLoader = imageLoader,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     val state by painter.state.collectAsState()
                     when (state) {
-                        is AsyncImagePainter.State.Loading,
-                        AsyncImagePainter.State.Empty -> {
+                        is AsyncImagePainter.State.Loading, AsyncImagePainter.State.Empty -> {
                             Box(
                                 modifier = Modifier.fillMaxSize().background(colors.surface),
-                                contentAlignment = Alignment.Center
+                                contentAlignment = Alignment.Center,
                             ) {
                                 Text(
                                     text = "${slide.slideIndex + 1}",
                                     style = AppTheme.typography.titleMedium,
-                                    color = colors.dim
+                                    color = colors.dim,
                                 )
                             }
                         }

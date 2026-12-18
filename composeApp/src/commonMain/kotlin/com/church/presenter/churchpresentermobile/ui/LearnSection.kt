@@ -1,28 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.model.blogPage
-import com.church.presenter.churchpresentermobile.model.BlogIndex
-import com.church.presenter.churchpresentermobile.model.BlogCategory
-import com.church.presenter.churchpresentermobile.model.BLOG_PAGE_SIZE
-import com.church.presenter.churchpresentermobile.strings.learn_load_more
-import com.church.presenter.churchpresentermobile.strings.learn_blog_all
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableIntStateOf
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_refresh_outlined
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,13 +9,17 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,32 +28,50 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.learn_all_posts
-import com.church.presenter.churchpresentermobile.strings.learn_all_videos
-import com.church.presenter.churchpresentermobile.strings.learn_load_failed
-import com.church.presenter.churchpresentermobile.strings.learn_note
-import com.church.presenter.churchpresentermobile.strings.learn_retry
-import com.church.presenter.churchpresentermobile.strings.learn_site_language
-import com.church.presenter.churchpresentermobile.strings.learn_tab_blog
-import com.church.presenter.churchpresentermobile.strings.learn_tab_tutorials
-import androidx.compose.runtime.staticCompositionLocalOf
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
-import coil3.compose.LocalPlatformContext
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_refresh_outlined
+import com.church.presenter.churchpresentermobile.model.BLOG_PAGE_SIZE
+import com.church.presenter.churchpresentermobile.model.BlogCategory
+import com.church.presenter.churchpresentermobile.model.BlogIndex
 import com.church.presenter.churchpresentermobile.model.BlogPost
 import com.church.presenter.churchpresentermobile.model.TutorialCategory
 import com.church.presenter.churchpresentermobile.model.TutorialVideo
+import com.church.presenter.churchpresentermobile.model.blogPage
 import com.church.presenter.churchpresentermobile.model.blogPageUrl
 import com.church.presenter.churchpresentermobile.model.dayLabel
 import com.church.presenter.churchpresentermobile.model.siteLanguage
 import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.network.LearnService
 import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.learn_all_posts
+import com.church.presenter.churchpresentermobile.strings.learn_all_videos
+import com.church.presenter.churchpresentermobile.strings.learn_blog_all
+import com.church.presenter.churchpresentermobile.strings.learn_load_failed
+import com.church.presenter.churchpresentermobile.strings.learn_load_more
+import com.church.presenter.churchpresentermobile.strings.learn_note
+import com.church.presenter.churchpresentermobile.strings.learn_retry
+import com.church.presenter.churchpresentermobile.strings.learn_site_language
+import com.church.presenter.churchpresentermobile.strings.learn_tab_blog
+import com.church.presenter.churchpresentermobile.strings.learn_tab_tutorials
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LearnViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Settings → Tutorials & blog: the website's tutorial videos and blog posts, in
@@ -110,7 +110,10 @@ internal fun LearnSection(
         isLoading = isLoading,
         failed = failed,
         onShowBlog = { showsBlog = it },
-        onBlogCategory = { blogCategory = it; blogShown = BLOG_PAGE_SIZE },
+        onBlogCategory = {
+            blogCategory = it
+            blogShown = BLOG_PAGE_SIZE
+        },
         onLoadMore = { blogShown += BLOG_PAGE_SIZE },
         onRetry = vm::load,
         onOpen = onOpen,

@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_bolt_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
@@ -15,12 +18,9 @@ import com.church.presenter.churchpresentermobile.icons.ic_star_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_subtitles_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_timer_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_widgets_outlined
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import org.jetbrains.compose.resources.vectorResource
 
 internal class KindLook(val icon: ImageVector, val tint: Color)
 

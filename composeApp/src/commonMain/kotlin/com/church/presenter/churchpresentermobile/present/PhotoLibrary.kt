@@ -180,8 +180,11 @@ class PhotoLibrary(
         bytes(id)?.let { bytes ->
             // The bytes name the format better than the file does: a picker can hand over a GIF
             // under no extension at all, and a browser will not animate one served as a JPEG.
-            val type = if (isGif(bytes)) "image/gif"
-            else contentTypeFor(_photos.value.firstOrNull { it.id == id }?.fileName ?: "")
+            val type = if (isGif(bytes)) {
+                "image/gif"
+            } else {
+                contentTypeFor(_photos.value.firstOrNull { it.id == id }?.fileName ?: "")
+            }
             ServedPhoto(bytes, type)
         }
     }

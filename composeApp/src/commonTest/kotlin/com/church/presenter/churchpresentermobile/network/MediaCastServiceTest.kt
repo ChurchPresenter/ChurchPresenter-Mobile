@@ -1,23 +1,23 @@
 package com.church.presenter.churchpresentermobile.network
 
+import com.church.presenter.churchpresentermobile.model.ApiException
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MediaItemPayload
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.model.ApiException
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.headersOf
 import io.ktor.http.content.OutgoingContent
+import io.ktor.http.headersOf
 import io.ktor.utils.io.ByteChannel
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertIs
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 /**
@@ -199,13 +199,15 @@ class MediaCastServiceTest {
     ): MediaCastService = MediaCastService(
         AppSettings(InMemorySettingsStorage()),
         FakeWsSender(),
-        uploadClient = HttpClient(MockEngine { request ->
-            capture(request.url.toString())
-            // MockEngine does not drain a WriteChannelContent on its own, so the
-            // streaming body — and with it the progress callback — would never run.
-            (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
-            respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
-        }),
+        uploadClient = HttpClient(
+            MockEngine { request ->
+                capture(request.url.toString())
+                // MockEngine does not drain a WriteChannelContent on its own, so the
+                // streaming body — and with it the progress callback — would never run.
+                (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
+                respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
+            },
+        ),
     )
 
     private fun picked(name: String = "clip.mp4", size: Long = 300L) =

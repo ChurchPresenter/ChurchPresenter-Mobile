@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.service
 
 import android.content.Context
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AndroidSettingsStorage
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
 import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import kotlin.test.Test

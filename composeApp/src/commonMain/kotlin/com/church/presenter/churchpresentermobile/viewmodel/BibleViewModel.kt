@@ -2,14 +2,16 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.church.presenter.churchpresentermobile.library.ServiceOrder
 import com.church.presenter.churchpresentermobile.model.ApiException
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
-import com.church.presenter.churchpresentermobile.library.ServiceOrder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.DemoData
+import com.church.presenter.churchpresentermobile.model.SlideDeck
+import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.model.slideOfVerse
@@ -17,23 +19,21 @@ import com.church.presenter.churchpresentermobile.model.verseHalfAt
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.WsSender
-import com.church.presenter.churchpresentermobile.model.SlideDeck
-import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
-import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.network.recordNetworkError
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.Logger
 import com.church.presenter.churchpresentermobile.util.ReviewPrompt
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -107,8 +107,11 @@ class BibleViewModel(
 
     /** Books filtered by [bookSearchQuery]. */
     val books = combine(_allBooks, _bookSearchQuery) { books, query ->
-        if (query.isBlank()) books
-        else books.filter { it.displayName.contains(query.trim(), ignoreCase = true) }
+        if (query.isBlank()) {
+            books
+        } else {
+            books.filter { it.displayName.contains(query.trim(), ignoreCase = true) }
+        }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     // ── Navigation state ──────────────────────────────────────────────────────
@@ -349,27 +352,27 @@ class BibleViewModel(
     fun navigateToBookAndChapter(
         bookName: String,
         chapter: Int,
-        verseNumbers: Set<Int> = emptySet()
+        verseNumbers: Set<Int> = emptySet(),
     ) {
         Logger.d(TAG, "navigateToBookAndChapter — $bookName $chapter verses=$verseNumbers")
-        pendingNavBook         = bookName
-        pendingNavChapter      = chapter
+        pendingNavBook = bookName
+        pendingNavChapter = chapter
         pendingNavVerseNumbers = verseNumbers
         tryProcessPendingNav()
     }
 
     /** Processes [pendingNavBook]/[pendingNavChapter] if books are already loaded. */
     private fun tryProcessPendingNav() {
-        val bookName = pendingNavBook    ?: return
-        val chapter  = pendingNavChapter ?: return
-        val books    = _allBooks.value
-        if (books.isEmpty()) return  // Will be retried after loadBooks() succeeds
+        val bookName = pendingNavBook ?: return
+        val chapter = pendingNavChapter ?: return
+        val books = _allBooks.value
+        if (books.isEmpty()) return // Will be retried after loadBooks() succeeds
 
         val book = books.firstOrNull {
             it.displayName.equals(bookName, ignoreCase = true)
         } ?: books.firstOrNull {
             it.bookName?.equals(bookName, ignoreCase = true) == true ||
-            it.name?.equals(bookName, ignoreCase = true) == true
+                it.name?.equals(bookName, ignoreCase = true) == true
         }
         if (book == null) {
             Logger.d(TAG, "tryProcessPendingNav — book '$bookName' not found in ${books.size} books")
@@ -377,8 +380,8 @@ class BibleViewModel(
         }
 
         pendingInitialVerseNumbers = pendingNavVerseNumbers
-        pendingNavBook         = null
-        pendingNavChapter      = null
+        pendingNavBook = null
+        pendingNavChapter = null
         pendingNavVerseNumbers = emptySet()
 
         selectBook(book)
@@ -446,7 +449,10 @@ class BibleViewModel(
                     .onSuccess { verses ->
                         _verses.value = verses
                         val deck = SlideDeckBuilder.fromBibleChapter(
-                            book, chapter, verses, bibleName = catalog.activeBibleName,
+                            book,
+                            chapter,
+                            verses,
+                            bibleName = catalog.activeBibleName,
                         )
                         loadedDeck = deck
                         presenter?.loadDeck(deck)
@@ -499,7 +505,7 @@ class BibleViewModel(
      * Turning OFF stops projecting and clears the projected verse.
      */
     fun toggleProjecting() {
-        val book    = _selectedBook.value    ?: return
+        val book = _selectedBook.value ?: return
         val chapter = _selectedChapter.value ?: return
         // Standalone: this device is the screen, so cast always means "show the
         // selected verses" — stopping is the Clear Display button. See
@@ -512,7 +518,7 @@ class BibleViewModel(
         // Pressed again while the last press is still waiting on the desktop.
         if (requests.isPending(DesktopRequest.PROJECT)) return
         if (_isProjecting.value) {
-            _isProjecting.value        = false
+            _isProjecting.value = false
             _projectedVerseIndex.value = null
             Analytics.logEvent(AnalyticsEvent.BIBLE_DISPLAY_CLEARED)
             if (isDemoMode) {
@@ -544,9 +550,9 @@ class BibleViewModel(
         presenter?.showSlide(loadedDeck?.slideOfVerse(firstVerse.number, halfFor(firstSelected)) ?: firstSelected)
         if (isDemoMode) {
             Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success")
-            _isProjecting.value        = true
+            _isProjecting.value = true
             _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
-            _toastEvent.value          = ToastEvent.BibleLive
+            _toastEvent.value = ToastEvent.BibleLive
             return
         }
         val nums = selectedVerses.map { it.number }
@@ -558,24 +564,24 @@ class BibleViewModel(
         )
         requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             bibleService.selectBibleVerse(
-                bookName    = book.displayName,
-                chapter     = chapter,
+                bookName = book.displayName,
+                chapter = chapter,
                 verseNumber = firstVerse.number,
-                verseText   = selectedVerses.joinToString("\n") { it.displayText },
-                verseRange  = verseRange,
-                source      = verseSource(),
-                bookId      = book.bookId ?: 0,
+                verseText = selectedVerses.joinToString("\n") { it.displayText },
+                verseRange = verseRange,
+                source = verseSource(),
+                bookId = book.bookId ?: 0,
             ).onSuccess {
                 Logger.d(TAG, "selectBibleVerse — success")
-                _isProjecting.value        = true
+                _isProjecting.value = true
                 _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
-                _toastEvent.value          = ToastEvent.BibleLive
+                _toastEvent.value = ToastEvent.BibleLive
                 Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
                 ReviewPrompt.recordProjection(appSettings)
             }.onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
                 _toastEvent.value = ToastEvent.FailedToProjectBible(
-                    e.recordNetworkError(TAG, "toggleProjecting/selectBibleVerse")
+                    e.recordNetworkError(TAG, "toggleProjecting/selectBibleVerse"),
                 )
             }
         }
@@ -601,9 +607,9 @@ class BibleViewModel(
         presenter.setDeck(deck)
         val number = _verses.value.getOrNull(firstSelected)?.number
         presenter.showSlide(number?.let { deck.slideOfVerse(it, halfFor(firstSelected)) } ?: firstSelected)
-        _isProjecting.value        = true
+        _isProjecting.value = true
         _projectedVerseIndex.value = firstSelected
-        _toastEvent.value          = ToastEvent.BibleLive
+        _toastEvent.value = ToastEvent.BibleLive
         Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
         ReviewPrompt.recordProjection(appSettings)
         Logger.d(TAG, "projectLocally — projected verse index $firstSelected")
@@ -719,9 +725,9 @@ class BibleViewModel(
         if (catalog.isLocal) VerseSource(catalog.activeBibleName, catalog.activeBibleAbbreviation) else null
 
     private fun projectVerseAtIndex(index: Int) {
-        val book    = _selectedBook.value    ?: return
+        val book = _selectedBook.value ?: return
         val chapter = _selectedChapter.value ?: return
-        val verse   = _verses.value.getOrNull(index) ?: return
+        val verse = _verses.value.getOrNull(index) ?: return
         _projectedVerseIndex.value = index
         // The audience screen this device drives, moved before the desktop is told anything:
         // in standalone there is no desktop, and without this the deck sits on whichever verse
@@ -737,18 +743,18 @@ class BibleViewModel(
         )
         viewModelScope.launch {
             bibleService.selectBibleVerse(
-                bookName    = book.displayName,
-                chapter     = chapter,
+                bookName = book.displayName,
+                chapter = chapter,
                 verseNumber = verse.number,
-                verseText   = verse.displayText,
-                source      = verseSource(),
-                bookId      = book.bookId ?: 0,
+                verseText = verse.displayText,
+                source = verseSource(),
+                bookId = book.bookId ?: 0,
             ).onSuccess {
                 Logger.d(TAG, "selectBibleVerse — success")
             }.onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
                 _toastEvent.value = ToastEvent.FailedToProjectBible(
-                    e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse")
+                    e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse"),
                 )
             }
         }
@@ -760,7 +766,7 @@ class BibleViewModel(
      * Shows an error toast if no verses are selected.
      */
     fun addToSchedule() {
-        val book    = _selectedBook.value    ?: return
+        val book = _selectedBook.value ?: return
         val chapter = _selectedChapter.value ?: return
         val indices = _selectedVerseIndices.value.sorted()
         if (indices.isEmpty()) {
@@ -796,10 +802,10 @@ class BibleViewModel(
         requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             bibleService.addBibleToSchedule(
                 bookName = book.displayName,
-                chapter  = chapter,
-                verses   = selectedVerses,
-                source   = verseSource(),
-                bookId   = book.bookId ?: 0,
+                chapter = chapter,
+                verses = selectedVerses,
+                source = verseSource(),
+                bookId = book.bookId ?: 0,
             ).onSuccess {
                 Logger.d(TAG, "addBibleToSchedule — success")
                 _scheduleAdded.value = true
@@ -876,8 +882,8 @@ class BibleViewModel(
         _selectedVerseIndices.value = emptySet()
         _projectedVerseIndex.value = null
         _scheduleAdded.value = false
-        pendingNavBook         = null
-        pendingNavChapter      = null
+        pendingNavBook = null
+        pendingNavChapter = null
         pendingNavVerseNumbers = emptySet()
         pendingInitialVerseNumbers = emptySet()
         loadBooks(forceReload = true)
@@ -892,11 +898,13 @@ class BibleViewModel(
 /** Maps a network [Throwable] to a [ToastEvent], routing [ApiException]s to typed denial events. */
 private fun Throwable.toToastEvent(fallback: () -> ToastEvent): ToastEvent =
     when (this) {
-        is ApiException -> when (reason?.lowercase()) {
-            "denied"  -> ToastEvent.RequestDenied
-            "blocked" -> ToastEvent.SessionBlocked
-            null      -> ToastEvent.RequestRejected(httpStatus)
-            else      -> ToastEvent.RequestRejectedWithReason(reason)
+        is ApiException -> reason.let { why ->
+            when (why?.lowercase()) {
+                "denied" -> ToastEvent.RequestDenied
+                "blocked" -> ToastEvent.SessionBlocked
+                null -> ToastEvent.RequestRejected(httpStatus)
+                else -> ToastEvent.RequestRejectedWithReason(why)
+            }
         }
         else -> fallback()
     }

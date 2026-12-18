@@ -14,6 +14,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
+import com.church.presenter.churchpresentermobile.calendar.sync.SyncStatus
+import com.church.presenter.churchpresentermobile.model.LibrarySyncState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_line_failed
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_line_stopped
@@ -27,8 +29,6 @@ import com.church.presenter.churchpresentermobile.strings.sync_hours_ago
 import com.church.presenter.churchpresentermobile.strings.sync_just_now
 import com.church.presenter.churchpresentermobile.strings.sync_minutes_ago
 import com.church.presenter.churchpresentermobile.strings.sync_never
-import com.church.presenter.churchpresentermobile.calendar.sync.SyncStatus
-import com.church.presenter.churchpresentermobile.model.LibrarySyncState
 import com.church.presenter.churchpresentermobile.ui.library.SyncAge
 import com.church.presenter.churchpresentermobile.ui.library.syncAgeFor
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme

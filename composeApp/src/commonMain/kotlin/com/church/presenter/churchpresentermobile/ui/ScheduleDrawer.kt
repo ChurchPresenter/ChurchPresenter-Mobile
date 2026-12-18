@@ -1,43 +1,27 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_close
-import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_translate_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,14 +32,32 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_close
+import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_translate_outlined
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.ScheduleItem
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_close
 import com.church.presenter.churchpresentermobile.strings.label_live
@@ -63,13 +65,11 @@ import com.church.presenter.churchpresentermobile.strings.schedule_drawer_empty
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_error
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_item_count
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_title
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.ScheduleItem
-import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import org.jetbrains.compose.resources.stringResource
 import com.church.presenter.churchpresentermobile.viewmodel.ScheduleViewModel
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Side-drawer content that displays the service schedule loaded from /api/schedule.
@@ -86,7 +86,7 @@ fun ScheduleDrawerContent(
     onItemClick: (ScheduleItem) -> Unit = {},
     onClose: () -> Unit = {},
     providedViewModel: ScheduleViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
     val viewModel: ScheduleViewModel = providedViewModel
@@ -119,43 +119,10 @@ fun ScheduleDrawerContent(
         modifier = modifier
             .fillMaxHeight()
             .width(320.dp)
-            .background(colors.background)
+            .background(colors.background),
     ) {
         // ── Drawer header ─────────────────────────────────────────────────
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(
-                    start = AppTheme.spacing.spacing20,
-                    end = AppTheme.spacing.spacing20,
-                    top = AppTheme.spacing.spacing12,
-                    bottom = AppTheme.spacing.spacing12,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(Res.string.schedule_drawer_title),
-                    style = AppTheme.typography.titleLarge,
-                    color = colors.text
-                )
-                Text(
-                    text = stringResource(Res.string.schedule_drawer_item_count, visibleItems.size),
-                    style = AppTheme.typography.caption,
-                    color = colors.muted,
-                    modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
-                )
-            }
-            IconButton(
-                icon = vectorResource(IconsRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.cd_close),
-                onClick = onClose,
-                modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
-                style = IconButtonStyle.Tile,
-                size = IconButtonSize.ExtraSmall,
-            )
-        }
+        ScheduleDrawerHeader(itemCount = visibleItems.size, onClose = onClose)
 
         HorizontalDivider()
 
@@ -169,7 +136,7 @@ fun ScheduleDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(UiTags.DRAWER_ERROR)
-                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
+                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
             )
         }
 
@@ -177,39 +144,88 @@ fun ScheduleDrawerContent(
         PullToRefresh(
             refreshing = isLoading,
             onRefresh = { viewModel.loadSchedule() },
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
-            when {
-                visibleItems.isNotEmpty() -> {
-                    val listState = rememberLazyListState()
-                    LazyColumn(
-                        state = listState,
-                        // Pad the bottom so the last item clears the system navigation bar.
-                        contentPadding = WindowInsets.navigationBars.asPaddingValues(),
-                        modifier = Modifier.fillMaxSize().verticalScrollbar(listState)
-                    ) {
-                        itemsIndexed(visibleItems) { index, item ->
-                            ScheduleItemRow(
-                                item = item,
-                                index = index,
-                                onClick = { onItemClick(item) },
-                            )
-                        }
-                    }
+            ScheduleDrawerBody(visibleItems = visibleItems, isLoading = isLoading, onItemClick = onItemClick)
+        }
+    }
+}
+
+@Composable
+private fun ScheduleDrawerHeader(itemCount: Int, onClose: () -> Unit) {
+    val colors = LocalAppColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing12,
+                bottom = AppTheme.spacing.spacing12,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(Res.string.schedule_drawer_title),
+                style = AppTheme.typography.titleLarge,
+                color = colors.text,
+            )
+            Text(
+                text = stringResource(Res.string.schedule_drawer_item_count, itemCount),
+                style = AppTheme.typography.caption,
+                color = colors.muted,
+                modifier = Modifier.testTag(UiTags.DRAWER_COUNT),
+            )
+        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.cd_close),
+            onClick = onClose,
+            modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+            style = IconButtonStyle.Tile,
+            size = IconButtonSize.ExtraSmall,
+        )
+    }
+}
+
+@Composable
+private fun ScheduleDrawerBody(
+    visibleItems: List<ScheduleItem>,
+    isLoading: Boolean,
+    onItemClick: (ScheduleItem) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    when {
+        visibleItems.isNotEmpty() -> {
+            val listState = rememberLazyListState()
+            LazyColumn(
+                state = listState,
+                // Pad the bottom so the last item clears the system navigation bar.
+                contentPadding = WindowInsets.navigationBars.asPaddingValues(),
+                modifier = Modifier.fillMaxSize().verticalScrollbar(listState),
+            ) {
+                itemsIndexed(visibleItems) { index, item ->
+                    ScheduleItemRow(
+                        item = item,
+                        index = index,
+                        onClick = { onItemClick(item) },
+                    )
                 }
-                !isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.schedule_drawer_empty),
-                            color = colors.muted,
-                            style = AppTheme.typography.bodyMedium,
-                            modifier = Modifier.testTag(UiTags.DRAWER_EMPTY)
-                        )
-                    }
-                }
+            }
+        }
+        !isLoading -> {
+            Box(
+                modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = stringResource(Res.string.schedule_drawer_empty),
+                    color = colors.muted,
+                    style = AppTheme.typography.bodyMedium,
+                    modifier = Modifier.testTag(UiTags.DRAWER_EMPTY),
+                )
             }
         }
     }
@@ -281,7 +297,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         // Type icon tile
         Box(
@@ -289,7 +305,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 .size(40.dp)
                 .clip(AppTheme.shapes.radius12)
                 .background(style.bg),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(imageVector = style.icon, contentDescription = null, tint = style.fg, modifier = Modifier.size(18.dp))
         }
@@ -300,7 +316,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 style = AppTheme.typography.labelMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                color = colors.text
+                color = colors.text,
             )
             val subtitle = item.details?.takeIf { it.isNotBlank() }
                 ?: item.type?.lowercase()?.replaceFirstChar { it.uppercaseChar() }
@@ -311,7 +327,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                     style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = colors.muted
+                    color = colors.muted,
                 )
             }
         }

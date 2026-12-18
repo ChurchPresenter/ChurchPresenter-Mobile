@@ -18,9 +18,10 @@ val defaultCoverageFloors = mapOf(
 
 // Read when the verification task is configured, not now: the module sets it in its own script,
 // after this has applied.
-@Suppress("UNCHECKED_CAST")
 fun floors(): Map<String, String> =
-    defaultCoverageFloors + (findProperty("coverageFloors") as? Map<String, String>).orEmpty()
+    defaultCoverageFloors + (findProperty("coverageFloors") as? Map<*, *>)
+        ?.entries?.associate { (counter, floor) -> counter.toString() to floor.toString() }
+        .orEmpty()
 
 val catalog = extensions.getByType<VersionCatalogsExtension>().named("libs")
 extensions.configure<JacocoPluginExtension> {

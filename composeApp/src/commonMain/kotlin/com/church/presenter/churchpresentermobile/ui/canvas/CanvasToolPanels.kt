@@ -14,25 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
-import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_brush_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_create
-import com.church.presenter.churchpresentermobile.icons.ic_crop_free_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_draw_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_edit_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_gesture_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_outlined
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,6 +26,34 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
+import com.church.presenter.churchpresentermobile.composables.selection.ToggleRow
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_brush_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_create
+import com.church.presenter.churchpresentermobile.icons.ic_crop_free_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_draw_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_edit_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_gesture_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_panorama_fish_eye_outlined
+import com.church.presenter.churchpresentermobile.model.CanvasBounds
+import com.church.presenter.churchpresentermobile.model.CanvasElement
+import com.church.presenter.churchpresentermobile.model.CanvasTool
+import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
+import com.church.presenter.churchpresentermobile.model.EraserMode
+import com.church.presenter.churchpresentermobile.model.HighlightPalette
+import com.church.presenter.churchpresentermobile.model.LassoPicks
+import com.church.presenter.churchpresentermobile.model.LassoShape
+import com.church.presenter.churchpresentermobile.model.PenType
+import com.church.presenter.churchpresentermobile.model.mixedInto
+import com.church.presenter.churchpresentermobile.model.paletteSlots
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_align
 import com.church.presenter.churchpresentermobile.strings.canvas_back
@@ -87,23 +96,14 @@ import com.church.presenter.churchpresentermobile.strings.canvas_snap_to_grid
 import com.church.presenter.churchpresentermobile.strings.canvas_straight_only
 import com.church.presenter.churchpresentermobile.strings.canvas_ungroup
 import com.church.presenter.churchpresentermobile.strings.canvas_width
-import com.church.presenter.churchpresentermobile.model.CanvasBounds
-import com.church.presenter.churchpresentermobile.model.CanvasElement
-import com.church.presenter.churchpresentermobile.model.CanvasTool
-import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
-import com.church.presenter.churchpresentermobile.model.EraserMode
-import com.church.presenter.churchpresentermobile.model.HighlightPalette
-import com.church.presenter.churchpresentermobile.model.LassoPicks
-import com.church.presenter.churchpresentermobile.model.LassoShape
-import com.church.presenter.churchpresentermobile.model.PenType
-import com.church.presenter.churchpresentermobile.model.mixedInto
-import com.church.presenter.churchpresentermobile.model.paletteSlots
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.ArrangeAction
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 /**
@@ -245,22 +245,22 @@ private fun SelectPanel(
         label = stringResource(Res.string.canvas_snap_to_grid),
         checked = select.snapToGrid,
         onCheckedChange = {
-        onOptions(options.copy(select = select.copy(snapToGrid = it)))
-    },
+            onOptions(options.copy(select = select.copy(snapToGrid = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_smart_guides),
         checked = select.smartGuides,
         onCheckedChange = {
-        onOptions(options.copy(select = select.copy(smartGuides = it)))
-    },
+            onOptions(options.copy(select = select.copy(smartGuides = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_select_locked),
         checked = select.selectLocked,
         onCheckedChange = {
-        onOptions(options.copy(select = select.copy(selectLocked = it)))
-    },
+            onOptions(options.copy(select = select.copy(selectLocked = it)))
+        },
     )
     PanelSectionLabel(stringResource(Res.string.canvas_section_arrange))
     FlowRow(
@@ -320,8 +320,8 @@ private fun LassoPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
             label = stringResource(Res.string.canvas_include_partial),
             checked = lasso.partial,
             onCheckedChange = {
-            onOptions(options.copy(lasso = lasso.copy(partial = it)))
-        },
+                onOptions(options.copy(lasso = lasso.copy(partial = it)))
+            },
         )
     }
 }
@@ -379,8 +379,8 @@ private fun PenPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) 
         label = stringResource(Res.string.canvas_pressure),
         checked = pen.pressure,
         onCheckedChange = {
-        onOptions(options.copy(pen = pen.copy(pressure = it)))
-    },
+            onOptions(options.copy(pen = pen.copy(pressure = it)))
+        },
     )
 }
 
@@ -426,15 +426,15 @@ private fun HighlighterPanel(options: CanvasToolOptions, onOptions: (CanvasToolO
         label = stringResource(Res.string.canvas_straight_only),
         checked = marker.straightOnly,
         onCheckedChange = {
-        onOptions(options.copy(highlighter = marker.copy(straightOnly = it)))
-    },
+            onOptions(options.copy(highlighter = marker.copy(straightOnly = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_draw_behind),
         checked = marker.behindInk,
         onCheckedChange = {
-        onOptions(options.copy(highlighter = marker.copy(behindInk = it)))
-    },
+            onOptions(options.copy(highlighter = marker.copy(behindInk = it)))
+        },
     )
 }
 
@@ -485,8 +485,8 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
         label = stringResource(Res.string.canvas_erase_highlighter_only),
         checked = eraser.highlighterOnly,
         onCheckedChange = {
-        onOptions(options.copy(eraser = eraser.copy(highlighterOnly = it)))
-    },
+            onOptions(options.copy(eraser = eraser.copy(highlighterOnly = it)))
+        },
     )
     StandardButton(
         text = stringResource(Res.string.canvas_clear_page),

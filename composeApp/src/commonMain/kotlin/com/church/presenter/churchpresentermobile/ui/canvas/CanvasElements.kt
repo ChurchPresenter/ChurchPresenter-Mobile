@@ -1,10 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import kotlin.math.tan
-import kotlin.math.PI
-import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.Matrix
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -17,9 +12,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,11 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.RectangleShape
@@ -46,6 +40,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
@@ -54,12 +49,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.canvas_image_camera
-import com.church.presenter.churchpresentermobile.strings.canvas_image_clipboard
-import com.church.presenter.churchpresentermobile.strings.canvas_image_file
-import com.church.presenter.churchpresentermobile.strings.canvas_image_photo
-import com.church.presenter.churchpresentermobile.strings.canvas_pasted_image
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
 import com.church.presenter.churchpresentermobile.model.BorderStyle
 import com.church.presenter.churchpresentermobile.model.CanvasBounds
 import com.church.presenter.churchpresentermobile.model.CanvasElement
@@ -67,9 +58,18 @@ import com.church.presenter.churchpresentermobile.model.ImageSource
 import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.model.ShapeFill
 import com.church.presenter.churchpresentermobile.model.StickyFont
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.canvas_image_camera
+import com.church.presenter.churchpresentermobile.strings.canvas_image_clipboard
+import com.church.presenter.churchpresentermobile.strings.canvas_image_file
+import com.church.presenter.churchpresentermobile.strings.canvas_image_photo
+import com.church.presenter.churchpresentermobile.strings.canvas_pasted_image
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
+import kotlin.math.PI
+import kotlin.math.tan
 
 /**
  * Draws one [element] at its place on the page. Positions are in dp; the board
@@ -102,10 +102,11 @@ internal fun CanvasElementView(
 private fun InkElement(element: CanvasElement.Ink, paths: InkPaths, modifier: Modifier) {
     val colors = canvasColors
     val path = paths.path(element.pathData)
+    val highlight = element.highlight
     val color = when {
         // A pixel eraser paints the board back over whatever it crossed.
         element.kind == InkKind.ERASER -> colors.board
-        element.highlight != null && element.custom == null -> highlightColor(element.highlight)
+        highlight != null && element.custom == null -> highlightColor(highlight)
         else -> colors.inkColor(element.ink, element.custom)
     }
     val middle = path.getBounds().center

@@ -177,8 +177,10 @@ class BibleWebCatalog(
     private suspend fun fetchOrNull(
         source: BibleSource,
         url: String,
-        headers: Map<String,
-        String>,
+        headers: Map<
+            String,
+            String,
+            >,
     ): WebResponse? = try {
         fetcher.get(url, headers) { _, _ -> }
     } catch (e: CancellationException) {

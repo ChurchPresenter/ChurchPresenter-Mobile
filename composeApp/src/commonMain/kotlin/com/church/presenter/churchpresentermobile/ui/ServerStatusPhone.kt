@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,15 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check_circle
-import com.church.presenter.churchpresentermobile.icons.ic_lock
-import com.church.presenter.churchpresentermobile.icons.ic_refresh
-import com.church.presenter.churchpresentermobile.icons.ic_warning
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -33,6 +22,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import com.church.presenter.churchpresentermobile.icons.ic_warning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_status_bibles
 import com.church.presenter.churchpresentermobile.strings.settings_status_mobile_version
@@ -56,6 +55,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The Check Server Status modal's body on a phone: one card under the next,
@@ -105,16 +105,18 @@ internal fun ServerStatusPhone(
 private fun PhoneLoading() {
     Column(
         Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing48),
-        verticalArrangement   = Arrangement.spacedBy(AppTheme.spacing.spacing16),
-        horizontalAlignment   = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         ProgressSpinner(
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING),
             size = SpinnerSize.Large,
         )
-        Text(stringResource(Res.string.status_connecting),
+        Text(
+            stringResource(Res.string.status_connecting),
             style = AppTheme.typography.bodyMedium,
-            color = AppTheme.colors.secondary)
+            color = AppTheme.colors.secondary,
+        )
     }
 }
 
@@ -123,86 +125,55 @@ private fun PhoneLoading() {
 private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: String) {
     Column(
         Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing32),
-        verticalArrangement   = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-        horizontalAlignment   = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(icon, null,
+        Icon(
+            icon,
+            null,
             tint = AppTheme.colors.danger,
-            modifier = Modifier.size(48.dp))
-        Text(title,
+            modifier = Modifier.size(48.dp),
+        )
+        Text(
+            title,
             style = AppTheme.typography.titleMedium,
             color = AppTheme.colors.danger,
             textAlign = TextAlign.Center,
-            modifier = Modifier.testTag(tag))
-        Text(body,
+            modifier = Modifier.testTag(tag),
+        )
+        Text(
+            body,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.secondary,
-            textAlign = TextAlign.Center)
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
 /** A desktop that answered: the verdict, its permissions, its content, and its warnings if any. */
 @Composable
 private fun PhoneAnswered(state: StatusUiState.Success) {
-    val status   = state.status
+    val status = state.status
     val warnings = state.warnings
 
-    // Connection header card
-    val headerColor = if (warnings.isEmpty())
-        AppTheme.colors.surface
-    else
-        AppTheme.colors.warningContainer
-    StatusCard(containerColor = headerColor) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                vectorResource(
-                    if (warnings.isEmpty()) IconsRes.drawable.ic_check_circle
-                    else IconsRes.drawable.ic_warning,
-                ),
-                null,
-                tint = if (warnings.isEmpty()) AppTheme.colors.accent
-                       else AppTheme.colors.warning,
-                modifier = Modifier.size(28.dp),
-            )
-            Spacer(Modifier.size(AppTheme.spacing.spacing12))
-            Column {
-                Text(
-                    text = if (warnings.isEmpty())
-                        stringResource(Res.string.status_connected)
-                    else
-                        stringResource(Res.string.status_limited_functionality),
-                    style = AppTheme.typography.titleSmall,
-                    modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CONNECTED),
-                )
-                // Server version — from API response
-                if (status.appVersion != null) {
-                    Text(
-                        stringResource(Res.string.settings_status_server_version, status.appVersion),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary,
-                        modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SERVER_VERSION),
-                    )
-                }
-                // Mobile app version
-                Text(
-                    stringResource(Res.string.settings_status_mobile_version, appVersion),
-                    style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary,
-                )
-            }
-        }
-    }
+    PhoneVerdictCard(state)
 
     // Permissions
     StatusCard(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_PERMISSIONS)) {
         StatusLabel(stringResource(Res.string.status_permissions_title))
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
-        StatusPermissionRow(stringResource(Res.string.status_permission_present),
-            status.permissions.canPresent)
-        StatusPermissionRow(stringResource(Res.string.status_permission_schedule),
-            status.permissions.canAddToSchedule)
-        StatusPermissionRow(stringResource(Res.string.status_permission_upload),
-            status.permissions.canUploadFiles)
+        StatusPermissionRow(
+            stringResource(Res.string.status_permission_present),
+            status.permissions.canPresent,
+        )
+        StatusPermissionRow(
+            stringResource(Res.string.status_permission_schedule),
+            status.permissions.canAddToSchedule,
+        )
+        StatusPermissionRow(
+            stringResource(Res.string.status_permission_upload),
+            status.permissions.canUploadFiles,
+        )
     }
 
     // Content (bibles + songbooks)
@@ -210,8 +181,11 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         StatusLabel(stringResource(Res.string.settings_status_bibles))
         Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
-            text = if (status.bibles.isEmpty()) stringResource(Res.string.settings_status_none)
-                   else status.bibles.joinToString("\n") { "• $it" },
+            text = if (status.bibles.isEmpty()) {
+                stringResource(Res.string.settings_status_none)
+            } else {
+                status.bibles.joinToString("\n") { "• $it" }
+            },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.secondary,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_BIBLES),
@@ -220,8 +194,11 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         StatusLabel(stringResource(Res.string.settings_status_songbooks))
         Spacer(Modifier.height(AppTheme.spacing.spacing04))
         Text(
-            text = if (status.songbooks.isEmpty()) stringResource(Res.string.settings_status_none)
-                   else status.songbooks.joinToString("\n") { "• $it" },
+            text = if (status.songbooks.isEmpty()) {
+                stringResource(Res.string.settings_status_none)
+            } else {
+                status.songbooks.joinToString("\n") { "• $it" }
+            },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.secondary,
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SONGBOOKS),
@@ -236,9 +213,12 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         ) {
             warnings.forEach { warning ->
                 Row(Modifier.padding(vertical = AppTheme.spacing.spacing04), verticalAlignment = Alignment.Top) {
-                    Icon(vectorResource(IconsRes.drawable.ic_warning), null,
+                    Icon(
+                        vectorResource(IconsRes.drawable.ic_warning),
+                        null,
                         tint = AppTheme.colors.onDangerContainer,
-                        modifier = Modifier.size(14.dp).padding(top = AppTheme.spacing.spacing02))
+                        modifier = Modifier.size(14.dp).padding(top = AppTheme.spacing.spacing02),
+                    )
                     Spacer(Modifier.size(AppTheme.spacing.spacing08))
                     Text(
                         warning::class.simpleName ?: warning.toString(),
@@ -246,6 +226,65 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                         color = AppTheme.colors.onDangerContainer,
                     )
                 }
+            }
+        }
+    }
+}
+
+/** The answered desktop's verdict: connected or limited, and the server and app versions. */
+@Composable
+private fun PhoneVerdictCard(state: StatusUiState.Success) {
+    val status = state.status
+    val warnings = state.warnings
+    val headerColor = if (warnings.isEmpty()) {
+        AppTheme.colors.surface
+    } else {
+        AppTheme.colors.warningContainer
+    }
+    StatusCard(containerColor = headerColor) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                vectorResource(
+                    if (warnings.isEmpty()) {
+                        IconsRes.drawable.ic_check_circle
+                    } else {
+                        IconsRes.drawable.ic_warning
+                    },
+                ),
+                null,
+                tint = if (warnings.isEmpty()) {
+                    AppTheme.colors.accent
+                } else {
+                    AppTheme.colors.warning
+                },
+                modifier = Modifier.size(28.dp),
+            )
+            Spacer(Modifier.size(AppTheme.spacing.spacing12))
+            Column {
+                Text(
+                    text = if (warnings.isEmpty()) {
+                        stringResource(Res.string.status_connected)
+                    } else {
+                        stringResource(Res.string.status_limited_functionality)
+                    },
+                    style = AppTheme.typography.titleSmall,
+                    modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CONNECTED),
+                )
+                // Server version — from API response
+                status.appVersion?.let { version ->
+                    Text(
+                        stringResource(Res.string.settings_status_server_version, version),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.secondary,
+                        modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SERVER_VERSION),
+                    )
+                }
+                // Mobile app version
+                Text(
+                    stringResource(Res.string.settings_status_mobile_version, appVersion),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.secondary,
+                )
             }
         }
     }
@@ -275,14 +314,18 @@ private fun StatusLabel(text: String) {
 private fun StatusPermissionRow(label: String, granted: Boolean) {
     Row(Modifier.padding(vertical = AppTheme.spacing.spacing04), verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            vectorResource(if (granted) IconsRes.drawable.ic_check_circle else IconsRes.drawable.ic_warning), null,
+            vectorResource(if (granted) IconsRes.drawable.ic_check_circle else IconsRes.drawable.ic_warning),
+            null,
             tint = if (granted) AppTheme.colors.accent else AppTheme.colors.danger,
             modifier = Modifier.size(14.dp),
         )
         Spacer(Modifier.size(AppTheme.spacing.spacing06))
-        Text(label, style = AppTheme.typography.caption,
+        Text(
+            label,
+            style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f),
-            color = if (granted) AppTheme.colors.text else AppTheme.colors.danger)
+            color = if (granted) AppTheme.colors.text else AppTheme.colors.danger,
+        )
         Text(
             if (granted) "true" else "false",
             style = AppTheme.typography.labelMedium,

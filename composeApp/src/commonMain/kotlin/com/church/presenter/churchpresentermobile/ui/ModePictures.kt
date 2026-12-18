@@ -12,14 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
-import com.church.presenter.churchpresentermobile.icons.ic_cast
-import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_slideshow_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +25,14 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_forward
+import com.church.presenter.churchpresentermobile.icons.ic_cast
+import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_slideshow_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
+import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_diagram_computer
 import com.church.presenter.churchpresentermobile.strings.mode_diagram_screen
@@ -45,11 +45,11 @@ import com.church.presenter.churchpresentermobile.strings.start_sample_sermon
 import com.church.presenter.churchpresentermobile.strings.start_sample_service
 import com.church.presenter.churchpresentermobile.strings.start_sample_welcome
 import com.church.presenter.churchpresentermobile.strings.start_sample_worship
-import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 internal fun ModePicture(mode: AppMode, tint: Color, large: Boolean) {

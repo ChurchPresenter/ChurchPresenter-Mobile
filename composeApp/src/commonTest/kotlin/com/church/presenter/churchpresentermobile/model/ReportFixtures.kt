@@ -3,6 +3,11 @@ package com.church.presenter.churchpresentermobile.model
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 
+/*
+ * A copy of :core-models' own ReportFixtures (core-models/src/commonTest), for the app's tests that
+ * build the same data: a test source set cannot see another module's, and Kotlin Multiplatform
+ * has no test-fixtures source set. Change both together.
+ */
 /**
  * A play log the report tests share, with every timestamp in UTC so a test
  * can say "Jan 4" and mean it on every machine.

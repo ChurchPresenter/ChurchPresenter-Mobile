@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.present
 
 import com.church.presenter.churchpresentermobile.model.Slide
-import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
+import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

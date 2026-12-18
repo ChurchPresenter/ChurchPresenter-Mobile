@@ -6,8 +6,8 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DesktopAddress
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.network.ApiConstants
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.Logger
@@ -71,7 +71,7 @@ class SettingsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = "http://${appSettings.host}:${appSettings.port}/api"
+        initialValue = "http://${appSettings.host}:${appSettings.port}/api",
     )
 
     /**
@@ -83,7 +83,7 @@ class SettingsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = false
+        initialValue = false,
     )
 
     private val _themeMode = MutableStateFlow(appSettings.themeMode)
@@ -100,7 +100,7 @@ class SettingsViewModel(
         Logger.d(
             TAG,
             "SettingsViewModel init — loaded from storage: host=${appSettings.host} " +
-                "port=${appSettings.port} url=${appSettings.apiBaseUrl}"
+                "port=${appSettings.port} url=${appSettings.apiBaseUrl}",
         )
     }
 
@@ -202,14 +202,16 @@ class SettingsViewModel(
         // saving a theme change, with no field on screen to fix it.
         if (mode.value == AppMode.REMOTE &&
             !persistServerFields(emptyHostError, invalidPortError, invalidHostError)
-        ) return
+        ) {
+            return
+        }
 
         appSettings.themeMode = _themeMode.value
         _activeUrl.value = appSettings.apiBaseUrl
         Logger.d(
             TAG,
             "save — persisted host=${appSettings.host} port=${appSettings.port} " +
-                "url=${appSettings.apiBaseUrl} themeMode=${appSettings.themeMode}"
+                "url=${appSettings.apiBaseUrl} themeMode=${appSettings.themeMode}",
         )
         onSuccess()
     }

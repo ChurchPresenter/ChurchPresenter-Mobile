@@ -69,16 +69,16 @@ private val CONNECTIVITY_MESSAGE_MARKERS = listOf(
     "unexpected end of stream",
     "Unable to resolve host",
     "Could not connect",
-    "Code=-1001",   // NSURLError timed out
+    "Code=-1001", // NSURLError timed out
     // NSURLError cannot find host. Reached here as a DarwinHttpRequestException
     // whenever the typed server address is not resolvable — including addresses
     // that are not hostnames at all. toFriendlyNetworkMessage already answered
     // this one ("Invalid server address"), so the UI treated it as expected
     // while the reporter still filed it: the single largest source of noise.
-    "Code=-1003",   // NSURLError cannot find host
+    "Code=-1003", // NSURLError cannot find host
     "could not be found",
-    "Code=-1004",   // NSURLError could not connect to host
-    "Code=-1009",   // NSURLError not connected to internet
+    "Code=-1004", // NSURLError could not connect to host
+    "Code=-1009", // NSURLError not connected to internet
     // NSURLErrorNetworkConnectionLost — the socket was severed mid-request
     // (Wi-Fi handoff, router restart, phone walking out of range). The
     // Android equivalents ("Connection reset", "unexpected end of stream")

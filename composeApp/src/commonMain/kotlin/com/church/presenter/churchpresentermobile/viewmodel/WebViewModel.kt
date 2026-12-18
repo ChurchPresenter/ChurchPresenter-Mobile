@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.WebsiteItemPayload
-import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.network.WebService
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,9 +75,13 @@ class WebViewModel(
     /** Saves the current URL as a bookmark (deduped by normalised URL). */
     fun addBookmark() {
         val full = normalizeUrl(_url.value)
-        if (full.isBlank()) { _message.value = "Enter a URL first"; return }
+        if (full.isBlank()) {
+            _message.value = "Enter a URL first"
+            return
+        }
         if (_bookmarks.value.any { it.url.equals(full, ignoreCase = true) }) {
-            _message.value = "Already bookmarked"; return
+            _message.value = "Already bookmarked"
+            return
         }
         val id = "b${appSettings.deviceId.take(4)}-${nextId++}-${_bookmarks.value.size}"
         _bookmarks.value = _bookmarks.value + Bookmark(id, domainOf(full).ifBlank { full }, full)
@@ -97,7 +101,10 @@ class WebViewModel(
 
     private fun buildPayload(): WebsiteItemPayload? {
         val full = normalizeUrl(_url.value)
-        if (full.isBlank()) { _message.value = "Enter a URL first"; return null }
+        if (full.isBlank()) {
+            _message.value = "Enter a URL first"
+            return null
+        }
         return WebsiteItemPayload(
             id = "",
             url = full,
@@ -116,7 +123,7 @@ class WebViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "projectPage failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to project page"
-                }
+                },
             )
         }
     }
@@ -129,7 +136,7 @@ class WebViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "addToSchedule failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to add to schedule"
-                }
+                },
             )
         }
     }
@@ -144,7 +151,7 @@ class WebViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "clearScreen failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to clear"
-                }
+                },
             )
         }
     }

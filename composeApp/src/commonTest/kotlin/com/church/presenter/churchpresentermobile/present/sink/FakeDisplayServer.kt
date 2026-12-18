@@ -72,7 +72,7 @@ internal class FakeDisplayServer(
 
 /** The bundled display page, as a sink that is going to serve it sees it. */
 internal fun bundledAssets() = WebAssets(
-    mapOf("index.html" to WebAsset("<html></html>".encodeToByteArray(), "text/html; charset=utf-8"))
+    mapOf("index.html" to WebAsset("<html></html>".encodeToByteArray(), "text/html; charset=utf-8")),
 )
 
 /** A build whose display page did not make it into the bundle. */

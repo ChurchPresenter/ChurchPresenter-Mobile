@@ -24,8 +24,8 @@ class SettingsMenuTest {
     fun thePhoneOpensOnTheMenu() = runComposeUiTest {
         showSettings(storedSettings(), section = null)
 
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER)))
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.ABOUT)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.ABOUT.name)))
         assertFalse(exists(UiTags.SETTINGS_HOST))
     }
 
@@ -75,7 +75,7 @@ class SettingsMenuTest {
 
         assertTrue(exists(UiTags.SETTINGS_DEVICE_NAME))
         assertFalse(exists(UiTags.SETTINGS_HOST))
-        assertFalse(exists(UiTags.settingsSection(SettingsSection.SERVER)))
+        assertFalse(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
     }
 
     @Test
@@ -96,7 +96,7 @@ class SettingsMenuTest {
 
         backToMenu()
 
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.APPEARANCE)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.APPEARANCE.name)))
         assertFalse(exists(UiTags.settingsTheme(0)))
     }
 
@@ -117,8 +117,8 @@ class SettingsMenuTest {
         // would be two answers to one question.
         showSettings(storedSettings(), section = null)
 
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER)))
-        assertFalse(exists(UiTags.settingsSection(SettingsSection.COMPUTER)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
+        assertFalse(exists(UiTags.settingsSection(SettingsSection.COMPUTER.name)))
     }
 
     // ── One draft across the pages ───────────────────────────────────────
@@ -204,7 +204,7 @@ class SettingsMenuTest {
     fun theTabletOpensOnTheFirstPageWithTheListBesideIt() = runComposeUiTest {
         showSettings(storedSettings(), section = null, twoPane = true)
 
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
         assertTrue(exists(UiTags.SETTINGS_HOST))
         assertTrue(exists(UiTags.SETTINGS_SAVE))
         assertTrue(exists(UiTags.SETTINGS_CANCEL))
@@ -220,7 +220,7 @@ class SettingsMenuTest {
         assertTrue(exists(UiTags.settingsTheme(0)))
         assertFalse(exists(UiTags.SETTINGS_HOST))
         // The list stays beside the page.
-        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER)))
+        assertTrue(exists(UiTags.settingsSection(SettingsSection.SERVER.name)))
     }
 
     @Test

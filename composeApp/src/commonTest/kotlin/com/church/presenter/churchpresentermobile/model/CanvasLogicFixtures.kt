@@ -1,5 +1,10 @@
 package com.church.presenter.churchpresentermobile.model
 
+/*
+ * A copy of :core-models' own CanvasLogicFixtures (core-models/src/commonTest), for the app's tests that
+ * build the same data: a test source set cannot see another module's, and Kotlin Multiplatform
+ * has no test-fixtures source set. Change both together.
+ */
 /**
  * Small, fully specified canvas elements for the logic tests, so each test can say
  * exactly what is on the page without repeating every field.

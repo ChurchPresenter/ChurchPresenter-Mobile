@@ -13,8 +13,8 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import kotlin.test.Test
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** The chips, tags and counts, each family in each state. */
 class ChipsScreenshotTest {
@@ -79,11 +79,15 @@ class ChipsScreenshotTest {
             }
         }
         screenshot("tag__colors") {
-            Sheet { ChipColor.entries.forEach { Tag(
-                it.name,
-                color = it,
-                icon = vectorResource(IconsRes.drawable.ic_music_note),
-            ) } }
+            Sheet {
+                ChipColor.entries.forEach {
+                    Tag(
+                        it.name,
+                        color = it,
+                        icon = vectorResource(IconsRes.drawable.ic_music_note),
+                    )
+                }
+            }
         }
         screenshot("number-pill__rest") {
             Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {

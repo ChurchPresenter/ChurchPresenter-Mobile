@@ -60,13 +60,17 @@ class SyncOutcomeCardTest {
 
     private fun songVm(detailDelayMs: Long = 0L): LibrarySyncViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
-        val client = HttpClient(MockEngine { request ->
-            val path = request.url.encodedPath
-            if (path.endsWith("/songs")) respond(catalogue) else {
-                delay(detailDelayMs)
-                respond(songDetail(path.substringAfterLast('/')))
-            }
-        })
+        val client = HttpClient(
+            MockEngine { request ->
+                val path = request.url.encodedPath
+                if (path.endsWith("/songs")) {
+                    respond(catalogue)
+                } else {
+                    delay(detailDelayMs)
+                    respond(songDetail(path.substringAfterLast('/')))
+                }
+            },
+        )
         return LibrarySyncViewModel(
             LibraryRepository(InMemoryFileStorage()) { 1_000L },
             settings,
@@ -220,17 +224,22 @@ class SyncOutcomeCardTest {
         private var manifestCalls = 0
 
         init {
-            val client = HttpClient(MockEngine { request ->
-                if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                    val call = manifestCalls++
-                    val status = manifestStatuses.getOrElse(call) { manifestStatuses.last() }
-                    if (status != HttpStatusCode.OK) respond("boom", status)
-                    else respond(manifests.getOrElse(call) { manifests.last() }, HttpStatusCode.OK)
-                } else {
-                    delay(delayMs)
-                    respond(body)
-                }
-            })
+            val client = HttpClient(
+                MockEngine { request ->
+                    if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                        val call = manifestCalls++
+                        val status = manifestStatuses.getOrElse(call) { manifestStatuses.last() }
+                        if (status != HttpStatusCode.OK) {
+                            respond("boom", status)
+                        } else {
+                            respond(manifests.getOrElse(call) { manifests.last() }, HttpStatusCode.OK)
+                        }
+                    } else {
+                        delay(delayMs)
+                        respond(body)
+                    }
+                },
+            )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
             choice = BibleChoiceViewModel(repository)
         }

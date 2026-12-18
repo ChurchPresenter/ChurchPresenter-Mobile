@@ -17,8 +17,8 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import kotlin.test.Test
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** Switches, checkboxes, radios, choice cards and sliders, each in each state. */
 class SelectionScreenshotTest {

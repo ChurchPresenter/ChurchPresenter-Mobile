@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.LibrarySyncState
+import com.church.presenter.churchpresentermobile.model.SyncOutcome
 import com.church.presenter.churchpresentermobile.network.SongService
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
@@ -13,11 +14,10 @@ import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.first
-import com.church.presenter.churchpresentermobile.model.SyncOutcome
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertIs
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -268,7 +268,8 @@ class LibrarySyncViewModelTest {
     @Test
     fun `a stored sync state is read back`() = runVmTestUnconfined {
         val stored = """{"lastSyncEpochMs":1700000000000,"sourceHost":"office-mac","songCount":240,
-            "failedCount":2,"keptLocalCount":5}""".trimIndent()
+            "failedCount":2,"keptLocalCount":5}
+        """.trimIndent()
         val f = fixture(storedState = stored)
         try {
             val state = f.viewModel.state.value
@@ -355,7 +356,8 @@ class LibrarySyncViewModelTest {
                     detailFails && path.contains("/songs/") -> respond("no", HttpStatusCode.ServiceUnavailable)
                     path.contains("/songs/") -> respond(
                         """{"number":"1","title":"Amazing Grace",
-                           "verses":[{"label":"Verse 1","lines":["Amazing grace"]}]}""".trimIndent(),
+                           "verses":[{"label":"Verse 1","lines":["Amazing grace"]}]}
+                        """.trimIndent(),
                     )
                     else -> respond(CATALOGUE)
                 }
@@ -512,10 +514,13 @@ class LibrarySyncViewModelTest {
 
         init {
             val client = mockClient { path ->
-                if (path.contains("/songs/")) respond(
-                    """{"number":"1","title":"Amazing Grace","verses":[{"lines":["Amazing grace"]}]}""",
-                )
-                else respond(SyncFixture.CATALOGUE)
+                if (path.contains("/songs/")) {
+                    respond(
+                        """{"number":"1","title":"Amazing Grace","verses":[{"lines":["Amazing grace"]}]}""",
+                    )
+                } else {
+                    respond(SyncFixture.CATALOGUE)
+                }
             }
             viewModel = LibrarySyncViewModel(repository, settings, SongService(settings, FakeWsSender(), client))
         }

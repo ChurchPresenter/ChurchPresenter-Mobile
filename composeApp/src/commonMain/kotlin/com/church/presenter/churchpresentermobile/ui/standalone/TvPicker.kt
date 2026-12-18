@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,9 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +21,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
+import com.church.presenter.churchpresentermobile.network.createActionHttpClient
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_picker_failed
 import com.church.presenter.churchpresentermobile.strings.tv_picker_hint
@@ -33,7 +33,6 @@ import com.church.presenter.churchpresentermobile.strings.tv_picker_needs_source
 import com.church.presenter.churchpresentermobile.strings.tv_picker_showing
 import com.church.presenter.churchpresentermobile.strings.tv_picker_stop
 import com.church.presenter.churchpresentermobile.strings.tv_picker_title
-import com.church.presenter.churchpresentermobile.network.createActionHttpClient
 import com.church.presenter.churchpresentermobile.tv.FoundService
 import com.church.presenter.churchpresentermobile.tv.ServiceFinder
 import com.church.presenter.churchpresentermobile.tv.TV_SERVICE_TYPE
@@ -44,6 +43,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.TvPickerViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The TVs on this network running ChurchPresenter; tapping one sends [source]

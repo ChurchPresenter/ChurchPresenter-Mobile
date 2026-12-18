@@ -11,10 +11,10 @@ import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStora
 import com.church.presenter.churchpresentermobile.testutil.mockClient
 import com.church.presenter.churchpresentermobile.viewmodel.ScheduleViewModel
 import io.ktor.client.engine.mock.respond
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import io.ktor.http.HttpHeaders
-import io.ktor.http.ContentType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -70,7 +70,7 @@ class ScheduleDrawerTest {
         """
         [{"id":"a","type":"song","displayText":"1 - Amazing Grace"},
          {"id":"b","type":"bible","displayText":"John 3:16"}]
-        """
+        """,
     )
 
     // ── What is listed ───────────────────────────────────────────────────
@@ -138,7 +138,7 @@ class ScheduleDrawerTest {
     fun aLowerThirdIsNotListed() = runComposeUiTest {
         // Tapping one would do nothing, which reads as a broken drawer.
         val vm = drawerVm(
-            json("""[{"id":"a","type":"lowerThird","displayText":"Speaker name"}]""")
+            json("""[{"id":"a","type":"lowerThird","displayText":"Speaker name"}]"""),
         )
         showDrawer(vm)
 
@@ -183,8 +183,8 @@ class ScheduleDrawerTest {
                 """
                 [{"id":"a","type":"lowerThird","displayText":"Speaker name"},
                  {"id":"b","type":"song","displayText":"1 - Amazing Grace"}]
-                """
-            )
+                """,
+            ),
         )
         showDrawer(vm)
 
@@ -211,8 +211,8 @@ class ScheduleDrawerTest {
                 """
                 [{"id":"a","type":"song","displayText":"1 - Amazing Grace","isActive":true},
                  {"id":"b","type":"bible","displayText":"John 3:16"}]
-                """
-            )
+                """,
+            ),
         )
         showDrawer(vm)
 
@@ -228,8 +228,8 @@ class ScheduleDrawerTest {
                 """
                 [{"id":"a","type":"song","displayText":"1 - Amazing Grace","isActive":true},
                  {"id":"b","type":"bible","displayText":"John 3:16"}]
-                """
-            )
+                """,
+            ),
         )
         showDrawer(vm)
 
@@ -244,8 +244,8 @@ class ScheduleDrawerTest {
                 """
                 [{"id":"a","type":"song","displayText":"1 - Amazing Grace"},
                  {"id":"b","type":"bible","displayText":"John 3:16","isActive":true}]
-                """
-            )
+                """,
+            ),
         )
         showDrawer(vm)
 
@@ -300,8 +300,8 @@ class ScheduleDrawerTest {
                 """
                 [{"id":"a","type":"scene","displayText":"Opening"},
                  {"id":"b","type":"song","displayText":"1 - Amazing Grace"}]
-                """
-            )
+                """,
+            ),
         )
         showDrawer(vm, onItemClick = { opened = it })
 

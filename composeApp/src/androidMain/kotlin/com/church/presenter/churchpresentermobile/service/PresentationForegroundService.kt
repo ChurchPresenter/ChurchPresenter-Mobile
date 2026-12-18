@@ -14,7 +14,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.Process
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.present.NowShowing
 import com.church.presenter.churchpresentermobile.util.ActivityHolder
 import com.church.presenter.churchpresentermobile.util.CrashReporting
@@ -22,6 +21,7 @@ import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 private const val TAG = "PresentationService"
 
@@ -182,7 +182,7 @@ class PresentationForegroundService : Service() {
                 // LOW: persistent, silent, no heads-up. It is a status indicator,
                 // not an alert — an operator must never be buzzed mid-service.
                 NotificationManager.IMPORTANCE_LOW,
-            )
+            ),
         )
     }
 

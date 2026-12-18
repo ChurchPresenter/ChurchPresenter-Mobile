@@ -71,16 +71,24 @@ private fun step(list: LazyListState, id: String, drag: LayerDrag, onMove: (Stri
     val items = list.layoutInfo.visibleItemsInfo
     val index = items.indexOfFirst { it.key == id }
     if (index < 0) return
-    val below = items.getOrNull(index + 1)
-    val above = items.getOrNull(index - 1)
-    when {
-        below != null && drag.offset > below.size / 2f -> {
-            onMove(id, -1)
-            drag.offset -= below.size
+    layerStep(drag.offset, above = items.getOrNull(index - 1)?.size, below = items.getOrNull(index + 1)?.size)
+        ?.let { (steps, rest) ->
+            onMove(id, steps)
+            drag.offset = rest
         }
-        above != null && drag.offset < -above.size / 2f -> {
-            onMove(id, 1)
-            drag.offset += above.size
-        }
-    }
+}
+
+/**
+ * Where a row dragged [offset] px from its place goes, between neighbours [above]
+ * and [below] px tall (null where there is none): −1 and the offset left over once
+ * it has passed half of the row below, +1 likewise for the row above, or null to
+ * stay put.
+ *
+ * `internal`, and pulled out of [step], so the decision can be tested without a
+ * pointer or a lazy list.
+ */
+internal fun layerStep(offset: Float, above: Int?, below: Int?): Pair<Int, Float>? = when {
+    below != null && offset > below / 2f -> -1 to offset - below
+    above != null && offset < -above / 2f -> 1 to offset + above
+    else -> null
 }

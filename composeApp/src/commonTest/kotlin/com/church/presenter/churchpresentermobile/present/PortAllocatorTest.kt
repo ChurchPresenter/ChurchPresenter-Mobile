@@ -25,7 +25,10 @@ class PortAllocatorTest {
     @Test
     fun `the preferred port is never probed twice`() {
         val probed = mutableListOf<Int>()
-        PortAllocator.choose(8768, candidates) { port -> probed += port; false }
+        PortAllocator.choose(8768, candidates) { port ->
+            probed += port
+            false
+        }
 
         assertEquals(probed.distinct(), probed, "a port was probed more than once")
         assertEquals(8768, probed.first(), "the preferred port must be tried first")
@@ -34,7 +37,10 @@ class PortAllocatorTest {
     @Test
     fun `a preferred port outside the candidate range is still tried first`() {
         val probed = mutableListOf<Int>()
-        PortAllocator.choose(9000, candidates) { port -> probed += port; port == 9000 }
+        PortAllocator.choose(9000, candidates) { port ->
+            probed += port
+            port == 9000
+        }
 
         assertEquals(9000, probed.first())
     }

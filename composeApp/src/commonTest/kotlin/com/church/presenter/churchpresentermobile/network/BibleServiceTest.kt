@@ -160,7 +160,8 @@ class BibleServiceTest {
         val ws = FakeWsSender()
 
         wsService(ws).addBibleToSchedule(
-            "Genesis", 1,
+            "Genesis",
+            1,
             listOf(verse(1, "one"), verse(2, "two"), verse(3, "three")),
         ).getOrThrow()
 
@@ -174,7 +175,8 @@ class BibleServiceTest {
         val ws = FakeWsSender()
 
         wsService(ws).addBibleToSchedule(
-            "Genesis", 1,
+            "Genesis",
+            1,
             listOf(verse(1, "one"), verse(3, "three"), verse(5, "five")),
         ).getOrThrow()
 
@@ -187,7 +189,8 @@ class BibleServiceTest {
         val ws = FakeWsSender()
 
         wsService(ws).addBibleToSchedule(
-            "Genesis", 1,
+            "Genesis",
+            1,
             listOf(verse(3, "three"), verse(1, "one"), verse(2, "two")),
         ).getOrThrow()
 
@@ -200,7 +203,8 @@ class BibleServiceTest {
         val ws = FakeWsSender()
 
         wsService(ws).addBibleToSchedule(
-            "Genesis", 1,
+            "Genesis",
+            1,
             listOf(verse(2, "second"), verse(1, "first")),
         ).getOrThrow()
 

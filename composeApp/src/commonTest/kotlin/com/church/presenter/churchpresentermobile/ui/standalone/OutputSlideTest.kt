@@ -102,7 +102,7 @@ class OutputSlideTest {
         // A hymnbook's lines are set for a narrow page and run off a projector.
         showScreen {
             StandaloneOutputScreen(
-                verse(body = "First line\nSecond line", theme = SlideTheme(ignoreLineBreaks = true))
+                verse(body = "First line\nSecond line", theme = SlideTheme(ignoreLineBreaks = true)),
             )
         }
 
@@ -142,7 +142,7 @@ class OutputSlideTest {
                     kind = SlideKind.SONG,
                     reference = "Amazing Grace · Verse 2",
                     theme = SlideTheme(showSongReference = true),
-                )
+                ),
             )
         }
 
@@ -157,7 +157,7 @@ class OutputSlideTest {
                     kind = SlideKind.SONG,
                     reference = "Amazing Grace · Verse 2",
                     theme = SlideTheme(showSongReference = false),
-                )
+                ),
             )
         }
 
@@ -174,7 +174,7 @@ class OutputSlideTest {
                     kind = SlideKind.BIBLE,
                     reference = "John 3:16",
                     theme = SlideTheme(showSongReference = false, showBibleReference = true),
-                )
+                ),
             )
         }
 
@@ -189,7 +189,7 @@ class OutputSlideTest {
                     kind = SlideKind.BIBLE,
                     reference = "John 3:16",
                     theme = SlideTheme(showBibleReference = false),
-                )
+                ),
             )
         }
 
@@ -204,7 +204,7 @@ class OutputSlideTest {
                     kind = SlideKind.SONG,
                     reference = "Amazing Grace",
                     theme = SlideTheme(showBibleReference = false, showSongReference = true),
-                )
+                ),
             )
         }
 
@@ -219,7 +219,7 @@ class OutputSlideTest {
                     kind = SlideKind.ANNOUNCEMENT,
                     reference = "Notices",
                     theme = SlideTheme(showOtherReference = true),
-                )
+                ),
             )
         }
 
@@ -234,7 +234,7 @@ class OutputSlideTest {
                     kind = SlideKind.ANNOUNCEMENT,
                     reference = "Notices",
                     theme = SlideTheme(showOtherReference = false),
-                )
+                ),
             )
         }
 
@@ -249,7 +249,7 @@ class OutputSlideTest {
                     kind = SlideKind.IMAGE,
                     reference = "Sunset",
                     theme = SlideTheme(showOtherReference = false),
-                )
+                ),
             )
         }
 
@@ -359,7 +359,7 @@ class OutputSlideTest {
                     body = "Amazing grace",
                     chordBody = "[G]Amazing [C]grace",
                     theme = SlideTheme(showChords = true),
-                )
+                ),
             )
         }
 
@@ -374,7 +374,7 @@ class OutputSlideTest {
                     body = "Amazing grace",
                     chordBody = "[G]Amazing [C]grace",
                     theme = SlideTheme(showChords = true),
-                )
+                ),
             )
         }
 
@@ -390,7 +390,7 @@ class OutputSlideTest {
                     body = "Amazing grace",
                     chordBody = "[G]Amazing [C]grace",
                     theme = SlideTheme(showChords = true),
-                )
+                ),
             )
         }
 
@@ -405,7 +405,7 @@ class OutputSlideTest {
                     body = "Amazing grace",
                     chordBody = "[G]Amazing [C]grace",
                     theme = SlideTheme(showChords = false),
-                )
+                ),
             )
         }
 
@@ -417,7 +417,7 @@ class OutputSlideTest {
     fun aSongWithNoChordsIsUnaffectedByTheSetting() = runComposeUiTest {
         showScreen {
             StandaloneOutputScreen(
-                verse(body = "Amazing grace", chordBody = null, theme = SlideTheme(showChords = true))
+                verse(body = "Amazing grace", chordBody = null, theme = SlideTheme(showChords = true)),
             )
         }
 
@@ -432,7 +432,7 @@ class OutputSlideTest {
                     body = "How sweet the sound",
                     chordBody = "How sweet the sound",
                     theme = SlideTheme(showChords = true),
-                )
+                ),
             )
         }
 
@@ -447,7 +447,7 @@ class OutputSlideTest {
                     body = "Amazing grace\nHow sweet",
                     chordBody = "[G]Amazing grace\n[D]How sweet",
                     theme = SlideTheme(showChords = true),
-                )
+                ),
             )
         }
 
@@ -494,7 +494,7 @@ class OutputSlideTest {
     fun aCustomGradientStillShowsTheWords() = runComposeUiTest {
         showScreen {
             StandaloneOutputScreen(
-                verse(theme = SlideTheme(gradientTop = "#123456", gradientBottom = "#654321"))
+                verse(theme = SlideTheme(gradientTop = "#123456", gradientBottom = "#654321")),
             )
         }
 
@@ -507,7 +507,7 @@ class OutputSlideTest {
         // take the audience screen down mid-service.
         showScreen {
             StandaloneOutputScreen(
-                verse(theme = SlideTheme(textColor = "not-a-color", gradientTop = "??"))
+                verse(theme = SlideTheme(textColor = "not-a-color", gradientTop = "??")),
             )
         }
 
@@ -538,7 +538,7 @@ class OutputSlideTest {
     fun topAlignedTextIsStillShown() = runComposeUiTest {
         showScreen {
             StandaloneOutputScreen(
-                verse(theme = SlideTheme(verticalAlign = SlideVerticalAlign.TOP))
+                verse(theme = SlideTheme(verticalAlign = SlideVerticalAlign.TOP)),
             )
         }
 
@@ -549,7 +549,7 @@ class OutputSlideTest {
     fun bottomAlignedTextIsStillShown() = runComposeUiTest {
         showScreen {
             StandaloneOutputScreen(
-                verse(theme = SlideTheme(verticalAlign = SlideVerticalAlign.BOTTOM))
+                verse(theme = SlideTheme(verticalAlign = SlideVerticalAlign.BOTTOM)),
             )
         }
 

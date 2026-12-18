@@ -1,11 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,13 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check_circle
-import com.church.presenter.churchpresentermobile.icons.ic_lock
-import com.church.presenter.churchpresentermobile.icons.ic_refresh
-import com.church.presenter.churchpresentermobile.icons.ic_warning
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +31,19 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import com.church.presenter.churchpresentermobile.icons.ic_warning
+import com.church.presenter.churchpresentermobile.model.DevicePermissions
+import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_status_address_label
 import com.church.presenter.churchpresentermobile.strings.settings_status_bibles
@@ -63,13 +64,12 @@ import com.church.presenter.churchpresentermobile.strings.status_permissions_tit
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_body
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
 import com.church.presenter.churchpresentermobile.strings.status_version_line
-import com.church.presenter.churchpresentermobile.model.DevicePermissions
-import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** Fixed width of the permissions-and-content column beside the issue grid. */
 private val StatusModalSideWidth = 420.dp
@@ -101,10 +101,12 @@ internal fun ServerStatusTablet(
 ) {
     CompositionLocalProvider(LocalStatusMetrics provides StatusMetrics.Tablet) {
         val scroll = rememberScrollState()
-        Column(modifier = Modifier.fillMaxSize().padding(
-            horizontal = AppTheme.spacing.spacing28,
-            vertical = AppTheme.spacing.spacing28,
-        )) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(
+                horizontal = AppTheme.spacing.spacing28,
+                vertical = AppTheme.spacing.spacing28,
+            ),
+        ) {
             // The verdict scrolls if it must; Recheck stays put at the foot.
             Box(
                 modifier = Modifier
@@ -126,7 +128,8 @@ internal fun ServerStatusTablet(
                         )
                         Text(
                             stringResource(Res.string.status_connecting),
-                            color = LocalAppColors.current.muted, style = AppTheme.typography.bodyLarge,
+                            color = LocalAppColors.current.muted,
+                            style = AppTheme.typography.bodyLarge,
                         )
                     }
                     is StatusUiState.Error -> Failure(
@@ -246,7 +249,8 @@ private fun Permissions(permissions: DevicePermissions, modifier: Modifier = Mod
     ) {
         Text(
             stringResource(Res.string.status_permissions_title),
-            color = colors.text, style = m.card.title(AppTheme.typography),
+            color = colors.text,
+            style = m.card.title(AppTheme.typography),
         )
         PermissionLine(stringResource(Res.string.status_permission_present), permissions.canPresent)
         HorizontalDivider()
@@ -269,8 +273,11 @@ private fun PermissionLine(label: String, granted: Boolean, last: Boolean = fals
     ) {
         Icon(
             imageVector = vectorResource(
-                if (granted) IconsRes.drawable.ic_check_circle
-                else IconsRes.drawable.ic_warning,
+                if (granted) {
+                    IconsRes.drawable.ic_check_circle
+                } else {
+                    IconsRes.drawable.ic_warning
+                },
             ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
@@ -299,7 +306,8 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
     SettingsCard(modifier = modifier, radius = AppTheme.radius.radius24, padding = ModalCardPadding) {
         Text(
             stringResource(Res.string.settings_status_bibles),
-            color = colors.text, style = m.card.title(AppTheme.typography),
+            color = colors.text,
+            style = m.card.title(AppTheme.typography),
         )
         Text(
             text = if (bibles.isEmpty()) none else bibles.joinToString("\n") { "• $it" },
@@ -309,7 +317,8 @@ private fun Content(bibles: List<String>, songbooks: List<String>, modifier: Mod
         )
         Text(
             stringResource(Res.string.settings_status_songbooks),
-            color = colors.text, style = m.card.title(AppTheme.typography),
+            color = colors.text,
+            style = m.card.title(AppTheme.typography),
             modifier = Modifier.padding(top = AppTheme.spacing.spacing20),
         )
         Text(
@@ -377,17 +386,20 @@ private fun IssueCard(warning: StatusWarning, modifier: Modifier = Modifier) {
             Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
                 Text(
                     title,
-                    color = colors.text, style = AppTheme.typography.titleSmall,
+                    color = colors.text,
+                    style = AppTheme.typography.titleSmall,
                 )
                 Text(
                     warning::class.simpleName ?: warning.toString(),
-                    color = colors.danger, style = AppTheme.typography.caption,
+                    color = colors.danger,
+                    style = AppTheme.typography.caption,
                 )
             }
         }
         Text(
             body,
-            color = colors.muted, style = AppTheme.typography.bodyMedium,
+            color = colors.muted,
+            style = AppTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = AppTheme.spacing.spacing12),
         )
     }

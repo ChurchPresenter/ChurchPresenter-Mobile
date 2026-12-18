@@ -1,14 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.composables.field.SearchField
-import androidx.compose.ui.platform.testTag
-import androidx.compose.foundation.lazy.rememberLazyListState
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,8 +12,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,7 +21,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import com.church.presenter.churchpresentermobile.calendar.ParsedReference
+import com.church.presenter.churchpresentermobile.calendar.PickerBook
+import com.church.presenter.churchpresentermobile.calendar.parseDuration
+import com.church.presenter.churchpresentermobile.calendar.parseReference
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
+import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.model.PlanRow
+import com.church.presenter.churchpresentermobile.model.PresetSummary
+import com.church.presenter.churchpresentermobile.model.RowKind
+import com.church.presenter.churchpresentermobile.model.RowTiming
+import com.church.presenter.churchpresentermobile.model.SectionPalette
+import com.church.presenter.churchpresentermobile.model.Song
+import com.church.presenter.churchpresentermobile.model.SongDurations
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.calendar_add_named
 import com.church.presenter.churchpresentermobile.strings.calendar_add_section
 import com.church.presenter.churchpresentermobile.strings.calendar_add_to
@@ -44,17 +53,8 @@ import com.church.presenter.churchpresentermobile.strings.calendar_tab_ministry
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_presets
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_section
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_songs
-import com.church.presenter.churchpresentermobile.calendar.ParsedReference
-import com.church.presenter.churchpresentermobile.calendar.PickerBook
-import com.church.presenter.churchpresentermobile.calendar.parseDuration
-import com.church.presenter.churchpresentermobile.calendar.parseReference
-import com.church.presenter.churchpresentermobile.model.PlanRow
-import com.church.presenter.churchpresentermobile.model.PresetSummary
-import com.church.presenter.churchpresentermobile.model.RowKind
-import com.church.presenter.churchpresentermobile.model.RowTiming
-import com.church.presenter.churchpresentermobile.model.SectionPalette
-import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.model.SongDurations
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.ChapterPreview
 import org.jetbrains.compose.resources.stringResource
 
@@ -97,7 +97,10 @@ internal fun AddToServiceSheet(
             serviceStart = serviceStart,
             sources = sources,
             newRowId = newRowId,
-            onAdd = { row, seconds, timing -> onAdd(row, seconds, timing); onDismiss() },
+            onAdd = { row, seconds, timing ->
+                onAdd(row, seconds, timing)
+                onDismiss()
+            },
             onDismiss = onDismiss,
             modifier = Modifier.fillMaxHeight(SHEET_HEIGHT_FRACTION),
         )
@@ -153,7 +156,11 @@ internal fun AddToServiceContent(
             modifier = Modifier.testTag(PickerTags.PICKER_SEARCH),
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing10))
-        PickerTabRow(tab, onTab = { tab = it; query = ""; picker.clearSelection() })
+        PickerTabRow(tab, onTab = {
+            tab = it
+            query = ""
+            picker.clearSelection()
+        })
         Spacer(Modifier.height(AppTheme.spacing.spacing10))
         // The timing panel scrolls with the list rather than sitting under it: with the keyboard
         // up, a fixed panel left the list a few pixels tall. Only the Add button stays pinned.
@@ -356,9 +363,15 @@ internal class PickerState {
     fun pickVerse(verse: Int) {
         val from = verseFrom
         when {
-            from == null || verseTo != null -> { verseFrom = verse; verseTo = null }
+            from == null || verseTo != null -> {
+                verseFrom = verse
+                verseTo = null
+            }
             verse > from -> verseTo = verse
-            else -> { verseFrom = verse; verseTo = null }
+            else -> {
+                verseFrom = verse
+                verseTo = null
+            }
         }
     }
 
@@ -400,11 +413,13 @@ internal class PickerState {
         newId: () -> String,
         durations: SongDurations = SongDurations.NONE,
     ): PickedRow? = when (tab) {
-        PickerTab.SONGS -> song?.let { songRow(
-            it,
-            newId,
-            durations.secondsFor(it),
-        ) } ?: reference?.let { bibleRow(it, newId) }
+        PickerTab.SONGS -> song?.let {
+            songRow(
+                it,
+                newId,
+                durations.secondsFor(it),
+            )
+        } ?: reference?.let { bibleRow(it, newId) }
         PickerTab.PRESETS -> preset?.let { presetRow(it, newId) }
         PickerTab.BIBLE -> pendingPassage(reference, newId)
         PickerTab.SECTION -> query.trim().takeIf { it.isNotEmpty() }?.let {

@@ -135,7 +135,10 @@ class PhotoLibraryTest {
         // every screen watching, so it is paid for twice over. The real shrink is
         // platform code; this pins that the library actually asks for it.
         var asked = 0
-        val library = PhotoLibrary(newId = { "id" }, downscale = { asked++; ByteArray(10) })
+        val library = PhotoLibrary(newId = { "id" }, downscale = {
+            asked++
+            ByteArray(10)
+        })
 
         val photo = library.add("holiday.jpg", ByteArray(5_000_000))
 

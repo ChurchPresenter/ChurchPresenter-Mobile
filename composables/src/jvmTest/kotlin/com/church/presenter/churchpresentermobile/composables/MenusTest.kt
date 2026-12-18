@@ -28,10 +28,10 @@ import com.church.presenter.churchpresentermobile.composables.menu.OverflowMenu
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_delete
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.jetbrains.compose.resources.vectorResource
 
 class MenusTest {
 

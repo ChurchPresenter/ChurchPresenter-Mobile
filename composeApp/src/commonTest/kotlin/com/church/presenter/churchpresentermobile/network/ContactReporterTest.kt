@@ -71,7 +71,7 @@ class ContactReporterTest {
                 name = "Ada",
                 message = "It stopped",
                 client = ContactReporter.CLIENT_NATIVE,
-            )
+            ),
         )
         assertTrue(""""client":"mobile"""" in encoded, "the client field must reach the server: $encoded")
     }
@@ -81,7 +81,7 @@ class ContactReporterTest {
         // Omitting it entirely would also pass server-side, but the field has to
         // survive serialization for the shape to match the desktop's.
         val encoded = ContactReporter.encodeBody(
-            ContactReporter.ContactRequest(type = "feedback", name = "Ada", message = "Hello")
+            ContactReporter.ContactRequest(type = "feedback", name = "Ada", message = "Hello"),
         )
         assertTrue(""""company":""""" in encoded, "honeypot must be present and empty: $encoded")
     }
@@ -106,13 +106,15 @@ class ContactReporterTest {
     )
 
     /** A client answering every request with [status] and [body]. */
-    private fun answering(status: HttpStatusCode, body: String = "") = HttpClient(MockEngine {
-        respond(
-            content = body,
-            status = status,
-            headers = headersOf(HttpHeaders.ContentType, "application/json"),
-        )
-    })
+    private fun answering(status: HttpStatusCode, body: String = "") = HttpClient(
+        MockEngine {
+            respond(
+                content = body,
+                status = status,
+                headers = headersOf(HttpHeaders.ContentType, "application/json"),
+            )
+        },
+    )
 
     @Test
     fun `a message the server accepts is reported as sent`() = runTest {
@@ -169,9 +171,14 @@ class ContactReporterTest {
 
     @Test
     fun `a server error is a transient failure`() = runTest {
-        val outcome = ContactReporter.submit(request(), HttpClient(MockEngine {
-            respondError(HttpStatusCode.InternalServerError)
-        }))
+        val outcome = ContactReporter.submit(
+            request(),
+            HttpClient(
+                MockEngine {
+                    respondError(HttpStatusCode.InternalServerError)
+                },
+            ),
+        )
 
         assertEquals(ContactReporter.Outcome.Failure, outcome)
     }
@@ -180,9 +187,14 @@ class ContactReporterTest {
     fun `an unreachable server is reported as a network error`() = runTest {
         // The one outcome that tells the user to check their connection rather
         // than their message.
-        val outcome = ContactReporter.submit(request(), HttpClient(MockEngine {
-            error("Connect timeout has expired")
-        }))
+        val outcome = ContactReporter.submit(
+            request(),
+            HttpClient(
+                MockEngine {
+                    error("Connect timeout has expired")
+                },
+            ),
+        )
 
         assertEquals(ContactReporter.Outcome.NetworkError, outcome)
     }
@@ -190,10 +202,12 @@ class ContactReporterTest {
     @Test
     fun `the message is posted as JSON to the contact endpoint`() = runTest {
         val seen = MutableStateFlow<String?>(null)
-        val client = HttpClient(MockEngine { req ->
-            seen.value = req.url.toString()
-            respond("""{"ok":true}""", HttpStatusCode.OK)
-        })
+        val client = HttpClient(
+            MockEngine { req ->
+                seen.value = req.url.toString()
+                respond("""{"ok":true}""", HttpStatusCode.OK)
+            },
+        )
 
         ContactReporter.submit(request(), client)
 
@@ -204,10 +218,12 @@ class ContactReporterTest {
     fun `the request identifies the app in its User-Agent`() = runTest {
         // The server's fallback identification, for parity with the desktop.
         val seen = MutableStateFlow<String?>(null)
-        val client = HttpClient(MockEngine { req ->
-            seen.value = req.headers[HttpHeaders.UserAgent]
-            respond("""{"ok":true}""", HttpStatusCode.OK)
-        })
+        val client = HttpClient(
+            MockEngine { req ->
+                seen.value = req.headers[HttpHeaders.UserAgent]
+                respond("""{"ok":true}""", HttpStatusCode.OK)
+            },
+        )
 
         ContactReporter.submit(request(), client)
 

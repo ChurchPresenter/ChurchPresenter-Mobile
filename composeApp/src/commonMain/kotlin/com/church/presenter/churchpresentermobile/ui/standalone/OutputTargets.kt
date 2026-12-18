@@ -7,35 +7,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.icons.ic_cast_connected
 import com.church.presenter.churchpresentermobile.icons.ic_error_outline
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.outputs_empty
-import com.church.presenter.churchpresentermobile.strings.outputs_hint
-import com.church.presenter.churchpresentermobile.strings.outputs_hint_airplay
-import com.church.presenter.churchpresentermobile.strings.outputs_hint_cast
-import com.church.presenter.churchpresentermobile.strings.outputs_open_cast_settings
-import com.church.presenter.churchpresentermobile.strings.outputs_ios_foreground_warning
-import com.church.presenter.churchpresentermobile.strings.outputs_scan_hint
-import com.church.presenter.churchpresentermobile.strings.outputs_url_label
-import com.church.presenter.churchpresentermobile.strings.outputs_state_attached
-import com.church.presenter.churchpresentermobile.strings.outputs_state_error
-import com.church.presenter.churchpresentermobile.strings.outputs_state_off
-import com.church.presenter.churchpresentermobile.strings.outputs_state_waiting
-import com.church.presenter.churchpresentermobile.strings.outputs_title
 import com.church.presenter.churchpresentermobile.model.MirroringRoute
 import com.church.presenter.churchpresentermobile.model.canOpenMirroringSettings
 import com.church.presenter.churchpresentermobile.model.isForegroundOnlyServer
@@ -44,10 +29,25 @@ import com.church.presenter.churchpresentermobile.model.openMirroringSettings
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.outputs_empty
+import com.church.presenter.churchpresentermobile.strings.outputs_hint
+import com.church.presenter.churchpresentermobile.strings.outputs_hint_airplay
+import com.church.presenter.churchpresentermobile.strings.outputs_hint_cast
+import com.church.presenter.churchpresentermobile.strings.outputs_ios_foreground_warning
+import com.church.presenter.churchpresentermobile.strings.outputs_open_cast_settings
+import com.church.presenter.churchpresentermobile.strings.outputs_scan_hint
+import com.church.presenter.churchpresentermobile.strings.outputs_state_attached
+import com.church.presenter.churchpresentermobile.strings.outputs_state_error
+import com.church.presenter.churchpresentermobile.strings.outputs_state_off
+import com.church.presenter.churchpresentermobile.strings.outputs_state_waiting
+import com.church.presenter.churchpresentermobile.strings.outputs_title
+import com.church.presenter.churchpresentermobile.strings.outputs_url_label
 import com.church.presenter.churchpresentermobile.ui.QrCodeImage
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Every screen the phone can project onto, and what each is doing — the list
@@ -148,7 +148,7 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
                     MirroringRoute.AIRPLAY -> Res.string.outputs_hint_airplay
                     MirroringRoute.CAST -> Res.string.outputs_hint_cast
                     MirroringRoute.NONE -> Res.string.outputs_hint
-                }
+                },
             ),
             color = colors.muted,
             style = AppTheme.typography.caption,
@@ -251,7 +251,7 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
                         SinkState.ATTACHING -> Res.string.outputs_state_waiting
                         SinkState.ERROR -> Res.string.outputs_state_error
                         SinkState.DETACHED -> Res.string.outputs_state_off
-                    }
+                    },
                 ),
                 color = tint,
                 style = AppTheme.typography.caption,

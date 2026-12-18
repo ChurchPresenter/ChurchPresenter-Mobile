@@ -22,11 +22,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.ActivityPoint
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_legend_songs
 import com.church.presenter.churchpresentermobile.strings.report_legend_verses
 import com.church.presenter.churchpresentermobile.strings.report_over_time
-import com.church.presenter.churchpresentermobile.model.ActivityPoint
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors

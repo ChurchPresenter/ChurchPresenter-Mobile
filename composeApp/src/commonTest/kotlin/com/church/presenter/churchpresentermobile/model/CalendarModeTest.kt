@@ -2,8 +2,8 @@ package com.church.presenter.churchpresentermobile.model
 
 import com.church.presenter.churchpresentermobile.contactOpensOverlay
 import com.church.presenter.churchpresentermobile.settledMoreDestination
-import com.church.presenter.churchpresentermobile.showsTabBar
 import com.church.presenter.churchpresentermobile.settledTab
+import com.church.presenter.churchpresentermobile.showsTabBar
 import com.church.presenter.churchpresentermobile.tabScreenName
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlin.test.Test

@@ -14,11 +14,14 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 
 /**
  * Shared setup for the app screens' UI tests.
+ *
+ * :shared-ui keeps a copy of showScreen, isShowing and awaitThat (shared-ui/src/jvmTest/.../ui/UiHarness.kt)
+ * for its own tests; change both together.
  *
  * Controls are reached by their [UiTags], not by position — see the
  * "tag it, don't count it" section of AGENT.md. Content the operator or the

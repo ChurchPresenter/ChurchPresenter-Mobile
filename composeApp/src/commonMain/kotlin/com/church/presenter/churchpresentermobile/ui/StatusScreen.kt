@@ -1,9 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,15 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_check_circle
-import com.church.presenter.churchpresentermobile.icons.ic_info
-import com.church.presenter.churchpresentermobile.icons.ic_warning
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,18 +33,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.util.appVersion
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_info
+import com.church.presenter.churchpresentermobile.icons.ic_warning
+import com.church.presenter.churchpresentermobile.model.DevicePermissions
+import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.status_connected
 import com.church.presenter.churchpresentermobile.strings.status_connecting
-import com.church.presenter.churchpresentermobile.strings.status_version_line
 import com.church.presenter.churchpresentermobile.strings.status_continue
 import com.church.presenter.churchpresentermobile.strings.status_continue_anyway
 import com.church.presenter.churchpresentermobile.strings.status_endpoint_unavailable
@@ -77,6 +74,7 @@ import com.church.presenter.churchpresentermobile.strings.status_retry
 import com.church.presenter.churchpresentermobile.strings.status_server_version
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_body
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
+import com.church.presenter.churchpresentermobile.strings.status_version_line
 import com.church.presenter.churchpresentermobile.strings.status_warn_missing_endpoint_body
 import com.church.presenter.churchpresentermobile.strings.status_warn_missing_endpoint_title
 import com.church.presenter.churchpresentermobile.strings.status_warn_no_api_key_body
@@ -93,12 +91,14 @@ import com.church.presenter.churchpresentermobile.strings.status_warn_unknown_ve
 import com.church.presenter.churchpresentermobile.strings.status_warn_unknown_version_title
 import com.church.presenter.churchpresentermobile.strings.status_warn_upload_blocked_body
 import com.church.presenter.churchpresentermobile.strings.status_warn_upload_blocked_title
-import com.church.presenter.churchpresentermobile.model.DevicePermissions
-import com.church.presenter.churchpresentermobile.model.StatusWarning
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Startup status / compatibility screen.
@@ -168,52 +168,52 @@ private fun StatusContent(
 ) {
     when (state) {
         is StatusUiState.Loading -> LoadingContent(onOpenSettings = onOpenSettings)
-        is StatusUiState.Error   -> ErrorContent(
-            title          = stringResource(Res.string.status_error_title),
-            message        = state.message,
-            onRetry        = onRetry,
-            onContinue     = onContinue,
+        is StatusUiState.Error -> ErrorContent(
+            title = stringResource(Res.string.status_error_title),
+            message = state.message,
+            onRetry = onRetry,
+            onContinue = onContinue,
             onOpenSettings = onOpenSettings,
-            sideBySide     = sideBySide,
+            sideBySide = sideBySide,
         )
         is StatusUiState.Unauthorized -> ErrorContent(
-            title          = stringResource(Res.string.status_unauthorized_title),
-            message        = stringResource(Res.string.status_unauthorized_body),
-            onRetry        = onRetry,
-            onContinue     = onContinue,
+            title = stringResource(Res.string.status_unauthorized_title),
+            message = stringResource(Res.string.status_unauthorized_body),
+            onRetry = onRetry,
+            onContinue = onContinue,
             onOpenSettings = onOpenSettings,
-            sideBySide     = sideBySide,
+            sideBySide = sideBySide,
         )
         is StatusUiState.NotChurchPresenter -> ErrorContent(
-            title          = stringResource(Res.string.status_not_churchpresenter_title),
-            message        = stringResource(Res.string.status_not_churchpresenter_body),
-            onRetry        = onRetry,
-            onContinue     = onContinue,
+            title = stringResource(Res.string.status_not_churchpresenter_title),
+            message = stringResource(Res.string.status_not_churchpresenter_body),
+            onRetry = onRetry,
+            onContinue = onContinue,
             onOpenSettings = onOpenSettings,
-            sideBySide     = sideBySide,
+            sideBySide = sideBySide,
         )
         is StatusUiState.Success -> {
             if (state.warnings.isEmpty()) {
                 AllGoodContent(
-                    permissions       = state.status.permissions,
-                    serverVersion     = state.status.appVersion,
-                    bibles            = state.status.bibles,
-                    songbooks         = state.status.songbooks,
+                    permissions = state.status.permissions,
+                    serverVersion = state.status.appVersion,
+                    bibles = state.status.bibles,
+                    songbooks = state.status.songbooks,
                     endpointAvailable = state.status.endpointAvailable,
-                    onContinue        = onContinue,
-                    sideBySide        = sideBySide,
+                    onContinue = onContinue,
+                    sideBySide = sideBySide,
                 )
             } else {
                 WarningsContent(
-                    appVersion     = state.status.appVersion,
-                    warnings       = state.warnings,
-                    permissions    = state.status.permissions,
-                    bibles         = state.status.bibles,
-                    songbooks      = state.status.songbooks,
-                    features       = state.status.features,
-                    onContinue     = onContinue,
+                    appVersion = state.status.appVersion,
+                    warnings = state.warnings,
+                    permissions = state.status.permissions,
+                    bibles = state.status.bibles,
+                    songbooks = state.status.songbooks,
+                    features = state.status.features,
+                    onContinue = onContinue,
                     onOpenSettings = onOpenSettings,
-                    sideBySide     = sideBySide,
+                    sideBySide = sideBySide,
                 )
             }
         }
@@ -423,7 +423,8 @@ private fun ContentSummaryCard(
         if (bibles.isNotEmpty()) {
             Text(
                 stringResource(Res.string.status_info_bibles),
-                style = m.card.title(AppTheme.typography), color = colors.text,
+                style = m.card.title(AppTheme.typography),
+                color = colors.text,
             )
             Spacer(Modifier.height(m.card.titleGap))
             bibles.forEach { Text(it, style = m.row.text(AppTheme.typography), color = colors.muted) }
@@ -432,7 +433,8 @@ private fun ContentSummaryCard(
             if (bibles.isNotEmpty()) Spacer(Modifier.height(m.card.groupGap))
             Text(
                 stringResource(Res.string.status_info_songbooks),
-                style = m.card.title(AppTheme.typography), color = colors.text,
+                style = m.card.title(AppTheme.typography),
+                color = colors.text,
             )
             Spacer(Modifier.height(m.card.titleGap))
             songbooks.forEach { Text(it, style = m.row.text(AppTheme.typography), color = colors.muted) }
@@ -639,25 +641,25 @@ private fun WarningsList(
     }
     if (bibles.isNotEmpty()) {
         InfoCard(
-            icon  = vectorResource(IconsRes.drawable.ic_info),
+            icon = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_bibles),
-            body  = bibles.joinToString(", "),
+            body = bibles.joinToString(", "),
         )
         Spacer(Modifier.height(m.noticeGap))
     }
     if (songbooks.isNotEmpty()) {
         InfoCard(
-            icon  = vectorResource(IconsRes.drawable.ic_info),
+            icon = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_songbooks),
-            body  = songbooks.joinToString(", "),
+            body = songbooks.joinToString(", "),
         )
         Spacer(Modifier.height(m.noticeGap))
     }
     if (features.isNotEmpty()) {
         InfoCard(
-            icon  = vectorResource(IconsRes.drawable.ic_info),
+            icon = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_features),
-            body  = features.joinToString(", "),
+            body = features.joinToString(", "),
         )
         Spacer(Modifier.height(m.noticeGap))
     }
@@ -750,7 +752,7 @@ private fun PermissionsSummaryCard(permissions: DevicePermissions, modifier: Mod
             color = colors.text,
         )
         Spacer(Modifier.height(m.card.titleGap))
-        PermissionRow(label = stringResource(Res.string.status_permission_present),  granted = permissions.canPresent)
+        PermissionRow(label = stringResource(Res.string.status_permission_present), granted = permissions.canPresent)
         Spacer(Modifier.height(m.row.gap))
         PermissionRow(
             label = stringResource(Res.string.status_permission_schedule),
@@ -771,8 +773,11 @@ private fun PermissionRow(label: String, granted: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
             imageVector = vectorResource(
-                if (granted) IconsRes.drawable.ic_check_circle
-                else IconsRes.drawable.ic_warning,
+                if (granted) {
+                    IconsRes.drawable.ic_check_circle
+                } else {
+                    IconsRes.drawable.ic_warning
+                },
             ),
             contentDescription = null,
             tint = if (granted) colors.accent else colors.danger,
@@ -812,43 +817,43 @@ internal data class WarningDetails(val icon: ImageVector, val title: String, val
 @Composable
 internal fun warningDetails(warning: StatusWarning): WarningDetails = when (warning) {
     is StatusWarning.NoApiKey -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_api_key_title),
-        body  = stringResource(Res.string.status_warn_no_api_key_body),
+        body = stringResource(Res.string.status_warn_no_api_key_body),
     )
     is StatusWarning.NoBibles -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_bibles_title),
-        body  = stringResource(Res.string.status_warn_no_bibles_body),
+        body = stringResource(Res.string.status_warn_no_bibles_body),
     )
     is StatusWarning.NoSongbooks -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_songbooks_title),
-        body  = stringResource(Res.string.status_warn_no_songbooks_body),
+        body = stringResource(Res.string.status_warn_no_songbooks_body),
     )
     is StatusWarning.PresentBlocked -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_present_blocked_title),
-        body  = stringResource(Res.string.status_warn_present_blocked_body),
+        body = stringResource(Res.string.status_warn_present_blocked_body),
     )
     is StatusWarning.ScheduleBlocked -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_schedule_blocked_title),
-        body  = stringResource(Res.string.status_warn_schedule_blocked_body),
+        body = stringResource(Res.string.status_warn_schedule_blocked_body),
     )
     is StatusWarning.UploadBlocked -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_upload_blocked_title),
-        body  = stringResource(Res.string.status_warn_upload_blocked_body),
+        body = stringResource(Res.string.status_warn_upload_blocked_body),
     )
     is StatusWarning.UnknownVersion -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_info),
+        icon = vectorResource(IconsRes.drawable.ic_info),
         title = stringResource(Res.string.status_warn_unknown_version_title),
-        body  = stringResource(Res.string.status_warn_unknown_version_body, warning.version ?: "unknown"),
+        body = stringResource(Res.string.status_warn_unknown_version_body, warning.version ?: "unknown"),
     )
     is StatusWarning.MissingEndpoint -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_missing_endpoint_title, warning.endpoint),
-        body  = stringResource(Res.string.status_warn_missing_endpoint_body, warning.endpoint),
+        body = stringResource(Res.string.status_warn_missing_endpoint_body, warning.endpoint),
     )
 }

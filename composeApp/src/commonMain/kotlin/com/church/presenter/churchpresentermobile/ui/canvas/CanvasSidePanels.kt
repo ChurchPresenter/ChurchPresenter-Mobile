@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,10 +13,35 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_camera_alt_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_content_paste_outlined
@@ -28,30 +51,10 @@ import com.church.presenter.churchpresentermobile.icons.ic_lock_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_visibility_off_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_visibility_outlined
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.zIndex
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.CanvasElement
+import com.church.presenter.churchpresentermobile.model.CanvasTool
+import com.church.presenter.churchpresentermobile.model.ImageSource
+import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_drag_hint
 import com.church.presenter.churchpresentermobile.strings.canvas_files_hint
@@ -70,10 +73,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_source_files
 import com.church.presenter.churchpresentermobile.strings.canvas_take_photo
 import com.church.presenter.churchpresentermobile.strings.canvas_take_photo_hint
 import com.church.presenter.churchpresentermobile.strings.canvas_unlock
-import com.church.presenter.churchpresentermobile.model.CanvasElement
-import com.church.presenter.churchpresentermobile.model.CanvasTool
-import com.church.presenter.churchpresentermobile.model.ImageSource
-import com.church.presenter.churchpresentermobile.model.InkKind
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasPanel
@@ -81,6 +80,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import com.church.presenter.churchpresentermobile.viewmodel.PickableSources
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The page's elements, top-most first, as the design's Layers panel lists them.
@@ -207,8 +207,11 @@ private fun LayerRow(
         }
         IconButton(
             icon = vectorResource(
-                if (element.hidden) IconsRes.drawable.ic_visibility_off_outlined
-                else IconsRes.drawable.ic_visibility_outlined,
+                if (element.hidden) {
+                    IconsRes.drawable.ic_visibility_off_outlined
+                } else {
+                    IconsRes.drawable.ic_visibility_outlined
+                },
             ),
             contentDescription = stringResource(if (element.hidden) Res.string.canvas_show else Res.string.canvas_hide),
             onClick = { onIntent(CanvasIntent.ToggleHidden(element.id)) },

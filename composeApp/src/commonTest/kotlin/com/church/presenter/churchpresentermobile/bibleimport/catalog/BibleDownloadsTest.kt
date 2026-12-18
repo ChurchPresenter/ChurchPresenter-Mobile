@@ -22,8 +22,10 @@ internal class FakeWebFetcher(private val bodies: Map<String, WebResponse>) : We
 
     override suspend fun get(
         url: String,
-        headers: Map<String,
-        String>,
+        headers: Map<
+            String,
+            String,
+            >,
         onProgress: (Long, Long?) -> Unit,
     ): WebResponse {
         requested += url
@@ -75,8 +77,11 @@ class BibleDownloadsTest {
     fun `a download is converted and installed under its catalogue name`() = runTest {
         val repository = LocalBibleRepository(InMemoryFileStorage())
         val downloads = BibleDownloads(
-            repository, FakeWebFetcher(mapOf(url to ok(xml))), clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            repository,
+            FakeWebFetcher(mapOf(url to ok(xml))),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther()
         downloads.install(bible)
@@ -98,8 +103,11 @@ class BibleDownloadsTest {
     fun `a body whose hash does not match the catalogue is refused and nothing is stored`() = runTest {
         val repository = LocalBibleRepository(InMemoryFileStorage())
         val downloads = BibleDownloads(
-            repository, FakeWebFetcher(mapOf(url to ok(xml))), clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            repository,
+            FakeWebFetcher(mapOf(url to ok(xml))),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther(sha = "0000000000000000000000000000000000000000")
         downloads.install(bible)
@@ -113,8 +121,11 @@ class BibleDownloadsTest {
     @Test
     fun `an error page is an HTTP failure`() = runTest {
         val downloads = BibleDownloads(
-            LocalBibleRepository(InMemoryFileStorage()), FakeWebFetcher(emptyMap()), clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(InMemoryFileStorage()),
+            FakeWebFetcher(emptyMap()),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther()
         downloads.install(bible)
@@ -126,8 +137,11 @@ class BibleDownloadsTest {
     fun `no connection is a network failure that can be retried`() = runTest {
         val fetcher = FakeWebFetcher(mapOf(url to ok(xml))).apply { failWith = IllegalStateException("offline") }
         val downloads = BibleDownloads(
-            LocalBibleRepository(InMemoryFileStorage()), fetcher, clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(InMemoryFileStorage()),
+            fetcher,
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther()
         downloads.install(bible)
@@ -146,8 +160,11 @@ class BibleDownloadsTest {
             override fun write(name: String, text: String) = error("disk exploded")
         }
         val downloads = BibleDownloads(
-            LocalBibleRepository(storage), FakeWebFetcher(mapOf(url to ok(xml))), clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(storage),
+            FakeWebFetcher(mapOf(url to ok(xml))),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther()
 
@@ -162,8 +179,11 @@ class BibleDownloadsTest {
     fun `something that is not a Bible is refused as such`() = runTest {
         val html = "<html><body>Sign in to the Wi-Fi</body></html>".encodeToByteArray()
         val downloads = BibleDownloads(
-            LocalBibleRepository(InMemoryFileStorage()), FakeWebFetcher(mapOf(url to ok(html))), clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(InMemoryFileStorage()),
+            FakeWebFetcher(mapOf(url to ok(html))),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther().copy(checksum = "", sizeBytes = 0)
         downloads.install(bible)
@@ -174,13 +194,19 @@ class BibleDownloadsTest {
     @Test
     fun `a zip source that is not a zip is corrupt`() = runTest {
         val zefania = CatalogBible(
-            source = BibleSource.ZEFANIA, downloadKey = "Bibles/DEU/x.zip", language = "DEU",
-            identifier = "X", displayName = "X", fileStem = "DEU_X",
+            source = BibleSource.ZEFANIA,
+            downloadKey = "Bibles/DEU/x.zip",
+            language = "DEU",
+            identifier = "X",
+            displayName = "X",
+            fileStem = "DEU_X",
         )
         val downloads = BibleDownloads(
             LocalBibleRepository(InMemoryFileStorage()),
             FakeWebFetcher(mapOf(ZefaniaCatalog.downloadUrl(zefania.downloadKey) to ok(xml))),
-            clock = { 0L }, scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         downloads.install(zefania)
         val states = downloads.states.first { it[zefania.key] is InstallState.Failed }
@@ -192,8 +218,11 @@ class BibleDownloadsTest {
     fun `installs run one at a time and the second waits queued`() = runTest {
         val fetcher = FakeWebFetcher(mapOf(url to ok(xml))).apply { gate = CompletableDeferred() }
         val downloads = BibleDownloads(
-            LocalBibleRepository(InMemoryFileStorage()), fetcher, clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(InMemoryFileStorage()),
+            fetcher,
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val first = luther()
         val second = first.copy(downloadKey = "c0ffee/Other.xml", fileStem = "DEU_OTHER")
@@ -215,8 +244,11 @@ class BibleDownloadsTest {
         val fetcher = FakeWebFetcher(mapOf(url to ok(xml))).apply { gate = CompletableDeferred() }
         val repository = LocalBibleRepository(InMemoryFileStorage())
         val downloads = BibleDownloads(
-            repository, fetcher, clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            repository,
+            fetcher,
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther()
         downloads.install(bible)
@@ -232,8 +264,11 @@ class BibleDownloadsTest {
     @Test
     fun `a finished install can be dismissed but a running one cannot`() = runTest {
         val downloads = BibleDownloads(
-            LocalBibleRepository(InMemoryFileStorage()), FakeWebFetcher(mapOf(url to ok(xml))), clock = { 0L },
-            scope = this, convertDispatcher = UnconfinedTestDispatcher(testScheduler),
+            LocalBibleRepository(InMemoryFileStorage()),
+            FakeWebFetcher(mapOf(url to ok(xml))),
+            clock = { 0L },
+            scope = this,
+            convertDispatcher = UnconfinedTestDispatcher(testScheduler),
         )
         val bible = luther()
         downloads.install(bible)

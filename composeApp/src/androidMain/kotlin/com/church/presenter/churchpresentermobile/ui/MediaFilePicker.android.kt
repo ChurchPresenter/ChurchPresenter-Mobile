@@ -37,9 +37,12 @@ actual fun MediaFilePicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri == null) { onFilePicked(null); return@rememberLauncherForActivityResult }
+        if (uri == null) {
+            onFilePicked(null)
+            return@rememberLauncherForActivityResult
+        }
 
         scope.launch {
             val meta = withContext(Dispatchers.IO) {
@@ -52,7 +55,9 @@ actual fun MediaFilePicker(
                             val n = if (nameCol >= 0) cursor.getString(nameCol) else null
                             val s = if (sizeCol >= 0) cursor.getLong(sizeCol) else -1L
                             Pair(n, s)
-                        } else Pair(null, -1L)
+                        } else {
+                            Pair(null, -1L)
+                        }
                     } ?: Pair(null, -1L)
             }
             val fileName = meta.first ?: "media_${System.currentTimeMillis()}.mp4"
@@ -60,7 +65,9 @@ actual fun MediaFilePicker(
 
             val ext = fileName.substringAfterLast('.', "").lowercase()
             if (ext !in extensions) {
-                onFilePicked(null); onError("Unsupported file type: .$ext"); return@launch
+                onFilePicked(null)
+                onError("Unsupported file type: .$ext")
+                return@launch
             }
             if (sizeBytes > maxBytes) {
                 val mb = sizeBytes / (1024 * 1024)

@@ -7,8 +7,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -29,9 +29,11 @@ class BottomTabBarTest {
 
     @Test
     fun theRemoteStripRendersEveryRemoteTab() = runComposeUiTest {
-        setContent(themed {
-            BottomTabBar(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = AppTab.forMode(AppMode.REMOTE))
-        })
+        setContent(
+            themed {
+                BottomTabBar(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = AppTab.forMode(AppMode.REMOTE))
+            },
+        )
 
         // Labels come from string resources, so assert by count rather than text.
         assertTrue(AppTab.forMode(AppMode.REMOTE).isNotEmpty())
@@ -41,9 +43,11 @@ class BottomTabBarTest {
     fun everyTabIsTappable() = runComposeUiTest {
         // One clickable per tab: a strip that renders fewer has a dead entry.
         val tabs = AppTab.forMode(AppMode.REMOTE)
-        setContent(themed {
-            BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
-        })
+        setContent(
+            themed {
+                BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
+            },
+        )
 
         val clickable = onAllNodes(hasClickAction()).fetchSemanticsNodes().size
         assertEquals(tabs.size, clickable, "expected one tappable entry per tab")
@@ -53,9 +57,11 @@ class BottomTabBarTest {
     fun tappingATabReportsThatTab() = runComposeUiTest {
         val tabs = AppTab.forMode(AppMode.REMOTE)
         var picked: AppTab? = null
-        setContent(themed {
-            BottomTabBar(selectedTab = tabs.first(), onTabSelected = { picked = it }, tabs = tabs)
-        })
+        setContent(
+            themed {
+                BottomTabBar(selectedTab = tabs.first(), onTabSelected = { picked = it }, tabs = tabs)
+            },
+        )
 
         onAllNodes(hasClickAction())[tabs.lastIndex].performClick()
 
@@ -65,9 +71,11 @@ class BottomTabBarTest {
     @Test
     fun theStandaloneStripRendersItsOwnTabs() = runComposeUiTest {
         val tabs = AppTab.forMode(AppMode.STANDALONE)
-        setContent(themed {
-            BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
-        })
+        setContent(
+            themed {
+                BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
+            },
+        )
 
         assertTrue(AppTab.LIBRARY in tabs)
         assertTrue(AppTab.MEDIA in tabs, "media plays videos stored on the phone")

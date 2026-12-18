@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -18,6 +15,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.Song
+import com.church.presenter.churchpresentermobile.model.ToastEvent
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.songs_pane_empty_body
 import com.church.presenter.churchpresentermobile.strings.songs_pane_empty_title
@@ -30,13 +34,9 @@ import com.church.presenter.churchpresentermobile.strings.toast_request_failed
 import com.church.presenter.churchpresentermobile.strings.toast_request_rejected
 import com.church.presenter.churchpresentermobile.strings.toast_request_rejected_reason
 import com.church.presenter.churchpresentermobile.strings.toast_session_blocked
-import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.toast_song_added_to_schedule
 import com.church.presenter.churchpresentermobile.strings.toast_song_live
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.model.ToastEvent
-import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.SongsViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -72,7 +72,7 @@ fun SongsTable(
     pendingNavSongBook: String? = null,
     onPendingNavHandled: () -> Unit = {},
     providedViewModel: SongsViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Use the session-scoped ViewModel passed from App.kt when available.
     // The internal fallback is only here so the composable still works in
@@ -84,25 +84,25 @@ fun SongsTable(
 
     LaunchedEffect(settingsSaveToken) { if (settingsSaveToken > 0) vm.onSettingsSaved(settingsSaveToken) }
 
-    val songs              by vm.songs.collectAsState()
-    val selectedSong       by vm.selectedSong.collectAsState()
-    val isLoading          by vm.isLoading.collectAsState()
-    val error              by vm.error.collectAsState()
-    val searchQuery        by vm.searchQuery.collectAsState()
-    val selectedBook       by vm.selectedBook.collectAsState()
-    val availableBooks     by vm.availableBooks.collectAsState()
-    val hasActiveFilter    by vm.hasActiveFilter.collectAsState()
-    val songDetail         by vm.songDetail.collectAsState()
-    val isLoadingDetail    by vm.isLoadingDetail.collectAsState()
-    val detailError        by vm.detailError.collectAsState()
+    val songs by vm.songs.collectAsState()
+    val selectedSong by vm.selectedSong.collectAsState()
+    val isLoading by vm.isLoading.collectAsState()
+    val error by vm.error.collectAsState()
+    val searchQuery by vm.searchQuery.collectAsState()
+    val selectedBook by vm.selectedBook.collectAsState()
+    val availableBooks by vm.availableBooks.collectAsState()
+    val hasActiveFilter by vm.hasActiveFilter.collectAsState()
+    val songDetail by vm.songDetail.collectAsState()
+    val isLoadingDetail by vm.isLoadingDetail.collectAsState()
+    val detailError by vm.detailError.collectAsState()
     val selectedVerseIndex by vm.selectedVerseIndex.collectAsState()
-    val isProjecting       by vm.isProjecting.collectAsState()
-    val pendingRequests    by vm.pendingRequests.collectAsState()
-    val toastEvent         by vm.toastEvent.collectAsState()
+    val isProjecting by vm.isProjecting.collectAsState()
+    val pendingRequests by vm.pendingRequests.collectAsState()
+    val toastEvent by vm.toastEvent.collectAsState()
     val scheduleRefreshTrigger by vm.scheduleRefreshTrigger.collectAsState()
-    val scheduleAdded      by vm.scheduleAdded.collectAsState()
-    val showsLocalLibrary  by vm.showsLocalLibrary.collectAsState()
-    val canAddToSchedule   by vm.canAddToSchedule.collectAsState()
+    val scheduleAdded by vm.scheduleAdded.collectAsState()
+    val showsLocalLibrary by vm.showsLocalLibrary.collectAsState()
+    val canAddToSchedule by vm.canAddToSchedule.collectAsState()
 
     val toastState = remember { ToastHostState() }
 
@@ -154,7 +154,7 @@ fun SongsTable(
             onSongClick = { vm.openSongDetail(it) },
             onRefresh = { vm.refresh() },
             showsLocalLibrary = showsLocalLibrary,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
     val detailPane: @Composable () -> Unit = {
@@ -172,7 +172,7 @@ fun SongsTable(
             onClearDisplay = { vm.clearDisplay() },
             pendingRequests = pendingRequests,
             showChords = showChords,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
 
@@ -306,16 +306,16 @@ internal fun SongsTwoPane(
  */
 @Composable
 internal fun ToastEvent.songToastMessage(): String = when (this) {
-    is ToastEvent.SongLive                  -> stringResource(Res.string.toast_song_live)
-    is ToastEvent.RequestFailed             -> stringResource(Res.string.toast_request_failed)
-    is ToastEvent.NoSongSelected            -> stringResource(Res.string.toast_no_song_selected)
-    is ToastEvent.RequestDenied             -> stringResource(Res.string.toast_request_denied)
-    is ToastEvent.SessionBlocked            -> stringResource(Res.string.toast_session_blocked)
-    is ToastEvent.WaitingForDesktop         -> stringResource(Res.string.toast_waiting_for_desktop)
-    is ToastEvent.SongAddedToSchedule       -> stringResource(Res.string.toast_song_added_to_schedule, title)
-    is ToastEvent.FailedToProject           -> stringResource(Res.string.toast_failed_to_project, reason)
-    is ToastEvent.FailedToAddSchedule       -> stringResource(Res.string.toast_failed_to_add_schedule, reason)
-    is ToastEvent.RequestRejected           -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
+    is ToastEvent.SongLive -> stringResource(Res.string.toast_song_live)
+    is ToastEvent.RequestFailed -> stringResource(Res.string.toast_request_failed)
+    is ToastEvent.NoSongSelected -> stringResource(Res.string.toast_no_song_selected)
+    is ToastEvent.RequestDenied -> stringResource(Res.string.toast_request_denied)
+    is ToastEvent.SessionBlocked -> stringResource(Res.string.toast_session_blocked)
+    is ToastEvent.WaitingForDesktop -> stringResource(Res.string.toast_waiting_for_desktop)
+    is ToastEvent.SongAddedToSchedule -> stringResource(Res.string.toast_song_added_to_schedule, title)
+    is ToastEvent.FailedToProject -> stringResource(Res.string.toast_failed_to_project, reason)
+    is ToastEvent.FailedToAddSchedule -> stringResource(Res.string.toast_failed_to_add_schedule, reason)
+    is ToastEvent.RequestRejected -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
     is ToastEvent.RequestRejectedWithReason -> stringResource(Res.string.toast_request_rejected_reason, reason)
-    else                                    -> "" // Bible-specific events handled in BibleScreen
+    else -> "" // Bible-specific events handled in BibleScreen
 }

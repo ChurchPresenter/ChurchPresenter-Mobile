@@ -33,16 +33,14 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            // api: every component is drawn from it, and callers theme their screens with it.
-            api(project(":theme"))
-            // The glyphs the components draw themselves: error, warning, back, menu.
-            implementation(project(":icons"))
+            api(projects.theme)
             implementation(libs.compose.components.resources)
-            implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
-            implementation(libs.compose.ui)
             implementation(libs.compose.material3)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.ui)
             implementation(libs.kotlinx.datetime)
+            implementation(projects.icons)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -50,10 +48,9 @@ kotlin {
         // Composing needs a Skia surface, which the desktop JVM has and the js Karma
         // runtime does not, so the component tests live here.
         jvmTest.dependencies {
-            implementation(libs.kotlinx.coroutines.test)
-            implementation(libs.compose.ui.test)
             implementation(compose.desktop.currentOs)
-            // Screenshot goldens; only `screenshotTest` runs them (below).
+            implementation(libs.compose.ui.test)
+            implementation(libs.kotlinx.coroutines.test)
             implementation(libs.roborazzi.composeDesktop)
         }
         // The screenshot harness passes ComposeUiTest blocks around; declared once, as in :composeApp.

@@ -10,10 +10,10 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
-import java.net.ServerSocket
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import java.net.ServerSocket
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,7 +46,7 @@ class LocalWebServerTest {
         mapOf(
             "index.html" to WebAsset(page, "text/html; charset=utf-8"),
             "app.js" to WebAsset(script, "application/javascript; charset=utf-8"),
-        )
+        ),
     )
 
     private val photos = PhotoSource { id ->

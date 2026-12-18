@@ -30,7 +30,7 @@ internal class AndroidAudioOutput(private val newPlayer: () -> MediaPlayer = ::M
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build()
+                    .build(),
             )
             next.setDataSource(path)
             next.prepare()
