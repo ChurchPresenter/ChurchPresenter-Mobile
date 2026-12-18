@@ -317,16 +317,16 @@ class SongsViewModel(
     fun openSongByTitle(title: String, bookName: String?) {
         Logger.d(TAG, "openSongByTitle — title='$title' book='$bookName'")
         pendingOpenTitle = title
-        pendingOpenBook  = bookName
+        pendingOpenBook = bookName
         tryOpenPendingSong()
     }
 
     /** Processes [pendingOpenTitle] if songs are already loaded. */
     private fun tryOpenPendingSong() {
         val title = pendingOpenTitle ?: return
-        val book  = pendingOpenBook
+        val book = pendingOpenBook
         val songs = _allSongs.value
-        if (songs.isEmpty()) return  // Will be retried after loadSongs() succeeds
+        if (songs.isEmpty()) return // Will be retried after loadSongs() succeeds
 
         val song = songs.firstOrNull { s ->
             s.title.equals(title, ignoreCase = true) &&
@@ -337,7 +337,7 @@ class SongsViewModel(
 
         if (song != null) {
             pendingOpenTitle = null
-            pendingOpenBook  = null
+            pendingOpenBook = null
             openSongDetail(song)
         } else {
             Logger.d(TAG, "tryOpenPendingSong — '$title' not found in ${songs.size} songs")
@@ -595,7 +595,7 @@ class SongsViewModel(
         _searchQuery.value = ""
         _songDetail.value = null
         pendingOpenTitle = null
-        pendingOpenBook  = null
+        pendingOpenBook = null
         loadSongs(forceReload = true)
     }
 
@@ -640,10 +640,10 @@ private fun Throwable.toToastEvent(fallback: () -> ToastEvent): ToastEvent =
     when (this) {
         is ApiException -> reason.let { why ->
             when (why?.lowercase()) {
-                "denied"  -> ToastEvent.RequestDenied
+                "denied" -> ToastEvent.RequestDenied
                 "blocked" -> ToastEvent.SessionBlocked
-                null      -> ToastEvent.RequestRejected(httpStatus)
-                else      -> ToastEvent.RequestRejectedWithReason(why)
+                null -> ToastEvent.RequestRejected(httpStatus)
+                else -> ToastEvent.RequestRejectedWithReason(why)
             }
         }
         else -> fallback()

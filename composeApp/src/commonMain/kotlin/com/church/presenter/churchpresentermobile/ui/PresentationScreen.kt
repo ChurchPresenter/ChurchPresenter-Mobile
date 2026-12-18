@@ -286,7 +286,7 @@ fun PresentationScreen(
                 // else: isLoading with no data — PTR indicator handles visual feedback
             }
         }
-    }   // end Column
+    } // end Column
 
         // ── Action buttons (bottom-right, above snackbar) ─────────────────
         // When uploads are blocked the real PresentationFilePicker is never composed,
@@ -299,19 +299,19 @@ fun PresentationScreen(
                 onError = { message -> viewModel.reportError(message) },
             ) { launchPicker ->
                 ContentActionButtons(
-                    projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                    scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                    isProjecting       = isProjecting,
+                    projectBusy = DesktopRequest.PROJECT in pendingRequests,
+                    scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
+                    isProjecting = isProjecting,
                     onToggleProjecting = {
                         if (isProjecting) viewModel.clearDisplay()
                         else {
                             val pres = selectedPresentation
-                            val idx  = selectedSlideIndex
+                            val idx = selectedSlideIndex
                             if (pres != null && idx != null) viewModel.selectPresentation(pres, idx)
                         }
                     },
                     onAddToSchedule = { viewModel.addToSchedule() },
-                    modifier        = Modifier.align(Alignment.BottomEnd),
+                    modifier = Modifier.align(Alignment.BottomEnd),
                     extraLeadingContent = {
                         // Upload Presentation FAB — picker is live
                         if (isUploading) {
@@ -342,19 +342,19 @@ fun PresentationScreen(
             // Tapping it shows the "upload disabled" snackbar; the OS picker is
             // never registered and therefore can never be presented.
             ContentActionButtons(
-                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                isProjecting       = isProjecting,
+                projectBusy = DesktopRequest.PROJECT in pendingRequests,
+                scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
+                isProjecting = isProjecting,
                 onToggleProjecting = {
                     if (isProjecting) viewModel.clearDisplay()
                     else {
                         val pres = selectedPresentation
-                        val idx  = selectedSlideIndex
+                        val idx = selectedSlideIndex
                         if (pres != null && idx != null) viewModel.selectPresentation(pres, idx)
                     }
                 },
                 onAddToSchedule = { viewModel.addToSchedule() },
-                modifier        = Modifier.align(Alignment.BottomEnd),
+                modifier = Modifier.align(Alignment.BottomEnd),
                 extraLeadingContent = {
                     FloatingActionButton(
                         icon = vectorResource(IconsRes.drawable.ic_block),
@@ -388,7 +388,7 @@ fun PresentationScreen(
                 detail = uploadProgress?.let { "${(it * PERCENT).roundToInt()}%" },
             )
         }
-    }   // end Box
+    } // end Box
 }
 
 /**
@@ -401,17 +401,17 @@ fun PresentationScreen(
  */
 @Composable
 internal fun ToastEvent.presentationToastMessage(): String = when (this) {
-    is ToastEvent.FailedToSelectPresentation     ->
+    is ToastEvent.FailedToSelectPresentation ->
         stringResource(Res.string.toast_failed_to_select_presentation, reason)
     is ToastEvent.FailedToAddPresentationSchedule ->
         stringResource(Res.string.toast_presentation_failed_to_add_schedule, reason)
-    is ToastEvent.UploadUnsupported               -> stringResource(Res.string.toast_upload_unsupported)
-    is ToastEvent.UploadFileTooLarge              -> stringResource(Res.string.toast_upload_file_too_large)
-    is ToastEvent.UploadServerError               -> stringResource(Res.string.toast_upload_server_error, msg)
-    is ToastEvent.UploadFailed                    -> stringResource(Res.string.toast_upload_failed, reason)
-    is ToastEvent.UploadReloadFailed              -> stringResource(Res.string.toast_upload_reload_failed, reason)
-    is ToastEvent.WaitingForDesktop               -> stringResource(Res.string.toast_waiting_for_desktop)
-    else                                          -> ""
+    is ToastEvent.UploadUnsupported -> stringResource(Res.string.toast_upload_unsupported)
+    is ToastEvent.UploadFileTooLarge -> stringResource(Res.string.toast_upload_file_too_large)
+    is ToastEvent.UploadServerError -> stringResource(Res.string.toast_upload_server_error, msg)
+    is ToastEvent.UploadFailed -> stringResource(Res.string.toast_upload_failed, reason)
+    is ToastEvent.UploadReloadFailed -> stringResource(Res.string.toast_upload_reload_failed, reason)
+    is ToastEvent.WaitingForDesktop -> stringResource(Res.string.toast_waiting_for_desktop)
+    else -> ""
 }
 
 // ── Sub-composables ────────────────────────────────────────────────────────────

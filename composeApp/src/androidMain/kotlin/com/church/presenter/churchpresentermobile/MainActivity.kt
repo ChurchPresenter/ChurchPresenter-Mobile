@@ -74,15 +74,15 @@ class MainActivity : ComponentActivity() {
         // Remote Config — set defaults and fetch latest values from Firebase
         RemoteConfig.init(
             defaults = mapOf(
-                RemoteConfigKeys.MAINTENANCE_MODE              to RemoteConfigDefaults.MAINTENANCE_MODE,
-                RemoteConfigKeys.MIN_APP_VERSION               to RemoteConfigDefaults.MIN_APP_VERSION,
-                RemoteConfigKeys.ANNOUNCEMENT_BANNER           to RemoteConfigDefaults.ANNOUNCEMENT_BANNER,
-                RemoteConfigKeys.FEATURE_BIBLE_ENABLED         to RemoteConfigDefaults.FEATURE_BIBLE_ENABLED,
-                RemoteConfigKeys.FEATURE_SONGS_ENABLED         to RemoteConfigDefaults.FEATURE_SONGS_ENABLED,
-                RemoteConfigKeys.FEATURE_PICTURES_ENABLED      to RemoteConfigDefaults.FEATURE_PICTURES_ENABLED,
-                RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED  to RemoteConfigDefaults.FEATURE_PRESENTATION_ENABLED,
-                RemoteConfigKeys.IS_DEMO_MODE                  to RemoteConfigDefaults.IS_DEMO_MODE,
-                RemoteConfigKeys.RELAY_CONFIG_URL              to RemoteConfigDefaults.RELAY_CONFIG_URL,
+                RemoteConfigKeys.MAINTENANCE_MODE to RemoteConfigDefaults.MAINTENANCE_MODE,
+                RemoteConfigKeys.MIN_APP_VERSION to RemoteConfigDefaults.MIN_APP_VERSION,
+                RemoteConfigKeys.ANNOUNCEMENT_BANNER to RemoteConfigDefaults.ANNOUNCEMENT_BANNER,
+                RemoteConfigKeys.FEATURE_BIBLE_ENABLED to RemoteConfigDefaults.FEATURE_BIBLE_ENABLED,
+                RemoteConfigKeys.FEATURE_SONGS_ENABLED to RemoteConfigDefaults.FEATURE_SONGS_ENABLED,
+                RemoteConfigKeys.FEATURE_PICTURES_ENABLED to RemoteConfigDefaults.FEATURE_PICTURES_ENABLED,
+                RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED to RemoteConfigDefaults.FEATURE_PRESENTATION_ENABLED,
+                RemoteConfigKeys.IS_DEMO_MODE to RemoteConfigDefaults.IS_DEMO_MODE,
+                RemoteConfigKeys.RELAY_CONFIG_URL to RemoteConfigDefaults.RELAY_CONFIG_URL,
             ),
             fetchIntervalSeconds =
                 if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0)

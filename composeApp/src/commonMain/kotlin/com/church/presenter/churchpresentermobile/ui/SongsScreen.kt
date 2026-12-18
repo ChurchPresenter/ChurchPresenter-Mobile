@@ -84,25 +84,25 @@ fun SongsTable(
 
     LaunchedEffect(settingsSaveToken) { if (settingsSaveToken > 0) vm.onSettingsSaved(settingsSaveToken) }
 
-    val songs              by vm.songs.collectAsState()
-    val selectedSong       by vm.selectedSong.collectAsState()
-    val isLoading          by vm.isLoading.collectAsState()
-    val error              by vm.error.collectAsState()
-    val searchQuery        by vm.searchQuery.collectAsState()
-    val selectedBook       by vm.selectedBook.collectAsState()
-    val availableBooks     by vm.availableBooks.collectAsState()
-    val hasActiveFilter    by vm.hasActiveFilter.collectAsState()
-    val songDetail         by vm.songDetail.collectAsState()
-    val isLoadingDetail    by vm.isLoadingDetail.collectAsState()
-    val detailError        by vm.detailError.collectAsState()
+    val songs by vm.songs.collectAsState()
+    val selectedSong by vm.selectedSong.collectAsState()
+    val isLoading by vm.isLoading.collectAsState()
+    val error by vm.error.collectAsState()
+    val searchQuery by vm.searchQuery.collectAsState()
+    val selectedBook by vm.selectedBook.collectAsState()
+    val availableBooks by vm.availableBooks.collectAsState()
+    val hasActiveFilter by vm.hasActiveFilter.collectAsState()
+    val songDetail by vm.songDetail.collectAsState()
+    val isLoadingDetail by vm.isLoadingDetail.collectAsState()
+    val detailError by vm.detailError.collectAsState()
     val selectedVerseIndex by vm.selectedVerseIndex.collectAsState()
-    val isProjecting       by vm.isProjecting.collectAsState()
-    val pendingRequests    by vm.pendingRequests.collectAsState()
-    val toastEvent         by vm.toastEvent.collectAsState()
+    val isProjecting by vm.isProjecting.collectAsState()
+    val pendingRequests by vm.pendingRequests.collectAsState()
+    val toastEvent by vm.toastEvent.collectAsState()
     val scheduleRefreshTrigger by vm.scheduleRefreshTrigger.collectAsState()
-    val scheduleAdded      by vm.scheduleAdded.collectAsState()
-    val showsLocalLibrary  by vm.showsLocalLibrary.collectAsState()
-    val canAddToSchedule   by vm.canAddToSchedule.collectAsState()
+    val scheduleAdded by vm.scheduleAdded.collectAsState()
+    val showsLocalLibrary by vm.showsLocalLibrary.collectAsState()
+    val canAddToSchedule by vm.canAddToSchedule.collectAsState()
 
     val toastState = remember { ToastHostState() }
 
@@ -306,16 +306,16 @@ internal fun SongsTwoPane(
  */
 @Composable
 internal fun ToastEvent.songToastMessage(): String = when (this) {
-    is ToastEvent.SongLive                  -> stringResource(Res.string.toast_song_live)
-    is ToastEvent.RequestFailed             -> stringResource(Res.string.toast_request_failed)
-    is ToastEvent.NoSongSelected            -> stringResource(Res.string.toast_no_song_selected)
-    is ToastEvent.RequestDenied             -> stringResource(Res.string.toast_request_denied)
-    is ToastEvent.SessionBlocked            -> stringResource(Res.string.toast_session_blocked)
-    is ToastEvent.WaitingForDesktop         -> stringResource(Res.string.toast_waiting_for_desktop)
-    is ToastEvent.SongAddedToSchedule       -> stringResource(Res.string.toast_song_added_to_schedule, title)
-    is ToastEvent.FailedToProject           -> stringResource(Res.string.toast_failed_to_project, reason)
-    is ToastEvent.FailedToAddSchedule       -> stringResource(Res.string.toast_failed_to_add_schedule, reason)
-    is ToastEvent.RequestRejected           -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
+    is ToastEvent.SongLive -> stringResource(Res.string.toast_song_live)
+    is ToastEvent.RequestFailed -> stringResource(Res.string.toast_request_failed)
+    is ToastEvent.NoSongSelected -> stringResource(Res.string.toast_no_song_selected)
+    is ToastEvent.RequestDenied -> stringResource(Res.string.toast_request_denied)
+    is ToastEvent.SessionBlocked -> stringResource(Res.string.toast_session_blocked)
+    is ToastEvent.WaitingForDesktop -> stringResource(Res.string.toast_waiting_for_desktop)
+    is ToastEvent.SongAddedToSchedule -> stringResource(Res.string.toast_song_added_to_schedule, title)
+    is ToastEvent.FailedToProject -> stringResource(Res.string.toast_failed_to_project, reason)
+    is ToastEvent.FailedToAddSchedule -> stringResource(Res.string.toast_failed_to_add_schedule, reason)
+    is ToastEvent.RequestRejected -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
     is ToastEvent.RequestRejectedWithReason -> stringResource(Res.string.toast_request_rejected_reason, reason)
-    else                                    -> "" // Bible-specific events handled in BibleScreen
+    else -> "" // Bible-specific events handled in BibleScreen
 }

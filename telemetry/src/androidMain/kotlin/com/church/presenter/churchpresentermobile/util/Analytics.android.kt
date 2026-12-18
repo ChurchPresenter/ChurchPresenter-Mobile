@@ -67,7 +67,7 @@ actual object Analytics {
     actual fun logScreenView(screenName: String) {
         runCatching {
             val bundle = Bundle().apply {
-                putString(FirebaseAnalytics.Param.SCREEN_NAME,  screenName)
+                putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
                 putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenName)
             }
             fa?.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)

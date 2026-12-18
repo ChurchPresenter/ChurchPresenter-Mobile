@@ -161,7 +161,7 @@ class SongService(
         return if (versesFromScan != null || plainFromScan != null) {
             base.copy(
                 verses = versesFromScan ?: base.verses,
-                text   = plainFromScan  ?: base.text
+                text = plainFromScan ?: base.text
             )
         } else {
             Logger.d(TAG, "flexibleScan — no lyrics found in any field")
@@ -177,10 +177,10 @@ class SongService(
         return apiRunCatching {
             val payload = json.encodeToString(
                 SelectSongPayload(
-                    id         = song.number,
+                    id = song.number,
                     songNumber = song.number.toIntOrNull() ?: 0,
-                    title      = song.title,
-                    songbook   = song.bookName
+                    title = song.title,
+                    songbook = song.bookName
                 )
             )
             Logger.d(TAG, "selectSong ▶ WS select_song  payload=$payload")
@@ -241,10 +241,10 @@ class SongService(
 
     private fun Song.toProjectRequest() = ProjectSongRequest(
         item = SongItemPayload(
-            id          = number,
-            songNumber  = number.toIntOrNull() ?: 0,
-            title       = title,
-            songbook    = bookName,
+            id = number,
+            songNumber = number.toIntOrNull() ?: 0,
+            title = title,
+            songbook = bookName,
             displayText = if (number.isNotBlank()) "$number - $title" else title
         )
     )

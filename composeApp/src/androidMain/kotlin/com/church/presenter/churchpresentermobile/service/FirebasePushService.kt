@@ -69,7 +69,7 @@ open class FirebasePushService : FirebaseMessagingService() {
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
             .setContentIntent(pendingIntent)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)   // heads-up banner
+            .setPriority(NotificationCompat.PRIORITY_HIGH) // heads-up banner
             .build()
 
         val manager = getSystemService(NotificationManager::class.java)
@@ -105,11 +105,11 @@ open class FirebasePushService : FirebaseMessagingService() {
         internal fun notificationBody(fromNotification: String?, fromData: String?): String =
             fromNotification ?: fromData ?: ""
 
-        const val CHANNEL_ID     = "church_presenter_channel"
-        const val PREFS_NAME     = "church_presenter_prefs"
-        const val KEY_FCM_TOKEN  = "fcm_token"
+        const val CHANNEL_ID = "church_presenter_channel"
+        const val PREFS_NAME = "church_presenter_prefs"
+        const val KEY_FCM_TOKEN = "fcm_token"
         private const val KEY_DATA_TITLE = "title"
-        private const val KEY_DATA_BODY  = "body"
-        private const val TAG    = "FirebasePushService"
+        private const val KEY_DATA_BODY = "body"
+        private const val TAG = "FirebasePushService"
     }
 }

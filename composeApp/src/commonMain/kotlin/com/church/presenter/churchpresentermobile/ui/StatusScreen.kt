@@ -168,52 +168,52 @@ private fun StatusContent(
 ) {
     when (state) {
         is StatusUiState.Loading -> LoadingContent(onOpenSettings = onOpenSettings)
-        is StatusUiState.Error   -> ErrorContent(
-            title          = stringResource(Res.string.status_error_title),
-            message        = state.message,
-            onRetry        = onRetry,
-            onContinue     = onContinue,
+        is StatusUiState.Error -> ErrorContent(
+            title = stringResource(Res.string.status_error_title),
+            message = state.message,
+            onRetry = onRetry,
+            onContinue = onContinue,
             onOpenSettings = onOpenSettings,
-            sideBySide     = sideBySide,
+            sideBySide = sideBySide,
         )
         is StatusUiState.Unauthorized -> ErrorContent(
-            title          = stringResource(Res.string.status_unauthorized_title),
-            message        = stringResource(Res.string.status_unauthorized_body),
-            onRetry        = onRetry,
-            onContinue     = onContinue,
+            title = stringResource(Res.string.status_unauthorized_title),
+            message = stringResource(Res.string.status_unauthorized_body),
+            onRetry = onRetry,
+            onContinue = onContinue,
             onOpenSettings = onOpenSettings,
-            sideBySide     = sideBySide,
+            sideBySide = sideBySide,
         )
         is StatusUiState.NotChurchPresenter -> ErrorContent(
-            title          = stringResource(Res.string.status_not_churchpresenter_title),
-            message        = stringResource(Res.string.status_not_churchpresenter_body),
-            onRetry        = onRetry,
-            onContinue     = onContinue,
+            title = stringResource(Res.string.status_not_churchpresenter_title),
+            message = stringResource(Res.string.status_not_churchpresenter_body),
+            onRetry = onRetry,
+            onContinue = onContinue,
             onOpenSettings = onOpenSettings,
-            sideBySide     = sideBySide,
+            sideBySide = sideBySide,
         )
         is StatusUiState.Success -> {
             if (state.warnings.isEmpty()) {
                 AllGoodContent(
-                    permissions       = state.status.permissions,
-                    serverVersion     = state.status.appVersion,
-                    bibles            = state.status.bibles,
-                    songbooks         = state.status.songbooks,
+                    permissions = state.status.permissions,
+                    serverVersion = state.status.appVersion,
+                    bibles = state.status.bibles,
+                    songbooks = state.status.songbooks,
                     endpointAvailable = state.status.endpointAvailable,
-                    onContinue        = onContinue,
-                    sideBySide        = sideBySide,
+                    onContinue = onContinue,
+                    sideBySide = sideBySide,
                 )
             } else {
                 WarningsContent(
-                    appVersion     = state.status.appVersion,
-                    warnings       = state.warnings,
-                    permissions    = state.status.permissions,
-                    bibles         = state.status.bibles,
-                    songbooks      = state.status.songbooks,
-                    features       = state.status.features,
-                    onContinue     = onContinue,
+                    appVersion = state.status.appVersion,
+                    warnings = state.warnings,
+                    permissions = state.status.permissions,
+                    bibles = state.status.bibles,
+                    songbooks = state.status.songbooks,
+                    features = state.status.features,
+                    onContinue = onContinue,
                     onOpenSettings = onOpenSettings,
-                    sideBySide     = sideBySide,
+                    sideBySide = sideBySide,
                 )
             }
         }
@@ -639,25 +639,25 @@ private fun WarningsList(
     }
     if (bibles.isNotEmpty()) {
         InfoCard(
-            icon  = vectorResource(IconsRes.drawable.ic_info),
+            icon = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_bibles),
-            body  = bibles.joinToString(", "),
+            body = bibles.joinToString(", "),
         )
         Spacer(Modifier.height(m.noticeGap))
     }
     if (songbooks.isNotEmpty()) {
         InfoCard(
-            icon  = vectorResource(IconsRes.drawable.ic_info),
+            icon = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_songbooks),
-            body  = songbooks.joinToString(", "),
+            body = songbooks.joinToString(", "),
         )
         Spacer(Modifier.height(m.noticeGap))
     }
     if (features.isNotEmpty()) {
         InfoCard(
-            icon  = vectorResource(IconsRes.drawable.ic_info),
+            icon = vectorResource(IconsRes.drawable.ic_info),
             title = stringResource(Res.string.status_info_features),
-            body  = features.joinToString(", "),
+            body = features.joinToString(", "),
         )
         Spacer(Modifier.height(m.noticeGap))
     }
@@ -750,7 +750,7 @@ private fun PermissionsSummaryCard(permissions: DevicePermissions, modifier: Mod
             color = colors.text,
         )
         Spacer(Modifier.height(m.card.titleGap))
-        PermissionRow(label = stringResource(Res.string.status_permission_present),  granted = permissions.canPresent)
+        PermissionRow(label = stringResource(Res.string.status_permission_present), granted = permissions.canPresent)
         Spacer(Modifier.height(m.row.gap))
         PermissionRow(
             label = stringResource(Res.string.status_permission_schedule),
@@ -812,43 +812,43 @@ internal data class WarningDetails(val icon: ImageVector, val title: String, val
 @Composable
 internal fun warningDetails(warning: StatusWarning): WarningDetails = when (warning) {
     is StatusWarning.NoApiKey -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_api_key_title),
-        body  = stringResource(Res.string.status_warn_no_api_key_body),
+        body = stringResource(Res.string.status_warn_no_api_key_body),
     )
     is StatusWarning.NoBibles -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_bibles_title),
-        body  = stringResource(Res.string.status_warn_no_bibles_body),
+        body = stringResource(Res.string.status_warn_no_bibles_body),
     )
     is StatusWarning.NoSongbooks -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_songbooks_title),
-        body  = stringResource(Res.string.status_warn_no_songbooks_body),
+        body = stringResource(Res.string.status_warn_no_songbooks_body),
     )
     is StatusWarning.PresentBlocked -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_present_blocked_title),
-        body  = stringResource(Res.string.status_warn_present_blocked_body),
+        body = stringResource(Res.string.status_warn_present_blocked_body),
     )
     is StatusWarning.ScheduleBlocked -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_schedule_blocked_title),
-        body  = stringResource(Res.string.status_warn_schedule_blocked_body),
+        body = stringResource(Res.string.status_warn_schedule_blocked_body),
     )
     is StatusWarning.UploadBlocked -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_upload_blocked_title),
-        body  = stringResource(Res.string.status_warn_upload_blocked_body),
+        body = stringResource(Res.string.status_warn_upload_blocked_body),
     )
     is StatusWarning.UnknownVersion -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_info),
+        icon = vectorResource(IconsRes.drawable.ic_info),
         title = stringResource(Res.string.status_warn_unknown_version_title),
-        body  = stringResource(Res.string.status_warn_unknown_version_body, warning.version ?: "unknown"),
+        body = stringResource(Res.string.status_warn_unknown_version_body, warning.version ?: "unknown"),
     )
     is StatusWarning.MissingEndpoint -> WarningDetails(
-        icon  = vectorResource(IconsRes.drawable.ic_warning),
+        icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_missing_endpoint_title, warning.endpoint),
-        body  = stringResource(Res.string.status_warn_missing_endpoint_body, warning.endpoint),
+        body = stringResource(Res.string.status_warn_missing_endpoint_body, warning.endpoint),
     )
 }

@@ -131,12 +131,12 @@ class DictionaryService(
 
     private fun StrongsEntry.toProjectRequest() = ProjectDictionaryRequest(
         item = DictionaryItemPayload(
-            id              = number,
-            strongsNumber   = number,
-            title           = word,
+            id = number,
+            strongsNumber = number,
+            title = word,
             transliteration = transliteration,
-            definition      = definition,
-            displayText     = "$word ($number)"
+            definition = definition,
+            displayText = "$word ($number)"
         )
     )
 

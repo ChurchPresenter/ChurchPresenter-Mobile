@@ -12,17 +12,17 @@ object DemoData {
     // ─── Bible ───────────────────────────────────────────────────────────────
 
     val books: List<BibleBook> = listOf(
-        BibleBook(id = "genesis",     name = "Genesis",     chapterTotal = 50,  testament = "Old Testament"),
-        BibleBook(id = "psalms",      name = "Psalms",      chapterTotal = 150, testament = "Old Testament"),
-        BibleBook(id = "proverbs",    name = "Proverbs",    chapterTotal = 31,  testament = "Old Testament"),
-        BibleBook(id = "isaiah",      name = "Isaiah",      chapterTotal = 66,  testament = "Old Testament"),
-        BibleBook(id = "matthew",     name = "Matthew",     chapterTotal = 28,  testament = "New Testament"),
-        BibleBook(id = "john",        name = "John",        chapterTotal = 21,  testament = "New Testament"),
-        BibleBook(id = "acts",        name = "Acts",        chapterTotal = 28,  testament = "New Testament"),
-        BibleBook(id = "romans",      name = "Romans",      chapterTotal = 16,  testament = "New Testament"),
-        BibleBook(id = "ephesians",   name = "Ephesians",   chapterTotal = 6,   testament = "New Testament"),
-        BibleBook(id = "philippians", name = "Philippians", chapterTotal = 4,   testament = "New Testament"),
-        BibleBook(id = "revelation",  name = "Revelation",  chapterTotal = 22,  testament = "New Testament"),
+        BibleBook(id = "genesis", name = "Genesis", chapterTotal = 50, testament = "Old Testament"),
+        BibleBook(id = "psalms", name = "Psalms", chapterTotal = 150, testament = "Old Testament"),
+        BibleBook(id = "proverbs", name = "Proverbs", chapterTotal = 31, testament = "Old Testament"),
+        BibleBook(id = "isaiah", name = "Isaiah", chapterTotal = 66, testament = "Old Testament"),
+        BibleBook(id = "matthew", name = "Matthew", chapterTotal = 28, testament = "New Testament"),
+        BibleBook(id = "john", name = "John", chapterTotal = 21, testament = "New Testament"),
+        BibleBook(id = "acts", name = "Acts", chapterTotal = 28, testament = "New Testament"),
+        BibleBook(id = "romans", name = "Romans", chapterTotal = 16, testament = "New Testament"),
+        BibleBook(id = "ephesians", name = "Ephesians", chapterTotal = 6, testament = "New Testament"),
+        BibleBook(id = "philippians", name = "Philippians", chapterTotal = 4, testament = "New Testament"),
+        BibleBook(id = "revelation", name = "Revelation", chapterTotal = 22, testament = "New Testament"),
     )
 
     private val verseMap: Map<Pair<String, Int>, List<BibleVerse>> = mapOf(
@@ -89,16 +89,16 @@ object DemoData {
             ),
         ),
         ("matthew" to 5) to listOf(
-            BibleVerse(verse = 3,  text = "Blessed are the poor in spirit, for theirs is the kingdom of heaven."),
-            BibleVerse(verse = 4,  text = "Blessed are those who mourn, for they will be comforted."),
-            BibleVerse(verse = 5,  text = "Blessed are the meek, for they will inherit the earth."),
+            BibleVerse(verse = 3, text = "Blessed are the poor in spirit, for theirs is the kingdom of heaven."),
+            BibleVerse(verse = 4, text = "Blessed are those who mourn, for they will be comforted."),
+            BibleVerse(verse = 5, text = "Blessed are the meek, for they will inherit the earth."),
             BibleVerse(
                 verse = 6,
                 text = "Blessed are those who hunger and thirst for righteousness, for they will be filled.",
             ),
-            BibleVerse(verse = 7,  text = "Blessed are the merciful, for they will be shown mercy."),
-            BibleVerse(verse = 8,  text = "Blessed are the pure in heart, for they will see God."),
-            BibleVerse(verse = 9,  text = "Blessed are the peacemakers, for they will be called children of God."),
+            BibleVerse(verse = 7, text = "Blessed are the merciful, for they will be shown mercy."),
+            BibleVerse(verse = 8, text = "Blessed are the pure in heart, for they will see God."),
+            BibleVerse(verse = 9, text = "Blessed are the peacemakers, for they will be called children of God."),
         ),
         ("john" to 3) to listOf(
             BibleVerse(
@@ -133,7 +133,7 @@ object DemoData {
             ),
         ),
         ("romans" to 8) to listOf(
-            BibleVerse(verse = 1,  text = "Therefore, there is now no condemnation for those who are in Christ Jesus."),
+            BibleVerse(verse = 1, text = "Therefore, there is now no condemnation for those who are in Christ Jesus."),
             BibleVerse(
                 verse = 28,
                 text = "And we know that in all things God works for the good of those who love him, who have been " +
@@ -164,7 +164,7 @@ object DemoData {
             ),
         ),
         ("philippians" to 4) to listOf(
-            BibleVerse(verse = 4,  text = "Rejoice in the Lord always. I will say it again: Rejoice!"),
+            BibleVerse(verse = 4, text = "Rejoice in the Lord always. I will say it again: Rejoice!"),
             BibleVerse(
                 verse = 6,
                 text = "Do not be anxious about anything, but in every situation, by prayer and petition, with " +
@@ -417,9 +417,9 @@ object DemoData {
         songDetailMap[songNumber]
             ?: songs.firstOrNull { it.number == songNumber }?.let { song ->
                 SongDetail(
-                    number        = song.number,
-                    title         = song.title,
-                    author        = song.author,
+                    number = song.number,
+                    title = song.title,
+                    author = song.author,
                     bookNameKebab = song.bookName,
                     verses = listOf(
                         SongVerse(number = 1, label = "Verse 1", lines = listOf(
@@ -446,45 +446,45 @@ object DemoData {
 
     val presentations: List<Presentation> = listOf(
         Presentation(
-            id        = "demo-pres-1",
-            fileName  = "Sunday_Worship_Service.pptx",
-            fileType  = "pptx",
+            id = "demo-pres-1",
+            fileName = "Sunday_Worship_Service.pptx",
+            fileType = "pptx",
             slideTotal = 5,
-            slides    = (0 until 5).map { PresentationSlide(slideIndex = it) },
+            slides = (0 until 5).map { PresentationSlide(slideIndex = it) },
         ),
         Presentation(
-            id        = "demo-pres-2",
-            fileName  = "Weekly_Announcements.pptx",
-            fileType  = "pptx",
+            id = "demo-pres-2",
+            fileName = "Weekly_Announcements.pptx",
+            fileType = "pptx",
             slideTotal = 3,
-            slides    = (0 until 3).map { PresentationSlide(slideIndex = it) },
+            slides = (0 until 3).map { PresentationSlide(slideIndex = it) },
         ),
         Presentation(
-            id        = "demo-pres-3",
-            fileName  = "Welcome_Visitors.pdf",
-            fileType  = "pdf",
+            id = "demo-pres-3",
+            fileName = "Welcome_Visitors.pdf",
+            fileType = "pdf",
             slideTotal = 2,
-            slides    = (0 until 2).map { PresentationSlide(slideIndex = it) },
+            slides = (0 until 2).map { PresentationSlide(slideIndex = it) },
         ),
         Presentation(
-            id        = "demo-pres-4",
-            fileName  = "Sermon_Notes_John_3.pptx",
-            fileType  = "pptx",
+            id = "demo-pres-4",
+            fileName = "Sermon_Notes_John_3.pptx",
+            fileType = "pptx",
             slideTotal = 8,
-            slides    = (0 until 8).map { PresentationSlide(slideIndex = it) },
+            slides = (0 until 8).map { PresentationSlide(slideIndex = it) },
         ),
     )
 
     // ─── Pictures ─────────────────────────────────────────────────────────────
 
     val picturesFolder: PicturesFolder = PicturesFolder(
-        folderId   = "demo-folder-1",
+        folderId = "demo-folder-1",
         folderName = "Demo Pictures",
         folderPath = "/demo/pictures",
         imageTotal = 6,
         images = (0 until 6).map { i ->
             PictureImage(
-                index    = i,
+                index = i,
                 fileName = "demo_image_${i + 1}.jpg",
             )
         },
@@ -495,71 +495,71 @@ object DemoData {
     val scheduleItems: List<ScheduleItem> = listOf(
         // Opening song
         ScheduleItem(
-            id               = "demo-sched-1",
-            type             = "song",
-            title            = "Amazing Grace",
+            id = "demo-sched-1",
+            type = "song",
+            title = "Amazing Grace",
             displayTextCamel = "1 - Amazing Grace",
-            index            = 0,
+            index = 0,
         ),
         // Bible reading — Psalm 23
         ScheduleItem(
-            id               = "demo-sched-2",
-            type             = "bible",
-            title            = "Psalms 23:1-6",
-            bookNameCamel    = "Psalms",
-            chapter          = 23,
+            id = "demo-sched-2",
+            type = "bible",
+            title = "Psalms 23:1-6",
+            bookNameCamel = "Psalms",
+            chapter = 23,
             verseNumberCamel = 1,
-            verseRangeCamel  = "1-6",
+            verseRangeCamel = "1-6",
             displayTextCamel = "Psalms 23:1-6",
-            index            = 1,
+            index = 1,
         ),
         // Second song
         ScheduleItem(
-            id               = "demo-sched-3",
-            type             = "song",
-            title            = "How Great Thou Art",
+            id = "demo-sched-3",
+            type = "song",
+            title = "How Great Thou Art",
             displayTextCamel = "2 - How Great Thou Art",
-            index            = 2,
+            index = 2,
         ),
         // Sermon Bible reference — John 3:16
         ScheduleItem(
-            id               = "demo-sched-4",
-            type             = "bible",
-            title            = "John 3:16",
-            bookNameCamel    = "John",
-            chapter          = 3,
+            id = "demo-sched-4",
+            type = "bible",
+            title = "John 3:16",
+            bookNameCamel = "John",
+            chapter = 3,
             verseNumberCamel = 16,
-            verseRangeCamel  = "16",
+            verseRangeCamel = "16",
             displayTextCamel = "John 3:16",
-            index            = 3,
+            index = 3,
         ),
         // Presentation — sermon slides
         ScheduleItem(
-            id               = "demo-pres-4",
-            type             = "presentation",
-            title            = "Sermon Notes — John 3",
+            id = "demo-pres-4",
+            type = "presentation",
+            title = "Sermon Notes — John 3",
             displayTextCamel = "Sermon_Notes_John_3.pptx",
-            index            = 4,
+            index = 4,
         ),
         // Picture
         ScheduleItem(
-            id               = "demo-sched-6",
-            type             = "picture",
-            title            = "Demo Pictures",
-            folderIdCamel    = "demo-folder-1",
-            folderNameCamel  = "Demo Pictures",
-            imageIndexCamel  = 0,
+            id = "demo-sched-6",
+            type = "picture",
+            title = "Demo Pictures",
+            folderIdCamel = "demo-folder-1",
+            folderNameCamel = "Demo Pictures",
+            imageIndexCamel = 0,
             displayTextCamel = "demo_image_1.jpg",
-            index            = 5,
+            index = 5,
         ),
         // Closing song
         ScheduleItem(
-            id               = "demo-sched-7",
-            type             = "song",
-            title            = "10,000 Reasons",
+            id = "demo-sched-7",
+            type = "song",
+            title = "10,000 Reasons",
             displayTextCamel = "7 - 10,000 Reasons",
-            index            = 6,
-            isActive         = true,
+            index = 6,
+            isActive = true,
         ),
     )
 }

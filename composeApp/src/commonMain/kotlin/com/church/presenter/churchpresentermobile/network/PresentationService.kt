@@ -29,7 +29,7 @@ private const val UPLOAD_BODY_LOG_CHARS = 300
 private val json = Json {
     ignoreUnknownKeys = true
     isLenient = true
-    encodeDefaults = true  // ensure fields with default values (e.g. type="presentation") are always included
+    encodeDefaults = true // ensure fields with default values (e.g. type="presentation") are always included
 }
 
 /**
@@ -152,8 +152,8 @@ class PresentationService(
             val payload = json.encodeToString(
                 PresentationScheduleAddRequest(
                     PresentationSchedulePayload(
-                        id          = presentation.displayId,
-                        title       = presentation.displayName,
+                        id = presentation.displayId,
+                        title = presentation.displayName,
                         displayText = presentation.displayName,
                     )
                 )
@@ -225,8 +225,8 @@ class PresentationService(
 
 /** Maps a lowercase file extension to the appropriate presentation MIME type. */
 private fun mimeTypeForExtension(ext: String): String = when (ext) {
-    "pdf"  -> "application/pdf"
-    "ppt"  -> "application/vnd.ms-powerpoint"
-    "key"  -> "application/x-iwork-keynote-sffkey"
-    else   -> "application/vnd.openxmlformats-officedocument.presentationml.presentation" // pptx default
+    "pdf" -> "application/pdf"
+    "ppt" -> "application/vnd.ms-powerpoint"
+    "key" -> "application/x-iwork-keynote-sffkey"
+    else -> "application/vnd.openxmlformats-officedocument.presentationml.presentation" // pptx default
 }

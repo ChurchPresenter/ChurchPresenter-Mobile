@@ -317,7 +317,7 @@ private fun SetupStep(
                 text = title,
                 style = AppTheme.typography.titleSmallSemiBold,
                 color = AppTheme.colors.text,
-                modifier = Modifier.weight(1f),   // ← prevents overflow on narrow screens
+                modifier = Modifier.weight(1f), // ← prevents overflow on narrow screens
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2
             )

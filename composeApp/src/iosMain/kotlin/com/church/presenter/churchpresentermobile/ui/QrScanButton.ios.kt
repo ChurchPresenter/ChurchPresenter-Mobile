@@ -132,7 +132,7 @@ actual fun QrScanButton(
 
     if (showScanner) {
         // Keep AVFoundation objects alive for the lifetime of the overlay
-        val session  = remember { AVCaptureSession() }
+        val session = remember { AVCaptureSession() }
         val delegate = remember {
             QrMetadataDelegate { value ->
                 stopSession(session)
@@ -154,7 +154,7 @@ actual fun QrScanButton(
                     // Preview first, start second. Attaching the layer takes the session's
                     // configuration lock on the main thread; queued after a start, it waited
                     // out the whole of startRunning and hung the UI (CHURCH-PRESENTER-MOBILE-2A).
-                    factory  = {
+                    factory = {
                         CameraPreviewView(session).also { startSession(session, delegate) }
                     },
                     modifier = Modifier.fillMaxSize()

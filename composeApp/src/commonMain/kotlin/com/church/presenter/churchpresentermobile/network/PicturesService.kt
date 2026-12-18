@@ -189,11 +189,11 @@ class PicturesService(
 
 /** Maps a lowercase file extension to the appropriate image MIME type. */
 private fun mimeTypeForExtension(ext: String): String = when (ext) {
-    "png"        -> "image/png"
-    "gif"        -> "image/gif"
-    "bmp"        -> "image/bmp"
-    "webp"       -> "image/webp"
-    "heic"       -> "image/heic"
-    "heif"       -> "image/heif"
-    else         -> "image/jpeg"   // jpg, jpeg, unknown → treat as JPEG
+    "png" -> "image/png"
+    "gif" -> "image/gif"
+    "bmp" -> "image/bmp"
+    "webp" -> "image/webp"
+    "heic" -> "image/heic"
+    "heif" -> "image/heif"
+    else -> "image/jpeg" // jpg, jpeg, unknown → treat as JPEG
 }

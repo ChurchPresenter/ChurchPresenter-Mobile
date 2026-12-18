@@ -105,8 +105,8 @@ internal fun ServerStatusPhone(
 private fun PhoneLoading() {
     Column(
         Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing48),
-        verticalArrangement   = Arrangement.spacedBy(AppTheme.spacing.spacing16),
-        horizontalAlignment   = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         ProgressSpinner(
             modifier = Modifier.testTag(UiTags.STATUS_DIALOG_LOADING),
@@ -123,8 +123,8 @@ private fun PhoneLoading() {
 private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: String) {
     Column(
         Modifier.fillMaxWidth().padding(vertical = AppTheme.spacing.spacing32),
-        verticalArrangement   = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-        horizontalAlignment   = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, null,
             tint = AppTheme.colors.danger,
@@ -144,7 +144,7 @@ private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: St
 /** A desktop that answered: the verdict, its permissions, its content, and its warnings if any. */
 @Composable
 private fun PhoneAnswered(state: StatusUiState.Success) {
-    val status   = state.status
+    val status = state.status
     val warnings = state.warnings
 
     // Connection header card

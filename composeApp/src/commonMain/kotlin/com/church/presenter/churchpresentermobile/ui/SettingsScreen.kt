@@ -133,22 +133,22 @@ fun SettingsScreen(
 ) {
     val viewModel: SettingsViewModel = providedViewModel
         ?: viewModel { SettingsViewModel(appSettings) }
-    val host         by viewModel.host.collectAsState()
-    val port         by viewModel.port.collectAsState()
-    val apiKey       by viewModel.apiKey.collectAsState()
-    val displayName  by viewModel.displayName.collectAsState()
+    val host by viewModel.host.collectAsState()
+    val port by viewModel.port.collectAsState()
+    val apiKey by viewModel.apiKey.collectAsState()
+    val displayName by viewModel.displayName.collectAsState()
     val customDeviceName by viewModel.customDeviceName.collectAsState()
-    val hostError    by viewModel.hostError.collectAsState()
-    val portError    by viewModel.portError.collectAsState()
-    val activeUrl    by viewModel.activeUrl.collectAsState()
+    val hostError by viewModel.hostError.collectAsState()
+    val portError by viewModel.portError.collectAsState()
+    val activeUrl by viewModel.activeUrl.collectAsState()
     val draftBaseUrl by viewModel.draftBaseUrl.collectAsState()
-    val urlChanged   by viewModel.urlChanged.collectAsState()
-    val themeMode    by viewModel.themeMode.collectAsState()
+    val urlChanged by viewModel.urlChanged.collectAsState()
+    val themeMode by viewModel.themeMode.collectAsState()
     val telemetryEnabled by viewModel.telemetryEnabled.collectAsState()
 
     // Mode the user has tapped but not yet confirmed. Switching mode redirects
     // where everything projects, so it asks first.
-    var pendingMode      by remember { mutableStateOf<AppMode?>(null) }
+    var pendingMode by remember { mutableStateOf<AppMode?>(null) }
 
     // Inline server-status check
     val statusViewModel: StatusViewModel = providedStatusViewModel
@@ -159,7 +159,7 @@ fun SettingsScreen(
     val deepLinkCount by DeepLinkHandler.appliedCount.collectAsState()
     LaunchedEffect(deepLinkCount) { if (deepLinkCount > 0) viewModel.reloadFromStorage() }
 
-    val emptyHostError   = stringResource(Res.string.settings_host_empty)
+    val emptyHostError = stringResource(Res.string.settings_host_empty)
     val invalidPortError = stringResource(Res.string.settings_invalid_port)
     val invalidHostError = stringResource(Res.string.settings_invalid_host)
 
@@ -177,8 +177,8 @@ fun SettingsScreen(
         viewModel.save(
             // The status shown beside the form describes the address it was checked against;
             // after a new one is saved, "Connected" would be a claim about the old server.
-            onSuccess        = { statusViewModel.recheck(); onSaved(); onDismiss() },
-            emptyHostError   = emptyHostError,
+            onSuccess = { statusViewModel.recheck(); onSaved(); onDismiss() },
+            emptyHostError = emptyHostError,
             invalidPortError = invalidPortError,
             invalidHostError = invalidHostError,
         )
@@ -431,9 +431,9 @@ fun ServerStatusDialog(
     val uiState by statusViewModel.uiState.collectAsState()
 
     val subtitle = when (val s = uiState) {
-        is StatusUiState.Loading           -> stringResource(Res.string.status_connecting)
-        is StatusUiState.Error             -> stringResource(Res.string.status_error_title)
-        is StatusUiState.Unauthorized      -> stringResource(Res.string.status_unauthorized_title)
+        is StatusUiState.Loading -> stringResource(Res.string.status_connecting)
+        is StatusUiState.Error -> stringResource(Res.string.status_error_title)
+        is StatusUiState.Unauthorized -> stringResource(Res.string.status_unauthorized_title)
         is StatusUiState.NotChurchPresenter -> stringResource(Res.string.status_not_churchpresenter_title)
         is StatusUiState.Success -> if (s.warnings.isEmpty())
             stringResource(Res.string.status_connected)

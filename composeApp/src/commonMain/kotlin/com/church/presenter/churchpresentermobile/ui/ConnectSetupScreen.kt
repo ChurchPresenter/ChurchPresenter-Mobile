@@ -108,7 +108,7 @@ fun ConnectSetupScreen(
     var manualHostError by remember { mutableStateOf<String?>(null) }
     var manualPortError by remember { mutableStateOf<String?>(null) }
 
-    val hostEmptyError   = stringResource(Res.string.settings_host_empty)
+    val hostEmptyError = stringResource(Res.string.settings_host_empty)
     val invalidPortError = stringResource(Res.string.settings_invalid_port)
 
     fun applyManualEntry() {

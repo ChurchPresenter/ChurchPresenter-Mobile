@@ -25,8 +25,8 @@ actual fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
 actual fun createActionHttpClient(): HttpClient = HttpClient(OkHttp) {
     install(HttpTimeout) {
         connectTimeoutMillis = ApiConstants.CONNECT_TIMEOUT_MS
-        requestTimeoutMillis = null  // no timeout — waits for user Allow/Deny
-        socketTimeoutMillis  = null
+        requestTimeoutMillis = null // no timeout — waits for user Allow/Deny
+        socketTimeoutMillis = null
     }
     install(ContentNegotiation) { json(lenientJson) }
 }

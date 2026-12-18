@@ -274,7 +274,7 @@ fun PicturesScreen(
                 // else: isLoading with no data — PTR indicator handles visual feedback
             }
         }
-    }   // end Column
+    } // end Column
 
         // ── Action buttons (bottom-right, above snackbar) ─────────────────
         // When uploads are blocked the real PhotoPickerLauncher is never composed,
@@ -286,15 +286,15 @@ fun PicturesScreen(
                 }
             ) { launchPicker ->
                 ContentActionButtons(
-                    projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                    scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                    isProjecting       = isProjecting,
+                    projectBusy = DesktopRequest.PROJECT in pendingRequests,
+                    scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
+                    isProjecting = isProjecting,
                     onToggleProjecting = {
                         if (isProjecting) viewModel.clearDisplay()
                         else selectedImage?.let { viewModel.selectPicture(it) }
                     },
-                    onAddToSchedule    = { viewModel.addToSchedule() },
-                    modifier           = Modifier.align(Alignment.BottomEnd),
+                    onAddToSchedule = { viewModel.addToSchedule() },
+                    modifier = Modifier.align(Alignment.BottomEnd),
                     extraLeadingContent = {
                         // From Device FAB — picker is live
                         if (isUploading) {
@@ -325,15 +325,15 @@ fun PicturesScreen(
             // Tapping it shows the "upload disabled" snackbar; the OS picker is
             // never registered and therefore can never be presented.
             ContentActionButtons(
-                projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-                scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
-                isProjecting       = isProjecting,
+                projectBusy = DesktopRequest.PROJECT in pendingRequests,
+                scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
+                isProjecting = isProjecting,
                 onToggleProjecting = {
                     if (isProjecting) viewModel.clearDisplay()
                     else selectedImage?.let { viewModel.selectPicture(it) }
                 },
-                onAddToSchedule    = { viewModel.addToSchedule() },
-                modifier           = Modifier.align(Alignment.BottomEnd),
+                onAddToSchedule = { viewModel.addToSchedule() },
+                modifier = Modifier.align(Alignment.BottomEnd),
                 extraLeadingContent = {
                     FloatingActionButton(
                         icon = vectorResource(IconsRes.drawable.ic_block),
@@ -372,7 +372,7 @@ fun PicturesScreen(
                     .ifEmpty { null },
             )
         }
-    }   // end Box
+    } // end Box
 }
 
 @OptIn(ExperimentalTime::class)

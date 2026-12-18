@@ -168,13 +168,13 @@ fun SongDetailScreen(
 
         // ── Action buttons (bottom-right, above snackbar) ─────────────────
         ContentActionButtons(
-            isProjecting       = isProjecting,
+            isProjecting = isProjecting,
             onToggleProjecting = onToggleProjecting,
-            onAddToSchedule    = onAddToSchedule,
-            onClearDisplay     = onClearDisplay,
-            modifier           = Modifier.align(Alignment.BottomEnd),
-            projectBusy        = DesktopRequest.PROJECT in pendingRequests,
-            scheduleBusy       = DesktopRequest.SCHEDULE in pendingRequests,
+            onAddToSchedule = onAddToSchedule,
+            onClearDisplay = onClearDisplay,
+            modifier = Modifier.align(Alignment.BottomEnd),
+            projectBusy = DesktopRequest.PROJECT in pendingRequests,
+            scheduleBusy = DesktopRequest.SCHEDULE in pendingRequests,
         )
     }
 }

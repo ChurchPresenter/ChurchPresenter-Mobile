@@ -129,11 +129,11 @@ class BibleService(
     ): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(BibleSelectRequest(
-                bookName    = bookName,
-                chapter     = chapter,
+                bookName = bookName,
+                chapter = chapter,
                 verseNumber = verseNumber,
-                verseText   = verseText,
-                verseRange  = verseRange,
+                verseText = verseText,
+                verseRange = verseRange,
                 bibleName = source?.name.orEmpty(),
                 bibleAbbreviation = source?.abbreviation.orEmpty(),
                 useClientText = source != null,
@@ -184,10 +184,10 @@ class BibleService(
             val payload = json.encodeToString(
                 ProjectBibleRequest(
                     item = BibleItemPayload(
-                        bookName    = bookName,
-                        chapter     = chapter,
+                        bookName = bookName,
+                        chapter = chapter,
                         verseNumber = verseNumber,
-                        verseText   = verseText
+                        verseText = verseText
                     )
                 )
             )
@@ -234,11 +234,11 @@ class BibleService(
             val payload = json.encodeToString(
                 ProjectBibleRequest(
                     item = BibleItemPayload(
-                        bookName    = bookName,
-                        chapter     = chapter,
+                        bookName = bookName,
+                        chapter = chapter,
                         verseNumber = numbers.first(),
-                        verseText   = combinedText,
-                        verseRange  = verseRange,
+                        verseText = combinedText,
+                        verseRange = verseRange,
                         bibleName = source?.name.orEmpty(),
                         bibleAbbreviation = source?.abbreviation.orEmpty(),
                         useClientText = source != null,

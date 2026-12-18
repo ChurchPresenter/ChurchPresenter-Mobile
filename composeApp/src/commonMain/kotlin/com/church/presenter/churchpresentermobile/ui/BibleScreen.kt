@@ -117,25 +117,25 @@ fun BibleScreen(
         }
 
     LaunchedEffect(settingsSaveToken) { if (settingsSaveToken > 0) vm.onSettingsSaved(settingsSaveToken) }
-    val books               by vm.books.collectAsState()
-    val bookSearchQuery     by vm.bookSearchQuery.collectAsState()
-    val selectedBook        by vm.selectedBook.collectAsState()
-    val selectedChapter     by vm.selectedChapter.collectAsState()
-    val verses              by vm.verses.collectAsState()
-    val isLoading           by vm.isLoading.collectAsState()
-    val error               by vm.error.collectAsState()
-    val isProjecting        by vm.isProjecting.collectAsState()
-    val pendingRequests     by vm.pendingRequests.collectAsState()
-    val isHolding           by vm.isHolding.collectAsState()
+    val books by vm.books.collectAsState()
+    val bookSearchQuery by vm.bookSearchQuery.collectAsState()
+    val selectedBook by vm.selectedBook.collectAsState()
+    val selectedChapter by vm.selectedChapter.collectAsState()
+    val verses by vm.verses.collectAsState()
+    val isLoading by vm.isLoading.collectAsState()
+    val error by vm.error.collectAsState()
+    val isProjecting by vm.isProjecting.collectAsState()
+    val pendingRequests by vm.pendingRequests.collectAsState()
+    val isHolding by vm.isHolding.collectAsState()
     val selectedVerseIndices by vm.selectedVerseIndices.collectAsState()
-    val projectedVerseIndex  by vm.projectedVerseIndex.collectAsState()
-    val splitsLongVerses    by vm.splitsLongVerses.collectAsState()
-    val projectedHalf       by vm.projectedHalf.collectAsState()
-    val isMultiSelectMode   by vm.isMultiSelectMode.collectAsState()
-    val hasNoLocalBibles    by vm.hasNoLocalBibles.collectAsState()
-    val scheduleAdded       by vm.scheduleAdded.collectAsState()
+    val projectedVerseIndex by vm.projectedVerseIndex.collectAsState()
+    val splitsLongVerses by vm.splitsLongVerses.collectAsState()
+    val projectedHalf by vm.projectedHalf.collectAsState()
+    val isMultiSelectMode by vm.isMultiSelectMode.collectAsState()
+    val hasNoLocalBibles by vm.hasNoLocalBibles.collectAsState()
+    val scheduleAdded by vm.scheduleAdded.collectAsState()
     val scheduleRefreshTrigger by vm.scheduleRefreshTrigger.collectAsState()
-    val toastEvent          by vm.toastEvent.collectAsState()
+    val toastEvent by vm.toastEvent.collectAsState()
     val toastState = remember { ToastHostState() }
 
     LaunchedEffect(scheduleRefreshTrigger) { if (scheduleRefreshTrigger > 0) onScheduleRefresh() }
@@ -298,16 +298,16 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
  */
 @Composable
 internal fun ToastEvent.bibleToastMessage(): String = when (this) {
-    is ToastEvent.BibleLive                 -> stringResource(Res.string.toast_bible_live)
-    is ToastEvent.BibleAddedToSchedule      -> stringResource(Res.string.toast_bible_added_to_schedule, reference)
-    is ToastEvent.FailedToProjectBible      -> stringResource(Res.string.toast_failed_to_project_bible, reason)
-    is ToastEvent.FailedToAddBibleSchedule  -> stringResource(Res.string.toast_failed_to_add_bible_schedule, reason)
-    is ToastEvent.RequestDenied             -> stringResource(Res.string.toast_request_denied)
-    is ToastEvent.SessionBlocked            -> stringResource(Res.string.toast_session_blocked)
-    is ToastEvent.WaitingForDesktop         -> stringResource(Res.string.toast_waiting_for_desktop)
-    is ToastEvent.RequestRejected           -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
+    is ToastEvent.BibleLive -> stringResource(Res.string.toast_bible_live)
+    is ToastEvent.BibleAddedToSchedule -> stringResource(Res.string.toast_bible_added_to_schedule, reference)
+    is ToastEvent.FailedToProjectBible -> stringResource(Res.string.toast_failed_to_project_bible, reason)
+    is ToastEvent.FailedToAddBibleSchedule -> stringResource(Res.string.toast_failed_to_add_bible_schedule, reason)
+    is ToastEvent.RequestDenied -> stringResource(Res.string.toast_request_denied)
+    is ToastEvent.SessionBlocked -> stringResource(Res.string.toast_session_blocked)
+    is ToastEvent.WaitingForDesktop -> stringResource(Res.string.toast_waiting_for_desktop)
+    is ToastEvent.RequestRejected -> stringResource(Res.string.toast_request_rejected, httpStatus.toString())
     is ToastEvent.RequestRejectedWithReason -> stringResource(Res.string.toast_request_rejected_reason, reason)
-    else                                    -> ""
+    else -> ""
 }
 
 /** Opens the book and chapter a schedule row asked for, once, then says it is done. */

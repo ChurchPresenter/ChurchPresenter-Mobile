@@ -422,7 +422,7 @@ fun App(
     DisposableEffect(lifecycleOwner, eventService) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_STOP  -> eventService.pause()
+                Lifecycle.Event.ON_STOP -> eventService.pause()
                 Lifecycle.Event.ON_START -> eventService.resume()
                 else -> Unit
             }
@@ -610,13 +610,13 @@ fun App(
     // ── Schedule-item navigation (drawer → content screen) ────────────────
     // Bible
     var pendingBibleBookName by remember { mutableStateOf<String?>(null) }
-    var pendingBibleChapter  by remember { mutableStateOf<Int?>(null) }
-    var pendingBibleVerses   by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    var pendingBibleChapter by remember { mutableStateOf<Int?>(null) }
+    var pendingBibleVerses by remember { mutableStateOf<Set<Int>>(emptySet()) }
     // Song
     var pendingSongTitle by remember { mutableStateOf<String?>(null) }
-    var pendingSongBook  by remember { mutableStateOf<String?>(null) }
+    var pendingSongBook by remember { mutableStateOf<String?>(null) }
     // Picture
-    var pendingPictureFolderId   by remember { mutableStateOf<String?>(null) }
+    var pendingPictureFolderId by remember { mutableStateOf<String?>(null) }
     var pendingPictureImageIndex by remember { mutableStateOf<Int?>(null) }
     // Presentation
     var pendingPresentationId by remember { mutableStateOf<String?>(null) }
@@ -941,10 +941,10 @@ fun App(
         // the user switched mode after one of them was queued.
         if (showStatusScreen && appMode == AppMode.REMOTE) {
             StatusScreen(
-                viewModel      = statusViewModel,
-                onContinue     = { showStatusScreen = false },
+                viewModel = statusViewModel,
+                onContinue = { showStatusScreen = false },
                 onOpenSettings = { showStatusScreen = false; showSettings = true },
-                twoPane        = twoPane,
+                twoPane = twoPane,
             )
             return@AppTheme
         }
@@ -958,13 +958,13 @@ fun App(
                     appSettings.isSetupComplete = true
                     settingsSaveToken++
                     showConnectSetup = false
-                    showStatusScreen = true   // now check server status
+                    showStatusScreen = true // now check server status
                 },
                 onSkip = {
                     appSettings.isConnectSetupDone = true
                     appSettings.isSetupComplete = true
                     showConnectSetup = false
-                    showStatusScreen = true   // still check status even if skipped
+                    showStatusScreen = true // still check status even if skipped
                 }
             )
             return@AppTheme
@@ -1132,10 +1132,10 @@ fun App(
                             },
                             onScheduleRefresh = { scheduleRefreshToken++ },
                             pendingNavSongTitle = pendingSongTitle,
-                            pendingNavSongBook  = pendingSongBook,
+                            pendingNavSongBook = pendingSongBook,
                             onPendingNavHandled = {
                                 pendingSongTitle = null
-                                pendingSongBook  = null
+                                pendingSongBook = null
                             },
                             modifier = Modifier.fillMaxSize()
                         )
@@ -1155,12 +1155,12 @@ fun App(
                                 bibleNavigateBack = action
                             },
                             pendingNavBookName = pendingBibleBookName,
-                            pendingNavChapter  = pendingBibleChapter,
-                            pendingNavVerses   = pendingBibleVerses,
+                            pendingNavChapter = pendingBibleChapter,
+                            pendingNavVerses = pendingBibleVerses,
                             onPendingNavHandled = {
                                 pendingBibleBookName = null
-                                pendingBibleChapter  = null
-                                pendingBibleVerses   = emptySet()
+                                pendingBibleChapter = null
+                                pendingBibleVerses = emptySet()
                             },
                             onScheduleRefresh = { scheduleRefreshToken++ },
                             bibles = bibleRepository,
@@ -1252,7 +1252,7 @@ fun App(
                                         pendingNavFolderId = pendingPictureFolderId,
                                         pendingNavImageIndex = pendingPictureImageIndex,
                                         onPendingNavHandled = {
-                                            pendingPictureFolderId   = null
+                                            pendingPictureFolderId = null
                                             pendingPictureImageIndex = null
                                         },
                                         onScheduleRefresh = { scheduleRefreshToken++ },
@@ -1434,7 +1434,7 @@ fun App(
                         state = pagerState,
                         userScrollEnabled = !inSongDetail && !inBibleDetail && !inMoreDetail,
                         modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding),
-                        beyondViewportPageCount = 0  // only compose the visible page
+                        beyondViewportPageCount = 0 // only compose the visible page
                     ) { page ->
                         renderTab(tabs.getOrNull(page) ?: tabs.first())
                     }

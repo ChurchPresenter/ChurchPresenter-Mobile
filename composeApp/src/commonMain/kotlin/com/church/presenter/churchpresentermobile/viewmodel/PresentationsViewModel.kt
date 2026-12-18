@@ -322,7 +322,7 @@ class PresentationsViewModel(
             _isUploading.value = true
             // Published only once the spinner is down, so whoever sees the toast sees the upload over.
             var outcome: ToastEvent? = null
-            _uploadProgress.value = null   // indeterminate — byte-level tracking not available cross-platform
+            _uploadProgress.value = null // indeterminate — byte-level tracking not available cross-platform
             _error.value = null
             presentationService.uploadPresentation(file.bytes, file.fileName)
                 .onSuccess { uploaded ->

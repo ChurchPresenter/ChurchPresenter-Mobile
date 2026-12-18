@@ -82,27 +82,27 @@ private data class WsResponse(
 /** Message type constants matching the server's WebSocket protocol. */
 object WsMessageType {
     // Approval-required actions
-    const val PROJECT             = "project"
-    const val ADD_TO_SCHEDULE     = "add_to_schedule"
+    const val PROJECT = "project"
+    const val ADD_TO_SCHEDULE = "add_to_schedule"
     const val ADD_BATCH_TO_SCHEDULE = "add_batch_to_schedule"
 
     // Instant actions (no approval dialog)
-    const val SELECT_SONG         = "select_song"
+    const val SELECT_SONG = "select_song"
     const val SELECT_SONG_SECTION = "select_song_section"
-    const val SELECT_BIBLE_VERSE  = "select_bible_verse"
-    const val SELECT_PICTURE      = "select_picture"
-    const val SELECT_SLIDE        = "select_slide"
-    const val CLEAR               = "clear"
-    const val BIBLE_HOLD          = "bible_hold"
+    const val SELECT_BIBLE_VERSE = "select_bible_verse"
+    const val SELECT_PICTURE = "select_picture"
+    const val SELECT_SLIDE = "select_slide"
+    const val CLEAR = "clear"
+    const val BIBLE_HOLD = "bible_hold"
 
     // Media transport controls
-    const val MEDIA_PLAY_PAUSE    = "media_play_pause"
-    const val MEDIA_STOP          = "media_stop"
-    const val MEDIA_SEEK_FORWARD  = "media_seek_forward"
+    const val MEDIA_PLAY_PAUSE = "media_play_pause"
+    const val MEDIA_STOP = "media_stop"
+    const val MEDIA_SEEK_FORWARD = "media_seek_forward"
     const val MEDIA_SEEK_BACKWARD = "media_seek_backward"
-    const val MEDIA_SEEK_TO       = "media_seek_to"
-    const val MEDIA_SET_VOLUME    = "media_set_volume"
-    const val MEDIA_MUTE_TOGGLE   = "media_mute_toggle"
+    const val MEDIA_SEEK_TO = "media_seek_to"
+    const val MEDIA_SET_VOLUME = "media_set_volume"
+    const val MEDIA_MUTE_TOGGLE = "media_mute_toggle"
 }
 
 private val json = Json { ignoreUnknownKeys = true; isLenient = true }
@@ -397,8 +397,8 @@ class ServerEventService(
             // Expected connectivity failures (server off, unreachable) are logged
             // but not reported as non-fatals — see isExpectedConnectivityError().
             if (!finalError.isExpectedConnectivityError()) {
-                CrashReporting.setCustomKey("ws_action_type",    type)
-                CrashReporting.setCustomKey("ws_server_url",     settings.wsBaseUrl)
+                CrashReporting.setCustomKey("ws_action_type", type)
+                CrashReporting.setCustomKey("ws_server_url", settings.wsBaseUrl)
                 CrashReporting.setCustomKey("network_error_type", finalError::class.simpleName ?: "Throwable")
                 CrashReporting.setCustomKey(
                     "network_error_msg",
@@ -531,18 +531,18 @@ class ServerEventService(
 
         Logger.d(TAG, "listen — event type=${event.type}")
         when (event.type) {
-            "schedule_updated"     -> _scheduleUpdated.tryEmit(Unit)
-            "songs_updated"        -> _songsUpdated.tryEmit(Unit)
-            "bible_updated"        -> _bibleUpdated.tryEmit(Unit)
-            "display_cleared"      -> {
+            "schedule_updated" -> _scheduleUpdated.tryEmit(Unit)
+            "songs_updated" -> _songsUpdated.tryEmit(Unit)
+            "bible_updated" -> _bibleUpdated.tryEmit(Unit)
+            "display_cleared" -> {
                 _displayCleared.tryEmit(Unit)
                 _liveSlide.value = LIVE_NOTHING
             }
-            "live_state_changed"   -> liveSlideOf(event.payload)?.let {
+            "live_state_changed" -> liveSlideOf(event.payload)?.let {
                 _liveSlide.value = it
             }
             "presentation_updated" -> _presentationUpdated.tryEmit(Unit)
-            "pictures_updated"     -> _picturesUpdated.tryEmit(Unit)
+            "pictures_updated" -> _picturesUpdated.tryEmit(Unit)
             "song_section_selected" -> {
                 val index = event.payload.toIntOrNull()
                 if (index != null) _songSectionSelected.tryEmit(index)
@@ -566,11 +566,11 @@ class ServerEventService(
                 "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
                     "$errorMsg url=${settings.wsBaseUrl}"
             )
-            CrashReporting.setCustomKey("network_tag",        TAG)
-            CrashReporting.setCustomKey("network_operation",  "listen/connect")
+            CrashReporting.setCustomKey("network_tag", TAG)
+            CrashReporting.setCustomKey("network_operation", "listen/connect")
             CrashReporting.setCustomKey("network_error_type", e::class.simpleName ?: "Exception")
-            CrashReporting.setCustomKey("network_error_msg",  errorMsg)
-            CrashReporting.setCustomKey("ws_server_url",      settings.wsBaseUrl)
+            CrashReporting.setCustomKey("network_error_msg", errorMsg)
+            CrashReporting.setCustomKey("ws_server_url", settings.wsBaseUrl)
             CrashReporting.recordException(e)
         } else if (!everConnected) {
             // Expected connectivity failure on first connect — log only.

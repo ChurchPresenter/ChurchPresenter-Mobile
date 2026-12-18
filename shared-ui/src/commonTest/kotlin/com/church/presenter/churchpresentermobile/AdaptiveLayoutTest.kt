@@ -46,7 +46,7 @@ class AdaptiveLayoutTest {
     @Test
     fun `a phone keeps the bottom strip`() {
         assertFalse(usesNavRail(360.dp))
-        assertFalse(usesNavRail(430.dp))   // the largest phones, in portrait
+        assertFalse(usesNavRail(430.dp)) // the largest phones, in portrait
     }
 
     @Test
@@ -58,9 +58,9 @@ class AdaptiveLayoutTest {
 
     @Test
     fun `a tablet gets the rail`() {
-        assertTrue(usesNavRail(1024.dp))   // 9.7" landscape
-        assertTrue(usesNavRail(1180.dp))   // iPad 10.9" landscape
-        assertTrue(usesNavRail(1366.dp))   // iPad Pro 12.9" landscape
+        assertTrue(usesNavRail(1024.dp)) // 9.7" landscape
+        assertTrue(usesNavRail(1180.dp)) // iPad 10.9" landscape
+        assertTrue(usesNavRail(1366.dp)) // iPad Pro 12.9" landscape
     }
 
     @Test

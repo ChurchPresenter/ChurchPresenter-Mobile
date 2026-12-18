@@ -74,8 +74,8 @@ actual fun PresentationFilePicker(
 
             when (result) {
                 is PickedFile -> onFilePicked(result)
-                is String     -> { onFilePicked(null); onError(result) }
-                else          -> onFilePicked(null)
+                is String -> { onFilePicked(null); onError(result) }
+                else -> onFilePicked(null)
             }
         }
     }

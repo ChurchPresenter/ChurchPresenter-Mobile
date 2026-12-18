@@ -36,10 +36,10 @@ fun Throwable.recordNetworkError(tag: String, operation: String): String {
 
     if (shouldReportAsNonFatal()) {
         // Custom keys — pinned to the session for every subsequent report
-        CrashReporting.setCustomKey("network_tag",        tag)
-        CrashReporting.setCustomKey("network_operation",  operation)
+        CrashReporting.setCustomKey("network_tag", tag)
+        CrashReporting.setCustomKey("network_operation", operation)
         CrashReporting.setCustomKey("network_error_type", this::class.simpleName ?: "Throwable")
-        CrashReporting.setCustomKey("network_error_msg",  errorMsg)
+        CrashReporting.setCustomKey("network_error_msg", errorMsg)
         CrashReporting.recordException(this)
     }
     return toFriendlyNetworkMessage()
@@ -97,8 +97,8 @@ fun Throwable.isServerNotReady(): Boolean =
  * calls while ignoring it for the socket was simply inconsistent.
  */
 private val REPORTABLE_SERVER_FAULT_STATUSES = setOf(
-    500,   // Internal Server Error
-    502,   // Bad Gateway
+    500, // Internal Server Error
+    502, // Bad Gateway
 )
 
 /**

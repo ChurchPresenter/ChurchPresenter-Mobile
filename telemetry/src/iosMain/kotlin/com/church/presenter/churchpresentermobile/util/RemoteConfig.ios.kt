@@ -69,8 +69,8 @@ actual object RemoteConfig {
         val v = store[key] ?: return default
         return when (v) {
             is Boolean -> v
-            is String  -> v.lowercase() == "true" || v == "1"
-            else       -> default
+            is String -> v.lowercase() == "true" || v == "1"
+            else -> default
         }
     }
 
@@ -78,9 +78,9 @@ actual object RemoteConfig {
     actual fun getLong(key: String, default: Long): Long {
         val v = store[key] ?: return default
         return when (v) {
-            is Long   -> v
+            is Long -> v
             is String -> v.toLongOrNull() ?: default
-            else      -> default
+            else -> default
         }
     }
 }

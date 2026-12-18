@@ -352,18 +352,18 @@ class BibleViewModel(
         verseNumbers: Set<Int> = emptySet()
     ) {
         Logger.d(TAG, "navigateToBookAndChapter — $bookName $chapter verses=$verseNumbers")
-        pendingNavBook         = bookName
-        pendingNavChapter      = chapter
+        pendingNavBook = bookName
+        pendingNavChapter = chapter
         pendingNavVerseNumbers = verseNumbers
         tryProcessPendingNav()
     }
 
     /** Processes [pendingNavBook]/[pendingNavChapter] if books are already loaded. */
     private fun tryProcessPendingNav() {
-        val bookName = pendingNavBook    ?: return
-        val chapter  = pendingNavChapter ?: return
-        val books    = _allBooks.value
-        if (books.isEmpty()) return  // Will be retried after loadBooks() succeeds
+        val bookName = pendingNavBook ?: return
+        val chapter = pendingNavChapter ?: return
+        val books = _allBooks.value
+        if (books.isEmpty()) return // Will be retried after loadBooks() succeeds
 
         val book = books.firstOrNull {
             it.displayName.equals(bookName, ignoreCase = true)
@@ -377,8 +377,8 @@ class BibleViewModel(
         }
 
         pendingInitialVerseNumbers = pendingNavVerseNumbers
-        pendingNavBook         = null
-        pendingNavChapter      = null
+        pendingNavBook = null
+        pendingNavChapter = null
         pendingNavVerseNumbers = emptySet()
 
         selectBook(book)
@@ -499,7 +499,7 @@ class BibleViewModel(
      * Turning OFF stops projecting and clears the projected verse.
      */
     fun toggleProjecting() {
-        val book    = _selectedBook.value    ?: return
+        val book = _selectedBook.value ?: return
         val chapter = _selectedChapter.value ?: return
         // Standalone: this device is the screen, so cast always means "show the
         // selected verses" — stopping is the Clear Display button. See
@@ -512,7 +512,7 @@ class BibleViewModel(
         // Pressed again while the last press is still waiting on the desktop.
         if (requests.isPending(DesktopRequest.PROJECT)) return
         if (_isProjecting.value) {
-            _isProjecting.value        = false
+            _isProjecting.value = false
             _projectedVerseIndex.value = null
             Analytics.logEvent(AnalyticsEvent.BIBLE_DISPLAY_CLEARED)
             if (isDemoMode) {
@@ -544,9 +544,9 @@ class BibleViewModel(
         presenter?.showSlide(loadedDeck?.slideOfVerse(firstVerse.number, halfFor(firstSelected)) ?: firstSelected)
         if (isDemoMode) {
             Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success")
-            _isProjecting.value        = true
+            _isProjecting.value = true
             _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
-            _toastEvent.value          = ToastEvent.BibleLive
+            _toastEvent.value = ToastEvent.BibleLive
             return
         }
         val nums = selectedVerses.map { it.number }
@@ -558,18 +558,18 @@ class BibleViewModel(
         )
         requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             bibleService.selectBibleVerse(
-                bookName    = book.displayName,
-                chapter     = chapter,
+                bookName = book.displayName,
+                chapter = chapter,
                 verseNumber = firstVerse.number,
-                verseText   = selectedVerses.joinToString("\n") { it.displayText },
-                verseRange  = verseRange,
-                source      = verseSource(),
-                bookId      = book.bookId ?: 0,
+                verseText = selectedVerses.joinToString("\n") { it.displayText },
+                verseRange = verseRange,
+                source = verseSource(),
+                bookId = book.bookId ?: 0,
             ).onSuccess {
                 Logger.d(TAG, "selectBibleVerse — success")
-                _isProjecting.value        = true
+                _isProjecting.value = true
                 _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
-                _toastEvent.value          = ToastEvent.BibleLive
+                _toastEvent.value = ToastEvent.BibleLive
                 Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
                 ReviewPrompt.recordProjection(appSettings)
             }.onFailure { e ->
@@ -601,9 +601,9 @@ class BibleViewModel(
         presenter.setDeck(deck)
         val number = _verses.value.getOrNull(firstSelected)?.number
         presenter.showSlide(number?.let { deck.slideOfVerse(it, halfFor(firstSelected)) } ?: firstSelected)
-        _isProjecting.value        = true
+        _isProjecting.value = true
         _projectedVerseIndex.value = firstSelected
-        _toastEvent.value          = ToastEvent.BibleLive
+        _toastEvent.value = ToastEvent.BibleLive
         Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
         ReviewPrompt.recordProjection(appSettings)
         Logger.d(TAG, "projectLocally — projected verse index $firstSelected")
@@ -719,9 +719,9 @@ class BibleViewModel(
         if (catalog.isLocal) VerseSource(catalog.activeBibleName, catalog.activeBibleAbbreviation) else null
 
     private fun projectVerseAtIndex(index: Int) {
-        val book    = _selectedBook.value    ?: return
+        val book = _selectedBook.value ?: return
         val chapter = _selectedChapter.value ?: return
-        val verse   = _verses.value.getOrNull(index) ?: return
+        val verse = _verses.value.getOrNull(index) ?: return
         _projectedVerseIndex.value = index
         // The audience screen this device drives, moved before the desktop is told anything:
         // in standalone there is no desktop, and without this the deck sits on whichever verse
@@ -737,12 +737,12 @@ class BibleViewModel(
         )
         viewModelScope.launch {
             bibleService.selectBibleVerse(
-                bookName    = book.displayName,
-                chapter     = chapter,
+                bookName = book.displayName,
+                chapter = chapter,
                 verseNumber = verse.number,
-                verseText   = verse.displayText,
-                source      = verseSource(),
-                bookId      = book.bookId ?: 0,
+                verseText = verse.displayText,
+                source = verseSource(),
+                bookId = book.bookId ?: 0,
             ).onSuccess {
                 Logger.d(TAG, "selectBibleVerse — success")
             }.onFailure { e ->
@@ -760,7 +760,7 @@ class BibleViewModel(
      * Shows an error toast if no verses are selected.
      */
     fun addToSchedule() {
-        val book    = _selectedBook.value    ?: return
+        val book = _selectedBook.value ?: return
         val chapter = _selectedChapter.value ?: return
         val indices = _selectedVerseIndices.value.sorted()
         if (indices.isEmpty()) {
@@ -796,10 +796,10 @@ class BibleViewModel(
         requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             bibleService.addBibleToSchedule(
                 bookName = book.displayName,
-                chapter  = chapter,
-                verses   = selectedVerses,
-                source   = verseSource(),
-                bookId   = book.bookId ?: 0,
+                chapter = chapter,
+                verses = selectedVerses,
+                source = verseSource(),
+                bookId = book.bookId ?: 0,
             ).onSuccess {
                 Logger.d(TAG, "addBibleToSchedule — success")
                 _scheduleAdded.value = true
@@ -876,8 +876,8 @@ class BibleViewModel(
         _selectedVerseIndices.value = emptySet()
         _projectedVerseIndex.value = null
         _scheduleAdded.value = false
-        pendingNavBook         = null
-        pendingNavChapter      = null
+        pendingNavBook = null
+        pendingNavChapter = null
         pendingNavVerseNumbers = emptySet()
         pendingInitialVerseNumbers = emptySet()
         loadBooks(forceReload = true)
@@ -894,10 +894,10 @@ private fun Throwable.toToastEvent(fallback: () -> ToastEvent): ToastEvent =
     when (this) {
         is ApiException -> reason.let { why ->
             when (why?.lowercase()) {
-                "denied"  -> ToastEvent.RequestDenied
+                "denied" -> ToastEvent.RequestDenied
                 "blocked" -> ToastEvent.SessionBlocked
-                null      -> ToastEvent.RequestRejected(httpStatus)
-                else      -> ToastEvent.RequestRejectedWithReason(why)
+                null -> ToastEvent.RequestRejected(httpStatus)
+                else -> ToastEvent.RequestRejectedWithReason(why)
             }
         }
         else -> fallback()
