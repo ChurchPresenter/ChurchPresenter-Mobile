@@ -1,7 +1,9 @@
 package com.church.presenter.churchpresentermobile.library
 
-import com.church.presenter.churchpresentermobile.model.initSettingsContext
-import com.church.presenter.churchpresentermobile.testutil.RecordingContext
+import android.content.Context
+import com.church.presenter.churchpresentermobile.util.initAppContext
+import io.mockk.every
+import io.mockk.mockk
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -31,7 +33,7 @@ class AndroidFileStoreTest {
     @BeforeTest
     fun useATempDirectory() {
         filesDir = Files.createTempDirectory("filestore").toFile()
-        initSettingsContext(RecordingContext(files = filesDir))
+        initAppContext(contextWith(filesDir))
     }
 
     @AfterTest
@@ -40,6 +42,12 @@ class AndroidFileStoreTest {
     }
 
     private val store: FileStore get() = AndroidFileStore()
+
+    /** A [Context] whose only fact is its private files directory; null stands for one without. */
+    private fun contextWith(files: File?): Context = mockk<Context>().also {
+        every { it.applicationContext } returns it
+        every { it.filesDir } returns files
+    }
 
     /** Where the store puts things, for asserting on the layout rather than through the API. */
     private val library: File get() = File(filesDir, "library")
@@ -220,7 +228,7 @@ class AndroidFileStoreTest {
     fun `with nowhere to write, the store stays quiet rather than throwing`() {
         // Reachable if anything touches the library before the Application has
         // finished starting; losing the write is survivable, a crash is not.
-        initSettingsContext(RecordingContext(files = null))
+        initAppContext(contextWith(null))
 
         store.write("songs.json", "x")
 
@@ -231,8 +239,33 @@ class AndroidFileStoreTest {
 
     @Test
     fun `deleting with nowhere to write is harmless`() {
-        initSettingsContext(RecordingContext(files = null))
+        initAppContext(contextWith(null))
 
         store.delete("songs.json")
+    }
+
+    // ── When the disk refuses ────────────────────────────────────────────
+
+    @Test
+    fun `a document that cannot be read reads as nothing rather than throwing`() {
+        // A folder where the document should be: it exists, but has no text to read.
+        File(library, "songs.json").mkdirs()
+
+        assertNull(store.read("songs.json"))
+    }
+
+    @Test
+    fun `a write the disk refuses is dropped rather than thrown`() {
+        // A non-empty folder in the way defeats both the rename and the direct write.
+        File(library, "songs.json").apply { mkdirs() }.resolve("inside").writeText("x")
+
+        store.write("songs.json", "new")
+
+        assertTrue(File(library, "songs.json").isDirectory)
+    }
+
+    @Test
+    fun `the platform store on Android is the files-directory one`() {
+        assertTrue(createFileStore() is AndroidFileStore)
     }
 }

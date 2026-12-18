@@ -13,8 +13,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(project(":core-models"))
-            implementation(project(":diagnostics"))
+            api(projects.coreModels)
+            implementation(projects.diagnostics)
             implementation(libs.kotlinx.serialization)
             // AppModeHolder publishes the mode as a StateFlow.
             api(libs.kotlinx.coroutines.core)
@@ -22,7 +22,7 @@ kotlin {
         androidUnitTest.dependencies {
             implementation(libs.mockk)
             // The tests clear the process-wide Android Context between cases.
-            implementation(project(":diagnostics"))
+            implementation(projects.diagnostics)
         }
     }
 }

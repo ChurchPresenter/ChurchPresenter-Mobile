@@ -29,6 +29,7 @@ MODULES = [
     ("core-models", "Core models", 1.5, [":core-models:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
     ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
+    ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
     ("shared-ui", "Shared UI", 1, [":shared-ui:jacocoTestCoverageVerification"]),
     # No floor until it is re-synced from the Signage repo (see its build file).

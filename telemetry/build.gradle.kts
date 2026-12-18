@@ -50,7 +50,7 @@ kotlin {
             kotlin.srcDir(generateRelayConfig.map { layout.buildDirectory.dir("generated/relayconfig") })
         }
         commonMain.dependencies {
-            implementation(project(":diagnostics"))
+            implementation(projects.diagnostics)
         }
         androidMain.dependencies {
             implementation(project.dependencies.platform(libs.firebase.bom))

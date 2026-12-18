@@ -11,12 +11,11 @@ package com.church.presenter.churchpresentermobile.library
  * search it buys is illusory — the app already filters the whole song list in
  * memory. Keeping the document whole also makes the export format free.
  *
- * An interface plus a factory, matching
- * [com.church.presenter.churchpresentermobile.model.SettingsStorage] — an
+ * An interface plus a factory, matching `SettingsStorage` in `:settings` — an
  * `expect class` could not be faked in commonTest, and the recovery paths here
  * are exactly what needs testing.
  *
- * If a library ever outgrows this, swap [LibraryRepository]'s internals; callers
+ * If a library ever outgrows this, swap `LibraryRepository`'s internals; callers
  * see no change.
  */
 interface FileStore {
