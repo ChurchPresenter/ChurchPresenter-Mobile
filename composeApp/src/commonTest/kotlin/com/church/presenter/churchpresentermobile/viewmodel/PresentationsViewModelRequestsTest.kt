@@ -198,11 +198,13 @@ class PresentationsViewModelRequestsTest {
     @Test
     fun `a reload replaces the one still in flight`() = runVmTestUnconfined {
         val first = CompletableDeferred<Unit>()
+        val firstArrived = CompletableDeferred<Unit>()
         var calls = 0
         val client = HttpClient(
             MockEngine {
                 calls++
                 if (calls == 1) {
+                    firstArrived.complete(Unit)
                     first.await()
                     respond("""{"presentations":[{"id":"stale","file-name":"Old.pptx"}]}""")
                 } else {
@@ -212,6 +214,8 @@ class PresentationsViewModelRequestsTest {
         )
         val vm = vm(client = client)
         try {
+            // The screen's first load is out and waiting on the desktop when the reload starts.
+            firstArrived.await()
             vm.loadPresentations()
             // The overtaken request now answers; its stale list must not be shown.
             first.complete(Unit)
@@ -249,7 +253,11 @@ class PresentationsViewModelRequestsTest {
         val vm = vm(
             uploadClient = HttpClient(
                 MockEngine {
-                    respond("unreadable deck", HttpStatusCode.BadRequest, headersOf(HttpHeaders.ContentType, "text/plain"))
+                    respond(
+                        "unreadable deck",
+                        HttpStatusCode.BadRequest,
+                        headersOf(HttpHeaders.ContentType, "text/plain"),
+                    )
                 },
             ),
         )

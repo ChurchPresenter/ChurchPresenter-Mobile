@@ -236,7 +236,8 @@ class ReaderEdgeCasesTest {
             withLanguage(
                 "XYZ",
                 """<BIBLEBOOK bnumber="1"><CHAPTER cnumber="1"><VERS vnumber="1">x</VERS></CHAPTER>""" +
-                    """<CAPTION>2. Pili</CAPTION><CHAPTER cnumber="2"><VERS vnumber="1">y</VERS></CHAPTER></BIBLEBOOK>""",
+                    """<CAPTION>2. Pili</CAPTION>""" +
+                    """<CHAPTER cnumber="2"><VERS vnumber="1">y</VERS></CHAPTER></BIBLEBOOK>""",
             ),
         )
         assertEquals("Genesis", bible.books.single().name)
