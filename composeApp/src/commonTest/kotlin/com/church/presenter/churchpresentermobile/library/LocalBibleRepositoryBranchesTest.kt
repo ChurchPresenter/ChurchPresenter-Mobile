@@ -78,7 +78,8 @@ class LocalBibleRepositoryBranchesTest {
 
         repository.clearAll()
 
-        assertTrue(storage.list().isEmpty())
+        assertNull(storage.read("${BIBLE_FILE_PREFIX}orphan.spb"))
+        assertEquals(listOf(BIBLE_INDEX_FILE), storage.list(), "only the emptied index is left")
     }
 
     @Test

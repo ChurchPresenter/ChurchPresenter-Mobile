@@ -33,7 +33,8 @@ class BibleWebCatalogBranchesTest {
 
     @Test
     fun `a rate limit with nothing cached reports when the limit resets`() = runTest {
-        val limited = WebResponse(403, mapOf("x-ratelimit-remaining" to "0", "x-ratelimit-reset" to "1700"), ByteArray(0))
+        val headers = mapOf("x-ratelimit-remaining" to "0", "x-ratelimit-reset" to "1700")
+        val limited = WebResponse(403, headers, ByteArray(0))
         val snapshot = catalog(FakeWebFetcher(mapOf(ZefaniaCatalog.CATALOG_URL to limited))).load()
 
         val status = snapshot.sources[BibleSource.ZEFANIA]
