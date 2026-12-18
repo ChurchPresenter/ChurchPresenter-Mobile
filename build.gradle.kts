@@ -1,12 +1,14 @@
-// AGP brings Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26) and Guava 33.4.0
-// (GHSA-xxph-c9ww-hj94) onto the build classpath, and into every module through its lint tool. Both
-// are held at the catalog's patched versions here, in every module below, and in build-logic; Guava
-// keeps the flavor (-jre or -android) that was asked for.
+// The build's tools bring vulnerable versions onto the build classpath, and into every module
+// through AGP's lint tool: Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26) and
+// Guava 33.4.0 (GHSA-xxph-c9ww-hj94) from AGP, jose4j 0.9.5 (GHSA-3677-xxcr-wjqv) from Kotlin. All
+// are held at the catalog's patched versions here, in every module below, and in build-logic;
+// Guava keeps the flavor (-jre or -android) that was asked for.
 buildscript {
     configurations.classpath {
         resolutionStrategy.eachDependency {
             when (requested.group) {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
@@ -35,6 +37,7 @@ subprojects {
         resolutionStrategy.eachDependency {
             when (requested.group) {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
+                "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
