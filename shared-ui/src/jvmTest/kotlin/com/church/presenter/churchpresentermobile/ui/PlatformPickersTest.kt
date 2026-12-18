@@ -1,6 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
@@ -15,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -38,49 +40,54 @@ class PlatformPickersTest {
 
     private val errors = mutableListOf<String>()
 
+    /**
+     * Shows a picker, presses it, redraws it with a different error handler — as a
+     * screen does whenever its state changes — and presses it again.
+     */
+    private fun ComposeUiTest.pressAcrossARedraw(picker: @Composable (onError: (String) -> Unit) -> Unit) {
+        val handlers = listOf<(String) -> Unit>({ errors += it }, { errors += "redrawn: $it" })
+        var round by mutableStateOf(0)
+        showScreen { picker(handlers[round]) }
+
+        press()
+        round = 1
+        waitForIdle()
+        press()
+    }
+
     @Test
-    fun `the text picker answers cancelled`() = runComposeUiTest {
+    fun `the text picker answers cancelled — before and after a redraw`() = runComposeUiTest {
         val answers = mutableListOf<PickedTextFile?>()
-        showScreen { TextDocumentPicker(onPicked = { answers += it }, onError = { errors += it }) { Launcher(it) } }
+        pressAcrossARedraw { onError -> TextDocumentPicker({ answers += it }, onError) { Launcher(it) } }
 
-        press()
-
-        assertEquals(listOf<PickedTextFile?>(null), answers)
+        assertEquals(listOf<PickedTextFile?>(null, null), answers)
         assertTrue(errors.isEmpty())
     }
 
     @Test
-    fun `the binary picker answers cancelled`() = runComposeUiTest {
+    fun `the binary picker answers cancelled — before and after a redraw`() = runComposeUiTest {
         val answers = mutableListOf<PickedBinaryFile?>()
-        showScreen { BinaryDocumentPicker(onPicked = { answers += it }, onError = { errors += it }) { Launcher(it) } }
+        pressAcrossARedraw { onError -> BinaryDocumentPicker({ answers += it }, onError) { Launcher(it) } }
 
-        press()
-
-        assertEquals(1, answers.size)
-        assertNull(answers.single())
+        assertEquals(listOf<PickedBinaryFile?>(null, null), answers)
         assertTrue(errors.isEmpty())
     }
 
     @Test
-    fun `the multi picker answers with no files`() = runComposeUiTest {
+    fun `the multi picker answers with no files — before and after a redraw`() = runComposeUiTest {
         val answers = mutableListOf<List<PickedBinaryFile>>()
-        showScreen { MultiDocumentPicker(onPicked = { answers += it }, onError = { errors += it }) { Launcher(it) } }
+        pressAcrossARedraw { onError -> MultiDocumentPicker({ answers += it }, onError) { Launcher(it) } }
 
-        press()
-
-        assertEquals(listOf(emptyList()), answers)
+        assertEquals(listOf(emptyList<PickedBinaryFile>(), emptyList()), answers)
         assertTrue(errors.isEmpty())
     }
 
     @Test
-    fun `the image picker answers cancelled`() = runComposeUiTest {
+    fun `the image picker answers cancelled — before and after a redraw`() = runComposeUiTest {
         val answers = mutableListOf<PickedBinaryFile?>()
-        showScreen { ImageFilePicker(onPicked = { answers += it }, onError = { errors += it }) { Launcher(it) } }
+        pressAcrossARedraw { onError -> ImageFilePicker({ answers += it }, onError) { Launcher(it) } }
 
-        press()
-
-        assertEquals(1, answers.size)
-        assertNull(answers.single())
+        assertEquals(listOf<PickedBinaryFile?>(null, null), answers)
         assertTrue(errors.isEmpty())
     }
 

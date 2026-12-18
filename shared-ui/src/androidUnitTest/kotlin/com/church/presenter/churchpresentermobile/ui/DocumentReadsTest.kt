@@ -160,7 +160,8 @@ class DocumentReadsTest {
 
     private fun <T : Any> TestScope.pick(read: () -> T): Outcome<T> {
         val outcome = Outcome<T>()
-        deliverPick(StandardTestDispatcher(testScheduler), "fallback", { outcome.picked += it }, { outcome.errors += it }, read)
+        val io = StandardTestDispatcher(testScheduler)
+        deliverPick(io, "fallback", { outcome.picked += it }, { outcome.errors += it }, read)
         advanceUntilIdle()
         return outcome
     }
@@ -199,7 +200,8 @@ class DocumentReadsTest {
         val picked = mutableListOf<List<PickedBinaryFile>>()
         val errors = mutableListOf<String>()
 
-        deliverHymnFiles(StandardTestDispatcher(testScheduler), resolver, listOf(good, gone, throwing), { picked += it }, { errors += it })
+        val io = StandardTestDispatcher(testScheduler)
+        deliverHymnFiles(io, resolver, listOf(good, gone, throwing), { picked += it }, { errors += it })
         advanceUntilIdle()
 
         assertEquals(listOf(listOf("a.txt")), picked.map { files -> files.map { it.fileName } })
@@ -212,7 +214,8 @@ class DocumentReadsTest {
         val picked = mutableListOf<List<PickedBinaryFile>>()
         val errors = mutableListOf<String>()
 
-        deliverHymnFiles(StandardTestDispatcher(testScheduler), fake.resolver, listOf(uri), { picked += it }, { errors += it })
+        val io = StandardTestDispatcher(testScheduler)
+        deliverHymnFiles(io, fake.resolver, listOf(uri), { picked += it }, { errors += it })
         advanceUntilIdle()
 
         assertEquals(1, picked.single().size)

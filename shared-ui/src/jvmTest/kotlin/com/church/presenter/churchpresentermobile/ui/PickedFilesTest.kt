@@ -43,6 +43,8 @@ class PickedFilesTest {
         assertEquals(PickedTextFile("{}", "Sunday.cpset"), file)
         assertEquals(PickedTextFile("{}", "Sunday.cpset").hashCode(), file.hashCode())
         assertNotEquals(file, file.copy(fileName = "Monday.cpset"))
+        assertEquals("{}", file.text)
+        assertEquals("Sunday.cpset", file.fileName)
         assertEquals("Sunday.cpset", file.component2())
         assertEquals("{}", file.component1())
         assertEquals("PickedTextFile(text={}, fileName=Sunday.cpset)", file.toString())

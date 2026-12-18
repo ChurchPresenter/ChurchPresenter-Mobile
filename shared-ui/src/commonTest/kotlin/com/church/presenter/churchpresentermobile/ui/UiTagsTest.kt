@@ -350,7 +350,7 @@ class UiTagsTest {
     }
 
     @Test
-    fun `the all entry is the null one — and no real book can be confused with it by default`() {
+    fun `the all entry is the null one — apart from any real book or category`() {
         assertEquals("songs:book:all", UiTags.bookOption(null))
         assertEquals("learn:category:all", UiTags.learnCategory(null))
         assertNotEquals(UiTags.bookOption(null), UiTags.bookOption("Hymns"))

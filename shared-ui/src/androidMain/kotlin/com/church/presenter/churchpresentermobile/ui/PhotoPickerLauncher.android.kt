@@ -78,17 +78,18 @@ internal fun displayName(resolver: ContentResolver, uri: Uri): String? =
  * One photo's bytes, or null when it cannot be read. A single photo too big for
  * the heap is skipped rather than taking the app down with it.
  */
-internal suspend fun readPhoto(io: CoroutineContext, resolver: ContentResolver, uri: Uri): ByteArray? = withContext(io) {
-    try {
-        resolver.openInputStream(uri)?.use { it.readBytes() }
-    } catch (e: IOException) {
-        Logger.e(TAG, "readPhoto — could not read $uri: ${e.message}", e)
-        null
-    } catch (e: SecurityException) {
-        Logger.e(TAG, "readPhoto — access to $uri was revoked: ${e.message}", e)
-        null
-    } catch (e: OutOfMemoryError) {
-        Logger.e(TAG, "readPhoto — $uri is too large to read: ${e.message}", e)
-        null
+internal suspend fun readPhoto(io: CoroutineContext, resolver: ContentResolver, uri: Uri): ByteArray? =
+    withContext(io) {
+        try {
+            resolver.openInputStream(uri)?.use { it.readBytes() }
+        } catch (e: IOException) {
+            Logger.e(TAG, "readPhoto — could not read $uri: ${e.message}", e)
+            null
+        } catch (e: SecurityException) {
+            Logger.e(TAG, "readPhoto — access to $uri was revoked: ${e.message}", e)
+            null
+        } catch (e: OutOfMemoryError) {
+            Logger.e(TAG, "readPhoto — $uri is too large to read: ${e.message}", e)
+            null
+        }
     }
-}

@@ -156,6 +156,20 @@ class ScrollbarModifierTest {
     }
 
     @Test
+    fun `a list squeezed to no height draws nothing and does not fail`() = runComposeUiTest {
+        val state = LazyListState()
+        showScreen {
+            LazyColumn(state = state, modifier = Modifier.fillMaxWidth().height(0.dp).verticalScrollbar(state)) {
+                items(100) { Spacer(Modifier.fillMaxWidth().height(ROW_HEIGHT)) }
+            }
+        }
+
+        waitForIdle()
+        assertEquals(100, state.layoutInfo.totalItemsCount)
+        assertEquals(0, state.layoutInfo.viewportSize.height)
+    }
+
+    @Test
     fun `in a right to left layout the list's thumb is on the left`() = runComposeUiTest {
         val state = LazyListState()
         showScroller(LayoutDirection.Rtl) { List(state, 100) }
@@ -202,6 +216,24 @@ class ScrollbarModifierTest {
 
         assertTrue(state.layoutInfo.visibleItemsInfo.any { it.index == 299 }, "the last cell is on screen")
         assertEquals(false to true, markedEdges())
+    }
+
+    @Test
+    fun `a grid squeezed to no height draws nothing and does not fail`() = runComposeUiTest {
+        val state = LazyGridState()
+        showScreen {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                state = state,
+                modifier = Modifier.fillMaxWidth().height(0.dp).verticalScrollbar(state),
+            ) {
+                items(300) { Spacer(Modifier.fillMaxWidth().height(ROW_HEIGHT)) }
+            }
+        }
+
+        waitForIdle()
+        assertEquals(300, state.layoutInfo.totalItemsCount)
+        assertEquals(0, state.layoutInfo.viewportSize.height)
     }
 
     @Test
