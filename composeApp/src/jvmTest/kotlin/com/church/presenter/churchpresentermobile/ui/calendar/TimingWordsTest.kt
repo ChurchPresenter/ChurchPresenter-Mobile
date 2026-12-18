@@ -62,7 +62,8 @@ class TimingWordsTest {
     @Test
     fun repeatsAndTheEndEachGetAChip() {
         assertEquals(listOf(words(Res.string.calendar_chip_loop)), badges(RowTiming(repeats = 0)))
-        assertEquals(listOf("3x", words(Res.string.calendar_chip_next_item)), badges(RowTiming(repeats = 3, atEnd = RowEnd.NEXT)))
+        val next = words(Res.string.calendar_chip_next_item)
+        assertEquals(listOf("3x", next), badges(RowTiming(repeats = 3, atEnd = RowEnd.NEXT)))
         assertEquals(listOf(words(Res.string.calendar_chip_blank)), badges(RowTiming(atEnd = RowEnd.BLANK)))
     }
 
@@ -70,7 +71,7 @@ class TimingWordsTest {
     fun aStartIsShownAgainstTheServicesOwn() {
         assertEquals(listOf(words(Res.string.calendar_chip_minus_minutes, 15)), badges(RowTiming(startAt = "10:15")))
         assertEquals(listOf(words(Res.string.calendar_chip_on_time)), badges(RowTiming(startAt = SERVICE_START)))
-        assertEquals(listOf(clockText("11:05")), badges(RowTiming(startAt = "11:05")), "after the start, the clock time")
+        assertEquals(listOf(clockText("11:05")), badges(RowTiming(startAt = "11:05")), "after the start: the time")
         assertEquals(listOf(words(Res.string.calendar_chip_after_prev)), badges(RowTiming(followsPrevious = true)))
     }
 

@@ -87,8 +87,10 @@ class SyncStatusLineWordsTest {
     @Test
     fun aFailedRoundSaysWhenItTriesAgain() {
         val failed = words(Res.string.calendar_sync_line_failed)
-        assertEquals("$failed · ${words(Res.string.calendar_sync_retry_in, "4")}", lineFor(SyncStatus.Failed("x"), 4.minutes))
-        assertEquals("$failed · ${words(Res.string.calendar_sync_retry_soon)}", lineFor(SyncStatus.Failed("x"), 5.seconds))
+        val retryIn = words(Res.string.calendar_sync_retry_in, "4")
+        val retrySoon = words(Res.string.calendar_sync_retry_soon)
+        assertEquals("$failed · $retryIn", lineFor(SyncStatus.Failed("x"), 4.minutes))
+        assertEquals("$failed · $retrySoon", lineFor(SyncStatus.Failed("x"), 5.seconds))
         assertEquals(failed, lineFor(SyncStatus.Failed("x")))
     }
 
@@ -108,7 +110,8 @@ class SyncStatusLineWordsTest {
     fun pressingTheLineOpensTheSyncSheet() = runComposeUiTest {
         var opened = 0
         showScreen { SyncStatusLine(CalendarSyncView(SyncStatus.Syncing, null, now), onClick = { opened++ }) }
-        onNode(hasTestTag(CalendarTags.SYNC_LINE) and hasText(words(Res.string.calendar_sync_status_syncing))).performClick()
+        val syncing = words(Res.string.calendar_sync_status_syncing)
+        onNode(hasTestTag(CalendarTags.SYNC_LINE) and hasText(syncing)).performClick()
         assertEquals(1, opened)
     }
 }
