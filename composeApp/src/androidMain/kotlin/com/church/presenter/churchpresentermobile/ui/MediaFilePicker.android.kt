@@ -41,7 +41,7 @@ actual fun MediaFilePicker(
     ) { uri ->
         if (uri == null) {
             onFilePicked(null)
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
 
         scope.launch {

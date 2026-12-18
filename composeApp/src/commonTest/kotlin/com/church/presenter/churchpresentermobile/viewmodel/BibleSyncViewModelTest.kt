@@ -36,12 +36,12 @@ class BibleSyncViewModelTest {
         val repository = LocalBibleRepository(storage, now = { 0L })
         val client = HttpClient(
             MockEngine { request ->
-            if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                respond(manifest, manifestStatus)
-            } else {
-                respond(module, HttpStatusCode.OK)
-            }
-        },
+                if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                    respond(manifest, manifestStatus)
+                } else {
+                    respond(module, HttpStatusCode.OK)
+                }
+            },
         )
         return BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client)) to repository
     }

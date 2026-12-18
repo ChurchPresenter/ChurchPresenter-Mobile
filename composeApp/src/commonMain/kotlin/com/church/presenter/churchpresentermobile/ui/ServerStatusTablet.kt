@@ -103,9 +103,9 @@ internal fun ServerStatusTablet(
         val scroll = rememberScrollState()
         Column(
             modifier = Modifier.fillMaxSize().padding(
-            horizontal = AppTheme.spacing.spacing28,
-            vertical = AppTheme.spacing.spacing28,
-        ),
+                horizontal = AppTheme.spacing.spacing28,
+                vertical = AppTheme.spacing.spacing28,
+            ),
         ) {
             // The verdict scrolls if it must; Recheck stays put at the foot.
             Box(

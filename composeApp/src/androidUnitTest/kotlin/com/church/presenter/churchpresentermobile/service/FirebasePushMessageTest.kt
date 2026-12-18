@@ -60,9 +60,9 @@ class FirebasePushMessageTest {
                 null
             } else {
                 mockk(relaxed = true) {
-                every { title } returns notificationTitle
-                every { body } returns notificationBody
-            }
+                    every { title } returns notificationTitle
+                    every { body } returns notificationBody
+                }
             }
     }
 

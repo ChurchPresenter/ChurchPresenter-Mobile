@@ -102,7 +102,7 @@ object SpbParser {
                 // a verse and must fall through to be read as one.
                 if (line.startsWith(SEPARATOR)) {
                     headerDone = true
-                continue
+                    continue
                 }
                 if (line.startsWith("B")) headerDone = true
             }

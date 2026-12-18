@@ -38,7 +38,7 @@ actual fun PresentationFilePicker(
     ) { uri ->
         if (uri == null) {
             onFilePicked(null)
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
 
         scope.launch {
@@ -81,7 +81,7 @@ actual fun PresentationFilePicker(
                 is PickedFile -> onFilePicked(result)
                 is String -> {
                     onFilePicked(null)
-                onError(result)
+                    onError(result)
                 }
                 else -> onFilePicked(null)
             }

@@ -593,11 +593,11 @@ class MediaViewModelTest {
         val ws = FakeWsSender()
         val client = HttpClient(
             MockEngine { request ->
-            // MockEngine never reads a streamed body on its own, so drain it here
-            // or the progress callback never fires.
-            (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
-            answer()
-        },
+                // MockEngine never reads a streamed body on its own, so drain it here
+                // or the progress callback never fires.
+                (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
+                answer()
+            },
         )
         val vm = MediaViewModel(
             settings,

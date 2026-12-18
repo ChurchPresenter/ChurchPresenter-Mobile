@@ -179,7 +179,7 @@ class BibleWebCatalog(
         url: String,
         headers: Map<
             String,
-        String,
+            String,
             >,
     ): WebResponse? = try {
         fetcher.get(url, headers) { _, _ -> }

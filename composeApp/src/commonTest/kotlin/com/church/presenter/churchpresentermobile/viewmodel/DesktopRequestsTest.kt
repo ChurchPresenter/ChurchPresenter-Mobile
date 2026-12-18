@@ -44,7 +44,7 @@ class DesktopRequestsTest {
 
         val first = requests.launch(backgroundScope, DesktopRequest.PROJECT) {
             sent++
-        answer.await()
+            answer.await()
         }
         val second = requests.launch(backgroundScope, DesktopRequest.PROJECT) { sent++ }
         runCurrent()

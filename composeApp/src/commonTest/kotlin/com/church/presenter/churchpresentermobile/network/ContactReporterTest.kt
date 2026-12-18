@@ -108,12 +108,12 @@ class ContactReporterTest {
     /** A client answering every request with [status] and [body]. */
     private fun answering(status: HttpStatusCode, body: String = "") = HttpClient(
         MockEngine {
-        respond(
-            content = body,
-            status = status,
-            headers = headersOf(HttpHeaders.ContentType, "application/json"),
-        )
-    },
+            respond(
+                content = body,
+                status = status,
+                headers = headersOf(HttpHeaders.ContentType, "application/json"),
+            )
+        },
     )
 
     @Test
@@ -175,8 +175,8 @@ class ContactReporterTest {
             request(),
             HttpClient(
                 MockEngine {
-            respondError(HttpStatusCode.InternalServerError)
-        },
+                    respondError(HttpStatusCode.InternalServerError)
+                },
             ),
         )
 
@@ -191,8 +191,8 @@ class ContactReporterTest {
             request(),
             HttpClient(
                 MockEngine {
-            error("Connect timeout has expired")
-        },
+                    error("Connect timeout has expired")
+                },
             ),
         )
 
@@ -204,9 +204,9 @@ class ContactReporterTest {
         val seen = MutableStateFlow<String?>(null)
         val client = HttpClient(
             MockEngine { req ->
-            seen.value = req.url.toString()
-            respond("""{"ok":true}""", HttpStatusCode.OK)
-        },
+                seen.value = req.url.toString()
+                respond("""{"ok":true}""", HttpStatusCode.OK)
+            },
         )
 
         ContactReporter.submit(request(), client)
@@ -220,9 +220,9 @@ class ContactReporterTest {
         val seen = MutableStateFlow<String?>(null)
         val client = HttpClient(
             MockEngine { req ->
-            seen.value = req.headers[HttpHeaders.UserAgent]
-            respond("""{"ok":true}""", HttpStatusCode.OK)
-        },
+                seen.value = req.headers[HttpHeaders.UserAgent]
+                respond("""{"ok":true}""", HttpStatusCode.OK)
+            },
         )
 
         ContactReporter.submit(request(), client)

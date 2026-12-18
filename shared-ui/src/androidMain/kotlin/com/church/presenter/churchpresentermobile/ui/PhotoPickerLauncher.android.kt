@@ -34,7 +34,7 @@ actual fun PhotoPickerLauncher(
     ) { uris ->
         if (uris.isEmpty()) {
             onPhotoPicked(emptyList())
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
         // Only the names are looked up here. The bytes are read when the caller asks
         // for each photo: reading every original up front held them all in memory

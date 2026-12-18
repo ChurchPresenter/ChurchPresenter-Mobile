@@ -64,7 +64,7 @@ fun AnnouncementEditorScreen(
         DiscardDialog(
             onDiscard = {
                 showDiscardPrompt = false
-            onClose()
+                onClose()
             },
             onKeepEditing = { showDiscardPrompt = false },
         )

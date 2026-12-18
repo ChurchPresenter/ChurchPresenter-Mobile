@@ -88,7 +88,7 @@ class SongsListFilterTest {
         var reported = false
         showSongs(onBookSelected = {
             picked = it
-        reported = true
+            reported = true
         })
 
         click(UiTags.SONGS_BOOK_FILTER)
@@ -106,7 +106,7 @@ class SongsListFilterTest {
         var reported = false
         showSongs(selectedBook = "Hymns", onBookSelected = {
             picked = it
-        reported = true
+            reported = true
         })
 
         click(UiTags.SONGS_BOOK_FILTER)

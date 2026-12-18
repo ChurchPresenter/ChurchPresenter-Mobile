@@ -224,9 +224,9 @@ private fun LicenceFacts(
             if (source != null) FactLine(stringResource(Res.string.bible_catalog_license_field_source), source.label)
             if (identifier.isNotBlank()) {
                 FactLine(
-                stringResource(Res.string.bible_catalog_license_field_identifier),
-                identifier,
-            )
+                    stringResource(Res.string.bible_catalog_license_field_identifier),
+                    identifier,
+                )
             }
             FactLine(
                 stringResource(Res.string.bible_catalog_license_field_copyright),

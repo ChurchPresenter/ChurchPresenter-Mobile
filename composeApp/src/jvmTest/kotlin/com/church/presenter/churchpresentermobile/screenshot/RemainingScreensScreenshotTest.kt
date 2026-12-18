@@ -44,12 +44,12 @@ class RemainingScreensScreenshotTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val client = HttpClient(
             MockEngine { request ->
-            when {
-                status != HttpStatusCode.OK -> respond("nope", status)
-                request.url.encodedPath.endsWith("/status") -> respond(statusBody)
-                else -> respond(questionsBody)
-            }
-        },
+                when {
+                    status != HttpStatusCode.OK -> respond("nope", status)
+                    request.url.encodedPath.endsWith("/status") -> respond(statusBody)
+                    else -> respond(questionsBody)
+                }
+            },
         )
         val viewModel = QAViewModel(
             appSettings = settings,

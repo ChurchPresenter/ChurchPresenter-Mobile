@@ -27,7 +27,7 @@ class PortAllocatorTest {
         val probed = mutableListOf<Int>()
         PortAllocator.choose(8768, candidates) { port ->
             probed += port
-        false
+            false
         }
 
         assertEquals(probed.distinct(), probed, "a port was probed more than once")
@@ -39,7 +39,7 @@ class PortAllocatorTest {
         val probed = mutableListOf<Int>()
         PortAllocator.choose(9000, candidates) { port ->
             probed += port
-        port == 9000
+            port == 9000
         }
 
         assertEquals(9000, probed.first())

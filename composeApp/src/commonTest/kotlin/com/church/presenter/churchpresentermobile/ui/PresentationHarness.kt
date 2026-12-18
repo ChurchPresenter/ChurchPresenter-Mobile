@@ -28,7 +28,7 @@ import kotlinx.serialization.json.Json
  */
 private val json = Json {
     ignoreUnknownKeys = true
-encodeDefaults = true
+    encodeDefaults = true
 }
 
 internal fun deck(
@@ -76,42 +76,42 @@ internal class FakeDeckDesktop(
 
     private fun client() = HttpClient(
         MockEngine { request ->
-        val path = request.url.encodedPath
-        when {
-            path.endsWith("/upload") -> {
-                uploads += request.body.toString()
-                if (uploadDelayMs > 0) delay(uploadDelayMs)
-                val body = upload
-                if (uploadStatus != HttpStatusCode.OK || body == null) {
-                    respond("upload refused", HttpStatusCode.InternalServerError)
-                } else {
-                    respond(json.encodeToString(UploadPresentationResponse.serializer(), body))
+            val path = request.url.encodedPath
+            when {
+                path.endsWith("/upload") -> {
+                    uploads += request.body.toString()
+                    if (uploadDelayMs > 0) delay(uploadDelayMs)
+                    val body = upload
+                    if (uploadStatus != HttpStatusCode.OK || body == null) {
+                        respond("upload refused", HttpStatusCode.InternalServerError)
+                    } else {
+                        respond(json.encodeToString(UploadPresentationResponse.serializer(), body))
+                    }
+                }
+                path.endsWith("/presentations") -> {
+                    listRequests += path
+                    if (listStatus != HttpStatusCode.OK) {
+                        respond("boom", listStatus)
+                    } else {
+                        respond(
+                            json.encodeToString(
+                                PresentationsResponse.serializer(),
+                                PresentationsResponse(presentations = decks, total = decks.size),
+                            ),
+                        )
+                    }
+                }
+                else -> {
+                    listRequests += path
+                    val one = byId ?: decks.firstOrNull { path.endsWith("/${it.id}") }
+                    if (byIdStatus != HttpStatusCode.OK || one == null) {
+                        respond("no such presentation", HttpStatusCode.NotFound)
+                    } else {
+                        respond(json.encodeToString(Presentation.serializer(), one))
+                    }
                 }
             }
-            path.endsWith("/presentations") -> {
-                listRequests += path
-                if (listStatus != HttpStatusCode.OK) {
-                    respond("boom", listStatus)
-                } else {
-                    respond(
-                    json.encodeToString(
-                        PresentationsResponse.serializer(),
-                        PresentationsResponse(presentations = decks, total = decks.size),
-                    ),
-                )
-                }
-            }
-            else -> {
-                listRequests += path
-                val one = byId ?: decks.firstOrNull { path.endsWith("/${it.id}") }
-                if (byIdStatus != HttpStatusCode.OK || one == null) {
-                    respond("no such presentation", HttpStatusCode.NotFound)
-                } else {
-                    respond(json.encodeToString(Presentation.serializer(), one))
-                }
-            }
-        }
-    },
+        },
     )
 
     fun viewModel(): PresentationsViewModel {

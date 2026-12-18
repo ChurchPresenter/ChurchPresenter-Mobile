@@ -55,7 +55,7 @@ class ExporterCompositionTest {
         val composition = composeOnce(backgroundScope.coroutineContext, share.context, registry) {
             TextDocumentExporter(onError = {
                 errors += it
-            reported.complete(Unit)
+                reported.complete(Unit)
             }) { press = it }
         }
 

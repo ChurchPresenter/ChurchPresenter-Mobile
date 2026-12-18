@@ -189,9 +189,9 @@ class PresentationServiceTest {
         mockClient { respond("{}") },
         uploadClient = HttpClient(
             MockEngine { request ->
-            capture(request.body.toByteArray().decodeToString())
-            respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
-        },
+                capture(request.body.toByteArray().decodeToString())
+                respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
+            },
         ),
     )
 

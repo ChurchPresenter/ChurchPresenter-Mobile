@@ -59,9 +59,9 @@ class SyncProgressTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val client = HttpClient(
             MockEngine { request ->
-            delay(delayMs)
-            if (request.url.encodedPath.endsWith("/songs")) respond(catalogue) else respond(songDetail)
-        },
+                delay(delayMs)
+                if (request.url.encodedPath.endsWith("/songs")) respond(catalogue) else respond(songDetail)
+            },
         )
         return LibrarySyncViewModel(
             LibraryRepository(InMemoryFileStorage()) { 1_000L },
@@ -96,13 +96,13 @@ class SyncProgressTest {
             """.trimIndent()
             val client = HttpClient(
                 MockEngine { request ->
-                if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                    respond("""["en_KJV.spb"]""", HttpStatusCode.OK)
-                } else {
-                    delay(delayMs)
-                    respond(body, HttpStatusCode.OK)
-                }
-            },
+                    if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                        respond("""["en_KJV.spb"]""", HttpStatusCode.OK)
+                    } else {
+                        delay(delayMs)
+                        respond(body, HttpStatusCode.OK)
+                    }
+                },
             )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
         }

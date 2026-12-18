@@ -31,11 +31,11 @@ actual fun downscaleImage(bytes: ByteArray, maxEdge: Int): ByteArray = runCatchi
         decoded
     } else {
         Bitmap.createScaledBitmap(
-        decoded,
-        (decoded.width * scale).roundToInt().coerceAtLeast(1),
-        (decoded.height * scale).roundToInt().coerceAtLeast(1),
-        true,
-    )
+            decoded,
+            (decoded.width * scale).roundToInt().coerceAtLeast(1),
+            (decoded.height * scale).roundToInt().coerceAtLeast(1),
+            true,
+        )
     }
     val out = ByteArrayOutputStream()
     scaled.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, out)

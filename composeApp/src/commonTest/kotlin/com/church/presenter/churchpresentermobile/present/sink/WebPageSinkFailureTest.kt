@@ -60,7 +60,7 @@ class WebPageSinkFailureTest {
             loadAssets = { bundledAssets() },
             serverFactory = { _, _ ->
                 built++
-            FakeDisplayServer()
+                FakeDisplayServer()
             },
         )
 
@@ -75,7 +75,7 @@ class WebPageSinkFailureTest {
         var loaded = 0
         val sink = webSink(address = null, loadAssets = {
             loaded++
-        bundledAssets()
+            bundledAssets()
         })
 
         sink.attach()
@@ -153,7 +153,7 @@ class WebPageSinkFailureTest {
             loadAssets = { missingAssets() },
             serverFactory = { _, _ ->
                 built++
-            FakeDisplayServer()
+                FakeDisplayServer()
             },
         )
 

@@ -296,9 +296,9 @@ private fun ColumnScope.UploadPicker(
         val chooseLabel = stringResource(Res.string.media_choose_file)
         StandardButton(
             text = when {
-            uploading -> uploadingLabel
-            uploaded != null -> uploaded.title
-            else -> chooseLabel
+                uploading -> uploadingLabel
+                uploaded != null -> uploaded.title
+                else -> chooseLabel
             },
             onClick = { launchPicker() },
             modifier = Modifier.testTag(UiTags.MEDIA_UPLOAD),

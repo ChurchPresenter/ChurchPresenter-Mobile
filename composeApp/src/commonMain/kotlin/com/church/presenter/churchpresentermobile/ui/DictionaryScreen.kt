@@ -391,7 +391,7 @@ private fun RefDropdown(
                     text = opt,
                     onClick = {
                         onSelect(idx)
-                    expanded = false
+                        expanded = false
                     },
                     modifier = Modifier.testTag(UiTags.refOption(tag, idx)),
                     selected = opt == selectedLabel,

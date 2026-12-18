@@ -237,7 +237,7 @@ fun LibraryScreen(
                     bibles = bibles,
                     onCopyBible = {
                         syncSection = SyncSection.BIBLE
-                    showSync = true
+                        showSync = true
                     },
                     modifier = Modifier.testTag(LibraryTags.BIBLE_CHIP),
                 )
@@ -285,7 +285,7 @@ fun LibraryScreen(
                 library.isEmpty -> EmptyLibraryHint(
                     onCopyFromComputer = {
                         syncSection = SyncSection.SONGS
-                    showSync = true
+                        showSync = true
                     },
                     onWriteSong = { onEditSong(null) },
                     modifier = Modifier.testTag(LibraryTags.EMPTY_LIBRARY),
@@ -338,11 +338,11 @@ fun LibraryScreen(
             AddChoiceDialog(
                 onSong = {
                     showAddChoices = false
-                onEditSong(null)
+                    onEditSong(null)
                 },
                 onAnnouncement = {
                     showAddChoices = false
-                onEditAnnouncement(null)
+                    onEditAnnouncement(null)
                 },
                 onDismiss = { showAddChoices = false },
             )
@@ -539,11 +539,11 @@ private fun AddChoiceDialog(
         onDismissRequest = onDismiss,
         confirm = {
             StandardButton(
-            text = stringResource(Res.string.library_new_song),
-            onClick = onSong,
-            modifier = Modifier.testTag(LibraryTags.ADD_SONG),
-            hierarchy = ButtonHierarchy.Tertiary,
-        )
+                text = stringResource(Res.string.library_new_song),
+                onClick = onSong,
+                modifier = Modifier.testTag(LibraryTags.ADD_SONG),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
         },
         text = stringResource(Res.string.library_empty_body),
         dismiss = {

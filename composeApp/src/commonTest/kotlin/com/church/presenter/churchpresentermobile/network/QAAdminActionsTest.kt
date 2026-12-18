@@ -34,13 +34,13 @@ class QAAdminActionsTest {
         fun service(body: String = "{}"): QAService {
             val client = HttpClient(
                 MockEngine { request ->
-                requests += request.method.value to request.url.encodedPath
-                respond(
-                    ByteReadChannel(body),
-                    status,
-                    headersOf(HttpHeaders.ContentType, "application/json"),
-                )
-            },
+                    requests += request.method.value to request.url.encodedPath
+                    respond(
+                        ByteReadChannel(body),
+                        status,
+                        headersOf(HttpHeaders.ContentType, "application/json"),
+                    )
+                },
             )
             return QAService(AppSettings(InMemorySettingsStorage()), client)
         }

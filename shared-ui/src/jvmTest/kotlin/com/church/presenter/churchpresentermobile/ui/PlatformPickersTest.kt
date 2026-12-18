@@ -98,9 +98,9 @@ class PlatformPickersTest {
             TextDocumentExporter(onError = { errors += it }) { share ->
                 Launcher {
                     share({ emit ->
-                    written++
-                emit("data")
-                }, "Sunday.cpset")
+                        written++
+                        emit("data")
+                    }, "Sunday.cpset")
                 }
             }
         }
@@ -118,7 +118,7 @@ class PlatformPickersTest {
             BinaryDocumentExporter(onError = { errors += it }) { share ->
                 Launcher {
                     share(byteArrayOf(1, 2), "report.csv", "text/csv")
-                shared++
+                    shared++
                 }
             }
         }
@@ -136,9 +136,9 @@ class PlatformPickersTest {
         showScreen {
             PhotoPickerLauncher(onPhotoPicked = { answers += it }) { launch ->
                 Launcher {
-                launch()
-            launched++
-            }
+                    launch()
+                    launched++
+                }
             }
         }
 

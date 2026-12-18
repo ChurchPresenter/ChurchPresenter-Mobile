@@ -91,12 +91,12 @@ class StatusViewModelTest {
                 "",
                 "d",
                 mockClient {
-                if (mode == "ok") {
-                    respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["H"]}""", HttpStatusCode.OK)
-                } else {
-                    respond("""{"appVersion":"2.0"}""", HttpStatusCode.OK) // verified but content-limited
-                }
-            },
+                    if (mode == "ok") {
+                        respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["H"]}""", HttpStatusCode.OK)
+                    } else {
+                        respond("""{"appVersion":"2.0"}""", HttpStatusCode.OK) // verified but content-limited
+                    }
+                },
             )
         }
         assertTrue(assertIs<StatusUiState.Success>(vm.settled()).warnings.isEmpty())
@@ -160,9 +160,9 @@ class StatusViewModelTest {
                 "",
                 "d",
                 mockClient { path ->
-                if (path.endsWith("/status")) probes += 1
-                if (probes <= 1) first(path) else second(path)
-            },
+                    if (path.endsWith("/status")) probes += 1
+                    if (probes <= 1) first(path) else second(path)
+                },
             )
         }
     }
@@ -263,13 +263,13 @@ class StatusViewModelTest {
                 "",
                 "d",
                 mockClient {
-                probes += 1
-                if (probes <= 1) {
-                    respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["Hymns"]}""", HttpStatusCode.OK)
-                } else {
-                    error("Connect timeout has expired")
-                }
-            },
+                    probes += 1
+                    if (probes <= 1) {
+                        respond("""{"appVersion":"1.0","bibles":["KJV"],"songbooks":["Hymns"]}""", HttpStatusCode.OK)
+                    } else {
+                        error("Connect timeout has expired")
+                    }
+                },
             )
         }
         try {
@@ -307,7 +307,7 @@ class StatusViewModelTest {
     fun recheckingATypedAddressProbesThatAddressNotTheSavedOne() = runVmTestUnconfined {
         val settings = AppSettings(InMemorySettingsStorage()).apply {
             host = "192.168.1.10"
-        port = 8765
+            port = 8765
         }
         val probes = Probes()
         val vm = twoAddressVm(settings, probes)
@@ -327,7 +327,7 @@ class StatusViewModelTest {
     fun recheckingTheSavedAddressUsesTheSavedConnection() = runVmTestUnconfined {
         val settings = AppSettings(InMemorySettingsStorage()).apply {
             host = "192.168.1.10"
-        port = 8765
+            port = 8765
         }
         val probes = Probes()
         val vm = twoAddressVm(settings, probes)
@@ -349,8 +349,8 @@ class StatusViewModelTest {
         val settings = AppSettings(InMemorySettingsStorage())
             .apply {
                 host = "192.168.1.10"
-            port = 8765
-            apiKey = "old"
+                port = 8765
+                apiKey = "old"
             }
         val probes = Probes()
         val vm = twoAddressVm(settings, probes)

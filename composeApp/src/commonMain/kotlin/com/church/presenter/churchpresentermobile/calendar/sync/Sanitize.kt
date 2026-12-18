@@ -79,14 +79,14 @@ object Sanitize {
                 _,
                 s,
             ),
-            ->
+                ->
                 s.coerceIn(0, MAX_SECONDS)
             },
             timing = service.timing.filterKeys { it in ids }.mapValues { (
                 _,
                 t,
             ),
-            ->
+                ->
                 timing(t)
             }.filterValues { !it.isDefault() },
             seriesId = service.seriesId.takeIf(::isId).orEmpty(),
@@ -116,10 +116,10 @@ object Sanitize {
         .take(PRESETS_MAX)
         .map {
             it.copy(
-            name = text(it.name, TITLE_CHARS).ifEmpty { DEFAULT_PRESET },
-            kind = text(it.kind, ID_CHARS),
-            detail = text(it.detail, DETAIL_CHARS),
-        )
+                name = text(it.name, TITLE_CHARS).ifEmpty { DEFAULT_PRESET },
+                kind = text(it.kind, ID_CHARS),
+                detail = text(it.detail, DETAIL_CHARS),
+            )
         }
 
     private fun row(row: PlanRow): PlanRow = when (row) {

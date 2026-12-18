@@ -17,10 +17,10 @@ actual fun createHttpClient(): HttpClient {
         install(ContentNegotiation) {
             json(
                 Json {
-                prettyPrint = true
-                isLenient = true
-                ignoreUnknownKeys = true
-            },
+                    prettyPrint = true
+                    isLenient = true
+                    ignoreUnknownKeys = true
+                },
             )
         }
     }
@@ -30,10 +30,10 @@ actual fun createActionHttpClient(): HttpClient = HttpClient(Js) {
     install(ContentNegotiation) {
         json(
             Json {
-            prettyPrint = true
-        isLenient = true
-        ignoreUnknownKeys = true
-        },
+                prettyPrint = true
+                isLenient = true
+                ignoreUnknownKeys = true
+            },
         )
     }
 }

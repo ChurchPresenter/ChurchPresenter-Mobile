@@ -35,7 +35,7 @@ internal fun CameraSwitches(theme: SlideTheme, onThemeChange: ((SlideTheme) -> S
             label = stringResource(Res.string.camera_songs),
             checked = theme.cameraSongs,
             onCheckedChange = { on ->
-            onThemeChange { it.copy(cameraSongs = on) }
+                onThemeChange { it.copy(cameraSongs = on) }
             },
             modifier = Modifier.testTag(StandaloneTags.CAMERA_SONGS),
         )
@@ -43,7 +43,7 @@ internal fun CameraSwitches(theme: SlideTheme, onThemeChange: ((SlideTheme) -> S
             label = stringResource(Res.string.camera_bible),
             checked = theme.cameraBible,
             onCheckedChange = { on ->
-            onThemeChange { it.copy(cameraBible = on) }
+                onThemeChange { it.copy(cameraBible = on) }
             },
             modifier = Modifier.testTag(StandaloneTags.CAMERA_BIBLE),
         )

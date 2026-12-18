@@ -99,7 +99,7 @@ internal fun AddToServiceSheet(
             newRowId = newRowId,
             onAdd = { row, seconds, timing ->
                 onAdd(row, seconds, timing)
-            onDismiss()
+                onDismiss()
             },
             onDismiss = onDismiss,
             modifier = Modifier.fillMaxHeight(SHEET_HEIGHT_FRACTION),
@@ -158,8 +158,8 @@ internal fun AddToServiceContent(
         Spacer(Modifier.height(AppTheme.spacing.spacing10))
         PickerTabRow(tab, onTab = {
             tab = it
-        query = ""
-        picker.clearSelection()
+            query = ""
+            picker.clearSelection()
         })
         Spacer(Modifier.height(AppTheme.spacing.spacing10))
         // The timing panel scrolls with the list rather than sitting under it: with the keyboard
@@ -365,12 +365,12 @@ internal class PickerState {
         when {
             from == null || verseTo != null -> {
                 verseFrom = verse
-            verseTo = null
+                verseTo = null
             }
             verse > from -> verseTo = verse
             else -> {
                 verseFrom = verse
-            verseTo = null
+                verseTo = null
             }
         }
     }
@@ -415,10 +415,10 @@ internal class PickerState {
     ): PickedRow? = when (tab) {
         PickerTab.SONGS -> song?.let {
             songRow(
-            it,
-            newId,
-            durations.secondsFor(it),
-        )
+                it,
+                newId,
+                durations.secondsFor(it),
+            )
         } ?: reference?.let { bibleRow(it, newId) }
         PickerTab.PRESETS -> preset?.let { presetRow(it, newId) }
         PickerTab.BIBLE -> pendingPassage(reference, newId)

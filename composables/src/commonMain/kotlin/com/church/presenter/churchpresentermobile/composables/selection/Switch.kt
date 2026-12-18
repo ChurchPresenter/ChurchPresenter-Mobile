@@ -41,10 +41,10 @@ fun Switch(
             onCheckedChange = onCheckedChange,
             modifier = modifier.then(
                 rememberFocusRing(
-                interactionSource,
-                enabled,
-                null,
-                height = MobileSwitchDefaults.TrackHeight,
+                    interactionSource,
+                    enabled,
+                    null,
+                    height = MobileSwitchDefaults.TrackHeight,
                 ),
             ),
             thumbContent = if (checked) {

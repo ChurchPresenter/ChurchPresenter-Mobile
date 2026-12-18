@@ -158,7 +158,7 @@ class ContactViewModelTest {
         val sent = mutableListOf<ContactReporter.ContactRequest>()
         val vm = ContactViewModel { request ->
             sent += request
-        ContactReporter.Outcome.NetworkError
+            ContactReporter.Outcome.NetworkError
         }
         try {
             vm.setName("Ada")

@@ -131,20 +131,20 @@ internal fun RunOfShowScreen(
                         onMoveUp = if (inline && index > 0) {
                             (
                                 {
-                                holdScroll(listState)
-                            actions.rows.onMove(index, index - 1)
-                            }
-                            )
+                                    holdScroll(listState)
+                                    actions.rows.onMove(index, index - 1)
+                                }
+                                )
                         } else {
                             null
                         },
                         onMoveDown = if (inline && index < service.rows.lastIndex) {
                             (
                                 {
-                                holdScroll(listState)
-                            actions.rows.onMove(index, index + 1)
-                            }
-                            )
+                                    holdScroll(listState)
+                                    actions.rows.onMove(index, index + 1)
+                                }
+                                )
                         } else {
                             null
                         },
@@ -223,12 +223,12 @@ private fun RowEditor(service: PlannedService, rowId: String, rows: RowListActio
         row = editing,
         onSave = {
             rows.onUpdate(it)
-        onClose()
+            onClose()
         },
         onMove = { delta -> rows.onMove(index, index + delta) },
         onRemove = {
             rows.onRemove(editing.id)
-        onClose()
+            onClose()
         },
         onDismiss = onClose,
     )

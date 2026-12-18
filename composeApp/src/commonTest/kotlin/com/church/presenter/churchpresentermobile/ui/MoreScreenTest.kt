@@ -79,12 +79,12 @@ class MoreScreenTest {
         var picked: MoreDestination? = null
         setContent(
             themed {
-            MoreScreen(
-                mode = AppMode.STANDALONE,
-                onSelect = { picked = it },
-                onUseAsScreen = { opened++ },
-            )
-        },
+                MoreScreen(
+                    mode = AppMode.STANDALONE,
+                    onSelect = { picked = it },
+                    onUseAsScreen = { opened++ },
+                )
+            },
         )
 
         onNodeWithTag(UiTags.MORE_SCREEN).performClick()

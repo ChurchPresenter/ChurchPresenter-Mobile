@@ -38,7 +38,7 @@ import kotlinx.serialization.json.Json
  */
 private val json = Json {
     ignoreUnknownKeys = true
-encodeDefaults = true
+    encodeDefaults = true
 }
 
 internal fun strongs(
@@ -152,52 +152,52 @@ internal class FakeDesktop(
 
     private fun dictionaryClient() = HttpClient(
         MockEngine { request ->
-        val path = request.url.encodedPath
-        val params = paramsOf(request.url)
-        when {
-            path.endsWith("/verses") -> {
-                recordedVerseRequests.update { it + params }
-                val body = verses
-                if (body == null) {
-                    respond("not found", HttpStatusCode.NotFound)
-                } else {
-                    respond(json.encodeToString(DictionaryVersesResponse.serializer(), body))
+            val path = request.url.encodedPath
+            val params = paramsOf(request.url)
+            when {
+                path.endsWith("/verses") -> {
+                    recordedVerseRequests.update { it + params }
+                    val body = verses
+                    if (body == null) {
+                        respond("not found", HttpStatusCode.NotFound)
+                    } else {
+                        respond(json.encodeToString(DictionaryVersesResponse.serializer(), body))
+                    }
+                }
+                path.endsWith("/dictionary") -> {
+                    recordedSearches.update { it + params }
+                    if (searchStatus != HttpStatusCode.OK) {
+                        respond("boom", searchStatus)
+                    } else {
+                        respond(json.encodeToString(entriesSerializer, entries))
+                    }
+                }
+                else -> {
+                    recordedLookups.update { it + path.substringAfterLast('/') }
+                    val found = lookupEntry
+                    if (lookupStatus != HttpStatusCode.OK || found == null) {
+                        respond("no such entry", HttpStatusCode.NotFound)
+                    } else {
+                        respond(json.encodeToString(StrongsEntry.serializer(), found))
+                    }
                 }
             }
-            path.endsWith("/dictionary") -> {
-                recordedSearches.update { it + params }
-                if (searchStatus != HttpStatusCode.OK) {
-                    respond("boom", searchStatus)
-                } else {
-                    respond(json.encodeToString(entriesSerializer, entries))
-                }
-            }
-            else -> {
-                recordedLookups.update { it + path.substringAfterLast('/') }
-                val found = lookupEntry
-                if (lookupStatus != HttpStatusCode.OK || found == null) {
-                    respond("no such entry", HttpStatusCode.NotFound)
-                } else {
-                    respond(json.encodeToString(StrongsEntry.serializer(), found))
-                }
-            }
-        }
-    },
+        },
     )
 
     private fun bibleClient() = HttpClient(
         MockEngine { request ->
-        // getBooks and getChapter share /api/bible; only the chapter request
-        // carries a chapter parameter.
-        if (request.url.parameters["chapter"] == null) {
-            respond(json.encodeToString(BibleBooksResponse.serializer(), BibleBooksResponse(books = books)))
-        } else {
-            val chapter = BibleChapterResponse(
-                verses = (1..chapterVerseCount).map { BibleVerse(verse = it, text = "verse $it") },
-            )
-            respond(json.encodeToString(BibleChapterResponse.serializer(), chapter))
-        }
-    },
+            // getBooks and getChapter share /api/bible; only the chapter request
+            // carries a chapter parameter.
+            if (request.url.parameters["chapter"] == null) {
+                respond(json.encodeToString(BibleBooksResponse.serializer(), BibleBooksResponse(books = books)))
+            } else {
+                val chapter = BibleChapterResponse(
+                    verses = (1..chapterVerseCount).map { BibleVerse(verse = it, text = "verse $it") },
+                )
+                respond(json.encodeToString(BibleChapterResponse.serializer(), chapter))
+            }
+        },
     )
 
     fun viewModel(): DictionaryViewModel {

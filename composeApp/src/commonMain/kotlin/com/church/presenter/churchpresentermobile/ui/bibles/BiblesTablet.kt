@@ -122,11 +122,11 @@ private fun TabletNav(
     Column(Modifier.width(TABLET_NAV_WIDTH).fillMaxHeight()) {
         Column(
             Modifier.padding(
-            start = AppTheme.spacing.spacing24,
-            end = AppTheme.spacing.spacing24,
-            top = AppTheme.spacing.spacing24,
-            bottom = AppTheme.spacing.spacing20,
-        ),
+                start = AppTheme.spacing.spacing24,
+                end = AppTheme.spacing.spacing24,
+                top = AppTheme.spacing.spacing24,
+                bottom = AppTheme.spacing.spacing20,
+            ),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -309,11 +309,11 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
         Column(Modifier.width(TABLET_CATALOG_WIDTH).fillMaxHeight()) {
             Column(
                 Modifier.padding(
-                start = AppTheme.spacing.spacing24,
-                end = AppTheme.spacing.spacing24,
-                top = AppTheme.spacing.spacing20,
-                bottom = AppTheme.spacing.spacing16,
-            ),
+                    start = AppTheme.spacing.spacing24,
+                    end = AppTheme.spacing.spacing24,
+                    top = AppTheme.spacing.spacing20,
+                    bottom = AppTheme.spacing.spacing16,
+                ),
             ) {
                 SourceTabs(ui.filter.source, vm::setSource)
                 Box(Modifier.height(12.dp))
@@ -344,7 +344,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                                     ui.filter.language,
                                     onPick = {
                                         vm.setLanguage(it)
-                                    picking = false
+                                        picking = false
                                     },
                                     onDone = null,
                                 )
@@ -362,7 +362,7 @@ private fun TabletCatalog(ui: CatalogUi, vm: GetBiblesViewModel, onOpenedBible: 
                     vm::setLanguage,
                     { row ->
                         selectedKey = row.bible.key
-                    vm.sheet.hide()
+                        vm.sheet.hide()
                     },
                 ) { vm.load(refresh = true) },
                 Modifier.weight(1f),

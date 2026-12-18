@@ -19,7 +19,7 @@ private const val BODY_LOG_CHARS = 500
 
 private val lenientJson = Json {
     ignoreUnknownKeys = true
-isLenient = true
+    isLenient = true
 }
 
 /**

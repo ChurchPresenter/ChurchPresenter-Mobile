@@ -62,14 +62,14 @@ class SyncOutcomeCardTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val client = HttpClient(
             MockEngine { request ->
-            val path = request.url.encodedPath
-            if (path.endsWith("/songs")) {
-                respond(catalogue)
-            } else {
-                delay(detailDelayMs)
-                respond(songDetail(path.substringAfterLast('/')))
-            }
-        },
+                val path = request.url.encodedPath
+                if (path.endsWith("/songs")) {
+                    respond(catalogue)
+                } else {
+                    delay(detailDelayMs)
+                    respond(songDetail(path.substringAfterLast('/')))
+                }
+            },
         )
         return LibrarySyncViewModel(
             LibraryRepository(InMemoryFileStorage()) { 1_000L },
@@ -226,19 +226,19 @@ class SyncOutcomeCardTest {
         init {
             val client = HttpClient(
                 MockEngine { request ->
-                if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                    val call = manifestCalls++
-                    val status = manifestStatuses.getOrElse(call) { manifestStatuses.last() }
-                    if (status != HttpStatusCode.OK) {
-                        respond("boom", status)
+                    if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                        val call = manifestCalls++
+                        val status = manifestStatuses.getOrElse(call) { manifestStatuses.last() }
+                        if (status != HttpStatusCode.OK) {
+                            respond("boom", status)
+                        } else {
+                            respond(manifests.getOrElse(call) { manifests.last() }, HttpStatusCode.OK)
+                        }
                     } else {
-                        respond(manifests.getOrElse(call) { manifests.last() }, HttpStatusCode.OK)
+                        delay(delayMs)
+                        respond(body)
                     }
-                } else {
-                    delay(delayMs)
-                    respond(body)
-                }
-            },
+                },
             )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
             choice = BibleChoiceViewModel(repository)

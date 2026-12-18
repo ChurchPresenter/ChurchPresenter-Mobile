@@ -107,7 +107,7 @@ object WsMessageType {
 
 private val json = Json {
     ignoreUnknownKeys = true
-isLenient = true
+    isLenient = true
 }
 
 /** The desktop's name for showing nothing. */

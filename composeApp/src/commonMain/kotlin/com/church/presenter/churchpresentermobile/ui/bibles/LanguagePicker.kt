@@ -132,7 +132,7 @@ internal fun LanguageSheet(view: CatalogView, language: String?, onPick: (String
             language = language,
             onPick = {
                 onPick(it)
-            onDismiss()
+                onDismiss()
             },
             onDone = onDismiss,
             modifier = Modifier.padding(
@@ -259,11 +259,11 @@ private fun LanguageRow(option: LanguageOption, chosen: Boolean, onClick: () -> 
         Box(Modifier.width(16.dp)) {
             if (chosen) {
                 Icon(
-                vectorResource(IconsRes.drawable.ic_check),
-                contentDescription = null,
-                tint = colors.accent,
-                modifier = Modifier.size(14.dp),
-            )
+                    vectorResource(IconsRes.drawable.ic_check),
+                    contentDescription = null,
+                    tint = colors.accent,
+                    modifier = Modifier.size(14.dp),
+                )
             }
         }
         Text(

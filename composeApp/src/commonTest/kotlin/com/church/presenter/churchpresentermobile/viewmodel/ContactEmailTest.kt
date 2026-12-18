@@ -53,7 +53,7 @@ class ContactEmailTest {
         var sent = 0
         val viewModel = ContactViewModel(submit = {
             sent++
-        ContactReporter.Outcome.Success
+            ContactReporter.Outcome.Success
         })
         try {
             viewModel.setName("Ann")

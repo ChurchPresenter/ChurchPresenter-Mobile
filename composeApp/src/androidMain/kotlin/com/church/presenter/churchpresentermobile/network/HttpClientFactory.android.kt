@@ -13,8 +13,8 @@ private const val MAX_IMAGE_REQUESTS = 64
 
 private val lenientJson = Json {
     prettyPrint = true
-isLenient = true
-ignoreUnknownKeys = true
+    isLenient = true
+    ignoreUnknownKeys = true
 }
 
 actual fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
@@ -50,9 +50,9 @@ actual fun createImageHttpClient(): HttpClient = HttpClient(OkHttp) {
         config {
             dispatcher(
                 okhttp3.Dispatcher().apply {
-                maxRequests = MAX_IMAGE_REQUESTS
-                maxRequestsPerHost = ApiConstants.IMAGE_MAX_CONNECTIONS_PER_HOST
-            },
+                    maxRequests = MAX_IMAGE_REQUESTS
+                    maxRequestsPerHost = ApiConstants.IMAGE_MAX_CONNECTIONS_PER_HOST
+                },
             )
         }
     }

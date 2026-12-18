@@ -198,8 +198,8 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
                     analysis.setAnalyzer(
                         analysisExecutor,
                         QrAnalyzer { value ->
-                        mainExecutor.execute { currentOnScanned(value) }
-                    },
+                            mainExecutor.execute { currentOnScanned(value) }
+                        },
                     )
                 }
             var disposed = false

@@ -19,7 +19,7 @@ class WireContractTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
+        isLenient = true
     }
 
     // ── Songs ────────────────────────────────────────────────────────────

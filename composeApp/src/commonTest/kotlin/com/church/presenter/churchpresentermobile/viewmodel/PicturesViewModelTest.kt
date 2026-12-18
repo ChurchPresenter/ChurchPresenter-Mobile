@@ -452,14 +452,14 @@ class PicturesViewModelTest {
                 mockClient { respond(uploadedFolderJson, folderStatus) },
                 uploadClient = HttpClient(
                     MockEngine {
-                    uploaded += 1
-                    respond(
-                        """{"ok":true,"folder-id":"device_uploads",""" +
-                            """"image-index":$uploaded,"file-name":"p$uploaded.jpg"}""",
-                        uploadStatus,
-                        headersOf(HttpHeaders.ContentType, "application/json"),
-                    )
-                },
+                        uploaded += 1
+                        respond(
+                            """{"ok":true,"folder-id":"device_uploads",""" +
+                                """"image-index":$uploaded,"file-name":"p$uploaded.jpg"}""",
+                            uploadStatus,
+                            headersOf(HttpHeaders.ContentType, "application/json"),
+                        )
+                    },
                 ),
             )
         }

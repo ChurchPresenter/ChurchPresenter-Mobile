@@ -314,10 +314,10 @@ private fun VerseCard(
             Spacer(modifier = Modifier.weight(1f))
             if (isSelected) {
                 Tag(
-                text = stringResource(Res.string.label_live),
-                modifier = Modifier.testTag(UiTags.verseLivePill(index)),
-                intent = TagIntent.Success,
-            )
+                    text = stringResource(Res.string.label_live),
+                    modifier = Modifier.testTag(UiTags.verseLivePill(index)),
+                    intent = TagIntent.Success,
+                )
             }
         }
         Spacer(modifier = Modifier.height(AppTheme.spacing.spacing08))

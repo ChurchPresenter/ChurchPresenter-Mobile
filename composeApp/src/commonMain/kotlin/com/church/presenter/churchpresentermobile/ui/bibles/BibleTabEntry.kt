@@ -67,26 +67,26 @@ internal fun BibleTranslationPicker(
     var open by remember { mutableStateOf(false) }
     val choose: (String) -> Unit = { id ->
         choice.setActive(id)
-    open = false
+        open = false
     }
     val manage = onOpenBibles?.let { go ->
         {
-        open = false
-    go(BiblesPage.INSTALLED)
-    }
+            open = false
+            go(BiblesPage.INSTALLED)
+        }
     }
     val getMore = onOpenBibles?.let { go ->
         {
-        open = false
-    go(BiblesPage.GET)
-    }
+            open = false
+            go(BiblesPage.GET)
+        }
     }
     Box(
         Modifier.padding(
-        start = AppTheme.spacing.spacing16,
-        end = AppTheme.spacing.spacing16,
-        top = AppTheme.spacing.spacing10,
-    ),
+            start = AppTheme.spacing.spacing16,
+            end = AppTheme.spacing.spacing16,
+            top = AppTheme.spacing.spacing10,
+        ),
     ) {
         TranslationSelector(active, installed.size, onClick = { open = true }, open = open)
         if (open && twoPane) {

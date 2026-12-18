@@ -26,10 +26,10 @@ class BibleDownloadServiceTest {
     ): BibleDownloadService {
         val client = HttpClient(
             MockEngine { request ->
-            paths += request.url.encodedPath
-            keys += request.headers[ApiConstants.API_KEY_HEADER]
-            respond(body, status)
-        },
+                paths += request.url.encodedPath
+                keys += request.headers[ApiConstants.API_KEY_HEADER]
+                respond(body, status)
+            },
         )
         return BibleDownloadService(settings, client)
     }

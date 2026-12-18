@@ -52,9 +52,9 @@ class Sealing private constructor(private val key: AES.GCM.Key, private val inst
         val bytes = openBytes(record.box, record.id) ?: return null
         val service = runCatching {
             json.decodeFromString(
-            PlannedService.serializer(),
-            bytes.decodeToString(),
-        )
+                PlannedService.serializer(),
+                bytes.decodeToString(),
+            )
         }.getOrNull()
             ?: return null
         if (service.id != record.id) return null

@@ -76,7 +76,7 @@ private class IosDocumentPickerDelegate(
         val urls = didPickDocumentsAtURLs as List<NSURL>
         val url = urls.firstOrNull() ?: run {
             onFilePicked(null)
-        return
+            return
         }
 
         // Read on a background thread, then dispatch result to main queue

@@ -137,7 +137,7 @@ class PhotoLibraryTest {
         var asked = 0
         val library = PhotoLibrary(newId = { "id" }, downscale = {
             asked++
-        ByteArray(10)
+            ByteArray(10)
         })
 
         val photo = library.add("holiday.jpg", ByteArray(5_000_000))

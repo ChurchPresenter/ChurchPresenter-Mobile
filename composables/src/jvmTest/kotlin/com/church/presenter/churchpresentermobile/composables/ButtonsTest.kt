@@ -143,7 +143,7 @@ class ButtonsTest {
         waitForIdle()
         onNodeWithText("Cast").performMouseInput {
             press()
-        release()
+            release()
         }
         assertEquals(1, presses)
     }

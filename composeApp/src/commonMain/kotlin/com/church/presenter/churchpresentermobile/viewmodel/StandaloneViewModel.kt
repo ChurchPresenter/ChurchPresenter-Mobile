@@ -327,6 +327,6 @@ private const val TAG = "StandaloneViewModel"
 
 private val themeJson = Json {
     ignoreUnknownKeys = true
-isLenient = true
-encodeDefaults = true
+    isLenient = true
+    encodeDefaults = true
 }

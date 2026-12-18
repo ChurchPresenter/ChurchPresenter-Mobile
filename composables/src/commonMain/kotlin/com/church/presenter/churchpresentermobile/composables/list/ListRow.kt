@@ -89,10 +89,10 @@ fun ListRow(
                 .heightIn(min = listRowHeight(supporting, threeLine))
                 .then(
                     rememberFocusRing(
-                    interactionSource,
-                    enabled && tappable,
-                    AppTheme.radius.radius12,
-                    inside = true,
+                        interactionSource,
+                        enabled && tappable,
+                        AppTheme.radius.radius12,
+                        inside = true,
                     ),
                 )
                 .semantics { if (selected) this.selected = true }

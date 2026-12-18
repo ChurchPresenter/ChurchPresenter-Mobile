@@ -24,7 +24,7 @@ internal class FakeWebFetcher(private val bodies: Map<String, WebResponse>) : We
         url: String,
         headers: Map<
             String,
-        String,
+            String,
             >,
         onProgress: (Long, Long?) -> Unit,
     ): WebResponse {

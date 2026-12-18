@@ -34,7 +34,7 @@ import kotlinx.serialization.json.Json
  */
 private val json = Json {
     ignoreUnknownKeys = true
-encodeDefaults = true
+    encodeDefaults = true
 }
 
 internal fun picture(index: Int, fileName: String? = "photo-$index.jpg") =
@@ -82,28 +82,28 @@ internal class FakePictureDesktop(
 
     private fun client() = HttpClient(
         MockEngine { request ->
-        val path = request.url.encodedPath
-        if (path.endsWith("/upload")) {
-            uploads += request.body.toString()
-            if (uploadDelayMs > 0) delay(uploadDelayMs)
-            val body = upload
-            if (uploadStatus != HttpStatusCode.OK || body == null) {
-                respond("upload refused", HttpStatusCode.InternalServerError)
+            val path = request.url.encodedPath
+            if (path.endsWith("/upload")) {
+                uploads += request.body.toString()
+                if (uploadDelayMs > 0) delay(uploadDelayMs)
+                val body = upload
+                if (uploadStatus != HttpStatusCode.OK || body == null) {
+                    respond("upload refused", HttpStatusCode.InternalServerError)
+                } else {
+                    respond(json.encodeToString(UploadPhotoResponse.serializer(), body))
+                }
             } else {
-                respond(json.encodeToString(UploadPhotoResponse.serializer(), body))
+                folderRequests += path
+                val body = folder
+                if (folderStatus != HttpStatusCode.OK) {
+                    respond("boom", folderStatus)
+                } else if (body == null) {
+                    respond("{}")
+                } else {
+                    respond(json.encodeToString(PicturesFolder.serializer(), body))
+                }
             }
-        } else {
-            folderRequests += path
-            val body = folder
-            if (folderStatus != HttpStatusCode.OK) {
-                respond("boom", folderStatus)
-            } else if (body == null) {
-                respond("{}")
-            } else {
-                respond(json.encodeToString(PicturesFolder.serializer(), body))
-            }
-        }
-    },
+        },
     )
 
     fun viewModel(): PicturesViewModel {

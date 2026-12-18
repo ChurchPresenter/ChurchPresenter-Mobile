@@ -66,20 +66,20 @@ class LocalMediaPanesTest {
     ): MutableList<VideoAction> {
         setContent(
             themed {
-            Column {
-                LocalPlayerPane(
-                    state = state,
-                    status = LocalVideoStatus.READY,
-                    positionMs = positionMs,
-                    previewCue = null,
-                    thumbnailPath = null,
-                    onScreen = onScreen,
-                    blank = blank,
-                    onAction = { actions += it },
-                    phoneSoundAvailable = phoneSoundAvailable,
-                )
-            }
-        },
+                Column {
+                    LocalPlayerPane(
+                        state = state,
+                        status = LocalVideoStatus.READY,
+                        positionMs = positionMs,
+                        previewCue = null,
+                        thumbnailPath = null,
+                        onScreen = onScreen,
+                        blank = blank,
+                        onAction = { actions += it },
+                        phoneSoundAvailable = phoneSoundAvailable,
+                    )
+                }
+            },
         )
         return actions
     }
@@ -193,19 +193,19 @@ class LocalMediaPanesTest {
     fun aStillIsShownBeforeTheClipStarts() = runComposeUiTest {
         setContent(
             themed {
-            Column {
-                LocalPlayerPane(
-                    state = loaded,
-                    status = LocalVideoStatus.READY,
-                    positionMs = 0L,
-                    previewCue = null,
-                    thumbnailPath = "/data/videos/v1.jpg",
-                    onScreen = false,
-                    blank = true,
-                    onAction = {},
-                )
-            }
-        },
+                Column {
+                    LocalPlayerPane(
+                        state = loaded,
+                        status = LocalVideoStatus.READY,
+                        positionMs = 0L,
+                        previewCue = null,
+                        thumbnailPath = "/data/videos/v1.jpg",
+                        onScreen = false,
+                        blank = true,
+                        onAction = {},
+                    )
+                }
+            },
         )
         assertTrue(exists(VideoTags.PLAY_OVERLAY))
     }
@@ -232,21 +232,21 @@ class LocalMediaPanesTest {
     ) {
         setContent(
             themed {
-            Column {
-                LocalVideoListPane(
-                    videos = videos,
-                    loadedId = loadedId,
-                    loopingId = loopingId,
-                    supported = supported,
-                    importProgress = importProgress,
-                    thumbnailPath = { "/data/videos/${it.id}.jpg" },
-                    onSelect = { selected += it },
-                    onDelete = { deleted += it },
-                    onPicked = {},
-                    onPickError = {},
-                )
-            }
-        },
+                Column {
+                    LocalVideoListPane(
+                        videos = videos,
+                        loadedId = loadedId,
+                        loopingId = loopingId,
+                        supported = supported,
+                        importProgress = importProgress,
+                        thumbnailPath = { "/data/videos/${it.id}.jpg" },
+                        onSelect = { selected += it },
+                        onDelete = { deleted += it },
+                        onPicked = {},
+                        onPickError = {},
+                    )
+                }
+            },
         )
     }
 

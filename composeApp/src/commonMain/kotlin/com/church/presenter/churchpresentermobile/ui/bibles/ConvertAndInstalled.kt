@@ -460,7 +460,7 @@ internal fun InstalledList(
                     text = stringResource(Res.string.bibles_remove),
                     onClick = {
                         onRemove(bible.id)
-                    confirming = null
+                        confirming = null
                     },
                     modifier = Modifier.testTag(BiblesTags.REMOVE_CONFIRM),
                     hierarchy = ButtonHierarchy.Tertiary,

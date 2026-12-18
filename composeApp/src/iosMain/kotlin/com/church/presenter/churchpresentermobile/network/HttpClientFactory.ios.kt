@@ -12,8 +12,8 @@ import kotlin.time.Duration.Companion.seconds
 
 private val lenientJson = Json {
     prettyPrint = true
-isLenient = true
-ignoreUnknownKeys = true
+    isLenient = true
+    ignoreUnknownKeys = true
 }
 
 actual fun createHttpClient(): HttpClient = HttpClient(Darwin) {

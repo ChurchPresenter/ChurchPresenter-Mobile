@@ -44,11 +44,11 @@ class CcliReportScreenTest {
             if (seeded) {
                 ReportFixtures.log.songs.forEach {
                     clock = it.at
-                repository.recordSong(it.credit)
+                    repository.recordSong(it.credit)
                 }
                 ReportFixtures.log.verses.forEach {
                     clock = it.at
-                repository.recordVerse(it.credit)
+                    repository.recordVerse(it.credit)
                 }
                 clock = now
             }

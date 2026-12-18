@@ -106,7 +106,7 @@ class DictionaryViewModelTest {
         val asked = MutableStateFlow(0)
         val vm = vm(dictionary = {
             asked.value += 1
-        respond(entriesJson)
+            respond(entriesJson)
         })
         try {
             vm.entries.first { it.isNotEmpty() }
@@ -228,9 +228,9 @@ class DictionaryViewModelTest {
         val vm = vm(dictionary = { path ->
             if (path.contains("verses")) {
                 respond(
-                """{"number":"H1254","total":1,"verses":[{"bookName":"Genesis","chapter":1,"verse":1,""" +
-                    """"reference":"Genesis 1:1","text":"In the beginning"}]}""",
-            )
+                    """{"number":"H1254","total":1,"verses":[{"bookName":"Genesis","chapter":1,"verse":1,""" +
+                        """"reference":"Genesis 1:1","text":"In the beginning"}]}""",
+                )
             } else {
                 respond(entriesJson)
             }
@@ -422,7 +422,7 @@ class DictionaryViewModelTest {
         val asked = MutableStateFlow(0)
         val vm = vm(dictionary = {
             asked.value += 1
-        respond(entriesJson)
+            respond(entriesJson)
         })
         try {
             vm.entries.first { it.isNotEmpty() }
@@ -465,13 +465,13 @@ class DictionaryViewModelTest {
         val ws = FakeWsSender()
         val bibleClient = HttpClient(
             MockEngine { request ->
-            val isChapter = request.url.parameters["chapter"] != null
-            when {
-                isChapter && chapterFails -> respond("no", HttpStatusCode.InternalServerError)
-                isChapter -> respond(verses, headers = headersOf(HttpHeaders.ContentType, "application/json"))
-                else -> respond(books, headers = headersOf(HttpHeaders.ContentType, "application/json"))
-            }
-        },
+                val isChapter = request.url.parameters["chapter"] != null
+                when {
+                    isChapter && chapterFails -> respond("no", HttpStatusCode.InternalServerError)
+                    isChapter -> respond(verses, headers = headersOf(HttpHeaders.ContentType, "application/json"))
+                    else -> respond(books, headers = headersOf(HttpHeaders.ContentType, "application/json"))
+                }
+            },
         )
         return DictionaryViewModel(
             settings,

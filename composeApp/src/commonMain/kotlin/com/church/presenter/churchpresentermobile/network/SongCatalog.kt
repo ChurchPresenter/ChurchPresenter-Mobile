@@ -102,9 +102,9 @@ class SongCatalog(
             emptyFlow()
         } else {
             combine(mode, library.library) { current, data ->
-            data.songs.map(LocalSongAdapter::toSong)
-                .takeIf { current == AppMode.STANDALONE }
-        }.filterNotNull()
+                data.songs.map(LocalSongAdapter::toSong)
+                    .takeIf { current == AppMode.STANDALONE }
+            }.filterNotNull()
         }
 
     /**

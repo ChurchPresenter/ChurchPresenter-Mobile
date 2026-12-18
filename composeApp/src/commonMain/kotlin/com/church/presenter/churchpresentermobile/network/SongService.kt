@@ -35,7 +35,7 @@ private const val PLAIN_TEXT_LOG_CHARS = 80
 
 private val json = Json {
     ignoreUnknownKeys = true
-isLenient = true
+    isLenient = true
 }
 
 /**

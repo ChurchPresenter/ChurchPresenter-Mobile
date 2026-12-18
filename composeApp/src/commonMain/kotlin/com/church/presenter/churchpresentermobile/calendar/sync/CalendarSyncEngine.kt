@@ -200,7 +200,7 @@ class CalendarSyncEngine(
         for (id in doc.pendingPush) {
             val service = doc.serviceById(id) ?: run {
                 done += id
-            continue
+                continue
             }
             try {
                 client.putRecord(sealing.seal(service), ifRev = service.rev)

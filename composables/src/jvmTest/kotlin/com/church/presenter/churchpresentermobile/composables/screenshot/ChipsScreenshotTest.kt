@@ -82,10 +82,10 @@ class ChipsScreenshotTest {
             Sheet {
                 ChipColor.entries.forEach {
                     Tag(
-                it.name,
-                color = it,
-                icon = vectorResource(IconsRes.drawable.ic_music_note),
-            )
+                        it.name,
+                        color = it,
+                        icon = vectorResource(IconsRes.drawable.ic_music_note),
+                    )
                 }
             }
         }

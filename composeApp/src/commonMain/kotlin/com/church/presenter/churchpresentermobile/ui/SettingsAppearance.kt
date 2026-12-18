@@ -62,11 +62,11 @@ internal fun DeviceSection(draft: ServerDraft, edits: ServerDraftEdits) {
         GroupLabel(stringResource(Res.string.settings_this_device))
         LookCard(
             padding = PaddingValues(
-            start = AppTheme.spacing.spacing20,
-            end = AppTheme.spacing.spacing20,
-            top = AppTheme.spacing.spacing06,
-            bottom = AppTheme.spacing.spacing10,
-        ),
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing06,
+                bottom = AppTheme.spacing.spacing10,
+            ),
         ) {
             TextField(
                 value = draft.customDeviceName,

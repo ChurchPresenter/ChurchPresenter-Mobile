@@ -24,7 +24,7 @@ import kotlinx.serialization.json.Json
 
 private val json = Json {
     ignoreUnknownKeys = true
-encodeDefaults = true
+    encodeDefaults = true
 }
 
 /** Why a relay call did not go through, as the sync engine tells them apart. */

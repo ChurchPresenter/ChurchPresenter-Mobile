@@ -821,7 +821,7 @@ class BibleViewModelTest {
             catalog = BibleCatalog(mode, reader, LocalBibleRepository(InMemoryFileStorage()) { 1L }),
             serviceFactory = {
                 built++
-            BibleService(it, ws, mockClient { respond("{}") })
+                BibleService(it, ws, mockClient { respond("{}") })
             },
         )
         try {

@@ -118,8 +118,8 @@ class LibraryShareViewModelTest {
         val (vm, repository) = fixture()
         repository.upsertSong(
             song("mine").copy(
-            sections = listOf(LocalSongSection(SectionType.VERSE, "my words")),
-        ),
+                sections = listOf(LocalSongSection(SectionType.VERSE, "my words")),
+            ),
         )
         val incoming = song("theirs").copy(
             sections = listOf(LocalSongSection(SectionType.VERSE, "their words")),
@@ -136,8 +136,8 @@ class LibraryShareViewModelTest {
         val (vm, repository) = fixture()
         repository.upsertSong(
             song("mine").copy(
-            sections = listOf(LocalSongSection(SectionType.VERSE, "my words")),
-        ),
+                sections = listOf(LocalSongSection(SectionType.VERSE, "my words")),
+            ),
         )
         val incoming = song("theirs").copy(
             sections = listOf(LocalSongSection(SectionType.VERSE, "their words")),

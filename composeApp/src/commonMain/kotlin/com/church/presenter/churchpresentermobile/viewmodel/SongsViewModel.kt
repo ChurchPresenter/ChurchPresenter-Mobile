@@ -333,7 +333,7 @@ class SongsViewModel(
 
         val song = songs.firstOrNull { s ->
             s.title.equals(title, ignoreCase = true) &&
-            (book == null || s.bookName?.equals(book, ignoreCase = true) == true)
+                (book == null || s.bookName?.equals(book, ignoreCase = true) == true)
         } ?: songs.firstOrNull { s ->
             s.title.equals(title, ignoreCase = true)
         }

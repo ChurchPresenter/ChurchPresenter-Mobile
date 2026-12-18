@@ -245,22 +245,22 @@ private fun SelectPanel(
         label = stringResource(Res.string.canvas_snap_to_grid),
         checked = select.snapToGrid,
         onCheckedChange = {
-        onOptions(options.copy(select = select.copy(snapToGrid = it)))
-    },
+            onOptions(options.copy(select = select.copy(snapToGrid = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_smart_guides),
         checked = select.smartGuides,
         onCheckedChange = {
-        onOptions(options.copy(select = select.copy(smartGuides = it)))
-    },
+            onOptions(options.copy(select = select.copy(smartGuides = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_select_locked),
         checked = select.selectLocked,
         onCheckedChange = {
-        onOptions(options.copy(select = select.copy(selectLocked = it)))
-    },
+            onOptions(options.copy(select = select.copy(selectLocked = it)))
+        },
     )
     PanelSectionLabel(stringResource(Res.string.canvas_section_arrange))
     FlowRow(
@@ -320,8 +320,8 @@ private fun LassoPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
             label = stringResource(Res.string.canvas_include_partial),
             checked = lasso.partial,
             onCheckedChange = {
-            onOptions(options.copy(lasso = lasso.copy(partial = it)))
-        },
+                onOptions(options.copy(lasso = lasso.copy(partial = it)))
+            },
         )
     }
 }
@@ -379,8 +379,8 @@ private fun PenPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions) 
         label = stringResource(Res.string.canvas_pressure),
         checked = pen.pressure,
         onCheckedChange = {
-        onOptions(options.copy(pen = pen.copy(pressure = it)))
-    },
+            onOptions(options.copy(pen = pen.copy(pressure = it)))
+        },
     )
 }
 
@@ -426,15 +426,15 @@ private fun HighlighterPanel(options: CanvasToolOptions, onOptions: (CanvasToolO
         label = stringResource(Res.string.canvas_straight_only),
         checked = marker.straightOnly,
         onCheckedChange = {
-        onOptions(options.copy(highlighter = marker.copy(straightOnly = it)))
-    },
+            onOptions(options.copy(highlighter = marker.copy(straightOnly = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_draw_behind),
         checked = marker.behindInk,
         onCheckedChange = {
-        onOptions(options.copy(highlighter = marker.copy(behindInk = it)))
-    },
+            onOptions(options.copy(highlighter = marker.copy(behindInk = it)))
+        },
     )
 }
 
@@ -485,8 +485,8 @@ private fun EraserPanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
         label = stringResource(Res.string.canvas_erase_highlighter_only),
         checked = eraser.highlighterOnly,
         onCheckedChange = {
-        onOptions(options.copy(eraser = eraser.copy(highlighterOnly = it)))
-    },
+            onOptions(options.copy(eraser = eraser.copy(highlighterOnly = it)))
+        },
     )
     StandardButton(
         text = stringResource(Res.string.canvas_clear_page),

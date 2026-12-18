@@ -84,7 +84,7 @@ private class IosMediaPickerDelegate(
         val urls = didPickDocumentsAtURLs as List<NSURL>
         val url = urls.firstOrNull() ?: run {
             onFilePicked(null)
-        return
+            return
         }
 
         NSOperationQueue().addOperationWithBlock {

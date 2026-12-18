@@ -89,7 +89,7 @@ class LocalPhotosViewModelTest {
         var next = 0
         val library = PhotoLibrary(newId = { "photo-${next++}" }, downscale = {
             shrunkOnWorker += onWorker
-        it
+            it
         })
         val vm = LocalPhotosViewModel(library, engine(), imageWork = worker)
 

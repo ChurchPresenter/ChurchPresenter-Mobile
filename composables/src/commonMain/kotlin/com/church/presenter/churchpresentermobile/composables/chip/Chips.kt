@@ -72,10 +72,10 @@ fun FilterChip(
             label = { ChipLabel(label) },
             modifier = modifier.then(
                 rememberFocusRing(
-                interactionSource,
-                enabled,
-                null,
-                height = MobileChipDefaults.Height,
+                    interactionSource,
+                    enabled,
+                    null,
+                    height = MobileChipDefaults.Height,
                 ),
             ),
             enabled = enabled,
@@ -134,10 +134,10 @@ fun ActionChip(
             label = { ChipLabel(label) },
             modifier = modifier.then(
                 rememberFocusRing(
-                interactionSource,
-                enabled,
-                null,
-                height = MobileChipDefaults.Height,
+                    interactionSource,
+                    enabled,
+                    null,
+                    height = MobileChipDefaults.Height,
                 ),
             ),
             enabled = enabled,
@@ -186,10 +186,10 @@ fun InputChip(
             label = { ChipLabel(label) },
             modifier = modifier.then(
                 rememberFocusRing(
-                interactionSource,
-                enabled && onClick != null,
-                null,
-                height = MobileChipDefaults.Height,
+                    interactionSource,
+                    enabled && onClick != null,
+                    null,
+                    height = MobileChipDefaults.Height,
                 ),
             ),
             enabled = enabled,

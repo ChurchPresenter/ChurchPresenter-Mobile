@@ -31,8 +31,8 @@ class BottomTabBarTest {
     fun theRemoteStripRendersEveryRemoteTab() = runComposeUiTest {
         setContent(
             themed {
-            BottomTabBar(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = AppTab.forMode(AppMode.REMOTE))
-        },
+                BottomTabBar(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = AppTab.forMode(AppMode.REMOTE))
+            },
         )
 
         // Labels come from string resources, so assert by count rather than text.
@@ -45,8 +45,8 @@ class BottomTabBarTest {
         val tabs = AppTab.forMode(AppMode.REMOTE)
         setContent(
             themed {
-            BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
-        },
+                BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
+            },
         )
 
         val clickable = onAllNodes(hasClickAction()).fetchSemanticsNodes().size
@@ -59,8 +59,8 @@ class BottomTabBarTest {
         var picked: AppTab? = null
         setContent(
             themed {
-            BottomTabBar(selectedTab = tabs.first(), onTabSelected = { picked = it }, tabs = tabs)
-        },
+                BottomTabBar(selectedTab = tabs.first(), onTabSelected = { picked = it }, tabs = tabs)
+            },
         )
 
         onAllNodes(hasClickAction())[tabs.lastIndex].performClick()
@@ -73,8 +73,8 @@ class BottomTabBarTest {
         val tabs = AppTab.forMode(AppMode.STANDALONE)
         setContent(
             themed {
-            BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
-        },
+                BottomTabBar(selectedTab = tabs.first(), onTabSelected = {}, tabs = tabs)
+            },
         )
 
         assertTrue(AppTab.LIBRARY in tabs)

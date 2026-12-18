@@ -66,22 +66,22 @@ class SongSyncOutcomeTest {
         val settings = AppSettings(InMemorySettingsStorage())
         val client = HttpClient(
             MockEngine { request ->
-            val path = request.url.encodedPath
-            when {
-                path.endsWith("/songs") ->
-                    if (catalogueStatus != HttpStatusCode.OK) {
-                        respond("boom", catalogueStatus)
-                    } else {
-                        respond(catalogue)
-                    }
-                else ->
-                    if (detailStatus != HttpStatusCode.OK) {
-                        respond("boom", detailStatus)
-                    } else {
-                        respond(detail(path.substringAfterLast('/')))
-                    }
-            }
-        },
+                val path = request.url.encodedPath
+                when {
+                    path.endsWith("/songs") ->
+                        if (catalogueStatus != HttpStatusCode.OK) {
+                            respond("boom", catalogueStatus)
+                        } else {
+                            respond(catalogue)
+                        }
+                    else ->
+                        if (detailStatus != HttpStatusCode.OK) {
+                            respond("boom", detailStatus)
+                        } else {
+                            respond(detail(path.substringAfterLast('/')))
+                        }
+                }
+            },
         )
         val service = SongService(settings, FakeWsSender(), client)
         return LibrarySyncViewModel(repository, settings, service) to repository

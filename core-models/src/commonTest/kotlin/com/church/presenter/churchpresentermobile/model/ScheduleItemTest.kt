@@ -226,11 +226,11 @@ class ScheduleItemTest {
             "b1",
             ScheduleItem(
                 id = "b1",
-            type = "bible",
-            bookNameCamel = "John",
-            verseNumberCamel = 16,
+                type = "bible",
+                bookNameCamel = "John",
+                verseNumberCamel = 16,
             )
-            .displayTitle,
+                .displayTitle,
         )
     }
 

@@ -121,18 +121,18 @@ internal fun SettingsPage(
             .padding(
                 if (twoPane) {
                     PaddingValues(
-                    start = AppTheme.spacing.spacing40,
-                    end = AppTheme.spacing.spacing40,
-                    top = AppTheme.spacing.spacing28,
-                    bottom = AppTheme.spacing.spacing40,
-                )
+                        start = AppTheme.spacing.spacing40,
+                        end = AppTheme.spacing.spacing40,
+                        top = AppTheme.spacing.spacing28,
+                        bottom = AppTheme.spacing.spacing40,
+                    )
                 } else {
                     PaddingValues(
-                    start = AppTheme.spacing.spacing20,
-                    end = AppTheme.spacing.spacing20,
-                    top = AppTheme.spacing.spacing10,
-                    bottom = AppTheme.spacing.spacing32,
-                )
+                        start = AppTheme.spacing.spacing20,
+                        end = AppTheme.spacing.spacing20,
+                        top = AppTheme.spacing.spacing10,
+                        bottom = AppTheme.spacing.spacing32,
+                    )
                 },
             ),
     ) {

@@ -23,7 +23,7 @@ import kotlinx.serialization.json.Json
 private const val TAG = "QAService"
 private val json = Json {
     ignoreUnknownKeys = true
-isLenient = true
+    isLenient = true
 }
 
 class QAService(

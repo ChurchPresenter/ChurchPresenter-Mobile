@@ -64,20 +64,20 @@ class BibleSyncShapesTest {
         init {
             val client = HttpClient(
                 MockEngine { request ->
-                val path = request.url.encodedPath
-                if (path.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
-                    if (manifestStatus != HttpStatusCode.OK) {
-                        respond("boom", manifestStatus)
+                    val path = request.url.encodedPath
+                    if (path.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
+                        if (manifestStatus != HttpStatusCode.OK) {
+                            respond("boom", manifestStatus)
+                        } else {
+                            respond(manifest, HttpStatusCode.OK)
+                        }
                     } else {
-                        respond(manifest, HttpStatusCode.OK)
+                        delay(delayMs)
+                        val index = path.substringAfterLast('/').toIntOrNull() ?: 0
+                        bodyFor(index)?.let { respond(it) }
+                            ?: respond("boom", HttpStatusCode.InternalServerError)
                     }
-                } else {
-                    delay(delayMs)
-                    val index = path.substringAfterLast('/').toIntOrNull() ?: 0
-                    bodyFor(index)?.let { respond(it) }
-                        ?: respond("boom", HttpStatusCode.InternalServerError)
-                }
-            },
+                },
             )
             viewModel = BibleSyncViewModel(repository, settings, BibleDownloadService(settings, client))
             choice = BibleChoiceViewModel(repository)

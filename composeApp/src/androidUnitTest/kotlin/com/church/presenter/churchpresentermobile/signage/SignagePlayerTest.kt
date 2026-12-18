@@ -455,7 +455,7 @@ class SignagePlayerTest {
         val asked = ArrayList<String>()
         val player = SignagePlayer(store, sync = {
             asked += it
-        SyncResult.UpToDate
+            SyncResult.UpToDate
         }, now = { Instant.EPOCH })
 
         assertEquals(SessionNext.STAY, player.handle(ServerMessage.ManifestChanged("v2"), "10.0.0.7:8765"))
@@ -469,7 +469,7 @@ class SignagePlayerTest {
         val asked = ArrayList<String>()
         val player = SignagePlayer(store, sync = {
             asked += it
-        SyncResult.UpToDate
+            SyncResult.UpToDate
         }, now = { Instant.EPOCH })
 
         player.handle(ServerMessage.Wipe, "a:1")

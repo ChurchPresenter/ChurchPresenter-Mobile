@@ -88,8 +88,8 @@ class BibleCatalog(
             mode.map { it == AppMode.STANDALONE }
         } else {
             combine(mode, bibles.index) { current, index ->
-            current == AppMode.STANDALONE && index.isEmpty
-        }
+                current == AppMode.STANDALONE && index.isEmpty
+            }
         }
 
     /**

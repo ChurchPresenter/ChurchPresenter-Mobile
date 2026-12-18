@@ -150,9 +150,9 @@ private fun CatalogOverline(ui: CatalogUi) {
                 stringResource(Res.string.bibles_catalog_updated_today)
             } else {
                 stringResource(
-                Res.string.bibles_catalog_updated_days,
-                days.toInt(),
-            )
+                    Res.string.bibles_catalog_updated_days,
+                    days.toInt(),
+                )
             },
             color = colors.muted,
             style = AppTheme.typography.caption,

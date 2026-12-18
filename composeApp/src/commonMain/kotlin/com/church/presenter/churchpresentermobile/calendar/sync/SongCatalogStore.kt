@@ -33,8 +33,8 @@ private data class StoredCatalog(val records: Map<String, CatalogRecord> = empty
 class SongCatalogStore(private val storage: FileStore = createFileStore()) {
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
-    explicitNulls = false
+        encodeDefaults = true
+        explicitNulls = false
     }
 
     private val _records = MutableStateFlow<Map<String, CatalogRecord>>(emptyMap())

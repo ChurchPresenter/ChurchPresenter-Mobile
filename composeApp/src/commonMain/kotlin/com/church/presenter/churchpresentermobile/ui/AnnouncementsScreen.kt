@@ -461,11 +461,11 @@ private fun SwatchGroup(
             ) {
                 if (!isCustom) {
                     Icon(
-                    vectorResource(IconsRes.drawable.ic_palette_outlined),
-                    contentDescription = stringResource(Res.string.cd_custom_color),
-                    tint = colors.muted,
-                    modifier = Modifier.size(16.dp),
-                )
+                        vectorResource(IconsRes.drawable.ic_palette_outlined),
+                        contentDescription = stringResource(Res.string.cd_custom_color),
+                        tint = colors.muted,
+                        modifier = Modifier.size(16.dp),
+                    )
                 }
             }
         }

@@ -85,9 +85,9 @@ class PresentationsViewModelRequestsTest {
         val vm = vm(
             settings = settings,
             client = mockClient {
-            requests++
-        respond(listJson)
-        },
+                requests++
+                respond(listJson)
+            },
         )
         try {
             advanceUntilIdle()

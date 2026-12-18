@@ -26,7 +26,7 @@ private const val UPLOAD_BODY_LOG_CHARS = 200
 
 private val json = Json {
     ignoreUnknownKeys = true
-isLenient = true
+    isLenient = true
 }
 
 /**

@@ -205,7 +205,7 @@ class ScheduleViewModelTest {
         val asked = MutableStateFlow(0)
         val vm = liveVm {
             asked.value += 1
-        respond(scheduleJson)
+            respond(scheduleJson)
         }
         try {
             vm.items.first { it.isNotEmpty() }

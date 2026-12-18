@@ -320,9 +320,9 @@ class BibleDownloadsScreenshotTest {
                 null
             } else {
                 PickedBible(
-                "SF_2009-01-20_UKR_UKROGIENKO.xml",
-                5_400_000,
-            )
+                    "SF_2009-01-20_UKR_UKROGIENKO.xml",
+                    5_400_000,
+                )
             },
             phase = phase,
             title = "Біблія (Огієнко)",

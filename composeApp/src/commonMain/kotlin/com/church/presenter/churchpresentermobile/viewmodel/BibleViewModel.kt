@@ -372,7 +372,7 @@ class BibleViewModel(
             it.displayName.equals(bookName, ignoreCase = true)
         } ?: books.firstOrNull {
             it.bookName?.equals(bookName, ignoreCase = true) == true ||
-            it.name?.equals(bookName, ignoreCase = true) == true
+                it.name?.equals(bookName, ignoreCase = true) == true
         }
         if (book == null) {
             Logger.d(TAG, "tryProcessPendingNav — book '$bookName' not found in ${books.size} books")

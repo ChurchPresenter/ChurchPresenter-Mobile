@@ -29,8 +29,8 @@ private const val UPLOAD_BODY_LOG_CHARS = 200
 // falls back to "local" and tries to open the URL as a file path (nothing plays).
 private val json = Json {
     ignoreUnknownKeys = true
-isLenient = true
-encodeDefaults = true
+    isLenient = true
+    encodeDefaults = true
 }
 
 /**

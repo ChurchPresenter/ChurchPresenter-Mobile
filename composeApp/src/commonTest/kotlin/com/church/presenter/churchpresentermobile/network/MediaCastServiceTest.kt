@@ -201,12 +201,12 @@ class MediaCastServiceTest {
         FakeWsSender(),
         uploadClient = HttpClient(
             MockEngine { request ->
-            capture(request.url.toString())
-            // MockEngine does not drain a WriteChannelContent on its own, so the
-            // streaming body — and with it the progress callback — would never run.
-            (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
-            respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
-        },
+                capture(request.url.toString())
+                // MockEngine does not drain a WriteChannelContent on its own, so the
+                // streaming body — and with it the progress callback — would never run.
+                (request.body as? OutgoingContent.WriteChannelContent)?.writeTo(ByteChannel())
+                respond(body, status, headersOf(HttpHeaders.ContentType, "application/json"))
+            },
         ),
     )
 

@@ -178,8 +178,8 @@ internal fun lazyListThumb(
     val height = max(viewportHeight * (visibleCount / total).coerceIn(0f, 1f), minThumbHeight)
     val progress = (
         (scroll.firstIndex + scroll.firstOffset / avgItemHeight) /
-        (total - visibleCount).coerceAtLeast(1f)
-    ).coerceIn(0f, 1f)
+            (total - visibleCount).coerceAtLeast(1f)
+        ).coerceIn(0f, 1f)
     return ScrollThumb(top = progress * (viewportHeight - height), height = height)
 }
 
@@ -207,8 +207,8 @@ internal fun lazyGridThumb(
     val height = max(viewportHeight * (visibleRowCount / totalRows).coerceIn(0f, 1f), minThumbHeight)
     val progress = (
         (scroll.firstIndex / columns + scroll.firstOffset / rowHeight) /
-        (totalRows - visibleRowCount).coerceAtLeast(1f)
-    ).coerceIn(0f, 1f)
+            (totalRows - visibleRowCount).coerceAtLeast(1f)
+        ).coerceIn(0f, 1f)
     return ScrollThumb(top = progress * (viewportHeight - height), height = height)
 }
 

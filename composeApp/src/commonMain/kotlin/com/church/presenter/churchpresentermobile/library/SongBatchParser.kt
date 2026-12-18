@@ -31,7 +31,7 @@ object SongBatchParser {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
+        isLenient = true
     }
 
     private val separator = Regex(

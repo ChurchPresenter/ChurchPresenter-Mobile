@@ -183,11 +183,11 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
     val look = LocalAppColors.current
     Column(
         modifier = modifier.padding(
-        start = AppTheme.spacing.spacing28,
-        end = AppTheme.spacing.spacing28,
-        top = AppTheme.spacing.spacing28,
-        bottom = AppTheme.spacing.spacing28,
-    ),
+            start = AppTheme.spacing.spacing28,
+            end = AppTheme.spacing.spacing28,
+            top = AppTheme.spacing.spacing28,
+            bottom = AppTheme.spacing.spacing28,
+        ),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -214,9 +214,9 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
         )
         Box(
             Modifier.padding(
-            top = AppTheme.spacing.spacing20,
-            bottom = AppTheme.spacing.spacing16,
-        ),
+                top = AppTheme.spacing.spacing20,
+                bottom = AppTheme.spacing.spacing16,
+            ),
         ) { HorizontalDivider() }
         Eyebrow(stringResource(Res.string.start_great_for), tint)
         Column(
@@ -228,7 +228,7 @@ internal fun TabletModeBody(mode: AppMode, tint: Color, modifier: Modifier = Mod
                     Icon(
                         vectorResource(IconsRes.drawable.ic_check),
                         contentDescription = null,
-                                    modifier = Modifier.padding(top = AppTheme.spacing.spacing02).size(16.dp),
+                        modifier = Modifier.padding(top = AppTheme.spacing.spacing02).size(16.dp),
                     )
                     Text(
                         stringResource(line),

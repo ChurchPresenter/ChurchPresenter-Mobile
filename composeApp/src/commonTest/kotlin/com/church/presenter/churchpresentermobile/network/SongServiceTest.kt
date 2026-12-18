@@ -86,11 +86,11 @@ class SongServiceTest {
             AppSettings(InMemorySettingsStorage()),
             FakeWsSender(),
             mockClient { path ->
-            requested = path
-            respond(
-                """{"books":[{"songbook":"Hymnal","songs":[{"n":"42","t":"Grace","s":270},{"n":"7","t":"Unsung"}]}]}""",
-            )
-        },
+                requested = path
+                respond(
+                    """{"books":[{"songbook":"Hymnal","songs":[{"n":"42","t":"Grace","s":270},{"n":"7","t":"Unsung"}]}]}""",
+                )
+            },
         )
 
         val books = svc.getSongCatalog().getOrThrow()
@@ -112,9 +112,9 @@ class SongServiceTest {
             settings,
             FakeWsSender(),
             mockClient { path ->
-            requested = path
-            respond("""{"number":"42","title":"Grace","text":"line"}""")
-        },
+                requested = path
+                respond("""{"number":"42","title":"Grace","text":"line"}""")
+            },
         )
 
         svc.getSongDetail("42", null, -1, null).getOrThrow()
@@ -132,9 +132,9 @@ class SongServiceTest {
             settings,
             FakeWsSender(),
             mockClient { path ->
-            requested = path
-            respond("""{"title":"Grace","text":"line"}""")
-        },
+                requested = path
+                respond("""{"title":"Grace","text":"line"}""")
+            },
         )
 
         svc.getSongDetail("", null, -1, "Grace").getOrThrow()

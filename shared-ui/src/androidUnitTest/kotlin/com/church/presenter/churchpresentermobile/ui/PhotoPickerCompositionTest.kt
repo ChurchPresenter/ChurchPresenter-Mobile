@@ -28,7 +28,7 @@ class PhotoPickerCompositionTest {
         val composition = composeOnce(backgroundScope.coroutineContext, context, registry) {
             PhotoPickerLauncher(onPhotoPicked = {
                 picked += it
-            done.complete(Unit)
+                done.complete(Unit)
             }) { launch = it }
         }
 

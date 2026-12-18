@@ -43,7 +43,7 @@ actual fun TextDocumentPicker(
     ) { uri ->
         if (uri == null) {
             onPicked(null)
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that file", onPicked, onError) {
@@ -68,7 +68,7 @@ actual fun BinaryDocumentPicker(
     ) { uri ->
         if (uri == null) {
             onPicked(null)
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that file", onPicked, onError) {
@@ -94,7 +94,7 @@ actual fun MultiDocumentPicker(
     ) { uris ->
         if (uris.isEmpty()) {
             onPicked(emptyList())
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
 
         scope.deliverHymnFiles(Dispatchers.IO, context.contentResolver, uris, onPicked, onError)
@@ -117,7 +117,7 @@ actual fun ImageFilePicker(
     ) { uri ->
         if (uri == null) {
             onPicked(null)
-        return@rememberLauncherForActivityResult
+            return@rememberLauncherForActivityResult
         }
 
         scope.deliverPick(Dispatchers.IO, "Could not read that picture", onPicked, onError) {

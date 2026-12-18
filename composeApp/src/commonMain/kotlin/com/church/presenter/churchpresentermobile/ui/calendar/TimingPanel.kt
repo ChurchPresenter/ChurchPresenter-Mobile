@@ -91,7 +91,7 @@ data class TimingDraft(
             val rowMinutes = timing.startAt.takeIf { it.isNotEmpty() }?.let(::minutesOfDay)
             return TimingDraft(
                 startOffsetMinutes =
-                    if (rowMinutes != null && startMinutes != null) rowMinutes - startMinutes else null,
+                if (rowMinutes != null && startMinutes != null) rowMinutes - startMinutes else null,
                 followsPrevious = timing.followsPrevious,
                 runSeconds = plannedSeconds,
                 repeats = timing.repeats,

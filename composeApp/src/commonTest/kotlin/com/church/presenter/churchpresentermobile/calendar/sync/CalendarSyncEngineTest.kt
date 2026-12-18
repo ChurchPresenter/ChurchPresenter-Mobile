@@ -40,7 +40,7 @@ class CalendarSyncEngineTest {
     )
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     /** The relay, as far as one phone can tell: records by id, a revision counter, the keys it expects. */
@@ -213,7 +213,7 @@ class CalendarSyncEngineTest {
         val book = CatalogRecord("Hymnal", songs = listOf(CatalogSong("42", "Here I Am to Worship", 270)))
         val json = Json {
             encodeDefaults = true
-        explicitNulls = false
+            explicitNulls = false
         }
         val box = sealing().sealText(json.encodeToString(CatalogRecord.serializer(), book), "catalog:Hymnal-cf49adf4")
         relay.rev += 1

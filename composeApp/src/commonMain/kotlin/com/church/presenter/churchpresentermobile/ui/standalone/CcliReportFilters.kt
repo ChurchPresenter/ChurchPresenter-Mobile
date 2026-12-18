@@ -200,7 +200,7 @@ private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit,
                     text = year.toString(),
                     onClick = {
                         onPick(year)
-                    expanded = false
+                        expanded = false
                     },
                     modifier = Modifier.testTag(ReportTags.year(year)),
                 )
@@ -240,7 +240,7 @@ private fun DateButton(
             initial = day,
             onPick = {
                 onPick(it)
-            picking = false
+                picking = false
             },
             onDismiss = { picking = false },
             labels = DatePickerLabels(
@@ -280,7 +280,7 @@ private fun ContentFilterMenu(
                 text = allLabel,
                 onClick = {
                     onPick(null)
-                expanded = false
+                    expanded = false
                 },
                 modifier = Modifier.testTag(ReportTags.filterOption(null)),
                 selected = selected == null,
@@ -290,7 +290,7 @@ private fun ContentFilterMenu(
                     text = nameOf(option),
                     onClick = {
                         onPick(option)
-                    expanded = false
+                        expanded = false
                     },
                     modifier = Modifier.testTag(ReportTags.filterOption(option)),
                     selected = option == selected,

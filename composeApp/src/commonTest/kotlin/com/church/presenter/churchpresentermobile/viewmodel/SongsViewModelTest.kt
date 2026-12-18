@@ -83,9 +83,9 @@ class SongsViewModelTest {
         assertTrue(res.any { it.number == sample.number })
         assertTrue(
             res.all {
-            it.number.startsWith(sample.number, ignoreCase = true) ||
-                it.title.contains(sample.number, ignoreCase = true)
-        },
+                it.number.startsWith(sample.number, ignoreCase = true) ||
+                    it.title.contains(sample.number, ignoreCase = true)
+            },
         )
     }
 
@@ -131,9 +131,9 @@ class SongsViewModelTest {
         assertTrue(res.any { it.title == sample.title })
         assertTrue(
             res.all {
-            it.number.startsWith(fragment, ignoreCase = true) ||
-                it.title.contains(fragment, ignoreCase = true)
-        },
+                it.number.startsWith(fragment, ignoreCase = true) ||
+                    it.title.contains(fragment, ignoreCase = true)
+            },
         )
     }
 
@@ -360,8 +360,8 @@ class SongsViewModelTest {
             settings,
             ws,
             mockClient { path ->
-            if (path.contains("/songs/")) respond(detailJson) else respond(catalogueJson)
-        },
+                if (path.contains("/songs/")) respond(detailJson) else respond(catalogueJson)
+            },
         )
         return SongsViewModel(
             appSettings = settings,
@@ -857,12 +857,12 @@ class SongsViewModelTest {
             settings,
             ws,
             mockClient { path ->
-            if (path.contains("/songs/")) {
-                respond("boom", HttpStatusCode.InternalServerError)
-            } else {
-                respond(catalogueJson)
-            }
-        },
+                if (path.contains("/songs/")) {
+                    respond("boom", HttpStatusCode.InternalServerError)
+                } else {
+                    respond(catalogueJson)
+                }
+            },
         )
         val vm = SongsViewModel(
             appSettings = settings,
@@ -1042,13 +1042,13 @@ class SongsViewModelTest {
             settings,
             ws,
             mockClient { path ->
-            if (path.contains("/songs/")) {
-                respond(detailJson)
-            } else {
-                requests.value += 1
-                respond(catalogueJson)
-            }
-        },
+                if (path.contains("/songs/")) {
+                    respond(detailJson)
+                } else {
+                    requests.value += 1
+                    respond(catalogueJson)
+                }
+            },
         )
         val vm = SongsViewModel(
             appSettings = settings,
@@ -1078,13 +1078,13 @@ class SongsViewModelTest {
             settings,
             ws,
             mockClient { path ->
-            if (path.contains("/songs/")) {
-                respond(detailJson)
-            } else {
-                requests.value += 1
-                respond(catalogueJson)
-            }
-        },
+                if (path.contains("/songs/")) {
+                    respond(detailJson)
+                } else {
+                    requests.value += 1
+                    respond(catalogueJson)
+                }
+            },
         )
         return SongsViewModel(
             appSettings = settings,

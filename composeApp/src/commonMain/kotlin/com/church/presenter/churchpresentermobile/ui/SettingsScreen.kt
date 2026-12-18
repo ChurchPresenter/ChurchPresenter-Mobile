@@ -518,10 +518,10 @@ internal fun ModeSwitchDialog(
 ) {
     AlertDialog(
         title = when (target) {
-                    AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_title)
-                    AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_title)
-                    AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_title)
-                },
+            AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_title)
+            AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_title)
+            AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_title)
+        },
         onDismissRequest = onDismiss,
         confirm = {
             StandardButton(
@@ -532,10 +532,10 @@ internal fun ModeSwitchDialog(
             )
         },
         text = when (target) {
-                        AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_body)
-                        AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_body)
-                        AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_body)
-                    },
+            AppMode.STANDALONE -> stringResource(Res.string.mode_switch_confirm_body)
+            AppMode.REMOTE -> stringResource(Res.string.mode_switch_to_remote_body)
+            AppMode.CALENDAR -> stringResource(Res.string.mode_switch_to_calendar_body)
+        },
         dismiss = {
             StandardButton(
                 text = stringResource(Res.string.mode_switch_cancel),

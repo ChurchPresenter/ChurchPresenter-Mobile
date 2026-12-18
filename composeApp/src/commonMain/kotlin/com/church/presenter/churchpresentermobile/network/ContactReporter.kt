@@ -77,7 +77,7 @@ object ContactReporter {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     private val http by lazy { createHttpClient() }

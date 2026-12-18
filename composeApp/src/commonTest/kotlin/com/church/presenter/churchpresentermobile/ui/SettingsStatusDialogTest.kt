@@ -33,9 +33,9 @@ class SettingsStatusDialogTest {
         var open by remember { mutableStateOf(true) }
         if (open) {
             ServerStatusDialog(statusViewModel = vm, onDismiss = {
-            open = false
-        onDismiss()
-        })
+                open = false
+                onDismiss()
+            })
         }
     }
 

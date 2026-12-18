@@ -89,7 +89,7 @@ internal fun <T : Any> CoroutineScope.deliverPick(
             .onSuccess(onPicked)
             .onFailure {
                 onPicked(null)
-            onError(it.message ?: fallback)
+                onError(it.message ?: fallback)
             }
     }
 }

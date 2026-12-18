@@ -897,13 +897,13 @@ fun App(
     LaunchedEffect(pendingWebUrl) {
         pendingWebUrl?.let {
             webViewModel.setUrl(it)
-        pendingWebUrl = null
+            pendingWebUrl = null
         }
     }
     LaunchedEffect(pendingAnnouncement) {
         pendingAnnouncement?.let {
             announcementsViewModel.preload(it)
-        pendingAnnouncement = null
+            pendingAnnouncement = null
         }
     }
     LaunchedEffect(pendingDictionaryQuery) {
@@ -962,7 +962,7 @@ fun App(
                 onContinue = { showStatusScreen = false },
                 onOpenSettings = {
                     showStatusScreen = false
-                showSettings = true
+                    showSettings = true
                 },
                 twoPane = twoPane,
             )
@@ -1002,11 +1002,11 @@ fun App(
                 videos = videoLibrary,
                 onCollapse = {
                     liveBarCollapsed = true
-                appSettings.liveBarCollapsed = true
+                    appSettings.liveBarCollapsed = true
                 },
                 onOpenScreens = {
                     settingsSection = SettingsSection.DISPLAY
-                showSettings = true
+                    showSettings = true
                 },
             )
         }
@@ -1014,19 +1014,19 @@ fun App(
             if (appMode == AppMode.STANDALONE && liveBarCollapsed) {
                 (
                     {
-                LiveChip(
-                    engine = standaloneEngine,
-                    registry = sinkRegistry,
-                    settings = appSettings,
-                    photos = photoLibrary,
-                    videos = videoLibrary,
-                    onExpand = {
-                        liveBarCollapsed = false
-                    appSettings.liveBarCollapsed = false
-                    },
-                )
-            }
-                )
+                        LiveChip(
+                            engine = standaloneEngine,
+                            registry = sinkRegistry,
+                            settings = appSettings,
+                            photos = photoLibrary,
+                            videos = videoLibrary,
+                            onExpand = {
+                                liveBarCollapsed = false
+                                appSettings.liveBarCollapsed = false
+                            },
+                        )
+                    }
+                    )
             } else {
                 null
             }
@@ -1069,8 +1069,8 @@ fun App(
                     selectedTab == AppTab.LIBRARY &&
                         (
                             editingSongId != null || creatingSong ||
-                            editingAnnouncementId != null || creatingAnnouncement
-                        ) -> Unit
+                                editingAnnouncementId != null || creatingAnnouncement
+                            ) -> Unit
                     selectedTab == AppTab.CALENDAR -> Unit
                     inMoreDetail -> ScreenHeader(
                         title = moreDestinationTitle(moreDestination),
@@ -1371,30 +1371,30 @@ fun App(
                             val libraryEditor: (@Composable () -> Unit)? = when {
                                 editingSongId != null || creatingSong -> (
                                     {
-                                    SongEditorScreen(
-                                        repository = libraryRepository,
-                                        songId = editingSongId,
-                                        onClose = {
-                                            editingSongId = null
-                                        creatingSong = false
-                                        },
-                                        modifier = Modifier.fillMaxSize(),
+                                        SongEditorScreen(
+                                            repository = libraryRepository,
+                                            songId = editingSongId,
+                                            onClose = {
+                                                editingSongId = null
+                                                creatingSong = false
+                                            },
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    }
                                     )
-                                }
-                                )
                                 editingAnnouncementId != null || creatingAnnouncement -> (
                                     {
-                                    AnnouncementEditorScreen(
-                                        repository = libraryRepository,
-                                        announcementId = editingAnnouncementId,
-                                        onClose = {
-                                            editingAnnouncementId = null
-                                        creatingAnnouncement = false
-                                        },
-                                        modifier = Modifier.fillMaxSize(),
+                                        AnnouncementEditorScreen(
+                                            repository = libraryRepository,
+                                            announcementId = editingAnnouncementId,
+                                            onClose = {
+                                                editingAnnouncementId = null
+                                                creatingAnnouncement = false
+                                            },
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    }
                                     )
-                                }
-                                )
                                 else -> null
                             }
                             val libraryList: @Composable () -> Unit = {
@@ -1434,11 +1434,11 @@ fun App(
                     Row(modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding)) {
                         if (showsTabBar(tabs) || hasDrawer) {
                             NavRail(
-                            selectedTab = selectedTab,
-                            tabs = if (showsTabBar(tabs)) tabs else emptyList(),
-                            onTabSelected = selectTab,
-                            onMenu = if (hasDrawer) ({ coroutineScope.launch { drawerState.open() } }) else null,
-                        )
+                                selectedTab = selectedTab,
+                                tabs = if (showsTabBar(tabs)) tabs else emptyList(),
+                                onTabSelected = selectTab,
+                                onMenu = if (hasDrawer) ({ coroutineScope.launch { drawerState.open() } }) else null,
+                            )
                         }
                         Box(modifier = Modifier.weight(1f).fillMaxSize()) {
                             // The one gear for the whole window, in its top-right
@@ -1463,19 +1463,19 @@ fun App(
                             }
                             if (!calendarOpen) {
                                 Row(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .statusBarsPadding()
-                                    .padding(top = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-                            ) {
-                                LocalHeaderAccessory.current?.invoke()
-                                GearButton(
-                                    onClick = { showSettings = true },
-                                    modifier = Modifier.testTag(UiTags.HEADER_SETTINGS),
-                                )
-                            }
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .statusBarsPadding()
+                                        .padding(top = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+                                ) {
+                                    LocalHeaderAccessory.current?.invoke()
+                                    GearButton(
+                                        onClick = { showSettings = true },
+                                        modifier = Modifier.testTag(UiTags.HEADER_SETTINGS),
+                                    )
+                                }
                             }
                         }
                     }
@@ -1617,12 +1617,12 @@ fun App(
                         scheduleRefreshToken = scheduleRefreshToken,
                         providedViewModel = scheduleViewModel,
                         onClose = { coroutineScope.launch { drawerState.close() } },
-                                        onItemClick = { item ->
-                                            coroutineScope.launch {
-                                                drawerState.close()
-                                                openScheduleItem(destinationFor(item))
-                                            }
-                                        },
+                        onItemClick = { item ->
+                            coroutineScope.launch {
+                                drawerState.close()
+                                openScheduleItem(destinationFor(item))
+                            }
+                        },
                     )
                 },
             ) { chippedShell() }

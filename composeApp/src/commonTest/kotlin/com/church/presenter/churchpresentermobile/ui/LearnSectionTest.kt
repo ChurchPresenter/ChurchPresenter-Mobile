@@ -46,17 +46,17 @@ class LearnSectionTest {
     private fun site() = LearnService(
         HttpClient(
             MockEngine { request ->
-            val body = when {
-                request.url.encodedPath.contains("/api/tutorials/") -> tutorialsJson
-                request.url.encodedPath.contains("/api/blog/") -> blogJson
-                else -> null
-            }
-            if (body == null) {
-                respond("", HttpStatusCode.NotFound)
-            } else {
-                respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
-            }
-        },
+                val body = when {
+                    request.url.encodedPath.contains("/api/tutorials/") -> tutorialsJson
+                    request.url.encodedPath.contains("/api/blog/") -> blogJson
+                    else -> null
+                }
+                if (body == null) {
+                    respond("", HttpStatusCode.NotFound)
+                } else {
+                    respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+                }
+            },
         ),
     )
 

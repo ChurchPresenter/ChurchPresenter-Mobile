@@ -37,7 +37,7 @@ private class Picks<T> {
     val done = CompletableDeferred<Unit>()
     val onPicked: (T) -> Unit = {
         picked += it
-    done.complete(Unit)
+        done.complete(Unit)
     }
     val onError: (String) -> Unit = { errors += it }
 }

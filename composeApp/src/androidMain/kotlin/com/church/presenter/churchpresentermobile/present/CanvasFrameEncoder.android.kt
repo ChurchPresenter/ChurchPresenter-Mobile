@@ -20,11 +20,11 @@ actual fun encodeCanvasFrame(bitmap: ImageBitmap, maxEdge: Int): ByteArray? = ru
         source
     } else {
         Bitmap.createScaledBitmap(
-        source,
-        (source.width * scale).roundToInt().coerceAtLeast(1),
-        (source.height * scale).roundToInt().coerceAtLeast(1),
-        true,
-    )
+            source,
+            (source.width * scale).roundToInt().coerceAtLeast(1),
+            (source.height * scale).roundToInt().coerceAtLeast(1),
+            true,
+        )
     }
     val out = ByteArrayOutputStream()
     scaled.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, out)

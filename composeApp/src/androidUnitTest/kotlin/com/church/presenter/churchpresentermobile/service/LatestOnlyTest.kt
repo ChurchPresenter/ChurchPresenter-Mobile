@@ -22,7 +22,7 @@ class LatestOnlyTest {
     private fun submit(slide: String) = renderer.submit(
         work = {
             drawn += slide
-        "picture of $slide"
+            "picture of $slide"
         },
         deliver = { delivered += it },
     )

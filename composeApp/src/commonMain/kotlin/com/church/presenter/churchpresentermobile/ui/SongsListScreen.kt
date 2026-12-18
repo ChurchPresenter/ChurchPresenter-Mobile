@@ -258,7 +258,7 @@ private fun SongsOverline(
                     text = allBooksLabel,
                     onClick = {
                         onBookSelected(null)
-                    expanded = false
+                        expanded = false
                     },
                     modifier = Modifier.testTag(UiTags.bookOption(null)),
                     selected = selectedBook == null,
@@ -268,7 +268,7 @@ private fun SongsOverline(
                         text = book,
                         onClick = {
                             onBookSelected(book)
-                        expanded = false
+                            expanded = false
                         },
                         modifier = Modifier.testTag(UiTags.bookOption(book)),
                         selected = book == selectedBook,

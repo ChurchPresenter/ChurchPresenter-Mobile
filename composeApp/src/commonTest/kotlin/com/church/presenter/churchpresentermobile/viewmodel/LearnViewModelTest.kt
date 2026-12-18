@@ -43,15 +43,15 @@ class LearnViewModelTest {
         val service = LearnService(
             HttpClient(
                 MockEngine { request ->
-                val path = request.url.encodedPath
-                lock.withLock { asked += path }
-                val body = answers[path]
-                if (body == null) {
-                    respond("down", HttpStatusCode.InternalServerError)
-                } else {
-                    respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
-                }
-            },
+                    val path = request.url.encodedPath
+                    lock.withLock { asked += path }
+                    val body = answers[path]
+                    if (body == null) {
+                        respond("down", HttpStatusCode.InternalServerError)
+                    } else {
+                        respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+                    }
+                },
             ),
         )
     }

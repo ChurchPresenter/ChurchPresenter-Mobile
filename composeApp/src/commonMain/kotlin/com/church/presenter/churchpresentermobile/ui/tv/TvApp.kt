@@ -149,22 +149,22 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }, onExit: (() -> Uni
                 // On a phone the receiver is a visit: Back from its home leaves it.
                 if (onExit != null) AppBackHandler(onBack = onExit)
                 TvHome(
-                onLive = { page = TvPage.Pick },
-                onSignage = if (signageOffered()) {
-                    (
-                        {
-                    settings.tvSignageOn = true
-                    page = TvPage.Signage
-                }
-                    )
-                } else {
-                    null
-                },
-                startOnBoot = startOnBoot,
-                onToggleBoot = {
-                    startOnBoot = !startOnBoot
-                    settings.tvStartOnBoot = startOnBoot
-                },
+                    onLive = { page = TvPage.Pick },
+                    onSignage = if (signageOffered()) {
+                        (
+                            {
+                                settings.tvSignageOn = true
+                                page = TvPage.Signage
+                            }
+                            )
+                    } else {
+                        null
+                    },
+                    startOnBoot = startOnBoot,
+                    onToggleBoot = {
+                        startOnBoot = !startOnBoot
+                        settings.tvStartOnBoot = startOnBoot
+                    },
                 )
             }
             TvPage.Signage -> {
@@ -350,7 +350,7 @@ private fun AddressEntry(
             value = text,
             onValueChange = {
                 text = it
-            invalid = false
+                invalid = false
             },
             modifier = Modifier
                 .fillMaxWidth()

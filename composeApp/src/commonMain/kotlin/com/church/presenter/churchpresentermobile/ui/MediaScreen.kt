@@ -116,7 +116,7 @@ fun MediaScreen(
             scrubValue = scrubValue,
             onScrub = {
                 scrubbing = true
-            scrubValue = it
+                scrubValue = it
             },
             onScrubFinished = {
                 viewModel.seekTo((scrubValue * durationMs).toLong())

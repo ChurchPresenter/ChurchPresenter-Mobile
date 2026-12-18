@@ -63,10 +63,10 @@ fun LiveChip(
             },
             modifier = modifier.height(LiveDefaults.ChipHeight).then(
                 rememberFocusRing(
-                interactionSource,
-                true,
-                null,
-                height = LiveDefaults.ChipHeight,
+                    interactionSource,
+                    true,
+                    null,
+                    height = LiveDefaults.ChipHeight,
                 ),
             ),
             leadingIcon = {

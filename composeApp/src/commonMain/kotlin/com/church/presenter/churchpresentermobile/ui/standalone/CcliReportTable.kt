@@ -134,9 +134,9 @@ private fun ReportTable(
     Column(modifier = Modifier.fillMaxSize().horizontalScroll(sideways)) {
         Row(
             modifier = Modifier.background(colors.surface).padding(
-            horizontal = AppTheme.spacing.spacing16,
-            vertical = AppTheme.spacing.spacing10,
-        ),
+                horizontal = AppTheme.spacing.spacing16,
+                vertical = AppTheme.spacing.spacing10,
+            ),
         ) {
             columns.forEach { column ->
                 Text(
@@ -152,9 +152,9 @@ private fun ReportTable(
             itemsIndexed(List(rowCount) { it }) { index, _ ->
                 Row(
                     modifier = Modifier.testTag(tagFor(index + 1)).padding(
-                    horizontal = AppTheme.spacing.spacing16,
-                    vertical = AppTheme.spacing.spacing10,
-                ),
+                        horizontal = AppTheme.spacing.spacing16,
+                        vertical = AppTheme.spacing.spacing10,
+                    ),
                 ) {
                     cells(index).forEachIndexed { columnIndex, cell ->
                         val column = columns[columnIndex]

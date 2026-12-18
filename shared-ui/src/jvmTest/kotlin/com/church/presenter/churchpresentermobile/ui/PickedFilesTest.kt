@@ -15,7 +15,7 @@ class PickedFilesTest {
         var reads = 0
         val photo = PickedPhoto("IMG_0042.jpg") {
             reads++
-        byteArrayOf(7)
+            byteArrayOf(7)
         }
 
         assertEquals(0, reads, "picking alone must not load the bytes")

@@ -91,11 +91,11 @@ class FeedbackScreenshotTest {
                 dismiss = { StandardButton("Keep editing", {}, hierarchy = ButtonHierarchy.Tertiary) },
                 confirm = {
                     StandardButton(
-                    "Discard",
-                    {},
-                    hierarchy = ButtonHierarchy.Tertiary,
-                    intent = ButtonIntent.Critical,
-                )
+                        "Discard",
+                        {},
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Critical,
+                    )
                 },
             )
         }

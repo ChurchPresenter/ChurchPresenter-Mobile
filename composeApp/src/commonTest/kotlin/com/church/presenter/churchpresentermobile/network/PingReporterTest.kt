@@ -222,9 +222,9 @@ class PingReporterTest {
         var seen: io.ktor.client.request.HttpRequestData? = null
         val client = HttpClient(
             MockEngine { request ->
-            seen = request
-            respond("", HttpStatusCode.OK)
-        },
+                seen = request
+                respond("", HttpStatusCode.OK)
+            },
         )
         PingReporter.send(installId, connected, client, this).join()
         client.close()

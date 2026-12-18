@@ -117,7 +117,7 @@ data class CalendarSyncState(
     companion object {
         private val stateJson = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = true
+            encodeDefaults = true
         }
 
         fun fromJson(text: String): CalendarSyncState =

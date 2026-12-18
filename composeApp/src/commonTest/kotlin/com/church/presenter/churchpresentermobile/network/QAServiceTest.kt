@@ -98,12 +98,12 @@ class QAServiceTest {
             settings,
             HttpClient(
                 MockEngine { request ->
-                cap.method = request.method.value
-                cap.path = request.url.encodedPath
-                cap.apiKeyHeader = request.headers[ApiConstants.API_KEY_HEADER]
-                cap.adminHeader = request.headers[ApiConstants.QA_ADMIN_PASSWORD_HEADER]
-                respond("""{"id":"q1","text":"t","timestamp":1,"status":"PENDING"}""")
-            },
+                    cap.method = request.method.value
+                    cap.path = request.url.encodedPath
+                    cap.apiKeyHeader = request.headers[ApiConstants.API_KEY_HEADER]
+                    cap.adminHeader = request.headers[ApiConstants.QA_ADMIN_PASSWORD_HEADER]
+                    respond("""{"id":"q1","text":"t","timestamp":1,"status":"PENDING"}""")
+                },
             ),
         )
     }
@@ -196,9 +196,9 @@ class QAServiceTest {
             settings,
             HttpClient(
                 MockEngine { request ->
-                body = (request.body as io.ktor.http.content.TextContent).text
-                respond("{}")
-            },
+                    body = (request.body as io.ktor.http.content.TextContent).text
+                    respond("{}")
+                },
             ),
         )
 
@@ -215,9 +215,9 @@ class QAServiceTest {
             settings,
             HttpClient(
                 MockEngine { request ->
-                body = (request.body as io.ktor.http.content.TextContent).text
-                respond("""{"id":"q1","text":"Why?","submitterName":"Ada","timestamp":1,"status":"PENDING"}""")
-            },
+                    body = (request.body as io.ktor.http.content.TextContent).text
+                    respond("""{"id":"q1","text":"Why?","submitterName":"Ada","timestamp":1,"status":"PENDING"}""")
+                },
             ),
         )
 
@@ -236,9 +236,9 @@ class QAServiceTest {
             settings,
             HttpClient(
                 MockEngine { request ->
-                body = (request.body as io.ktor.http.content.TextContent).text
-                respond("""{"id":"q1","text":"Why?","timestamp":1,"status":"PENDING"}""")
-            },
+                    body = (request.body as io.ktor.http.content.TextContent).text
+                    respond("""{"id":"q1","text":"Why?","timestamp":1,"status":"PENDING"}""")
+                },
             ),
         )
 

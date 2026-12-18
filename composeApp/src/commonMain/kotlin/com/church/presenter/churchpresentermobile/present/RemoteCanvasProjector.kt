@@ -33,7 +33,7 @@ internal const val DESKTOP_DRAWING = "DRAWING"
 
 private val json = Json {
     ignoreUnknownKeys = true
-isLenient = true
+    isLenient = true
 }
 
 /**

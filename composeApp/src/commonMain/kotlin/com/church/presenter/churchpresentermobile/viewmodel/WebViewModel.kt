@@ -77,7 +77,7 @@ class WebViewModel(
         val full = normalizeUrl(_url.value)
         if (full.isBlank()) {
             _message.value = "Enter a URL first"
-        return
+            return
         }
         if (_bookmarks.value.any { it.url.equals(full, ignoreCase = true) }) {
             _message.value = "Already bookmarked"
@@ -103,7 +103,7 @@ class WebViewModel(
         val full = normalizeUrl(_url.value)
         if (full.isBlank()) {
             _message.value = "Enter a URL first"
-        return null
+            return null
         }
         return WebsiteItemPayload(
             id = "",

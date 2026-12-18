@@ -31,7 +31,7 @@ class BibleCatalogTest {
         var bookCalls = 0
         override suspend fun getBooks(): Result<List<BibleBook>> {
             bookCalls++
-        return books
+            return books
         }
         override suspend fun getChapter(bookNumber: Int, chapter: Int) = verses
     }

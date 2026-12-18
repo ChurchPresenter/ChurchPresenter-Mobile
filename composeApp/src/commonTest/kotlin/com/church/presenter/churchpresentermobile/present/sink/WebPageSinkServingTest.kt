@@ -332,7 +332,7 @@ class WebPageSinkServingTest {
             loadAssets = { bundledAssets() },
             serverFactory = { _, _ ->
                 sawPhotos = true
-            server
+                server
             },
         )
 
@@ -351,7 +351,7 @@ class WebPageSinkServingTest {
             loadAssets = { bundledAssets() },
             serverFactory = { assets, _ ->
                 handed = !assets.isEmpty
-            server
+                server
             },
         )
 
@@ -367,7 +367,7 @@ class WebPageSinkServingTest {
         var loaded = 0
         val sink = webSink(loadAssets = {
             loaded++
-        bundledAssets()
+            bundledAssets()
         })
 
         sink.attach()

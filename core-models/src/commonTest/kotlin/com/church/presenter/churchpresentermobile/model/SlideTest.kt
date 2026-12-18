@@ -12,7 +12,7 @@ class SlideTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
+        isLenient = true
     }
 
     // ── Slide ────────────────────────────────────────────────────────────

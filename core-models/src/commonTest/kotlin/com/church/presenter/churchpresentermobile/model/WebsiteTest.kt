@@ -19,8 +19,8 @@ class WebsiteTest {
     /** The same encoder [WebService] uses — `encodeDefaults` is what puts `type` on the wire. */
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
-    encodeDefaults = true
+        isLenient = true
+        encodeDefaults = true
     }
 
     @Test

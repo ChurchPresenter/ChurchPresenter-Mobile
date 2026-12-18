@@ -94,10 +94,10 @@ fun NavRail(
             }
             BrandMark(
                 modifier = Modifier.padding(
-                start = AppTheme.spacing.spacing10,
-                end = AppTheme.spacing.spacing10,
-                bottom = AppTheme.spacing.spacing24,
-            ),
+                    start = AppTheme.spacing.spacing10,
+                    end = AppTheme.spacing.spacing10,
+                    bottom = AppTheme.spacing.spacing24,
+                ),
             )
 
             Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {

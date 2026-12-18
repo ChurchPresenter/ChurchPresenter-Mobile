@@ -210,8 +210,8 @@ internal fun ShapesPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
         label = stringResource(Res.string.canvas_snap_shapes),
         checked = shapes.snap,
         onCheckedChange = {
-        onOptions(options.copy(shapes = shapes.copy(snap = it)))
-    },
+            onOptions(options.copy(shapes = shapes.copy(snap = it)))
+        },
     )
 }
 
@@ -294,8 +294,8 @@ internal fun LinePanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         label = stringResource(Res.string.canvas_dashed),
         checked = line.dashed,
         onCheckedChange = {
-        onOptions(options.copy(line = line.copy(dashed = it)))
-    },
+            onOptions(options.copy(line = line.copy(dashed = it)))
+        },
     )
 }
 
@@ -406,8 +406,8 @@ internal fun TextPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptions
         label = stringResource(Res.string.canvas_background_highlight),
         checked = text.highlight,
         onCheckedChange = {
-        set(text.copy(highlight = it))
-    },
+            set(text.copy(highlight = it))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_bulleted_list),
@@ -460,8 +460,8 @@ internal fun StickyPanel(options: CanvasToolOptions, onOptions: (CanvasToolOptio
         label = stringResource(Res.string.canvas_tilt_notes),
         checked = sticky.tilt,
         onCheckedChange = {
-        onOptions(options.copy(sticky = sticky.copy(tilt = it)))
-    },
+            onOptions(options.copy(sticky = sticky.copy(tilt = it)))
+        },
     )
 }
 
@@ -514,15 +514,15 @@ internal fun ImagePanel(state: CanvasUiState, onIntent: (CanvasIntent) -> Unit) 
         label = stringResource(Res.string.canvas_rounded_corners),
         checked = image.rounded,
         onCheckedChange = {
-        onOptions(options.copy(image = image.copy(rounded = it)))
-    },
+            onOptions(options.copy(image = image.copy(rounded = it)))
+        },
     )
     ToggleRow(
         label = stringResource(Res.string.canvas_drop_shadow),
         checked = image.shadow,
         onCheckedChange = {
-        onOptions(options.copy(image = image.copy(shadow = it)))
-    },
+            onOptions(options.copy(image = image.copy(shadow = it)))
+        },
     )
     PercentSlider(Res.string.canvas_opacity, image.opacity) {
         onOptions(options.copy(image = image.copy(opacity = it)))

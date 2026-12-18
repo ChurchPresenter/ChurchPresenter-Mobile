@@ -83,17 +83,17 @@ class LookSheetTest {
                     theme = theme,
                     onThemeChange = { edit ->
                         theme = edit(theme)
-                    state.theme = theme
+                        state.theme = theme
                     },
                     showChords = chords,
                     onShowChordsChange = {
                         chords = it
-                    state.showChords = it
+                        state.showChords = it
                     },
                     textSize = size,
                     onTextSizeChange = {
                         size = it
-                    state.textSize = it
+                        state.textSize = it
                     },
                     onSaveTheme = onSaveTheme,
                 )

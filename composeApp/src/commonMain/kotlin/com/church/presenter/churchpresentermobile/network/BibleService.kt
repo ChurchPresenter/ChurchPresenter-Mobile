@@ -130,16 +130,16 @@ class BibleService(
         return apiRunCatching {
             val payload = json.encodeToString(
                 BibleSelectRequest(
-                bookName = bookName,
-                chapter = chapter,
-                verseNumber = verseNumber,
-                verseText = verseText,
-                verseRange = verseRange,
-                bibleName = source?.name.orEmpty(),
-                bibleAbbreviation = source?.abbreviation.orEmpty(),
-                useClientText = source != null,
-                bookId = bookId,
-            ),
+                    bookName = bookName,
+                    chapter = chapter,
+                    verseNumber = verseNumber,
+                    verseText = verseText,
+                    verseRange = verseRange,
+                    bibleName = source?.name.orEmpty(),
+                    bibleAbbreviation = source?.abbreviation.orEmpty(),
+                    useClientText = source != null,
+                    bookId = bookId,
+                ),
             )
             Logger.d(TAG, "selectBibleVerse ▶ WS select_bible_verse  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_BIBLE_VERSE, payload, fireAndForget = true).getOrThrow()

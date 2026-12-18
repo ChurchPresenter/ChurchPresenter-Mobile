@@ -109,7 +109,7 @@ internal fun Modifier.draggableRow(state: RowDragState, id: String, ids: () -> L
                 onDragStart = { state.start(id, ids()) },
                 onDrag = { change, amount ->
                     change.consume()
-                state.drag(amount.y)
+                    state.drag(amount.y)
                 },
                 onDragEnd = state::end,
                 onDragCancel = state::reset,
@@ -123,7 +123,7 @@ internal fun Modifier.dragHandle(state: RowDragState, id: String, ids: () -> Lis
             onDragStart = { state.start(id, ids()) },
             onDrag = { change, amount ->
                 change.consume()
-            state.drag(amount.y)
+                state.drag(amount.y)
             },
             onDragEnd = state::end,
             onDragCancel = state::reset,

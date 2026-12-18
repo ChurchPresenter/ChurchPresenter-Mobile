@@ -53,7 +53,7 @@ class BibleSyncServiceTest {
             catalogue = { Result.success(listOf("de_LUT.spb", "en_KJV.spb")) },
             download = { index ->
                 asked += index
-            Result.success(module("Module $index"))
+                Result.success(module("Module $index"))
             },
         )
 
@@ -70,7 +70,7 @@ class BibleSyncServiceTest {
             catalogue = { Result.success(listOf("de_LUT.spb")) },
             download = { index ->
                 asked += index
-            Result.success(module("Module $index"))
+                Result.success(module("Module $index"))
             },
         )
 
