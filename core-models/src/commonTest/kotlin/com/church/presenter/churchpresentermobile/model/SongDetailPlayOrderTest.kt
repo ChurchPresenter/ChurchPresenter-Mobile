@@ -24,7 +24,7 @@ class SongDetailPlayOrderTest {
     private fun played(detail: SongDetail) = detail.slideVerses.map { it.displayText }
 
     @Test
-    fun `with no play order the sections are listed once, as written`() {
+    fun `with no play order the sections are listed once — as written`() {
         assertEquals(listOf("first verse", "the chorus", "second verse"), played(SongDetail(sections = sections)))
     }
 
@@ -40,7 +40,7 @@ class SongDetailPlayOrderTest {
     }
 
     @Test
-    fun `a section the order leaves out is listed after the rest, marked skipped`() {
+    fun `a section the order leaves out is listed after the rest — marked skipped`() {
         val detail = SongDetail(
             sections = sections,
             order = listOf("{Chorus}", "[Verse 1]"),
@@ -70,7 +70,7 @@ class SongDetailPlayOrderTest {
     }
 
     @Test
-    fun `a section's cue is found by its key, and a blank one is none`() {
+    fun `a section's cue is found by its key — and a blank one is none`() {
         val detail = SongDetail(sections = sections, cues = mapOf("[Verse 1]" to "Piano only", "{Chorus}" to " "))
 
         assertEquals("Piano only", detail.cueFor(sections[0]))
@@ -79,7 +79,7 @@ class SongDetailPlayOrderTest {
     }
 
     @Test
-    fun `the arrangement reads from the desktop's json, and an older desktop's reads without it`() {
+    fun `the arrangement reads from the desktop's json — and an older desktop's reads without it`() {
         val json = Json { ignoreUnknownKeys = true }
         val detail = json.decodeFromString<SongDetail>(
             """{"number":"12","title":"T",

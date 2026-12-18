@@ -17,13 +17,13 @@ class SlideThemePresetsTest {
     private val hex = Regex("^#[0-9A-Fa-f]{6}$")
 
     @Test
-    fun `default is first, so putting it back is a tap`() {
+    fun `default is first — so putting it back is a tap`() {
         assertEquals("Default", SlideThemePresets.all.first().name)
         assertEquals(SlideTheme(), SlideThemePresets.all.first().theme)
     }
 
     @Test
-    fun `names are unique, so a list of them is unambiguous`() {
+    fun `names are unique — so a list of them is unambiguous`() {
         val names = SlideThemePresets.all.map { it.name }
 
         assertEquals(names.size, names.toSet().size)

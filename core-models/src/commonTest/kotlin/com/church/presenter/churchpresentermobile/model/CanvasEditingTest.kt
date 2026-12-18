@@ -28,14 +28,14 @@ class CanvasEditingTest {
     }
 
     @Test
-    fun `a new page goes on the end, blank`() {
+    fun `a new page goes on the end — blank`() {
         val added = doc.withNewPage()
         assertEquals(3, added.pages.size)
         assertEquals(CanvasPage(), added.pages.last())
     }
 
     @Test
-    fun `a duplicated page follows its original, with fresh ids`() {
+    fun `a duplicated page follows its original — with fresh ids`() {
         val duplicated = doc.withPageDuplicated(0, ids("copy"))
         assertEquals(3, duplicated.pages.size)
         assertEquals(listOf("copy-1"), duplicated.pages[1].elements.map { it.id })

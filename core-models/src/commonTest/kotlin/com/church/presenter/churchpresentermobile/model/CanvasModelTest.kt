@@ -94,7 +94,7 @@ class CanvasModelTest {
     }
 
     @Test
-    fun `moving a stroke keeps its path, which is drawn relative to the stroke's origin`() {
+    fun `moving a stroke keeps its path — which is drawn relative to the stroke's origin`() {
         val stroke = ink("k", pathData = "M0 0 L5 5").copy(opacity = 0.5f, highlight = HighlightColor.SKY)
         val moved = stroke.moved(100f, 200f) as CanvasElement.Ink
         assertEquals("M0 0 L5 5", moved.pathData)
@@ -105,7 +105,7 @@ class CanvasModelTest {
     }
 
     @Test
-    fun `moving a sticky note keeps its size, tilt and color`() {
+    fun `moving a sticky note keeps its size — tilt and color`() {
         val note = sticky("n", x = 10f, y = 20f).copy(rotation = -2f, color = StickyColor.PINK)
         val moved = note.moved(5f, 5f) as CanvasElement.Sticky
         assertEquals(15f, moved.x)
@@ -125,7 +125,7 @@ class CanvasModelTest {
     }
 
     @Test
-    fun `re-identifying a shape keeps its words, lean and opacity`() {
+    fun `re-identifying a shape keeps its words — lean and opacity`() {
         val box = shape("s").copy(text = "Inside", skewX = 12f, skewY = -3f, opacity = 0.4f)
         val copy = box.withId("s-copy") as CanvasElement.Shape
         assertEquals("s-copy", copy.id)

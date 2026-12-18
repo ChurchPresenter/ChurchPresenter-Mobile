@@ -23,7 +23,7 @@ class LocalVideoTest {
     }
 
     @Test
-    fun `an entry saved with every field reads back the size, length and picture`() {
+    fun `an entry saved with every field reads back the size — length and picture`() {
         val video = LocalVideo(
             id = "v1",
             title = "Welcome",

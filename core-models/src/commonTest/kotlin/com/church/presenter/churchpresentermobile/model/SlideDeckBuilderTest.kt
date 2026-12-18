@@ -728,7 +728,7 @@ class SlideDeckBuilderTest {
     }
 
     @Test
-    fun `an unnamed verse after a split one is still numbered by verse, not by slide`() {
+    fun `an unnamed verse after a split one is still numbered by verse — not by slide`() {
         val detail = SongDetail(
             title = "Amazing Grace",
             verses = listOf(SongVerse(text = "one\n[---]\ntwo"), SongVerse(text = "three")),

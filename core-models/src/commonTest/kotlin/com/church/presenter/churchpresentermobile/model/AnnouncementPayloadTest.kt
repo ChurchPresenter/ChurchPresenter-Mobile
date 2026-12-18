@@ -140,7 +140,7 @@ class AnnouncementPayloadTest {
     }
 
     @Test
-    fun `a countdown defaults to counting a duration, not to a clock time`() {
+    fun `a countdown defaults to counting a duration — not to a clock time`() {
         // "duration" is what the composer opens on; defaulting to a target time
         // would make an untouched timer count to midnight.
         assertEquals("duration", notice().timerMode)

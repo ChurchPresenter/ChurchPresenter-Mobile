@@ -32,7 +32,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `a fresh set of tools starts every tool at its own defaults, with nothing mixed`() {
+    fun `a fresh set of tools starts every tool at its own defaults — with nothing mixed`() {
         val options = CanvasToolOptions()
         assertEquals(SelectOptions(), options.select)
         assertEquals(LassoOptions(), options.lasso)
@@ -49,7 +49,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `select snaps to the grid and shows guides, but leaves locked elements alone`() {
+    fun `select snaps to the grid and shows guides — but leaves locked elements alone`() {
         val select = SelectOptions()
         assertTrue(select.snapToGrid)
         assertTrue(select.smartGuides)
@@ -57,7 +57,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the lasso starts freeform, picks everything and takes what it partly touches`() {
+    fun `the lasso starts freeform — picks everything and takes what it partly touches`() {
         val lasso = LassoOptions()
         assertEquals(LassoShape.FREEFORM, lasso.shape)
         assertEquals(LassoPicks.EVERYTHING, lasso.picks)
@@ -77,7 +77,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the highlighter starts as a wide, see-through yellow drawn behind the ink`() {
+    fun `the highlighter starts as a wide — see-through yellow drawn behind the ink`() {
         val highlighter = HighlighterOptions()
         assertEquals(HighlightColor.YELLOW, highlighter.color)
         assertEquals(18f, highlighter.width)
@@ -98,7 +98,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the shape tool starts as a solid, green, snapping rounded box with no lean`() {
+    fun `the shape tool starts as a solid — green — snapping rounded box with no lean`() {
         val shapes = ShapeOptions()
         assertEquals(CanvasShape.ROUNDED, shapes.shape)
         assertEquals(ShapeFill.GREEN, shapes.fill)
@@ -112,7 +112,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the line tool starts as a straight, solid arrow in the board's contrast ink`() {
+    fun `the line tool starts as a straight — solid arrow in the board's contrast ink`() {
         val line = LineOptions()
         assertEquals(LineStyle.STRAIGHT, line.style)
         assertEquals(LineEnd.NONE, line.start)
@@ -124,7 +124,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the text tool starts as bold, left-aligned 32-point serif in contrast ink`() {
+    fun `the text tool starts as bold — left-aligned 32-point serif in contrast ink`() {
         val text = TextOptions()
         assertEquals(CanvasFont.SERIF, text.font)
         assertEquals(32, text.size)
@@ -140,7 +140,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the sticky tool starts as a tilted, medium yellow note in marker`() {
+    fun `the sticky tool starts as a tilted — medium yellow note in marker`() {
         val sticky = StickyOptions()
         assertEquals(StickyColor.YELLOW, sticky.color)
         assertEquals(StickySize.MEDIUM, sticky.size)
@@ -149,7 +149,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `the image tool starts from Photos, fitted, rounded, without a shadow`() {
+    fun `the image tool starts from Photos — fitted — rounded — without a shadow`() {
         val image = ImageOptions()
         assertEquals(ImageSource.PHOTOS, image.source)
         assertEquals(ImagePlacement.FIT, image.placement)
@@ -241,7 +241,7 @@ class CanvasToolsTest {
     }
 
     @Test
-    fun `colors and modes are saved by name, so adding one never reorders the saved ones`() {
+    fun `colors and modes are saved by name — so adding one never reorders the saved ones`() {
         val saved = json.encodeToString(
             CanvasToolOptions.serializer(),
             CanvasToolOptions(

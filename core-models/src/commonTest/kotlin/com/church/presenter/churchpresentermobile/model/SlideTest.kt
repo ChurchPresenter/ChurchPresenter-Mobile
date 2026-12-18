@@ -303,7 +303,7 @@ class SlideTest {
     }
 
     @Test
-    fun `a theme from before these settings shows every heading, the clock and no chords`() {
+    fun `a theme from before these settings shows every heading — the clock and no chords`() {
         val theme = json.decodeFromString<SlideTheme>("{}")
 
         assertNull(theme.brandLine)
@@ -324,7 +324,7 @@ class SlideTest {
     }
 
     @Test
-    fun `a slide carries its chord chart, canvas paper and video cue across the wire`() {
+    fun `a slide carries its chord chart — canvas paper and video cue across the wire`() {
         val slide = Slide(
             kind = SlideKind.VIDEO,
             chordBody = "[G]Amazing grace",

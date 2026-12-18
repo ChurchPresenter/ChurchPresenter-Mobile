@@ -37,7 +37,7 @@ class SongVerseWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the verse is labelled by its number`() {
+    fun `whichever spelling arrives — the verse is labelled by its number`() {
         for (key in listOf("number", "verse", "verse-number", "verseNumber", "index")) {
             assertEquals("2", decode("""{"$key":2}""").displayLabel, key)
         }
@@ -53,7 +53,7 @@ class SongVerseWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the section is named`() {
+    fun `whichever spelling arrives — the section is named`() {
         for (key in listOf("label", "type", "name")) {
             assertEquals("Chorus", decode("""{"$key":"Chorus"}""").displayLabel, key)
         }
@@ -100,7 +100,7 @@ class SongVerseWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the words reach the slide`() {
+    fun `whichever spelling arrives — the words reach the slide`() {
         val spellings = listOf(
             "text", "content", "lyrics", "words", "body",
             "verse-text", "verseText", "slide-text", "lyric-text",

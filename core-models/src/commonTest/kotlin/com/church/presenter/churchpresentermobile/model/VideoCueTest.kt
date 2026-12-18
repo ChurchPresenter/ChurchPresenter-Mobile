@@ -19,7 +19,7 @@ class VideoCueTest {
     }
 
     @Test
-    fun `the expected position stops at the end, or wraps when looping`() {
+    fun `the expected position stops at the end — or wraps when looping`() {
         assertEquals(60_000L, expectedPositionMs(playing, elapsedMs = 90_000L))
         assertEquals(40_000L, expectedPositionMs(playing.copy(endAction = VideoEndAction.LOOP), elapsedMs = 90_000L))
     }
@@ -80,7 +80,7 @@ class VideoCueTest {
     }
 
     @Test
-    fun `a cue carried in a slide keeps its sequence, volume and mute`() {
+    fun `a cue carried in a slide keeps its sequence — volume and mute`() {
         val cue = Json.decodeFromString<VideoCue>(
             """
                 {"playing":true,"positionMs":1000,"durationMs":60000,"seq":7,

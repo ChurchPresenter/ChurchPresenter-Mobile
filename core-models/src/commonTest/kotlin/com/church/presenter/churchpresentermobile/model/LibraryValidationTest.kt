@@ -193,7 +193,7 @@ class LibraryValidationTest {
     }
 
     @Test
-    fun `validated against no library, every song and notice in a setlist is missing`() {
+    fun `validated against no library — every song and notice in a setlist is missing`() {
         val setlist = LocalSetlist(
             id = "set",
             name = "Sunday",

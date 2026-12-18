@@ -70,7 +70,7 @@ class SlideBreaksTest {
     }
 
     @Test
-    fun `a leading, doubled or trailing break adds no blank slide`() {
+    fun `a leading — doubled or trailing break adds no blank slide`() {
         // The desktop only ends a slide that has something in it.
         assertEquals(listOf("0:0/2:x", "0:1/2:y"), slides("[---]\nx\n[---]\n[---]\ny\n[---]"))
     }

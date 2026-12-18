@@ -63,7 +63,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `an elbow runs across, down and across`() {
+    fun `an elbow runs across — down and across`() {
         val path = linePathData(start, CanvasPoint(110f, 80f), LineOptions(style = LineStyle.ELBOW, end = LineEnd.NONE))
         assertEquals("M10 20 H60 V80 H110", path)
     }
@@ -83,7 +83,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `a line element carries the tool's ink, width and dashes`() {
+    fun `a line element carries the tool's ink — width and dashes`() {
         val options = LineOptions(ink = CanvasInk.VIOLET, width = 7f, dashed = true, custom = "#ABCDEF")
         val line = lineElement("l", start, end, options)
         assertEquals(InkKind.ARROW, line.kind)
@@ -94,7 +94,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `a text box starts empty at the tap, in the tool's format`() {
+    fun `a text box starts empty at the tap — in the tool's format`() {
         val format = TextOptions(size = 48, italic = true)
         val text = textElement("t", CanvasPoint(5f, 6f), format)
         assertEquals("", text.text)
@@ -123,7 +123,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `a picture is centred on the point, sized by its placement`() {
+    fun `a picture is centred on the point — sized by its placement`() {
         val at = CanvasPoint(400f, 300f)
         val fit = imageElement("i", at, ImageSource.PHOTOS, ImageOptions(placement = ImagePlacement.FIT))
         val fill = imageElement("i", at, ImageSource.PHOTOS, ImageOptions(placement = ImagePlacement.FILL))
@@ -136,7 +136,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `a picture takes the image tool's rounding, shadow and opacity`() {
+    fun `a picture takes the image tool's rounding — shadow and opacity`() {
         val options = ImageOptions(rounded = false, shadow = true, opacity = 0.5f)
         val image = imageElement("i", CanvasPoint(0f, 0f), ImageSource.FILES, options)
         assertFalse(image.rounded)
@@ -154,7 +154,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `flip, rotate and remove background toggle and turn`() {
+    fun `flip — rotate and remove background toggle and turn`() {
         val picture = image("i")
         assertTrue(adjusted(picture, ImageAdjust.FLIP).flipped)
         assertFalse(adjusted(adjusted(picture, ImageAdjust.FLIP), ImageAdjust.FLIP).flipped)
@@ -187,7 +187,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `a filled picture is placed larger than a fitted one, in the same shape`() {
+    fun `a filled picture is placed larger than a fitted one — in the same shape`() {
         val picture = StoredPicture("p", 1600, 900)
         val (fitW, fitH) = pictureSize(picture, ImagePlacement.FIT)
         val (fillW, fillH) = pictureSize(picture, ImagePlacement.FILL)
@@ -218,7 +218,7 @@ class CanvasPlacingTest {
     }
 
     @Test
-    fun `a stored picture is placed at its own shape, centred, showing its key`() {
+    fun `a stored picture is placed at its own shape — centred — showing its key`() {
         val picture = StoredPicture(key = "photo-7", width = 1200, height = 400)
         val image = imageElement("i", CanvasPoint(500f, 500f), ImageSource.CAMERA, ImageOptions(), picture)
         assertEquals("photo-7", image.photo)

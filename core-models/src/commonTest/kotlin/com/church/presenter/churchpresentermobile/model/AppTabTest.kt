@@ -20,7 +20,7 @@ class AppTabTest {
     }
 
     @Test
-    fun `standalone is bible, songs, media, library, announcements and more`() {
+    fun `standalone is bible — songs — media — library — announcements and more`() {
         // The live controls ride along every tab rather than having one, and the
         // running order is the schedule drawer, as in remote. Media sits after
         // Songs and Bible, where remote has it.

@@ -37,7 +37,7 @@ class ScheduleItemWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the book name is found`() {
+    fun `whichever spelling arrives — the book name is found`() {
         for (key in listOf("bookName", "book_name", "book-name", "book")) {
             assertEquals("John", decode("""{"$key":"John"}""").bookName, key)
         }
@@ -62,7 +62,7 @@ class ScheduleItemWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the verse number is found`() {
+    fun `whichever spelling arrives — the verse number is found`() {
         for (key in listOf("verseNumber", "verse_number", "verse")) {
             assertEquals(16, decode("""{"$key":16}""").verseNumber, key)
         }
@@ -77,7 +77,7 @@ class ScheduleItemWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the verse range is found`() {
+    fun `whichever spelling arrives — the verse range is found`() {
         for (key in listOf("verseRange", "verse_range", "verse-range", "verses")) {
             assertEquals("16-18", decode("""{"$key":"16-18"}""").verseRange, key)
         }
@@ -93,7 +93,7 @@ class ScheduleItemWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the display text is found`() {
+    fun `whichever spelling arrives — the display text is found`() {
         for (key in listOf("displayText", "display_text", "display-text")) {
             assertEquals("Hymn", decode("""{"$key":"Hymn"}""").displayText, key)
         }
@@ -124,7 +124,7 @@ class ScheduleItemWireTest {
     }
 
     @Test
-    fun `whichever spelling arrives, the picture fields are found`() {
+    fun `whichever spelling arrives — the picture fields are found`() {
         for (key in listOf("folderId", "folder_id", "folder-id")) {
             assertEquals("f1", decode("""{"$key":"f1"}""").folderId, key)
         }

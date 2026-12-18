@@ -46,7 +46,7 @@ class CanvasArrangeTest {
     }
 
     @Test
-    fun `a duplicate lands just above its original, nudged, under a new id`() {
+    fun `a duplicate lands just above its original — nudged — under a new id`() {
         val (list, copies) = page.withDuplicates(listOf("b"), ids())
         assertEquals(listOf("a", "b", "new-1", "c", "d"), list.ids())
         assertEquals(listOf("new-1"), copies)
@@ -85,7 +85,7 @@ class CanvasArrangeTest {
     }
 
     @Test
-    fun `distribute spaces three or more evenly, keeping the outer two`() {
+    fun `distribute spaces three or more evenly — keeping the outer two`() {
         val elements = listOf(
             shape("a", x = 0f, width = 10f),
             shape("b", x = 15f, width = 10f),

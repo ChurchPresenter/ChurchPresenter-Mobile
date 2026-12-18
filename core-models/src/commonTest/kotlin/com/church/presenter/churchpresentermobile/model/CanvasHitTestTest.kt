@@ -20,7 +20,7 @@ class CanvasHitTestTest {
     private val loop = listOf(p(0f, 0f), p(100f, 0f), p(100f, 100f), p(0f, 100f))
 
     @Test
-    fun `bounds of points span them, and nothing has no bounds`() {
+    fun `bounds of points span them — and nothing has no bounds`() {
         assertEquals(CanvasBounds(-1f, 2f, 5f, 9f), boundsOf(listOf(p(5f, 2f), p(-1f, 9f))))
         assertNull(boundsOf(emptyList()))
     }
@@ -45,7 +45,7 @@ class CanvasHitTestTest {
     }
 
     @Test
-    fun `a rectangle lasso picks what it encloses, or touches when partial`() {
+    fun `a rectangle lasso picks what it encloses — or touches when partial`() {
         assertEquals(listOf("inside"), lassoPick(candidates, loop, rectangle = true, partial = false))
         assertEquals(listOf("inside", "straddling"), lassoPick(candidates, loop, rectangle = true, partial = true))
     }

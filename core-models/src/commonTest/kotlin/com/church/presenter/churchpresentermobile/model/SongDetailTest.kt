@@ -59,7 +59,7 @@ class SongDetailTest {
     }
 
     @Test
-    fun `no name at all is null, not an empty string`() {
+    fun `no name at all is null — not an empty string`() {
         assertNull(SongDetail(title = "Amazing Grace").bookName)
     }
 
@@ -97,7 +97,7 @@ class SongDetailTest {
     }
 
     @Test
-    fun `no verses at all is an empty list, not null`() {
+    fun `no verses at all is an empty list — not null`() {
         // The UI iterates this directly, so it must never be null.
         assertEquals(emptyList(), SongDetail(title = "Amazing Grace").allVerses)
     }

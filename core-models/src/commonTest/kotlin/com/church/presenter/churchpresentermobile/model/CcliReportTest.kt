@@ -17,7 +17,7 @@ class CcliReportTest {
     // ── Songs ────────────────────────────────────────────────────────────
 
     @Test
-    fun `songs are one row each, most played first`() {
+    fun `songs are one row each — most played first`() {
         val rows = CcliReport.songs(log, firstQuarter, zone)
 
         assertEquals(listOf("Amazing Grace", "Come Thou Fount", "Blessed Be"), rows.map { it.credit.title })
@@ -42,7 +42,7 @@ class CcliReportTest {
     }
 
     @Test
-    fun `the range is inclusive of both days, whatever the time of day`() {
+    fun `the range is inclusive of both days — whatever the time of day`() {
         // A play at 10:30 on the last day of the range is in the range.
         val lastDayOnly = ReportRange(day(2026, 3, 22), day(2026, 3, 22))
         val dayBefore = ReportRange(day(2026, 3, 21), day(2026, 3, 21))
@@ -59,7 +59,7 @@ class CcliReportTest {
     }
 
     @Test
-    fun `a retitled song is still one row, under its newest title`() {
+    fun `a retitled song is still one row — under its newest title`() {
         val renamed = PlayLog(
             songs = listOf(
                 SongPlay(amazingGrace, at(day(2026, 1, 4))),
@@ -77,7 +77,7 @@ class CcliReportTest {
     // ── Verses ───────────────────────────────────────────────────────────
 
     @Test
-    fun `verses are one row each, most shown first, then in Bible order`() {
+    fun `verses are one row each — most shown first — then in Bible order`() {
         val rows = CcliReport.verses(log, firstQuarter, zone)
 
         assertEquals(listOf("John 3:16", "John 3:17", "Psalm 23:1", "Romans 8:28"), rows.map { it.credit.reference })
@@ -101,13 +101,13 @@ class CcliReportTest {
     // ── Filters' choices ─────────────────────────────────────────────────
 
     @Test
-    fun `the songbooks and translations on offer are every one ever played, sorted`() {
+    fun `the songbooks and translations on offer are every one ever played — sorted`() {
         assertEquals(listOf("Hymnal", "Worship"), CcliReport.songbooks(log))
         assertEquals(listOf("KJV", "NIV"), CcliReport.bibles(log))
     }
 
     @Test
-    fun `the years on offer are those with a play in them, newest first`() {
+    fun `the years on offer are those with a play in them — newest first`() {
         val twoYears = log.copy(verses = log.verses + VersePlay(john316, at(day(2024, 12, 25))))
 
         assertEquals(listOf(2026, 2024), CcliReport.years(twoYears, zone))

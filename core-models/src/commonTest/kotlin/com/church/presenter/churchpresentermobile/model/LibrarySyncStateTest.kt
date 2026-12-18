@@ -91,7 +91,7 @@ class LibrarySyncStateTest {
     }
 
     @Test
-    fun `running without a total yet is preparing, so the UI shows an indeterminate bar`() {
+    fun `running without a total yet is preparing — so the UI shows an indeterminate bar`() {
         assertTrue(SyncProgress(isRunning = true, total = 0).isPreparing)
     }
 
@@ -132,7 +132,7 @@ class LibrarySyncStateTest {
     }
 
     @Test
-    fun `a finished sync reports what it copied, missed and left alone`() {
+    fun `a finished sync reports what it copied — missed and left alone`() {
         val success = SyncOutcome.Success(songCount = 240, failedCount = 2, keptLocal = 5)
 
         assertEquals(240, success.songCount)

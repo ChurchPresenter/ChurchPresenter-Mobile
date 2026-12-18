@@ -24,7 +24,7 @@ class PlayLogTest {
     }
 
     @Test
-    fun `a song with no id is identified by book, number and title, ignoring case`() {
+    fun `a song with no id is identified by book — number and title — ignoring case`() {
         val a = SongCredit(number = "42", title = "Amazing Grace", songbook = "Hymnal")
         val b = SongCredit(number = "42", title = "amazing grace", songbook = "Hymnal")
         val other = SongCredit(number = "42", title = "Amazing Grace", songbook = "Gospel Songs")
@@ -34,7 +34,7 @@ class PlayLogTest {
     }
 
     @Test
-    fun `a verse is identified by translation, book, chapter and verse`() {
+    fun `a verse is identified by translation — book — chapter and verse`() {
         val kjv = VerseCredit(bibleName = "KJV", bookName = "John", chapter = 3, verse = 16)
 
         assertEquals("KJV::John::3::16", kjv.key)
@@ -61,7 +61,7 @@ class PlayLogTest {
     }
 
     @Test
-    fun `no number is an empty string, never a crash`() {
+    fun `no number is an empty string — never a crash`() {
         assertEquals("", SongCredit.ccliNumberIn(null))
         assertEquals("", SongCredit.ccliNumberIn(""))
         assertEquals("", SongCredit.ccliNumberIn("Public Domain"))

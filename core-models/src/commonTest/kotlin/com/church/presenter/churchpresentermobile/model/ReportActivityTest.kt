@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class ReportActivityTest {
 
     @Test
-    fun `a quarter charts by week, two years by month, longer by year`() {
+    fun `a quarter charts by week — two years by month — longer by year`() {
         assertEquals(ActivityGranularity.WEEKLY, ReportActivity.granularityFor(1))
         assertEquals(ActivityGranularity.WEEKLY, ReportActivity.granularityFor(90))
         assertEquals(ActivityGranularity.MONTHLY, ReportActivity.granularityFor(91))

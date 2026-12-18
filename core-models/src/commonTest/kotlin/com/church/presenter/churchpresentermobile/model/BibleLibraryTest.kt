@@ -116,7 +116,7 @@ class BibleLibraryTest {
     }
 
     @Test
-    fun `a translation with no books, or only books outside the canon, claims no coverage`() {
+    fun `a translation with no books — or only books outside the canon — claims no coverage`() {
         assertEquals("", withBooks().coverage)
         assertEquals("", withBooks(67, 0).coverage)
     }

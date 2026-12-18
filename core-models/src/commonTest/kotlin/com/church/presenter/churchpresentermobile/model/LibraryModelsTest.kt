@@ -26,12 +26,12 @@ class LibraryModelsTest {
     }
 
     @Test
-    fun `a hymnal suffix survives, which is why the number is a string`() {
+    fun `a hymnal suffix survives — which is why the number is a string`() {
         assertEquals("10b Be Thou My Vision", song(number = "10b", title = "Be Thou My Vision").displayTitle)
     }
 
     @Test
-    fun `an unnumbered song is just its title, with no leading space`() {
+    fun `an unnumbered song is just its title — with no leading space`() {
         assertEquals("Amazing Grace", song(title = "Amazing Grace").displayTitle)
     }
 
@@ -64,7 +64,7 @@ class LibraryModelsTest {
     }
 
     @Test
-    fun `itemCount adds up every kind, not just songs`() {
+    fun `itemCount adds up every kind — not just songs`() {
         val library = LibraryData(
             songs = listOf(song("s1"), song("s2")),
             announcements = listOf(LocalAnnouncement("a1")),

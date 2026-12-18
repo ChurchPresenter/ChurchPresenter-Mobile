@@ -22,7 +22,7 @@ class CanvasPaletteTest {
     }
 
     @Test
-    fun `the ink row is the design's, white and black then gray to purple`() {
+    fun `the ink row is the design's — white and black then gray to purple`() {
         val colors = listOf(
             CanvasInk.GRAY, CanvasInk.RED, CanvasInk.ORANGE, CanvasInk.YELLOW,
             CanvasInk.GREEN, CanvasInk.SKY, CanvasInk.BLUE, CanvasInk.PURPLE,
@@ -63,7 +63,7 @@ class CanvasPaletteTest {
     }
 
     @Test
-    fun `mixes are kept to the row's length, oldest dropped`() {
+    fun `mixes are kept to the row's length — oldest dropped`() {
         val full = (0 until PALETTE_SIZE).map { "#00000$it" }
 
         val mixed = mixedInto(full, "#FFFFFF")

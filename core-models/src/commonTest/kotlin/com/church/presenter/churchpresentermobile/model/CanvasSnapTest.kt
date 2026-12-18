@@ -17,7 +17,7 @@ class CanvasSnapTest {
     private val box = CanvasBounds(10f, 10f, 60f, 40f)
 
     @Test
-    fun `with nothing to snap to, a move is the finger's`() {
+    fun `with nothing to snap to — a move is the finger's`() {
         assertEquals(13f to -7f, snappedMove(box, 13f, -7f, grid = false, guides = emptyList()))
     }
 
@@ -38,7 +38,7 @@ class CanvasSnapTest {
     }
 
     @Test
-    fun `a guide takes priority over the grid, and an edge out of reach is left alone`() {
+    fun `a guide takes priority over the grid — and an edge out of reach is left alone`() {
         val other = CanvasBounds(100f, 500f, 150f, 560f)
         val (dx, _) = snappedMove(box, 37f, 0f, grid = true, guides = listOf(other))
         assertEquals(40f, dx)

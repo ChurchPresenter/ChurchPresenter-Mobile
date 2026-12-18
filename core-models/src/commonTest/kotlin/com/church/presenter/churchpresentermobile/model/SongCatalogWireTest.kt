@@ -82,7 +82,7 @@ class SongCatalogWireTest {
     }
 
     @Test
-    fun `select_song carries the song's id, number, title and book`() {
+    fun `select_song carries the song's id — number — title and book`() {
         val encoded = json.encodeToString(
             SelectSongPayload(id = "7", songNumber = 42, title = "Amazing Grace", songbook = "Hymns"),
         )

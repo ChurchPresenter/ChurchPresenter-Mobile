@@ -85,7 +85,7 @@ class MediaTest {
     // ── MediaUploadResponse ──────────────────────────────────────────────
 
     @Test
-    fun `an upload response defaults to not-ok, so a silent body is not read as success`() {
+    fun `an upload response defaults to not-ok — so a silent body is not read as success`() {
         val response = MediaUploadResponse()
 
         assertFalse(response.ok)

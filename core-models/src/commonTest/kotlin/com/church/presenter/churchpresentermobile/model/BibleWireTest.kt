@@ -20,7 +20,7 @@ class BibleWireTest {
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test
-    fun `the documented book list decodes ids, names and chapter sizes`() {
+    fun `the documented book list decodes ids — names and chapter sizes`() {
         val body = """
             {
               "translation": "KJV",

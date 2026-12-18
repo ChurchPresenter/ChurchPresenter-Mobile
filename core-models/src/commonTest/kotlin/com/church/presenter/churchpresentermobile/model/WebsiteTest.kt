@@ -43,7 +43,7 @@ class WebsiteTest {
     }
 
     @Test
-    fun `type defaults to website, and reaches the desktop even though it is a default`() {
+    fun `type defaults to website — and reaches the desktop even though it is a default`() {
         assertEquals("website", WebsiteItemPayload(url = "https://example.org").type)
 
         // Without encodeDefaults the field is dropped and the desktop sees no type at all,

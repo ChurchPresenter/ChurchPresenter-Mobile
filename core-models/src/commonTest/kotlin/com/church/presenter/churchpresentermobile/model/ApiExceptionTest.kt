@@ -17,7 +17,7 @@ class ApiExceptionTest {
     }
 
     @Test
-    fun `a refusal with no body says only the status, with no dangling colon`() {
+    fun `a refusal with no body says only the status — with no dangling colon`() {
         val e = ApiException(500)
 
         assertNull(e.reason)
