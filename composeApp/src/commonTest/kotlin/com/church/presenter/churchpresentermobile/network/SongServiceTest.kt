@@ -88,7 +88,8 @@ class SongServiceTest {
             mockClient { path ->
                 requested = path
                 respond(
-                    """{"books":[{"songbook":"Hymnal","songs":[{"n":"42","t":"Grace","s":270},{"n":"7","t":"Unsung"}]}]}""",
+                    """{"books":[{"songbook":"Hymnal","songs":[""" +
+                        """{"n":"42","t":"Grace","s":270},{"n":"7","t":"Unsung"}]}]}""",
                 )
             },
         )

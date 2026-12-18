@@ -15,7 +15,9 @@ class XmlPullReaderTest {
             when (reader.next()) {
                 XmlEvent.START ->
                     out += "<${reader.name}" +
-                        attributes.mapNotNull { key -> reader.attribute(key)?.let { " $key=$it" } }.joinToString("") + ">"
+                        attributes
+                            .mapNotNull { key -> reader.attribute(key)?.let { " $key=$it" } }
+                            .joinToString("") + ">"
                 XmlEvent.END -> out += "</${reader.name}>"
                 XmlEvent.TEXT -> out += "\"${reader.text}\""
                 XmlEvent.EOF -> return out
