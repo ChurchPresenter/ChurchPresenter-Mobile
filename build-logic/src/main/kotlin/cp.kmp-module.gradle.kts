@@ -40,6 +40,7 @@ extensions.configure<KotlinMultiplatformExtension> {
 extensions.configure<LibraryExtension> {
     namespace = "com.church.presenter.churchpresentermobile." + project.name.replace("-", "")
     compileSdk = catalog.findVersion("android-compileSdk").get().requiredVersion.toInt()
+    compileSdkMinor = catalog.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
     defaultConfig {
         minSdk = catalog.findVersion("android-minSdk").get().requiredVersion.toInt()
     }

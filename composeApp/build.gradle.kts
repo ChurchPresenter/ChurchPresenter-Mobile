@@ -975,6 +975,7 @@ fun signingProp(key: String, gradleKey: String = "android.signing.$key"): String
 android {
     namespace = "com.church.presenter.churchpresentermobile"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 
     defaultConfig {
         applicationId = "com.church.presenter.churchpresentermobile"

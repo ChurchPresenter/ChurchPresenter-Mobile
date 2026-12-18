@@ -69,6 +69,7 @@ compose.resources {
 android {
     namespace = "com.church.presenter.churchpresentermobile.composables"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
     defaultConfig {
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
