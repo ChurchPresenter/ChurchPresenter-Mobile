@@ -27,14 +27,27 @@ import kotlin.test.assertTrue
 class CanvasPicturesShownTest {
 
     private fun picture(id: String, photo: String?, row: Int) =
-        CanvasElement.Image(id, x = 100f, y = 60f + row * 220f, width = 320f, height = 180f, fileName = "$id.png", photo = photo)
+        CanvasElement.Image(
+            id,
+            x = 100f,
+            y = 60f + row * 220f,
+            width = 320f,
+            height = 180f,
+            fileName = "$id.png",
+            photo = photo,
+        )
 
     @Test
     fun onlyAPictureThatDecodesReplacesItsPlaceholder() = runComposeUiTest {
         val png = assertNotNull(encodeCanvasFrame(ImageBitmap(4, 4)), "a real picture to keep")
         val kept = mapOf("good" to png, "broken" to byteArrayOf(1, 2, 3))
         val page = CanvasPage(
-            listOf(picture("good", "good", 0), picture("broken", "broken", 1), picture("gone", "missing", 2), picture("unkept", null, 3)),
+            listOf(
+                picture("good", "good", 0),
+                picture("broken", "broken", 1),
+                picture("gone", "missing", 2),
+                picture("unkept", null, 3),
+            ),
         )
         mainClock.autoAdvance = false
         setContent {
@@ -52,7 +65,10 @@ class CanvasPicturesShownTest {
             }
         }
 
-        assertTrue(onAllNodes(hasText("good.png", substring = true)).fetchSemanticsNodes().isNotEmpty(), "a card until it decodes")
+        assertTrue(
+            onAllNodes(hasText("good.png", substring = true)).fetchSemanticsNodes().isNotEmpty(),
+            "a card until it decodes",
+        )
         mainClock.autoAdvance = true
         fun showsCard(name: String) = onAllNodes(hasText(name, substring = true)).fetchSemanticsNodes().isNotEmpty()
         waitUntil(timeoutMillis = 5_000) { !showsCard("good.png") }

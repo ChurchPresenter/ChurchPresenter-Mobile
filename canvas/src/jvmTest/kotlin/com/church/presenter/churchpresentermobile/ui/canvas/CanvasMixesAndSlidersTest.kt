@@ -126,7 +126,11 @@ class CanvasMixesAndSlidersTest {
                 val before = section(vm.state.value.options)
                 sliders[i].performSemanticsAction(SemanticsActions.SetProgress) { it(NEAR_THE_END) }
                 waitForIdle()
-                assertNotEquals(before, section(vm.state.value.options), "$tool's slider ${i + 1} of $count changed nothing")
+                assertNotEquals(
+                    before,
+                    section(vm.state.value.options),
+                    "$tool's slider ${i + 1} of $count changed nothing",
+                )
             }
             pick(tool)
         }
@@ -138,7 +142,11 @@ class CanvasMixesAndSlidersTest {
         /** Off every slider's default, which for a skew is the middle. */
         const val NEAR_THE_END = 0.9f
         const val SOME_OPACITY = 0.3f
-        val THICKNESSES = listOf(Res.string.canvas_width_thin, Res.string.canvas_width_medium, Res.string.canvas_width_thick)
+        val THICKNESSES = listOf(
+            Res.string.canvas_width_thin,
+            Res.string.canvas_width_medium,
+            Res.string.canvas_width_thick,
+        )
 
         /** The tools whose panel mixes a color, and where each keeps it. */
         val MIXING: List<Pair<CanvasTool, (CanvasToolOptions) -> String?>> = listOf(

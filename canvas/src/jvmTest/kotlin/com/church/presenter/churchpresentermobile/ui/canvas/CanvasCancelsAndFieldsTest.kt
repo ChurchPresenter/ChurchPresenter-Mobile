@@ -84,11 +84,13 @@ class CanvasCancelsAndFieldsTest {
     fun cancellingThePickerMixesNothing() = runComposeUiTest {
         val vm = showCanvas()
         pick(CanvasTool.PEN)
-        onNode(hasContentDescription(words(Res.string.canvas_color_custom)) and hasAnyAncestor(hasTestTag(CanvasTags.OPTIONS)))
-            .performSemanticsAction(SemanticsActions.OnClick)
+        val swatch = hasContentDescription(words(Res.string.canvas_color_custom))
+        val inPanel = hasAnyAncestor(hasTestTag(CanvasTags.OPTIONS))
+        onNode(swatch and inPanel).performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
 
-        onNode(hasText(words(Res.string.qa_admin_cancel)) and hasAnyAncestor(hasTestTag(COLOR_PICKER))).performClick()
+        onNode(hasText(words(Res.string.qa_admin_cancel)) and hasAnyAncestor(hasTestTag(COLOR_PICKER)))
+            .performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
 
         assertFalse(exists(COLOR_PICKER))

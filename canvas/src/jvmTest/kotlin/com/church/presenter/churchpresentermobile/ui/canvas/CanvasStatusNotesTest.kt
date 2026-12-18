@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -31,6 +32,9 @@ class CanvasStatusNotesTest {
 
     private fun words(resource: StringResource) = runBlocking { getString(resource) }
 
+    private fun ComposeUiTest.showEditor(state: CanvasUiState) =
+        showScreen { CanvasEditor(state, onIntent = {}, onBack = {}, canProject = true) }
+
     @Test
     fun eachSaveStatusSaysWhereTheCanvasStands() {
         mapOf(
@@ -39,7 +43,7 @@ class CanvasStatusNotesTest {
             SaveStatus.FAILED to Res.string.canvas_not_saved,
         ).forEach { (status, note) ->
             runComposeUiTest {
-                showScreen { CanvasEditor(CanvasUiState(saveStatus = status), onIntent = {}, onBack = {}, canProject = true) }
+                showEditor(CanvasUiState(saveStatus = status))
                 onNodeWithText(words(note), substring = true).assertExists("$status")
             }
         }
@@ -47,7 +51,7 @@ class CanvasStatusNotesTest {
 
     @Test
     fun aCanvasThatIsNotKeptSaysNothingAboutSaving() = runComposeUiTest {
-        showScreen { CanvasEditor(state = CanvasUiState(), onIntent = {}, onBack = {}, canProject = true) }
+        showEditor(CanvasUiState())
         listOf(Res.string.canvas_saved, Res.string.canvas_saving, Res.string.canvas_not_saved).forEach {
             assertFalse(isShowing(words(it)), words(it))
         }
@@ -55,9 +59,7 @@ class CanvasStatusNotesTest {
 
     @Test
     fun aPictureThatWouldNotOpenIsSaidSo() = runComposeUiTest {
-        showScreen {
-            CanvasEditor(state = CanvasUiState(pictureFailed = true), onIntent = {}, onBack = {}, canProject = true)
-        }
+        showEditor(CanvasUiState(pictureFailed = true))
         onNodeWithText(words(Res.string.canvas_picture_failed), substring = true).assertExists()
     }
 
@@ -69,7 +71,7 @@ class CanvasStatusNotesTest {
             LiveNote.UNSUPPORTED to Res.string.canvas_live_unsupported,
         ).forEach { (why, note) ->
             runComposeUiTest {
-                showScreen { CanvasEditor(CanvasUiState(liveNote = why), onIntent = {}, onBack = {}, canProject = true) }
+                showEditor(CanvasUiState(liveNote = why))
                 onNode(hasTestTag(CanvasTags.LIVE_NOTE) and hasText(words(note))).assertExists("$why")
             }
         }
@@ -77,7 +79,7 @@ class CanvasStatusNotesTest {
 
     @Test
     fun withNothingToSayThereIsNoLiveNote() = runComposeUiTest {
-        showScreen { CanvasEditor(state = CanvasUiState(), onIntent = {}, onBack = {}, canProject = true) }
+        showEditor(CanvasUiState())
         assertFalse(exists(CanvasTags.LIVE_NOTE))
     }
 }

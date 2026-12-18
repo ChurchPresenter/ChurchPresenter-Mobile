@@ -27,11 +27,17 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** The words on the page: a bulleted list, a highlighted line, plain body text, a shape's label, and an empty box being typed in. */
+/**
+ * The words on the page: a bulleted list, a highlighted line, plain body text, a
+ * shape's label, and an empty box being typed in.
+ */
 @OptIn(ExperimentalTestApi::class)
 class CanvasTextBoxesTest {
 
     private fun words(resource: StringResource) = runBlocking { getString(resource) }
+
+    private fun shape(id: String, y: Float, text: String, fill: ShapeFill = ShapeFill.NONE) =
+        CanvasElement.Shape(id, 100f, y, 300f, 160f, CanvasShape.RECTANGLE, CanvasInk.RED, text = text, fill = fill)
 
     private fun page(vararg elements: CanvasElement) = CanvasDocument(pages = listOf(CanvasPage(elements.toList())))
 
@@ -57,8 +63,8 @@ class CanvasTextBoxesTest {
     fun aShapeShowsItsWordsFilledOrNot() = runComposeUiTest {
         showCanvas(
             page(
-                CanvasElement.Shape("f", 100f, 100f, 300f, 160f, CanvasShape.RECTANGLE, CanvasInk.RED, text = "Filled", fill = ShapeFill.GREEN),
-                CanvasElement.Shape("o", 100f, 400f, 300f, 160f, CanvasShape.ELLIPSE, CanvasInk.RED, text = "Outline"),
+                shape("f", y = 100f, text = "Filled", fill = ShapeFill.GREEN),
+                shape("o", y = 400f, text = "Outline"),
             ),
         )
         onNodeWithText("Filled").assertExists()

@@ -59,8 +59,9 @@ class CanvasPinchColorLayersTest {
     fun savingAMixedColorMakesItThePensInk() = runComposeUiTest {
         val vm = showCanvas()
         pick(CanvasTool.PEN)
-        onNode(hasContentDescription(words(Res.string.canvas_color_custom)) and hasAnyAncestor(hasTestTag(CanvasTags.OPTIONS)))
-            .performSemanticsAction(SemanticsActions.OnClick)
+        val swatch = hasContentDescription(words(Res.string.canvas_color_custom))
+        val inPanel = hasAnyAncestor(hasTestTag(CanvasTags.OPTIONS))
+        onNode(swatch and inPanel).performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
         assertTrue(exists(COLOR_PICKER), "the custom swatch opens the picker")
 
@@ -75,7 +76,15 @@ class CanvasPinchColorLayersTest {
     @Test
     fun theLayersNameAnArrowAndAnEraserStrokeForWhatTheyAre() = runComposeUiTest {
         val strokes = listOf(InkKind.ARROW, InkKind.ERASER).map { kind ->
-            CanvasElement.Ink(id = kind.name, x = 0f, y = 0f, pathData = "M0 0 L40 0", ink = CanvasInk.RED, width = 4f, kind = kind)
+            CanvasElement.Ink(
+                id = kind.name,
+                x = 0f,
+                y = 0f,
+                pathData = "M0 0 L40 0",
+                ink = CanvasInk.RED,
+                width = 4f,
+                kind = kind,
+            )
         }
         showCanvas(CanvasDocument(pages = listOf(CanvasPage(strokes))))
         click(CanvasTags.LAYERS)

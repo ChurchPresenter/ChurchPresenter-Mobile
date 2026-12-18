@@ -17,7 +17,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 
-/** How what the operator typed is drawn, what a picture is called before it has a name, and the box round a selection. */
+/**
+ * How what the operator typed is drawn, what a picture is called before it has a
+ * name, and the box round a selection.
+ */
 class CanvasLooksTest {
 
     @Test
@@ -32,12 +35,21 @@ class CanvasLooksTest {
         assertEquals(TextAlign.Left, plain.textAlign)
 
         val all = formatStyle(
-            TextOptions(bold = true, italic = true, underline = true, strikethrough = true, align = CanvasTextAlign.RIGHT),
+            TextOptions(
+                bold = true,
+                italic = true,
+                underline = true,
+                strikethrough = true,
+                align = CanvasTextAlign.RIGHT,
+            ),
             Color.Red,
         )
         assertEquals(FontWeight.Bold, all.fontWeight)
         assertEquals(FontStyle.Italic, all.fontStyle)
-        assertEquals(TextDecoration.combine(listOf(TextDecoration.Underline, TextDecoration.LineThrough)), all.textDecoration)
+        assertEquals(
+            TextDecoration.combine(listOf(TextDecoration.Underline, TextDecoration.LineThrough)),
+            all.textDecoration,
+        )
         assertEquals(TextAlign.Right, all.textAlign)
         assertEquals(TextAlign.Center, formatStyle(TextOptions(align = CanvasTextAlign.CENTER), Color.Red).textAlign)
         assertEquals(TextDecoration.Underline, formatStyle(TextOptions(underline = true), Color.Red).textDecoration)
