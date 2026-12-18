@@ -6,12 +6,12 @@ import android.app.NotificationManager
 import android.os.Build
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.service.FirebasePushService
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 class ChurchPresenterApp : Application() {
 

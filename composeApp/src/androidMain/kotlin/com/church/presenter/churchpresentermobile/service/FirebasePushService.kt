@@ -3,15 +3,15 @@ package com.church.presenter.churchpresentermobile.service
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
-import androidx.core.content.edit
 import androidx.core.app.NotificationCompat
+import androidx.core.content.edit
 import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
-import com.church.presenter.churchpresentermobile.icons.R as IconsR
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.util.Logger
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.church.presenter.churchpresentermobile.icons.R as IconsR
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 /**
  * Receives FCM tokens and pushed notices.

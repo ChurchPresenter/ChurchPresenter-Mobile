@@ -5,8 +5,8 @@ import com.church.presenter.churchpresentermobile.network.QAService
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
-import com.church.presenter.churchpresentermobile.testutil.tearDown
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
+import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
@@ -15,10 +15,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
-import kotlin.test.assertNotNull
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Tests [QAViewModel.loadQuestions] — the dual fetchStatus + fetchQuestions reduction. */

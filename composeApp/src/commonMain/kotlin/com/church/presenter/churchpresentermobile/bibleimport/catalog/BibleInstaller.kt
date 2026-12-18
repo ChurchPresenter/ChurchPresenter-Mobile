@@ -13,10 +13,10 @@ import com.church.presenter.churchpresentermobile.bibleimport.XmlFormatException
 import com.church.presenter.churchpresentermobile.bibleimport.XmlText
 import com.church.presenter.churchpresentermobile.bibleimport.ZipEntry
 import com.church.presenter.churchpresentermobile.bibleimport.ZipReader
+import com.church.presenter.churchpresentermobile.util.Logger
 import dev.whyoleg.cryptography.CryptographyProvider
 import dev.whyoleg.cryptography.DelicateCryptographyApi
 import dev.whyoleg.cryptography.algorithms.SHA1
-import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.CancellationException
 
 private const val TAG = "BibleInstaller"

@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.model.AppMode
-
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 

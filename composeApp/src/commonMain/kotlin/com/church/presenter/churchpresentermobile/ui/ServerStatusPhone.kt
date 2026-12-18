@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,15 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check_circle
-import com.church.presenter.churchpresentermobile.icons.ic_lock
-import com.church.presenter.churchpresentermobile.icons.ic_refresh
-import com.church.presenter.churchpresentermobile.icons.ic_warning
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -33,6 +22,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.icons.ic_refresh
+import com.church.presenter.churchpresentermobile.icons.ic_warning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_status_bibles
 import com.church.presenter.churchpresentermobile.strings.settings_status_mobile_version
@@ -56,6 +55,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The Check Server Status modal's body on a phone: one card under the next,

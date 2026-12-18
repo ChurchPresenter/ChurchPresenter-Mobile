@@ -1,12 +1,12 @@
 package com.church.presenter.churchpresentermobile.network
 
+import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
+import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogRecordsResponse
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.ProjectSongRequest
 import com.church.presenter.churchpresentermobile.model.SelectSectionRequest
 import com.church.presenter.churchpresentermobile.model.SelectSongPayload
 import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
-import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogRecordsResponse
 import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.model.SongItemPayload
 import com.church.presenter.churchpresentermobile.model.SongVerse

@@ -30,9 +30,9 @@ import com.church.presenter.churchpresentermobile.composables.model.SegmentedOpt
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_settings_outlined
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.jetbrains.compose.resources.vectorResource
 
 class ButtonsTest {
 

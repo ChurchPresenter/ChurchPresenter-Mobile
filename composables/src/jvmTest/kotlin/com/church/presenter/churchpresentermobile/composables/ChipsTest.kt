@@ -25,9 +25,9 @@ import com.church.presenter.churchpresentermobile.composables.model.ChipColor
 import com.church.presenter.churchpresentermobile.composables.model.TagIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.jetbrains.compose.resources.vectorResource
 
 class ChipsTest {
 

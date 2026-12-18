@@ -12,10 +12,10 @@ import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
-import kotlinx.coroutines.launch
 
 private const val TAG = "AnnouncementsViewModel"
 private val json = Json { ignoreUnknownKeys = true }

@@ -1,7 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +38,8 @@ import com.church.presenter.churchpresentermobile.composables.button.SegmentedBu
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import com.church.presenter.churchpresentermobile.composables.menu.Menu
 import com.church.presenter.churchpresentermobile.composables.menu.MenuDivider
 import com.church.presenter.churchpresentermobile.composables.menu.MenuHeader
@@ -67,6 +66,7 @@ import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.editor_song_edit_label
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
@@ -113,10 +113,10 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryFilter
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryViewModel
-import kotlin.time.Clock
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.time.Clock
 
 /**
  * Browses the content that lives on this device.

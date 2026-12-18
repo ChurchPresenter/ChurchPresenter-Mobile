@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,15 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import org.jetbrains.compose.resources.DrawableResource
-import com.church.presenter.churchpresentermobile.icons.ic_expand_less_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_left_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_right_outlined
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +16,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_expand_less_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_left_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_keyboard_double_arrow_right_outlined
+import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_expand_panel
 import com.church.presenter.churchpresentermobile.strings.canvas_hide_pen_bar
@@ -34,11 +33,12 @@ import com.church.presenter.churchpresentermobile.strings.canvas_hide_tools
 import com.church.presenter.churchpresentermobile.strings.canvas_minimize_panel
 import com.church.presenter.churchpresentermobile.strings.canvas_show_pen_bar
 import com.church.presenter.churchpresentermobile.strings.canvas_show_tools
-import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasChrome
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /*
  * Tucking the floating pieces away to draw on more of the board: the tool rail, the pen dock

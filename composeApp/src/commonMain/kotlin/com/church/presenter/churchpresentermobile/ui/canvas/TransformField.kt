@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +17,11 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.model.CanvasBounds
+import com.church.presenter.churchpresentermobile.model.CanvasElement
+import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
+import com.church.presenter.churchpresentermobile.model.resizable
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_section_transform
 import com.church.presenter.churchpresentermobile.strings.canvas_skew_horizontal
@@ -27,10 +31,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_transform_rotat
 import com.church.presenter.churchpresentermobile.strings.canvas_transform_width
 import com.church.presenter.churchpresentermobile.strings.canvas_transform_x
 import com.church.presenter.churchpresentermobile.strings.canvas_transform_y
-import com.church.presenter.churchpresentermobile.model.CanvasBounds
-import com.church.presenter.churchpresentermobile.model.CanvasElement
-import com.church.presenter.churchpresentermobile.model.CanvasToolOptions
-import com.church.presenter.churchpresentermobile.model.resizable
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import org.jetbrains.compose.resources.stringResource

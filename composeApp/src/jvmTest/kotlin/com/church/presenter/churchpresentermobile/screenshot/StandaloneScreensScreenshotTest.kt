@@ -4,11 +4,11 @@ import androidx.compose.runtime.Composable
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneFixture
 import com.church.presenter.churchpresentermobile.ui.standalone.libraryWith
 import com.church.presenter.churchpresentermobile.ui.standalone.notice

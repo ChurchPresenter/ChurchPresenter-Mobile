@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.clickable
-import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
-import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,17 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
-import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check_circle
-import com.church.presenter.churchpresentermobile.icons.ic_delete_outline
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,9 +22,26 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
+import com.church.presenter.churchpresentermobile.composables.selection.Checkbox
+import com.church.presenter.churchpresentermobile.composables.selection.RadioButton
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outline
+import com.church.presenter.churchpresentermobile.library.BibleSyncOutcome
+import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.bible_sync_active
 import com.church.presenter.churchpresentermobile.strings.bible_sync_cancelled
 import com.church.presenter.churchpresentermobile.strings.bible_sync_cancelled_none
+import com.church.presenter.churchpresentermobile.strings.bible_sync_choose_hint
 import com.church.presenter.churchpresentermobile.strings.bible_sync_done
 import com.church.presenter.churchpresentermobile.strings.bible_sync_done_with_failures
 import com.church.presenter.churchpresentermobile.strings.bible_sync_download
@@ -46,8 +50,6 @@ import com.church.presenter.churchpresentermobile.strings.bible_sync_explain
 import com.church.presenter.churchpresentermobile.strings.bible_sync_failed
 import com.church.presenter.churchpresentermobile.strings.bible_sync_find
 import com.church.presenter.churchpresentermobile.strings.bible_sync_finding
-import com.church.presenter.churchpresentermobile.strings.bible_sync_active
-import com.church.presenter.churchpresentermobile.strings.bible_sync_choose_hint
 import com.church.presenter.churchpresentermobile.strings.bible_sync_installed
 import com.church.presenter.churchpresentermobile.strings.bible_sync_nothing_copied
 import com.church.presenter.churchpresentermobile.strings.bible_sync_remove
@@ -56,14 +58,12 @@ import com.church.presenter.churchpresentermobile.strings.bible_sync_remove_conf
 import com.church.presenter.churchpresentermobile.strings.bible_sync_stop
 import com.church.presenter.churchpresentermobile.strings.bible_sync_verses
 import com.church.presenter.churchpresentermobile.strings.qa_admin_cancel
-import com.church.presenter.churchpresentermobile.library.BibleSyncOutcome
-import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleSyncViewModel
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Choosing translations and copying them onto the device.

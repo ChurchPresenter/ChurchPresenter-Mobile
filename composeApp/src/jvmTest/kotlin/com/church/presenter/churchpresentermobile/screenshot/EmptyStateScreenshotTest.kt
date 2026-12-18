@@ -2,8 +2,8 @@ package com.church.presenter.churchpresentermobile.screenshot
 
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_refresh
-import org.jetbrains.compose.resources.vectorResource
 import com.church.presenter.churchpresentermobile.ui.EmptyState
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 
 /**

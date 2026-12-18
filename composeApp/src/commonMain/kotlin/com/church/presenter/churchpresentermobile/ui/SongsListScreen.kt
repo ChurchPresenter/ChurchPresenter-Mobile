@@ -1,9 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import com.church.presenter.churchpresentermobile.composables.list.PullToRefresh
 import com.church.presenter.churchpresentermobile.composables.menu.Menu
 import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
@@ -47,6 +45,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.book_filter_all_books
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_songs
 import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
@@ -58,6 +57,7 @@ import com.church.presenter.churchpresentermobile.strings.songs_table_no_songs
 import com.church.presenter.churchpresentermobile.strings.songs_table_retry
 import com.church.presenter.churchpresentermobile.strings.songs_table_search_placeholder
 import com.church.presenter.churchpresentermobile.ui.library.SyncSection
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource

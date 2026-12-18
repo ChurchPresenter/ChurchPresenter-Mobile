@@ -5,8 +5,8 @@ import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 /**
  * Covers the Android side of settings storage: which context is kept, which

@@ -1,16 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
-import androidx.compose.foundation.text.KeyboardOptions
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -19,6 +17,12 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.DeepLinkHandler
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.DesktopAddress
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
 import com.church.presenter.churchpresentermobile.strings.settings_api_key_placeholder
@@ -30,13 +34,9 @@ import com.church.presenter.churchpresentermobile.strings.settings_port_label
 import com.church.presenter.churchpresentermobile.strings.settings_port_placeholder
 import com.church.presenter.churchpresentermobile.strings.sync_address_hint
 import com.church.presenter.churchpresentermobile.strings.sync_address_needs_key
-import com.church.presenter.churchpresentermobile.DeepLinkHandler
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.DesktopAddress
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopAddressViewModel
-import androidx.compose.runtime.LaunchedEffect
 import org.jetbrains.compose.resources.stringResource
 
 /**

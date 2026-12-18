@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_computer_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_dns_outlined
@@ -36,10 +35,11 @@ import com.church.presenter.churchpresentermobile.strings.settings_section_displ
 import com.church.presenter.churchpresentermobile.strings.settings_section_learn_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_section_mode_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_section_server_subtitle
-import com.church.presenter.churchpresentermobile.strings.settings_server_section
 import com.church.presenter.churchpresentermobile.strings.settings_section_tvs_subtitle
+import com.church.presenter.churchpresentermobile.strings.settings_server_section
 import com.church.presenter.churchpresentermobile.strings.settings_tvs_section
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
 /**

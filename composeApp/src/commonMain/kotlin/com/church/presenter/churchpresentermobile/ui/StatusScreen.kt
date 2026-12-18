@@ -1,9 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
-import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,15 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_check_circle
-import com.church.presenter.churchpresentermobile.icons.ic_info
-import com.church.presenter.churchpresentermobile.icons.ic_warning
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,18 +33,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.util.appVersion
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
+import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_check_circle
+import com.church.presenter.churchpresentermobile.icons.ic_info
+import com.church.presenter.churchpresentermobile.icons.ic_warning
+import com.church.presenter.churchpresentermobile.model.DevicePermissions
+import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.status_connected
 import com.church.presenter.churchpresentermobile.strings.status_connecting
-import com.church.presenter.churchpresentermobile.strings.status_version_line
 import com.church.presenter.churchpresentermobile.strings.status_continue
 import com.church.presenter.churchpresentermobile.strings.status_continue_anyway
 import com.church.presenter.churchpresentermobile.strings.status_endpoint_unavailable
@@ -77,6 +74,7 @@ import com.church.presenter.churchpresentermobile.strings.status_retry
 import com.church.presenter.churchpresentermobile.strings.status_server_version
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_body
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
+import com.church.presenter.churchpresentermobile.strings.status_version_line
 import com.church.presenter.churchpresentermobile.strings.status_warn_missing_endpoint_body
 import com.church.presenter.churchpresentermobile.strings.status_warn_missing_endpoint_title
 import com.church.presenter.churchpresentermobile.strings.status_warn_no_api_key_body
@@ -93,12 +91,14 @@ import com.church.presenter.churchpresentermobile.strings.status_warn_unknown_ve
 import com.church.presenter.churchpresentermobile.strings.status_warn_unknown_version_title
 import com.church.presenter.churchpresentermobile.strings.status_warn_upload_blocked_body
 import com.church.presenter.churchpresentermobile.strings.status_warn_upload_blocked_title
-import com.church.presenter.churchpresentermobile.model.DevicePermissions
-import com.church.presenter.churchpresentermobile.model.StatusWarning
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Startup status / compatibility screen.

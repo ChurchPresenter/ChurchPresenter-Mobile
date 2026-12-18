@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -18,6 +15,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.Song
+import com.church.presenter.churchpresentermobile.model.ToastEvent
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.songs_pane_empty_body
 import com.church.presenter.churchpresentermobile.strings.songs_pane_empty_title
@@ -30,13 +34,9 @@ import com.church.presenter.churchpresentermobile.strings.toast_request_failed
 import com.church.presenter.churchpresentermobile.strings.toast_request_rejected
 import com.church.presenter.churchpresentermobile.strings.toast_request_rejected_reason
 import com.church.presenter.churchpresentermobile.strings.toast_session_blocked
-import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.toast_song_added_to_schedule
 import com.church.presenter.churchpresentermobile.strings.toast_song_live
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.model.ToastEvent
-import com.church.presenter.churchpresentermobile.network.ServerEventService
+import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.SongsViewModel
 import org.jetbrains.compose.resources.stringResource

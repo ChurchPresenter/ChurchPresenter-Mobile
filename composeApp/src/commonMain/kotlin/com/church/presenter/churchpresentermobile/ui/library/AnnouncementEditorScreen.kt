@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,13 +18,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_field_body
 import com.church.presenter.churchpresentermobile.strings.editor_field_title
 import com.church.presenter.churchpresentermobile.strings.editor_notice_edit_title
 import com.church.presenter.churchpresentermobile.strings.editor_notice_new_title
-import com.church.presenter.churchpresentermobile.library.LibraryRepository
-import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors

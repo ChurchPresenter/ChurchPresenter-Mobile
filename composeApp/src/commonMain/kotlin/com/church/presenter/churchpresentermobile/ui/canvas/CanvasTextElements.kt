@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
-import com.church.presenter.churchpresentermobile.composables.field.layoutSafe
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
@@ -31,14 +30,15 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.canvas_type_here
+import com.church.presenter.churchpresentermobile.composables.field.layoutSafe
 import com.church.presenter.churchpresentermobile.model.CanvasBounds
 import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasFont
 import com.church.presenter.churchpresentermobile.model.CanvasTextAlign
 import com.church.presenter.churchpresentermobile.model.CanvasTextStyle
 import com.church.presenter.churchpresentermobile.model.TextOptions
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.canvas_type_here
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import org.jetbrains.compose.resources.stringResource
 

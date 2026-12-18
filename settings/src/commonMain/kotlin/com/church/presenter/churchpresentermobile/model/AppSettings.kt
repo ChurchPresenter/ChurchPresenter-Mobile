@@ -1,13 +1,13 @@
 package com.church.presenter.churchpresentermobile.model
 
-import com.church.presenter.churchpresentermobile.present.DEFAULT_SLIDESHOW_SECONDS
-import com.church.presenter.churchpresentermobile.tv.TvSource
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
-import kotlinx.serialization.json.Json
 import com.church.presenter.churchpresentermobile.deviceName
 import com.church.presenter.churchpresentermobile.generateUUID
 import com.church.presenter.churchpresentermobile.network.ApiConstants
+import com.church.presenter.churchpresentermobile.present.DEFAULT_SLIDESHOW_SECONDS
+import com.church.presenter.churchpresentermobile.tv.TvSource
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.serialization.json.Json
 
 private const val TAG = "AppSettings"
 

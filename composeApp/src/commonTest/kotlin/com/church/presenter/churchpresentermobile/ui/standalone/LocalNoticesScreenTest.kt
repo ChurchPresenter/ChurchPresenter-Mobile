@@ -6,8 +6,8 @@ import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
-import com.church.presenter.churchpresentermobile.ui.type
 import com.church.presenter.churchpresentermobile.ui.isShowing
+import com.church.presenter.churchpresentermobile.ui.type
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

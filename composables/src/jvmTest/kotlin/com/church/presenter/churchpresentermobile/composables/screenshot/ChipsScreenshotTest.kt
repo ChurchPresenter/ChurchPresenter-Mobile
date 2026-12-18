@@ -13,8 +13,8 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import kotlin.test.Test
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** The chips, tags and counts, each family in each state. */
 class ChipsScreenshotTest {

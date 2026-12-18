@@ -1,14 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.strings.media_url_placeholder
-import com.church.presenter.churchpresentermobile.icons.ic_link_outlined
-import com.church.presenter.churchpresentermobile.composables.field.TextField
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
-import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,16 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
-import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
-import com.church.presenter.churchpresentermobile.icons.ic_upload_file
-import org.jetbrains.compose.resources.vectorResource
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +17,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.ProgressStatus
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.progress.LinearProgress
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_link_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.icons.ic_upload_file
+import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
+import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_add_to_schedule
 import com.church.presenter.churchpresentermobile.strings.media_choose_file
@@ -51,14 +51,14 @@ import com.church.presenter.churchpresentermobile.strings.media_target_url
 import com.church.presenter.churchpresentermobile.strings.media_uploading_percent
 import com.church.presenter.churchpresentermobile.strings.media_uploads_disabled
 import com.church.presenter.churchpresentermobile.strings.media_uploads_disabled_hint
+import com.church.presenter.churchpresentermobile.strings.media_url_placeholder
 import com.church.presenter.churchpresentermobile.strings.media_will_send
-import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
-import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /** Bytes in a megabyte, for turning the server's limit into one the picker checks. */
 private const val BYTES_PER_MB = 1024L * 1024L

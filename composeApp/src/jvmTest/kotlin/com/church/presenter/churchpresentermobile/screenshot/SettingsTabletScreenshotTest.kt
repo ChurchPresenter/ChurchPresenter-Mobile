@@ -3,8 +3,8 @@ package com.church.presenter.churchpresentermobile.screenshot
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ExperimentalTestApi
 import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.SettingsSection
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
 
 /**

@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.network
 
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
 import com.church.presenter.churchpresentermobile.calendar.sync.CatalogSong
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage

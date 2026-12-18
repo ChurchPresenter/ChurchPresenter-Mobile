@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,6 +18,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.model.SongSummary
+import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.report_col_author
 import com.church.presenter.churchpresentermobile.strings.report_col_bible
@@ -30,8 +32,6 @@ import com.church.presenter.churchpresentermobile.strings.report_col_songbook
 import com.church.presenter.churchpresentermobile.strings.report_col_title
 import com.church.presenter.churchpresentermobile.strings.report_col_used
 import com.church.presenter.churchpresentermobile.strings.report_col_verse
-import com.church.presenter.churchpresentermobile.model.SongSummary
-import com.church.presenter.churchpresentermobile.model.VerseSummary
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource

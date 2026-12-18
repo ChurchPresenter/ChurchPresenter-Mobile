@@ -2,8 +2,8 @@ package com.church.presenter.churchpresentermobile.composables.selection
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.MobileSwitchDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.SelectionDefaults
 import com.church.presenter.churchpresentermobile.ui.theme.appColorsFor
 import kotlin.test.Test
 import kotlin.test.assertEquals

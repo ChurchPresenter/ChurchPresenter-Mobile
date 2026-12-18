@@ -17,16 +17,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_lock
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -35,11 +26,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.getPlatform
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_done_button
 import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_body
 import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_title
@@ -49,8 +52,6 @@ import com.church.presenter.churchpresentermobile.strings.cert_setup_scan_deskto
 import com.church.presenter.churchpresentermobile.strings.cert_setup_scan_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_skip_button
 import com.church.presenter.churchpresentermobile.strings.cert_setup_skip_note
-import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_body
-import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_android_body
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_android_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_ios_body
@@ -59,10 +60,9 @@ import com.church.presenter.churchpresentermobile.strings.cert_setup_step3_ios_b
 import com.church.presenter.churchpresentermobile.strings.cert_setup_step3_ios_title
 import com.church.presenter.churchpresentermobile.strings.cert_setup_subtitle
 import com.church.presenter.churchpresentermobile.strings.cert_setup_title
-import com.church.presenter.churchpresentermobile.getPlatform
-import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Full-screen onboarding screen that walks first-time users through downloading

@@ -3,8 +3,8 @@ package com.church.presenter.churchpresentermobile.composables
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.defaults.AdaptiveScaffoldDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.CircularProgressDefaults
-import com.church.presenter.churchpresentermobile.composables.defaults.MobileDividerDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.ListDefaults
+import com.church.presenter.churchpresentermobile.composables.defaults.MobileDividerDefaults
 import com.church.presenter.churchpresentermobile.composables.defaults.StepperDefaults
 import com.church.presenter.churchpresentermobile.composables.field.SearchTrailing
 import com.church.presenter.churchpresentermobile.composables.field.searchTrailing

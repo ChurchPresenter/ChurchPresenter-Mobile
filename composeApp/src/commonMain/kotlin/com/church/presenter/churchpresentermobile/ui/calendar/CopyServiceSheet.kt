@@ -1,8 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,14 +20,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.RepeatRule
+import com.church.presenter.churchpresentermobile.calendar.longDate
+import com.church.presenter.churchpresentermobile.calendar.repeatDates
+import com.church.presenter.churchpresentermobile.calendar.shortDate
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
 import com.church.presenter.churchpresentermobile.composables.selection.ChoiceCard
+import com.church.presenter.churchpresentermobile.model.PlanRow
+import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_cancel
 import com.church.presenter.churchpresentermobile.strings.calendar_copy_title
@@ -47,13 +54,6 @@ import com.church.presenter.churchpresentermobile.strings.calendar_repeat_fortni
 import com.church.presenter.churchpresentermobile.strings.calendar_repeat_monthly
 import com.church.presenter.churchpresentermobile.strings.calendar_repeat_once
 import com.church.presenter.churchpresentermobile.strings.calendar_repeat_weekly
-import com.church.presenter.churchpresentermobile.calendar.RepeatRule
-import com.church.presenter.churchpresentermobile.calendar.longDate
-import com.church.presenter.churchpresentermobile.calendar.repeatDates
-import com.church.presenter.churchpresentermobile.calendar.shortDate
-import com.church.presenter.churchpresentermobile.model.PlanRow
-import com.church.presenter.churchpresentermobile.model.PlannedService
-import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.datetime.LocalDate

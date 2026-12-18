@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import org.jetbrains.compose.resources.DrawableResource
 import com.church.presenter.churchpresentermobile.icons.ic_border_color_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_category_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_cleaning_services_outlined
@@ -12,6 +11,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_near_me_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_north_east_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_sticky_note2_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_title_outlined
+import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_tool_eraser
 import com.church.presenter.churchpresentermobile.strings.canvas_tool_highlighter
@@ -23,7 +23,7 @@ import com.church.presenter.churchpresentermobile.strings.canvas_tool_select
 import com.church.presenter.churchpresentermobile.strings.canvas_tool_shapes
 import com.church.presenter.churchpresentermobile.strings.canvas_tool_sticky
 import com.church.presenter.churchpresentermobile.strings.canvas_tool_text
-import com.church.presenter.churchpresentermobile.model.CanvasTool
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
 /**

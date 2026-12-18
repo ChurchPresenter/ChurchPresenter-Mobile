@@ -16,10 +16,10 @@ import com.church.presenter.churchpresentermobile.composables.model.DatePickerLa
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_music_note
-import kotlin.test.Test
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.test.Test
 
 /** The Inputs page's fields, each in each state, every variant on one sheet. */
 class FieldsScreenshotTest {

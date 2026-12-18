@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,20 +13,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.YearMonthRef
+import com.church.presenter.churchpresentermobile.calendar.dayShortName
+import com.church.presenter.churchpresentermobile.calendar.monthGridDates
+import com.church.presenter.churchpresentermobile.calendar.monthTitle
+import com.church.presenter.churchpresentermobile.calendar.storedDate
+import com.church.presenter.churchpresentermobile.calendar.weekDays
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.PlannedService
+import com.church.presenter.churchpresentermobile.model.ServiceKind
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_kind_midweek
 import com.church.presenter.churchpresentermobile.strings.calendar_kind_special
@@ -35,18 +42,11 @@ import com.church.presenter.churchpresentermobile.strings.calendar_kind_sunday
 import com.church.presenter.churchpresentermobile.strings.calendar_next_month
 import com.church.presenter.churchpresentermobile.strings.calendar_prev_month
 import com.church.presenter.churchpresentermobile.strings.calendar_service_types
-import com.church.presenter.churchpresentermobile.calendar.YearMonthRef
-import com.church.presenter.churchpresentermobile.calendar.dayShortName
-import com.church.presenter.churchpresentermobile.calendar.monthGridDates
-import com.church.presenter.churchpresentermobile.calendar.monthTitle
-import com.church.presenter.churchpresentermobile.calendar.storedDate
-import com.church.presenter.churchpresentermobile.calendar.weekDays
-import com.church.presenter.churchpresentermobile.model.PlannedService
-import com.church.presenter.churchpresentermobile.model.ServiceKind
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val DAYS_PER_WEEK = 7
 private const val MAX_DOTS = 3

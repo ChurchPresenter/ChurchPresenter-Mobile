@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.size
+import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.settings_server_checking
 import com.church.presenter.churchpresentermobile.strings.settings_server_connected
@@ -23,7 +24,6 @@ import com.church.presenter.churchpresentermobile.strings.settings_server_unreac
 import com.church.presenter.churchpresentermobile.strings.settings_server_wrong
 import com.church.presenter.churchpresentermobile.strings.settings_server_wrong_answered
 import com.church.presenter.churchpresentermobile.strings.settings_server_wrong_check
-import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.StringResource
 

@@ -1,23 +1,17 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_send
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -27,10 +21,17 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_send
+import com.church.presenter.churchpresentermobile.network.ContactReporter
+import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.contact_email_invalid
 import com.church.presenter.churchpresentermobile.strings.contact_email_label
@@ -48,8 +49,6 @@ import com.church.presenter.churchpresentermobile.strings.contact_type_feature
 import com.church.presenter.churchpresentermobile.strings.contact_type_feedback
 import com.church.presenter.churchpresentermobile.strings.contact_type_label
 import com.church.presenter.churchpresentermobile.strings.contact_type_testimonial
-import com.church.presenter.churchpresentermobile.network.ContactReporter
-import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.ContactType
@@ -58,6 +57,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.SendStatus
 import com.church.presenter.churchpresentermobile.viewmodel.isAcceptableContactEmail
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Send a feature request, bug report, feedback or testimonial to the

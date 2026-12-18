@@ -2,17 +2,16 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.icons.ic_checklist_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
-import org.jetbrains.compose.resources.vectorResource
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_cast
 import com.church.presenter.churchpresentermobile.strings.cd_select
@@ -20,6 +19,7 @@ import com.church.presenter.churchpresentermobile.strings.cd_waiting_for_desktop
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Vertical FAB stack shown bottom-right on content screens (Songs detail,

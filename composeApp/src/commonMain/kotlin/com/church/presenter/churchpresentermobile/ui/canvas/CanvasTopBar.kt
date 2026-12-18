@@ -1,9 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.background
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,19 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_arrow_back_ios_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_cast_connected_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_layers_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_redo_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_remove_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_undo_outlined
-import org.jetbrains.compose.resources.vectorResource
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,15 +28,32 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_arrow_back_ios_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cast_connected_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_cast_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_layers_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_redo_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_remove_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_undo_outlined
+import com.church.presenter.churchpresentermobile.model.zoomedIn
+import com.church.presenter.churchpresentermobile.model.zoomedOut
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.canvas_end_live
 import com.church.presenter.churchpresentermobile.strings.canvas_go_live
 import com.church.presenter.churchpresentermobile.strings.canvas_layers
 import com.church.presenter.churchpresentermobile.strings.canvas_live_failed
 import com.church.presenter.churchpresentermobile.strings.canvas_live_unsupported
-import com.church.presenter.churchpresentermobile.strings.canvas_picture_failed
 import com.church.presenter.churchpresentermobile.strings.canvas_not_approved
 import com.church.presenter.churchpresentermobile.strings.canvas_not_saved
+import com.church.presenter.churchpresentermobile.strings.canvas_picture_failed
 import com.church.presenter.churchpresentermobile.strings.canvas_redo
 import com.church.presenter.churchpresentermobile.strings.canvas_saved
 import com.church.presenter.churchpresentermobile.strings.canvas_saving
@@ -64,8 +65,6 @@ import com.church.presenter.churchpresentermobile.strings.canvas_zoom_in
 import com.church.presenter.churchpresentermobile.strings.canvas_zoom_out
 import com.church.presenter.churchpresentermobile.strings.canvas_zoom_value
 import com.church.presenter.churchpresentermobile.strings.tab_more
-import com.church.presenter.churchpresentermobile.model.zoomedIn
-import com.church.presenter.churchpresentermobile.model.zoomedOut
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasPanel
@@ -73,6 +72,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import com.church.presenter.churchpresentermobile.viewmodel.LiveNote
 import com.church.presenter.churchpresentermobile.viewmodel.SaveStatus
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * The canvas's bar: back to More, the canvas's name and page, undo and redo on the

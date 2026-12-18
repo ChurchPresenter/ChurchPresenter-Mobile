@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,16 +18,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_check
-import com.church.presenter.churchpresentermobile.icons.ic_wifi
-import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -40,12 +30,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.DeepLinkHandler
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_wifi
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.connect_setup_connected
 import com.church.presenter.churchpresentermobile.strings.connect_setup_done_button
@@ -64,18 +65,17 @@ import com.church.presenter.churchpresentermobile.strings.connect_setup_step3_bo
 import com.church.presenter.churchpresentermobile.strings.connect_setup_step3_title
 import com.church.presenter.churchpresentermobile.strings.connect_setup_subtitle
 import com.church.presenter.churchpresentermobile.strings.connect_setup_title
+import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
+import com.church.presenter.churchpresentermobile.strings.settings_api_key_placeholder
 import com.church.presenter.churchpresentermobile.strings.settings_host_empty
 import com.church.presenter.churchpresentermobile.strings.settings_host_label
 import com.church.presenter.churchpresentermobile.strings.settings_host_placeholder
-import com.church.presenter.churchpresentermobile.strings.settings_api_key_label
-import com.church.presenter.churchpresentermobile.strings.settings_api_key_placeholder
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_port
 import com.church.presenter.churchpresentermobile.strings.settings_port_label
 import com.church.presenter.churchpresentermobile.strings.settings_port_placeholder
-import com.church.presenter.churchpresentermobile.DeepLinkHandler
-import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Full-screen onboarding screen that walks users through scanning the

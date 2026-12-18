@@ -30,9 +30,9 @@ import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.model.HeaderNavigation
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.composables.model.NavigationItem
+import com.church.presenter.churchpresentermobile.composables.navigation.AdaptiveScaffold
 import com.church.presenter.churchpresentermobile.composables.navigation.NavigationBar
 import com.church.presenter.churchpresentermobile.composables.navigation.NavigationRail
-import com.church.presenter.churchpresentermobile.composables.navigation.AdaptiveScaffold
 import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book

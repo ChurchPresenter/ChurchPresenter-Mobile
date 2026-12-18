@@ -15,7 +15,6 @@ import android.os.Build
 import android.text.StaticLayout
 import android.text.TextPaint
 import com.church.presenter.churchpresentermobile.MainActivity
-import com.church.presenter.churchpresentermobile.strings.R as StringsR
 import com.church.presenter.churchpresentermobile.model.BODY_LINE_HEIGHT
 import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
 import com.church.presenter.churchpresentermobile.model.FOOTER_WIDTH_FRACTION
@@ -26,6 +25,7 @@ import com.church.presenter.churchpresentermobile.model.displayBody
 import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
 import com.church.presenter.churchpresentermobile.model.widthFraction
 import com.church.presenter.churchpresentermobile.present.NowShowing
+import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
 /** The size of the picture; the system's media player crops it to its own shape. */
 private const val ART_WIDTH = 800

@@ -6,9 +6,9 @@ import com.church.presenter.churchpresentermobile.model.BibleBooksResponse
 import com.church.presenter.churchpresentermobile.model.BibleChapterResponse
 import com.church.presenter.churchpresentermobile.model.BibleItemPayload
 import com.church.presenter.churchpresentermobile.model.BibleSelectRequest
-import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.ProjectBibleRequest
+import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.util.Logger
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get

@@ -1,8 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import com.church.presenter.churchpresentermobile.composables.field.TextField
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,20 +13,27 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_add
-import org.jetbrains.compose.resources.vectorResource
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.calendar.PickerBook
+import com.church.presenter.churchpresentermobile.calendar.findBook
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.field.TextField
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.model.PresetSummary
+import com.church.presenter.churchpresentermobile.model.RowKind
+import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_duration
 import com.church.presenter.churchpresentermobile.strings.calendar_ministry_hint
@@ -40,14 +44,10 @@ import com.church.presenter.churchpresentermobile.strings.calendar_tap_add
 import com.church.presenter.churchpresentermobile.strings.calendar_tap_verse_hint
 import com.church.presenter.churchpresentermobile.strings.calendar_what_happens
 import com.church.presenter.churchpresentermobile.strings.calendar_who_or_note
-import com.church.presenter.churchpresentermobile.calendar.PickerBook
-import com.church.presenter.churchpresentermobile.calendar.findBook
-import com.church.presenter.churchpresentermobile.model.PresetSummary
-import com.church.presenter.churchpresentermobile.model.RowKind
-import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val VERSE_COLUMNS = 7
 private const val MAX_VERSES_SHOWN = 60

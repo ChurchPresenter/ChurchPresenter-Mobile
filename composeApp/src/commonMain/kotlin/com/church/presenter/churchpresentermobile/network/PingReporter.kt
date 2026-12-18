@@ -3,11 +3,6 @@ package com.church.presenter.churchpresentermobile.network
 import com.church.presenter.churchpresentermobile.getPlatform
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
-// Aliased so the buildPingUrl parameters below can carry the obvious names
-// without shadowing the build-time values they default to.
-import com.church.presenter.churchpresentermobile.util.buildType as defaultBuildType
-import com.church.presenter.churchpresentermobile.util.commitHash as defaultCommitHash
-import com.church.presenter.churchpresentermobile.util.repoSlug as defaultRepoSlug
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -16,6 +11,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import com.church.presenter.churchpresentermobile.util.buildType as defaultBuildType
+import com.church.presenter.churchpresentermobile.util.commitHash as defaultCommitHash
+import com.church.presenter.churchpresentermobile.util.repoSlug as defaultRepoSlug
 
 /**
  * Sends an anonymous, city-level ping to the ChurchPresenter live world map
@@ -63,6 +61,8 @@ object PingReporter {
      * Each is omitted when unknown; the server treats a missing value the same
      * as an unrecognised one and still counts the ping.
      */
+    // The build-time defaults are imported under aliases (default*), so these parameters can carry
+    // the obvious names without shadowing the values they default to.
     internal fun buildPingUrl(
         os: String,
         version: String,

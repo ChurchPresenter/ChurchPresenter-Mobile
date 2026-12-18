@@ -15,15 +15,15 @@ import com.church.presenter.churchpresentermobile.model.RowKind
 import com.church.presenter.churchpresentermobile.model.RowTiming
 import com.church.presenter.churchpresentermobile.model.SectionPalette
 import com.church.presenter.churchpresentermobile.model.ServiceKind
+import com.church.presenter.churchpresentermobile.ui.calendar.CalendarSyncSheetContent
 import com.church.presenter.churchpresentermobile.ui.calendar.CalendarSyncView
 import com.church.presenter.churchpresentermobile.ui.calendar.DayServices
-import com.church.presenter.churchpresentermobile.ui.calendar.MonthHeader
 import com.church.presenter.churchpresentermobile.ui.calendar.MonthGrid
+import com.church.presenter.churchpresentermobile.ui.calendar.MonthHeader
 import com.church.presenter.churchpresentermobile.ui.calendar.PickerSources
 import com.church.presenter.churchpresentermobile.ui.calendar.RowListActions
 import com.church.presenter.churchpresentermobile.ui.calendar.RunOfShowActions
 import com.church.presenter.churchpresentermobile.ui.calendar.RunOfShowScreen
-import com.church.presenter.churchpresentermobile.ui.calendar.CalendarSyncSheetContent
 import com.church.presenter.churchpresentermobile.ui.calendar.ServiceTypesLegend
 import com.church.presenter.churchpresentermobile.ui.calendar.SyncActions
 import com.church.presenter.churchpresentermobile.viewmodel.EnrollFlow
