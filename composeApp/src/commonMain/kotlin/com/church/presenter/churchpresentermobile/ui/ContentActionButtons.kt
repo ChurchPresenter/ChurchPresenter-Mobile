@@ -54,7 +54,7 @@ fun ContentActionButtons(
     Column(
         modifier = modifier.padding(end = AppTheme.spacing.spacing16, bottom = AppTheme.spacing.spacing16),
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         // ── Screen-specific extra buttons (e.g. photo picker) ─────────────
         extraLeadingContent()

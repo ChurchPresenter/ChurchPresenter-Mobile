@@ -66,7 +66,7 @@ fun LiveChip(
                 interactionSource,
                 true,
                 null,
-                height = LiveDefaults.ChipHeight
+                height = LiveDefaults.ChipHeight,
                 ),
             ),
             leadingIcon = {

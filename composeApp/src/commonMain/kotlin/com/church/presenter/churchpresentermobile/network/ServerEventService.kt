@@ -312,7 +312,7 @@ class ServerEventService(
                     ?: throw Exception("WebSocket not connected to ${settings.wsBaseUrl}")
 
                 val envelope = json.encodeToString(
-                    WsOutboundMessage(type = type, payload = payloadJson)
+                    WsOutboundMessage(type = type, payload = payloadJson),
                 )
                 Logger.d(TAG, "sendAction ▶ sending frame: ${envelope.take(300)}")
 
@@ -392,7 +392,7 @@ class ServerEventService(
         val finalError = lastException ?: Exception("sendAction failed after $WS_MAX_ATTEMPTS attempts")
         if (finalError !is ApiException) {
             CrashReporting.log(
-                "WS sendAction FAILED after $WS_MAX_ATTEMPTS attempts  type=$type  url=${settings.wsBaseUrl}"
+                "WS sendAction FAILED after $WS_MAX_ATTEMPTS attempts  type=$type  url=${settings.wsBaseUrl}",
             )
             // Expected connectivity failures (server off, unreachable) are logged
             // but not reported as non-fatals — see isExpectedConnectivityError().
@@ -463,7 +463,7 @@ class ServerEventService(
                             parameters.append(ApiConstants.DEVICE_ID_HEADER, settings.deviceId)
                             if (name.isNotBlank()) parameters.append(ApiConstants.DEVICE_NAME_HEADER, name)
                         }
-                    }
+                    },
                 ) {
                     everConnected = true
                     reconnectDelay = INITIAL_RECONNECT_DELAY_MS
@@ -564,7 +564,7 @@ class ServerEventService(
         if (!everConnected && !e.isExpectedConnectivityError()) {
             CrashReporting.log(
                 "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
-                    "$errorMsg url=${settings.wsBaseUrl}"
+                    "$errorMsg url=${settings.wsBaseUrl}",
             )
             CrashReporting.setCustomKey("network_tag", TAG)
             CrashReporting.setCustomKey("network_operation", "listen/connect")
@@ -576,7 +576,7 @@ class ServerEventService(
             // Expected connectivity failure on first connect — log only.
             CrashReporting.log(
                 "[$TAG] listen — initial connect FAILED (${e::class.simpleName}): " +
-                    "$errorMsg url=${settings.wsBaseUrl}"
+                    "$errorMsg url=${settings.wsBaseUrl}",
             )
         } else {
             CrashReporting.log("[$TAG] listen — session dropped (${e::class.simpleName}): $errorMsg")

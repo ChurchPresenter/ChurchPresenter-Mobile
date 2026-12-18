@@ -262,7 +262,7 @@ fun AnnouncementsScreen(
                     form.textColor,
                     onSelect = { hex -> viewModel.update { it.copy(textColor = hex) } },
                     onOpenPicker = { pickerTarget = "text" },
-                    group = "text"
+                    group = "text",
                 )
                 SwatchGroup(
                     stringResource(Res.string.swatch_background),
@@ -270,7 +270,7 @@ fun AnnouncementsScreen(
                     form.backgroundColor,
                     onSelect = { hex -> viewModel.update { it.copy(backgroundColor = hex) } },
                     onOpenPicker = { pickerTarget = "background" },
-                    group = "background"
+                    group = "background",
                 )
             }
 
@@ -577,7 +577,7 @@ private fun announcementTypeLabel(type: AnnouncementType): String = stringResour
         AnnouncementType.COUNT_UP -> Res.string.announce_type_count_up
         AnnouncementType.CLOCK -> Res.string.announce_type_clock
         AnnouncementType.COUNTDOWN_TO_TIME -> Res.string.announce_type_countdown_to_time
-    }
+    },
 )
 
 @Composable
@@ -589,5 +589,5 @@ private fun announcementAnimationLabel(animation: AnnouncementAnimation): String
         AnnouncementAnimation.SLIDE_TOP -> Res.string.announce_anim_slide_down
         AnnouncementAnimation.SLIDE_LEFT -> Res.string.announce_anim_slide_left
         AnnouncementAnimation.SLIDE_RIGHT -> Res.string.announce_anim_slide_right
-    }
+    },
 )

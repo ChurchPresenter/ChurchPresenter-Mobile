@@ -62,7 +62,7 @@ class LocalNoticesViewModel(
                 text = announcement.body,
                 title = announcement.title.takeIf { it.isNotBlank() },
                 id = announcement.id,
-            )
+            ),
         )
         _liveId.value = announcement.id
         Logger.d(TAG, "project — notice ${announcement.id} is live")

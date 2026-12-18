@@ -192,7 +192,7 @@ class AnnouncementsViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "addToSchedule failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to add to schedule"
-                }
+                },
             )
         }
     }
@@ -205,7 +205,7 @@ class AnnouncementsViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "showOnScreen failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to show on screen"
-                }
+                },
             )
         }
     }
@@ -218,7 +218,7 @@ class AnnouncementsViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "clearScreen failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to clear"
-                }
+                },
             )
         }
     }

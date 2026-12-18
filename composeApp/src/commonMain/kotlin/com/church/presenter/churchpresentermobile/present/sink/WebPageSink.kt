@@ -72,7 +72,7 @@ class WebPageSink(
     override val id: String = WEB_PAGE_SINK_ID
 
     private val _status = MutableStateFlow(
-        SinkStatus(id = WEB_PAGE_SINK_ID, displayName = DISPLAY_NAME)
+        SinkStatus(id = WEB_PAGE_SINK_ID, displayName = DISPLAY_NAME),
     )
     override val status: StateFlow<SinkStatus> = _status.asStateFlow()
 

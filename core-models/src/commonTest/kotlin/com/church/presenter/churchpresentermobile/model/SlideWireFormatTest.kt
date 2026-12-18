@@ -26,7 +26,7 @@ class SlideWireFormatTest {
     @Test
     fun `the envelope carries the fields app_js reads`() {
         val encoded = encode(
-            SlideEnvelope(rev = 7, slide = Slide(body = "text", reference = "John 3:16"))
+            SlideEnvelope(rev = 7, slide = Slide(body = "text", reference = "John 3:16")),
         )
 
         assertTrue("v" in encoded, "protocol version gates the 'update this screen' message")
@@ -69,7 +69,7 @@ class SlideWireFormatTest {
                     backdrop = SlideBackdrop.BLACK,
                     theme = SlideTheme(font = SlideFont.SANS),
                 ),
-            )
+            ),
         )
         val slide = encoded.slideObject()
 

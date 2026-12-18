@@ -38,7 +38,7 @@ class LibraryListingTest {
             libraryOf(
                 songs = listOf(song("s1", "42", "Amazing Grace")),
                 notices = listOf(LocalAnnouncement(id = "a1", title = "Bring a dish")),
-            )
+            ),
         )
 
         assertTrue(exists(LibraryTags.row("s1")))
@@ -110,7 +110,7 @@ class LibraryListingTest {
             libraryOf(
                 songs = listOf(song("s1", "42", "Amazing Grace")),
                 notices = listOf(LocalAnnouncement(id = "a1", title = "Bring a dish")),
-            )
+            ),
         )
 
         type(LibraryTags.SEARCH, "Amazing")

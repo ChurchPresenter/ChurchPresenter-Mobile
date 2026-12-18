@@ -176,7 +176,7 @@ class SongsViewModel(
     val songs = combine(
         _allSongs,
         _searchQuery,
-        _selectedBook
+        _selectedBook,
     ) { songs, query, book ->
         songs
             .filter { song -> book == null || song.bookName == book }
@@ -374,7 +374,7 @@ class SongsViewModel(
                     presenter?.loadDeck(loaded.deck)
                     Logger.d(
                         TAG,
-                        "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}"
+                        "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}",
                     )
                 }
                 .onFailure { e ->
@@ -613,7 +613,7 @@ class SongsViewModel(
         presenter?.showSlide(index)
         Analytics.logEvent(
             AnalyticsEvent.SONG_VERSE_SELECTED,
-            mapOf(AnalyticsParam.VERSE_INDEX to index.toString())
+            mapOf(AnalyticsParam.VERSE_INDEX to index.toString()),
         )
         if (isDemoMode) {
             Logger.d(TAG, "selectVerse — DEMO MODE, skipping API call")

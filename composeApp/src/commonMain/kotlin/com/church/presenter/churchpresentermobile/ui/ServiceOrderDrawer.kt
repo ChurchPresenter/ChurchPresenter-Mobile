@@ -99,7 +99,7 @@ fun ServiceOrderDrawerContent(
         modifier = modifier
             .fillMaxHeight()
             .width(320.dp)
-            .background(colors.background)
+            .background(colors.background),
     ) {
         Row(
             modifier = Modifier

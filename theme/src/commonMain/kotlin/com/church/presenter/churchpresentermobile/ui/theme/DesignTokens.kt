@@ -296,7 +296,7 @@ private val LightAppColors = AppColors(
     isDark = false,
     background = Color(0xFFF5F5F3),
     splashBackground = Brush.verticalGradient(
-        listOf(Color(0xFFC2D5F5), Color(0xFFDDEAF9), Color(0xFFF0F5FC))
+        listOf(Color(0xFFC2D5F5), Color(0xFFDDEAF9), Color(0xFFF0F5FC)),
     ),
     surface = Color(0xFFFFFFFF),
     surfaceStrong = Color(0xFFFFFFFF),

@@ -85,7 +85,7 @@ class QAViewModel(
                     // The admin list is keyed by id, and a repeated key crashes it.
                     questions = questionsResult.getOrNull()!!.distinctBy { it.id },
                     displayedQuestionId = status.displayedQuestionId,
-                    votingEnabled = status.votingEnabled
+                    votingEnabled = status.votingEnabled,
                 )
             } else if (!silent) {
                 val err = questionsResult.exceptionOrNull() ?: statusResult.exceptionOrNull()
@@ -138,7 +138,7 @@ class QAViewModel(
                     Logger.e(TAG, "approveAndDisplay failed: ${e.message}", e)
                     _actionError.value = e.message ?: "Failed to go live"
                     loadQuestions(silent = true)
-                }
+                },
             )
         }
     }
@@ -152,7 +152,7 @@ class QAViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "Admin action failed: ${e.message}", e)
                     _actionError.value = e.message ?: "Action failed"
-                }
+                },
             )
         }
     }

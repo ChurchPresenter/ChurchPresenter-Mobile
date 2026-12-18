@@ -139,7 +139,7 @@ private fun CameraDeniedDialog(context: Context, onDismiss: () -> Unit) {
                     val appDetails = Uri.fromParts("package", context.packageName, null)
                     context.startActivity(
                         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, appDetails)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
                 },
                 hierarchy = ButtonHierarchy.Tertiary,
@@ -170,7 +170,7 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(Color.Black),
         ) {
             AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
 
@@ -247,7 +247,7 @@ private class QrAnalyzer(private val onFound: (String) -> Unit) : ImageAnalysis.
                 0,
                 frame.width,
                 frame.height,
-                false
+                false,
             )
             val text = try {
                 reader.decode(BinaryBitmap(HybridBinarizer(source)), hints).text

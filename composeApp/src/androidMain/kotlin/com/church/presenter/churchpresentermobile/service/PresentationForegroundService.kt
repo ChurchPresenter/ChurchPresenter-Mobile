@@ -182,7 +182,7 @@ class PresentationForegroundService : Service() {
                 // LOW: persistent, silent, no heads-up. It is a status indicator,
                 // not an alert — an operator must never be buzzed mid-service.
                 NotificationManager.IMPORTANCE_LOW,
-            )
+            ),
         )
     }
 

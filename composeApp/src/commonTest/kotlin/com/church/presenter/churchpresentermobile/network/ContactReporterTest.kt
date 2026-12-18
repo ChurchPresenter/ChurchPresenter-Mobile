@@ -71,7 +71,7 @@ class ContactReporterTest {
                 name = "Ada",
                 message = "It stopped",
                 client = ContactReporter.CLIENT_NATIVE,
-            )
+            ),
         )
         assertTrue(""""client":"mobile"""" in encoded, "the client field must reach the server: $encoded")
     }
@@ -81,7 +81,7 @@ class ContactReporterTest {
         // Omitting it entirely would also pass server-side, but the field has to
         // survive serialization for the shape to match the desktop's.
         val encoded = ContactReporter.encodeBody(
-            ContactReporter.ContactRequest(type = "feedback", name = "Ada", message = "Hello")
+            ContactReporter.ContactRequest(type = "feedback", name = "Ada", message = "Hello"),
         )
         assertTrue(""""company":""""" in encoded, "honeypot must be present and empty: $encoded")
     }

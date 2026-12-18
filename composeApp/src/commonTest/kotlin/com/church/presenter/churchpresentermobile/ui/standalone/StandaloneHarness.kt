@@ -70,7 +70,7 @@ internal class TestSink(
     detail: String? = null,
 ) : OutputSink {
     private val _status = MutableStateFlow(
-        SinkStatus(id = id, displayName = displayName, state = state, detail = detail)
+        SinkStatus(id = id, displayName = displayName, state = state, detail = detail),
     )
     override val status: StateFlow<SinkStatus> = _status.asStateFlow()
 

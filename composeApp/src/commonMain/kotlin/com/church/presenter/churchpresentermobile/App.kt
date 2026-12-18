@@ -237,7 +237,7 @@ fun App(
                     RemoteConfigKeys.IS_DEMO_MODE,
                     RemoteConfigDefaults.IS_DEMO_MODE,
                 ),
-            )
+            ),
         )
     }
     // On debug builds the LaunchedEffect is omitted entirely — we never call
@@ -385,7 +385,7 @@ fun App(
                     },
                     // Videos stream from the same server, a range at a time.
                     videos = videoLibrary.source,
-                )
+                ),
             )
         }
         // Sinks report asynchronously — a display can appear seconds after
@@ -603,7 +603,7 @@ fun App(
     val deepLinkConnectedMsg = stringResource(
         Res.string.deep_link_connected,
         appSettings.host,
-        appSettings.port.toString()
+        appSettings.port.toString(),
     )
     LaunchedEffect(deepLinkCount) {
         if (deepLinkCount > 0) {
@@ -750,7 +750,7 @@ fun App(
     // ── Pager state — drives swipe-between-tabs ───────────────────────────
     val pagerState = rememberPagerState(
         initialPage = pageForTab(selectedTab, tabs),
-        pageCount = { tabs.size }
+        pageCount = { tabs.size },
     )
 
     // Swipe → update selected tab (settledPage avoids emitting intermediate pages
@@ -781,7 +781,7 @@ fun App(
         }
         Analytics.logEvent(
             AnalyticsEvent.TAB_SELECTED,
-            mapOf(AnalyticsParam.TAB_NAME to selectedTab.name.lowercase())
+            mapOf(AnalyticsParam.TAB_NAME to selectedTab.name.lowercase()),
         )
         // Breadcrumb only — doesn't count against Sentry's event quota, but gives
         // crash reports a trail of which tabs were visited leading up to the crash.
@@ -976,7 +976,7 @@ fun App(
                     appSettings.isSetupComplete = true
                     showConnectSetup = false
                     showStatusScreen = true // still check status even if skipped
-                }
+                },
             )
             return@AppTheme
         }
@@ -1048,48 +1048,48 @@ fun App(
                         title = moreDestinationTitle(moreDestination),
                         onBack = { moreDestination = null },
                         // Q&A keeps the settings gear; the dictionary header (screen 11) has none.
-                        onSettings = if (moreDestination == MoreDestination.QA) paneSettings else null
+                        onSettings = if (moreDestination == MoreDestination.QA) paneSettings else null,
                     )
                     else -> when (selectedTab) {
                         AppTab.LIBRARY -> ScreenHeader(
                             title = stringResource(Res.string.tab_library),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.ANNOUNCEMENTS -> ScreenHeader(
                             title = stringResource(Res.string.announcements_title),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.SONGS -> ScreenHeader(
                             title = stringResource(Res.string.tab_songs),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.BIBLE -> ScreenHeader(
                             title = bibleTitle,
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.MEDIA -> ScreenHeader(
                             title = stringResource(Res.string.media_title),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.PRESENTATION -> ScreenHeader(
                             title = stringResource(Res.string.tab_presentation),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         AppTab.MORE -> ScreenHeader(
                             title = stringResource(Res.string.tab_more),
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                         else -> ScreenHeader(
                             title = appTitle,
                             onMenu = paneMenu,
-                            onSettings = paneSettings
+                            onSettings = paneSettings,
                         )
                     }
                 }
@@ -1110,7 +1110,7 @@ fun App(
                             )
                         }
                     }
-                }
+                },
             ) { innerPadding ->
                 // Consumed as well as applied: the bars stay behind the keyboard, so an
                 // editor's imePadding counts only the part of the keyboard above them.
@@ -1148,7 +1148,7 @@ fun App(
                                 pendingSongTitle = null
                                 pendingSongBook = null
                             },
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         AppTab.BIBLE -> BibleScreen(
                             providedViewModel = bibleViewModel,
@@ -1176,7 +1176,7 @@ fun App(
                             onScheduleRefresh = { scheduleRefreshToken++ },
                             bibles = bibleRepository,
                             onOpenBibles = if (bibleDownloadsSupported) ({ biblesPage = it }) else null,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         // Standalone plays videos stored on this phone; remote drives the desktop's player.
                         AppTab.MEDIA if appMode == AppMode.STANDALONE -> LocalMediaScreen(
@@ -1199,7 +1199,7 @@ fun App(
                             twoPane = twoPane,
                             onMenu = paneMenu,
                             onSettings = paneSettings,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         AppTab.PRESENTATION -> PresentationScreen(
                             appSettings = appSettings,
@@ -1210,7 +1210,7 @@ fun App(
                             onPendingNavHandled = { pendingPresentationId = null },
                             canUploadFiles = canUploadFiles,
                             providedViewModel = presentationsViewModel,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                         // Calendar mode's whole app. The same screen More opens in the
                         // other modes, given the gear instead of a Back arrow because
@@ -1269,21 +1269,21 @@ fun App(
                                         onScheduleRefresh = { scheduleRefreshToken++ },
                                         canUploadFiles = canUploadFiles,
                                         providedViewModel = picturesViewModel,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.QA -> QAAdminScreen(
                                         viewModel = qaViewModel,
                                         settingsSaveToken = settingsSaveToken,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.DICTIONARY -> DictionaryScreen(
                                         viewModel = dictionaryViewModel,
                                         settingsSaveToken = settingsSaveToken,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.ANNOUNCEMENTS -> AnnouncementsScreen(
                                         viewModel = announcementsViewModel,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     // Standalone only: what this device itself has projected.
                                     MoreDestination.REPORT -> CcliReportScreen(
@@ -1293,11 +1293,11 @@ fun App(
                                     // Drawn over the whole window instead; see canvasOpen.
                                     MoreDestination.CANVAS -> Unit
                                     MoreDestination.CONTACT -> ContactScreen(
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.WEB -> WebScreen(
                                         viewModel = webViewModel,
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                     null -> Unit
                                 }
@@ -1346,7 +1346,7 @@ fun App(
                                         repository = libraryRepository,
                                         songId = editingSongId,
                                         onClose = { editingSongId = null; creatingSong = false },
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                 })
                                 editingAnnouncementId != null || creatingAnnouncement -> ({
@@ -1354,7 +1354,7 @@ fun App(
                                         repository = libraryRepository,
                                         announcementId = editingAnnouncementId,
                                         onClose = { editingAnnouncementId = null; creatingAnnouncement = false },
-                                        modifier = Modifier.fillMaxSize()
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                 })
                                 else -> null
@@ -1373,7 +1373,7 @@ fun App(
                                         editingAnnouncementId = id
                                         creatingAnnouncement = id == null
                                     },
-                                    modifier = Modifier.fillMaxSize()
+                                    modifier = Modifier.fillMaxSize(),
                                 )
                             }
 
@@ -1445,7 +1445,7 @@ fun App(
                         state = pagerState,
                         userScrollEnabled = !inSongDetail && !inBibleDetail && !inMoreDetail,
                         modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding),
-                        beyondViewportPageCount = 0 // only compose the visible page
+                        beyondViewportPageCount = 0, // only compose the visible page
                     ) { page ->
                         renderTab(tabs.getOrNull(page) ?: tabs.first())
                     }
@@ -1580,7 +1580,7 @@ fun App(
                                                 drawerState.close()
                                                 openScheduleItem(destinationFor(item))
                                             }
-                                        }
+                                        },
                     )
                 },
             ) { chippedShell() }

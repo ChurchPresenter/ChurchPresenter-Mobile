@@ -97,7 +97,7 @@ fun QAAdminScreen(
         when (val state = uiState) {
             is QAUiState.Loading -> Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ProgressSpinner(
                     modifier = Modifier.testTag(UiTags.QA_LOADING),
@@ -106,12 +106,12 @@ fun QAAdminScreen(
             }
             is QAUiState.Error -> Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-                    modifier = Modifier.padding(AppTheme.spacing.spacing24)
+                    modifier = Modifier.padding(AppTheme.spacing.spacing24),
                 ) {
                     Text(
                         state.message,
@@ -136,7 +136,7 @@ fun QAAdminScreen(
                 onAddQuestion = viewModel::addQuestion,
                 askForName = needsAuthorName,
                 onClearDisplay = viewModel::clearDisplay,
-                votingEnabled = state.votingEnabled
+                votingEnabled = state.votingEnabled,
             )
         }
 
@@ -208,7 +208,7 @@ internal fun QAAdminContent(
                         style = AppTheme.typography.labelLargeRegular,
                         modifier = Modifier.testTag(
                             if (selectedTab == 0) UiTags.QA_EMPTY_INCOMING
-                            else UiTags.QA_EMPTY_FINISHED
+                            else UiTags.QA_EMPTY_FINISHED,
                         ),
                     )
                 }
@@ -218,9 +218,9 @@ internal fun QAAdminContent(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
                         start = AppTheme.spacing.spacing16,
                         end = AppTheme.spacing.spacing16,
-                        bottom = 90.dp
+                        bottom = 90.dp,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)
+                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                 ) {
                     items(displayedList, key = { it.id }) { question ->
                         QuestionCard(
@@ -254,7 +254,7 @@ internal fun QAAdminContent(
         AddQuestionDialog(
             askForName = askForName,
             onConfirm = { text, name -> onAddQuestion(text, name); showAddDialog = false },
-            onDismiss = { showAddDialog = false }
+            onDismiss = { showAddDialog = false },
         )
     }
 

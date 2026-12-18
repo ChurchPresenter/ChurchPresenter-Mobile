@@ -233,7 +233,7 @@ class StandaloneLookTest {
         assertEquals(
             "http://192.168.1.50:8080/photo/id-0",
             engine.backdropUrl.value,
-            "switching away and back must not lose the photo"
+            "switching away and back must not lose the photo",
         )
     }
 

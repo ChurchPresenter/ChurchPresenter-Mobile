@@ -182,7 +182,7 @@ fun PresentationScreen(
             PullToRefresh(
                 refreshing = isLoading,
                 onRefresh = { viewModel.loadPresentations() },
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier.weight(1f).fillMaxWidth(),
             ) {
                 PresentationContent(
                     presentations = presentations,
@@ -315,13 +315,13 @@ private fun PresentationErrorBanner(error: String?, onRetry: () -> Unit) {
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = error ?: stringResource(Res.string.presentation_loading_error),
             color = colors.danger,
             style = AppTheme.typography.caption,
-            modifier = Modifier.weight(1f).testTag(UiTags.PRESENTATION_ERROR)
+            modifier = Modifier.weight(1f).testTag(UiTags.PRESENTATION_ERROR),
         )
         StandardButton(
             text = stringResource(Res.string.presentation_retry),
@@ -349,7 +349,7 @@ private fun PresentationContent(
         presentations.isNotEmpty() -> {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             ) {
                 presentations.forEach { presentation ->
                     // ── Presentation header ───────────────────────
@@ -358,7 +358,7 @@ private fun PresentationContent(
                             presentation = presentation,
                             isSelected = presentation == selectedPresentation,
                             modifier = Modifier.testTag(
-                                UiTags.presentationHeader(presentation.displayId)
+                                UiTags.presentationHeader(presentation.displayId),
                             ),
                         )
                     }
@@ -367,7 +367,7 @@ private fun PresentationContent(
                     val rows = presentation.slides.orEmpty().chunked(SLIDE_COLUMNS)
                     items(
                         items = rows,
-                        key = { row -> "slide_${presentation.id}_${row.first().slideIndex}" }
+                        key = { row -> "slide_${presentation.id}_${row.first().slideIndex}" },
                     ) { rowSlides ->
                         SlideRow(
                             presentationId = presentation.displayId,
@@ -378,7 +378,7 @@ private fun PresentationContent(
                             imageLoader = imageLoader,
                             apiKey = appSettings.apiKey,
                             deviceId = appSettings.deviceId,
-                            onSlideTap = { slideIndex -> onSlideTap(presentation, slideIndex) }
+                            onSlideTap = { slideIndex -> onSlideTap(presentation, slideIndex) },
                         )
                     }
 
@@ -394,7 +394,7 @@ private fun PresentationContent(
                     text = stringResource(Res.string.presentation_no_items),
                     color = colors.muted,
                     style = AppTheme.typography.labelLargeRegular,
-                    modifier = Modifier.testTag(UiTags.PRESENTATION_EMPTY)
+                    modifier = Modifier.testTag(UiTags.PRESENTATION_EMPTY),
                 )
             }
         }
@@ -455,7 +455,7 @@ private fun PresentationActionButtons(
                             modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD),
                         )
                     }
-                }
+                },
             )
         }
     } else {
@@ -477,7 +477,7 @@ private fun PresentationActionButtons(
                     modifier = Modifier.testTag(UiTags.PRESENTATION_UPLOAD_BLOCKED),
                     onClick = onUploadBlocked,
                 )
-            }
+            },
         )
     }
 }
@@ -540,13 +540,13 @@ private fun PresentationHeader(
                 bottom = AppTheme.spacing.spacing08,
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_description_outlined),
             contentDescription = null,
             tint = if (isSelected) colors.accent else colors.muted,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(16.dp),
         )
         Text(
             text = presentation.displayName,
@@ -584,7 +584,7 @@ private fun SlideRow(
             .fillMaxWidth()
             .background(colors.background)
             .padding(horizontal = AppTheme.spacing.spacing12, vertical = AppTheme.spacing.spacing04),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         val context = LocalPlatformContext.current
         val epochDay = Clock.System.now().toEpochMilliseconds() / 86_400_000L
@@ -607,20 +607,20 @@ private fun SlideRow(
                     .clip(AppTheme.shapes.radius08)
                     .then(
                         if (isSlideSelected) Modifier.border(2.5.dp, colors.accent, AppTheme.shapes.radius08)
-                        else Modifier
+                        else Modifier,
                     )
                     .testTag(UiTags.presentationSlide(presentationId, slide.slideIndex))
                     // The live slide is marked by a border and a chip; saying
                     // "selected" states the same thing to a screen reader.
                     .semantics { selected = isSlideSelected }
-                    .clickable { onSlideTap(slide.slideIndex) }
+                    .clickable { onSlideTap(slide.slideIndex) },
             ) {
                 SubcomposeAsyncImage(
                     model = request,
                     contentDescription = stringResource(Res.string.presentation_slide_desc, slide.slideIndex + 1),
                     imageLoader = imageLoader,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     val state by painter.state.collectAsState()
                     when (state) {
@@ -629,12 +629,12 @@ private fun SlideRow(
                         -> {
                             Box(
                                 modifier = Modifier.fillMaxSize().background(colors.surface),
-                                contentAlignment = Alignment.Center
+                                contentAlignment = Alignment.Center,
                             ) {
                                 Text(
                                     text = "${slide.slideIndex + 1}",
                                     style = AppTheme.typography.titleMedium,
-                                    color = colors.dim
+                                    color = colors.dim,
                                 )
                             }
                         }

@@ -177,7 +177,7 @@ data class SongVerse(
             val linesList = lines ?: verseLinesKebab ?: verseLinesCamel
             if (!linesList.isNullOrEmpty()) return linesList.joinToString("\n")
             return listOfNotNull(
-                text, content, lyrics, words, body, verseTextKebab, verseTextCamel, slideText, lyricText
+                text, content, lyrics, words, body, verseTextKebab, verseTextCamel, slideText, lyricText,
             ).firstOrNull { it.isNotBlank() } ?: ""
         }
 }
@@ -230,7 +230,7 @@ data class SongDetail(
 
     val allVerses: List<SongVerse>
         get() = listOfNotNull(
-            verses, sections, lyrics, slides, stanzas, songVersesKebab, songVersesCamel, verseListKebab
+            verses, sections, lyrics, slides, stanzas, songVersesKebab, songVersesCamel, verseListKebab,
         ).firstOrNull { it.isNotEmpty() } ?: emptyList()
 
     /**

@@ -42,7 +42,7 @@ class BibleService(
     init {
         Logger.d(
             TAG,
-            "BibleService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}"
+            "BibleService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}",
         )
     }
 
@@ -187,9 +187,9 @@ class BibleService(
                         bookName = bookName,
                         chapter = chapter,
                         verseNumber = verseNumber,
-                        verseText = verseText
-                    )
-                )
+                        verseText = verseText,
+                    ),
+                ),
             )
             Logger.d(TAG, "projectBibleVerse ▶ WS project  payload=$payload")
             wsService.sendAction(WsMessageType.PROJECT, payload).getOrThrow()
@@ -243,8 +243,8 @@ class BibleService(
                         bibleAbbreviation = source?.abbreviation.orEmpty(),
                         useClientText = source != null,
                         bookId = bookId,
-                    )
-                )
+                    ),
+                ),
             )
             Logger.d(TAG, "addBibleToSchedule ▶ WS add_to_schedule  verseRange=$verseRange  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()

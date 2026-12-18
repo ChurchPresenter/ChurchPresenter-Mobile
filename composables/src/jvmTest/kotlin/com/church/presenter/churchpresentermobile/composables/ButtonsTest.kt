@@ -182,21 +182,21 @@ class ButtonsTest {
                     "Add to schedule",
                     { presses++ },
                     intent = ButtonIntent.Warning,
-                    badge = 3
+                    badge = 3,
                 )
                 FloatingActionButton(
                     vectorResource(IconsRes.drawable.ic_add),
                     "Select",
                     {},
                     intent = ButtonIntent.Neutral,
-                    badge = 120
+                    badge = 120,
                 )
                 FloatingActionButton(
                     vectorResource(IconsRes.drawable.ic_add),
                     "Clear",
                     {},
                     intent = ButtonIntent.Critical,
-                    enabled = false
+                    enabled = false,
                 )
             }
         }

@@ -76,7 +76,7 @@ class LibrarySyncServiceTest {
                             SongVerse(label = "Chorus", text = "the chorus"),
                             SongVerse(label = "Bridge", text = "the bridge"),
                         ),
-                    )
+                    ),
                 )
             },
         ).sync()
@@ -119,8 +119,8 @@ class LibrarySyncServiceTest {
                 id = "mine",
                 number = "900",
                 title = "Mine",
-                sections = listOf(LocalSongSection(SectionType.VERSE, "words"))
-            )
+                sections = listOf(LocalSongSection(SectionType.VERSE, "words")),
+            ),
         )
 
         val outcome = service(repository, Result.failure(IllegalStateException("Connection refused"))).sync()
@@ -159,7 +159,7 @@ class LibrarySyncServiceTest {
         // …then the operator fixes a typo, which flags it as an override.
         val synced = repository.songs.single()
         repository.upsertSong(
-            synced.copy(sections = listOf(LocalSongSection(SectionType.VERSE, "my corrected words")))
+            synced.copy(sections = listOf(LocalSongSection(SectionType.VERSE, "my corrected words"))),
         )
         assertEquals(ContentOrigin.LOCAL_OVERRIDE, repository.songs.single().origin)
 
@@ -182,8 +182,8 @@ class LibrarySyncServiceTest {
                 id = "mine",
                 number = "900",
                 title = "Our Church Song",
-                sections = listOf(LocalSongSection(SectionType.VERSE, "words"))
-            )
+                sections = listOf(LocalSongSection(SectionType.VERSE, "words")),
+            ),
         )
 
         service(repository, Result.success(listOf(catalogueSong("1")))).sync()
@@ -202,7 +202,7 @@ class LibrarySyncServiceTest {
                 id = "set",
                 name = "Sunday",
                 entries = listOf(LocalSetlistEntry(SetlistEntryType.SONG, keeper.id)),
-            )
+            ),
         )
 
         service(repository, Result.success(listOf(catalogueSong("1")))).sync()
@@ -214,7 +214,7 @@ class LibrarySyncServiceTest {
     fun `announcements are left alone by a song sync`() = runTest {
         val repository = repository()
         repository.upsertAnnouncement(
-            com.church.presenter.churchpresentermobile.model.LocalAnnouncement(id = "a1", body = "Welcome")
+            com.church.presenter.churchpresentermobile.model.LocalAnnouncement(id = "a1", body = "Welcome"),
         )
 
         service(repository, Result.success(listOf(catalogueSong("1")))).sync()
@@ -425,7 +425,7 @@ class LibrarySyncServiceTest {
                 bookName = "Hymns",
                 sections = listOf(LocalSongSection(type = SectionType.VERSE, text = "old words")),
                 origin = ContentOrigin.DESKTOP,
-            )
+            ),
         )
 
         service(
@@ -453,7 +453,7 @@ class LibrarySyncServiceTest {
                 bookName = "Chorus Book",
                 sections = listOf(LocalSongSection(type = SectionType.VERSE, text = "words")),
                 origin = ContentOrigin.DESKTOP,
-            )
+            ),
         )
 
         service(
@@ -480,7 +480,7 @@ class LibrarySyncServiceTest {
                 bookName = "Hymns",
                 sections = listOf(LocalSongSection(type = SectionType.VERSE, text = "words")),
                 origin = ContentOrigin.DESKTOP,
-            )
+            ),
         )
 
         service(repository, Result.success(listOf(catalogueSong("1")))).sync()
@@ -500,7 +500,7 @@ class LibrarySyncServiceTest {
                 bookName = "Hymns",
                 sections = listOf(LocalSongSection(type = SectionType.VERSE, text = "words")),
                 origin = ContentOrigin.DESKTOP,
-            )
+            ),
         )
         // Cancelled from inside the run — sync() clears the flag on entry, so
         // asking beforehand is not a cancellation.

@@ -228,9 +228,9 @@ class ScheduleItemTest {
                 id = "b1",
             type = "bible",
             bookNameCamel = "John",
-            verseNumberCamel = 16
+            verseNumberCamel = 16,
             )
-            .displayTitle
+            .displayTitle,
         )
     }
 

@@ -141,7 +141,7 @@ internal fun BibleSyncSection(
                             color = colors.text,
                             style = AppTheme.typography.caption,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = if (isActive) {
@@ -255,15 +255,21 @@ internal fun BibleSyncSection(
             val (message, tint) = when (result) {
                 is BibleSyncOutcome.Success -> when {
                     result.installed.isEmpty() ->
-                        stringResource(Res.string.bible_sync_nothing_copied,
-                            result.failed.joinToString(", ")) to colors.danger
+                        stringResource(
+                            Res.string.bible_sync_nothing_copied,
+                            result.failed.joinToString(", "),
+                        ) to colors.danger
                     result.failed.isEmpty() ->
-                        stringResource(Res.string.bible_sync_done,
-                            result.installed.joinToString(", ")) to colors.accent
-                    else ->
-                        stringResource(Res.string.bible_sync_done_with_failures,
+                        stringResource(
+                            Res.string.bible_sync_done,
                             result.installed.joinToString(", "),
-                            result.failed.joinToString(", ")) to colors.amber
+                        ) to colors.accent
+                    else ->
+                        stringResource(
+                            Res.string.bible_sync_done_with_failures,
+                            result.installed.joinToString(", "),
+                            result.failed.joinToString(", "),
+                        ) to colors.amber
                 }
                 is BibleSyncOutcome.Failed ->
                     stringResource(Res.string.bible_sync_failed, result.message) to colors.danger
@@ -271,8 +277,10 @@ internal fun BibleSyncSection(
                     if (result.installed.isEmpty()) {
                         stringResource(Res.string.bible_sync_cancelled_none) to colors.muted
                     } else {
-                        stringResource(Res.string.bible_sync_cancelled,
-                            result.installed.joinToString(", ")) to colors.muted
+                        stringResource(
+                            Res.string.bible_sync_cancelled,
+                            result.installed.joinToString(", "),
+                        ) to colors.muted
                     }
             }
             OutcomeCard(message, tint, Modifier.testTag(LibraryTags.BIBLE_SYNC_OUTCOME))

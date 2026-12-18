@@ -105,7 +105,7 @@ fun BibleDetailScreen(
         ChaptersGrid(
             book = book,
             onChapterSelect = onChapterSelect,
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }
@@ -149,7 +149,7 @@ internal fun BibleVersesPane(
     run {
         val totalChapters = if (book.totalChapters > 0) book.totalChapters else 150
         val pagerState = rememberPagerState(
-            initialPage = (selectedChapter - 1).coerceIn(0, totalChapters - 1)
+            initialPage = (selectedChapter - 1).coerceIn(0, totalChapters - 1),
         ) { totalChapters }
 
         // Always holds the latest selectedChapter value inside coroutines
@@ -177,7 +177,7 @@ internal fun BibleVersesPane(
             // ── Swipeable chapter pages ────────────────────────────────────
             HorizontalPager(
                 state = pagerState,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             ) { page ->
                 val isCurrentPage = page + 1 == currentChapterRef.value
                 if (isCurrentPage && (!isLoading || verses.isNotEmpty())) {
@@ -196,7 +196,7 @@ internal fun BibleVersesPane(
                 } else {
                     Box(
                         modifier = Modifier.fillMaxSize().background(colors.background),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.Center,
                     ) {
                         ProgressSpinner(
                             size = SpinnerSize.Large,
@@ -257,7 +257,7 @@ internal fun ChaptersGrid(
             .verticalScrollbar(gridState),
         contentPadding = PaddingValues(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         items(count) { index ->
             val chapter = index + 1
@@ -275,12 +275,12 @@ internal fun ChaptersGrid(
                         shape = shape,
                     )
                     .clickable { onChapterSelect(chapter) },
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = "$chapter",
                     style = if (isSelected) AppTheme.typography.labelLarge else AppTheme.typography.labelLargeMedium,
-                    color = if (isSelected) colors.accent else colors.text
+                    color = if (isSelected) colors.accent else colors.text,
                 )
             }
         }
@@ -304,12 +304,12 @@ private fun VersesList(
     if (verses.isEmpty()) {
         Box(
             modifier = modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_VERSES).background(colors.background),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = stringResource(Res.string.bible_no_verses),
                 color = colors.muted,
-                style = AppTheme.typography.labelLargeRegular
+                style = AppTheme.typography.labelLargeRegular,
             )
         }
         return
@@ -325,7 +325,7 @@ private fun VersesList(
                     .fillMaxWidth()
                     .testTag(UiTags.BIBLE_MULTI_SELECT_COUNT)
                     .background(colors.accentTint)
-                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
+                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
             )
         }
 
@@ -333,7 +333,7 @@ private fun VersesList(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth().verticalScrollbar(listState),
-            contentPadding = PaddingValues(bottom = 200.dp) // clear FABs above snackbar
+            contentPadding = PaddingValues(bottom = 200.dp), // clear FABs above snackbar
         ) {
             itemsIndexed(verses) { index, verse ->
                 val isProjected = isProjecting && projectedVerseIndex == index

@@ -128,7 +128,7 @@ class ToastMessageTest {
     @Test
     fun aVerseAddedToTheScheduleIsNamed() {
         assertTrue(
-            bibleMessage(ToastEvent.BibleAddedToSchedule("John 3:16")).contains("John 3:16")
+            bibleMessage(ToastEvent.BibleAddedToSchedule("John 3:16")).contains("John 3:16"),
         )
     }
 
@@ -140,7 +140,7 @@ class ToastMessageTest {
     @Test
     fun aFailedVerseScheduleAddSaysWhy() {
         assertTrue(
-            bibleMessage(ToastEvent.FailedToAddBibleSchedule("timeout")).contains("timeout")
+            bibleMessage(ToastEvent.FailedToAddBibleSchedule("timeout")).contains("timeout"),
         )
     }
 
@@ -180,7 +180,7 @@ class ToastMessageTest {
     @Test
     fun aFailedDeckSelectionSaysWhy() {
         assertTrue(
-            presentationMessage(ToastEvent.FailedToSelectPresentation("timeout")).contains("timeout")
+            presentationMessage(ToastEvent.FailedToSelectPresentation("timeout")).contains("timeout"),
         )
     }
 
@@ -188,7 +188,7 @@ class ToastMessageTest {
     fun aFailedDeckScheduleAddSaysWhy() {
         assertTrue(
             presentationMessage(ToastEvent.FailedToAddPresentationSchedule("timeout"))
-                .contains("timeout")
+                .contains("timeout"),
         )
     }
 

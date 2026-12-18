@@ -30,7 +30,7 @@ actual fun PhotoPickerLauncher(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia()
+        ActivityResultContracts.PickMultipleVisualMedia(),
     ) { uris ->
         if (uris.isEmpty()) { onPhotoPicked(emptyList()); return@rememberLauncherForActivityResult }
         // Only the names are looked up here. The bytes are read when the caller asks

@@ -69,7 +69,7 @@ class PicturesService(
             val resolved = folder.copy(
                 images = folder.images?.map { image ->
                     image.copy(thumbnailUrl = image.thumbnailUrl?.let { "$imageBase$it" })
-                }
+                },
             )
             Logger.d(TAG, "getPictures — parsed ${resolved.totalImages} images in '${resolved.displayName}'")
             resolved
@@ -100,7 +100,7 @@ class PicturesService(
             )
             Logger.d(
                 TAG,
-                "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload"
+                "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload",
             )
             wsService.sendAction(WsMessageType.SELECT_PICTURE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e ->
@@ -127,8 +127,8 @@ class PicturesService(
         return apiRunCatching {
             val payload = json.encodeToString(
                 PictureScheduleAddRequest(
-                    PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText)
-                )
+                    PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText),
+                ),
             )
             Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()

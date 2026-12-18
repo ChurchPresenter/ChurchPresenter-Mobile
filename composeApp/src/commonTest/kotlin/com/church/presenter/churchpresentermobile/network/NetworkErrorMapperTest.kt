@@ -472,7 +472,7 @@ class NetworkErrorMapperTest {
             "Handshake failed",
             "PKIX path building failed",
             "Trust anchor for certification path not found",
-            "CertPathValidatorException: x"
+            "CertPathValidatorException: x",
         ).forEach {
             assertEquals(ssl, Exception(it).toFriendlyNetworkMessage(), it)
         }
@@ -480,9 +480,17 @@ class NetworkErrorMapperTest {
 
     @Test
     fun everyAndroidUnreachableWordingIsUnreachable() {
-        listOf("Connection refused", "ECONNREFUSED", "Connection reset by peer", "ECONNRESET",
-            "Software caused connection abort", "Broken pipe", "Network is unreachable", "EHOSTUNREACH",
-            "No route to host").forEach {
+        listOf(
+            "Connection refused",
+            "ECONNREFUSED",
+            "Connection reset by peer",
+            "ECONNRESET",
+            "Software caused connection abort",
+            "Broken pipe",
+            "Network is unreachable",
+            "EHOSTUNREACH",
+            "No route to host",
+        ).forEach {
             assertEquals(unreachable, Exception(it).toFriendlyNetworkMessage(), it)
         }
     }

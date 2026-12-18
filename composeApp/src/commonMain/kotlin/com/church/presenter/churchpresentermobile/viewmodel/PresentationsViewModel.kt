@@ -225,7 +225,7 @@ class PresentationsViewModel(
                     Logger.d(TAG, "selectPresentation — success")
                     Analytics.logEvent(
                         AnalyticsEvent.SLIDE_SELECTED,
-                        mapOf(AnalyticsParam.SLIDE_INDEX to slideIndex.toString())
+                        mapOf(AnalyticsParam.SLIDE_INDEX to slideIndex.toString()),
                     )
                 }
                 .onFailure { e ->
@@ -366,7 +366,7 @@ class PresentationsViewModel(
                             .onSuccess { _presentations.value = it }
                             .onFailure { e ->
                                 outcome = ToastEvent.UploadReloadFailed(
-                                    e.recordNetworkError(TAG, "uploadPresentationFile/reload")
+                                    e.recordNetworkError(TAG, "uploadPresentationFile/reload"),
                                 )
                             }
                     }

@@ -124,7 +124,7 @@ fun SongEditorScreen(
     Column(modifier = modifier.fillMaxSize().background(colors.background).imePadding()) {
         ScreenHeader(
             title = stringResource(
-                if (songId == null) Res.string.editor_song_new_title else Res.string.editor_song_edit_title
+                if (songId == null) Res.string.editor_song_new_title else Res.string.editor_song_edit_title,
             ),
             onBack = close,
         )

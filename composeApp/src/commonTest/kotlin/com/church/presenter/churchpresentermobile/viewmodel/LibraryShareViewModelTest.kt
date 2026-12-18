@@ -117,10 +117,10 @@ class LibraryShareViewModelTest {
     fun `keeping mine leaves a conflicting song untouched`() {
         val (vm, repository) = fixture()
         repository.upsertSong(song("mine").copy(
-            sections = listOf(LocalSongSection(SectionType.VERSE, "my words"))
+            sections = listOf(LocalSongSection(SectionType.VERSE, "my words")),
         ))
         val incoming = song("theirs").copy(
-            sections = listOf(LocalSongSection(SectionType.VERSE, "their words"))
+            sections = listOf(LocalSongSection(SectionType.VERSE, "their words")),
         )
         vm.onFilePicked(CpsetSerializer.write(CpsetDocument(songs = listOf(incoming))), "library.cpset")
 
@@ -133,10 +133,10 @@ class LibraryShareViewModelTest {
     fun `replacing takes the file's version`() {
         val (vm, repository) = fixture()
         repository.upsertSong(song("mine").copy(
-            sections = listOf(LocalSongSection(SectionType.VERSE, "my words"))
+            sections = listOf(LocalSongSection(SectionType.VERSE, "my words")),
         ))
         val incoming = song("theirs").copy(
-            sections = listOf(LocalSongSection(SectionType.VERSE, "their words"))
+            sections = listOf(LocalSongSection(SectionType.VERSE, "their words")),
         )
         vm.onFilePicked(CpsetSerializer.write(CpsetDocument(songs = listOf(incoming))), "library.cpset")
 

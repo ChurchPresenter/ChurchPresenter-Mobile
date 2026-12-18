@@ -106,7 +106,7 @@ fun CertSetupScreen(
                     )
                 },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -114,32 +114,32 @@ fun CertSetupScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
             ) {
                 Box(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(AppTheme.shapes.full)
                         .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_lock),
                         contentDescription = null,
                         tint = AppTheme.colors.accent,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 Text(
                     text = stringResource(Res.string.cert_setup_intro),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.text,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -151,7 +151,7 @@ fun CertSetupScreen(
                 Text(
                     text = stringResource(Res.string.cert_setup_scan_desktop_hint),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
 
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
@@ -163,7 +163,7 @@ fun CertSetupScreen(
                             openUrl(scanned)
                         }
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
 
@@ -175,7 +175,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_ios_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
 
@@ -183,7 +183,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step3_ios_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
             }
@@ -196,7 +196,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_step2_android_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
 
@@ -207,7 +207,7 @@ fun CertSetupScreen(
                     Text(
                         text = stringResource(Res.string.cert_setup_android_unknown_sources_body),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.secondary
+                        color = AppTheme.colors.secondary,
                     )
                 }
             }
@@ -219,14 +219,14 @@ fun CertSetupScreen(
                 Text(
                     text = stringResource(Res.string.cert_setup_fingerprint_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
                 Spacer(Modifier.height(AppTheme.spacing.spacing06))
                 if (certFingerprint != null) {
                     Surface(
                         shape = AppTheme.shapes.radius08,
                         color = AppTheme.colors.inputBg,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
                             text = certFingerprint,
@@ -237,7 +237,7 @@ fun CertSetupScreen(
                             modifier = Modifier
                                 .testTag(UiTags.CERT_FINGERPRINT)
                                 .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing06)
-                                .fillMaxWidth()
+                                .fillMaxWidth(),
                         )
                     }
                 } else {
@@ -274,7 +274,7 @@ fun CertSetupScreen(
                 text = stringResource(Res.string.cert_setup_skip_note),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.secondary.copy(alpha = 0.6f),
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
 
             Spacer(Modifier.height(AppTheme.spacing.spacing08))
@@ -298,7 +298,7 @@ private fun SetupStep(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Box(
                 modifier = Modifier
@@ -306,12 +306,12 @@ private fun SetupStep(
                     .clip(AppTheme.shapes.full)
                     .background(AppTheme.colors.accentTint)
                     .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = AppTheme.colors.accent
+                    color = AppTheme.colors.accent,
                 )
             }
             Text(
@@ -320,7 +320,7 @@ private fun SetupStep(
                 color = AppTheme.colors.text,
                 modifier = Modifier.weight(1f), // ← prevents overflow on narrow screens
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 2
+                maxLines = 2,
             )
         }
         Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {

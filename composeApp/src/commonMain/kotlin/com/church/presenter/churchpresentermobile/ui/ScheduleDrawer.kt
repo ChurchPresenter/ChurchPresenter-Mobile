@@ -119,7 +119,7 @@ fun ScheduleDrawerContent(
         modifier = modifier
             .fillMaxHeight()
             .width(320.dp)
-            .background(colors.background)
+            .background(colors.background),
     ) {
         // ── Drawer header ─────────────────────────────────────────────────
         ScheduleDrawerHeader(itemCount = visibleItems.size, onClose = onClose)
@@ -136,7 +136,7 @@ fun ScheduleDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag(UiTags.DRAWER_ERROR)
-                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
+                    .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
             )
         }
 
@@ -144,7 +144,7 @@ fun ScheduleDrawerContent(
         PullToRefresh(
             refreshing = isLoading,
             onRefresh = { viewModel.loadSchedule() },
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
             ScheduleDrawerBody(visibleItems = visibleItems, isLoading = isLoading, onItemClick = onItemClick)
         }
@@ -170,13 +170,13 @@ private fun ScheduleDrawerHeader(itemCount: Int, onClose: () -> Unit) {
             Text(
                 text = stringResource(Res.string.schedule_drawer_title),
                 style = AppTheme.typography.titleLarge,
-                color = colors.text
+                color = colors.text,
             )
             Text(
                 text = stringResource(Res.string.schedule_drawer_item_count, itemCount),
                 style = AppTheme.typography.caption,
                 color = colors.muted,
-                modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
+                modifier = Modifier.testTag(UiTags.DRAWER_COUNT),
             )
         }
         IconButton(
@@ -204,7 +204,7 @@ private fun ScheduleDrawerBody(
                 state = listState,
                 // Pad the bottom so the last item clears the system navigation bar.
                 contentPadding = WindowInsets.navigationBars.asPaddingValues(),
-                modifier = Modifier.fillMaxSize().verticalScrollbar(listState)
+                modifier = Modifier.fillMaxSize().verticalScrollbar(listState),
             ) {
                 itemsIndexed(visibleItems) { index, item ->
                     ScheduleItemRow(
@@ -218,13 +218,13 @@ private fun ScheduleDrawerBody(
         !isLoading -> {
             Box(
                 modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(Res.string.schedule_drawer_empty),
                     color = colors.muted,
                     style = AppTheme.typography.bodyMedium,
-                    modifier = Modifier.testTag(UiTags.DRAWER_EMPTY)
+                    modifier = Modifier.testTag(UiTags.DRAWER_EMPTY),
                 )
             }
         }
@@ -297,7 +297,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
             .clickable(onClick = onClick)
             .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         // Type icon tile
         Box(
@@ -305,7 +305,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 .size(40.dp)
                 .clip(AppTheme.shapes.radius12)
                 .background(style.bg),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(imageVector = style.icon, contentDescription = null, tint = style.fg, modifier = Modifier.size(18.dp))
         }
@@ -316,7 +316,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                 style = AppTheme.typography.labelMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                color = colors.text
+                color = colors.text,
             )
             val subtitle = item.details?.takeIf { it.isNotBlank() }
                 ?: item.type?.lowercase()?.replaceFirstChar { it.uppercaseChar() }
@@ -327,7 +327,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                     style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = colors.muted
+                    color = colors.muted,
                 )
             }
         }

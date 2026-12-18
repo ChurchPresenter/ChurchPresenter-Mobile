@@ -154,7 +154,7 @@ fun SongsTable(
             onSongClick = { vm.openSongDetail(it) },
             onRefresh = { vm.refresh() },
             showsLocalLibrary = showsLocalLibrary,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
     val detailPane: @Composable () -> Unit = {
@@ -172,7 +172,7 @@ fun SongsTable(
             onClearDisplay = { vm.clearDisplay() },
             pendingRequests = pendingRequests,
             showChords = showChords,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
 

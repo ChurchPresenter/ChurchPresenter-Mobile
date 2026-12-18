@@ -40,7 +40,7 @@ class LibraryValidationTest {
     @Test
     fun `sections that are all blank do not count`() {
         val result = LibraryValidation.validateSong(
-            song(sections = listOf(LocalSongSection(SectionType.VERSE, "   ")))
+            song(sections = listOf(LocalSongSection(SectionType.VERSE, "   "))),
         )
         assertTrue(LibraryField.SECTIONS in result.errors)
     }
@@ -55,9 +55,9 @@ class LibraryValidationTest {
         val result = LibraryValidation.validateSong(
             song(
                 sections = listOf(
-                    LocalSongSection(SectionType.VERSE, "x".repeat(LibraryValidation.MAX_SECTION_CHARS + 1))
-                )
-            )
+                    LocalSongSection(SectionType.VERSE, "x".repeat(LibraryValidation.MAX_SECTION_CHARS + 1)),
+                ),
+            ),
         )
         assertFalse(result.isValid)
         assertTrue(LibraryField.SECTIONS in result.errors)
@@ -94,7 +94,7 @@ class LibraryValidationTest {
     fun `a very long section warns that it may not fit one slide`() {
         val manyLines = (1..LibraryValidation.LONG_SECTION_LINES + 2).joinToString("\n") { "line $it" }
         val result = LibraryValidation.validateSong(
-            song(sections = listOf(LocalSongSection(SectionType.VERSE, manyLines)))
+            song(sections = listOf(LocalSongSection(SectionType.VERSE, manyLines))),
         )
         assertTrue(result.isValid)
         assertTrue(LibraryField.SECTIONS in result.warnings)
@@ -112,14 +112,14 @@ class LibraryValidationTest {
     @Test
     fun `an announcement with a body is valid without a title`() {
         assertTrue(
-            LibraryValidation.validateAnnouncement(LocalAnnouncement(id = "a", body = "Welcome")).isValid
+            LibraryValidation.validateAnnouncement(LocalAnnouncement(id = "a", body = "Welcome")).isValid,
         )
     }
 
     @Test
     fun `an over-long announcement is an error`() {
         val result = LibraryValidation.validateAnnouncement(
-            LocalAnnouncement(id = "a", body = "x".repeat(LibraryValidation.MAX_SECTION_CHARS + 1))
+            LocalAnnouncement(id = "a", body = "x".repeat(LibraryValidation.MAX_SECTION_CHARS + 1)),
         )
         assertFalse(result.isValid)
     }

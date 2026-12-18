@@ -91,7 +91,7 @@ class LibraryShareViewModel(
         }
 
         _uiState.value = ShareUiState.Previewing(
-            CpsetSerializer.preview(document, repository.library.value)
+            CpsetSerializer.preview(document, repository.library.value),
         )
     }
 

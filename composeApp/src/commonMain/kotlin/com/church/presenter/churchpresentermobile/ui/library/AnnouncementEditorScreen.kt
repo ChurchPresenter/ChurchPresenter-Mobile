@@ -71,7 +71,7 @@ fun AnnouncementEditorScreen(
         ScreenHeader(
             title = stringResource(
                 if (announcementId == null) Res.string.editor_notice_new_title
-                else Res.string.editor_notice_edit_title
+                else Res.string.editor_notice_edit_title,
             ),
             onBack = close,
         )

@@ -82,9 +82,9 @@ internal fun QuestionCard(
             .border(
                 width = if (isLive) 1.5.dp else 1.dp,
                 color = if (isLive) colors.accent else colors.borderSubtle,
-                shape = shape
+                shape = shape,
             )
-            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
     ) {
         // Row 1: question text + status badge
         Row(verticalAlignment = Alignment.Top) {
@@ -102,7 +102,7 @@ internal fun QuestionCard(
                     style = AppTheme.typography.bodyMediumMedium,
                     color = if (isPending && !isLive) colors.muted else colors.text,
                     maxLines = 4,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(Modifier.width(AppTheme.spacing.spacing10))

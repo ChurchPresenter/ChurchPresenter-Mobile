@@ -116,7 +116,7 @@ class WebViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "projectPage failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to project page"
-                }
+                },
             )
         }
     }
@@ -129,7 +129,7 @@ class WebViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "addToSchedule failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to add to schedule"
-                }
+                },
             )
         }
     }
@@ -144,7 +144,7 @@ class WebViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "clearScreen failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to clear"
-                }
+                },
             )
         }
     }

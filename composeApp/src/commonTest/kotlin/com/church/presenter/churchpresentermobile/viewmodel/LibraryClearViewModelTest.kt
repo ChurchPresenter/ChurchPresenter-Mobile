@@ -51,7 +51,7 @@ class LibraryClearViewModelTest {
             LocalSetlist(
                 id = CURRENT_SERVICE_SETLIST_ID,
                 entries = listOf(LocalSetlistEntry(SetlistEntryType.ANNOUNCEMENT, "a1", "Welcome")),
-            )
+            ),
         )
         bibles.install("en_KJV.spb", module)
         settings.host = "192.168.1.50"

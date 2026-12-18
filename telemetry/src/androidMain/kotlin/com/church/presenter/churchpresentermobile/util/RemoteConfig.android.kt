@@ -46,19 +46,19 @@ actual object RemoteConfig {
                 Logger.d(TAG, "  maintenance_mode          = ${config.getBoolean(RemoteConfigKeys.MAINTENANCE_MODE)}")
                 Logger.d(
                     TAG,
-                    "  feature_bible             = ${config.getBoolean(RemoteConfigKeys.FEATURE_BIBLE_ENABLED)}"
+                    "  feature_bible             = ${config.getBoolean(RemoteConfigKeys.FEATURE_BIBLE_ENABLED)}",
                 )
                 Logger.d(
                     TAG,
-                    "  feature_songs             = ${config.getBoolean(RemoteConfigKeys.FEATURE_SONGS_ENABLED)}"
+                    "  feature_songs             = ${config.getBoolean(RemoteConfigKeys.FEATURE_SONGS_ENABLED)}",
                 )
                 Logger.d(
                     TAG,
-                    "  feature_pictures          = ${config.getBoolean(RemoteConfigKeys.FEATURE_PICTURES_ENABLED)}"
+                    "  feature_pictures          = ${config.getBoolean(RemoteConfigKeys.FEATURE_PICTURES_ENABLED)}",
                 )
                 Logger.d(
                     TAG,
-                    "  feature_presentation      = ${config.getBoolean(RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED)}"
+                    "  feature_presentation      = ${config.getBoolean(RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED)}",
                 )
                 Logger.d(TAG, "  min_app_version           = ${config.getLong(RemoteConfigKeys.MIN_APP_VERSION)}")
                 Logger.d(TAG, "  announcement_banner       = ${config.getString(RemoteConfigKeys.ANNOUNCEMENT_BANNER)}")
@@ -71,7 +71,7 @@ actual object RemoteConfig {
                 // report it as a non-fatal — it would be pure noise.
                 Logger.e("RemoteConfig", "fetchAndActivate failed", e)
                 CrashReporting.log(
-                    "RemoteConfig fetchAndActivate failed (${e::class.simpleName}): ${e.message?.take(BREADCRUMB_MAX)}"
+                    "RemoteConfig fetchAndActivate failed (${e::class.simpleName}): ${e.message?.take(BREADCRUMB_MAX)}",
                 )
                 onComplete(false)
             }

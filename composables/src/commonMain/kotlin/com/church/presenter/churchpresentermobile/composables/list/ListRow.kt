@@ -92,7 +92,7 @@ fun ListRow(
                     interactionSource,
                     enabled && tappable,
                     AppTheme.radius.radius12,
-                    inside = true
+                    inside = true,
                     ),
                 )
                 .semantics { if (selected) this.selected = true }

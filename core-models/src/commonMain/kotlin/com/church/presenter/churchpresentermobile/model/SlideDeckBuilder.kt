@@ -194,7 +194,7 @@ object SlideDeckBuilder {
                     sourceId = id,
                     index = 0,
                     total = 1,
-                )
+                ),
             ),
         )
     }

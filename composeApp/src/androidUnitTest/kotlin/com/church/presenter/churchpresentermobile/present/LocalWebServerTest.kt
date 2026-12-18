@@ -46,7 +46,7 @@ class LocalWebServerTest {
         mapOf(
             "index.html" to WebAsset(page, "text/html; charset=utf-8"),
             "app.js" to WebAsset(script, "application/javascript; charset=utf-8"),
-        )
+        ),
     )
 
     private val photos = PhotoSource { id ->

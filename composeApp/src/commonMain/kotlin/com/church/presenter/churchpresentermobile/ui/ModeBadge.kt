@@ -26,7 +26,7 @@ fun ModeBadge(mode: AppMode, modifier: Modifier = Modifier) {
                 AppMode.REMOTE -> Res.string.mode_remote_title
                 AppMode.STANDALONE -> Res.string.mode_standalone_title
                 AppMode.CALENDAR -> Res.string.mode_calendar_title
-            }
+            },
         ),
         modifier = modifier.testTag(UiTags.HEADER_MODE),
     )

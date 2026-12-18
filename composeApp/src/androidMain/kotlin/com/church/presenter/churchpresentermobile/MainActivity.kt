@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Register update launcher before super.onCreate()
         updateLauncher = registerForActivityResult(
-            ActivityResultContracts.StartIntentSenderForResult()
+            ActivityResultContracts.StartIntentSenderForResult(),
         ) { result ->
             if (result.resultCode != RESULT_OK) {
                 CrashReporting.log("Update flow not completed — resultCode=${result.resultCode}")
@@ -87,7 +87,7 @@ class MainActivity : ComponentActivity() {
             fetchIntervalSeconds =
                 if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0)
                     RemoteConfigDefaults.FETCH_INTERVAL_DEBUG
-                else RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION
+                else RemoteConfigDefaults.FETCH_INTERVAL_PRODUCTION,
         )
         RemoteConfig.fetchAndActivate { activated ->
             CrashReporting.log("RemoteConfig fetchAndActivate — activated=$activated")
@@ -189,7 +189,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 requestPermissions(
                     arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                    RC_NOTIFICATION_PERMISSION
+                    RC_NOTIFICATION_PERMISSION,
                 )
             }
         }

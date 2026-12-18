@@ -39,7 +39,7 @@ actual fun TextDocumentPicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
 
@@ -61,7 +61,7 @@ actual fun BinaryDocumentPicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
 
@@ -84,7 +84,7 @@ actual fun MultiDocumentPicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenMultipleDocuments()
+        ActivityResultContracts.OpenMultipleDocuments(),
     ) { uris ->
         if (uris.isEmpty()) { onPicked(emptyList()); return@rememberLauncherForActivityResult }
 
@@ -104,7 +104,7 @@ actual fun ImageFilePicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri == null) { onPicked(null); return@rememberLauncherForActivityResult }
 
@@ -191,6 +191,6 @@ internal fun startShare(context: Context, file: File, suggestedName: String, mim
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(
-        Intent.createChooser(intent, suggestedName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        Intent.createChooser(intent, suggestedName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
     )
 }

@@ -47,7 +47,7 @@ class ScheduleDestinationTest {
     fun `a song row carries its songbook`() {
         // Two songbooks can hold the same number, so the book is what picks.
         val destination = destinationFor(
-            item("song") { copy(title = "Amazing Grace", bookNameCamel = "Hymns") }
+            item("song") { copy(title = "Amazing Grace", bookNameCamel = "Hymns") },
         )
 
         assertEquals("Hymns", destination.songBook)
@@ -78,7 +78,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a song row reads its songbook from the snake-case field`() {
         val destination = destinationFor(
-            item("song") { copy(title = "Amazing Grace", bookNameSnake = "Hymns") }
+            item("song") { copy(title = "Amazing Grace", bookNameSnake = "Hymns") },
         )
 
         assertEquals("Hymns", destination.songBook)
@@ -87,7 +87,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a song row reads its songbook from the short field`() {
         val destination = destinationFor(
-            item("song") { copy(title = "Amazing Grace", bookNameShort = "Hymns") }
+            item("song") { copy(title = "Amazing Grace", bookNameShort = "Hymns") },
         )
 
         assertEquals("Hymns", destination.songBook)
@@ -114,7 +114,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row opens the bible tab`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3) }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3) },
         )
 
         assertEquals(AppTab.BIBLE, destination.tab)
@@ -123,7 +123,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row carries its book`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3) }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3) },
         )
 
         assertEquals("John", destination.bibleBookName)
@@ -132,7 +132,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row carries its chapter`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3) }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3) },
         )
 
         assertEquals(3, destination.bibleChapter)
@@ -141,7 +141,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row carries a single verse`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3, verseNumberCamel = 16) }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3, verseNumberCamel = 16) },
         )
 
         assertEquals(setOf(16), destination.bibleVerses)
@@ -150,7 +150,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row carries a verse range`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3, verseRangeCamel = "16-18") }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3, verseRangeCamel = "16-18") },
         )
 
         assertEquals(setOf(16, 17, 18), destination.bibleVerses)
@@ -162,7 +162,7 @@ class ScheduleDestinationTest {
         val destination = destinationFor(
             item("bible") {
                 copy(bookNameCamel = "John", chapter = 3, verseNumberCamel = 16, verseRangeCamel = "16-18")
-            }
+            },
         )
 
         assertEquals(setOf(16, 17, 18), destination.bibleVerses)
@@ -173,7 +173,7 @@ class ScheduleDestinationTest {
         val destination = destinationFor(
             item("bible") {
                 copy(bookNameCamel = "John", chapter = 3, verseNumberCamel = 16, verseRangeCamel = "  ")
-            }
+            },
         )
 
         assertEquals(setOf(16), destination.bibleVerses)
@@ -183,7 +183,7 @@ class ScheduleDestinationTest {
     fun `a bible row with no verses opens the chapter`() {
         // The whole chapter is a perfectly ordinary thing to project.
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3) }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3) },
         )
 
         assertTrue(destination.bibleVerses.isEmpty())
@@ -193,7 +193,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row reads its book from the kebab-case field`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameKebab = "John", chapter = 3) }
+            item("bible") { copy(bookNameKebab = "John", chapter = 3) },
         )
 
         assertEquals("John", destination.bibleBookName)
@@ -202,7 +202,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a bible row reads its verses from the plural field`() {
         val destination = destinationFor(
-            item("bible") { copy(bookNameCamel = "John", chapter = 3, verseRangeVerses = "16,18") }
+            item("bible") { copy(bookNameCamel = "John", chapter = 3, verseRangeVerses = "16,18") },
         )
 
         assertEquals(setOf(16, 18), destination.bibleVerses)
@@ -286,7 +286,7 @@ class ScheduleDestinationTest {
     fun `structured fields win over the title`() {
         // The title is a fallback, not a second opinion.
         val destination = destinationFor(
-            item("bible") { copy(title = "John 3:16", bookNameCamel = "Mark", chapter = 5) }
+            item("bible") { copy(title = "John 3:16", bookNameCamel = "Mark", chapter = 5) },
         )
 
         assertEquals("Mark", destination.bibleBookName)
@@ -296,7 +296,7 @@ class ScheduleDestinationTest {
     @Test
     fun `a structured verse wins over the title's`() {
         val destination = destinationFor(
-            item("bible") { copy(title = "John 3:16", verseRangeCamel = "1-2", bookNameCamel = "John", chapter = 3) }
+            item("bible") { copy(title = "John 3:16", verseRangeCamel = "1-2", bookNameCamel = "John", chapter = 3) },
         )
 
         assertEquals(setOf(1, 2), destination.bibleVerses)
@@ -306,7 +306,7 @@ class ScheduleDestinationTest {
     fun `a title fills in only what the fields left out`() {
         // A row can carry a book and leave the chapter in the title.
         val destination = destinationFor(
-            item("bible") { copy(title = "John 3:16", bookNameCamel = "John") }
+            item("bible") { copy(title = "John 3:16", bookNameCamel = "John") },
         )
 
         assertEquals("John", destination.bibleBookName)
@@ -385,7 +385,7 @@ class ScheduleDestinationTest {
     @Test
     fun `the generic id wins over the folder field`() {
         val destination = destinationFor(
-            item("image") { copy(id = "folder-1", folderIdCamel = "folder-2") }
+            item("image") { copy(id = "folder-1", folderIdCamel = "folder-2") },
         )
 
         assertEquals("folder-1", destination.pictureFolderId)
@@ -539,7 +539,7 @@ class ScheduleDestinationTest {
     fun `a website row falls back to its display text`() {
         // Older rows carry the address as the text that was shown.
         val destination = destinationFor(
-            item("website") { copy(displayTextCamel = "https://example.org/notices") }
+            item("website") { copy(displayTextCamel = "https://example.org/notices") },
         )
 
         assertEquals("https://example.org/notices", destination.webUrl)
@@ -548,7 +548,7 @@ class ScheduleDestinationTest {
     @Test
     fun `the url field wins over the display text`() {
         val destination = destinationFor(
-            item("website") { copy(url = "https://example.org", displayTextCamel = "Our website") }
+            item("website") { copy(url = "https://example.org", displayTextCamel = "Our website") },
         )
 
         assertEquals("https://example.org", destination.webUrl)
@@ -583,7 +583,7 @@ class ScheduleDestinationTest {
         // The schedule sends "word (translit): definition"; the search wants the
         // word alone.
         val destination = destinationFor(
-            item("dictionary") { copy(text = "charis (khar'-ece): grace, favour") }
+            item("dictionary") { copy(text = "charis (khar'-ece): grace, favour") },
         )
 
         assertEquals("charis", destination.dictionaryQuery)
@@ -599,7 +599,7 @@ class ScheduleDestinationTest {
     @Test
     fun `the text field wins over the display text`() {
         val destination = destinationFor(
-            item("dictionary") { copy(text = "grace", displayTextCamel = "something else") }
+            item("dictionary") { copy(text = "grace", displayTextCamel = "something else") },
         )
 
         assertEquals("grace", destination.dictionaryQuery)

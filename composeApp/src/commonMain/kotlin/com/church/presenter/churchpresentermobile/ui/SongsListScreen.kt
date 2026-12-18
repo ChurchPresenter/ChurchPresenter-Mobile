@@ -116,7 +116,7 @@ fun SongsListScreen(
             availableBooks = availableBooks,
             count = sortedSongs.size,
             onBookSelected = onBookSelected,
-            modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08)
+            modifier = Modifier.padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing08),
         )
 
         // ── List body ─────────────────────────────────────────────────────
@@ -124,7 +124,7 @@ fun SongsListScreen(
         PullToRefresh(
             refreshing = isLoading,
             onRefresh = onRefresh,
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
             when {
                 sortedSongs.isNotEmpty() -> {
@@ -137,13 +137,13 @@ fun SongsListScreen(
                             top = AppTheme.spacing.spacing04,
                             bottom = AppTheme.spacing.spacing24,
                         ),
-                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+                        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                     ) {
                         items(sortedSongs) { song ->
                             SongCard(
                                 song = song,
                                 isSelected = selectedSong?.identity == song.identity,
-                                onClick = { onSongClick(song) }
+                                onClick = { onSongClick(song) },
                             )
                         }
                     }
@@ -168,7 +168,7 @@ fun SongsListScreen(
                         .fillMaxSize()
                         .testTag(
                             if (hasActiveFilter) UiTags.SONGS_EMPTY_NO_MATCH
-                            else UiTags.SONGS_EMPTY_NO_SONGS
+                            else UiTags.SONGS_EMPTY_NO_SONGS,
                         )
                         .padding(AppTheme.spacing.spacing32),
                     contentAlignment = Alignment.Center,
@@ -203,13 +203,13 @@ private fun ErrorBanner(error: String, onRefresh: () -> Unit) {
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = error,
             color = colors.danger,
             style = AppTheme.typography.caption,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.songs_table_retry),
@@ -291,7 +291,7 @@ private fun SongCard(
             .border(1.dp, if (isSelected) colors.accent else colors.borderSubtle, shape)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         // Number chip
         Box(
@@ -300,7 +300,7 @@ private fun SongCard(
                 .clip(AppTheme.shapes.radius12)
                 .background(colors.accentTint)
                 .border(1.dp, colors.accent.copy(alpha = 0.5f), AppTheme.shapes.radius12),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = song.number,
@@ -331,7 +331,7 @@ private fun SongCard(
             imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.dim,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(20.dp),
         )
     }
 }

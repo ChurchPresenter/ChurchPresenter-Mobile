@@ -136,8 +136,8 @@ class DictionaryService(
             title = word,
             transliteration = transliteration,
             definition = definition,
-            displayText = "$word ($number)"
-        )
+            displayText = "$word ($number)",
+        ),
     )
 
     fun closeClient() = client.close()

@@ -29,7 +29,7 @@ class ApiPayloadWireTest {
     @Test
     fun `a Q and A status decodes in full`() {
         val status: QAStatusResponse = decode(
-            """{"sessionActive":true,"cooldownSeconds":60,"displayedQuestionId":"q7","votingEnabled":true}"""
+            """{"sessionActive":true,"cooldownSeconds":60,"displayedQuestionId":"q7","votingEnabled":true}""",
         )
 
         assertTrue(status.sessionActive)
@@ -61,7 +61,7 @@ class ApiPayloadWireTest {
     fun `a question decodes with its votes`() {
         val question = decode<QuestionDto>(
             """{"id":"q1","text":"Why?","submitterName":"Ada","timestamp":17,
-               "status":"APPROVED","upvotes":4,"downvotes":1}"""
+               "status":"APPROVED","upvotes":4,"downvotes":1}""",
         ).toQuestion()
 
         assertEquals("q1", question.id)
@@ -74,7 +74,7 @@ class ApiPayloadWireTest {
     @Test
     fun `a question with no author is anonymous rather than broken`() {
         val question = decode<QuestionDto>(
-            """{"id":"q1","text":"Why?","timestamp":17,"status":"PENDING"}"""
+            """{"id":"q1","text":"Why?","timestamp":17,"status":"PENDING"}""",
         ).toQuestion()
 
         assertEquals("", question.submitterName)
@@ -97,7 +97,7 @@ class ApiPayloadWireTest {
         // A newer desktop adding a state must not make the question vanish from
         // the admin list — pending is where an operator will see and triage it.
         val question = decode<QuestionDto>(
-            """{"id":"q","text":"t","timestamp":1,"status":"SOMETHING_NEW"}"""
+            """{"id":"q","text":"t","timestamp":1,"status":"SOMETHING_NEW"}""",
         ).toQuestion()
 
         assertEquals(QuestionStatus.PENDING, question.status)
@@ -106,7 +106,7 @@ class ApiPayloadWireTest {
     @Test
     fun `an empty status is treated as pending rather than crashing the tab`() {
         val question = decode<QuestionDto>(
-            """{"id":"q","text":"t","timestamp":1,"status":""}"""
+            """{"id":"q","text":"t","timestamp":1,"status":""}""",
         ).toQuestion()
 
         assertEquals(QuestionStatus.PENDING, question.status)
@@ -119,7 +119,7 @@ class ApiPayloadWireTest {
         // The desktop sends folder-id and image-index with hyphens; camelCase
         // here would silently lose the address of the photo just uploaded.
         val uploaded: UploadPhotoResponse = decode(
-            """{"ok":true,"folder-id":"f1","image-index":3,"file-name":"advent.jpg"}"""
+            """{"ok":true,"folder-id":"f1","image-index":3,"file-name":"advent.jpg"}""",
         )
 
         assertEquals("f1", uploaded.folderId)
@@ -141,7 +141,7 @@ class ApiPayloadWireTest {
     @Test
     fun `a bible selection carries a single verse`() {
         val request: BibleSelectRequest = decode(
-            """{"bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved"}"""
+            """{"bookName":"John","chapter":3,"verseNumber":16,"verseText":"For God so loved"}""",
         )
 
         assertEquals("John", request.bookName)
@@ -153,7 +153,7 @@ class ApiPayloadWireTest {
     @Test
     fun `a bible selection carries a range when there is one`() {
         val request: BibleSelectRequest = decode(
-            """{"bookName":"John","chapter":3,"verseNumber":16,"verseRange":"16-18"}"""
+            """{"bookName":"John","chapter":3,"verseNumber":16,"verseRange":"16-18"}""",
         )
 
         assertEquals("16-18", request.verseRange)
@@ -166,7 +166,7 @@ class ApiPayloadWireTest {
     fun `a dictionary verse decodes with its reference`() {
         val verse: DictionaryVerse = decode(
             """{"bookName":"Genesis","chapter":1,"verse":1,"reference":"Genesis 1:1",
-               "text":"In the beginning"}"""
+               "text":"In the beginning"}""",
         )
 
         assertEquals("Genesis", verse.bookName)
@@ -180,7 +180,7 @@ class ApiPayloadWireTest {
     fun `a dictionary verse with no text still names where it is`() {
         // The list shows the reference; the text arrives with the full lookup.
         val verse: DictionaryVerse = decode(
-            """{"bookName":"Genesis","chapter":1,"verse":1,"reference":"Genesis 1:1"}"""
+            """{"bookName":"Genesis","chapter":1,"verse":1,"reference":"Genesis 1:1"}""",
         )
 
         assertEquals("", verse.text)
@@ -193,7 +193,7 @@ class ApiPayloadWireTest {
         // "appears in N verses", and reading it off the list would understate it.
         val response: DictionaryVersesResponse = decode(
             """{"number":"H1","total":412,"verses":[
-               {"bookName":"Genesis","chapter":1,"verse":1,"reference":"Genesis 1:1"}]}"""
+               {"bookName":"Genesis","chapter":1,"verse":1,"reference":"Genesis 1:1"}]}""",
         )
 
         assertEquals(412, response.total)

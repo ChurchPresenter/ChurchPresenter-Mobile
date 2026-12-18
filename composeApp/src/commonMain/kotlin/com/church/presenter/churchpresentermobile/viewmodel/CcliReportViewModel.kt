@@ -93,7 +93,7 @@ class CcliReportViewModel(
 ) : ViewModel() {
 
     private val _filters = MutableStateFlow(
-        ReportFilters(range = CcliReport.rangeFor(ReportPreset.LAST_3_MONTHS, repository.log.value, now(), zone))
+        ReportFilters(range = CcliReport.rangeFor(ReportPreset.LAST_3_MONTHS, repository.log.value, now(), zone)),
     )
 
     /** What the operator has asked to see. */

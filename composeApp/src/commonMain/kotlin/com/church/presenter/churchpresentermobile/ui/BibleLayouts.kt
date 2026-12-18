@@ -95,7 +95,7 @@ private fun BibleOnePane(
         PullToRefresh(
             refreshing = isRefreshing,
             onRefresh = onRefresh,
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
             when {
                 book != null && chapter != null -> versesPane(book, chapter)

@@ -308,7 +308,7 @@ class SongSyncOutcomeTest {
                 bookName = "Hymns",
                 title = "My own words",
                 origin = ContentOrigin.LOCAL_OVERRIDE,
-            )
+            ),
         )
         val (vm, _) = fixture(repository = repo)
         showSongSync(vm)
@@ -329,7 +329,7 @@ class SongSyncOutcomeTest {
                 bookName = "Hymns",
                 title = "My own words",
                 origin = ContentOrigin.LOCAL_OVERRIDE,
-            )
+            ),
         )
         val (vm, _) = fixture(repository = repo)
         showSongSync(vm)
@@ -350,7 +350,7 @@ class SongSyncOutcomeTest {
                 bookName = "Hymns",
                 title = "My own words",
                 origin = ContentOrigin.LOCAL_OVERRIDE,
-            )
+            ),
         )
         val (vm, _) = fixture(repository = repo)
         showSongSync(vm)

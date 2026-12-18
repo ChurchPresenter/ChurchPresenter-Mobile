@@ -76,7 +76,7 @@ internal fun buildPresentationNotification(
                 Icon.createWithResource(context, android.R.drawable.ic_menu_close_clear_cancel),
                 context.getString(StringsR.string.presentation_close_app),
                 PresentationForegroundService.closeAppIntent(context),
-            ).build()
+            ).build(),
         )
     val style = Notification.MediaStyle().setShowActionsInCompactView(0)
     media?.let { style.setMediaSession(it.token) }

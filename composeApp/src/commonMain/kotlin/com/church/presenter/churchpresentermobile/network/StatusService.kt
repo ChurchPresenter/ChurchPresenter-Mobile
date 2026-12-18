@@ -90,7 +90,7 @@ class StatusService internal constructor(
                         TAG,
                         "fetchStatus — parsed: version=${status.appVersion} (header=$headerVersion)  " +
                             "bibles=${status.bibles.size}  songbooks=${status.songbooks.size}  " +
-                            "features=${status.features}"
+                            "features=${status.features}",
                     )
 
                     // Identity check: the lenient decoder happily turns `{}` or an

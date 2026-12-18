@@ -169,7 +169,7 @@ class LibrarySyncViewModel(
                         songCount = result.songCount,
                         failedCount = result.failedCount,
                         keptLocalCount = result.keptLocal,
-                    )
+                    ),
                 )
             }
         }

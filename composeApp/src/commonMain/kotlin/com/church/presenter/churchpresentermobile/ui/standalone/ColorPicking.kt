@@ -56,7 +56,7 @@ internal fun ColorSwatch(color: Color?, onClick: () -> Unit, modifier: Modifier 
             .clip(AppTheme.shapes.radius08)
             .background(color ?: Color.Transparent)
             .border(1.dp, colors.borderSubtle, AppTheme.shapes.radius08)
-            .clickable(onClick = onClick)
+            .clickable(onClick = onClick),
     )
 }
 

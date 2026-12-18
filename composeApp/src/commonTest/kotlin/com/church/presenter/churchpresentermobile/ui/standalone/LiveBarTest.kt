@@ -33,7 +33,7 @@ class LiveBarTest {
             SlideDeckBuilder.fromAnnouncements(
                 items = listOf("First slide", "Second slide", "Third slide"),
                 title = "Notices",
-            )
+            ),
         )
     }
 

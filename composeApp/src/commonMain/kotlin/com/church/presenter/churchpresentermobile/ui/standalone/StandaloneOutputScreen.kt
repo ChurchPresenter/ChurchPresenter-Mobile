@@ -289,9 +289,9 @@ private fun Backdrop(slide: Slide, liveCamera: Boolean) {
                     listOf(
                         parseHexColor(slide.theme.gradientTop, GRADIENT_TOP),
                         parseHexColor(slide.theme.gradientBottom, GRADIENT_BOTTOM),
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         )
 
         SlideBackdrop.CAMERA -> CameraBackdrop(slide, liveCamera)

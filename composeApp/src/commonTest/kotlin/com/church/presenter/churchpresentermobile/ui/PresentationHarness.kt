@@ -91,7 +91,7 @@ internal class FakeDeckDesktop(
                     json.encodeToString(
                         PresentationsResponse.serializer(),
                         PresentationsResponse(presentations = decks, total = decks.size),
-                    )
+                    ),
                 )
             }
             else -> {

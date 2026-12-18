@@ -37,7 +37,7 @@ class StandaloneScreensScreenshotTest {
             SlideDeckBuilder.fromAnnouncements(
                 items = listOf("Amazing grace, how sweet the sound", "That saved a wretch like me"),
                 title = "Amazing Grace",
-            )
+            ),
         )
         return fixture to AppSettings(InMemorySettingsStorage())
     }

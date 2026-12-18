@@ -104,8 +104,8 @@ class LibraryChromeTest {
                 songs = listOf(
                     amazingGrace(),
                     song("s2", "43", "How Great").copy(origin = ContentOrigin.DESKTOP),
-                )
-            )
+                ),
+            ),
         )
 
         assertFalse(exists(LibraryTags.rowOrigin("s1")))
@@ -154,9 +154,9 @@ class LibraryChromeTest {
                         title = "",
                         body = "Coffee in the hall",
                         origin = ContentOrigin.DESKTOP,
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         )
 
         assertTrue(exists(LibraryTags.row("n1")))

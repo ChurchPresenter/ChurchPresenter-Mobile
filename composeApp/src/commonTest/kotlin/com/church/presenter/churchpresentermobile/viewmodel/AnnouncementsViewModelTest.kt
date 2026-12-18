@@ -123,7 +123,7 @@ class AnnouncementsViewModelTest {
             timerMode = "duration",
             timerHours = 2,
             timerMinutes = 3,
-            timerSeconds = 4
+            timerSeconds = 4,
         ))
         vm.form.value.let {
             assertEquals(2, it.hours)

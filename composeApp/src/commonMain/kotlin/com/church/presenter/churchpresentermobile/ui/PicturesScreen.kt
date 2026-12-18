@@ -190,7 +190,7 @@ fun PicturesScreen(
             PullToRefresh(
                 refreshing = isLoading,
                 onRefresh = { viewModel.loadPictures(folder?.folderId) },
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier.weight(1f).fillMaxWidth(),
             ) {
                 PicturesContent(
                     folder = folder,
@@ -251,13 +251,13 @@ private fun PicturesErrorBanner(error: String?, onRetry: () -> Unit) {
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = error ?: stringResource(Res.string.pictures_loading_error),
             color = colors.danger,
             style = AppTheme.typography.caption,
-            modifier = Modifier.weight(1f).testTag(UiTags.PICTURES_ERROR)
+            modifier = Modifier.weight(1f).testTag(UiTags.PICTURES_ERROR),
         )
         StandardButton(
             text = stringResource(Res.string.pictures_retry),
@@ -304,14 +304,14 @@ private fun PicturesContent(
                                 top = AppTheme.spacing.spacing04,
                                 bottom = AppTheme.spacing.spacing08,
                             )
-                            .testTag(UiTags.PICTURES_FOLDER)
+                            .testTag(UiTags.PICTURES_FOLDER),
                     )
                 }
 
                 // ── Image grid ────────────────────────────────────
                 items(
                     items = currentFolder.allImages,
-                    key = { it.index }
+                    key = { it.index },
                 ) { image ->
                     PictureCell(
                         image = image,
@@ -334,7 +334,7 @@ private fun PicturesContent(
                     text = stringResource(Res.string.pictures_no_items),
                     color = colors.muted,
                     style = AppTheme.typography.labelLargeRegular,
-                    modifier = Modifier.testTag(UiTags.PICTURES_EMPTY)
+                    modifier = Modifier.testTag(UiTags.PICTURES_EMPTY),
                 )
             }
         }
@@ -391,7 +391,7 @@ private fun PicturesActionButtons(
                             modifier = Modifier.testTag(UiTags.PICTURES_PICK),
                         )
                     }
-                }
+                },
             )
         }
     } else {
@@ -413,7 +413,7 @@ private fun PicturesActionButtons(
                     modifier = Modifier.testTag(UiTags.PICTURES_PICK_BLOCKED),
                     onClick = onUploadBlocked,
                 )
-            }
+            },
         )
     }
 }
@@ -486,8 +486,8 @@ private fun PictureCell(
             .clickable { onTap() }
             .then(
                 if (isSelected) Modifier.border(3.dp, selectedBorderColor, AppTheme.shapes.radius08)
-                else Modifier
-            )
+                else Modifier,
+            ),
     ) {
         val state by painter.state.collectAsState()
         when (state) {
@@ -498,7 +498,7 @@ private fun PictureCell(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     ProgressSpinner(
                         size = SpinnerSize.Inline,
@@ -509,7 +509,7 @@ private fun PictureCell(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(colors.danger.copy(alpha = 0.12f))
+                        .background(colors.danger.copy(alpha = 0.12f)),
                 )
             }
             else -> SubcomposeAsyncImageContent()

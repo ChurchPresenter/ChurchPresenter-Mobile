@@ -96,7 +96,7 @@ class RemoteConfigStubTest {
             mapOf(
                 key("multi_a") to "one",
                 key("multi_b") to "two",
-            )
+            ),
         )
 
         assertEquals("one", RemoteConfig.getString(key("multi_a"), ""))
@@ -256,7 +256,7 @@ class RemoteConfigStubTest {
             mapOf(
                 RemoteConfigKeys.FEATURE_SONGS_ENABLED to RemoteConfigDefaults.FEATURE_SONGS_ENABLED,
                 RemoteConfigKeys.IS_DEMO_MODE to RemoteConfigDefaults.IS_DEMO_MODE,
-            )
+            ),
         )
 
         assertTrue(RemoteConfig.getBoolean(RemoteConfigKeys.FEATURE_SONGS_ENABLED, default = false))

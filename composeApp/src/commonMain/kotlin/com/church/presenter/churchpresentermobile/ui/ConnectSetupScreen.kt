@@ -141,7 +141,7 @@ fun ConnectSetupScreen(
                     )
                 },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -149,32 +149,32 @@ fun ConnectSetupScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
         ) {
             // ── Hero intro row ─────────────────────────────────────────────────
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
             ) {
                 Box(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(AppTheme.shapes.full)
                         .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_wifi),
                         contentDescription = null,
                         tint = AppTheme.colors.accent,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(24.dp),
                     )
                 }
                 Text(
                     text = stringResource(Res.string.connect_setup_intro),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.text,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -185,7 +185,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step1_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
             }
 
@@ -194,7 +194,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step2_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
             }
 
@@ -203,7 +203,7 @@ fun ConnectSetupScreen(
                 Text(
                     text = stringResource(Res.string.connect_setup_step3_body),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.secondary
+                    color = AppTheme.colors.secondary,
                 )
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
@@ -218,7 +218,7 @@ fun ConnectSetupScreen(
                                 scannedPort = appSettings.port
                             }
                         },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                     Spacer(Modifier.height(AppTheme.spacing.spacing06))
                     StandardButton(
@@ -273,7 +273,7 @@ fun ConnectSetupScreen(
                     Spacer(Modifier.height(AppTheme.spacing.spacing08))
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         StandardButton(
                             text = stringResource(Res.string.connect_setup_manual_apply_button),
@@ -296,7 +296,7 @@ fun ConnectSetupScreen(
                     Surface(
                         shape = AppTheme.shapes.radius08,
                         color = AppTheme.colors.surface,
-                        modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED)
+                        modifier = Modifier.fillMaxWidth().testTag(UiTags.CONNECT_CONNECTED),
                     ) {
                         Row(
                             modifier = Modifier.padding(
@@ -304,22 +304,22 @@ fun ConnectSetupScreen(
                                 vertical = AppTheme.spacing.spacing10,
                             ),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)
+                            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
                         ) {
                             Icon(
                                 imageVector = vectorResource(IconsRes.drawable.ic_check),
                                 contentDescription = null,
                                 tint = AppTheme.colors.accent,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(18.dp),
                             )
                             Text(
                                 text = stringResource(
                                     Res.string.connect_setup_connected,
                                     scannedHost,
-                                    scannedPort.toString()
+                                    scannedPort.toString(),
                                 ),
                                 style = AppTheme.typography.labelMedium,
-                                color = AppTheme.colors.text
+                                color = AppTheme.colors.text,
                             )
                         }
                     }
@@ -350,7 +350,7 @@ fun ConnectSetupScreen(
                 text = stringResource(Res.string.connect_setup_skip_note),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.secondary.copy(alpha = 0.6f),
-                modifier = Modifier.align(Alignment.CenterHorizontally)
+                modifier = Modifier.align(Alignment.CenterHorizontally),
             )
 
             Spacer(Modifier.height(AppTheme.spacing.spacing08))
@@ -370,7 +370,7 @@ private fun ConnectStep(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Box(
                 modifier = Modifier
@@ -378,12 +378,12 @@ private fun ConnectStep(
                     .clip(AppTheme.shapes.full)
                     .background(AppTheme.colors.accentTint)
                     .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = number,
                     style = AppTheme.typography.labelSmallBold,
-                    color = AppTheme.colors.accent
+                    color = AppTheme.colors.accent,
                 )
             }
             Text(
@@ -392,7 +392,7 @@ private fun ConnectStep(
                 color = AppTheme.colors.text,
                 modifier = Modifier.weight(1f),
                 overflow = TextOverflow.Ellipsis,
-                maxLines = 2
+                maxLines = 2,
             )
         }
         Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {

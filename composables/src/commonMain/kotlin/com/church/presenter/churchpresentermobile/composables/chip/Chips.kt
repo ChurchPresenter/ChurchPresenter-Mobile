@@ -75,7 +75,7 @@ fun FilterChip(
                 interactionSource,
                 enabled,
                 null,
-                height = MobileChipDefaults.Height
+                height = MobileChipDefaults.Height,
                 ),
             ),
             enabled = enabled,
@@ -137,7 +137,7 @@ fun ActionChip(
                 interactionSource,
                 enabled,
                 null,
-                height = MobileChipDefaults.Height
+                height = MobileChipDefaults.Height,
                 ),
             ),
             enabled = enabled,
@@ -189,7 +189,7 @@ fun InputChip(
                 interactionSource,
                 enabled && onClick != null,
                 null,
-                height = MobileChipDefaults.Height
+                height = MobileChipDefaults.Height,
                 ),
             ),
             enabled = enabled,

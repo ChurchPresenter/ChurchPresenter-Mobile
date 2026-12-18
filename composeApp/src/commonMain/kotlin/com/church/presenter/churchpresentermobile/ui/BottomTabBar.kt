@@ -85,7 +85,7 @@ fun BottomTabBar(
                                 } else {
                                     androidx.compose.ui.graphics.Color.Transparent
                                 },
-                                shape = AppTheme.shapes.radius16
+                                shape = AppTheme.shapes.radius16,
                             )
                             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing06),
                         contentAlignment = Alignment.Center,

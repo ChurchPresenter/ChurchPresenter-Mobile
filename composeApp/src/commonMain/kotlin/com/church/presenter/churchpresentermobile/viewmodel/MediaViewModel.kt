@@ -127,7 +127,7 @@ class MediaViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "uploadMedia failed: ${e.message}", e)
                     _message.value = e.message ?: "Upload failed"
-                }
+                },
             )
             _uploading.value = false
         }
@@ -176,7 +176,7 @@ class MediaViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "goLive failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to go live"
-                }
+                },
             )
         }
     }
@@ -189,7 +189,7 @@ class MediaViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "addToSchedule failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to add to schedule"
-                }
+                },
             )
         }
     }
@@ -204,7 +204,7 @@ class MediaViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "clearScreen failed: ${e.message}", e)
                     _message.value = e.message ?: "Failed to clear"
-                }
+                },
             )
         }
     }

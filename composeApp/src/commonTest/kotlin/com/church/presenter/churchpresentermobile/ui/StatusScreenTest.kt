@@ -192,7 +192,7 @@ class StatusScreenTest {
             """
             {"appVersion":"1.4.2","endpoints":["songs"],"bibles":[],"songbooks":["Hymns"],
              "permissions":{"canPresent":true,"canAddToSchedule":true,"canUploadFiles":true}}
-            """.trimIndent()
+            """.trimIndent(),
         )
         showStatus(vm)
 
@@ -206,7 +206,7 @@ class StatusScreenTest {
             """
             {"appVersion":"1.4.2","endpoints":["songs"],"bibles":["KJV"],"songbooks":[],
              "permissions":{"canPresent":true,"canAddToSchedule":true,"canUploadFiles":true}}
-            """.trimIndent()
+            """.trimIndent(),
         )
         showStatus(vm)
 

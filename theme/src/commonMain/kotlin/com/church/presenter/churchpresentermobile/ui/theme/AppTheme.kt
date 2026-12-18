@@ -146,7 +146,7 @@ fun AppTheme(
         MaterialTheme(
             colorScheme = if (useDark) DarkColorScheme else LightColorScheme,
             typography = DefaultAppTypography.toMaterial(),
-            content = content
+            content = content,
         )
     }
 }

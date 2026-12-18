@@ -311,7 +311,7 @@ class QABoardTest {
             adminState(
                 listOf(question("q1", upvotes = 3), question("q2", upvotes = 9)),
                 votingEnabled = true,
-            )
+            ),
         )
 
         assertTrue(exists(UiTags.qaVotes("q1")))

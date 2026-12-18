@@ -43,5 +43,5 @@ fun QuestionDto.toQuestion() = Question(
     timestamp = timestamp,
     status = try { QuestionStatus.valueOf(status) } catch (_: Exception) { QuestionStatus.PENDING },
     upvotes = upvotes,
-    downvotes = downvotes
+    downvotes = downvotes,
 )

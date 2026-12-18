@@ -175,7 +175,7 @@ class SongCatalog(
             ?: return Result.failure(NoSuchElementException("That song is no longer in your library"))
 
         return Result.success(
-            withContext(work) { LoadedSong(LocalSongAdapter.toDetail(match), SlideDeckBuilder.fromLocalSong(match)) }
+            withContext(work) { LoadedSong(LocalSongAdapter.toDetail(match), SlideDeckBuilder.fromLocalSong(match)) },
         )
     }
 

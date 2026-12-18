@@ -138,7 +138,7 @@ class SlideDeckBuilderTest {
             number = "42",
             title = "Amazing Grace",
             songbook = "Hymns",
-            verses = listOf(SongVerse(number = 1, text = "one"))
+            verses = listOf(SongVerse(number = 1, text = "one")),
         )
 
         assertEquals("Hymns:42", SlideDeckBuilder.fromSong(amazingGrace, detail).slides[0].sourceId)
@@ -150,7 +150,7 @@ class SlideDeckBuilderTest {
         val detail = SongDetail(
             number = "42",
             title = "Amazing Grace",
-            verses = listOf(SongVerse(number = 1, text = "one"))
+            verses = listOf(SongVerse(number = 1, text = "one")),
         )
 
         val deck = SlideDeckBuilder.fromSong(stale, detail)
@@ -183,8 +183,8 @@ class SlideDeckBuilderTest {
                     LocalSongSection(SectionType.CHORUS, "chorus"),
                     LocalSongSection(SectionType.VERSE, "two"),
                     LocalSongSection(SectionType.BRIDGE, "bridge"),
-                )
-            )
+                ),
+            ),
         )
 
         assertEquals(
@@ -206,8 +206,8 @@ class SlideDeckBuilderTest {
                     LocalSongSection(SectionType.VERSE, "one"),
                     LocalSongSection(SectionType.CHORUS, "chorus"),
                     LocalSongSection(SectionType.VERSE, "two"),
-                )
-            )
+                ),
+            ),
         )
         assertEquals("Amazing Grace · Verse 2", deck.slides[2].reference)
     }
@@ -216,7 +216,7 @@ class SlideDeckBuilderTest {
     @Test
     fun `a custom section label wins over the generated one`() {
         val deck = SlideDeckBuilder.fromLocalSong(
-            localSong(listOf(LocalSongSection(SectionType.VERSE, "words", label = "Verse 1a")))
+            localSong(listOf(LocalSongSection(SectionType.VERSE, "words", label = "Verse 1a"))),
         )
         assertEquals("Amazing Grace · Verse 1a", deck.slides.single().reference)
     }
@@ -228,8 +228,8 @@ class SlideDeckBuilderTest {
                 listOf(
                     LocalSongSection(SectionType.VERSE, "real"),
                     LocalSongSection(SectionType.VERSE, "  "),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(1, deck.slides.size)
         assertEquals(1, deck.slides.single().total)
@@ -240,7 +240,7 @@ class SlideDeckBuilderTest {
         assertEquals(
             "42 Amazing Grace",
             SlideDeckBuilder.fromLocalSong(
-                localSong(listOf(LocalSongSection(SectionType.VERSE, "words")))
+                localSong(listOf(LocalSongSection(SectionType.VERSE, "words"))),
             ).title,
         )
     }
@@ -762,8 +762,8 @@ class SlideDeckBuilderTest {
                 listOf(
                     LocalSongSection(SectionType.VERSE, "one\n[---]\ntwo"),
                     LocalSongSection(SectionType.CHORUS, "chorus"),
-                )
-            )
+                ),
+            ),
         )
 
         assertEquals(listOf("one", "two", "chorus"), deck.slides.map { it.body })
@@ -782,7 +782,7 @@ class SlideDeckBuilderTest {
                 LocalSongSection(SectionType.VERSE, "[G] [C]"),
                 LocalSongSection(SectionType.VERSE, "one\n[---]\ntwo"),
                 LocalSongSection(SectionType.CHORUS, "chorus"),
-            )
+            ),
         )
 
         val deck = SlideDeckBuilder.fromLocalSong(song)

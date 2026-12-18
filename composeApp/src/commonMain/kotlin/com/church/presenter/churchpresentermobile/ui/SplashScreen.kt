@@ -154,7 +154,7 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
             .fillMaxSize()
             .background(colors.splashBackground)
             .splashField(colors.splashField),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(
             modifier = Modifier.graphicsLayer {
@@ -163,11 +163,11 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
                 scaleY = scale.value
             },
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             CrossIcon(
                 brush = colors.crossBrush,
-                modifier = Modifier.size(width = m.crossWidth, height = m.crossHeight)
+                modifier = Modifier.size(width = m.crossWidth, height = m.crossHeight),
             )
 
             Spacer(modifier = Modifier.height(m.gapAfterCross))
@@ -175,7 +175,7 @@ fun SplashScreen(onComplete: () -> Unit, twoPane: Boolean = false) {
             Text(
                 text = stringResource(Res.string.app_title),
                 style = m.title(AppTheme.typography),
-                color = colors.splashTitle
+                color = colors.splashTitle,
             )
 
             Spacer(modifier = Modifier.height(m.gapAfterTitle))
@@ -197,7 +197,7 @@ private fun TaglineWord(text: String, color: Color, m: SplashMetrics) {
     Text(
         text = text,
         style = m.tagline(AppTheme.typography),
-        color = color
+        color = color,
     )
 }
 
@@ -206,7 +206,7 @@ private fun TaglineDot(color: Color, m: SplashMetrics) {
     Text(
         text = "  ·  ",
         style = m.tagline(AppTheme.typography),
-        color = color
+        color = color,
     )
 }
 

@@ -160,7 +160,7 @@ class ScheduleItemWireTest {
     fun `the plain fields decode`() {
         val item = decode(
             """{"id":"i1","type":"song","title":"Amazing Grace","details":"Hymns",
-               "index":4,"notes":"key of G","chapter":3}"""
+               "index":4,"notes":"key of G","chapter":3}""",
         )
 
         assertEquals("i1", item.id)
@@ -190,7 +190,7 @@ class ScheduleItemWireTest {
     fun `an announcement carries its text and its colors`() {
         val item = decode(
             """{"type":"announcement","text":"Welcome","textColor":"#FFFFFF",
-               "backgroundColor":"#000000","fontSize":48}"""
+               "backgroundColor":"#000000","fontSize":48}""",
         )
 
         assertEquals("Welcome", item.text)
@@ -213,7 +213,7 @@ class ScheduleItemWireTest {
         // missing one silently resets part of what the operator had set.
         val item = decode(
             """{"isTimer":true,"timerMode":"countdown","timerHours":1,"timerMinutes":30,
-               "timerSeconds":15,"timerExpiredText":"Starting now"}"""
+               "timerSeconds":15,"timerExpiredText":"Starting now"}""",
         )
 
         assertEquals(true, item.isTimer)
@@ -256,7 +256,7 @@ class ScheduleItemWireTest {
     @Test
     fun `a full bible row decodes into a readable reference`() {
         val item = decode(
-            """{"id":"b1","type":"bible","book_name":"John","chapter":3,"verse":16,"verses":"16-18"}"""
+            """{"id":"b1","type":"bible","book_name":"John","chapter":3,"verse":16,"verses":"16-18"}""",
         )
 
         assertTrue("John" in item.displayTitle, item.displayTitle)

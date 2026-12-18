@@ -152,7 +152,7 @@ actual class LocalWebServer actual constructor(
                     runCatching {
                         engine.engine.resolvedConnectors().firstOrNull()?.port
                             ?: error("no connector resolved on port $port")
-                    }
+                    },
                 )
             }
             val result = withTimeoutOrNull(BIND_TIMEOUT_MS) { race.await() }

@@ -54,7 +54,7 @@ class CpsetSerializerTest {
                     id = "set1",
                     name = "Sunday",
                     entries = listOf(LocalSetlistEntry(SetlistEntryType.SONG, "s1")),
-                )
+                ),
             ),
         )
 
@@ -75,7 +75,7 @@ class CpsetSerializerTest {
                 id = "set1",
                 name = "Sunday",
                 entries = listOf(LocalSetlistEntry(SetlistEntryType.SONG, "s1")),
-            )
+            ),
         ),
         assets = listOf(CpsetAsset(id = "img", mime = "image/png", base64 = "AAAA")),
     )
@@ -142,7 +142,7 @@ class CpsetSerializerTest {
                         LocalSetlistEntry(SetlistEntryType.SONG, "s1"),
                         LocalSetlistEntry(SetlistEntryType.ANNOUNCEMENT, "a1"),
                     ),
-                )
+                ),
             ),
         )
 
@@ -178,7 +178,7 @@ class CpsetSerializerTest {
     @Test
     fun `a newer format version is refused rather than partially read`() {
         val result = CpsetSerializer.read(
-            """{"format":"churchpresenter.set","version":${CPSET_VERSION + 1},"songs":[]}"""
+            """{"format":"churchpresenter.set","version":${CPSET_VERSION + 1},"songs":[]}""",
         )
         assertIs<CpsetReadResult.Failure>(result)
         assertEquals(CpsetError.TOO_NEW, result.error)
@@ -201,7 +201,7 @@ class CpsetSerializerTest {
     fun `unknown fields from a newer writer at the same version are ignored`() {
         val result = CpsetSerializer.read(
             """{"format":"churchpresenter.set","version":1,"mood":"joyful",
-               "songs":[{"id":"s1","title":"Song","sections":[]}]}"""
+               "songs":[{"id":"s1","title":"Song","sections":[]}]}""",
         )
         assertIs<CpsetReadResult.Success>(result)
         assertEquals(1, result.document.songs.size)
@@ -237,7 +237,7 @@ class CpsetSerializerTest {
             songs = listOf(
                 song("a", number = "42", book = "Hymns"),
                 song("b", number = "42", book = "Mission Praise"),
-            )
+            ),
         )
 
         val preview = CpsetSerializer.preview(document, library)
@@ -249,10 +249,10 @@ class CpsetSerializerTest {
     @Test
     fun `an announcement is matched on its title`() {
         val library = LibraryData(
-            announcements = listOf(LocalAnnouncement(id = "a1", title = "Welcome", body = "old"))
+            announcements = listOf(LocalAnnouncement(id = "a1", title = "Welcome", body = "old")),
         )
         val document = CpsetDocument(
-            announcements = listOf(LocalAnnouncement(id = "a2", title = "Welcome", body = "new"))
+            announcements = listOf(LocalAnnouncement(id = "a2", title = "Welcome", body = "new")),
         )
 
         assertEquals(1, CpsetSerializer.preview(document, library).conflictCount)
@@ -300,7 +300,7 @@ class CpsetSerializerTest {
     @Test
     fun `imported items are marked as locally owned`() {
         val document = CpsetDocument(
-            songs = listOf(song("s1").copy(origin = ContentOrigin.DESKTOP))
+            songs = listOf(song("s1").copy(origin = ContentOrigin.DESKTOP)),
         )
         val preview = CpsetSerializer.preview(document, LibraryData.EMPTY)
 

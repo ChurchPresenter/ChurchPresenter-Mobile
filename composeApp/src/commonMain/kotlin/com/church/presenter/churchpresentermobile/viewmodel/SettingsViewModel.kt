@@ -71,7 +71,7 @@ class SettingsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = "http://${appSettings.host}:${appSettings.port}/api"
+        initialValue = "http://${appSettings.host}:${appSettings.port}/api",
     )
 
     /**
@@ -83,7 +83,7 @@ class SettingsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = false
+        initialValue = false,
     )
 
     private val _themeMode = MutableStateFlow(appSettings.themeMode)
@@ -100,7 +100,7 @@ class SettingsViewModel(
         Logger.d(
             TAG,
             "SettingsViewModel init — loaded from storage: host=${appSettings.host} " +
-                "port=${appSettings.port} url=${appSettings.apiBaseUrl}"
+                "port=${appSettings.port} url=${appSettings.apiBaseUrl}",
         )
     }
 
@@ -209,7 +209,7 @@ class SettingsViewModel(
         Logger.d(
             TAG,
             "save — persisted host=${appSettings.host} port=${appSettings.port} " +
-                "url=${appSettings.apiBaseUrl} themeMode=${appSettings.themeMode}"
+                "url=${appSettings.apiBaseUrl} themeMode=${appSettings.themeMode}",
         )
         onSuccess()
     }

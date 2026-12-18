@@ -116,7 +116,7 @@ class FirebasePushMessageTest {
                 notificationTitle = "From the notification",
                 notificationBody = "Notification body",
                 data = mapOf("title" to "From the data", "body" to "Data body"),
-            )
+            ),
         )
 
         assertEquals("From the notification", harness.title)

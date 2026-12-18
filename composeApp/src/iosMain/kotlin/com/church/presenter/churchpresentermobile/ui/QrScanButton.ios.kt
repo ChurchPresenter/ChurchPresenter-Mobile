@@ -148,7 +148,7 @@ actual fun QrScanButton(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black)
+                    .background(Color.Black),
             ) {
                 UIKitView(
                     // Preview first, start second. Attaching the layer takes the session's
@@ -157,7 +157,7 @@ actual fun QrScanButton(
                     factory = {
                         CameraPreviewView(session).also { startSession(session, delegate) }
                     },
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
 
                 // Compose close button — positioned above any iOS status bar content
@@ -214,7 +214,7 @@ private fun CameraDeniedDialog(onDismiss: () -> Unit) {
                         UIApplication.sharedApplication.openURL(
                             url,
                             options = emptyMap<Any?, Any>(),
-                            completionHandler = null
+                            completionHandler = null,
                         )
                     }
                 },

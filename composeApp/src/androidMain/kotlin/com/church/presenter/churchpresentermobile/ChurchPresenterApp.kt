@@ -43,7 +43,7 @@ class ChurchPresenterApp : Application() {
                 FirebasePushService.CHANNEL_ID,
                 getString(StringsR.string.notification_channel_name),
                 // HIGH → notifications appear as heads-up banners
-                NotificationManager.IMPORTANCE_HIGH
+                NotificationManager.IMPORTANCE_HIGH,
             ).apply {
                 description = getString(StringsR.string.notification_channel_description)
                 enableLights(true)

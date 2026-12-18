@@ -230,7 +230,7 @@ private fun DictionaryFilterTabs(
                     1 -> DictionaryFilter.HEBREW
                     2 -> DictionaryFilter.GREEK
                     else -> DictionaryFilter.ALL
-                }
+                },
             )
         },
         modifier = modifier,
@@ -652,7 +652,7 @@ internal fun EntryDetail(
                         stringResource(
                             Res.string.dictionary_appears_in_count,
                             shown.grouped(),
-                            total.grouped()
+                            total.grouped(),
                         ),
                         color = colors.muted,
                         style = AppTheme.typography.labelSmall,
@@ -665,7 +665,7 @@ internal fun EntryDetail(
                 Column(
                     Modifier.fillMaxWidth()
                         .testTag(UiTags.dictAppearsVerse(v.reference))
-                        .padding(vertical = AppTheme.spacing.spacing06)
+                        .padding(vertical = AppTheme.spacing.spacing06),
                 ) {
                     Text(
                         v.reference,

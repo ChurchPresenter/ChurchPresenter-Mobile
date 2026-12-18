@@ -115,7 +115,7 @@ private fun PhoneLoading() {
         Text(
             stringResource(Res.string.status_connecting),
             style = AppTheme.typography.bodyMedium,
-            color = AppTheme.colors.secondary
+            color = AppTheme.colors.secondary,
         )
     }
 }
@@ -132,20 +132,20 @@ private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: St
             icon,
             null,
             tint = AppTheme.colors.danger,
-            modifier = Modifier.size(48.dp)
+            modifier = Modifier.size(48.dp),
         )
         Text(
             title,
             style = AppTheme.typography.titleMedium,
             color = AppTheme.colors.danger,
             textAlign = TextAlign.Center,
-            modifier = Modifier.testTag(tag)
+            modifier = Modifier.testTag(tag),
         )
         Text(
             body,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.secondary,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
     }
 }
@@ -164,15 +164,15 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
         StatusPermissionRow(
             stringResource(Res.string.status_permission_present),
-            status.permissions.canPresent
+            status.permissions.canPresent,
         )
         StatusPermissionRow(
             stringResource(Res.string.status_permission_schedule),
-            status.permissions.canAddToSchedule
+            status.permissions.canAddToSchedule,
         )
         StatusPermissionRow(
             stringResource(Res.string.status_permission_upload),
-            status.permissions.canUploadFiles
+            status.permissions.canUploadFiles,
         )
     }
 
@@ -211,7 +211,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                         vectorResource(IconsRes.drawable.ic_warning),
                         null,
                         tint = AppTheme.colors.onDangerContainer,
-                        modifier = Modifier.size(14.dp).padding(top = AppTheme.spacing.spacing02)
+                        modifier = Modifier.size(14.dp).padding(top = AppTheme.spacing.spacing02),
                     )
                     Spacer(Modifier.size(AppTheme.spacing.spacing08))
                     Text(
@@ -310,7 +310,7 @@ private fun StatusPermissionRow(label: String, granted: Boolean) {
             label,
             style = AppTheme.typography.caption,
             modifier = Modifier.weight(1f),
-            color = if (granted) AppTheme.colors.text else AppTheme.colors.danger
+            color = if (granted) AppTheme.colors.text else AppTheme.colors.danger,
         )
         Text(
             if (granted) "true" else "false",

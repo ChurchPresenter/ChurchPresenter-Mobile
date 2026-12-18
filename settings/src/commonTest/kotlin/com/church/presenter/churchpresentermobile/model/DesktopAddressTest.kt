@@ -108,7 +108,7 @@ class DesktopAddressTest {
     fun blankAndUnusableAreReportedApart() {
         // The field says different things for each, so they must not collapse.
         val blank = assertIs<DesktopAddress.Outcome.Invalid>(
-            DesktopAddress.save(settings(), host = "  ", port = "8765", apiKey = "")
+            DesktopAddress.save(settings(), host = "  ", port = "8765", apiKey = ""),
         )
         assertTrue(blank.hostBlank)
         assertFalse(blank.hostInvalid)

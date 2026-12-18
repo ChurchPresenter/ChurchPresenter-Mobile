@@ -578,7 +578,7 @@ class BibleViewModel(
             }.onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
                 _toastEvent.value = ToastEvent.FailedToProjectBible(
-                    e.recordNetworkError(TAG, "toggleProjecting/selectBibleVerse")
+                    e.recordNetworkError(TAG, "toggleProjecting/selectBibleVerse"),
                 )
             }
         }
@@ -751,7 +751,7 @@ class BibleViewModel(
             }.onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
                 _toastEvent.value = ToastEvent.FailedToProjectBible(
-                    e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse")
+                    e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse"),
                 )
             }
         }

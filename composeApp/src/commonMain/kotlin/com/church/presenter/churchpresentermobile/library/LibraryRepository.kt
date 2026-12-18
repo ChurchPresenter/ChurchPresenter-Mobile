@@ -172,7 +172,7 @@ class LibraryRepository(
                     setlist.copy(
                         entries = setlist.entries.filterNot {
                             it.type == SetlistEntryType.SONG && it.reference in removedIds
-                        }
+                        },
                     )
                 },
             )

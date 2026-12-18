@@ -67,7 +67,7 @@ class WebAssetsTest {
         mapOf(
             "index.html" to WebAsset(byteArrayOf(1), "text/html"),
             "app.js" to WebAsset(byteArrayOf(2), "application/javascript"),
-        )
+        ),
     )
 
     @Test

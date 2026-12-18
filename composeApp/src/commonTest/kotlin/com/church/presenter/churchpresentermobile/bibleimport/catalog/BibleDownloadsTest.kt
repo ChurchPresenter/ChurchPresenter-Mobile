@@ -23,7 +23,7 @@ internal class FakeWebFetcher(private val bodies: Map<String, WebResponse>) : We
     override suspend fun get(
         url: String,
         headers: Map<String,
-        String>,
+        String,>,
         onProgress: (Long, Long?) -> Unit,
     ): WebResponse {
         requested += url

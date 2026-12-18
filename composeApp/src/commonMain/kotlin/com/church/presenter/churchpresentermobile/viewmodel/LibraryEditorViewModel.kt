@@ -107,7 +107,7 @@ class LibraryEditorViewModel(
             sections = song.sections.toMutableList().apply {
                 removeAt(index)
                 addAll(index, replacements)
-            }
+            },
         )
     }
 
@@ -128,7 +128,7 @@ class LibraryEditorViewModel(
                 } else {
                     splitToFit(section.text).map { section.copy(text = it, label = null) }
                 }
-            }
+            },
         )
     }
 
@@ -158,7 +158,7 @@ class LibraryEditorViewModel(
         if (!_validation.value.isValid) return false
         // Drop empty sections rather than projecting blank slides from them.
         val cleaned = _song.value.copy(
-            sections = _song.value.sections.filter { it.text.isNotBlank() }
+            sections = _song.value.sections.filter { it.text.isNotBlank() },
         )
         repository.upsertSong(cleaned)
         _isDirty.value = false
@@ -188,7 +188,7 @@ class LibraryEditorViewModel(
             song.copy(
                 sections = song.sections.mapIndexed { i, section ->
                     if (i == index) transform(section) else section
-                }
+                },
             )
         }
     }

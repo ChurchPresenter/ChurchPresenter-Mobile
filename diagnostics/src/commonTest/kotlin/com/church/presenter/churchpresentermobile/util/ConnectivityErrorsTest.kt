@@ -63,7 +63,7 @@ class ConnectivityErrorsTest {
         assertTrue(Exception("EHOSTUNREACH (No route to host)").isExpectedConnectivityError())
         assertTrue(
             Exception("unexpected end of stream on http://192.168.1.100:8765/...")
-                .isExpectedConnectivityError()
+                .isExpectedConnectivityError(),
         )
     }
 

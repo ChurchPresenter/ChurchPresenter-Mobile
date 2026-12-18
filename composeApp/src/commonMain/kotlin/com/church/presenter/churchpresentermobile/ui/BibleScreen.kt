@@ -283,13 +283,13 @@ private fun BibleErrorBanner(error: String?, onRetry: () -> Unit) {
             .background(colors.danger.copy(alpha = 0.12f))
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = error,
             color = colors.danger,
             style = AppTheme.typography.caption,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = stringResource(Res.string.bible_retry),
@@ -369,29 +369,29 @@ fun BibleBooksScreen(
         when {
             books.isEmpty() && searchQuery.isNotEmpty() -> Box(
                 modifier = Modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_MATCH),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(Res.string.bible_no_match),
                     color = colors.muted,
-                    style = AppTheme.typography.labelLargeRegular
+                    style = AppTheme.typography.labelLargeRegular,
                 )
             }
             books.isEmpty() && !isLoading -> Box(
                 modifier = Modifier.fillMaxSize().testTag(UiTags.BIBLE_NO_BOOKS),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(Res.string.bible_no_books),
                     color = colors.muted,
-                    style = AppTheme.typography.labelLargeRegular
+                    style = AppTheme.typography.labelLargeRegular,
                 )
             }
             books.isNotEmpty() -> {
                 val listState = rememberLazyListState()
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.fillMaxSize().verticalScrollbar(listState)
+                    modifier = Modifier.fillMaxSize().verticalScrollbar(listState),
                 ) {
                     items(books) { book ->
                         BibleBookRow(book = book, onSelect = { onBookSelect(book) })
@@ -415,26 +415,26 @@ private fun BibleBookRow(book: BibleBook, onSelect: () -> Unit) {
             .height(60.dp)
             .padding(horizontal = AppTheme.spacing.spacing20),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
         Text(
             text = book.displayName,
             style = AppTheme.typography.bodyLargeMedium,
             color = colors.text,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         if (book.totalChapters > 0) {
             Text(
                 text = stringResource(Res.string.bible_chapters_count, book.totalChapters),
                 style = AppTheme.typography.caption,
-                color = colors.dim
+                color = colors.dim,
             )
         }
         Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
             tint = colors.dim,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(20.dp),
         )
     }
 }

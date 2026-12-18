@@ -91,12 +91,12 @@ fun SongDetailScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(colors.background)
+                .background(colors.background),
         ) {
             when {
                 isLoading -> Box(
                     modifier = Modifier.fillMaxSize().testTag(UiTags.SONG_DETAIL_LOADING),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     ProgressSpinner(
                         size = SpinnerSize.Large,
@@ -107,12 +107,12 @@ fun SongDetailScreen(
                     modifier = Modifier.fillMaxSize().testTag(
                         UiTags.SONG_DETAIL_ERROR,
                     ).padding(AppTheme.spacing.spacing32),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = error,
                         color = colors.danger,
-                        style = AppTheme.typography.bodyMedium
+                        style = AppTheme.typography.bodyMedium,
                     )
                 }
 
@@ -138,14 +138,14 @@ fun SongDetailScreen(
                         LazyColumn(
                             state = plainState,
                             modifier = Modifier.fillMaxSize().verticalScrollbar(plainState),
-                            contentPadding = PaddingValues(AppTheme.spacing.spacing16)
+                            contentPadding = PaddingValues(AppTheme.spacing.spacing16),
                         ) {
                             item {
                                 Text(
                                     modifier = Modifier.testTag(UiTags.SONG_DETAIL_PLAIN_TEXT),
                                     text = detail.plainText!!,
                                     color = colors.secondary,
-                                    style = AppTheme.typography.bodyMedium
+                                    style = AppTheme.typography.bodyMedium,
                                 )
                             }
                         }
@@ -154,13 +154,13 @@ fun SongDetailScreen(
                             modifier = Modifier.fillMaxSize().testTag(
                                 UiTags.SONG_DETAIL_NO_LYRICS,
                             ).padding(AppTheme.spacing.spacing32),
-                            contentAlignment = Alignment.Center
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 text = stringResource(Res.string.song_detail_no_lyrics),
                                 color = colors.muted,
                                 style = AppTheme.typography.bodyMedium,
-                                fontStyle = FontStyle.Italic
+                                fontStyle = FontStyle.Italic,
                             )
                         }
                     }
@@ -212,7 +212,7 @@ private fun VerseGrid(
                 end = AppTheme.spacing.spacing16,
                 top = AppTheme.spacing.spacing16,
                 bottom = 200.dp,
-            )
+            ),
         ) {
             if (notes != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { SongNotesCard(notes) }
@@ -226,7 +226,7 @@ private fun VerseGrid(
                     isSelected = isProjecting && selectedVerseIndex == index,
                     isProjecting = isProjecting,
                     showChords = showChords,
-                    onClick = { onVerseSelected(index) }
+                    onClick = { onVerseSelected(index) },
                 )
             }
         }
@@ -294,16 +294,16 @@ private fun VerseCard(
             .border(
                 width = if (isSelected) 1.5.dp else 1.dp,
                 color = if (isSelected) colors.accent else colors.borderSubtle,
-                shape = shape
+                shape = shape,
             )
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
             // A section the song's order leaves out is still listed, faded, so it can be called for.
-            .alpha(if (verse.skipped && !isSelected) SKIPPED_VERSE_ALPHA else 1f)
+            .alpha(if (verse.skipped && !isSelected) SKIPPED_VERSE_ALPHA else 1f),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = label.uppercase(),

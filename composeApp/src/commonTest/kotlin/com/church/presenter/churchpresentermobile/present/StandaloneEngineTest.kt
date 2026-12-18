@@ -330,7 +330,7 @@ class StandaloneEngineTest {
                     Slide(kind = SlideKind.IMAGE, backdrop = SlideBackdrop.IMAGE, backdropUrl = "http://phone/photo/a"),
                     Slide(kind = SlideKind.IMAGE, backdrop = SlideBackdrop.IMAGE, backdropUrl = "http://phone/photo/b"),
                 ),
-            )
+            ),
         )
 
         assertEquals(SlideBackdrop.IMAGE, f.engine.currentSlide.value.backdrop)
@@ -360,7 +360,7 @@ class StandaloneEngineTest {
             SlideDeck(
                 kind = SlideKind.IMAGE,
                 slides = listOf(Slide(kind = SlideKind.IMAGE, backdrop = SlideBackdrop.IMAGE, backdropUrl = null)),
-            )
+            ),
         )
 
         assertEquals(SlideBackdrop.BLACK, f.engine.currentSlide.value.backdrop)

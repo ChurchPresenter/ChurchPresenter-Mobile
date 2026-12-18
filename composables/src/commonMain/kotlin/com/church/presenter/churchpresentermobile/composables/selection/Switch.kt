@@ -44,7 +44,7 @@ fun Switch(
                 interactionSource,
                 enabled,
                 null,
-                height = MobileSwitchDefaults.TrackHeight
+                height = MobileSwitchDefaults.TrackHeight,
                 ),
             ),
             thumbContent = if (checked) {

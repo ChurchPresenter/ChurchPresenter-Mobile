@@ -69,7 +69,7 @@ class PresentationService(
             presentation.copy(
                 slides = presentation.slides?.map { slide ->
                     slide.copy(thumbnailUrl = slide.thumbnailUrl?.let { "$imageBase$it" })
-                }
+                },
             ).also {
                 Logger.d(TAG, "getPresentationById — parsed '${it.displayName}' with ${it.totalSlides} slides")
             }
@@ -100,7 +100,7 @@ class PresentationService(
                     presentation.copy(
                         slides = presentation.slides?.map { slide ->
                             slide.copy(thumbnailUrl = slide.thumbnailUrl?.let { "$imageBase$it" })
-                        }
+                        },
                     )
                 }
             Logger.d(TAG, "getPresentations — parsed ${presentations.size} presentations")
@@ -155,8 +155,8 @@ class PresentationService(
                         id = presentation.displayId,
                         title = presentation.displayName,
                         displayText = presentation.displayName,
-                    )
-                )
+                    ),
+                ),
             )
             Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  id=${presentation.displayId}  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
@@ -192,7 +192,7 @@ class PresentationService(
         Logger.d(
             TAG,
             "uploadPresentation ▶ POST $url  name=$fileName  mime=$mimeType  " +
-                "bytes=${fileBytes.size}  bodyBytes=${body.contentLength}"
+                "bytes=${fileBytes.size}  bodyBytes=${body.contentLength}",
         )
         return apiRunCatching {
             // uploadClient has no request/socket timeout — required for large files

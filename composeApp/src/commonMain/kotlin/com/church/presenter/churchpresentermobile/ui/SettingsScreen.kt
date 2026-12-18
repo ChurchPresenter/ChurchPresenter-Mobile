@@ -462,7 +462,7 @@ fun ServerStatusDialog(
                             )
                         },
                     )
-                }
+                },
             ) { innerPadding ->
                 if (twoPane) {
                     Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {

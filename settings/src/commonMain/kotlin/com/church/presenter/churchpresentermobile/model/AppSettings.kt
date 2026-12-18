@@ -83,7 +83,7 @@ class AppSettings(
             Logger.d(
                 TAG,
                 "Migrating settings from version $storedVersion to $CURRENT_SETTINGS_VERSION — " +
-                    "resetting host=$defaultHost port=${ApiConstants.DEFAULT_PORT}"
+                    "resetting host=$defaultHost port=${ApiConstants.DEFAULT_PORT}",
             )
             storage.putString(KEY_HOST, defaultHost)
             storage.putInt(KEY_PORT, ApiConstants.DEFAULT_PORT)
@@ -93,7 +93,7 @@ class AppSettings(
             Logger.d(
                 TAG,
                 "Settings version $storedVersion is current — host=${storage.getString(KEY_HOST, defaultHost)} " +
-                    "port=${storage.getInt(KEY_PORT, ApiConstants.DEFAULT_PORT)}"
+                    "port=${storage.getInt(KEY_PORT, ApiConstants.DEFAULT_PORT)}",
             )
         }
     }

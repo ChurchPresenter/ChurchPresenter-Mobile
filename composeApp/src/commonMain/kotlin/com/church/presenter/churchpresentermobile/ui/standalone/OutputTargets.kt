@@ -148,7 +148,7 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
                     MirroringRoute.AIRPLAY -> Res.string.outputs_hint_airplay
                     MirroringRoute.CAST -> Res.string.outputs_hint_cast
                     MirroringRoute.NONE -> Res.string.outputs_hint
-                }
+                },
             ),
             color = colors.muted,
             style = AppTheme.typography.caption,
@@ -251,7 +251,7 @@ private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
                         SinkState.ATTACHING -> Res.string.outputs_state_waiting
                         SinkState.ERROR -> Res.string.outputs_state_error
                         SinkState.DETACHED -> Res.string.outputs_state_off
-                    }
+                    },
                 ),
                 color = tint,
                 style = AppTheme.typography.caption,

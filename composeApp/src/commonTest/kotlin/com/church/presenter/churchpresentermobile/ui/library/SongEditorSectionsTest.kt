@@ -396,7 +396,7 @@ class SongEditorSectionsTest {
                     number = "42",
                     title = "Amazing Grace",
                     sections = listOf(LocalSongSection(SectionType.CHORUS, "Praise him")),
-                )
+                ),
             )
         }
 

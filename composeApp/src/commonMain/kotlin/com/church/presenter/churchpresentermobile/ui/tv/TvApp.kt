@@ -109,7 +109,7 @@ fun TvApp(settings: AppSettings = remember { AppSettings() }, onExit: (() -> Uni
             when {
                 settings.tvSignageOn && signageOffered() -> TvPage.Signage
                 else -> settings.tvLastSource?.let { TvPage.Live(it) } ?: TvPage.Home
-            }
+            },
         )
     }
     var startOnBoot by remember { mutableStateOf(settings.tvStartOnBoot) }
@@ -230,7 +230,7 @@ private fun TvHome(
             TvCard(
                 title = stringResource(Res.string.tv_signage_title),
                 body = stringResource(
-                    if (onSignage != null) Res.string.tv_signage_body else Res.string.tv_signage_soon
+                    if (onSignage != null) Res.string.tv_signage_body else Res.string.tv_signage_soon,
                 ),
                 onClick = onSignage,
                 modifier = Modifier.weight(1f).testTag(TvTags.HOME_SIGNAGE),
@@ -284,7 +284,7 @@ private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
                         title = source.name,
                         body = stringResource(
                             if (source.kind == SourceKind.DESKTOP) Res.string.tv_kind_computer
-                            else Res.string.tv_kind_phone
+                            else Res.string.tv_kind_phone,
                         ),
                         onClick = { onPick(source) },
                         modifier = Modifier
@@ -383,7 +383,7 @@ internal fun TvCard(
             .border(if (focused) 4.dp else 1.dp, if (focused) colors.accent else colors.border, shape)
             .then(
                 if (onClick == null) Modifier
-                else Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick)
+                else Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick),
             )
             .padding(AppTheme.spacing.spacing24),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),

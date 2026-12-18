@@ -48,7 +48,7 @@ class SongService(
     init {
         Logger.d(
             TAG,
-            "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}"
+            "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}",
         )
     }
 
@@ -161,7 +161,7 @@ class SongService(
         return if (versesFromScan != null || plainFromScan != null) {
             base.copy(
                 verses = versesFromScan ?: base.verses,
-                text = plainFromScan ?: base.text
+                text = plainFromScan ?: base.text,
             )
         } else {
             Logger.d(TAG, "flexibleScan — no lyrics found in any field")
@@ -180,8 +180,8 @@ class SongService(
                     id = song.number,
                     songNumber = song.number.toIntOrNull() ?: 0,
                     title = song.title,
-                    songbook = song.bookName
-                )
+                    songbook = song.bookName,
+                ),
             )
             Logger.d(TAG, "selectSong ▶ WS select_song  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_SONG, payload, fireAndForget = true).getOrThrow()
@@ -245,8 +245,8 @@ class SongService(
             songNumber = number.toIntOrNull() ?: 0,
             title = title,
             songbook = bookName,
-            displayText = if (number.isNotBlank()) "$number - $title" else title
-        )
+            displayText = if (number.isNotBlank()) "$number - $title" else title,
+        ),
     )
 
     private fun HttpRequestBuilder.applyApiKey() {

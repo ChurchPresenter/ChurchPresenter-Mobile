@@ -34,7 +34,7 @@ actual fun PresentationFilePicker(
     val scope = rememberCoroutineScope()
 
     val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
+        ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri == null) { onFilePicked(null); return@rememberLauncherForActivityResult }
 
