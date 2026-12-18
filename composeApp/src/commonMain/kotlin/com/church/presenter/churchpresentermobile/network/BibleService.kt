@@ -178,7 +178,7 @@ class BibleService(
         bookName: String,
         chapter: Int,
         verseNumber: Int,
-        verseText: String
+        verseText: String,
     ): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(

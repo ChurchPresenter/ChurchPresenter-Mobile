@@ -78,11 +78,13 @@ object Sanitize {
             plannedSeconds = service.plannedSeconds.filterKeys { it in ids }.mapValues { (
                 _,
                 s,
-            ) -> s.coerceIn(0, MAX_SECONDS) },
+            ),
+            -> s.coerceIn(0, MAX_SECONDS) },
             timing = service.timing.filterKeys { it in ids }.mapValues { (
                 _,
                 t,
-            ) -> timing(t) }.filterValues { !it.isDefault() },
+            ),
+            -> timing(t) }.filterValues { !it.isDefault() },
             seriesId = service.seriesId.takeIf(::isId).orEmpty(),
             updatedAt = instant(service.updatedAt),
             editedAt = instant(service.editedAt),

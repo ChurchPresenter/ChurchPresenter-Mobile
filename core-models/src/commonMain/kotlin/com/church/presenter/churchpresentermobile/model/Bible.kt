@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class BibleChapterInfo(
     val chapter: Int,
-    @SerialName("verse-total") val verseTotal: Int? = null
+    @SerialName("verse-total") val verseTotal: Int? = null,
 )
 
 /**
@@ -29,7 +29,7 @@ data class BibleBook(
     @SerialName("chapter-total") val chapterTotal: Int? = null,
     @SerialName("chapter_count") val chapterCount: Int? = null,
     // chapters is a list of objects, NOT an Int
-    val chapters: List<BibleChapterInfo>? = null
+    val chapters: List<BibleChapterInfo>? = null,
 ) {
     /** Best available display name. */
     val displayName: String
@@ -45,7 +45,7 @@ data class BibleBook(
 @Serializable
 data class BibleBooksResponse(
     val books: List<BibleBook>? = null,
-    val bible: List<BibleBook>? = null
+    val bible: List<BibleBook>? = null,
 ) {
     val allBooks: List<BibleBook>
         get() = books?.takeIf { it.isNotEmpty() } ?: bible ?: emptyList()
@@ -58,7 +58,7 @@ data class BibleVerse(
     @SerialName("verse-number") val verseNumber: Int? = null,
     @SerialName("verse_number") val verseNumberAlt: Int? = null,
     val text: String? = null,
-    val content: String? = null
+    val content: String? = null,
 ) {
     /** Best available verse number. */
     val number: Int get() = verse ?: verseNumber ?: verseNumberAlt ?: 0
@@ -73,7 +73,7 @@ data class BibleChapterResponse(
     val book: String? = null,
     val chapter: Int? = null,
     val verses: List<BibleVerse>? = null,
-    val content: List<BibleVerse>? = null
+    val content: List<BibleVerse>? = null,
 ) {
     val allVerses: List<BibleVerse>
         get() = verses?.takeIf { it.isNotEmpty() } ?: content ?: emptyList()

@@ -54,7 +54,7 @@ object AppUpdate {
      */
     fun checkAndPrompt(
         activity: ComponentActivity,
-        launcher: ActivityResultLauncher<IntentSenderRequest>
+        launcher: ActivityResultLauncher<IntentSenderRequest>,
     ) {
         // Play Core binds to a Play Store service on its own HandlerThread as soon
         // as appUpdateInfo() is called. On a device with no real Play Store to bind

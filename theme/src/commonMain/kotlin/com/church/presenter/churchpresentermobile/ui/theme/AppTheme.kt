@@ -130,7 +130,7 @@ internal val DarkColorScheme = darkColorScheme(
 @Composable
 fun AppTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val useDark = when (themeMode) {
         ThemeMode.LIGHT -> false

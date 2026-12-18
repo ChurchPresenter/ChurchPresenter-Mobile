@@ -11,5 +11,5 @@ enum class ThemeMode {
     LIGHT,
 
     /** Always use the dark color scheme. */
-    DARK
+    DARK,
 }

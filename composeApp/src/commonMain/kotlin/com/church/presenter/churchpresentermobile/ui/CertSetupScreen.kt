@@ -292,7 +292,7 @@ fun CertSetupScreen(
 private fun SetupStep(
     number: String,
     title: String,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         Row(

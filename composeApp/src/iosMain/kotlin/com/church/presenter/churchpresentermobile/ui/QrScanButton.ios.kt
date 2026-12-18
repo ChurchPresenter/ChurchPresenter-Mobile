@@ -325,7 +325,7 @@ private fun videoOrientationFor(orientation: UIInterfaceOrientation): AVCaptureV
 
 @OptIn(ExperimentalForeignApi::class)
 private class QrMetadataDelegate(
-    private val onDetected: (String) -> Unit
+    private val onDetected: (String) -> Unit,
 ) : NSObject(), AVCaptureMetadataOutputObjectsDelegateProtocol {
 
     // The session stops asynchronously, so a few more frames can still arrive
@@ -335,7 +335,7 @@ private class QrMetadataDelegate(
     override fun captureOutput(
         output: AVCaptureOutput,
         didOutputMetadataObjects: List<*>,
-        fromConnection: AVCaptureConnection
+        fromConnection: AVCaptureConnection,
     ) {
         if (delivered) return
         val obj = didOutputMetadataObjects.firstOrNull()

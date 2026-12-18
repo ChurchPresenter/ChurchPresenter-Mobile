@@ -72,7 +72,7 @@ fun SongsTable(
     pendingNavSongBook: String? = null,
     onPendingNavHandled: () -> Unit = {},
     providedViewModel: SongsViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Use the session-scoped ViewModel passed from App.kt when available.
     // The internal fallback is only here so the composable still works in

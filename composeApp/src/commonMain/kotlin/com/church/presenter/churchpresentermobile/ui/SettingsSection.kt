@@ -111,7 +111,8 @@ enum class SettingsSection(
         Res.string.settings_about_section,
         Res.string.settings_section_about_subtitle,
         IconsRes.drawable.ic_info_outlined,
-    );
+    ),
+    ;
 
     /**
      * The page's name in the analytics "Pages and screens" report — "Server", not the

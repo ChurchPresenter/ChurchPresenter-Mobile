@@ -349,7 +349,7 @@ class BibleViewModel(
     fun navigateToBookAndChapter(
         bookName: String,
         chapter: Int,
-        verseNumbers: Set<Int> = emptySet()
+        verseNumbers: Set<Int> = emptySet(),
     ) {
         Logger.d(TAG, "navigateToBookAndChapter — $bookName $chapter verses=$verseNumbers")
         pendingNavBook = bookName

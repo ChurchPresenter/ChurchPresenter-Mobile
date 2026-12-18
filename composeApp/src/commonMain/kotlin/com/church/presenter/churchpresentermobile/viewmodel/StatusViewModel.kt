@@ -103,7 +103,8 @@ class StatusViewModel(
                     is StatusProbeResult.ReachableNoStatusEndpoint ->
                         _uiState.value = StatusUiState.Success(ServerStatus(endpointAvailable = false), emptyList())
                     is StatusProbeResult.Unauthorized,
-                    is StatusProbeResult.NotChurchPresenter -> Unit // keep existing state
+                    is StatusProbeResult.NotChurchPresenter,
+                    -> Unit // keep existing state
                 }
             }
             // On failure keep the existing state — a transient blip shouldn't blank the UI.

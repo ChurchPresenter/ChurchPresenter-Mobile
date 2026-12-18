@@ -278,7 +278,7 @@ private fun VerseCard(
     isSelected: Boolean,
     isProjecting: Boolean,
     showChords: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16

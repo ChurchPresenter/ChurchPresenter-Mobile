@@ -86,7 +86,7 @@ fun SongsListScreen(
     onRefresh: () -> Unit,
     /** True when the list comes from this device's library rather than a desktop. */
     showsLocalLibrary: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
 
@@ -277,7 +277,7 @@ private fun SongsOverline(
 private fun SongCard(
     song: Song,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16

@@ -164,7 +164,7 @@ internal fun QAAdminContent(
     onAddQuestion: (text: String, name: String) -> Unit,
     askForName: Boolean = false,
     onClearDisplay: () -> Unit,
-    votingEnabled: Boolean = false
+    votingEnabled: Boolean = false,
 ) {
     val colors = LocalAppColors.current
     var selectedTab by remember { mutableStateOf(0) }

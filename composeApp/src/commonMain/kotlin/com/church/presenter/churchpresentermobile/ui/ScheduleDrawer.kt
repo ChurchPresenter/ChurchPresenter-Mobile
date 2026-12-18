@@ -86,7 +86,7 @@ fun ScheduleDrawerContent(
     onItemClick: (ScheduleItem) -> Unit = {},
     onClose: () -> Unit = {},
     providedViewModel: ScheduleViewModel? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val colors = LocalAppColors.current
     val viewModel: ScheduleViewModel = providedViewModel
@@ -122,40 +122,7 @@ fun ScheduleDrawerContent(
             .background(colors.background)
     ) {
         // ── Drawer header ─────────────────────────────────────────────────
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(
-                    start = AppTheme.spacing.spacing20,
-                    end = AppTheme.spacing.spacing20,
-                    top = AppTheme.spacing.spacing12,
-                    bottom = AppTheme.spacing.spacing12,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(Res.string.schedule_drawer_title),
-                    style = AppTheme.typography.titleLarge,
-                    color = colors.text
-                )
-                Text(
-                    text = stringResource(Res.string.schedule_drawer_item_count, visibleItems.size),
-                    style = AppTheme.typography.caption,
-                    color = colors.muted,
-                    modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
-                )
-            }
-            IconButton(
-                icon = vectorResource(IconsRes.drawable.ic_close),
-                contentDescription = stringResource(Res.string.cd_close),
-                onClick = onClose,
-                modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
-                style = IconButtonStyle.Tile,
-                size = IconButtonSize.ExtraSmall,
-            )
-        }
+        ScheduleDrawerHeader(itemCount = visibleItems.size, onClose = onClose)
 
         HorizontalDivider()
 
@@ -179,37 +146,86 @@ fun ScheduleDrawerContent(
             onRefresh = { viewModel.loadSchedule() },
             modifier = Modifier.weight(1f).fillMaxWidth()
         ) {
-            when {
-                visibleItems.isNotEmpty() -> {
-                    val listState = rememberLazyListState()
-                    LazyColumn(
-                        state = listState,
-                        // Pad the bottom so the last item clears the system navigation bar.
-                        contentPadding = WindowInsets.navigationBars.asPaddingValues(),
-                        modifier = Modifier.fillMaxSize().verticalScrollbar(listState)
-                    ) {
-                        itemsIndexed(visibleItems) { index, item ->
-                            ScheduleItemRow(
-                                item = item,
-                                index = index,
-                                onClick = { onItemClick(item) },
-                            )
-                        }
-                    }
+            ScheduleDrawerBody(visibleItems = visibleItems, isLoading = isLoading, onItemClick = onItemClick)
+        }
+    }
+}
+
+@Composable
+private fun ScheduleDrawerHeader(itemCount: Int, onClose: () -> Unit) {
+    val colors = LocalAppColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(
+                start = AppTheme.spacing.spacing20,
+                end = AppTheme.spacing.spacing20,
+                top = AppTheme.spacing.spacing12,
+                bottom = AppTheme.spacing.spacing12,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(Res.string.schedule_drawer_title),
+                style = AppTheme.typography.titleLarge,
+                color = colors.text
+            )
+            Text(
+                text = stringResource(Res.string.schedule_drawer_item_count, itemCount),
+                style = AppTheme.typography.caption,
+                color = colors.muted,
+                modifier = Modifier.testTag(UiTags.DRAWER_COUNT)
+            )
+        }
+        IconButton(
+            icon = vectorResource(IconsRes.drawable.ic_close),
+            contentDescription = stringResource(Res.string.cd_close),
+            onClick = onClose,
+            modifier = Modifier.testTag(UiTags.DRAWER_CLOSE),
+            style = IconButtonStyle.Tile,
+            size = IconButtonSize.ExtraSmall,
+        )
+    }
+}
+
+@Composable
+private fun ScheduleDrawerBody(
+    visibleItems: List<ScheduleItem>,
+    isLoading: Boolean,
+    onItemClick: (ScheduleItem) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    when {
+        visibleItems.isNotEmpty() -> {
+            val listState = rememberLazyListState()
+            LazyColumn(
+                state = listState,
+                // Pad the bottom so the last item clears the system navigation bar.
+                contentPadding = WindowInsets.navigationBars.asPaddingValues(),
+                modifier = Modifier.fillMaxSize().verticalScrollbar(listState)
+            ) {
+                itemsIndexed(visibleItems) { index, item ->
+                    ScheduleItemRow(
+                        item = item,
+                        index = index,
+                        onClick = { onItemClick(item) },
+                    )
                 }
-                !isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.schedule_drawer_empty),
-                            color = colors.muted,
-                            style = AppTheme.typography.bodyMedium,
-                            modifier = Modifier.testTag(UiTags.DRAWER_EMPTY)
-                        )
-                    }
-                }
+            }
+        }
+        !isLoading -> {
+            Box(
+                modifier = Modifier.fillMaxSize().padding(AppTheme.spacing.spacing32),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(Res.string.schedule_drawer_empty),
+                    color = colors.muted,
+                    style = AppTheme.typography.bodyMedium,
+                    modifier = Modifier.testTag(UiTags.DRAWER_EMPTY)
+                )
             }
         }
     }

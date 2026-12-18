@@ -20,7 +20,8 @@ enum class AppTab {
 
     /** Calendar-mode only: the planner as the whole app, rather than a More entry. */
     CALENDAR,
-    MORE;
+    MORE,
+    ;
 
     companion object {
         /**
@@ -63,7 +64,8 @@ enum class MoreDestination {
 
     /** Standalone-only: the CCLI report of what this device has projected. */
     REPORT,
-    CONTACT;
+    CONTACT,
+    ;
 
     companion object {
         /**

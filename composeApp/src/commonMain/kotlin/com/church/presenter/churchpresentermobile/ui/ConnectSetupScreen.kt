@@ -364,7 +364,7 @@ fun ConnectSetupScreen(
 private fun ConnectStep(
     number: String,
     title: String,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
         Row(

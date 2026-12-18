@@ -106,7 +106,7 @@ fun BibleScreen(
     bibles: LocalBibleRepository? = null,
     /** Opens the Bibles screen on a page. Null where Bibles cannot be downloaded (the web). */
     onOpenBibles: ((BiblesPage) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // Use the session-scoped ViewModel passed from App.kt when available.
     // The internal fallback is only here so the composable still works in

@@ -20,7 +20,7 @@ sealed class QAUiState {
         val sessionActive: Boolean,
         val questions: List<Question>,
         val displayedQuestionId: String,
-        val votingEnabled: Boolean = false
+        val votingEnabled: Boolean = false,
     ) : QAUiState()
     data class Error(val message: String) : QAUiState()
 }

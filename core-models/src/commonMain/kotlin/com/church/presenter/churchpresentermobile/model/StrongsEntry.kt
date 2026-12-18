@@ -20,7 +20,7 @@ data class StrongsEntry(
     /** Total word-instance occurrences across scripture (from the interlinear index). */
     val occurrences: Int = 0,
     /** Root Strong's number parsed from the definition (e.g. "H433"), or blank. */
-    val root: String = ""
+    val root: String = "",
 ) {
     val isHebrew: Boolean get() = number.startsWith("H")
     val isGreek: Boolean get() = number.startsWith("G")
@@ -37,7 +37,7 @@ data class DictionaryVerse(
     val chapter: Int,
     val verse: Int,
     val reference: String,
-    val text: String = ""
+    val text: String = "",
 )
 
 /** Response from `GET /api/dictionary/{number}/verses`. */
@@ -46,7 +46,7 @@ data class DictionaryVersesResponse(
     val number: String,
     /** Total number of verses the number appears in; [verses] is capped below this. */
     val total: Int = 0,
-    val verses: List<DictionaryVerse> = emptyList()
+    val verses: List<DictionaryVerse> = emptyList(),
 )
 
 /**
@@ -62,7 +62,7 @@ data class DictionaryItemPayload(
     val title: String,
     val transliteration: String = "",
     val definition: String = "",
-    val displayText: String
+    val displayText: String,
 )
 
 /** Wrapper request body for both project and schedule-add endpoints. */

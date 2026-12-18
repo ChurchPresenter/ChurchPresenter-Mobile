@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PresentationSlide(
     @SerialName("slide-index") val slideIndex: Int = 0,
-    @SerialName("thumbnail-url") val thumbnailUrl: String? = null
+    @SerialName("thumbnail-url") val thumbnailUrl: String? = null,
 )
 
 /**

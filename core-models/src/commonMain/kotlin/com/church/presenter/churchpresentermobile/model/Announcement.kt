@@ -9,7 +9,8 @@ enum class AnnouncementType(val label: String) {
     COUNTDOWN("Countdown"),
     COUNT_UP("Count up"),
     CLOCK("Clock"),
-    COUNTDOWN_TO_TIME("Countdown to time");
+    COUNTDOWN_TO_TIME("Countdown to time"),
+    ;
 
     val isTimer: Boolean get() = this != TEXT
 

@@ -87,7 +87,7 @@ data class SongItemPayload(
     val songNumber: Int,
     val title: String,
     val songbook: String? = null,
-    val displayText: String
+    val displayText: String,
 )
 
 /** Wrapper request body for both project and schedule-add endpoints. */
@@ -113,14 +113,14 @@ data class SelectSongPayload(
 data class SongBook(
     @SerialName("book-name") val bookName: String,
     @SerialName("song-total") val songTotal: Int,
-    val songs: List<Song>
+    val songs: List<Song>,
 )
 
 @Serializable
 data class SongsResponse(
     @SerialName("song-book") val songBook: List<SongBook>,
     val songBooks: Int? = null,
-    val total: Int? = null
+    val total: Int? = null,
 )
 
 /**
