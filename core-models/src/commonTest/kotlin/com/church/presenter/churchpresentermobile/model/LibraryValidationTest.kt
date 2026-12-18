@@ -191,4 +191,55 @@ class LibraryValidationTest {
         )
         assertTrue(LibraryValidation.validateSetlist(setlist, library).warnings.isEmpty())
     }
+
+    @Test
+    fun `validated against no library, every song and notice in a setlist is missing`() {
+        val setlist = LocalSetlist(
+            id = "set",
+            name = "Sunday",
+            entries = listOf(
+                LocalSetlistEntry(SetlistEntryType.SONG, "s1"),
+                LocalSetlistEntry(SetlistEntryType.BIBLE, "John:3:16"),
+            ),
+        )
+
+        val result = LibraryValidation.validateSetlist(setlist)
+
+        assertTrue(result.isValid)
+        assertEquals("1 item is no longer in your library", result.warnings[LibraryField.ENTRIES])
+    }
+
+    @Test
+    fun `a different number in the same book is not a clash`() {
+        val result = LibraryValidation.validateSong(song(id = "new", number = "43"), listOf(song(id = "old")))
+
+        assertTrue(result.warnings.isEmpty())
+    }
+
+    @Test
+    fun `two songs with no book share the same unnamed book`() {
+        val result = LibraryValidation.validateSong(
+            song(id = "new", bookName = null),
+            listOf(song(id = "old", bookName = null)),
+        )
+
+        assertEquals("Another song already uses number 42", result.warnings[LibraryField.NUMBER])
+    }
+
+    @Test
+    fun `an announcement with many lines warns but still saves`() {
+        val result = LibraryValidation.validateAnnouncement(
+            LocalAnnouncement(id = "a1", body = (1..13).joinToString("\n") { "Line $it" }),
+        )
+
+        assertTrue(result.isValid)
+        assertEquals("This may not fit on one slide", result.warnings[LibraryField.BODY])
+    }
+
+    @Test
+    fun `the shared valid result has no errors and no warnings`() {
+        assertTrue(ValidationResult.VALID.isValid)
+        assertTrue(ValidationResult.VALID.warnings.isEmpty())
+        assertEquals(ValidationResult.VALID, LibraryValidation.validateSong(song()))
+    }
 }

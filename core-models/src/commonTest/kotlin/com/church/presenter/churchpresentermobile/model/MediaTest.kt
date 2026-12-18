@@ -60,6 +60,7 @@ class MediaTest {
 
         assertEquals("file:///clip.mp4", payload.mediaUrl)
         assertEquals("url", payload.mediaType)
+        assertEquals("", payload.displayText)
     }
 
     @Test
@@ -75,7 +76,10 @@ class MediaTest {
     fun `a request round-trips`() {
         val request = MediaRequest(MediaItemPayload(id = "m1", mediaUrl = "x", mediaTitle = "T"))
 
-        assertEquals(request, json.decodeFromString<MediaRequest>(json.encodeToString(request)))
+        val decoded = json.decodeFromString<MediaRequest>(json.encodeToString(request))
+
+        assertEquals(request, decoded)
+        assertEquals("m1", decoded.item.id)
     }
 
     // ── MediaUploadResponse ──────────────────────────────────────────────
@@ -133,6 +137,7 @@ class MediaTest {
         assertEquals(180_000L, state.durationMs)
         assertEquals(0.5f, state.volume)
         assertEquals("/Users/av/Movies/clip.mp4", state.source)
+        assertEquals("local", state.mediaType)
     }
 
     @Test

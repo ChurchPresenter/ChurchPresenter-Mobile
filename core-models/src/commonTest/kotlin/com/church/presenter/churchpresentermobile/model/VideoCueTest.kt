@@ -82,7 +82,10 @@ class VideoCueTest {
     @Test
     fun `a cue carried in a slide keeps its sequence, volume and mute`() {
         val cue = Json.decodeFromString<VideoCue>(
-            """{"playing":true,"positionMs":1000,"durationMs":60000,"seq":7,"endAction":"LOOP","volume":0.4,"muted":true}""",
+            """
+                {"playing":true,"positionMs":1000,"durationMs":60000,"seq":7,
+                 "endAction":"LOOP","volume":0.4,"muted":true}
+            """.trimIndent(),
         )
 
         assertEquals(7L, cue.seq)

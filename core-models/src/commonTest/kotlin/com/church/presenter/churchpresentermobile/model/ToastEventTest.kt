@@ -21,6 +21,7 @@ class ToastEventTest {
         ToastEvent.NoSongSelected,
         ToastEvent.RequestDenied,
         ToastEvent.SessionBlocked,
+        ToastEvent.WaitingForDesktop,
         ToastEvent.SongAddedToSchedule("Amazing Grace"),
         ToastEvent.FailedToProject("offline"),
         ToastEvent.FailedToAddSchedule("denied"),

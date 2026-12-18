@@ -53,7 +53,8 @@ class QAModelsTest {
         assertEquals("", q.submitterName)
         assertEquals(0, q.upvotes)
         assertEquals(0, q.downvotes)
-        assertEquals(q, QuestionDto(id = "q2", text = "When is lunch?", timestamp = 5L, status = "PENDING").toQuestion())
+        val dto = QuestionDto(id = "q2", text = "When is lunch?", timestamp = 5L, status = "PENDING")
+        assertEquals(q, dto.toQuestion())
     }
 
     @Test

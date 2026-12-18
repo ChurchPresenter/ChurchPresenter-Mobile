@@ -109,6 +109,7 @@ class PlayLogTest {
 
         assertFalse(log.isEmpty)
         assertEquals(9L, log.earliest)
+        assertFalse(PlayLog(songs = listOf(SongPlay(ReportFixtures.amazingGrace))).isEmpty)
     }
 
     @Test

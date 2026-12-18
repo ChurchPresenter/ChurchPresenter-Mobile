@@ -69,6 +69,9 @@ class WebsiteTest {
             WebsiteItemPayload(id = "abc", url = "https://example.org", websiteTitle = "Example"),
         )
 
-        assertEquals(request, json.decodeFromString<WebsiteRequest>(json.encodeToString(request)))
+        val decoded = json.decodeFromString<WebsiteRequest>(json.encodeToString(request))
+
+        assertEquals(request, decoded)
+        assertEquals("https://example.org", decoded.item.url)
     }
 }

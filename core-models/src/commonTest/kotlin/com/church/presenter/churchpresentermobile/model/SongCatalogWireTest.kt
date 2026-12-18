@@ -65,7 +65,11 @@ class SongCatalogWireTest {
         // What a fake desktop in a test, or the phone's own server, serves.
         val response = SongsResponse(
             songBook = listOf(
-                SongBook(bookName = "Hymns", songTotal = 1, songs = listOf(Song(number = "1", title = "Amazing Grace"))),
+                SongBook(
+                    bookName = "Hymns",
+                    songTotal = 1,
+                    songs = listOf(Song(number = "1", title = "Amazing Grace")),
+                ),
             ),
         )
         val obj = json.parseToJsonElement(json.encodeToString(response)).jsonObject
@@ -121,6 +125,7 @@ class SongCatalogWireTest {
     @Test
     fun `a section named only by name is labelled with it`() {
         assertEquals("Chorus", SongVerse(label = " ", type = "", name = "Chorus", number = 2).displayLabel)
+        assertEquals("3", SongVerse(name = " ", number = 3).displayLabel)
     }
 
     @Test
@@ -134,5 +139,18 @@ class SongCatalogWireTest {
         )
 
         assertEquals(listOf("One", "Chorus"), detail.slideVerses.map { it.displayText })
+    }
+
+    @Test
+    fun `a section sent without a key cannot be called for by the play order`() {
+        val detail = SongDetail(
+            verses = listOf(
+                SongVerse(key = "v1", text = "One"),
+                SongVerse(text = "Unkeyed"),
+            ),
+            playOrder = listOf("v1", "v1"),
+        )
+
+        assertEquals(listOf("One", "One"), detail.slideVerses.map { it.displayText })
     }
 }

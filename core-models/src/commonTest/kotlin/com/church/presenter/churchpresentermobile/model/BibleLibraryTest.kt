@@ -105,7 +105,8 @@ class BibleLibraryTest {
         assertEquals(books, bible("kjv").copy(books = books).books)
     }
 
-    private fun withBooks(vararg ids: Int) = bible("kjv").copy(books = ids.map { InstalledBibleBook(it, "Book $it", 1) })
+    private fun withBooks(vararg ids: Int) =
+        bible("kjv").copy(books = ids.map { InstalledBibleBook(it, "Book $it", 1) })
 
     @Test
     fun `a translation's coverage comes from the books it carries`() {
