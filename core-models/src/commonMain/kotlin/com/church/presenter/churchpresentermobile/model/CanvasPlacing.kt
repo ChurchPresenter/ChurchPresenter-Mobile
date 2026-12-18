@@ -11,7 +11,7 @@ import kotlin.math.sin
  */
 
 /** A shape filling [bounds], drawn with the shape tool's current options. */
-internal fun shapeElement(id: String, bounds: CanvasBounds, options: ShapeOptions): CanvasElement.Shape =
+fun shapeElement(id: String, bounds: CanvasBounds, options: ShapeOptions): CanvasElement.Shape =
     CanvasElement.Shape(
         id = id,
         x = bounds.left,
@@ -31,7 +31,7 @@ internal fun shapeElement(id: String, bounds: CanvasBounds, options: ShapeOption
     )
 
 /** The outline that goes with a fill: the same color family, so a shape reads as one thing. */
-internal fun outlineFor(fill: ShapeFill): CanvasInk = when (fill) {
+fun outlineFor(fill: ShapeFill): CanvasInk = when (fill) {
     ShapeFill.NONE -> CanvasInk.CONTRAST
     ShapeFill.GREEN -> CanvasInk.GREEN
     ShapeFill.SKY -> CanvasInk.SKY
@@ -45,7 +45,7 @@ internal fun outlineFor(fill: ShapeFill): CanvasInk = when (fill) {
 }
 
 /** A line from [start] to [end], shaped and capped as the line tool is set. */
-internal fun lineElement(id: String, start: CanvasPoint, end: CanvasPoint, options: LineOptions): CanvasElement.Ink =
+fun lineElement(id: String, start: CanvasPoint, end: CanvasPoint, options: LineOptions): CanvasElement.Ink =
     CanvasElement.Ink(
         id = id,
         x = 0f,
@@ -119,11 +119,11 @@ private const val CAP_BASE = 8f
 private const val ARROW_SPREAD = 0.5
 
 /** An empty text box at [at], typed with the text tool's current options. */
-internal fun textElement(id: String, at: CanvasPoint, options: TextOptions): CanvasElement.Text =
+fun textElement(id: String, at: CanvasPoint, options: TextOptions): CanvasElement.Text =
     CanvasElement.Text(id = id, x = at.x, y = at.y, text = "", format = options)
 
 /** A blank sticky note centred on [at], in the sticky tool's color, size and hand. */
-internal fun stickyElement(id: String, at: CanvasPoint, options: StickyOptions): CanvasElement.Sticky {
+fun stickyElement(id: String, at: CanvasPoint, options: StickyOptions): CanvasElement.Sticky {
     val side = when (options.size) {
         StickySize.SMALL -> STICKY_SMALL
         StickySize.MEDIUM -> STICKY_MEDIUM
@@ -157,7 +157,7 @@ data class StoredPicture(val key: String, val width: Int, val height: Int)
  * and Original shows it pixel for pixel, as far as the page has room. Without a
  * [picture] it is a placeholder card, and the three are sizes of the card.
  */
-internal fun imageElement(
+fun imageElement(
     id: String,
     at: CanvasPoint,
     source: ImageSource,
@@ -213,7 +213,7 @@ private const val ORIGINAL_MAX_EDGE = 640f
  * Rotate turns it a quarter clockwise, and Remove background drops its backdrop
  * (or brings it back).
  */
-internal fun adjusted(image: CanvasElement.Image, adjust: ImageAdjust): CanvasElement.Image = when (adjust) {
+fun adjusted(image: CanvasElement.Image, adjust: ImageAdjust): CanvasElement.Image = when (adjust) {
     ImageAdjust.CROP -> {
         val side = minOf(image.width, image.height)
         image.copy(

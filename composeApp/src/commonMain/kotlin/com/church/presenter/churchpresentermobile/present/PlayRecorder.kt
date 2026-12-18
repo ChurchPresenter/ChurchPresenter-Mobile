@@ -65,9 +65,11 @@ class PlayRecorder(
         val key = contentKey(slide)
         if (key == lastShown) return
         lastShown = key
+        val song = slide.songCredit
+        val verse = slide.verseCredit
         when {
-            slide.songCredit != null -> log.recordSong(slide.songCredit)
-            slide.verseCredit != null -> log.recordVerse(slide.verseCredit)
+            song != null -> log.recordSong(song)
+            verse != null -> log.recordVerse(verse)
             else -> Logger.d(TAG, "observe — ${slide.kind} on screen, nothing to credit")
         }
     }
@@ -80,9 +82,17 @@ class PlayRecorder(
      * else is keyed by what it shows, so a photo between two plays of the same
      * song is what makes them two.
      */
-    private fun contentKey(slide: Slide): String = when {
-        slide.songCredit != null -> "song:${slide.songCredit.key}"
-        slide.verseCredit != null -> "verse:${slide.verseCredit.key}"
+    private fun contentKey(slide: Slide): String {
+        val song = slide.songCredit
+        val verse = slide.verseCredit
+        return when {
+            song != null -> "song:${song.key}"
+            verse != null -> "verse:${verse.key}"
+            else -> otherContentKey(slide)
+        }
+    }
+
+    private fun otherContentKey(slide: Slide): String = when {
         slide.kind == SlideKind.BLANK -> "blank"
         else -> "${slide.kind}:${slide.sourceId ?: slide.mediaUrl ?: slide.backdropUrl ?: slide.body}"
     }

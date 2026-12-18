@@ -9,7 +9,7 @@ import kotlin.math.hypot
  */
 
 /** The smallest rectangle round [points], or null for none. */
-internal fun boundsOf(points: List<CanvasPoint>): CanvasBounds? {
+fun boundsOf(points: List<CanvasPoint>): CanvasBounds? {
     if (points.isEmpty()) return null
     return CanvasBounds(
         left = points.minOf { it.x },
@@ -19,10 +19,10 @@ internal fun boundsOf(points: List<CanvasPoint>): CanvasBounds? {
     )
 }
 
-internal fun CanvasBounds.contains(point: CanvasPoint): Boolean =
+fun CanvasBounds.contains(point: CanvasPoint): Boolean =
     point.x in left..right && point.y in top..bottom
 
-internal fun CanvasBounds.contains(other: CanvasBounds): Boolean =
+fun CanvasBounds.contains(other: CanvasBounds): Boolean =
     other.left >= left && other.right <= right && other.top >= top && other.bottom <= bottom
 
 internal fun CanvasBounds.intersects(other: CanvasBounds): Boolean =
@@ -50,7 +50,7 @@ internal fun inPolygon(point: CanvasPoint, polygon: List<CanvasPoint>): Boolean 
  * it drew, closed back to its start. An element is picked when it lies wholly
  * inside — or, with [partial], when any of it does.
  */
-internal fun lassoPick(
+fun lassoPick(
     candidates: Map<String, CanvasBounds>,
     lasso: List<CanvasPoint>,
     rectangle: Boolean,
@@ -81,7 +81,7 @@ private fun CanvasBounds.corners(): List<CanvasPoint> = listOf(
  * @param strokes Points sampled along each stroke, keyed by element id; each
  *   stroke's own half-width is added to the reach so a broad stroke is easy to hit.
  */
-internal fun strokeHits(
+fun strokeHits(
     strokes: Map<String, Pair<List<CanvasPoint>, Float>>,
     path: List<CanvasPoint>,
     radius: Float,
@@ -92,7 +92,7 @@ internal fun strokeHits(
 }.keys.toList()
 
 /** The ids in [candidates] the box an area eraser dragged out along [path] touches. */
-internal fun areaHits(candidates: Map<String, CanvasBounds>, path: List<CanvasPoint>): List<String> {
+fun areaHits(candidates: Map<String, CanvasBounds>, path: List<CanvasPoint>): List<String> {
     val box = boundsOf(path) ?: return emptyList()
     return candidates.filter { (_, bounds) -> box.intersects(bounds) }.keys.toList()
 }
@@ -101,7 +101,7 @@ internal fun areaHits(candidates: Map<String, CanvasBounds>, path: List<CanvasPo
  * The ids in [candidates] an eraser with a tip of [radius] passed over along [path]
  * — for things with a box rather than a line, such as shapes, notes and pictures.
  */
-internal fun boundsHits(candidates: Map<String, CanvasBounds>, path: List<CanvasPoint>, radius: Float): List<String> =
+fun boundsHits(candidates: Map<String, CanvasBounds>, path: List<CanvasPoint>, radius: Float): List<String> =
     candidates.filter { (_, b) ->
         val reach = CanvasBounds(b.left - radius, b.top - radius, b.right + radius, b.bottom + radius)
         path.any { reach.contains(it) }

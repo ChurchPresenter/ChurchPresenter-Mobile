@@ -7,18 +7,18 @@ package com.church.presenter.churchpresentermobile.model
  */
 
 /** [this] without the elements in [ids]. */
-internal fun List<CanvasElement>.without(ids: Collection<String>): List<CanvasElement> = filterNot { it.id in ids }
+fun List<CanvasElement>.without(ids: Collection<String>): List<CanvasElement> = filterNot { it.id in ids }
 
 /** [this] with [ids] moved to the top of the drawing order, keeping their order among themselves. */
-internal fun List<CanvasElement>.broughtToFront(ids: Collection<String>): List<CanvasElement> =
+fun List<CanvasElement>.broughtToFront(ids: Collection<String>): List<CanvasElement> =
     filterNot { it.id in ids } + filter { it.id in ids }
 
 /** [this] with [ids] moved to the bottom of the drawing order. */
-internal fun List<CanvasElement>.sentToBack(ids: Collection<String>): List<CanvasElement> =
+fun List<CanvasElement>.sentToBack(ids: Collection<String>): List<CanvasElement> =
     filter { it.id in ids } + filterNot { it.id in ids }
 
 /** [this] with each element in [ids] replaced by [transform] of itself. */
-internal fun List<CanvasElement>.updated(
+fun List<CanvasElement>.updated(
     ids: Collection<String>,
     transform: (CanvasElement) -> CanvasElement,
 ): List<CanvasElement> = map { if (it.id in ids) transform(it) else it }
@@ -30,7 +30,7 @@ internal fun List<CanvasElement>.updated(
  *
  * @return The new list and the copies' ids, which become the selection.
  */
-internal fun List<CanvasElement>.withDuplicates(
+fun List<CanvasElement>.withDuplicates(
     ids: Collection<String>,
     newId: () -> String,
 ): Pair<List<CanvasElement>, List<String>> {
@@ -51,7 +51,7 @@ internal fun List<CanvasElement>.withDuplicates(
 internal const val DUPLICATE_OFFSET = 24f
 
 /** [ids] moved so their left edges line up with the left-most of them. */
-internal fun List<CanvasElement>.aligned(
+fun List<CanvasElement>.aligned(
     ids: Collection<String>,
     bounds: Map<String, CanvasBounds>,
 ): List<CanvasElement> {
@@ -66,7 +66,7 @@ internal fun List<CanvasElement>.aligned(
  * [ids] spread across, left to right, with equal gaps between them. The outer two
  * stay where they are; it takes three to have anything to spread.
  */
-internal fun List<CanvasElement>.distributed(
+fun List<CanvasElement>.distributed(
     ids: Collection<String>,
     bounds: Map<String, CanvasBounds>,
 ): List<CanvasElement> {
@@ -86,14 +86,14 @@ internal fun List<CanvasElement>.distributed(
 private const val MIN_TO_DISTRIBUTE = 3
 
 /** [ids] tied together under [group], or set loose again for null. */
-internal fun List<CanvasElement>.grouped(ids: Collection<String>, group: String?): List<CanvasElement> =
+fun List<CanvasElement>.grouped(ids: Collection<String>, group: String?): List<CanvasElement> =
     updated(ids) { it.withGroup(group) }
 
 /**
  * [this] with [id] moved [steps] places up the drawing order (down for a negative
  * number), stopping at either end.
  */
-internal fun List<CanvasElement>.movedInStack(id: String, steps: Int): List<CanvasElement> {
+fun List<CanvasElement>.movedInStack(id: String, steps: Int): List<CanvasElement> {
     val from = indexOfFirst { it.id == id }
     if (from < 0) return this
     val to = (from + steps).coerceIn(0, lastIndex)
@@ -104,7 +104,7 @@ internal fun List<CanvasElement>.movedInStack(id: String, steps: Int): List<Canv
 }
 
 /** Every element sharing a group with one in [ids], so a group is always picked whole. */
-internal fun List<CanvasElement>.withGroupmates(ids: Collection<String>): List<String> {
+fun List<CanvasElement>.withGroupmates(ids: Collection<String>): List<String> {
     val groups = filter { it.id in ids }.mapNotNull { it.group }.toSet()
     return filter { it.id in ids || (it.group != null && it.group in groups) }.map { it.id }
 }

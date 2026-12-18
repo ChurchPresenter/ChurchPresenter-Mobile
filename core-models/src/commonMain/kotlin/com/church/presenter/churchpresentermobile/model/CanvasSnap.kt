@@ -23,7 +23,7 @@ internal const val GUIDE_REACH = 6f
  * [GUIDE_REACH] of another element's edge or centre is pulled into line with it,
  * which takes priority over the grid on that axis.
  */
-internal fun snappedMove(
+fun snappedMove(
     start: CanvasBounds,
     dx: Float,
     dy: Float,
@@ -84,11 +84,11 @@ private val TOP_HANDLES = setOf(0, 1, 2)
 private val BOTTOM_HANDLES = setOf(4, 5, 6)
 
 /** Whether [element] has a box of its own to resize — pictures, shapes and notes. */
-internal fun resizable(element: CanvasElement): Boolean =
+fun resizable(element: CanvasElement): Boolean =
     element is CanvasElement.Image || element is CanvasElement.Shape || element is CanvasElement.Sticky
 
 /** [element] fitted to [bounds]; anything without a box of its own is left as it is. */
-internal fun resized(element: CanvasElement, bounds: CanvasBounds): CanvasElement = when (element) {
+fun resized(element: CanvasElement, bounds: CanvasBounds): CanvasElement = when (element) {
     is CanvasElement.Image ->
         element.copy(x = bounds.left, y = bounds.top, width = bounds.width, height = bounds.height)
     is CanvasElement.Shape ->

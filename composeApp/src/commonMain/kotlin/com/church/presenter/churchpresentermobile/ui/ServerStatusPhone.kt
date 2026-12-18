@@ -175,9 +175,9 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
                     modifier = Modifier.testTag(UiTags.STATUS_DIALOG_CONNECTED),
                 )
                 // Server version — from API response
-                if (status.appVersion != null) {
+                status.appVersion?.let { version ->
                     Text(
-                        stringResource(Res.string.settings_status_server_version, status.appVersion),
+                        stringResource(Res.string.settings_status_server_version, version),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.secondary,
                         modifier = Modifier.testTag(UiTags.STATUS_DIALOG_SERVER_VERSION),

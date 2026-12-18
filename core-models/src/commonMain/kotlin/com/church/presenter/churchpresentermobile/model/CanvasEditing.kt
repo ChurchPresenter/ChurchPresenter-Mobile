@@ -9,7 +9,7 @@ package com.church.presenter.churchpresentermobile.model
  */
 
 /** [pageIndex] with [transform] applied to its elements; any other page is untouched. */
-internal fun CanvasDocument.editPage(
+fun CanvasDocument.editPage(
     pageIndex: Int,
     transform: (List<CanvasElement>) -> List<CanvasElement>,
 ): CanvasDocument = copy(
@@ -19,17 +19,17 @@ internal fun CanvasDocument.editPage(
 )
 
 /** The document with a blank page added after the last one. */
-internal fun CanvasDocument.withNewPage(): CanvasDocument = copy(pages = pages + CanvasPage())
+fun CanvasDocument.withNewPage(): CanvasDocument = copy(pages = pages + CanvasPage())
 
 /** The document with a copy of page [index] placed right after it. */
-internal fun CanvasDocument.withPageDuplicated(index: Int, newId: () -> String): CanvasDocument {
+fun CanvasDocument.withPageDuplicated(index: Int, newId: () -> String): CanvasDocument {
     val page = pages.getOrNull(index) ?: return this
     val copy = CanvasPage(page.elements.map { it.withId(newId()) })
     return copy(pages = pages.take(index + 1) + copy + pages.drop(index + 1))
 }
 
 /** The document without page [index] — unless it is the only page, which a canvas always keeps. */
-internal fun CanvasDocument.withoutPage(index: Int): CanvasDocument =
+fun CanvasDocument.withoutPage(index: Int): CanvasDocument =
     if (pages.size <= 1 || index !in pages.indices) this else copy(pages = pages.filterIndexed { i, _ -> i != index })
 
 /**
@@ -37,7 +37,7 @@ internal fun CanvasDocument.withoutPage(index: Int): CanvasDocument =
  * a line to each one after. A single point becomes a dot — a zero-length segment
  * whose round cap draws it.
  */
-internal fun strokePathData(points: List<CanvasPoint>): String {
+fun strokePathData(points: List<CanvasPoint>): String {
     if (points.isEmpty()) return ""
     val first = points.first()
     val rest = points.drop(1).ifEmpty { listOf(first) }
@@ -64,7 +64,7 @@ private const val TENTHS = 10f
  * [MAX_SMOOTHING_REACH] neighbours either side. The ends stay put, so a stroke
  * still starts and stops exactly where the pen did.
  */
-internal fun smoothed(points: List<CanvasPoint>, amount: Float): List<CanvasPoint> {
+fun smoothed(points: List<CanvasPoint>, amount: Float): List<CanvasPoint> {
     val reach = kotlin.math.round(amount.coerceIn(0f, 1f) * MAX_SMOOTHING_REACH).toInt()
     if (reach == 0 || points.size < MIN_POINTS_TO_SMOOTH) return points
     return points.mapIndexed { i, point ->
@@ -91,7 +91,7 @@ private const val MIN_POINTS_TO_SMOOTH = 3
 internal val CanvasZoomSteps = listOf(25, 50, 75, 100, 125, 150, 200, 300, 400)
 
 /** The next step above [zoom], or the top step when there is none. */
-internal fun zoomedIn(zoom: Int): Int = CanvasZoomSteps.firstOrNull { it > zoom } ?: CanvasZoomSteps.last()
+fun zoomedIn(zoom: Int): Int = CanvasZoomSteps.firstOrNull { it > zoom } ?: CanvasZoomSteps.last()
 
 /** The next step below [zoom], or the bottom step when there is none. */
-internal fun zoomedOut(zoom: Int): Int = CanvasZoomSteps.lastOrNull { it < zoom } ?: CanvasZoomSteps.first()
+fun zoomedOut(zoom: Int): Int = CanvasZoomSteps.lastOrNull { it < zoom } ?: CanvasZoomSteps.first()

@@ -16,7 +16,7 @@ private const val CLAUSE_MARKS = ",—，、"
  * nearest the middle, else a comma, else the space nearest the middle. Text with
  * none of these, as in unspaced scripts, is cut at the middle.
  */
-internal fun splitVerse(text: String, limit: Int = LONG_VERSE_CHARS): List<String> {
+fun splitVerse(text: String, limit: Int = LONG_VERSE_CHARS): List<String> {
     if (text.length <= limit) return listOf(text)
     val cut = cutAfter(text, SENTENCE_MARKS)
         ?: cutAfter(text, CLAUSE_MARKS)
@@ -36,20 +36,20 @@ private fun nearestMiddle(text: String, cuts: List<Int>): Int? =
     cuts.minByOrNull { kotlin.math.abs(it - text.length / 2) }
 
 /** The first slide of verse [number] in a chapter's deck, or null when the deck does not hold it. */
-internal fun SlideDeck.slideOfVerse(number: Int): Int? =
+fun SlideDeck.slideOfVerse(number: Int): Int? =
     slides.indexOfFirst { it.verseCredit?.verse == number }.takeIf { it >= 0 }
 
 /**
  * The slide showing half [part] of verse [number]: 0 is the first, 1 the second of
  * a long verse. A part the verse does not have falls back to its first slide.
  */
-internal fun SlideDeck.slideOfVerse(number: Int, part: Int): Int? {
+fun SlideDeck.slideOfVerse(number: Int, part: Int): Int? {
     val first = slideOfVerse(number) ?: return null
     return (first + part).takeIf { slides.getOrNull(it)?.verseCredit?.verse == number } ?: first
 }
 
 /** Which half of its verse the slide at [index] is — 0 or 1 — or null when it is not a verse. */
-internal fun SlideDeck.verseHalfAt(index: Int): Int? {
+fun SlideDeck.verseHalfAt(index: Int): Int? {
     val number = slides.getOrNull(index)?.verseCredit?.verse ?: return null
     return slideOfVerse(number)?.let { index - it }
 }

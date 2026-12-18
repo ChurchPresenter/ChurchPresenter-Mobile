@@ -11,7 +11,7 @@ package com.church.presenter.churchpresentermobile.model
  * section. Such a section can never be saved (see [LibraryValidation.MAX_SECTION_CHARS]),
  * and laying it out in a text field holds the main thread long enough to raise an ANR.
  */
-internal fun splitToFit(text: String, limit: Int = LibraryValidation.MAX_SECTION_CHARS): List<String> {
+fun splitToFit(text: String, limit: Int = LibraryValidation.MAX_SECTION_CHARS): List<String> {
     require(limit > 0) { "limit must be positive" }
     val pieces = mutableListOf<String>()
     var rest = text.trim()

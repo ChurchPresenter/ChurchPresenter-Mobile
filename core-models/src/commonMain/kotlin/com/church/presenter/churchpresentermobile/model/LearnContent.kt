@@ -48,10 +48,10 @@ data class BlogIndex(
 )
 
 @Serializable
-internal data class TutorialsResponse(val categories: List<TutorialCategory> = emptyList())
+data class TutorialsResponse(val categories: List<TutorialCategory> = emptyList())
 
 @Serializable
-internal data class BlogResponse(
+data class BlogResponse(
     val posts: List<BlogPost> = emptyList(),
     val categories: List<BlogCategory> = emptyList(),
 )
@@ -68,7 +68,7 @@ private val SITE_LANGUAGES = setOf(
  * A few platforms name a language differently from the site: Norwegian Bokmål is
  * `nb`, Filipino is `fil`, and older Java reports Indonesian as `in`.
  */
-internal fun siteLanguage(deviceLanguage: String): String {
+fun siteLanguage(deviceLanguage: String): String {
     val code = when (val lower = deviceLanguage.lowercase()) {
         "nb", "nn" -> "no"
         "fil" -> "tl"
@@ -79,20 +79,20 @@ internal fun siteLanguage(deviceLanguage: String): String {
 }
 
 /** `2026-12-12` from the site's `2026-12-12T00:00:00.000Z` — the same in every language. */
-internal fun BlogPost.dayLabel(): String = pubDate.substringBefore('T')
+fun BlogPost.dayLabel(): String = pubDate.substringBefore('T')
 
 /** The blog's index page in [language] — the site keeps English at the root. */
-internal fun blogPageUrl(language: String, websiteUrl: String): String =
+fun blogPageUrl(language: String, websiteUrl: String): String =
     if (language == "en") "$websiteUrl/blog/" else "$websiteUrl/$language/blog/"
 
 /** How many more posts each Load more shows. */
-internal const val BLOG_PAGE_SIZE = 20
+const val BLOG_PAGE_SIZE = 20
 
 /**
  * The posts to show: those tagged [category] (all of them when null), the first
  * [count] of them, and whether more remain behind a Load more.
  */
-internal fun blogPage(posts: List<BlogPost>, category: String?, count: Int): Pair<List<BlogPost>, Boolean> {
+fun blogPage(posts: List<BlogPost>, category: String?, count: Int): Pair<List<BlogPost>, Boolean> {
     val matching = if (category == null) posts else posts.filter { category in it.tags }
     return matching.take(count) to (matching.size > count)
 }
