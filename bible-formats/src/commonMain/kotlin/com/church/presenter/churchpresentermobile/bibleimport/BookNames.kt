@@ -6,7 +6,7 @@ package com.church.presenter.churchpresentermobile.bibleimport
  * Only [ENGLISH] and [LANGUAGE_LOOKUPS] are read: each language's own table is private so it
  * compiles to a field rather than a getter nobody calls.
  */
-internal object BookNames {
+object BookNames {
 
     val ENGLISH = mapOf(
         1 to "Genesis", 2 to "Exodus", 3 to "Leviticus", 4 to "Numbers", 5 to "Deuteronomy",

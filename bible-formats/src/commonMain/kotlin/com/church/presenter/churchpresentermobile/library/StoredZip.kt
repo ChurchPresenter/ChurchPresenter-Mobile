@@ -28,7 +28,7 @@ private const val INT_BYTES = 4
  * directory and a CRC-32 per entry, and nothing compressed. Written for
  * [XlsxWriter], which is the only caller.
  */
-internal object StoredZip {
+object StoredZip {
 
     /** A stored zip of [entries], each a path and its bytes. */
     fun write(entries: List<Pair<String, ByteArray>>): ByteArray {

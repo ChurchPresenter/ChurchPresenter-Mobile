@@ -33,6 +33,7 @@ dependencyResolutionManagement {
     }
 }
 
+include(":bible-formats")
 include(":composables")
 include(":composeApp")
 include(":core-models")

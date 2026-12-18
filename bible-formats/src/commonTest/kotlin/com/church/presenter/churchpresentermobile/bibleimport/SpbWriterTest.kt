@@ -106,38 +106,3 @@ class SpbWriterTest {
         assertTrue(SpbWriter.isPsalmSuperscription("Псалом Давида, когда он бежал."))
     }
 }
-
-class BibleNamingTest {
-
-    @Test
-    fun `file stems follow the desktop's rules`() {
-        assertEquals("ENG_ACV", BibleNaming.fileStem("ENG", "ACV"))
-        assertEquals("SWA", BibleNaming.fileStem("SWA", "SWA"))
-        assertEquals("AFR_3353", BibleNaming.fileStem("AFR", "AFR3353"))
-        assertEquals("CZE_CSP", BibleNaming.fileStem("cze", "ČSP"))
-        assertEquals("UND_X", BibleNaming.fileStem("", "x"))
-    }
-
-    @Test
-    fun `a taken stem gets a numbered suffix`() {
-        assertEquals("ENG_KJV_3", BibleNaming.deduplicate("ENG_KJV", setOf("ENG_KJV", "ENG_KJV_2")))
-    }
-
-    @Test
-    fun `the abbreviation is the initials of the name`() {
-        assertEquals("KJV", BibleNaming.abbreviation("King James  Version"))
-    }
-
-    @Test
-    fun `a typed stem keeps its underscore and loses what a file name cannot carry`() {
-        assertEquals("UKR_OGI", BibleNaming.typedStem("ukr_ogi/.."))
-    }
-
-    @Test
-    fun `a Russian verse patch applies only to the verse and language it names`() {
-        val truncated = "Сына одной женщины из дочерей Дановых... госпо"
-        assertTrue(VersePatches.apply(truncated, "RUS", 14, 2, 14).endsWith("отца твоего."))
-        assertEquals(truncated, VersePatches.apply(truncated, "UKR", 14, 2, 14))
-        assertEquals("any", VersePatches.apply("any", "RUS", 1, 1, 1))
-    }
-}

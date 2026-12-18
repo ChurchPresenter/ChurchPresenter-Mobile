@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.bibleimport
 
 /** A file declaring an encoding [XmlText] has no table for. */
-internal class UnsupportedEncodingException(val encoding: String) :
+class UnsupportedEncodingException(val encoding: String) :
     IllegalArgumentException("unsupported encoding '$encoding'")
 
 /**
@@ -12,7 +12,7 @@ internal class UnsupportedEncodingException(val encoding: String) :
  * Windows-1251. Those are the encodings covered here. Anything else is refused by name rather
  * than decoded as UTF-8 into a Bible full of replacement characters.
  */
-internal object XmlText {
+object XmlText {
 
     private const val BYTE_MASK = 0xFF
     private const val BITS_PER_BYTE = 8

@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.bibleimport
 
 /** Compressed data that does not decode: a truncated download, or not deflate at all. */
-internal class CorruptArchiveException(message: String) : IllegalArgumentException(message)
+class CorruptArchiveException(message: String) : IllegalArgumentException(message)
 
 /** Throws [CorruptArchiveException] — the one way the inflater and the zip reader give up. */
 internal fun corrupt(message: String): Nothing = throw CorruptArchiveException(message)

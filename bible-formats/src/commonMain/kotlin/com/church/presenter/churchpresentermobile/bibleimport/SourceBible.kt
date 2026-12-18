@@ -1,11 +1,11 @@
 package com.church.presenter.churchpresentermobile.bibleimport
 
 /** One verse as a source file states it, before it is written out as `.spb`. */
-internal data class SourceVerse(val number: Int, val text: String)
+data class SourceVerse(val number: Int, val text: String)
 
-internal data class SourceChapter(val number: Int, val verses: List<SourceVerse>)
+data class SourceChapter(val number: Int, val verses: List<SourceVerse>)
 
-internal data class SourceBook(val number: Int, val name: String, val chapters: List<SourceChapter>)
+data class SourceBook(val number: Int, val name: String, val chapters: List<SourceChapter>)
 
 /**
  * A Bible read out of Zefania, Holy Bible (Beblia) or USFX XML — the shape all three readers
@@ -14,7 +14,7 @@ internal data class SourceBook(val number: Int, val name: String, val chapters: 
  *
  * @param language Uppercase three-letter code, when the file or the catalogue named one.
  */
-internal data class SourceBible(
+data class SourceBible(
     val name: String,
     val description: String,
     val language: String?,
