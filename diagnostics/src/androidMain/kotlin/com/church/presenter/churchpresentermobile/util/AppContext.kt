@@ -15,3 +15,15 @@ fun initAppContext(context: Context) {
 
 /** The application [Context], or null before [initAppContext] has been called. */
 fun appContext(): Context? = applicationContext
+
+/**
+ * Forgets the stored [Context], as before [initAppContext].
+ *
+ * For tests only: the app never has a reason to drop its context. The holder is process-wide, so a
+ * test asserting what happens with no context has to clear what an earlier test in the same JVM
+ * set, or it passes or fails by test order. Public because the tests that need it are in
+ * `:composeApp`.
+ */
+fun clearAppContext() {
+    applicationContext = null
+}

@@ -22,6 +22,8 @@ kotlin {
         }
         androidUnitTest.dependencies {
             implementation(libs.mockk)
+            // The tests clear the process-wide Android Context between cases.
+            implementation(project(":diagnostics"))
         }
     }
 }

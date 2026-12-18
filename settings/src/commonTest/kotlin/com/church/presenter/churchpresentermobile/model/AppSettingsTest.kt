@@ -230,7 +230,7 @@ class AppSettingsTest {
     }
 
     @Test
-    fun `setup is incomplete on a fresh install, so the settings screen opens first`() {
+    fun `setup is incomplete on a fresh install — so the settings screen opens first`() {
         val settings = AppSettings(InMemorySettingsStorage())
 
         assertFalse(settings.isSetupComplete)
