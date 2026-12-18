@@ -18,7 +18,7 @@ and `.tv` for the two below — so moving them changed no call site. Keep them.
 | The on-device library and its files | `LibraryModels`, `LibraryValidation`, `LibrarySyncState`, `LocalSongAdapter`, `BibleLibrary`, `LocalVideo`, `CpsetDocument` (`.cpset` import/export) |
 | The canvas (whiteboard) | `Canvas` (the document), `CanvasTools`, `CanvasPalette`, and the pure geometry: `CanvasPlacing`, `CanvasArrange`, `CanvasEditing`, `CanvasHitTest`, `CanvasRotate`, `CanvasSnap` |
 | Planner and reports | `Calendar` (`calendar.json`), `PlayLog`, `CcliReport`, `ReportActivity`, `ReportDates` |
-| App-wide enums and events | `AppMode`, `AppTab`, `ToastEvent`, `LearnContent` (the website's blog and tutorials) |
+| App-wide enums and events | `AppMode`, `AppTab`, `ToastEvent`, `LearnContent` (the website's blog and tutorials), and `ui/theme/ThemeMode` (light, dark or system — stored by `:settings`, applied by `:theme`) |
 | Where the desktop is | `network/ApiConstants` (default host and ports, endpoints, timeouts), `tv/TvSource` (a source a TV can show) |
 
 ## Rules

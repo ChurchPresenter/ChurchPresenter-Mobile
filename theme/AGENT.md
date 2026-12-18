@@ -14,10 +14,13 @@ to this module.
 | `Spacing.kt` | `AppSpacing`, `AppSizes` | `AppTheme.spacing`, `AppTheme.sizes` |
 | `AppElevation.kt` | `AppElevation`: shadow `Dp` per level, plus the dark-mode hairline | `AppTheme.elevation` |
 | `AppTheme.kt` | the `AppTheme` composable (provides everything, plus Material's scheme) and the `AppTheme` object (the only way to read a token) | — |
-| `ThemeMode.kt` | the user's light / dark / system choice | — |
 
 The package is `com.church.presenter.churchpresentermobile.ui.theme`, the same as before
 the module existed, so moving the files here changed no call site. Keep it that way.
+
+`ThemeMode` (the user's light / dark / system choice), which `AppTheme` takes, is plain data and
+lives in `:core-models` in this same package, so `:settings` can store it without depending on
+Compose. This module depends on `:core-models` for it.
 
 ## Where the values come from
 

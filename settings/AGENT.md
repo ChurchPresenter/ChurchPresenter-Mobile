@@ -22,8 +22,9 @@ The packages are the ones these files had in `:composeApp` (`…churchpresenterm
 ## Rules
 
 - **Foundation layer.** It depends on `:core-models` (the types it stores — `AppMode`,
-  `TvSource`, `ApiConstants`' defaults), `:diagnostics` (logging, the Android `Context`) and
-  `:theme` (`ThemeMode`). Nothing above.
+  `ThemeMode`, `TvSource`, `ApiConstants`' defaults) and `:diagnostics` (logging, the Android
+  `Context`). Nothing above — not even `:theme`: that would pull Compose and Skia into a module
+  with no UI, and into its browser tests.
 - **Keys are forever.** A `KEY_*` string is what is already on every installed device. Renaming
   one silently resets that choice for every user; add a migration instead (see the host/port
   migration in `AppSettings`). `KEY_TELEMETRY_ENABLED` is also read by Swift (`iOSApp.swift`)

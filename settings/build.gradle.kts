@@ -3,8 +3,8 @@
 // memory on the JVM test host), plus what is saved through it -- the app mode, the desktop's
 // address. Named after the desktop's :settings.
 //
-// A foundation module: it depends on :core-models (the types it stores), :diagnostics (logging and
-// the Android Context) and :theme (ThemeMode). The packages stay where they were in :composeApp, so
+// A foundation module: it depends on :core-models (the types it stores, ThemeMode among them) and
+// :diagnostics (logging and the Android Context). The packages stay where they were in :composeApp, so
 // moving the files here changed no call site. See AGENT.md here.
 plugins {
     id("cp.kmp-module")
@@ -14,7 +14,6 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core-models"))
-            api(project(":theme"))
             implementation(project(":diagnostics"))
             implementation(libs.kotlinx.serialization)
             // AppModeHolder publishes the mode as a StateFlow.
