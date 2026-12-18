@@ -886,6 +886,8 @@ kotlin {
             // Logging, crash reporting and the platform basics. `api` because the iOS framework
             // exports it: Swift sets IosCrashlyticsReporterBridge.reporter (see the framework below).
             api(project(":diagnostics"))
+            // What a chord is (see song-chords/AGENT.md).
+            implementation(project(":song-chords"))
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
