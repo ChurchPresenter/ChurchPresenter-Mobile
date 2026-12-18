@@ -638,11 +638,13 @@ class SongsViewModel(
 /** Maps a network [Throwable] to a [ToastEvent], routing [ApiException]s to typed denial events. */
 private fun Throwable.toToastEvent(fallback: () -> ToastEvent): ToastEvent =
     when (this) {
-        is ApiException -> when (reason?.lowercase()) {
-            "denied"  -> ToastEvent.RequestDenied
-            "blocked" -> ToastEvent.SessionBlocked
-            null      -> ToastEvent.RequestRejected(httpStatus)
-            else      -> ToastEvent.RequestRejectedWithReason(reason)
+        is ApiException -> reason.let { why ->
+            when (why?.lowercase()) {
+                "denied"  -> ToastEvent.RequestDenied
+                "blocked" -> ToastEvent.SessionBlocked
+                null      -> ToastEvent.RequestRejected(httpStatus)
+                else      -> ToastEvent.RequestRejectedWithReason(why)
+            }
         }
         else -> fallback()
     }

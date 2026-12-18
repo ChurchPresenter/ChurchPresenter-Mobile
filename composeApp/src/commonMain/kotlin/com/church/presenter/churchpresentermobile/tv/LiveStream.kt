@@ -144,10 +144,11 @@ internal fun readEnvelope(text: String, lastRev: Long): Pair<EnvelopeOutcome, Lo
     if (envelope.v > SLIDE_PROTOCOL_VERSION) return EnvelopeOutcome.TooNew to lastRev
     if (envelope.rev < lastRev) return EnvelopeOutcome.Ignore to lastRev
     val rev = envelope.rev
+    val slide = envelope.slide
     return when {
         envelope.type == SlideMessageType.PING -> EnvelopeOutcome.Ignore
         envelope.type == SlideMessageType.BYE -> EnvelopeOutcome.Ended
-        envelope.slide != null -> EnvelopeOutcome.Show(envelope.slide)
+        slide != null -> EnvelopeOutcome.Show(slide)
         envelope.type == SlideMessageType.CLEAR -> EnvelopeOutcome.Show(Slide.BLANK)
         else -> EnvelopeOutcome.Ignore
     } to rev

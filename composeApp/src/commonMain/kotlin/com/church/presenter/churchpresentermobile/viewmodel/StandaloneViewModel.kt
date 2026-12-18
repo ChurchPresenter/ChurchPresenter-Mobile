@@ -214,11 +214,11 @@ class StandaloneViewModel(
      */
     private fun restoreBackdrop(named: NamedTheme) {
         val media = named.backdropMedia
-        when (named.backdrop) {
+        when (val backdrop = named.backdrop) {
             null -> Unit
             SlideBackdrop.IMAGE -> backdropPhotos.value.firstOrNull { it.id == media }?.let(::setImageBackdrop)
             SlideBackdrop.VIDEO -> backdropVideos.value.firstOrNull { it.fileName == media }?.let(::setVideoBackdrop)
-            else -> engine.setBackdrop(named.backdrop)
+            else -> engine.setBackdrop(backdrop)
         }
     }
 

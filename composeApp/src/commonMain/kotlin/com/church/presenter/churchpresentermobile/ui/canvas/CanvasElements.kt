@@ -102,10 +102,11 @@ internal fun CanvasElementView(
 private fun InkElement(element: CanvasElement.Ink, paths: InkPaths, modifier: Modifier) {
     val colors = canvasColors
     val path = paths.path(element.pathData)
+    val highlight = element.highlight
     val color = when {
         // A pixel eraser paints the board back over whatever it crossed.
         element.kind == InkKind.ERASER -> colors.board
-        element.highlight != null && element.custom == null -> highlightColor(element.highlight)
+        highlight != null && element.custom == null -> highlightColor(highlight)
         else -> colors.inkColor(element.ink, element.custom)
     }
     val middle = path.getBounds().center

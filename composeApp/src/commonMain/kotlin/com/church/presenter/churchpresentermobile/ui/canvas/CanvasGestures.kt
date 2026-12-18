@@ -27,21 +27,15 @@ import com.church.presenter.churchpresentermobile.model.CanvasElement
 import com.church.presenter.churchpresentermobile.model.CanvasPoint
 import com.church.presenter.churchpresentermobile.model.CanvasTool
 import com.church.presenter.churchpresentermobile.model.EraserMode
-import com.church.presenter.churchpresentermobile.model.ImageSource
-import com.church.presenter.churchpresentermobile.model.InkKind
-import com.church.presenter.churchpresentermobile.model.LassoPicks
 import com.church.presenter.churchpresentermobile.model.LassoShape
 import com.church.presenter.churchpresentermobile.model.areaHits
 import com.church.presenter.churchpresentermobile.model.boundsHits
 import com.church.presenter.churchpresentermobile.model.boundsOf
-import com.church.presenter.churchpresentermobile.model.contains
 import com.church.presenter.churchpresentermobile.model.lassoPick
 import com.church.presenter.churchpresentermobile.model.rotatedPoint
 import com.church.presenter.churchpresentermobile.model.strokeHits
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
-import com.church.presenter.churchpresentermobile.viewmodel.PickableSources
-import kotlin.math.hypot
 
 /**
  * What a finger does on the board for the active tool, from drawing a stroke to
@@ -83,14 +77,7 @@ internal fun ToolGestures(
         CanvasTool.LASSO -> {
             val rectangle = options.lasso.shape == LassoShape.RECTANGLE
             val pick: (List<CanvasPoint>) -> Unit = { lasso ->
-                val candidates = visible.filter { element ->
-                    val ink = element is CanvasElement.Ink && element.kind != InkKind.ERASER
-                    when (options.lasso.picks) {
-                        LassoPicks.EVERYTHING -> element !is CanvasElement.Ink || ink
-                        LassoPicks.INK -> ink
-                        LassoPicks.OBJECTS -> element !is CanvasElement.Ink
-                    } && (!element.locked || options.select.selectLocked)
-                }.associate { it.id to measure(it) }
+                val candidates = lassoCandidates(visible, options).associate { it.id to measure(it) }
                 onLasso(lasso)
                 onIntent(CanvasIntent.SelectMany(lassoPick(candidates, lasso, rectangle, options.lasso.partial)))
             }
@@ -103,11 +90,7 @@ internal fun ToolGestures(
         CanvasTool.SHAPES -> GestureLayer(
             key = state.tool,
             onTap = { onIntent(CanvasIntent.PlaceShape(defaultShapeAt(it))) },
-            onDragEnd = { points, _ ->
-                val box = boundsOf(listOf(points.first(), points.last()))
-                    ?.takeIf { it.width >= MIN_SHAPE && it.height >= MIN_SHAPE }
-                onIntent(CanvasIntent.PlaceShape(box ?: defaultShapeAt(points.last())))
-            },
+            onDragEnd = { points, _ -> onIntent(CanvasIntent.PlaceShape(draggedShape(points))) },
         ) { points -> drawLasso(points, rectangle = true, color = colors.accent) }
         CanvasTool.LINE -> GestureLayer(
             key = state.tool,
@@ -125,20 +108,7 @@ internal fun ToolGestures(
         }
         CanvasTool.TEXT, CanvasTool.STICKY -> {
             val text = state.tool == CanvasTool.TEXT
-            val place: (CanvasPoint) -> Unit = { at ->
-                // Tapping a box or note of the tool's own kind types into it; anywhere else starts a new one.
-                val hit = visible.lastOrNull { element ->
-                    val kind = if (text) element is CanvasElement.Text else element is CanvasElement.Sticky
-                    kind && !element.locked && measure(element).contains(at)
-                }
-                onIntent(
-                    when {
-                        hit != null -> CanvasIntent.StartEditing(hit.id)
-                        text -> CanvasIntent.PlaceText(at)
-                        else -> CanvasIntent.PlaceSticky(at)
-                    },
-                )
-            }
+            val place: (CanvasPoint) -> Unit = { at -> onIntent(typeOrPlace(visible, at, text, measure)) }
             // A touch that wanders past the slop is still a tap to these tools: a fingertip
             // or a Pencil rarely lands dead still, and a drag here used to do nothing at all.
             GestureLayer(
@@ -149,9 +119,7 @@ internal fun ToolGestures(
         }
         CanvasTool.IMAGE -> {
             val insert: (CanvasPoint) -> Unit = {
-                // A canvas saved when every source was offered may still have one that is not.
-                val source = options.image.source.takeIf { s -> s in PickableSources } ?: ImageSource.PHOTOS
-                onIntent(CanvasIntent.InsertImage(source, it))
+                onIntent(CanvasIntent.InsertImage(insertableSource(options.image.source), it))
             }
             GestureLayer(
                 key = state.tool,
@@ -161,19 +129,6 @@ internal fun ToolGestures(
         }
     }
 }
-
-/** The shape a tap with the shape tool places: a default-sized one centred on the finger. */
-private fun defaultShapeAt(at: CanvasPoint) = CanvasBounds(
-    left = at.x - DEFAULT_SHAPE_WIDTH / 2,
-    top = at.y - DEFAULT_SHAPE_HEIGHT / 2,
-    right = at.x + DEFAULT_SHAPE_WIDTH / 2,
-    bottom = at.y + DEFAULT_SHAPE_HEIGHT / 2,
-)
-
-private const val DEFAULT_SHAPE_WIDTH = 200f
-private const val DEFAULT_SHAPE_HEIGHT = 140f
-private const val MIN_SHAPE = 20f
-private const val DEFAULT_LINE = 160f
 
 /**
  * The eraser in its three modes. Stroke takes away everything the eraser passes
@@ -191,11 +146,7 @@ private fun EraserGestures(
 ) {
     val colors = canvasColors
     val eraser = state.options.eraser
-    val targets = visible.filter { element ->
-        val kind = (element as? CanvasElement.Ink)?.kind
-        val wanted = if (eraser.highlighterOnly) kind == InkKind.HIGHLIGHTER else kind != InkKind.ERASER
-        wanted && !element.locked
-    }
+    val targets = erasable(visible, eraser.highlighterOnly)
     val radius = eraser.size / 2
     val hits: (List<CanvasPoint>) -> List<String> = { path ->
         val dense = densified(path, radius / 2)
@@ -237,21 +188,8 @@ private fun EraserGestures(
 /** How visible the stroke eraser's trail is while dragging. */
 private const val ERASER_TRAIL = 0.25f
 
-/**
- * [path] with points filled in so no two are more than [step] apart — a quick
- * swipe reports points far apart, and the eraser must not jump over what lies between.
- */
-private fun densified(path: List<CanvasPoint>, step: Float): List<CanvasPoint> {
-    if (path.size < 2 || step <= 0f) return path
-    return path.zipWithNext().flatMap { (a, b) ->
-        val gap = hypot(b.x - a.x, b.y - a.y)
-        val count = (gap / step).toInt().coerceAtLeast(1)
-        (0 until count).map { i ->
-            val t = i.toFloat() / count
-            CanvasPoint(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
-        }
-    } + path.last()
-}
+/** How long a line a tap with the line tool places, in dp. */
+private const val DEFAULT_LINE = 160f
 
 /** Numbers each drag, so the steps of one drag share a run on the undo history. */
 internal object GestureSessions {

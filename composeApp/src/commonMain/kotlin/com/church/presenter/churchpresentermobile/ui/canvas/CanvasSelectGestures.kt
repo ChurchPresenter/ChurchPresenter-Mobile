@@ -33,8 +33,12 @@ import com.church.presenter.churchpresentermobile.viewmodel.CanvasIntent
 import com.church.presenter.churchpresentermobile.viewmodel.CanvasUiState
 import kotlin.math.hypot
 
-/** What a touch with the select tool landed on. */
-private sealed interface Grab {
+/**
+ * What a touch with the select tool landed on. This, [grab], [pickable], [tapped],
+ * [Tap] and [SelectDrag] are `internal` rather than private only so the select
+ * tool's decisions can be tested with plain values, without a pointer.
+ */
+internal sealed interface Grab {
     /** One of the eight resize handles round a single picture, shape or note, turned [angle] degrees. */
     data class Handle(val index: Int, val id: String, val start: CanvasBounds, val angle: Float) : Grab
 
@@ -128,7 +132,7 @@ internal fun SelectGestures(
  * top-most element. A turned element is hit where it is drawn, not by the upright
  * box round it, so [at] is turned back into its frame before it is compared.
  */
-private fun grab(
+internal fun grab(
     state: CanvasUiState,
     at: CanvasPoint,
     measureBox: (CanvasElement) -> CanvasBounds,
@@ -158,7 +162,7 @@ private fun grab(
  * it, and never a pixel eraser's mark — it is invisible, and picking it instead of
  * what it erased, then deleting it, brought the erased ink back.
  */
-private fun pickable(state: CanvasUiState): List<CanvasElement> = state.page.elements.filter {
+internal fun pickable(state: CanvasUiState): List<CanvasElement> = state.page.elements.filter {
     !it.hidden && (!it.locked || state.options.select.selectLocked) &&
         !(it is CanvasElement.Ink && it.kind == InkKind.ERASER)
 }
@@ -195,7 +199,7 @@ private const val HANDLE_REACH = 18f
  * A touch that lifted without moving. Returns the tap to remember for spotting a
  * double tap next time.
  */
-private fun tapped(
+internal fun tapped(
     state: CanvasUiState,
     grab: Grab,
     tap: Tap,
@@ -235,10 +239,10 @@ private fun tapped(
 private const val DOUBLE_TAP_MS = 350L
 
 /** A touch that lifted without moving: whether it was held long enough to be a long press, and when it lifted. */
-private class Tap(val held: Boolean, val time: Long)
+internal class Tap(val held: Boolean, val time: Long)
 
 /** One drag with the select tool: a move, a resize or a selection box. */
-private class SelectDrag(
+internal class SelectDrag(
     private val state: CanvasUiState,
     private val grab: Grab,
     private val origin: CanvasPoint,

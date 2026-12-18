@@ -188,4 +188,67 @@ class ReaderEdgeCasesTest {
         assertEquals("X_4", BibleNaming.deduplicate("X", setOf("X", "X_2", "X_3")))
         assertEquals("Y", BibleNaming.deduplicate("Y", setOf("X")))
     }
+
+    // ── Zefania: what the less tidy archive entries do ─────────────────────
+
+    private fun withLanguage(language: String, body: String) =
+        zefania("<INFORMATION><language>$language</language></INFORMATION>$body")
+
+    @Test
+    fun `an English book whose long name is blank uses its short name`() {
+        val bible = BibleXmlReader.read(withLanguage("ENG", """<BIBLEBOOK bnumber="1" bname=" " bsname="Gen"/>"""))
+        assertEquals("Gen", bible.books.single().name)
+    }
+
+    @Test
+    fun `an English book that names itself nowhere takes the English name`() {
+        val bible = BibleXmlReader.read(withLanguage("ENG", """<BIBLEBOOK bnumber="2" bname="" bsname=" "/>"""))
+        assertEquals("Exodus", bible.books.single().name)
+    }
+
+    @Test
+    fun `a book a language's table does not have is named by its number`() {
+        val bible = BibleXmlReader.read(withLanguage("RUS", """<BIBLEBOOK bnumber="99"/>"""))
+        assertEquals("Book 99", bible.books.single().name)
+    }
+
+    @Test
+    fun `a blank declared language gives way to the caller's`() {
+        val bible = BibleXmlReader.read(withLanguage(" ", ""), ImportHints(language = "fra"))
+        assertEquals("FRA", bible.language)
+    }
+
+    @Test
+    fun `only the first caption of a book names it`() {
+        val bible = BibleXmlReader.read(
+            withLanguage(
+                "XYZ",
+                """<BIBLEBOOK bnumber="1"><CAPTION>1. Mwanzo</CAPTION><CAPTION>2. Pili</CAPTION>""" +
+                    """<CHAPTER cnumber="1"><VERS vnumber="1">x</VERS></CHAPTER></BIBLEBOOK>""",
+            ),
+        )
+        assertEquals("Mwanzo", bible.books.single().name)
+    }
+
+    @Test
+    fun `a caption in a later chapter does not rename the book`() {
+        val bible = BibleXmlReader.read(
+            withLanguage(
+                "XYZ",
+                """<BIBLEBOOK bnumber="1"><CHAPTER cnumber="1"><VERS vnumber="1">x</VERS></CHAPTER>""" +
+                    """<CAPTION>2. Pili</CAPTION>""" +
+                    """<CHAPTER cnumber="2"><VERS vnumber="1">y</VERS></CHAPTER></BIBLEBOOK>""",
+            ),
+        )
+        assertEquals("Genesis", bible.books.single().name)
+        assertEquals(listOf(1, 2), bible.books.single().chapters.map { it.number })
+    }
+
+    @Test
+    fun `a Russian declaration in a folder named Ukrainian in either alphabet is read as Ukrainian`() {
+        listOf("Bibles/Ukrainian/ogienko.zip", "Біблії/Українська/огієнко.zip").forEach { path ->
+            val bible = BibleXmlReader.read(withLanguage("RUS", ""), ImportHints(path = path))
+            assertEquals("UKR", bible.language, path)
+        }
+    }
 }

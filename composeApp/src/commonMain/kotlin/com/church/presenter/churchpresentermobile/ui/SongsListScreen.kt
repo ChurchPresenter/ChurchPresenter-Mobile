@@ -317,9 +317,9 @@ private fun SongCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (!song.bookName.isNullOrBlank()) {
+            song.bookName?.takeIf { it.isNotBlank() }?.let { bookName ->
                 Text(
-                    text = song.bookName,
+                    text = bookName,
                     color = colors.muted,
                     style = AppTheme.typography.caption,
                     maxLines = 1,

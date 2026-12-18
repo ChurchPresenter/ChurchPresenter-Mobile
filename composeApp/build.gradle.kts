@@ -12,7 +12,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    kotlin("plugin.serialization") version "2.3.0"
+    alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.googleServices)
     alias(libs.plugins.firebaseCrashlytics)
     id("cp.kmp-coverage")
@@ -888,6 +888,8 @@ kotlin {
             api(project(":diagnostics"))
             // What a chord is (see song-chords/AGENT.md).
             implementation(project(":song-chords"))
+            // The app's plain data (see core-models/AGENT.md).
+            implementation(project(":core-models"))
             implementation(libs.cryptography.core)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
