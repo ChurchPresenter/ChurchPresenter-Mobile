@@ -15,3 +15,13 @@ dependencies {
     compileOnly("io.gitlab.arturbosch.detekt:detekt-gradle-plugin:${libs.versions.detekt.get()}")
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
 }
+
+// AGP brings Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26); the root build holds
+// its own classpath the same way.
+configurations.configureEach {
+    if (isCanBeResolved) {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.bouncycastle") useVersion(libs.versions.bouncycastle.get())
+        }
+    }
+}
