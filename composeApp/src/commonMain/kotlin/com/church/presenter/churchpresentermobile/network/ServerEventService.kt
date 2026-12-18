@@ -35,6 +35,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
+import com.church.presenter.churchpresentermobile.util.isExpectedConnectivityError
 
 private const val TAG = "ServerEventService"
 private const val INITIAL_RECONNECT_DELAY_MS = 2_000L

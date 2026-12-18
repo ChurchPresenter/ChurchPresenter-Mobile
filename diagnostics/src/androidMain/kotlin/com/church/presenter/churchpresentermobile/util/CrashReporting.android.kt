@@ -1,8 +1,6 @@
 package com.church.presenter.churchpresentermobile.util
 
 import android.content.Context
-import com.church.presenter.churchpresentermobile.model.getAppContext
-import com.church.presenter.churchpresentermobile.network.isExpectedConnectivityError
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import io.sentry.Sentry
 import io.sentry.android.core.SentryAndroid
@@ -21,22 +19,32 @@ actual object CrashReporting {
         runCatching { FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false) }
     }
 
+    /** What [initSentry] was last given, so [setEnabled] can start Sentry again the same way. */
+    private var release: String = ""
+    private var debug: Boolean = false
+
     /**
      * Starts the Sentry Android SDK. Called once from [ChurchPresenterApp.onCreate],
      * which runs before any Activity — needs a [Context], so it's not part of the
      * shared [init] contract used by the other platforms.
+     *
+     * @param release the app's version name, which Sentry files the report under.
+     * @param debug whether this is a debug build: reports go to "development" and are traced.
+     *   Both are the app's build facts, which only the app's own build knows.
      */
-    fun initSentry(context: Context) {
+    fun initSentry(context: Context, release: String, debug: Boolean) {
+        this.release = release
+        this.debug = debug
         SentryAndroid.init(context) { options ->
             options.dsn = SENTRY_DSN
-            options.environment = if (isDebugBuild) "development" else "production"
-            options.release = appVersion
+            options.environment = if (debug) "development" else "production"
+            options.release = release
             options.isAttachStacktrace = true
             options.isAttachThreads = false
             // Tracing/performance transactions consume a separate quota from error
             // events — off in production to avoid burning it on auto-instrumented
             // activity/app-start transactions we don't otherwise use.
-            options.tracesSampleRate = if (isDebugBuild) 1.0 else 0.0
+            options.tracesSampleRate = if (debug) 1.0 else 0.0
             // Last line of defence against connectivity noise.
             //
             // Call sites already ask shouldReportAsNonFatal() before reporting,
@@ -59,12 +67,13 @@ actual object CrashReporting {
      * Toggles crash reporting per the user's privacy preference. Crashlytics
      * collection stays off regardless (see the class doc); Sentry doesn't have
      * a native runtime flag, so we [Sentry.close] it when disabling and re-run
-     * [initSentry] (using the context stashed by [getAppContext]) when re-enabling.
+     * [initSentry] (with the context stashed by [appContext], and the release it was first given)
+     * when re-enabling.
      */
     actual fun setEnabled(enabled: Boolean) {
         runCatching { FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(false) }
         if (enabled) {
-            runCatching { getAppContext()?.let { initSentry(it) } }
+            runCatching { appContext()?.let { initSentry(it, release, debug) } }
         } else {
             runCatching { Sentry.close() }
         }

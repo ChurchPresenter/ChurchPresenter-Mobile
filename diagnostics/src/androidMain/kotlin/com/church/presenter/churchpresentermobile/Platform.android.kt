@@ -4,7 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import com.church.presenter.churchpresentermobile.model.getAppContext
+import com.church.presenter.churchpresentermobile.util.appContext
 import java.util.UUID
 
 private class AndroidPlatform : Platform {
@@ -24,7 +24,7 @@ actual fun generateUUID(): String = UUID.randomUUID().toString()
  * better than a UUID.
  */
 actual fun deviceName(): String {
-    val fromSettings = getAppContext()?.let { context ->
+    val fromSettings = appContext()?.let { context ->
         runCatching { Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) }
             .getOrNull()
     }
@@ -32,7 +32,7 @@ actual fun deviceName(): String {
 }
 
 actual fun openUrl(url: String) {
-    val ctx = getAppContext() ?: return
+    val ctx = appContext() ?: return
     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }

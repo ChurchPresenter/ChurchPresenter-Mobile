@@ -1,14 +1,15 @@
 package com.church.presenter.churchpresentermobile.network
 
 import com.church.presenter.churchpresentermobile.model.ApiException
+import com.church.presenter.churchpresentermobile.util.isExpectedConnectivityError
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Tests for [isExpectedConnectivityError] (crash-report noise suppression) and
- * [toFriendlyNetworkMessage] (UI copy). Several cases reproduce the exact
+ * Tests for [toFriendlyNetworkMessage] (UI copy), and where it agrees with
+ * [isExpectedConnectivityError] (:diagnostics, ConnectivityErrorsTest). Several cases reproduce the exact
  * exception shapes seen in production Sentry reports for an unreachable server.
  */
 class NetworkErrorMapperTest {
@@ -21,111 +22,11 @@ class NetworkErrorMapperTest {
     // that are genuine defects, so the name deliberately isn't an allowed one.
     private class SocketException(message: String) : Exception(message)
 
-    // ── isExpectedConnectivityError ──────────────────────────────────────────
-
-    @Test
-    fun connectTimeoutMessageIsExpected() {
-        assertTrue(Exception("Connect timeout has expired [url=http://x/api/status]").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun okhttpFailedToConnectMessageIsExpected() {
-        // Exact shape from Sentry — note it contains no "timeout"/"timed out" substring.
-        val msg = "failed to connect to /192.168.1.100 (port 8765) from /10.0.2.16 (port 43636) after 10000ms"
-        assertTrue(Exception(msg).isExpectedConnectivityError())
-    }
-
-    @Test
-    fun etimedoutInCauseIsExpected() {
-        // Top exception carries no marker; the connectivity signal is only on the cause
-        // (mirrors the SocketTimeoutException -> ErrnoException(ETIMEDOUT) chain from Sentry).
-        val cause = Exception("isConnected failed: ETIMEDOUT (Connection timed out)")
-        val top = Exception("some generic wrapper without a marker", cause)
-        assertTrue(top.isExpectedConnectivityError())
-    }
-
-    @Test
-    fun connectionRefusedIsExpected() {
-        assertTrue(Exception("Connection refused").isExpectedConnectivityError())
-        assertTrue(Exception("ECONNREFUSED (Connection refused)").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun connectionResetIsExpected() {
-        // Exact shape from Sentry 1.0.15: the phone was on mobile data with a VPN
-        // active while pointed at a LAN address (192.168.1.100) it cannot reach.
-        assertTrue(SocketException("Connection reset").isExpectedConnectivityError())
-        assertTrue(Exception("ECONNRESET (Connection reset by peer)").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun severedSocketMessagesAreExpected() {
-        assertTrue(Exception("Software caused connection abort").isExpectedConnectivityError())
-        assertTrue(Exception("Broken pipe").isExpectedConnectivityError())
-        assertTrue(Exception("Network is unreachable").isExpectedConnectivityError())
-        assertTrue(Exception("EHOSTUNREACH (No route to host)").isExpectedConnectivityError())
-        assertTrue(
-            Exception("unexpected end of stream on http://192.168.1.100:8765/...")
-                .isExpectedConnectivityError()
-        )
-    }
-
-    @Test
-    fun connectionResetInCauseIsExpected() {
-        val top = Exception("nothing useful here", SocketException("Connection reset"))
-        assertTrue(top.isExpectedConnectivityError())
-    }
+    // ── shouldReportAsNonFatal ───────────────────────────────────────────────
 
     @Test
     fun connectionResetIsNotReportedAsNonFatal() {
         assertFalse(SocketException("Connection reset").shouldReportAsNonFatal())
-    }
-
-    @Test
-    fun unresolvedHostIsExpected() {
-        assertTrue(Exception("Unable to resolve host \"nope.local\"").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun iosNsurlNotConnectedIsExpected() {
-        assertTrue(Exception("Error Domain=NSURLErrorDomain Code=-1009 not connected").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun wsUpgradeRejectedIsExpected() {
-        assertTrue(Exception("Expected HTTP 101 response but was '504 Gateway Timeout'").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun classNameMatchIsExpected() {
-        // Message has no marker; classification must come from the exception's simpleName.
-        assertTrue(ConnectException("boom").isExpectedConnectivityError())
-        assertTrue(SocketTimeoutException("boom").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun classNameMatchInCauseIsExpected() {
-        val top = Exception("nothing useful here", ConnectException("boom"))
-        assertTrue(top.isExpectedConnectivityError())
-    }
-
-    @Test
-    fun genuineBugIsNotExpected() {
-        assertFalse(IllegalStateException("index 5 out of bounds for length 3").isExpectedConnectivityError())
-        assertFalse(Exception("Unexpected server payload shape").isExpectedConnectivityError())
-    }
-
-    @Test
-    fun nullMessageNoCauseIsNotExpected() {
-        assertFalse(Exception().isExpectedConnectivityError())
-    }
-
-    @Test
-    fun deepCauseChainWithoutMarkersTerminates() {
-        // A chain longer than the walk depth with no markers stays false and doesn't hang.
-        var e: Throwable = Exception("leaf")
-        repeat(20) { i -> e = Exception("wrap$i", e) }
-        assertFalse(e.isExpectedConnectivityError())
     }
 
     // ── toFriendlyNetworkMessage ─────────────────────────────────────────────

@@ -366,9 +366,11 @@ applied in the module's own `plugins { }` block, named as the desktop's are:
 | `cp.coverage-floors` | the JaCoCo floor: **85% on all six counters**; a module names only a counter it cannot meet yet in `extra["coverageFloors"]` (see `composeApp`) |
 | `cp.kmp-coverage` | for a KMP module: `jacocoTestCoverageVerification` over the module's own `jacocoTestReport` |
 | `cp.test` | for a JVM module: JUnit Platform, a 10-minute timeout, the JaCoCo report and floor |
+| `cp.kmp-module` | a whole KMP library: the five targets, the Android library settings, `cp.detekt`, and the JVM + Android `jacocoTestReport` held to the floor. The namespace is `…churchpresentermobile.<module>` |
 
-- ✅ A new module applies `cp.detekt` and either `cp.kmp-coverage` or `cp.test`.
-  Do not re-declare a detekt block or a verification task in a module.
+- ✅ A new KMP module applies `cp.kmp-module` (see `theme/` and `diagnostics/`);
+  a JVM one applies `cp.detekt` and `cp.test`. Do not re-declare targets, a
+  detekt block or a verification task in a module.
 - 📊 `./gradlew coverageFloors` prints every module's floor as CSV; the
   pull-request coverage table reads it, so the number shown is the one enforced.
 

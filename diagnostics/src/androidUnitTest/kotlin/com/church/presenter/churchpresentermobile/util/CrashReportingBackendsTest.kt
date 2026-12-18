@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.util
 
-import com.church.presenter.churchpresentermobile.model.initSettingsContext
-import com.church.presenter.churchpresentermobile.testutil.RecordingContext
+import android.content.Context
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import io.mockk.every
 import io.mockk.mockk
@@ -117,7 +116,7 @@ class CrashReportingBackendsTest {
         // Closed is closed: without re-initialising, a user who toggled the
         // setting off and on again would silently never report anything more.
         // Crashlytics collection stays off regardless (CHURCH-PRESENTER-MOBILE-1P).
-        initSettingsContext(RecordingContext())
+        initAppContext(anyContext())
 
         CrashReporting.setEnabled(true)
 
@@ -225,7 +224,7 @@ class CrashReportingBackendsTest {
 
     @Test
     fun `turning reporting on survives a Sentry that will not start`() {
-        initSettingsContext(RecordingContext())
+        initAppContext(anyContext())
         every {
             SentryAndroid.init(any(), any<Sentry.OptionsConfiguration<SentryAndroidOptions>>())
         } throws IllegalStateException("no context")
@@ -244,3 +243,6 @@ class CrashReportingBackendsTest {
         CrashReporting.recordException(RuntimeException("still fine"))
     }
 }
+
+/** A Context nothing reads from: Sentry's init is intercepted, so it is only passed along. */
+private fun anyContext(): Context = mockk(relaxed = true)

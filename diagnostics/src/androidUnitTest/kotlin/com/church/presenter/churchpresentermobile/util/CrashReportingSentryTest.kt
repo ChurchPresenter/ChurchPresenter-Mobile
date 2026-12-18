@@ -1,7 +1,8 @@
 package com.church.presenter.churchpresentermobile.util
 
-import com.church.presenter.churchpresentermobile.testutil.RecordingContext
+import android.content.Context
 import io.mockk.every
+import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.slot
 import io.mockk.unmockkAll
@@ -41,12 +42,12 @@ class CrashReportingSentryTest {
     fun unmock() = unmockkAll()
 
     /** The options the app configures Sentry with, without starting it. */
-    private fun configuredOptions(): SentryAndroidOptions {
+    private fun configuredOptions(release: String = "9.9.9", debug: Boolean = false): SentryAndroidOptions {
         val configuration = slot<Sentry.OptionsConfiguration<SentryAndroidOptions>>()
         mockkStatic(SentryAndroid::class)
         every { SentryAndroid.init(any(), capture(configuration)) } returns Unit
 
-        CrashReporting.initSentry(RecordingContext())
+        CrashReporting.initSentry(anyContext(), release, debug)
 
         return SentryAndroidOptions().also { configuration.captured.configure(it) }
     }
@@ -69,12 +70,13 @@ class CrashReportingSentryTest {
 
     @Test
     fun `the release is the app version, so a report names the build it came from`() {
-        assertEquals(appVersion, configuredOptions().release)
+        assertEquals("1.2.3", configuredOptions(release = "1.2.3").release)
     }
 
     @Test
     fun `developer and store builds are reported as separate environments`() {
-        assertTrue(configuredOptions().environment in setOf("development", "production"))
+        assertEquals("development", configuredOptions(debug = true).environment)
+        assertEquals("production", configuredOptions(debug = false).environment)
     }
 
     @Test
@@ -91,9 +93,8 @@ class CrashReportingSentryTest {
     fun `a store build spends no quota on performance tracing`() {
         // Tracing draws on a separate quota from error events, and the
         // auto-instrumented activity/app-start transactions are not used.
-        val rate = configuredOptions().tracesSampleRate
-
-        assertEquals(if (isDebugBuild) 1.0 else 0.0, rate)
+        assertEquals(0.0, configuredOptions(debug = false).tracesSampleRate)
+        assertEquals(1.0, configuredOptions(debug = true).tracesSampleRate)
     }
 
     // ── What is thrown away ──────────────────────────────────────────────
@@ -146,3 +147,6 @@ class CrashReportingSentryTest {
         assertNotNull(filtered(IllegalArgumentException("server returned an unknown slide kind")))
     }
 }
+
+/** A Context nothing reads from: Sentry's init is intercepted, so it is only passed along. */
+private fun anyContext(): Context = mockk(relaxed = true)
