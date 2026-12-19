@@ -6,14 +6,11 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 **The build's own detekt rules, copied from the ChurchPresenter desktop app's `:detekt-rules`** so
 both repos fail on the same things. Change a rule there first, then copy it here, as with
-`:signage-core`.
+`:signage-core`. The desktop's `ThemeTokensOnly` is left out here on purpose.
 
 - `BlockingCallOnEventThread` (`live-safe`): file, network, decode and sleep calls inside a
   composable, which runs on the main thread. A call that must stay is a line of
   `config/architecture/live-safe-allowed.txt` — ask before adding one.
-- `ThemeTokensOnly` (`theme-tokens`): a Material import, or a color, corner shape, corner radius,
-  text size or font family literal. `:theme` and `:composables` are excluded in
-  `config/detekt/detekt.yml`.
 - `HardcodedUserText` (`user-text`): a string literal handed to `Text`, or to a
   `contentDescription`, `placeholder`, `supportingText` or `tooltip` argument.
 

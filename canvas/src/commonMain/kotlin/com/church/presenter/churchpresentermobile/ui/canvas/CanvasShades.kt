@@ -1,6 +1,5 @@
 // The colors of what is drawn on the page, which the operator picks and which are projected as
 // they are: page content, not the app's chrome, so they are not theme tokens.
-@file:Suppress("ThemeTokensOnly")
 
 package com.church.presenter.churchpresentermobile.ui.canvas
 

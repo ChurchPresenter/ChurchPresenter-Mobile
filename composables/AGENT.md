@@ -32,8 +32,8 @@ and `../CODING_STANDARDS.md` still apply; this file adds what is particular to t
 - 🏷️ **Standard names**: the design board's Compose signature, which is the desktop
   module's name (`StandardButton`, `SegmentedButton`, `AlertDialog`, `LinearProgress`…)
   or Material's. Never a name invented for one screen.
-- 🧱 **Foundation, not Material components.** `BasicText`, `BasicTextField`, `Box`,
-  `clickable`, foundation `Dialog`. Every color, radius, type style, spacing and shadow
+- 🧱 **Built on Material 3, restyled**, with `material3.Text` and `material3.Icon` for text and
+  icons; foundation only where Material has nothing that fits. Every color, radius, type style, spacing and shadow
   from `AppTheme`; a measurement the theme's scale doesn't carry goes in `defaults/`.
 - 👆 **Every clickable** takes `onClick, modifier = Modifier, interactionSource = remember { … }`
   in that order, then its options.

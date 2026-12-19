@@ -1,7 +1,7 @@
 // The build's own detekt rules, copied from the ChurchPresenter desktop app's :detekt-rules so
-// both repos fail on the same things: ThemeTokensOnly (`theme-tokens`), HardcodedUserText
-// (`user-text`) and BlockingCallOnEventThread (`live-safe`). On no classpath of the app: each
-// module's detekt loads the jar as a plugin. See AGENT.md here.
+// both repos fail on the same things: HardcodedUserText (`user-text`) and
+// BlockingCallOnEventThread (`live-safe`). On no classpath of the app: each module's detekt loads
+// the jar as a plugin. See AGENT.md here.
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 

@@ -35,8 +35,6 @@ The package is `com.church.presenter.churchpresentermobile.ui`, the one these fi
   `:composables` instead; a helper only one screen uses belongs with that screen.
 - **Tags take plain values, not app types.** `UiTags` cannot see `:composeApp`, so a tag for an
   app type takes its name: `UiTags.settingsSection(section.name)`.
-- **`ThemeTokensOnly` applies here**, unlike in `:composeApp`: no Material components, no literal
-  colors, shapes or text sizes.
 - **Known overlap:** `EmptyState` here and `:composables`' `feedback/EmptyState` do the same job.
   Every caller uses this one; moving them to the shared component is its own change.
 
