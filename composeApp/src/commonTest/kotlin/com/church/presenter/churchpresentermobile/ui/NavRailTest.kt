@@ -108,4 +108,21 @@ class NavRailTest {
 
         reversed.forEach { assertTrue(exists(UiTags.tab(it))) }
     }
+
+    @Test
+    fun theRailsHamburgerOpensTheSchedule() = runComposeUiTest {
+        var opened = 0
+        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = { opened++ }) }
+
+        click(UiTags.HEADER_MENU)
+
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun theRailHasNoHamburgerWithoutADrawerToOpen() = runComposeUiTest {
+        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}) }
+
+        assertFalse(exists(UiTags.HEADER_MENU))
+    }
 }

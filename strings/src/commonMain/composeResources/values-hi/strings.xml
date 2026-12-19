@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">अभी इससे जुड़ रहा है:</string>
     <string name="settings_reset_to_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="settings_draft_url_label">सहेजने के बाद इससे जुड़ेगा:</string>
-    <string name="settings_check_status">सर्वर स्थिति जाँचें</string>
     <string name="settings_developer_section">डेवलपर</string>
     <string name="settings_send_test_error">Sentry को परीक्षण त्रुटि भेजें</string>
     <string name="settings_test_error_sent">✓ परीक्षण त्रुटि Sentry को भेजी गई</string>
     <string name="settings_check_status_description">सर्वर स्थिति जाँचें</string>
     <string name="settings_status_recheck">फिर से जाँचें</string>
-    <string name="settings_status_server_version">सर्वर: %1$s</string>
-    <string name="settings_status_mobile_version">मोबाइल: %1$s</string>
     <string name="settings_status_api_key_enabled">API कुंजी: सक्षम</string>
     <string name="settings_status_api_key_none">API कुंजी: कोई नहीं</string>
     <string name="settings_status_endpoints">एंडपॉइंट</string>
     <string name="settings_status_bibles">बाइबल</string>
     <string name="settings_status_songbooks">भजन पुस्तकें</string>
-    <string name="settings_status_none">कोई नहीं</string>
     <string name="status_connecting">सर्वर से जुड़ रहा है…</string>
     <string name="status_connected">सर्वर जुड़ गया</string>
     <string name="status_continue">जारी रखें</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">लाइव</string>
     <string name="live_state_blank">खाली</string>
     <string name="live_state_off">बंद</string>
-    <string name="settings_tvs_section">टीवी</string>
-    <string name="settings_section_tvs_subtitle">कंप्यूटर को टीवी पर दिखाएँ</string>
     <string name="tv_picker_title">टीवी</string>
     <string name="tv_picker_hint">टीवी पर ChurchPresenter खोलें। वह अपने आप यहाँ दिखेगा।</string>
     <string name="tv_picker_needs_source">टीवी पर भेजने के लिए प्रस्तुति शुरू करें।</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">अनुमति नहीं है</string>
     <string name="settings_on_the_computer">कंप्यूटर पर</string>
     <string name="settings_none_found">कोई नहीं मिला</string>
-    <string name="settings_tvs_on_wifi">इस Wi‑Fi पर टीवी</string>
     <string name="settings_device_preview">पूर्वावलोकन · कंप्यूटर पर</string>
     <string name="settings_device_preview_title">“%1$s” कनेक्ट करना चाहता है</string>
     <string name="settings_device_preview_body">इस डिवाइस को ChurchPresenter नियंत्रित करने की अनुमति दें?</string>

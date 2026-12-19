@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Şu anda bağlanılan:</string>
     <string name="settings_reset_to_default">Varsayılana sıfırla</string>
     <string name="settings_draft_url_label">Kaydettikten sonra bağlanılacak:</string>
-    <string name="settings_check_status">Sunucu durumunu kontrol et</string>
     <string name="settings_developer_section">Geliştirici</string>
     <string name="settings_send_test_error">Sentry'ye test hatası gönder</string>
     <string name="settings_test_error_sent">✓ Test hatası Sentry'ye gönderildi</string>
     <string name="settings_check_status_description">Sunucu durumunu kontrol et</string>
     <string name="settings_status_recheck">Yeniden kontrol et</string>
-    <string name="settings_status_server_version">Sunucu: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">API anahtarı: etkin</string>
     <string name="settings_status_api_key_none">API anahtarı: yok</string>
     <string name="settings_status_endpoints">Uç noktalar</string>
     <string name="settings_status_bibles">Kutsal Kitaplar</string>
     <string name="settings_status_songbooks">İlahi kitapları</string>
-    <string name="settings_status_none">yok</string>
     <string name="status_connecting">Sunucuya bağlanılıyor…</string>
     <string name="status_connected">Sunucuya bağlanıldı</string>
     <string name="status_continue">Devam et</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">CANLI</string>
     <string name="live_state_blank">KARART</string>
     <string name="live_state_off">KAPALI</string>
-    <string name="settings_tvs_section">Televizyonlar</string>
-    <string name="settings_section_tvs_subtitle">Bilgisayarı bir televizyonda göster</string>
     <string name="tv_picker_title">Televizyonlar</string>
     <string name="tv_picker_hint">Televizyonda ChurchPresenter’ı açın. Burada kendiliğinden görünür.</string>
     <string name="tv_picker_needs_source">Bir televizyona göndermek için sunuma başlayın.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">İzin verilmedi</string>
     <string name="settings_on_the_computer">Bilgisayarda</string>
     <string name="settings_none_found">Bulunamadı</string>
-    <string name="settings_tvs_on_wifi">Bu Wi‑Fi ağındaki televizyonlar</string>
     <string name="settings_device_preview">Önizleme · bilgisayarda</string>
     <string name="settings_device_preview_title">“%1$s” bağlanmak istiyor</string>
     <string name="settings_device_preview_body">Bu cihazın ChurchPresenter’ı kontrol etmesine izin verilsin mi?</string>

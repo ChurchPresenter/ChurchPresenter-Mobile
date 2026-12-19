@@ -238,20 +238,16 @@
     <string name="settings_active_url_label">Conectando atualmente a:</string>
     <string name="settings_reset_to_default">Restaurar padrão</string>
     <string name="settings_draft_url_label">Conectará a isto após salvar:</string>
-    <string name="settings_check_status">Verificar status do servidor</string>
     <string name="settings_developer_section">Desenvolvedor</string>
     <string name="settings_send_test_error">Enviar erro de teste ao Sentry</string>
     <string name="settings_test_error_sent">✓ Erro de teste enviado ao Sentry</string>
     <string name="settings_check_status_description">Verificar status do servidor</string>
     <string name="settings_status_recheck">Verificar novamente</string>
-    <string name="settings_status_server_version">Servidor: %1$s</string>
-    <string name="settings_status_mobile_version">Mobile: %1$s</string>
     <string name="settings_status_api_key_enabled">Chave de API: ativada</string>
     <string name="settings_status_api_key_none">Chave de API: nenhuma</string>
     <string name="settings_status_endpoints">Endpoints</string>
     <string name="settings_status_bibles">Bíblias</string>
     <string name="settings_status_songbooks">Hinários</string>
-    <string name="settings_status_none">nenhum</string>
 
     <!-- Status Screen -->
     <string name="status_connecting">Conectando ao servidor…</string>
@@ -1374,8 +1370,6 @@
     <string name="live_state_live">AO VIVO</string>
     <string name="live_state_blank">EM BRANCO</string>
     <string name="live_state_off">DESLIGADO</string>
-    <string name="settings_tvs_section">TVs</string>
-    <string name="settings_section_tvs_subtitle">Mostrar o computador numa TV</string>
     <string name="tv_picker_title">TVs</string>
     <string name="tv_picker_hint">Abra o ChurchPresenter na TV. Ela aparece aqui sozinha.</string>
     <string name="tv_picker_needs_source">Comece a apresentar para enviar a uma TV.</string>
@@ -1486,7 +1480,6 @@
     <string name="settings_not_allowed">Não permitido</string>
     <string name="settings_on_the_computer">No computador</string>
     <string name="settings_none_found">Nenhum encontrado</string>
-    <string name="settings_tvs_on_wifi">TVs nesta rede Wi‑Fi</string>
     <string name="settings_device_preview">Prévia · no computador</string>
     <string name="settings_device_preview_title">“%1$s” quer se conectar</string>
     <string name="settings_device_preview_body">Permitir que este dispositivo controle o ChurchPresenter?</string>

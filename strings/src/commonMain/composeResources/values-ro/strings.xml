@@ -238,20 +238,16 @@
     <string name="settings_active_url_label">Conectare curentă la:</string>
     <string name="settings_reset_to_default">Resetează la valorile implicite</string>
     <string name="settings_draft_url_label">Se va conecta la, după salvare:</string>
-    <string name="settings_check_status">Verifică starea serverului</string>
     <string name="settings_developer_section">Dezvoltator</string>
     <string name="settings_send_test_error">Trimite eroare de test către Sentry</string>
     <string name="settings_test_error_sent">✓ Eroare de test trimisă către Sentry</string>
     <string name="settings_check_status_description">Verifică starea serverului</string>
     <string name="settings_status_recheck">Reverifică</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">Cheie API: activată</string>
     <string name="settings_status_api_key_none">Cheie API: niciuna</string>
     <string name="settings_status_endpoints">Endpoint-uri</string>
     <string name="settings_status_bibles">Biblii</string>
     <string name="settings_status_songbooks">Cărți de cântece</string>
-    <string name="settings_status_none">niciuna</string>
 
     <!-- Status Screen -->
     <string name="status_connecting">Se conectează la server…</string>
@@ -1374,8 +1370,6 @@
     <string name="live_state_live">LIVE</string>
     <string name="live_state_blank">GOL</string>
     <string name="live_state_off">OPRIT</string>
-    <string name="settings_tvs_section">Televizoare</string>
-    <string name="settings_section_tvs_subtitle">Afișează computerul pe un televizor</string>
     <string name="tv_picker_title">Televizoare</string>
     <string name="tv_picker_hint">Deschideți ChurchPresenter pe televizor. Apare aici singur.</string>
     <string name="tv_picker_needs_source">Începeți prezentarea pentru a trimite la un televizor.</string>
@@ -1486,7 +1480,6 @@
     <string name="settings_not_allowed">Nepermis</string>
     <string name="settings_on_the_computer">Pe computer</string>
     <string name="settings_none_found">Nimic găsit</string>
-    <string name="settings_tvs_on_wifi">Televizoare în această rețea Wi‑Fi</string>
     <string name="settings_device_preview">Previzualizare · pe computer</string>
     <string name="settings_device_preview_title">„%1$s” vrea să se conecteze</string>
     <string name="settings_device_preview_body">Permiteți acestui dispozitiv să controleze ChurchPresenter?</string>

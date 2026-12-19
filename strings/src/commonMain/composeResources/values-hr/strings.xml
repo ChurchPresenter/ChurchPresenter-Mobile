@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Trenutno se povezuje s:</string>
     <string name="settings_reset_to_default">Vrati na zadano</string>
     <string name="settings_draft_url_label">Nakon spremanja povezat će se s:</string>
-    <string name="settings_check_status">Provjeri status poslužitelja</string>
     <string name="settings_developer_section">Razvojni programer</string>
     <string name="settings_send_test_error">Pošalji testnu grešku u Sentry</string>
     <string name="settings_test_error_sent">✓ Testna greška poslana u Sentry</string>
     <string name="settings_check_status_description">Provjeri status poslužitelja</string>
     <string name="settings_status_recheck">Provjeri ponovno</string>
-    <string name="settings_status_server_version">Poslužitelj: %1$s</string>
-    <string name="settings_status_mobile_version">Mobilni: %1$s</string>
     <string name="settings_status_api_key_enabled">API ključ: uključen</string>
     <string name="settings_status_api_key_none">API ključ: nema</string>
     <string name="settings_status_endpoints">Krajnje točke</string>
     <string name="settings_status_bibles">Biblije</string>
     <string name="settings_status_songbooks">Pjesmarice</string>
-    <string name="settings_status_none">nema</string>
     <string name="status_connecting">Povezivanje s poslužiteljem…</string>
     <string name="status_connected">Poslužitelj povezan</string>
     <string name="status_continue">Nastavi</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">UŽIVO</string>
     <string name="live_state_blank">PRAZNO</string>
     <string name="live_state_off">ISKLJ.</string>
-    <string name="settings_tvs_section">Televizori</string>
-    <string name="settings_section_tvs_subtitle">Prikažite računalo na televizoru</string>
     <string name="tv_picker_title">Televizori</string>
     <string name="tv_picker_hint">Otvorite ChurchPresenter na televizoru. Sam će se pojaviti ovdje.</string>
     <string name="tv_picker_needs_source">Započnite prezentaciju da biste slali na televizor.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Nije dopušteno</string>
     <string name="settings_on_the_computer">Na računalu</string>
     <string name="settings_none_found">Ništa nije pronađeno</string>
-    <string name="settings_tvs_on_wifi">Televizori na ovoj Wi‑Fi mreži</string>
     <string name="settings_device_preview">Pregled · na računalu</string>
     <string name="settings_device_preview_title">„%1$s” se želi povezati</string>
     <string name="settings_device_preview_body">Dopustiti ovom uređaju da upravlja ChurchPresenterom?</string>

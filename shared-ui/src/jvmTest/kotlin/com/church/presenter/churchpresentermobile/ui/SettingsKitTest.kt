@@ -82,6 +82,7 @@ class SettingsKitTest {
         showScreen {
             scanner = LocalQrScanner.current
             scanner.button({}, Modifier)
+            scanner.launcher({}) { error("a button was drawn with no camera behind it") }
         }
 
         assertFalse(scanner.hasCamera)
@@ -96,6 +97,25 @@ class SettingsKitTest {
         showScreen { scanner.button({ read = it }, Modifier.testTag("scan")) }
 
         onNodeWithTag("scan").performClick()
+
+        assertEquals("code", read)
+    }
+
+    @Test
+    fun aScreenCanDrawTheScanButtonItself() = runComposeUiTest {
+        var read = ""
+        val scanner = QrScanner(
+            hasCamera = true,
+            launcher = { onScanned, button -> button { onScanned("code") } },
+            button = { _, _ -> },
+        )
+        showScreen {
+            scanner.launcher({ read = it }) { launch ->
+                StandardButton(text = "Scan", onClick = launch, modifier = Modifier.testTag("own"))
+            }
+        }
+
+        onNodeWithTag("own").performClick()
 
         assertEquals("code", read)
     }

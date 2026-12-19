@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Kasalukuyang kumokonekta sa:</string>
     <string name="settings_reset_to_default">I-reset sa default</string>
     <string name="settings_draft_url_label">Kokonekta pagkatapos mag-save:</string>
-    <string name="settings_check_status">Tingnan ang status ng server</string>
     <string name="settings_developer_section">Developer</string>
     <string name="settings_send_test_error">Magpadala ng test error sa Sentry</string>
     <string name="settings_test_error_sent">✓ Naipadala ang test error sa Sentry</string>
     <string name="settings_check_status_description">Tingnan ang status ng server</string>
     <string name="settings_status_recheck">Tingnan muli</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobile: %1$s</string>
     <string name="settings_status_api_key_enabled">API key: naka-on</string>
     <string name="settings_status_api_key_none">API key: wala</string>
     <string name="settings_status_endpoints">Mga endpoint</string>
     <string name="settings_status_bibles">Mga Bibliya</string>
     <string name="settings_status_songbooks">Mga aklat ng awit</string>
-    <string name="settings_status_none">wala</string>
     <string name="status_connecting">Kumokonekta sa server…</string>
     <string name="status_connected">Nakakonekta ang server</string>
     <string name="status_continue">Magpatuloy</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">LIVE</string>
     <string name="live_state_blank">BLANKO</string>
     <string name="live_state_off">OFF</string>
-    <string name="settings_tvs_section">Mga TV</string>
-    <string name="settings_section_tvs_subtitle">Ipakita ang computer sa TV</string>
     <string name="tv_picker_title">Mga TV</string>
     <string name="tv_picker_hint">Buksan ang ChurchPresenter sa TV. Kusa itong lilitaw dito.</string>
     <string name="tv_picker_needs_source">Magsimulang mag-present para magpadala sa TV.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Hindi pinapayagan</string>
     <string name="settings_on_the_computer">Sa kompyuter</string>
     <string name="settings_none_found">Walang nakita</string>
-    <string name="settings_tvs_on_wifi">Mga TV sa Wi‑Fi na ito</string>
     <string name="settings_device_preview">Preview · sa kompyuter</string>
     <string name="settings_device_preview_title">Gustong kumonekta ng “%1$s”</string>
     <string name="settings_device_preview_body">Payagan ang device na ito na kontrolin ang ChurchPresenter?</string>

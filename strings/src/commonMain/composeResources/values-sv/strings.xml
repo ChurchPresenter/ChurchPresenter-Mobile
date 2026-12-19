@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Ansluter för närvarande till:</string>
     <string name="settings_reset_to_default">Återställ till standard</string>
     <string name="settings_draft_url_label">Ansluter till efter att du sparat:</string>
-    <string name="settings_check_status">Kontrollera serverstatus</string>
     <string name="settings_developer_section">Utvecklare</string>
     <string name="settings_send_test_error">Skicka testfel till Sentry</string>
     <string name="settings_test_error_sent">✓ Testfel skickat till Sentry</string>
     <string name="settings_check_status_description">Kontrollera serverstatus</string>
     <string name="settings_status_recheck">Kontrollera igen</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">API-nyckel: aktiverad</string>
     <string name="settings_status_api_key_none">API-nyckel: ingen</string>
     <string name="settings_status_endpoints">Slutpunkter</string>
     <string name="settings_status_bibles">Biblar</string>
     <string name="settings_status_songbooks">Sångböcker</string>
-    <string name="settings_status_none">inga</string>
     <string name="status_connecting">Ansluter till servern…</string>
     <string name="status_connected">Servern ansluten</string>
     <string name="status_continue">Fortsätt</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">LIVE</string>
     <string name="live_state_blank">TOM</string>
     <string name="live_state_off">AV</string>
-    <string name="settings_tvs_section">TV-apparater</string>
-    <string name="settings_section_tvs_subtitle">Visa datorn på en TV</string>
     <string name="tv_picker_title">TV-apparater</string>
     <string name="tv_picker_hint">Öppna ChurchPresenter på TV:n. Den dyker upp här av sig själv.</string>
     <string name="tv_picker_needs_source">Börja presentera för att skicka till en TV.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Inte tillåtet</string>
     <string name="settings_on_the_computer">På datorn</string>
     <string name="settings_none_found">Inga hittades</string>
-    <string name="settings_tvs_on_wifi">TV-apparater i det här Wi‑Fi-nätet</string>
     <string name="settings_device_preview">Förhandsvisning · på datorn</string>
     <string name="settings_device_preview_title">”%1$s” vill ansluta</string>
     <string name="settings_device_preview_body">Tillåta den här enheten att styra ChurchPresenter?</string>

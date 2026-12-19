@@ -1,8 +1,21 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.BottomTabBar
+import com.church.presenter.churchpresentermobile.ui.GearButton
+import com.church.presenter.churchpresentermobile.ui.NavRail
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import kotlin.test.Test
 
@@ -61,5 +74,31 @@ class ChromeScreenshotTest {
     fun headerCompact() = screenshot("screen-header__compact") {
         // What a pushed detail screen uses: a back arrow and no gear.
         ScreenHeader(title = "Settings", onBack = {})
+    }
+
+    @Test
+    fun shellCorners() = screenshot(
+        name = "shell-tablet__corners",
+        width = null,
+        surface = Screenshots.TABLET_SURFACE,
+    ) {
+        // Where the hamburger and the gear live beside a rail: the rail's
+        // top-left and the window's top-right, not each pane's header.
+        Row(Modifier.fillMaxSize()) {
+            NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = {})
+            Box(Modifier.weight(1f).fillMaxSize()) {
+                Row(Modifier.fillMaxSize()) {
+                    Column(Modifier.width(380.dp).fillMaxHeight()) { ScreenHeader(title = "Songs") }
+                    VerticalDivider(fullHeight = true)
+                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                        ScreenHeader(title = "Amazing Grace", subtitle = "Hymns")
+                    }
+                }
+                GearButton(
+                    onClick = {},
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp),
+                )
+            }
+        }
     }
 }

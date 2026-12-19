@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Yhdistetään parhaillaan:</string>
     <string name="settings_reset_to_default">Palauta oletus</string>
     <string name="settings_draft_url_label">Yhdistetään tallennuksen jälkeen:</string>
-    <string name="settings_check_status">Tarkista palvelimen tila</string>
     <string name="settings_developer_section">Kehittäjä</string>
     <string name="settings_send_test_error">Lähetä testivirhe Sentryyn</string>
     <string name="settings_test_error_sent">✓ Testivirhe lähetetty Sentryyn</string>
     <string name="settings_check_status_description">Tarkista palvelimen tila</string>
     <string name="settings_status_recheck">Tarkista uudelleen</string>
-    <string name="settings_status_server_version">Palvelin: %1$s</string>
-    <string name="settings_status_mobile_version">Mobiili: %1$s</string>
     <string name="settings_status_api_key_enabled">API-avain: käytössä</string>
     <string name="settings_status_api_key_none">API-avain: ei mitään</string>
     <string name="settings_status_endpoints">Päätepisteet</string>
     <string name="settings_status_bibles">Raamatut</string>
     <string name="settings_status_songbooks">Laulukirjat</string>
-    <string name="settings_status_none">ei mitään</string>
     <string name="status_connecting">Yhdistetään palvelimeen…</string>
     <string name="status_connected">Palvelin yhdistetty</string>
     <string name="status_continue">Jatka</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">SUORA</string>
     <string name="live_state_blank">MUSTA</string>
     <string name="live_state_off">POIS</string>
-    <string name="settings_tvs_section">Televisiot</string>
-    <string name="settings_section_tvs_subtitle">Näytä tietokone televisiossa</string>
     <string name="tv_picker_title">Televisiot</string>
     <string name="tv_picker_hint">Avaa ChurchPresenter televisiossa. Se ilmestyy tähän itsestään.</string>
     <string name="tv_picker_needs_source">Aloita esitys lähettääksesi televisioon.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Ei sallittu</string>
     <string name="settings_on_the_computer">Tietokoneella</string>
     <string name="settings_none_found">Ei löytynyt</string>
-    <string name="settings_tvs_on_wifi">Televisiot tässä Wi‑Fi-verkossa</string>
     <string name="settings_device_preview">Esikatselu · tietokoneella</string>
     <string name="settings_device_preview_title">”%1$s” haluaa muodostaa yhteyden</string>
     <string name="settings_device_preview_body">Sallitaanko tämän laitteen ohjata ChurchPresenteria?</string>

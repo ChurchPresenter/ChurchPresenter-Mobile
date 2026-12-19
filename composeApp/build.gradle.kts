@@ -493,11 +493,9 @@ val composeUiTestPackage = "com.church.presenter.churchpresentermobile.ui.*"
 // every await times out. They run in full on jvmTest — the run JaCoCo measures —
 // so this costs no coverage and no assertion, only a duplicate run.
 val viewModelBackedUiTests = listOf(
-    "com.church.presenter.churchpresentermobile.ui.LearnSectionTest",
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerTest",
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerRowTest",
     "com.church.presenter.churchpresentermobile.ui.SongsTableTest",
-    "com.church.presenter.churchpresentermobile.ui.SettingsStatusDialogTest",
     "com.church.presenter.churchpresentermobile.ui.BibleTabTest",
     // The shell test composes the WHOLE app, which starts a real status check
     // and waits for it. On the single-threaded wasm runtime that request cannot
@@ -867,6 +865,7 @@ kotlin {
             implementation(project(":local-content"))
             implementation(project(":qa"))
             implementation(project(":settings"))
+            implementation(project(":settings-pages"))
             implementation(project(":setup"))
             implementation(project(":shared-ui"))
             implementation(project(":slides"))

@@ -384,7 +384,6 @@ object UiTags {
     const val SETTINGS_COMPUTER_SECTION = "settings:computerSection"
     const val SETTINGS_MODE_SECTION = "settings:modeSection"
     const val SETTINGS_DISPLAY_SECTION = "settings:displaySection"
-    const val SETTINGS_TVS_SECTION = "settings:tvsSection"
     const val TOAST_HOST = "toastHost"
     const val SETTINGS_TEST_ERROR = "settings:testError"
     const val SETTINGS_TEST_ERROR_SENT = "settings:testErrorSent"
@@ -405,20 +404,6 @@ object UiTags {
 
     const val MODE_SWITCH_CONFIRM = "settings:modeSwitch:confirm"
     const val MODE_SWITCH_CANCEL = "settings:modeSwitch:cancel"
-
-    // ── The server-status dialog ─────────────────────────────────────────
-    const val STATUS_DIALOG_CLOSE = "statusDialog:close"
-    const val STATUS_DIALOG_RECHECK = "statusDialog:recheck"
-    const val STATUS_DIALOG_LOADING = "statusDialog:loading"
-    const val STATUS_DIALOG_ERROR = "statusDialog:error"
-    const val STATUS_DIALOG_UNAUTHORIZED = "statusDialog:unauthorized"
-    const val STATUS_DIALOG_NOT_CHURCHPRESENTER = "statusDialog:NOT_CHURCH_PRESENTER"
-    const val STATUS_DIALOG_CONNECTED = "statusDialog:connected"
-    const val STATUS_DIALOG_PERMISSIONS = "statusDialog:permissions"
-    const val STATUS_DIALOG_BIBLES = "statusDialog:bibles"
-    const val STATUS_DIALOG_SONGBOOKS = "statusDialog:songbooks"
-    const val STATUS_DIALOG_WARNINGS = "statusDialog:warnings"
-    const val STATUS_DIALOG_SERVER_VERSION = "statusDialog:serverVersion"
 
     // ── The announcement composer's styling half ─────────────────────────
     const val ANNOUNCE_PREVIEW = "announce:preview"

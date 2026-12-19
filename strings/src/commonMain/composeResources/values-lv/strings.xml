@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Pašlaik savienojas ar:</string>
     <string name="settings_reset_to_default">Atiestatīt uz noklusējumu</string>
     <string name="settings_draft_url_label">Pēc saglabāšanas savienosies ar:</string>
-    <string name="settings_check_status">Pārbaudīt servera statusu</string>
     <string name="settings_developer_section">Izstrādātājam</string>
     <string name="settings_send_test_error">Nosūtīt testa kļūdu uz Sentry</string>
     <string name="settings_test_error_sent">✓ Testa kļūda nosūtīta uz Sentry</string>
     <string name="settings_check_status_description">Pārbaudīt servera statusu</string>
     <string name="settings_status_recheck">Pārbaudīt vēlreiz</string>
-    <string name="settings_status_server_version">Serveris: %1$s</string>
-    <string name="settings_status_mobile_version">Mobilais: %1$s</string>
     <string name="settings_status_api_key_enabled">API atslēga: ieslēgta</string>
     <string name="settings_status_api_key_none">API atslēga: nav</string>
     <string name="settings_status_endpoints">Galapunkti</string>
     <string name="settings_status_bibles">Bībeles</string>
     <string name="settings_status_songbooks">Dziesmu grāmatas</string>
-    <string name="settings_status_none">nav</string>
     <string name="status_connecting">Savienojas ar serveri…</string>
     <string name="status_connected">Serveris savienots</string>
     <string name="status_continue">Turpināt</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">TIEŠRAIDĒ</string>
     <string name="live_state_blank">TUKŠS</string>
     <string name="live_state_off">IZSLĒGTS</string>
-    <string name="settings_tvs_section">Televizori</string>
-    <string name="settings_section_tvs_subtitle">Rādīt datoru televizorā</string>
     <string name="tv_picker_title">Televizori</string>
     <string name="tv_picker_hint">Atveriet ChurchPresenter televizorā. Tas parādīsies šeit pats.</string>
     <string name="tv_picker_needs_source">Sāciet prezentēt, lai sūtītu uz televizoru.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Nav atļauts</string>
     <string name="settings_on_the_computer">Datorā</string>
     <string name="settings_none_found">Nekas nav atrasts</string>
-    <string name="settings_tvs_on_wifi">Televizori šajā Wi‑Fi tīklā</string>
     <string name="settings_device_preview">Priekšskatījums · datorā</string>
     <string name="settings_device_preview_title">“%1$s” vēlas izveidot savienojumu</string>
     <string name="settings_device_preview_body">Atļaut šai ierīcei vadīt ChurchPresenter?</string>

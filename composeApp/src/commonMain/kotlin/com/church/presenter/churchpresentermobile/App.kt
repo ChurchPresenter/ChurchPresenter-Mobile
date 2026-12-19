@@ -1437,6 +1437,8 @@ fun App(
             if (showSettings) {
                 SettingsScreen(
                     appSettings = appSettings,
+                    appVersion = appVersion,
+                    isDebugBuild = isDebugBuild,
                     initialSection = settingsSection,
                     displayPage = {
                         DisplaySettingsPage(
@@ -1560,7 +1562,11 @@ fun App(
 private fun AppFrame(themeMode: ThemeMode, content: @Composable () -> Unit) {
     val hasCamera = hasCameraAvailable()
     val scanner = remember(hasCamera) {
-        QrScanner(hasCamera) { onScanned, modifier -> QrScanButton(onScanned, modifier) }
+        QrScanner(
+            hasCamera = hasCamera,
+            launcher = { onScanned, button -> QrScanButton(onScanned, button = button) },
+            button = { onScanned, modifier -> QrScanButton(onScanned, modifier) },
+        )
     }
     AppTheme(themeMode = themeMode) {
         CompositionLocalProvider(LocalQrScanner provides scanner, content = content)

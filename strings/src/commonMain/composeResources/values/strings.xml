@@ -292,20 +292,16 @@
     <string name="settings_active_url_label">Currently connecting to:</string>
     <string name="settings_reset_to_default">Reset to default</string>
     <string name="settings_draft_url_label">Will connect to after saving:</string>
-    <string name="settings_check_status">Check Server Status</string>
     <string name="settings_developer_section">Developer</string>
     <string name="settings_send_test_error">Send Test Error to Sentry</string>
     <string name="settings_test_error_sent">✓ Test error sent to Sentry</string>
     <string name="settings_check_status_description">Check server status</string>
     <string name="settings_status_recheck">Recheck</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobile: %1$s</string>
     <string name="settings_status_api_key_enabled">API key: enabled</string>
     <string name="settings_status_api_key_none">API key: none</string>
     <string name="settings_status_endpoints">Endpoints</string>
     <string name="settings_status_bibles">Bibles</string>
     <string name="settings_status_songbooks">Songbooks</string>
-    <string name="settings_status_none">none</string>
     <string name="settings_status_address_label">Address</string>
 
     <!-- Status Screen -->
@@ -1460,8 +1456,6 @@
     <string name="live_state_off">OFF</string>
 
     <!-- TV mode -->
-    <string name="settings_tvs_section">TVs</string>
-    <string name="settings_section_tvs_subtitle">Show the computer on a TV</string>
     <string name="tv_picker_title">TVs</string>
     <string name="tv_picker_hint">Open ChurchPresenter on the TV. It appears here by itself.</string>
     <string name="tv_picker_needs_source">Start presenting to send to a TV.</string>
@@ -1572,7 +1566,6 @@
     <string name="settings_not_allowed">Not allowed</string>
     <string name="settings_on_the_computer">On the computer</string>
     <string name="settings_none_found">None found</string>
-    <string name="settings_tvs_on_wifi">TVs on this Wi‑Fi</string>
     <string name="settings_device_preview">Preview · on the computer</string>
     <string name="settings_device_preview_title">“%1$s” wants to connect</string>
     <string name="settings_device_preview_body">Allow this device to control ChurchPresenter?</string>

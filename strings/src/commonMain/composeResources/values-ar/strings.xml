@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">يتصل حاليًا بـ:</string>
     <string name="settings_reset_to_default">إعادة التعيين إلى الافتراضي</string>
     <string name="settings_draft_url_label">سيتصل بعد الحفظ بـ:</string>
-    <string name="settings_check_status">تحقّق من حالة الخادم</string>
     <string name="settings_developer_section">المطوّر</string>
     <string name="settings_send_test_error">أرسل خطأ اختبار إلى Sentry</string>
     <string name="settings_test_error_sent">✓ تم إرسال خطأ الاختبار إلى Sentry</string>
     <string name="settings_check_status_description">تحقّق من حالة الخادم</string>
     <string name="settings_status_recheck">إعادة الفحص</string>
-    <string name="settings_status_server_version">الخادم: %1$s</string>
-    <string name="settings_status_mobile_version">الجوال: %1$s</string>
     <string name="settings_status_api_key_enabled">مفتاح API: مُفعّل</string>
     <string name="settings_status_api_key_none">مفتاح API: لا يوجد</string>
     <string name="settings_status_endpoints">نقاط النهاية</string>
     <string name="settings_status_bibles">نسخ الكتاب المقدس</string>
     <string name="settings_status_songbooks">كتب الترانيم</string>
-    <string name="settings_status_none">لا شيء</string>
     <string name="status_connecting">جارٍ الاتصال بالخادم…</string>
     <string name="status_connected">تم الاتصال بالخادم</string>
     <string name="status_continue">متابعة</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">مباشر</string>
     <string name="live_state_blank">فارغ</string>
     <string name="live_state_off">متوقف</string>
-    <string name="settings_tvs_section">أجهزة التلفاز</string>
-    <string name="settings_section_tvs_subtitle">اعرض الحاسوب على تلفاز</string>
     <string name="tv_picker_title">أجهزة التلفاز</string>
     <string name="tv_picker_hint">افتح ChurchPresenter على التلفاز. سيظهر هنا تلقائيًا.</string>
     <string name="tv_picker_needs_source">ابدأ العرض لإرساله إلى تلفاز.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">غير مسموح</string>
     <string name="settings_on_the_computer">على الحاسوب</string>
     <string name="settings_none_found">لم يُعثر على شيء</string>
-    <string name="settings_tvs_on_wifi">أجهزة التلفاز على شبكة Wi‑Fi هذه</string>
     <string name="settings_device_preview">معاينة · على الحاسوب</string>
     <string name="settings_device_preview_title">«%1$s» يريد الاتصال</string>
     <string name="settings_device_preview_body">هل تسمح لهذا الجهاز بالتحكم في ChurchPresenter؟</string>

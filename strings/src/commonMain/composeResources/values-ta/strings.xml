@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">தற்போது இணைவது:</string>
     <string name="settings_reset_to_default">இயல்புநிலைக்கு மீட்டமை</string>
     <string name="settings_draft_url_label">சேமித்த பிறகு இணையும்:</string>
-    <string name="settings_check_status">சேவையக நிலையைச் சரிபார்</string>
     <string name="settings_developer_section">உருவாக்குநர்</string>
     <string name="settings_send_test_error">Sentry-க்கு சோதனைப் பிழையை அனுப்பு</string>
     <string name="settings_test_error_sent">✓ சோதனைப் பிழை Sentry-க்கு அனுப்பப்பட்டது</string>
     <string name="settings_check_status_description">சேவையக நிலையைச் சரிபார்</string>
     <string name="settings_status_recheck">மீண்டும் சரிபார்</string>
-    <string name="settings_status_server_version">சேவையகம்: %1$s</string>
-    <string name="settings_status_mobile_version">மொபைல்: %1$s</string>
     <string name="settings_status_api_key_enabled">API சாவி: இயக்கப்பட்டது</string>
     <string name="settings_status_api_key_none">API சாவி: இல்லை</string>
     <string name="settings_status_endpoints">இறுதிப்புள்ளிகள்</string>
     <string name="settings_status_bibles">பைபிள்கள்</string>
     <string name="settings_status_songbooks">பாடல் புத்தகங்கள்</string>
-    <string name="settings_status_none">இல்லை</string>
     <string name="status_connecting">சேவையகத்துடன் இணைக்கிறது…</string>
     <string name="status_connected">சேவையகம் இணைக்கப்பட்டது</string>
     <string name="status_continue">தொடர்</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">நேரலை</string>
     <string name="live_state_blank">வெறுமை</string>
     <string name="live_state_off">அணைப்பு</string>
-    <string name="settings_tvs_section">தொலைக்காட்சிகள்</string>
-    <string name="settings_section_tvs_subtitle">கணினியைத் தொலைக்காட்சியில் காட்டு</string>
     <string name="tv_picker_title">தொலைக்காட்சிகள்</string>
     <string name="tv_picker_hint">தொலைக்காட்சியில் ChurchPresenter-ஐத் திறக்கவும். அது தானாக இங்கே தோன்றும்.</string>
     <string name="tv_picker_needs_source">தொலைக்காட்சிக்கு அனுப்ப காட்சிப்படுத்தலைத் தொடங்குங்கள்.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">அனுமதிக்கப்படவில்லை</string>
     <string name="settings_on_the_computer">கணினியில்</string>
     <string name="settings_none_found">எதுவும் கிடைக்கவில்லை</string>
-    <string name="settings_tvs_on_wifi">இந்த Wi‑Fi-இல் உள்ள தொலைக்காட்சிகள்</string>
     <string name="settings_device_preview">முன்னோட்டம் · கணினியில்</string>
     <string name="settings_device_preview_title">“%1$s” இணைக்க விரும்புகிறது</string>
     <string name="settings_device_preview_body">இந்தச் சாதனம் ChurchPresenter-ஐக் கட்டுப்படுத்த அனுமதிக்கவா?</string>
