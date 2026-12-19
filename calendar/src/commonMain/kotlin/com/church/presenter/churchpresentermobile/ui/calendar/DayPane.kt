@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -125,7 +126,8 @@ private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit
     EmptyState(
         icon = vectorResource(IconsRes.drawable.ic_calendar_month_outlined),
         title = "${stringResource(Res.string.calendar_nothing_planned)}\n${shortDate(date)}",
-        modifier = Modifier.padding(vertical = AppTheme.spacing.spacing20),
+        // EmptyState fills the height it is given; here more of the month follows it.
+        modifier = Modifier.height(IntrinsicSize.Min).padding(vertical = AppTheme.spacing.spacing20),
         body = stringResource(Res.string.calendar_empty_hint),
         action = {
             StandardButton(
