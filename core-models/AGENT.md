@@ -19,6 +19,7 @@ and `.tv` for the two below — so moving them changed no call site. Keep them.
 | The canvas (whiteboard) | `Canvas` (the document), `CanvasTools`, `CanvasPalette`, and the pure geometry: `CanvasPlacing`, `CanvasArrange`, `CanvasEditing`, `CanvasHitTest`, `CanvasRotate`, `CanvasSnap` |
 | Planner and reports | `Calendar` (`calendar.json`), `PlayLog`, `CcliReport`, `ReportActivity`, `ReportDates` |
 | App-wide enums and events | `AppMode`, `AppTab`, `ToastEvent`, `LearnContent` (the website's blog and tutorials), and `ui/theme/ThemeMode` (light, dark or system — stored by `:settings`, applied by `:theme`) |
+| The demo | `DemoData`, the canned songs, verses, decks, pictures and schedule demo mode shows |
 | Where the desktop is | `network/ApiConstants` (default host and ports, endpoints, timeouts), `tv/TvSource` (a source a TV can show) |
 
 ## Rules
@@ -27,8 +28,7 @@ and `.tv` for the two below — so moving them changed no call site. Keep them.
   libraries only: kotlinx-serialization and kotlinx-datetime, both exposed as `api` because
   the types carry them.
 - **Data and pure logic only.** Nothing here reads storage, opens a socket, or draws.
-  `AppSettings` and what is persisted through it live in `:settings`, above this module;
-  `DemoData` stays with the app.
+  `AppSettings` and what is persisted through it live in `:settings`, above this module.
 - **Wire shapes are a contract with the desktop.** A `@SerialName`, a default or a field's type
   is what the desktop's companion API sends or expects (`CALLBACK_API.md`, `SONGS_API_FEATURE.md`).
   Change one only together with the desktop, and keep the wire tests (`*WireTest`,

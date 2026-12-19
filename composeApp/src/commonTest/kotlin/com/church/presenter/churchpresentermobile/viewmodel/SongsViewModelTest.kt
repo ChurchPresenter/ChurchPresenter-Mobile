@@ -381,6 +381,9 @@ class SongsViewModelTest {
      * which made `assertFalse(isLoadingDetail)` fail intermittently on the JVM.
      * The flag is set eagerly by the unconfined launch, so it is already true
      * when `openSongDetail` returns and awaiting `false` cannot return early.
+     *
+     * The desktop is told which song is open after that, from a worker thread: a test that checks the
+     * last message sent waits for `SELECT_SONG` first, or it can land after the one under test.
      */
     private suspend fun SongsViewModel.openFirstSong() {
         val song = songs.first { it.isNotEmpty() }.first()
@@ -496,6 +499,7 @@ class SongsViewModelTest {
         val vm = liveVm(ws)
         try {
             vm.openFirstSong()
+            ws.awaitSent(WsMessageType.SELECT_SONG)
 
             vm.toggleProjecting()
             vm.isProjecting.first { it }
@@ -516,8 +520,6 @@ class SongsViewModelTest {
         val vm = liveVm(ws)
         try {
             vm.openFirstSong()
-            // Opening a song tells the desktop which one, after the detail loads; that
-            // message must be out before the toggles, or it can land after the clear.
             ws.awaitSent(WsMessageType.SELECT_SONG)
             vm.toggleProjecting()
             vm.isProjecting.first { it }
@@ -539,6 +541,7 @@ class SongsViewModelTest {
         val vm = liveVm(ws)
         try {
             vm.openFirstSong()
+            ws.awaitSent(WsMessageType.SELECT_SONG)
             vm.toggleProjecting()
             vm.isProjecting.first { it }
 
@@ -558,6 +561,7 @@ class SongsViewModelTest {
         val vm = liveVm(ws)
         try {
             vm.openFirstSong()
+            ws.awaitSent(WsMessageType.SELECT_SONG)
             vm.toggleProjecting()
             vm.isProjecting.first { it }
 
@@ -576,6 +580,7 @@ class SongsViewModelTest {
         val vm = liveVm(ws)
         try {
             vm.openFirstSong()
+            ws.awaitSent(WsMessageType.SELECT_SONG)
 
             vm.addSongToSchedule()
             vm.scheduleAdded.first { it }

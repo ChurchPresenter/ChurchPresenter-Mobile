@@ -497,10 +497,6 @@ val viewModelBackedUiTests = listOf(
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerTest",
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerRowTest",
     "com.church.presenter.churchpresentermobile.ui.SongsTableTest",
-    "com.church.presenter.churchpresentermobile.ui.PicturesGridTest",
-    "com.church.presenter.churchpresentermobile.ui.PicturesActionsTest",
-    "com.church.presenter.churchpresentermobile.ui.PresentationListTest",
-    "com.church.presenter.churchpresentermobile.ui.PresentationActionsTest",
     "com.church.presenter.churchpresentermobile.ui.SettingsStatusDialogTest",
     "com.church.presenter.churchpresentermobile.ui.BibleTabTest",
     // The shell test composes the WHOLE app, which starts a real status check
@@ -873,6 +869,7 @@ kotlin {
             implementation(project(":settings"))
             implementation(project(":setup"))
             implementation(project(":shared-ui"))
+            implementation(project(":slides"))
             implementation(project(":song-chords"))
             implementation(project(":songlibrary"))
             implementation(project(":statistics"))

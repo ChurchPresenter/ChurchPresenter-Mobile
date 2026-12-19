@@ -15,9 +15,10 @@ The desktop has no module like it (it is the server), so the name says what it h
 | `network/ServerEventService.kt` | `ServerEventService` (the `/ws` connection: connect, reconnect, the push events as flows, `sendAction`), the `WsSender` interface every service sends through, `WsMessageType`, `liveSlideOf` |
 | `network/ApiResponse.kt` | `HttpResponse.ensureSuccess`: a non-2xx response becomes an `ApiException` carrying the desktop's reason |
 | `network/NetworkErrorMapper.kt` | `toFriendlyNetworkMessage`, `recordNetworkError`, `isServerNotReady`, `isUnusableAddress`, `shouldReportAsNonFatal` |
+| `viewmodel/DesktopRequests.kt` | `DesktopRequests`: one Go Live and one Add to schedule on its way at a time, and when to say it is waiting |
 
-The package is the one these files had in `:composeApp` (`…churchpresentermobile.network`), so
-moving them changed no call site. Keep it.
+The packages are the ones these files had in `:composeApp`, so moving them changed no call site.
+Keep them.
 
 ## Rules
 

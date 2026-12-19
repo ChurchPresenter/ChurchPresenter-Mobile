@@ -3,7 +3,6 @@ package com.church.presenter.churchpresentermobile.network
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.MediaItemPayload
-import com.church.presenter.churchpresentermobile.model.Presentation
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
@@ -64,25 +63,6 @@ class WsActionsTest {
         assertEquals(callsBefore, ws.calls.size)
     }
 
-    // ── PicturesService ──────────────────────────────────────────────────────
-
-    @Test
-    fun pictureSelectScheduleAndClear() = runTest {
-        val ws = FakeWsSender()
-        val svc = PicturesService(settings, ws, unusedClient)
-
-        svc.selectPicture("f1", fileName = "a.jpg", indexFallback = 3).getOrThrow()
-        assertEquals(WsMessageType.SELECT_PICTURE, ws.lastType)
-        assertTrue(ws.lastPayload.contains("f1"))
-
-        svc.addToSchedule("f1", imageIndex = 2, displayText = "Sunset").getOrThrow()
-        assertEquals(WsMessageType.ADD_TO_SCHEDULE, ws.lastType)
-        assertTrue(ws.lastPayload.contains("Sunset"))
-
-        svc.clearDisplay().getOrThrow()
-        assertEquals(WsMessageType.CLEAR, ws.lastType)
-    }
-
     // ── MediaCastService (project/schedule/clear + transport controls) ───────
 
     @Test
@@ -116,24 +96,5 @@ class WsActionsTest {
         svc.muteToggle().getOrThrow()
         assertEquals(WsMessageType.MEDIA_MUTE_TOGGLE, ws.lastType)
         assertTrue(ws.calls.last().third) // transport controls are fire-and-forget
-    }
-
-    // ── PresentationService (WS actions) ─────────────────────────────────────
-
-    @Test
-    fun presentationSelectScheduleAndClear() = runTest {
-        val ws = FakeWsSender()
-        val svc = PresentationService(settings, ws, unusedClient)
-
-        svc.selectPresentation("p1", 3).getOrThrow()
-        assertEquals(WsMessageType.SELECT_SLIDE, ws.lastType)
-        assertTrue(ws.lastPayload.contains("\"index\":3"))
-
-        svc.addToSchedule(Presentation(id = "p1", fileName = "Sermon.pptx")).getOrThrow()
-        assertEquals(WsMessageType.ADD_TO_SCHEDULE, ws.lastType)
-        assertTrue(ws.lastPayload.contains("Sermon.pptx"))
-
-        svc.clearDisplay().getOrThrow()
-        assertEquals(WsMessageType.CLEAR, ws.lastType)
     }
 }
