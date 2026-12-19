@@ -62,7 +62,6 @@ import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.ScheduleItem
 import com.church.presenter.churchpresentermobile.model.supportsEmbeddedServer
-import com.church.presenter.churchpresentermobile.model.supportsStandalone
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.PingReporter
@@ -108,15 +107,14 @@ import com.church.presenter.churchpresentermobile.ui.AnnouncementsScreen
 import com.church.presenter.churchpresentermobile.ui.AppBackHandler
 import com.church.presenter.churchpresentermobile.ui.BibleScreen
 import com.church.presenter.churchpresentermobile.ui.BottomTabBar
-import com.church.presenter.churchpresentermobile.ui.ConnectSetupScreen
 import com.church.presenter.churchpresentermobile.ui.ContactOverlay
 import com.church.presenter.churchpresentermobile.ui.ContactScreen
 import com.church.presenter.churchpresentermobile.ui.DictionaryScreen
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
+import com.church.presenter.churchpresentermobile.ui.LocalQrScanner
 import com.church.presenter.churchpresentermobile.ui.MediaScreen
 import com.church.presenter.churchpresentermobile.ui.ModeBadge
-import com.church.presenter.churchpresentermobile.ui.ModePickerScreen
 import com.church.presenter.churchpresentermobile.ui.MoreScreen
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
 import com.church.presenter.churchpresentermobile.ui.NavRail
@@ -125,26 +123,28 @@ import com.church.presenter.churchpresentermobile.ui.PicturesScreen
 import com.church.presenter.churchpresentermobile.ui.PresentationScreen
 import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
 import com.church.presenter.churchpresentermobile.ui.QrScanButton
+import com.church.presenter.churchpresentermobile.ui.QrScanner
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SettingsScreen
 import com.church.presenter.churchpresentermobile.ui.SettingsSection
+import com.church.presenter.churchpresentermobile.ui.SetupScreens
 import com.church.presenter.churchpresentermobile.ui.SongsTable
-import com.church.presenter.churchpresentermobile.ui.SplashScreen
-import com.church.presenter.churchpresentermobile.ui.StatusScreen
 import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.WebScreen
 import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
 import com.church.presenter.churchpresentermobile.ui.bibles.BiblesScreen
 import com.church.presenter.churchpresentermobile.ui.calendar.CalendarScreen
 import com.church.presenter.churchpresentermobile.ui.canvas.CanvasScreen
+import com.church.presenter.churchpresentermobile.ui.hasCameraAvailable
 import com.church.presenter.churchpresentermobile.ui.isTabletWindow
 import com.church.presenter.churchpresentermobile.ui.library.AnnouncementEditorScreen
 import com.church.presenter.churchpresentermobile.ui.library.LibraryScreen
 import com.church.presenter.churchpresentermobile.ui.library.LibraryTwoPane
 import com.church.presenter.churchpresentermobile.ui.library.SongEditorScreen
 import com.church.presenter.churchpresentermobile.ui.moreDestinationTitle
+import com.church.presenter.churchpresentermobile.ui.rememberSetupState
 import com.church.presenter.churchpresentermobile.ui.standalone.CcliReportScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
@@ -154,6 +154,7 @@ import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScre
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.ui.usesNavRail
 import com.church.presenter.churchpresentermobile.ui.usesTwoPaneLayout
 import com.church.presenter.churchpresentermobile.util.Analytics
@@ -164,6 +165,7 @@ import com.church.presenter.churchpresentermobile.util.Logger
 import com.church.presenter.churchpresentermobile.util.RemoteConfig
 import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
 import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
+import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
@@ -580,9 +582,8 @@ fun App(
     var liveBarCollapsed by remember { mutableStateOf(appSettings.liveBarCollapsed) }
     // Getting, converting and managing Bibles, over the tabs like Settings; null when closed.
     var biblesPage by remember { mutableStateOf<BiblesPage?>(null) }
-    // Show connect QR-scan setup screen — set to true by the splash callback on
-    // first launch (when !appSettings.isConnectSetupDone) or from SettingsScreen.
-    var showConnectSetup by remember { mutableStateOf(false) }
+    // The splash and the first-run and status screens, which cover the app until they are done.
+    val setup = rememberSetupState(appSettings)
     // The contact form over the app, for a mode with no More tab to hold it (calendar mode).
     var showContact by remember { mutableStateOf(false) }
 
@@ -602,7 +603,7 @@ fun App(
         if (deepLinkCount > 0) {
             settingsSaveToken++
             // Don't open settings if the connect-setup screen handled the scan
-            if (deepLinkOpensSettings(showConnectSetup)) {
+            if (deepLinkOpensSettings(setup.isConnecting)) {
                 showSettings = true
             }
             toastState.show(deepLinkConnectedMsg)
@@ -813,26 +814,14 @@ fun App(
     }
     DisposableEffect(httpClient) { onDispose { httpClient.close() } }
 
-    // Splash screen state — shown once on first composition
-    var showSplash by remember { mutableStateOf(true) }
-    // Mode picker — shown once, after splash, on platforms that can present.
-    var showModePicker by remember { mutableStateOf(false) }
-    // Status screen state — shown once after splash; re-shown when settings are saved
-    var showStatusScreen by remember { mutableStateOf(false) }
+    val setupStep = setup.step(appMode)
 
     // ── "Pages and screens" ───────────────────────────────────────────────
     // One name for whatever is on show, worked out from all of the navigation
     // state at once, so closing an overlay re-reports the screen beneath it.
     // Mirrors the order the gates and overlays are drawn in below.
     val screenLocation = ScreenLocation(
-        gate = when {
-            showSplash -> StartupGate.SPLASH
-            showModePicker -> StartupGate.MODE_PICKER
-            showStatusScreen && appMode == AppMode.REMOTE -> StartupGate.STATUS
-            showConnectSetup && !appSettings.isConnectSetupDone && appMode == AppMode.REMOTE ->
-                StartupGate.CONNECT_SETUP
-            else -> null
-        },
+        gate = setupStep,
         overlay = when {
             showContact -> AppOverlay.CONTACT
             biblesPage != null -> AppOverlay.BIBLES
@@ -859,7 +848,7 @@ fun App(
 
     val statusViewModel: StatusViewModel =
         viewModel(key = "status_$settingsSaveToken") {
-            StatusViewModel(appSettings)
+            StatusViewModel(appSettings, appVersion)
         }
 
     // Derive per-feature permissions from the last known status response.
@@ -888,81 +877,25 @@ fun App(
         }
     }
 
-    AppTheme(themeMode = themeMode) {
-        if (showSplash) {
-            SplashScreen(twoPane = twoPane, onComplete = {
-                showSplash = false
-                when {
-                    // First launch on a phone: ask how they want to present before
-                    // asking them to find a server they may not need.
-                    supportsStandalone && !appSettings.isModeChosen -> showModePicker = true
-                    // Standalone has no server to connect to or check; calendar mode
-                    // talks to nothing but the relay.
-                    appMode != AppMode.REMOTE -> Unit
-                    // On first launch skip the status check — show the connect-setup
-                    // screen directly so the user configures the server first.
-                    // On subsequent launches go straight to the status check as usual.
-                    !appSettings.isConnectSetupDone -> showConnectSetup = true
-                    else -> showStatusScreen = true
-                }
-            })
-            return@AppTheme
-        }
-        if (showModePicker) {
-            ModePickerScreen(
-                initialMode = appMode,
+    AppFrame(themeMode = themeMode) {
+        if (setupStep != null) {
+            SetupScreens(
+                step = setupStep,
+                setup = setup,
+                status = statusUiState,
+                appVersion = appVersion,
                 twoPane = twoPane,
                 onModeChosen = { chosen ->
-                    AppModeHolder.set(appSettings, chosen)
-                    appSettings.isModeChosen = true
-                    showModePicker = false
                     Analytics.logEvent(
                         AnalyticsEvent.SETTINGS_SAVED,
                         mapOf(AnalyticsParam.TAB_NAME to chosen.name.lowercase()),
                     )
-                    // Standalone needs neither the server setup nor the status check.
-                    if (chosen == AppMode.REMOTE) {
-                        if (!appSettings.isConnectSetupDone) showConnectSetup = true else showStatusScreen = true
-                    }
                 },
+                onConnected = { settingsSaveToken++ },
+                onRecheck = statusViewModel::recheck,
+                onOpenSettings = { showSettings = true },
             )
-            return@AppTheme
-        }
-        // Both gates below talk to a desktop, so neither has anything to say in
-        // standalone mode — guard on the mode as well as their own flags, in case
-        // the user switched mode after one of them was queued.
-        if (showStatusScreen && appMode == AppMode.REMOTE) {
-            StatusScreen(
-                viewModel = statusViewModel,
-                onContinue = { showStatusScreen = false },
-                onOpenSettings = {
-                    showStatusScreen = false
-                    showSettings = true
-                },
-                twoPane = twoPane,
-            )
-            return@AppTheme
-        }
-        // First-launch connect setup — shown full-screen, after splash, before main content.
-        // On subsequent launches showConnectSetup is false so this block is skipped entirely.
-        if (showConnectSetup && !appSettings.isConnectSetupDone && appMode == AppMode.REMOTE) {
-            ConnectSetupScreen(
-                appSettings = appSettings,
-                onDone = {
-                    appSettings.isConnectSetupDone = true
-                    appSettings.isSetupComplete = true
-                    settingsSaveToken++
-                    showConnectSetup = false
-                    showStatusScreen = true // now check server status
-                },
-                onSkip = {
-                    appSettings.isConnectSetupDone = true
-                    appSettings.isSetupComplete = true
-                    showConnectSetup = false
-                    showStatusScreen = true // still check status even if skipped
-                },
-            )
-            return@AppTheme
+            return@AppFrame
         }
         // Standalone's live controls: the bar above the tab strip, or — folded
         // away — the chip beside every header's gear. Neither exists in the other
@@ -1533,7 +1466,7 @@ fun App(
                         // QR-scan connect setup if they haven't done it yet.
                         if (!appSettings.isConnectSetupDone) {
                             showSettings = false
-                            showConnectSetup = true
+                            setup.askToConnect()
                         }
                     },
                     twoPane = twoPane,
@@ -1615,5 +1548,17 @@ fun App(
                 },
             ) { chippedShell() }
         }
+    }
+}
+
+/** The theme, and the camera button the screens in other modules cannot build for themselves. */
+@Composable
+private fun AppFrame(themeMode: ThemeMode, content: @Composable () -> Unit) {
+    val hasCamera = hasCameraAvailable()
+    val scanner = remember(hasCamera) {
+        QrScanner(hasCamera) { onScanned, modifier -> QrScanButton(onScanned, modifier) }
+    }
+    AppTheme(themeMode = themeMode) {
+        CompositionLocalProvider(LocalQrScanner provides scanner, content = content)
     }
 }

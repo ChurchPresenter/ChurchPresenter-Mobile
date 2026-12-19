@@ -156,14 +156,14 @@ fun CertSetupScreen(
 
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
-                // QrScanButton — tapping opens the camera immediately
-                QrScanButton(
-                    onScanned = { scanned ->
+                // Tapping opens the camera immediately
+                LocalQrScanner.current.button(
+                    { scanned ->
                         if (scanned.startsWith("http")) {
                             openUrl(scanned)
                         }
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth(),
                 )
             }
 

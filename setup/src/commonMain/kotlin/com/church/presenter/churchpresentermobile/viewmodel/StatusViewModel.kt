@@ -46,12 +46,21 @@ sealed class StatusUiState {
  */
 class StatusViewModel(
     private val appSettings: AppSettings,
+    /** This app's version, reported to the desktop with each check. */
+    private val appVersion: String = "",
     /** Builds a probe of an address that is typed but not saved yet; see [recheckAt]. */
     private val draftServiceFactory: (baseUrl: String, apiKey: String) -> StatusService = { url, key ->
-        StatusService(url, key, appSettings.deviceId, createHttpClient(), appSettings.reportedDeviceName)
+        StatusService(
+            url,
+            key,
+            appSettings.deviceId,
+            createHttpClient(),
+            appSettings.reportedDeviceName,
+            appVersion,
+        )
     },
     // Last, so callers that hand it over as a trailing lambda keep doing so.
-    private val serviceFactory: (AppSettings) -> StatusService = { StatusService(it) },
+    private val serviceFactory: (AppSettings) -> StatusService = { StatusService(it, appVersion) },
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<StatusUiState>(StatusUiState.Loading)

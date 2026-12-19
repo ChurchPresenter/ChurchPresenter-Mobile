@@ -874,6 +874,7 @@ kotlin {
             implementation(projects.localContent)
             implementation(projects.qa)
             implementation(projects.settings)
+            implementation(projects.setup)
             implementation(projects.sharedUi)
             implementation(projects.songChords)
             implementation(projects.strings)

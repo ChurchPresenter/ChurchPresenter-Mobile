@@ -34,13 +34,13 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
-internal fun AppColors.modeTint(mode: AppMode): Color = when (mode) {
+fun AppColors.modeTint(mode: AppMode): Color = when (mode) {
     AppMode.REMOTE -> accent
     AppMode.STANDALONE -> greekAccent
     AppMode.CALENDAR -> amber
 }
 
-internal fun Modifier.halo(color: Color, radius: Dp, width: Dp = 4.dp): Modifier = drawBehind {
+fun Modifier.halo(color: Color, radius: Dp, width: Dp = 4.dp): Modifier = drawBehind {
     val w = width.toPx()
     drawRoundRect(
         color = color,
@@ -52,7 +52,7 @@ internal fun Modifier.halo(color: Color, radius: Dp, width: Dp = 4.dp): Modifier
 }
 
 @Composable
-internal fun LogoTile(size: Dp, radius: Dp, crossHeight: Dp) {
+fun LogoTile(size: Dp, radius: Dp, crossHeight: Dp) {
     val look = LocalAppColors.current
     Box(
         modifier = Modifier
@@ -72,7 +72,7 @@ internal fun LogoTile(size: Dp, radius: Dp, crossHeight: Dp) {
 }
 
 @Composable
-internal fun IconTile(icon: ImageVector, tint: Color, size: Dp, radius: Dp, iconSize: Dp, alpha: Float = 0.15f) {
+fun IconTile(icon: ImageVector, tint: Color, size: Dp, radius: Dp, iconSize: Dp, alpha: Float = 0.15f) {
     Box(
         modifier = Modifier
             .size(size)
@@ -85,7 +85,7 @@ internal fun IconTile(icon: ImageVector, tint: Color, size: Dp, radius: Dp, icon
 }
 
 @Composable
-internal fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier) {
+fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
         color = color,
@@ -95,7 +95,7 @@ internal fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier) 
 }
 
 @Composable
-internal fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null) {
+fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null) {
     Row(
         modifier = modifier.fillMaxWidth().padding(
             start = AppTheme.spacing.spacing04,
@@ -111,7 +111,7 @@ internal fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (
 }
 
 @Composable
-internal fun LookCard(
+fun LookCard(
     modifier: Modifier = Modifier,
     padding: PaddingValues = PaddingValues(
         horizontal = AppTheme.spacing.spacing20,

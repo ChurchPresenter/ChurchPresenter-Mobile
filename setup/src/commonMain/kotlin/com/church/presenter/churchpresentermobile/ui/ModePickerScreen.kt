@@ -109,13 +109,13 @@ fun ModePickerScreen(
 
 internal val startModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
 
-internal fun AppMode.icon(): DrawableResource = when (this) {
+fun AppMode.icon(): DrawableResource = when (this) {
     AppMode.REMOTE -> IconsRes.drawable.ic_settings_remote
     AppMode.STANDALONE -> IconsRes.drawable.ic_cast
     AppMode.CALENDAR -> IconsRes.drawable.ic_calendar_month
 }
 
-internal fun AppMode.titleRes(): StringResource = when (this) {
+fun AppMode.titleRes(): StringResource = when (this) {
     AppMode.REMOTE -> Res.string.mode_remote_title
     AppMode.STANDALONE -> Res.string.mode_standalone_title
     AppMode.CALENDAR -> Res.string.mode_calendar_title

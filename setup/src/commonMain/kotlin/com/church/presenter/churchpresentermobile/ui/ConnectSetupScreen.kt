@@ -100,7 +100,8 @@ fun ConnectSetupScreen(
 
     // Manual entry fallback — shown automatically when no camera is available,
     // or on demand if the user prefers not to scan.
-    val cameraAvailable = hasCameraAvailable()
+    val scanner = LocalQrScanner.current
+    val cameraAvailable = scanner.hasCamera
     var showManualEntry by remember(cameraAvailable) { mutableStateOf(!cameraAvailable) }
     var hostInput by remember { mutableStateOf(appSettings.host) }
     var portInput by remember { mutableStateOf(appSettings.port.toString()) }
@@ -208,17 +209,17 @@ fun ConnectSetupScreen(
                 Spacer(Modifier.height(AppTheme.spacing.spacing10))
 
                 if (!showManualEntry) {
-                    QrScanButton(
+                    scanner.button(
                         // The same parse the settings sheet's scanner and the
                         // OS-level link use, so a code that works in one place
                         // works in all of them.
-                        onScanned = { url ->
+                        { url ->
                             if (DeepLinkHandler.handle(url, appSettings)) {
                                 scannedHost = appSettings.host
                                 scannedPort = appSettings.port
                             }
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        Modifier.fillMaxWidth(),
                     )
                     Spacer(Modifier.height(AppTheme.spacing.spacing06))
                     StandardButton(

@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -93,9 +92,7 @@ import com.church.presenter.churchpresentermobile.strings.status_warn_upload_blo
 import com.church.presenter.churchpresentermobile.strings.status_warn_upload_blocked_title
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
-import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -107,7 +104,9 @@ import org.jetbrains.compose.resources.vectorResource
  * auto-advances after 3 seconds. If there are warnings or an error the user
  * must explicitly tap Continue (or Open Settings).
  *
- * @param viewModel      The [StatusViewModel] that owns the network call.
+ * @param state          What the last check of the desktop found.
+ * @param appVersion     This app's version, shown beside the desktop's.
+ * @param onRetry        Called when the user taps "Retry" from an error state.
  * @param onContinue     Called when the user (or the auto-advance timer) dismisses the screen.
  * @param onOpenSettings Called when the user taps "Open Settings" from the error state.
  * @param twoPane        Lay the cards out side by side rather than stacked — the
@@ -116,22 +115,19 @@ import org.jetbrains.compose.resources.vectorResource
  */
 @Composable
 fun StatusScreen(
-    viewModel: StatusViewModel,
+    state: StatusUiState,
+    appVersion: String,
+    onRetry: () -> Unit,
     onContinue: () -> Unit,
     onOpenSettings: () -> Unit,
     twoPane: Boolean = false,
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-
     // Auto-advance when there are no warnings — hold for 3 seconds so users
     // can read the permissions summary before being moved on automatically.
-    LaunchedEffect(uiState) {
-        if (uiState is StatusUiState.Success) {
-            val warnings = (uiState as StatusUiState.Success).warnings
-            if (warnings.isEmpty()) {
-                delay(AUTO_ADVANCE_MS)
-                onContinue()
-            }
+    LaunchedEffect(state) {
+        if (state is StatusUiState.Success && state.warnings.isEmpty()) {
+            delay(AUTO_ADVANCE_MS)
+            onContinue()
         }
     }
 
@@ -146,8 +142,9 @@ fun StatusScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 StatusContent(
-                    state = uiState,
-                    onRetry = { viewModel.recheck() },
+                    state = state,
+                    appVersion = appVersion,
+                    onRetry = onRetry,
                     onContinue = onContinue,
                     onOpenSettings = onOpenSettings,
                     sideBySide = twoPane,
@@ -161,6 +158,7 @@ fun StatusScreen(
 @Composable
 private fun StatusContent(
     state: StatusUiState,
+    appVersion: String,
     onRetry: () -> Unit,
     onContinue: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -197,6 +195,7 @@ private fun StatusContent(
                 AllGoodContent(
                     permissions = state.status.permissions,
                     serverVersion = state.status.appVersion,
+                    appVersion = appVersion,
                     bibles = state.status.bibles,
                     songbooks = state.status.songbooks,
                     endpointAvailable = state.status.endpointAvailable,
@@ -311,6 +310,7 @@ private fun StatusHeading(
 private fun AllGoodContent(
     permissions: DevicePermissions,
     serverVersion: String?,
+    appVersion: String,
     bibles: List<String>,
     songbooks: List<String>,
     endpointAvailable: Boolean,
@@ -803,19 +803,19 @@ private fun PermissionRow(label: String, granted: Boolean) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** The words and icon one [StatusWarning] is shown with. */
-internal data class WarningDetails(val icon: ImageVector, val title: String, val body: String)
+data class WarningDetails(val icon: ImageVector, val title: String, val body: String)
 
 /**
  * Resolves a [StatusWarning] to what the operator reads.
  *
- * `internal` because each warning sends someone somewhere different — to the
+ * Its own function because each warning sends someone somewhere different — to the
  * desktop's permissions, to its Bible import, to its version — and a warning
  * that resolves to the wrong words sends them to the wrong place. Eight
  * branches, none of them reachable from a screen test without eight different
  * server responses.
  */
 @Composable
-internal fun warningDetails(warning: StatusWarning): WarningDetails = when (warning) {
+fun warningDetails(warning: StatusWarning): WarningDetails = when (warning) {
     is StatusWarning.NoApiKey -> WarningDetails(
         icon = vectorResource(IconsRes.drawable.ic_warning),
         title = stringResource(Res.string.status_warn_no_api_key_title),

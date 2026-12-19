@@ -20,7 +20,7 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTypography
  * Widths are not here: those live in `AdaptiveLayout.kt` with every other pane
  * width, and are the same whichever set of type sizes is in force.
  */
-internal class StatusMetrics(
+class StatusMetrics(
     val hero: Hero,
     val card: Card,
     val row: Row,
@@ -174,7 +174,7 @@ private const val ERROR_GLYPH_OF_CIRCLE = 0.78f
  * One of the theme's type styles, picked by name — `AppTypography::caption` — and read
  * where it is drawn with `AppTheme.typography`, since only a composable can read the theme.
  */
-internal typealias TypeStyle = (AppTypography) -> TextStyle
+typealias TypeStyle = (AppTypography) -> TextStyle
 
 /** The sizes in force for the status screen being drawn — phone unless the screen says otherwise. */
-internal val LocalStatusMetrics = compositionLocalOf { StatusMetrics.Phone }
+val LocalStatusMetrics = compositionLocalOf { StatusMetrics.Phone }

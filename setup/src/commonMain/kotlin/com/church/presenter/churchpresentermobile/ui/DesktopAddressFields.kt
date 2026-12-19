@@ -118,10 +118,7 @@ fun DesktopAddressFields(
             )
         }
 
-        QrScanButton(
-            onScanned = { url -> viewModel.applyScannedUrl(url) },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        LocalQrScanner.current.button({ url -> viewModel.applyScannedUrl(url) }, Modifier.fillMaxWidth())
 
         if (showHint) {
             Text(

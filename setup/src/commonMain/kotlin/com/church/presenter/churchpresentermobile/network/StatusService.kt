@@ -4,7 +4,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.ServerStatus
 import com.church.presenter.churchpresentermobile.model.StatusProbeResult
 import com.church.presenter.churchpresentermobile.util.Logger
-import com.church.presenter.churchpresentermobile.util.appVersion
 import io.ktor.client.HttpClient
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
@@ -37,25 +36,28 @@ private val json = Json {
  * reporting success. The desktop app is expected to provide `GET /api/status`;
  * older versions that omit it still verify via `/api/songs`.
  */
-class StatusService internal constructor(
+class StatusService(
     private val baseUrl: String,
     private val apiKey: String,
     private val deviceId: String,
     private val client: HttpClient,
     /** What the desktop should call this device; blank sends no name. */
     private val deviceName: String = "",
+    /** This app's version, for the desktop's device list; blank sends none. */
+    private val appVersion: String = "",
 ) {
     /**
      * Production constructor — reads connection details from [AppSettings] and
-     * builds the real platform HTTP client. Tests use the [internal] constructor
+     * builds the real platform HTTP client. Tests use the constructor
      * above to inject a [MockEngine]-backed client.
      */
-    constructor(settings: AppSettings) : this(
+    constructor(settings: AppSettings, appVersion: String = "") : this(
         baseUrl = settings.apiBaseUrl,
         apiKey = settings.apiKey,
         deviceId = settings.deviceId,
         client = createHttpClient(),
         deviceName = settings.reportedDeviceName,
+        appVersion = appVersion,
     )
 
     /**
@@ -158,7 +160,7 @@ class StatusService internal constructor(
         if (apiKey.isNotBlank()) header(ApiConstants.API_KEY_HEADER, apiKey)
         header(ApiConstants.DEVICE_ID_HEADER, deviceId)
         if (deviceName.isNotBlank()) header(ApiConstants.DEVICE_NAME_HEADER, encodeDeviceName(deviceName))
-        header(ApiConstants.APP_VERSION_HEADER, appVersion)
+        if (appVersion.isNotBlank()) header(ApiConstants.APP_VERSION_HEADER, appVersion)
     }
 
     fun closeClient() {
