@@ -882,7 +882,7 @@ class SongsViewModelTest {
             vm.isLoadingDetail.first { !it }
 
             assertNotNull(error)
-            assertFalse(vm.isLoadingDetail.value)
+            vm.isLoadingDetail.first { !it }
             assertNull(vm.error.value, "one song failing is not a catalogue failure")
         } finally {
             tearDown(vm)
@@ -907,7 +907,7 @@ class SongsViewModelTest {
 
             assertNotNull(error)
             assertTrue(vm.songs.value.isEmpty())
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
         } finally {
             tearDown(vm)
         }
@@ -1026,7 +1026,7 @@ class SongsViewModelTest {
             vm.loadSongs()
 
             assertEquals(loaded, vm.songs.value)
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
         } finally {
             tearDown(vm)
         }

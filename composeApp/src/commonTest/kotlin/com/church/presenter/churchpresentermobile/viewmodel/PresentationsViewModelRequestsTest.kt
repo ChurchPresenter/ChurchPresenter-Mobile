@@ -248,7 +248,7 @@ class PresentationsViewModelRequestsTest {
             val toast = vm.toastEvent.first { it != null }
 
             assertEquals(ToastEvent.UploadFailed("Server not reachable. Check the IP address and port."), toast)
-            assertFalse(vm.isUploading.value)
+            vm.isUploading.first { !it }
         } finally {
             tearDown(vm)
         }

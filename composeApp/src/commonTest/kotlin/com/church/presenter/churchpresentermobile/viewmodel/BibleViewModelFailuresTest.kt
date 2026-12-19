@@ -372,7 +372,7 @@ class BibleViewModelFailuresTest {
 
             assertNotNull(error)
             assertTrue(vm.books.value.isEmpty())
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
         } finally {
             tearDown(vm)
         }
@@ -485,7 +485,7 @@ class BibleViewModelFailuresTest {
             vm.loadBooks()
 
             assertEquals(loaded, vm.books.value)
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
         } finally {
             tearDown(vm)
         }

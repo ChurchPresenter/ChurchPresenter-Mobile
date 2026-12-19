@@ -6,6 +6,8 @@ import com.church.presenter.churchpresentermobile.ui.CertSetupScreen
 import com.church.presenter.churchpresentermobile.ui.ConnectSetupScreen
 import com.church.presenter.churchpresentermobile.ui.NOT_CHURCH_PRESENTER
 import com.church.presenter.churchpresentermobile.ui.StatusScreenFor
+import com.church.presenter.churchpresentermobile.ui.UiTags
+import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.healthyDesktop
 import com.church.presenter.churchpresentermobile.ui.restrictedDesktop
 import com.church.presenter.churchpresentermobile.ui.statusVm
@@ -25,7 +27,7 @@ class SetupScreenshotTest {
     private fun settings() = AppSettings(InMemorySettingsStorage())
 
     @Test
-    fun statusHealthy() = screenshot("status__healthy") {
+    fun statusHealthy() = screenshot("status__healthy", until = { exists(UiTags.STATUS_ALL_GOOD) }) {
         val settings = settings()
         StatusScreenFor(
             viewModel = statusVm(settings, body = healthyDesktop),
@@ -33,7 +35,7 @@ class SetupScreenshotTest {
     }
 
     @Test
-    fun statusRestricted() = screenshot("status__restricted") {
+    fun statusRestricted() = screenshot("status__restricted", until = { exists(UiTags.STATUS_WARNINGS) }) {
         // Reachable, but this device may not present or upload — the screen has
         // to say which permissions are missing, not just "connected".
         val settings = settings()
@@ -43,7 +45,10 @@ class SetupScreenshotTest {
     }
 
     @Test
-    fun statusNotChurchPresenter() = screenshot("status__not-churchpresenter") {
+    fun statusNotChurchPresenter() = screenshot(
+        "status__not-churchpresenter",
+        until = { exists(UiTags.STATUS_ERROR) },
+    ) {
         val settings = settings()
         StatusScreenFor(
             viewModel = statusVm(settings, body = NOT_CHURCH_PRESENTER),
@@ -51,7 +56,7 @@ class SetupScreenshotTest {
     }
 
     @Test
-    fun statusUnreachable() = screenshot("status__unreachable") {
+    fun statusUnreachable() = screenshot("status__unreachable", until = { exists(UiTags.STATUS_ERROR) }) {
         val settings = settings()
         StatusScreenFor(
             viewModel = statusVm(settings, body = "", status = HttpStatusCode.ServiceUnavailable),
