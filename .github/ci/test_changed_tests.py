@@ -18,7 +18,7 @@ class TestClassesTest(unittest.TestCase):
 
     def test_a_common_test_runs_on_the_jvm_target(self):
         path = f"composeApp/src/commonTest/kotlin/{ROOT}/viewmodel/SongsViewModelTest.kt"
-        groups = test_classes([path], reader({path: f"package {PKG}.viewmodel\n\nclass X"}))
+        groups = test_classes([path], reader({path: f"package {PKG}.viewmodel\n\nclass X {{\n    @Test\n"}))
         self.assertEqual({":composeApp:jvmTest": [f"{PKG}.viewmodel.SongsViewModelTest"]}, groups)
 
     def test_each_source_set_maps_to_the_task_that_runs_it(self):
@@ -29,7 +29,7 @@ class TestClassesTest(unittest.TestCase):
 
     def test_the_package_line_wins_over_the_directory(self):
         path = "signage-core/src/test/kotlin/org/elsewhere/DecideTest.kt"
-        groups = test_classes([path], reader({path: "// header\npackage org.churchpresenter.signage.core\n"}))
+        groups = test_classes([path], reader({path: "// header\npackage org.churchpresenter.signage.core\n@Test\n"}))
         self.assertEqual(["org.churchpresenter.signage.core.DecideTest"], groups[":signage-core:test"])
 
     def test_screenshot_suites_helpers_and_main_sources_are_left_out(self):
@@ -47,6 +47,11 @@ class TestClassesTest(unittest.TestCase):
         text = "package a\nclass SpacingTest\ninternal class RadiusTest\nclass Fixture\n"
         groups = test_classes([path], reader({path: text}))
         self.assertEqual(["a.RadiusTest", "a.SpacingTest"], groups[":theme:jvmTest"])
+
+    def test_a_helper_named_like_a_test_is_left_out(self):
+        path = f"local-content/src/commonTest/kotlin/{ROOT}/testutil/CoroutineTest.kt"
+        text = f"package {PKG}.testutil\n\nfun runVmTest(body: suspend () -> Unit) = Unit\n"
+        self.assertEqual({}, test_classes([path], reader({path: text})))
 
     def test_a_file_that_cannot_be_read_is_skipped(self):
         def unreadable(_):
