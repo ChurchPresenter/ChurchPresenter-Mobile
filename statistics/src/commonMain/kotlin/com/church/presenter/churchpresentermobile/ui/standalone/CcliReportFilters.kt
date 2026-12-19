@@ -184,7 +184,7 @@ internal fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (pr
 
 /** "Year ▾" — a menu of the years with plays in them. Highlighted while one is the range. */
 @Composable
-private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
+private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit, modifier: Modifier) {
     var expanded by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
         FilterChip(
@@ -218,7 +218,7 @@ private fun DateButton(
     day: LocalDate,
     onPick: (LocalDate) -> Unit,
     tag: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier,
 ) {
     val colors = LocalAppColors.current
     var picking by remember { mutableStateOf(false) }

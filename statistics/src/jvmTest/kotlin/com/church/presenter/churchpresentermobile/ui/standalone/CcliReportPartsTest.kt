@@ -181,4 +181,17 @@ class CcliReportPartsTest {
         awaitThat { names[ReportPreset.LAST_3_MONTHS] != short[ReportPreset.LAST_3_MONTHS] }
         assertEquals(short[ReportPreset.YEAR], names[ReportPreset.YEAR], "a year reads the same either way")
     }
+
+    @Test
+    fun aFailedExportSaysWhyUntilItIsCleared() = runComposeUiTest {
+        var error by mutableStateOf<String?>(null)
+        showScreen { ExportFailure(error) }
+        assertFalse(isShowing("disk full"))
+
+        error = "disk full"
+        awaitThat { isShowing("disk full") }
+        error = null
+
+        awaitThat { !isShowing("disk full") }
+    }
 }
