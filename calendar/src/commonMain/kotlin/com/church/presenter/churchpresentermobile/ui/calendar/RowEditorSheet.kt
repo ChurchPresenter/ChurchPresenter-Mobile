@@ -120,8 +120,9 @@ internal fun RowEditorContent(
         SwatchRow(color = color, onColor = { color = it })
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
         Text(
-            text = stringResource(Res.string.calendar_section_hint),
-            style = AppTheme.typography.caption.copy(color = colors.muted),
+            stringResource(Res.string.calendar_section_hint),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
         )
     } else {
         RowTiming(

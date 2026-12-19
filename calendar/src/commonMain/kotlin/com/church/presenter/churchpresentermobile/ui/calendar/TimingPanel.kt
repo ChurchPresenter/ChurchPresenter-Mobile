@@ -117,7 +117,8 @@ internal fun TimingPanel(
         AtEndRow(draft, onChange, enabled)
         Text(
             text = timingSummary(draft, serviceStart),
-            style = AppTheme.typography.caption.copy(color = LocalAppColors.current.muted),
+            color = LocalAppColors.current.muted,
+            style = AppTheme.typography.caption,
         )
     }
 }
@@ -252,7 +253,8 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label.uppercase(),
-            style = AppTheme.typography.overline.copy(color = colors.muted),
+            color = colors.muted,
+            style = AppTheme.typography.overline,
             modifier = Modifier.width(56.dp),
         )
         Row(

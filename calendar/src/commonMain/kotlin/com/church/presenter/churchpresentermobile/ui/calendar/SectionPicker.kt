@@ -64,10 +64,10 @@ internal fun SectionTab(
                     ColorDot(hex, size = 10.dp)
                     TitleText(name, style = AppTheme.typography.bodyMediumSemiBold, modifier = Modifier.weight(1f))
                     Icon(
-                        imageVector = vectorResource(IconsRes.drawable.ic_add),
+                        vectorResource(IconsRes.drawable.ic_add),
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp),
                         tint = LocalAppColors.current.accent,
+                        modifier = Modifier.size(16.dp),
                     )
                 }
             }

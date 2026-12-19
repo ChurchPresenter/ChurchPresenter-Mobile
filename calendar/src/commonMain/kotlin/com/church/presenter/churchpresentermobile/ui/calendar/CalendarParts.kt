@@ -64,12 +64,7 @@ internal fun KindBadge(kind: String, modifier: Modifier = Modifier, size: Dp = 3
             .background(look.tint.copy(alpha = 0.18f)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = look.icon,
-            contentDescription = null,
-            modifier = Modifier.size(size / 2 + 1.dp),
-            tint = look.tint,
-        )
+        Icon(look.icon, contentDescription = null, tint = look.tint, modifier = Modifier.size(size / 2 + 1.dp))
     }
 }
 
@@ -87,10 +82,11 @@ internal fun colorOf(hex: String): Color = parseHexColor(hex, LocalAppColors.cur
 internal fun TitleText(text: String, modifier: Modifier = Modifier, style: TextStyle = AppTheme.typography.labelLarge) {
     Text(
         text = text,
-        style = style.copy(color = LocalAppColors.current.text),
-        modifier = modifier,
+        color = LocalAppColors.current.text,
+        style = style,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
+        modifier = modifier,
     )
 }
 
@@ -98,9 +94,10 @@ internal fun TitleText(text: String, modifier: Modifier = Modifier, style: TextS
 internal fun MutedText(text: String, modifier: Modifier = Modifier, maxLines: Int = 1) {
     Text(
         text = text,
-        style = AppTheme.typography.caption.copy(color = LocalAppColors.current.muted),
-        modifier = modifier,
+        color = LocalAppColors.current.muted,
+        style = AppTheme.typography.caption,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
+        modifier = modifier,
     )
 }

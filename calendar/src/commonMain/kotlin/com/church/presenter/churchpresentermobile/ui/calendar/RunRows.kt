@@ -69,15 +69,16 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
         Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_drag_indicator),
+            vectorResource(IconsRes.drawable.ic_drag_indicator),
             contentDescription = null,
-            modifier = Modifier.size(18.dp).then(actions.handle),
             tint = colors.dim,
+            modifier = Modifier.size(18.dp).then(actions.handle),
         )
         Box(modifier = Modifier.width(3.dp).height(14.dp).clip(AppTheme.shapes.radius04).background(tint))
         Text(
             text = row.title.uppercase(),
-            style = AppTheme.typography.overline.copy(color = tint),
+            color = tint,
+            style = AppTheme.typography.overline,
             modifier = Modifier.weight(1f),
         )
         InlineRowActions(row.id, actions)
@@ -107,10 +108,10 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_drag_indicator),
+            vectorResource(IconsRes.drawable.ic_drag_indicator),
             contentDescription = null,
-            modifier = Modifier.size(18.dp).then(actions.handle),
             tint = colors.dim,
+            modifier = Modifier.size(18.dp).then(actions.handle),
         )
         Spacer(Modifier.width(AppTheme.spacing.spacing06))
         Column(modifier = Modifier.weight(1f)) {
@@ -120,28 +121,32 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
             ) {
                 Text(
                     text = clocked.startMinutes?.let { clockText(timeFromMinutes(it)) }.orEmpty(),
-                    style = AppTheme.typography.caption.copy(color = if (isCue) colors.accent else colors.muted),
+                    color = if (isCue) colors.accent else colors.muted,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.width(56.dp),
                     maxLines = 1,
                 )
                 KindBadge(row.kindKey, size = 26.dp)
                 Text(
                     text = row.title,
-                    style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.text),
-                    modifier = Modifier.weight(1f),
+                    color = colors.text,
+                    style = AppTheme.typography.bodyMediumSemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
                 if (isCue) {
                     Text(
                         text = row.subtitle.ifEmpty { row.title }.uppercase(),
-                        style = AppTheme.typography.overline.copy(color = colors.accent),
+                        color = colors.accent,
+                        style = AppTheme.typography.overline,
                     )
                 } else {
                     clocked.seconds?.let { seconds ->
                         Text(
                             text = formatDuration(seconds),
-                            style = AppTheme.typography.labelSmall.copy(color = colors.text),
+                            color = colors.text,
+                            style = AppTheme.typography.labelSmall,
                         )
                     }
                 }

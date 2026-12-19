@@ -95,10 +95,10 @@ internal fun ServiceCard(
             MutedText(serviceSummary(service))
         }
         Icon(
-            imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
+            vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
             contentDescription = null,
-            modifier = Modifier.size(20.dp),
             tint = if (selected) colors.accent else colors.dim,
+            modifier = Modifier.size(20.dp),
         )
     }
 }

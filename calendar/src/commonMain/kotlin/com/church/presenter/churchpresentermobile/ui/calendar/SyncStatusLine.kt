@@ -108,13 +108,14 @@ internal fun SyncStatusLine(sync: CalendarSyncView, modifier: Modifier = Modifie
     val text = listOfNotNull(firstPart(line), nextPart(line)).joinToString(" · ")
     val failing = line.kind == SyncLine.Kind.FAILED || line.kind == SyncLine.Kind.STOPPED
     Text(
-        text = text,
-        style = AppTheme.typography.caption.copy(color = if (failing) colors.danger else colors.muted),
+        text,
+        color = if (failing) colors.danger else colors.muted,
+        style = AppTheme.typography.caption,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .testTag(CalendarTags.SYNC_LINE)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 

@@ -84,8 +84,10 @@ internal fun MonthGrid(
             )
             Text(
                 text = monthTitle(month),
-                style = AppTheme.typography.labelLarge.copy(color = colors.text, textAlign = TextAlign.Center),
+                color = colors.text,
+                style = AppTheme.typography.labelLarge,
                 modifier = Modifier.weight(1f),
+                textAlign = TextAlign.Center,
             )
             IconButton(
                 icon = vectorResource(IconsRes.drawable.ic_keyboard_arrow_right),
@@ -101,7 +103,9 @@ internal fun MonthGrid(
             weekDays().forEach { day ->
                 Text(
                     text = dayShortName(day),
-                    style = AppTheme.typography.overline.copy(color = colors.muted, textAlign = TextAlign.Center),
+                    color = colors.muted,
+                    style = AppTheme.typography.overline,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -155,19 +159,18 @@ private fun DayCell(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        val dayStyle = if (selected || isToday) {
-            AppTheme.typography.bodyMediumBold
-        } else {
-            AppTheme.typography.bodyMediumMedium
-        }
-        val dayColor = when {
-            selected -> colors.onAccent
-            !inMonth -> colors.dim
-            else -> colors.text
-        }
         Text(
             text = date.day.toString(),
-            style = dayStyle.copy(color = dayColor),
+            color = when {
+                selected -> colors.onAccent
+                !inMonth -> colors.dim
+                else -> colors.text
+            },
+            style = if (selected || isToday) {
+                AppTheme.typography.bodyMediumBold
+            } else {
+                AppTheme.typography.bodyMediumMedium
+            },
         )
         Row(
             horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
@@ -198,13 +201,15 @@ internal fun ServiceTypesLegend(services: List<PlannedService>, modifier: Modifi
             ) {
                 ColorDot(kind.colorHex)
                 Text(
-                    text = kindName(kind),
-                    style = AppTheme.typography.caption.copy(color = colors.secondary),
+                    kindName(kind),
+                    color = colors.secondary,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
-                    text = services.count { it.kind == kind.id }.toString(),
-                    style = AppTheme.typography.caption.copy(color = colors.muted),
+                    services.count { it.kind == kind.id }.toString(),
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
                 )
             }
         }

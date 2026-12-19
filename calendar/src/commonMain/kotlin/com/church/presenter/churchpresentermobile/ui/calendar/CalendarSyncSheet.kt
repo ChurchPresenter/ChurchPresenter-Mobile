@@ -116,13 +116,16 @@ private fun EnrollPanel(
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing06))
             Text(
-                text = stringResource(Res.string.calendar_sync_waiting_body),
-                style = AppTheme.typography.caption.copy(color = colors.secondary),
+                stringResource(Res.string.calendar_sync_waiting_body),
+                color = colors.secondary,
+                style = AppTheme.typography.caption,
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing16))
             Text(
                 text = flow.code.chunked(CODE_GROUP).joinToString(" "),
-                style = AppTheme.typography.displayMedium.copy(color = colors.text, textAlign = TextAlign.Center),
+                color = colors.text,
+                style = AppTheme.typography.displayMedium,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing16))
@@ -142,8 +145,9 @@ private fun EnrollPanel(
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing06))
             Text(
-                text = stringResource(Res.string.calendar_sync_scan_body),
-                style = AppTheme.typography.caption.copy(color = colors.secondary),
+                stringResource(Res.string.calendar_sync_scan_body),
+                color = colors.secondary,
+                style = AppTheme.typography.caption,
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing16))
             scanButton(actions.onScanned, Modifier.fillMaxWidth().testTag(SheetTags.SYNC_SCAN))
@@ -159,8 +163,9 @@ private fun EnrollPanel(
         }
         EnrollFlow.Done -> {
             Text(
-                text = stringResource(Res.string.calendar_sync_done),
-                style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.accent),
+                stringResource(Res.string.calendar_sync_done),
+                color = colors.accent,
+                style = AppTheme.typography.bodyMediumSemiBold,
             )
         }
     }
@@ -189,10 +194,7 @@ private fun EnrollStart(
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
     }
-    Text(
-        text = stringResource(Res.string.calendar_sync_intro),
-        style = AppTheme.typography.caption.copy(color = colors.secondary),
-    )
+    Text(stringResource(Res.string.calendar_sync_intro), color = colors.secondary, style = AppTheme.typography.caption)
     Spacer(Modifier.height(AppTheme.spacing.spacing12))
     when (flow) {
         EnrollFlow.Denied -> HintText(stringResource(Res.string.calendar_sync_denied))
@@ -237,10 +239,7 @@ private fun EnrolledPanel(status: SyncStatus, actions: SyncActions) {
         is SyncStatus.Failed -> failureText(status) to colors.danger
         else -> "" to colors.muted
     }
-    Text(
-        text = line,
-        style = AppTheme.typography.labelMedium.copy(color = color),
-    )
+    Text(line, color = color, style = AppTheme.typography.labelMedium)
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
     Row(
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),

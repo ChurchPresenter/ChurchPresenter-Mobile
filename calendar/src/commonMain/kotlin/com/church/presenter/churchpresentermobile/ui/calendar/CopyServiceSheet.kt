@@ -159,7 +159,8 @@ private fun HowManyTimesRow(countText: String, onCount: (String) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = stringResource(Res.string.calendar_how_many_times),
-            style = AppTheme.typography.bodyMediumMedium.copy(color = colors.text),
+            color = colors.text,
+            style = AppTheme.typography.bodyMediumMedium,
             modifier = Modifier.weight(1f),
         )
         TextField(
@@ -198,14 +199,12 @@ private fun DatesPreview(dates: List<LocalDate>) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${index + 1}",
-                    style = AppTheme.typography.caption.copy(color = colors.muted),
+                    "${index + 1}",
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.width(ORDINAL_WIDTH),
                 )
-                Text(
-                    text = longDate(date),
-                    style = AppTheme.typography.labelMedium.copy(color = colors.text),
-                )
+                Text(longDate(date), color = colors.text, style = AppTheme.typography.labelMedium)
             }
         }
     }

@@ -175,7 +175,8 @@ internal fun BibleTab(
                 }
                 Text(
                     text = stringResource(Res.string.calendar_tap_verse_hint),
-                    style = AppTheme.typography.caption.copy(color = colors.muted),
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
                     modifier = Modifier.weight(1f).padding(start = AppTheme.spacing.spacing06),
                     maxLines = 2,
                 )
@@ -214,8 +215,9 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = n.toString(),
-                    style = AppTheme.typography.labelMedium.copy(color = if (inRange) colors.accent else colors.text),
+                    n.toString(),
+                    color = if (inRange) colors.accent else colors.text,
+                    style = AppTheme.typography.labelMedium,
                 )
             }
         }
@@ -263,7 +265,8 @@ internal fun MinistryTab(
                 }
                 Text(
                     text = stringResource(Res.string.calendar_tap_add).uppercase(),
-                    style = AppTheme.typography.overlineSpacing00.copy(color = LocalAppColors.current.accent),
+                    color = LocalAppColors.current.accent,
+                    style = AppTheme.typography.overlineSpacing00,
                 )
             }
         }
@@ -299,8 +302,9 @@ internal fun LazyListScope.presetItems(
 @Composable
 internal fun HintText(text: String, modifier: Modifier = Modifier) {
     Text(
-        text = text,
-        style = AppTheme.typography.caption.copy(color = LocalAppColors.current.muted),
+        text,
+        color = LocalAppColors.current.muted,
+        style = AppTheme.typography.caption,
         modifier = modifier.padding(vertical = AppTheme.spacing.spacing04),
     )
 }

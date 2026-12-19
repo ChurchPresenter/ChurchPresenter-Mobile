@@ -29,8 +29,9 @@ internal fun SheetTitle(title: String, onClose: () -> Unit, modifier: Modifier =
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = title,
-                style = AppTheme.typography.titleSmall.copy(color = colors.text),
+                title,
+                color = colors.text,
+                style = AppTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

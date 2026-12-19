@@ -227,10 +227,10 @@ internal fun MonthHeader(
             Spacer(Modifier.width(AppTheme.spacing.spacing04))
         }
         Column(modifier = Modifier.weight(1f)) {
-            val titleStyle = if (compact) AppTheme.typography.titleMedium else AppTheme.typography.titleLarge
             Text(
-                text = stringResource(Res.string.calendar_title),
-                style = titleStyle.copy(color = colors.text),
+                stringResource(Res.string.calendar_title),
+                color = colors.text,
+                style = if (compact) AppTheme.typography.titleMedium else AppTheme.typography.titleLarge,
             )
             MutedText(stringResource(Res.string.calendar_month_summary, serviceCountText(serviceCount), monthName))
         }
@@ -289,10 +289,7 @@ internal fun DayHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = longDate(date),
-                style = AppTheme.typography.titleMedium.copy(color = colors.text),
-            )
+            Text(longDate(date), color = colors.text, style = AppTheme.typography.titleMedium)
             MutedText(serviceCountText(services.size))
         }
         // An empty day offers Add service in its body; a second one up here is noise.

@@ -263,8 +263,9 @@ private fun RunHeader(
         }
         Column(modifier = Modifier.weight(1f).clickable(onClick = onEdit)) {
             Text(
-                text = service.name,
-                style = AppTheme.typography.titleSmall.copy(color = colors.text),
+                service.name,
+                color = colors.text,
+                style = AppTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -282,8 +283,9 @@ private fun ArmedSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = stringResource(Res.string.calendar_armed),
-            style = AppTheme.typography.labelSmall.copy(color = colors.muted),
+            stringResource(Res.string.calendar_armed),
+            color = colors.muted,
+            style = AppTheme.typography.labelSmall,
         )
         Spacer(Modifier.width(AppTheme.spacing.spacing08))
         Switch(
