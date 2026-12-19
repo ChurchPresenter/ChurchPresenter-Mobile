@@ -7,8 +7,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(projects.coreModels)
-            api(projects.localContent)
+            api(project(":core-models"))
+            api(project(":local-content"))
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
@@ -16,12 +16,12 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.ui)
             implementation(libs.kotlinx.coroutines.core)
-            implementation(projects.composables)
-            implementation(projects.diagnostics)
-            implementation(projects.icons)
-            implementation(projects.sharedUi)
-            implementation(projects.strings)
-            implementation(projects.theme)
+            implementation(project(":composables"))
+            implementation(project(":diagnostics"))
+            implementation(project(":icons"))
+            implementation(project(":shared-ui"))
+            implementation(project(":strings"))
+            implementation(project(":theme"))
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)

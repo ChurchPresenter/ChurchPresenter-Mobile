@@ -10,8 +10,8 @@ kotlin {
             implementation(libs.ktor.client.contentNegotiation)
             implementation(libs.ktor.client.websockets)
             implementation(libs.ktor.serialization.json)
-            implementation(projects.coreModels)
-            implementation(projects.settings)
+            implementation(project(":core-models"))
+            implementation(project(":settings"))
         }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)

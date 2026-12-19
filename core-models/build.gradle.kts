@@ -17,7 +17,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.kotlinx.datetime)
             api(libs.kotlinx.serialization)
-            api(projects.songChords)
+            api(project(":song-chords"))
         }
     }
 }

@@ -14,13 +14,13 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.kotlinx.coroutines.core)
-            api(projects.coreModels)
+            api(project(":core-models"))
             implementation(libs.kotlinx.serialization)
-            implementation(projects.diagnostics)
+            implementation(project(":diagnostics"))
         }
         androidUnitTest.dependencies {
             implementation(libs.mockk)
-            implementation(projects.diagnostics)
+            implementation(project(":diagnostics"))
         }
     }
 }

@@ -14,16 +14,16 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(projects.composables)
-            api(projects.icons)
-            api(projects.settings)
-            api(projects.strings)
+            api(project(":composables"))
+            api(project(":icons"))
+            api(project(":settings"))
+            api(project(":strings"))
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
             implementation(libs.compose.runtime)
             implementation(libs.compose.ui)
-            implementation(projects.diagnostics)
+            implementation(project(":diagnostics"))
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)

@@ -7,9 +7,9 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(projects.calendarCore)
-            api(projects.coreModels)
-            api(projects.settings)
+            api(project(":calendar-core"))
+            api(project(":core-models"))
+            api(project(":settings"))
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
@@ -18,13 +18,13 @@ kotlin {
             implementation(libs.compose.ui)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
-            implementation(projects.composables)
-            implementation(projects.diagnostics)
-            implementation(projects.icons)
-            implementation(projects.sharedUi)
-            implementation(projects.strings)
-            implementation(projects.telemetry)
-            implementation(projects.theme)
+            implementation(project(":composables"))
+            implementation(project(":diagnostics"))
+            implementation(project(":icons"))
+            implementation(project(":shared-ui"))
+            implementation(project(":strings"))
+            implementation(project(":telemetry"))
+            implementation(project(":theme"))
         }
         androidUnitTest.dependencies {
             implementation(libs.cryptography.provider.jdk)
@@ -32,7 +32,7 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)
-            implementation(projects.fileStore)
+            implementation(project(":file-store"))
         }
         jvmTest.dependencies {
             implementation(compose.desktop.currentOs)

@@ -5,7 +5,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.diagnostics)
+            implementation(project(":diagnostics"))
         }
         androidUnitTest.dependencies {
             implementation(libs.mockk)

@@ -1,5 +1,4 @@
 rootProject.name = "churchpresentermobile"
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
     // The convention plugins (`cp.*`): see build-logic/.

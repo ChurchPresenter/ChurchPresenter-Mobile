@@ -7,18 +7,18 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(libs.ktor.client.core)
-            api(projects.coreModels)
+            api(project(":core-models"))
             implementation(libs.cryptography.core)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization)
             implementation(libs.ktor.client.contentNegotiation)
             implementation(libs.ktor.serialization.json)
-            implementation(projects.diagnostics)
-            implementation(projects.fileStore)
-            implementation(projects.httpClient)
-            implementation(projects.settings)
-            implementation(projects.telemetry)
+            implementation(project(":diagnostics"))
+            implementation(project(":file-store"))
+            implementation(project(":http-client"))
+            implementation(project(":settings"))
+            implementation(project(":telemetry"))
         }
         androidUnitTest.dependencies {
             implementation(libs.cryptography.provider.jdk)

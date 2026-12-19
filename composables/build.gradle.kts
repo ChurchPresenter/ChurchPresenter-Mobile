@@ -33,14 +33,14 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(projects.theme)
+            api(project(":theme"))
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
             implementation(libs.compose.runtime)
             implementation(libs.compose.ui)
             implementation(libs.kotlinx.datetime)
-            implementation(projects.icons)
+            implementation(project(":icons"))
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

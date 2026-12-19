@@ -739,9 +739,9 @@ kotlin {
             isStatic = true
             // Swift reaches into :diagnostics (IosCrashlyticsReporterBridge), so its classes are
             // exported under their own names rather than hidden behind a module prefix.
-            export(projects.diagnostics)
+            export(project(":diagnostics"))
             // Likewise IosAnalyticsBridge, set from iOSApp.swift.
-            export(projects.telemetry)
+            export(project(":telemetry"))
             freeCompilerArgs += listOf("-Xbinary=bundleId=com.church.presenter.churchpresentermobile")
         }
     }
@@ -827,7 +827,7 @@ kotlin {
             implementation(libs.play.review)
             implementation(libs.sentry.android)
             implementation(libs.zxing.core)
-            implementation(projects.signageCore)
+            implementation(project(":signage-core"))
         }
         iosMain.dependencies {
             implementation(libs.cryptography.provider.apple)
@@ -838,8 +838,8 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
-            api(projects.diagnostics)
-            api(projects.telemetry)
+            api(project(":diagnostics"))
+            api(project(":telemetry"))
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.coil.compose)
@@ -858,27 +858,27 @@ kotlin {
             implementation(libs.ktor.client.websockets)
             implementation(libs.ktor.serialization.json)
             implementation(libs.qrose)
-            implementation(projects.announcements)
-            implementation(projects.bibleFormats)
-            implementation(projects.calendar)
-            implementation(projects.calendarCore)
-            implementation(projects.canvas)
-            implementation(projects.composables)
-            implementation(projects.coreModels)
-            implementation(projects.desktopLink)
-            implementation(projects.dictionary)
-            implementation(projects.fileStore)
-            implementation(projects.httpClient)
-            implementation(projects.icons)
-            implementation(projects.localContent)
-            implementation(projects.qa)
-            implementation(projects.settings)
-            implementation(projects.setup)
-            implementation(projects.sharedUi)
-            implementation(projects.songChords)
-            implementation(projects.strings)
-            implementation(projects.theme)
-            implementation(projects.web)
+            implementation(project(":announcements"))
+            implementation(project(":bible-formats"))
+            implementation(project(":calendar"))
+            implementation(project(":calendar-core"))
+            implementation(project(":canvas"))
+            implementation(project(":composables"))
+            implementation(project(":core-models"))
+            implementation(project(":desktop-link"))
+            implementation(project(":dictionary"))
+            implementation(project(":file-store"))
+            implementation(project(":http-client"))
+            implementation(project(":icons"))
+            implementation(project(":local-content"))
+            implementation(project(":qa"))
+            implementation(project(":settings"))
+            implementation(project(":setup"))
+            implementation(project(":shared-ui"))
+            implementation(project(":song-chords"))
+            implementation(project(":strings"))
+            implementation(project(":theme"))
+            implementation(project(":web"))
         }
         commonTest.dependencies {
             implementation(libs.compose.ui.test)

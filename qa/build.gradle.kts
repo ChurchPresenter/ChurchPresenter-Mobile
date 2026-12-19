@@ -7,9 +7,9 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(projects.coreModels)
-            api(projects.desktopLink)
-            api(projects.settings)
+            api(project(":core-models"))
+            api(project(":desktop-link"))
+            api(project(":settings"))
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
@@ -18,13 +18,13 @@ kotlin {
             implementation(libs.compose.ui)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization)
-            implementation(projects.composables)
-            implementation(projects.diagnostics)
-            implementation(projects.httpClient)
-            implementation(projects.icons)
-            implementation(projects.sharedUi)
-            implementation(projects.strings)
-            implementation(projects.theme)
+            implementation(project(":composables"))
+            implementation(project(":diagnostics"))
+            implementation(project(":http-client"))
+            implementation(project(":icons"))
+            implementation(project(":shared-ui"))
+            implementation(project(":strings"))
+            implementation(project(":theme"))
         }
         androidUnitTest.dependencies {
             implementation(libs.mockk)

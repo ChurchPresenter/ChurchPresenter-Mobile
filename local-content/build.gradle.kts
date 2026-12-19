@@ -6,13 +6,13 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(projects.coreModels)
-            api(projects.fileStore)
+            api(project(":core-models"))
+            api(project(":file-store"))
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization)
-            implementation(projects.bibleFormats)
-            implementation(projects.diagnostics)
+            implementation(project(":bible-formats"))
+            implementation(project(":diagnostics"))
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
