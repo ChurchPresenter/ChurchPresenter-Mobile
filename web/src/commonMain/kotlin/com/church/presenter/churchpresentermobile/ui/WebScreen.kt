@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
@@ -47,6 +48,9 @@ import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outli
 import com.church.presenter.churchpresentermobile.icons.ic_lock_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.domainOf
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.action_go_live
@@ -62,7 +66,6 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.Bookmark
 import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.domainOf
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -76,12 +79,19 @@ private const val FAUX_LINE_MEDIUM = 0.72f
 /**
  * Drives the desktop's Web tab — enter a URL, project it live, and keep a list
  * of reusable bookmarks. Matches design screen 15 (Remote: Web).
+ *
+ * @param pendingUrl The address to open with, from a web page tapped in the schedule.
+ * @param onPendingUrlTaken The address was taken, so the caller can forget it.
  */
 @Composable
 fun WebScreen(
-    viewModel: WebViewModel,
+    appSettings: AppSettings,
+    eventService: WsSender,
     modifier: Modifier = Modifier,
+    pendingUrl: String? = null,
+    onPendingUrlTaken: () -> Unit = {},
 ) {
+    val viewModel: WebViewModel = viewModel(key = "web") { WebViewModel(appSettings, eventService) }
     val colors = LocalAppColors.current
     val url by viewModel.url.collectAsState()
     val bookmarks by viewModel.bookmarks.collectAsState()
@@ -89,6 +99,12 @@ fun WebScreen(
     val message by viewModel.message.collectAsState()
     val toastState = remember { ToastHostState() }
 
+    LaunchedEffect(pendingUrl) {
+        pendingUrl?.let {
+            viewModel.setUrl(it)
+            onPendingUrlTaken()
+        }
+    }
     LaunchedEffect(message) {
         message?.let {
             toastState.show(it)
@@ -126,44 +142,62 @@ fun WebScreen(
             )
 
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
-            // ── Bookmarks (matches design) ────────────────────────────────
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(Res.string.web_bookmarks_label),
-                    color = colors.muted,
-                    style = AppTheme.typography.overlineSpacing04,
-                    modifier = Modifier.weight(1f),
-                )
-                StandardButton(
-                    text = stringResource(Res.string.web_add_bookmark),
-                    onClick = { viewModel.addBookmark() },
-                    modifier = Modifier.testTag(UiTags.WEB_ADD_BOOKMARK),
-                    hierarchy = ButtonHierarchy.Tertiary,
-                )
-            }
-            Spacer(Modifier.height(AppTheme.spacing.spacing10))
-            if (bookmarks.isEmpty()) {
-                Text(
-                    stringResource(Res.string.web_no_bookmarks),
-                    color = colors.muted,
-                    style = AppTheme.typography.caption,
-                    modifier = Modifier.testTag(UiTags.WEB_NO_BOOKMARKS),
-                )
-            } else {
-                bookmarks.forEach { bm ->
-                    BookmarkRow(
-                        bookmark = bm,
-                        isLive = liveUrl != null && liveUrl.equals(bm.url, ignoreCase = true),
-                        onClick = { viewModel.loadBookmark(bm.id) },
-                        onDelete = { viewModel.deleteBookmark(bm.id) },
-                    )
-                    Spacer(Modifier.height(AppTheme.spacing.spacing08))
-                }
-            }
+            Bookmarks(
+                bookmarks = bookmarks,
+                liveUrl = liveUrl,
+                onAdd = { viewModel.addBookmark() },
+                onOpen = viewModel::loadBookmark,
+                onDelete = viewModel::deleteBookmark,
+            )
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
         TopToastHost(toastState)
+    }
+}
+
+/** The saved pages, and the button that saves the address in the bar. */
+@Composable
+private fun Bookmarks(
+    bookmarks: List<Bookmark>,
+    liveUrl: String?,
+    onAdd: () -> Unit,
+    onOpen: (String) -> Unit,
+    onDelete: (String) -> Unit,
+) {
+    val colors = LocalAppColors.current
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(Res.string.web_bookmarks_label),
+            color = colors.muted,
+            style = AppTheme.typography.overlineSpacing04,
+            modifier = Modifier.weight(1f),
+        )
+        StandardButton(
+            text = stringResource(Res.string.web_add_bookmark),
+            onClick = onAdd,
+            modifier = Modifier.testTag(UiTags.WEB_ADD_BOOKMARK),
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+    }
+    Spacer(Modifier.height(AppTheme.spacing.spacing10))
+    if (bookmarks.isEmpty()) {
+        Text(
+            stringResource(Res.string.web_no_bookmarks),
+            color = colors.muted,
+            style = AppTheme.typography.caption,
+            modifier = Modifier.testTag(UiTags.WEB_NO_BOOKMARKS),
+        )
+    } else {
+        bookmarks.forEach { bm ->
+            BookmarkRow(
+                bookmark = bm,
+                isLive = liveUrl.equals(bm.url, ignoreCase = true),
+                onClick = { onOpen(bm.id) },
+                onDelete = { onDelete(bm.id) },
+            )
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
+        }
     }
 }
 

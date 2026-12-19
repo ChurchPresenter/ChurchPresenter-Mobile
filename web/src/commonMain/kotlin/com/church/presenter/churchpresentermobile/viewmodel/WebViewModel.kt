@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.WebsiteItemPayload
+import com.church.presenter.churchpresentermobile.model.domainOf
+import com.church.presenter.churchpresentermobile.model.normalizeUrl
 import com.church.presenter.churchpresentermobile.network.WebService
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.util.Logger
@@ -20,20 +22,6 @@ private val json = Json { ignoreUnknownKeys = true }
 /** A saved web page the user can reuse (matches the design's "Bookmarks" list). */
 @Serializable
 data class Bookmark(val id: String, val title: String, val url: String)
-
-/** Normalises a user-typed address into a projectable URL (adds https:// if missing). */
-fun normalizeUrl(raw: String): String {
-    val trimmed = raw.trim()
-    if (trimmed.isEmpty()) return ""
-    return if (trimmed.contains("://")) trimmed else "https://$trimmed"
-}
-
-/** Extracts the bare host ("notes.gracefellowship.org") for display. */
-fun domainOf(url: String): String =
-    url.trim()
-        .substringAfter("://", url.trim())
-        .substringBefore('/')
-        .removePrefix("www.")
 
 class WebViewModel(
     private val appSettings: AppSettings,

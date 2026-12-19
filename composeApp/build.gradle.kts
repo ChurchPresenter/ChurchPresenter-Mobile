@@ -877,6 +877,7 @@ kotlin {
             implementation(projects.songChords)
             implementation(projects.strings)
             implementation(projects.theme)
+            implementation(projects.web)
         }
         commonTest.dependencies {
             implementation(libs.compose.ui.test)

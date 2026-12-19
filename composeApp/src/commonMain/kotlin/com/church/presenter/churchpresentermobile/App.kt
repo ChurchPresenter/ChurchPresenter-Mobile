@@ -175,7 +175,6 @@ import com.church.presenter.churchpresentermobile.viewmodel.ScheduleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.SongsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
@@ -498,9 +497,6 @@ fun App(
     }
     val announcementsViewModel: AnnouncementsViewModel = viewModel(key = "announcements") {
         AnnouncementsViewModel(appSettings, projectionRouter)
-    }
-    val webViewModel: WebViewModel = viewModel(key = "web") {
-        WebViewModel(appSettings, projectionRouter)
     }
     val mediaViewModel: MediaViewModel = viewModel(key = "media") {
         MediaViewModel(appSettings, eventService, projectionRouter)
@@ -893,12 +889,6 @@ fun App(
             mediaViewModel.setSource(MediaSource.URL)
             mediaViewModel.setUrl(it)
             pendingMediaUrl = null
-        }
-    }
-    LaunchedEffect(pendingWebUrl) {
-        pendingWebUrl?.let {
-            webViewModel.setUrl(it)
-            pendingWebUrl = null
         }
     }
     LaunchedEffect(pendingAnnouncement) {
@@ -1326,8 +1316,11 @@ fun App(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.WEB -> WebScreen(
-                                        viewModel = webViewModel,
+                                        appSettings = appSettings,
+                                        eventService = projectionRouter,
                                         modifier = Modifier.fillMaxSize(),
+                                        pendingUrl = pendingWebUrl,
+                                        onPendingUrlTaken = { pendingWebUrl = null },
                                     )
                                     null -> Unit
                                 }

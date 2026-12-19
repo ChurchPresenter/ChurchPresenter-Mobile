@@ -3,7 +3,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Tests the pure top-level URL helpers in MediaViewModel and WebViewModel. */
+/** Tests the pure top-level URL helpers in MediaViewModel. */
 class UrlFunctionsTest {
 
     // ── mediaTitleFrom ───────────────────────────────────────────────────────
@@ -39,39 +39,5 @@ class UrlFunctionsTest {
         assertEquals("Video", mediaKindFrom("https://h/movie.MKV"))
         assertEquals("Media", mediaKindFrom("https://h/file.xyz"))
         assertEquals("Media", mediaKindFrom("https://h/noextension"))
-    }
-
-    // ── normalizeUrl ─────────────────────────────────────────────────────────
-
-    @Test
-    fun normalizeAddsHttpsWhenSchemeMissing() {
-        assertEquals("https://example.com", normalizeUrl("example.com"))
-        assertEquals("https://example.com", normalizeUrl("  example.com  "))
-    }
-
-    @Test
-    fun normalizeKeepsExistingScheme() {
-        assertEquals("http://x.local", normalizeUrl("http://x.local"))
-        assertEquals("https://x.local", normalizeUrl("https://x.local"))
-    }
-
-    @Test
-    fun normalizeEmptyStaysEmpty() {
-        assertEquals("", normalizeUrl(""))
-        assertEquals("", normalizeUrl("   "))
-    }
-
-    // ── domainOf ─────────────────────────────────────────────────────────────
-
-    @Test
-    fun domainStripsSchemePathAndWww() {
-        assertEquals("grace.org", domainOf("https://www.grace.org/notes/1"))
-        assertEquals("grace.org", domainOf("grace.org"))
-        assertEquals("grace.org", domainOf("http://grace.org"))
-    }
-
-    @Test
-    fun domainRetainsPortSegment() {
-        assertEquals("host:8080", domainOf("http://host:8080/a"))
     }
 }

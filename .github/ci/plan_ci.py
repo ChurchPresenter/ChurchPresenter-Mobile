@@ -44,6 +44,7 @@ MODULES = [
     ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
     ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
     ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
+    ("web", "Web", 1.0, [":web:jacocoTestCoverageVerification"]),
 ]
 
 # Modules in the graph that are not in MODULES on purpose: the app runs on every change, and the

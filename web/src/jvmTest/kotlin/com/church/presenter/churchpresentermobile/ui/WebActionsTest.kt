@@ -64,6 +64,4 @@ class WebActionsTest {
         awaitThat { vm.liveUrl.value == null }
         assertEquals(null, vm.liveUrl.value)
     }
-
-    // ── Bookmarks ────────────────────────────────────────────────────────
 }
