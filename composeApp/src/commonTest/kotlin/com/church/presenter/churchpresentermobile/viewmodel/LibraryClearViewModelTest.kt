@@ -17,6 +17,7 @@ import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import kotlinx.coroutines.flow.first
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** Emptying the device of content without emptying it of settings. */
@@ -148,5 +149,16 @@ class LibraryClearViewModelTest {
         assertEquals("9 MB", formatBytes(9_400_000L))
         assertEquals("4 KB", formatBytes(4_100L))
         assertEquals("512 B", formatBytes(512L))
+    }
+
+    @Test
+    fun anyOneKindOfContentIsSomethingToClear() {
+        assertTrue(ClearableContent().isEmpty)
+        listOf(
+            ClearableContent(songCount = 1),
+            ClearableContent(noticeCount = 1),
+            ClearableContent(serviceEntryCount = 1),
+            ClearableContent(bibleCount = 1),
+        ).forEach { assertFalse(it.isEmpty, it.toString()) }
     }
 }

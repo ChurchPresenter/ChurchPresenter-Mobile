@@ -6,6 +6,7 @@ import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.InstalledBibleBook
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.viewmodel.PlanningBible
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -49,7 +50,7 @@ class BibleCatalog(
     private val bibles: LocalBibleRepository? = null,
     /** Where a downloaded translation is read and parsed; a test on virtual time passes its own. */
     private val work: CoroutineDispatcher = Dispatchers.Default,
-) {
+) : PlanningBible {
     /**
      * True when Bible text is being served from this device rather than a desktop: always in
      * standalone, and in remote whenever a translation has been downloaded.
@@ -98,7 +99,7 @@ class BibleCatalog(
      * An empty library is a success with no rows, never a failure: there is nothing wrong, and
      * an error banner on a tab the operator has just opened reads as a fault they must fix.
      */
-    suspend fun books(): Result<List<BibleBook>> {
+    override suspend fun books(): Result<List<BibleBook>> {
         if (isLocal) return Result.success(localBooks())
         val fromDesktop = remote.getBooks()
         if (fromDesktop.isSuccess) return fromDesktop
@@ -109,7 +110,7 @@ class BibleCatalog(
     }
 
     /** One chapter's verses, from the same source [books] came from. */
-    suspend fun chapter(bookNumber: Int, chapter: Int): Result<List<BibleVerse>> {
+    override suspend fun chapter(bookNumber: Int, chapter: Int): Result<List<BibleVerse>> {
         if (isLocal) return Result.success(localChapter(bookNumber, chapter))
         val fromDesktop = remote.getChapter(bookNumber, chapter)
         if (fromDesktop.isSuccess) return fromDesktop

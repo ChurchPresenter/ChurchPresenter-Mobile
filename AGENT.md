@@ -30,12 +30,36 @@ has nothing that fits:
    `ScreenHeader`, `Toast`… (the folder table is in `composables/AGENT.md`). If one is
    *nearly* right, the fix is an option or a slot on the shared component — ask before
    changing `:composables` — not a copy beside it.
-3. 📦 **Material 3 (`androidx.compose.material3.*`)** — only for what neither of the above
-   offers, styled from `AppTheme` tokens. Never Material 2, and never a Material component
-   that a shared one already wraps (`AlertDialog`, `ModalBottomSheet`, `DatePickerDialog`,
-   `Card`, `Surface`, `TopAppBar`…).
-4. 🛠️ **Your own, last** — a foundation-built composable (`Box`, `BasicText`, `clickable`) only
-   when nothing above fits. If more than one screen needs it, it belongs in `:composables`.
+3. 📦 **Material 3 (`androidx.compose.material3.*`)** — for what neither of the above offers,
+   styled from `AppTheme` tokens. **Plain text and icons are here**: `:composables` has no
+   `Text` or `Icon`, so `material3.Text` and `material3.Icon` are the right ones, in every
+   module. Never Material 2, and never a Material component that a shared one already wraps
+   (`AlertDialog`, `ModalBottomSheet`, `DatePickerDialog`, `Card`, `Surface`, `TopAppBar`…).
+4. 🛠️ **Your own, last** — a foundation-built composable (`Box`, `clickable`) only when nothing
+   above fits. If more than one screen needs it, it belongs in `:composables`.
+
+**Text and icons, exactly:**
+
+```kotlin
+// ✅ Pass the color as its own argument
+Text(service.name, color = AppTheme.colors.text, style = AppTheme.typography.titleSmall)
+Icon(vectorResource(IconsRes.drawable.ic_add), contentDescription = null, tint = AppTheme.colors.accent)
+
+// ❌ Foundation calls in place of Text and Icon
+BasicText(service.name, style = AppTheme.typography.titleSmall.copy(color = AppTheme.colors.text))
+Image(vectorResource(IconsRes.drawable.ic_add), null, colorFilter = ColorFilter.tint(AppTheme.colors.accent))
+
+// ❌ Copying a style only to set its color: wordier, and a new TextStyle for nothing
+Text(service.name, style = AppTheme.typography.titleSmall.copy(color = AppTheme.colors.text))
+```
+
+**Before hand-building a piece, look for it in `:composables`.** The ones most often missed: a caps
+label over a group is `SectionHeader`, an empty list is `EmptyState`, a problem line is
+`InlineMessage`.
+
+**Moving code into a module is a move, not a rewrite.** Keep working UI code as it is; change only
+what the new module cannot see. If a lint rule seems to demand rewriting working calls, stop and
+ask — the rule may be what is wrong.
 
 - ✅ **Slots over strings** where a shared container holds arbitrary content: `BottomSheet`'s
   `body` and `AlertDialog`'s content slot take any composable, and the content arranges,
@@ -419,15 +443,9 @@ detekt's own rules that is:
 - **ktlint formatting** (`formatting:` in `detekt.yml`): whitespace, blank
   lines, unused imports. All auto-correctable: `./gradlew detekt --auto-correct`.
 - **`:detekt-rules`**, the build's own rules, copied from the desktop:
-  `HardcodedUserText` (a literal handed to `Text` or a `contentDescription`),
+  `HardcodedUserText` (a literal handed to `Text` or a `contentDescription`) and
   `BlockingCallOnEventThread` (disk, network, decode or sleep inside a
-  composable) and `ThemeTokensOnly` (a color, shape, radius, text size or font
-  literal). See `detekt-rules/AGENT.md`.
-- ⏳ **Not gated yet, on purpose, to be closed as the app is broken up:**
-  `ThemeTokensOnly` skips `composeApp` (it had 373 findings when the rule
-  arrived — 181 Material imports, the rest literals) — a screen comes under it
-  when it moves into its own module, so fix its findings then. Never add
-  another module to that list.
+  composable). See `detekt-rules/AGENT.md`.
 
 ### NEVER add a detekt baseline entry — fix the finding
 
@@ -617,7 +635,7 @@ images they are compared against live in `composeApp/screenshots/`, committed.
   gh run download <run-id> -n screenshots-linux -D /tmp/goldens   # refuses to overwrite in place
   cp -R /tmp/goldens/. composeApp/screenshots/
   # modules with goldens of their own upload them separately: composables-screenshots-linux,
-  # canvas-screenshots-linux -> <module>/screenshots/
+  # calendar-screenshots-linux, canvas-screenshots-linux -> <module>/screenshots/
   git diff --stat <base-commit> -- composeApp/screenshots   # only the screens you changed should differ
   ```
 

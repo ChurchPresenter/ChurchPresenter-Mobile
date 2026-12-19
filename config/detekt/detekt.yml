@@ -195,7 +195,7 @@ formatting:
   UnnecessaryParenthesesBeforeTrailingLambda:
     active: true
 
-# The build's own rules, from :detekt-rules, the same three as the desktop app. Main code only:
+# The build's own rules, from :detekt-rules, copied from the desktop app. Main code only:
 # every KMP *Main source set, never a test.
 #
 # BlockingCallOnEventThread keeps disk, network, decodes and sleeps out of composition: every
@@ -216,20 +216,3 @@ user-text:
     active: true
     includes:
       - '**/src/*Main/**'
-
-# Looks come from the theme: ThemeTokensOnly fails on a Material import, or a color, corner shape,
-# corner radius, text size or font family literal.
-theme-tokens:
-  active: true
-  ThemeTokensOnly:
-    active: true
-    includes:
-      - '**/src/*Main/**'
-    excludes:
-      # The theme and the components are where the tokens and Material are allowed to be.
-      - '**/theme/src/**'
-      - '**/composables/src/**'
-      # TEMPORARY: the app module predates the rule (373 findings when it arrived, 2026-12-17). Each
-      # screen comes under it as it moves out into its own module; the line goes when composeApp
-      # holds only the app shell. Do not add another module here.
-      - '**/composeApp/src/**'

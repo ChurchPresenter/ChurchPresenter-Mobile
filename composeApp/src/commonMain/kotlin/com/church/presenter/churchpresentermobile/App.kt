@@ -124,6 +124,7 @@ import com.church.presenter.churchpresentermobile.ui.NewBadges
 import com.church.presenter.churchpresentermobile.ui.PicturesScreen
 import com.church.presenter.churchpresentermobile.ui.PresentationScreen
 import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
+import com.church.presenter.churchpresentermobile.ui.QrScanButton
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
@@ -1258,6 +1259,7 @@ fun App(
                             bibleCatalog = bibleCatalog,
                             settings = appSettings,
                             twoPane = twoPane,
+                            scanButton = { onScanned, modifier -> QrScanButton(onScanned, modifier) },
                             onSettings = { showSettings = true },
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -1277,6 +1279,7 @@ fun App(
                                         bibleCatalog = bibleCatalog,
                                         settings = appSettings,
                                         twoPane = twoPane,
+                                        scanButton = { onScanned, modifier -> QrScanButton(onScanned, modifier) },
                                         onBack = { moreDestination = null },
                                         // On a tablet it fills the window as in calendar mode, so
                                         // it carries the gear the launcher's header would have.

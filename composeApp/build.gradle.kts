@@ -863,6 +863,7 @@ kotlin {
             implementation(libs.ktor.serialization.json)
             implementation(libs.qrose)
             implementation(projects.bibleFormats)
+            implementation(projects.calendar)
             implementation(projects.calendarCore)
             implementation(projects.canvas)
             implementation(projects.composables)

@@ -17,6 +17,8 @@ Named after the desktop's `:shared-ui`. The repo-wide rules in `../AGENT.md` and
 | `ui/DocumentIO.kt` + actuals | open and save documents: text, binary, images |
 | `ui/PhotoPickerLauncher.kt`, `PickedPhoto.kt` + actuals | the platform photo picker |
 | `ui/NewBadges.kt` | which "new" badges to show, once per feature |
+| `ui/library/SyncAge.kt` | how long ago the last sync was, for the library chip and the calendar |
+| `ui/standalone/ColorField.kt`, `ColorPicking.kt` | reading a typed hex color, and picking one |
 | `ui/UiTags.kt` | every test tag, named once for the screen and its test |
 | `ui/UiConstants.kt` | the slide aspect ratio, the hex radix |
 
@@ -33,8 +35,6 @@ The package is `com.church.presenter.churchpresentermobile.ui`, the one these fi
   `:composables` instead; a helper only one screen uses belongs with that screen.
 - **Tags take plain values, not app types.** `UiTags` cannot see `:composeApp`, so a tag for an
   app type takes its name: `UiTags.settingsSection(section.name)`.
-- **`ThemeTokensOnly` applies here**, unlike in `:composeApp`: no Material components, no literal
-  colors, shapes or text sizes.
 - **Known overlap:** `EmptyState` here and `:composables`' `feedback/EmptyState` do the same job.
   Every caller uses this one; moving them to the shared component is its own change.
 

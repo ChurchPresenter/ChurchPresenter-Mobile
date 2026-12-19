@@ -6,6 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            api(libs.ktor.client.core)
             api(projects.coreModels)
             implementation(libs.cryptography.core)
             implementation(libs.kotlinx.coroutines.core)

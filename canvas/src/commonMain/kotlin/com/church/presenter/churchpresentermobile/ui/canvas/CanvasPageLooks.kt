@@ -1,5 +1,3 @@
-@file:Suppress("ThemeTokensOnly")
-
 package com.church.presenter.churchpresentermobile.ui.canvas
 
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,8 +14,8 @@ import com.church.presenter.churchpresentermobile.model.StickyFont
 /*
  * The looks of what the page itself shows — its headings and body text, sticky notes, the words
  * in a shape, rounded corners — drawn at the page's own scale and projected as they are. They are
- * the page's look, not the app's chrome, so they keep their own values rather than the theme's
- * (ThemeTokensOnly is suppressed for this file alone). Chrome never goes here.
+ * the page's look, not the app's chrome, so they keep their own values rather than the theme's.
+ * Chrome never goes here.
  */
 
 /** The corners of a rounded shape, and of a picture with Rounded corners on. */
