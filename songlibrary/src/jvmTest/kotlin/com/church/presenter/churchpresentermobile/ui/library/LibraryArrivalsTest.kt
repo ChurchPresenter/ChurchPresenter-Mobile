@@ -1,7 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.IncomingFile
 import com.church.presenter.churchpresentermobile.IncomingFiles
@@ -94,5 +99,43 @@ class LibraryArrivalsTest {
 
         awaitThat { !exists(LibraryTags.DELETE_CONFIRM) }
         assertEquals(1, repository.library.value.songs.size)
+    }
+
+    /** Closes the open sheet the way a screen reader does, which is what a swipe down ends in. */
+    private fun ComposeUiTest.closeSheet() =
+        onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss))
+            .performSemanticsAction(SemanticsActions.Dismiss)
+
+    @Test
+    fun everySheetClosesAndCanBeOpenedAgain() = runComposeUiTest {
+        showLibrary(libraryOf(songs = listOf(amazingGrace())))
+
+        listOf(
+            LibraryTags.SYNC_CHIP to LibraryTags.SYNC_BUTTON,
+            LibraryTags.SHARE_CHIP to LibraryTags.SHARE_EXPORT,
+            LibraryTags.STORAGE_CHIP to LibraryTags.CLEAR_ALL,
+        ).forEach { (chip, landmark) ->
+            repeat(2) {
+                click(chip)
+                awaitThat { exists(landmark) }
+                closeSheet()
+                awaitThat { !exists(landmark) }
+            }
+        }
+    }
+
+    @Test
+    fun aSongbookPickedForTheListIsDroppedWhenItsLastSongGoes() = runComposeUiTest {
+        val hymn = amazingGrace().copy(bookName = "Hymns")
+        val chorus = song("s2", "7", "Shine Jesus Shine").copy(bookName = "Choruses")
+        val repository = libraryOf(songs = listOf(hymn, chorus))
+        showLibrary(repository)
+        onNode(hasText("Hymns") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        awaitThat { !isShowing("Shine Jesus Shine") }
+
+        repository.deleteSong(hymn.id)
+
+        awaitThat { !isShowing("Amazing Grace") }
+        assertFalse(exists(LibraryTags.row("s1")))
     }
 }

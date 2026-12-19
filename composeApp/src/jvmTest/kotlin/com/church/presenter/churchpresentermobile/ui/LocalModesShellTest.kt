@@ -185,10 +185,10 @@ class LocalModesShellTest {
         open(AppTab.LIBRARY, LibraryTags.ADD)
 
         click(UiTags.HEADER_SETTINGS)
-        awaitThat { exists(UiTags.SETTINGS_BACK) }
-        click(UiTags.SETTINGS_BACK)
+        awaitThat { exists(UiTags.SETTINGS_CANCEL) }
+        click(UiTags.SETTINGS_CANCEL)
 
-        awaitThat { !exists(UiTags.SETTINGS_BACK) && exists(LibraryTags.ADD) }
+        awaitThat { !exists(UiTags.SETTINGS_CANCEL) && exists(LibraryTags.ADD) }
     }
 
     @Test
@@ -199,6 +199,6 @@ class LocalModesShellTest {
         assertFalse(exists(UiTags.HEADER_MENU), "and has no drawer")
         click(UiTags.HEADER_SETTINGS)
 
-        awaitThat { exists(UiTags.SETTINGS_BACK) }
+        awaitThat { exists(UiTags.SETTINGS_CANCEL) }
     }
 }

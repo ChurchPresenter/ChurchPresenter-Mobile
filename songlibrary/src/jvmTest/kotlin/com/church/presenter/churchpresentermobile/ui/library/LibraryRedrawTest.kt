@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -113,5 +114,32 @@ class LibraryRedrawTest {
 
         awaitThat { isShowing("How Sweet the Sound") && isShowing("John Newton") && isShowing("Bring gloves") }
         assertFalse(isShowing("Working bee"))
+    }
+
+    @Test
+    fun eachCallbackCanChangeOnItsOwn() = runComposeUiTest {
+        val repository = libraryOf(songs = listOf(amazingGrace()), notices = listOf(notice))
+        val bibles = biblesWith("King James Version")
+        val settings = settings("10.0.0.1")
+        val sender = FakeWsSender()
+        val edited = mutableListOf<String>()
+        var onSong by mutableStateOf<(String?) -> Unit>({ edited += "old song" })
+        var onNotice by mutableStateOf<(String?) -> Unit>({ edited += "old notice" })
+        var form by mutableStateOf<@Composable () -> Unit>({ Text("old form") })
+        showScreen { LibraryScreen(repository, bibles, settings, sender, onSong, onNotice, form) }
+
+        onSong = { edited += "new song" }
+        waitForIdle()
+        click(LibraryTags.rowEdit("s1"))
+        click(LibraryTags.rowEdit("n1"))
+        onNotice = { edited += "new notice" }
+        waitForIdle()
+        click(LibraryTags.rowEdit("n1"))
+        form = { Text("new form") }
+        waitForIdle()
+        click(LibraryTags.SYNC_CHIP)
+
+        assertEquals(listOf("new song", "old notice", "new notice"), edited)
+        awaitThat { isShowing("new form") }
     }
 }
