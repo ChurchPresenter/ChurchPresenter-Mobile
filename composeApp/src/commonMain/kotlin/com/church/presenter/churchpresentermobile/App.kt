@@ -172,7 +172,6 @@ import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.PicturesViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.PresentationsViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.ScheduleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.SongsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
@@ -497,9 +496,6 @@ fun App(
     }
     val scheduleViewModel: ScheduleViewModel = viewModel(key = isDemoMode.toString()) {
         ScheduleViewModel(appSettings, eventService, isDemoMode)
-    }
-    val qaViewModel: QAViewModel = viewModel(key = "qa") {
-        QAViewModel(appSettings, eventService)
     }
     val dictionaryViewModel: DictionaryViewModel = viewModel(key = "dictionary") {
         DictionaryViewModel(appSettings, projectionRouter)
@@ -1311,7 +1307,8 @@ fun App(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.QA -> QAAdminScreen(
-                                        viewModel = qaViewModel,
+                                        appSettings = appSettings,
+                                        eventService = eventService,
                                         settingsSaveToken = settingsSaveToken,
                                         modifier = Modifier.fillMaxSize(),
                                     )

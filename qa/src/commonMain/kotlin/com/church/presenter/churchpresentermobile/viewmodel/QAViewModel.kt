@@ -78,12 +78,13 @@ class QAViewModel(
         viewModelScope.launch {
             val statusResult = service.fetchStatus()
             val questionsResult = service.fetchQuestions()
-            if (questionsResult.isSuccess && statusResult.isSuccess) {
-                val status = statusResult.getOrNull()!!
+            val status = statusResult.getOrNull()
+            val questions = questionsResult.getOrNull()
+            if (status != null && questions != null) {
                 _uiState.value = QAUiState.Admin(
                     sessionActive = status.sessionActive,
                     // The admin list is keyed by id, and a repeated key crashes it.
-                    questions = questionsResult.getOrNull()!!.distinctBy { it.id },
+                    questions = questions.distinctBy { it.id },
                     displayedQuestionId = status.displayedQuestionId,
                     votingEnabled = status.votingEnabled,
                 )
