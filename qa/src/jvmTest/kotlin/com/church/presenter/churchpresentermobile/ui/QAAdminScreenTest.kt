@@ -314,4 +314,17 @@ class QAAdminScreenTest {
         awaitThat { exists(UiTags.qaCard("q1")) }
         assertTrue(exists(UiTags.qaApprove("q1")))
     }
+
+    @Test
+    fun aRefusedActionIsShownToTheOperator() = runComposeUiTest {
+        val backend = desktop()
+        val vm = viewModelFor(backend)
+        showQa(vm)
+        awaitThat { exists(UiTags.qaCard("q1")) }
+
+        backend.status = HttpStatusCode.Forbidden
+        click(UiTags.qaApprove("q1"))
+
+        awaitThat { vm.actionError.value == null && isShowing("403") }
+    }
 }

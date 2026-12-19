@@ -21,7 +21,7 @@ import io.github.takahirom.roborazzi.captureRoboImage
 /** The width the Q&A tab is photographed at, the app's own. */
 private val PHONE_WIDTH: Dp = 360.dp
 
-private const val CONTENT_TIMEOUT_MS = 10_000L
+private const val CONTENT_TIMEOUT_MS = 5_000L
 
 /**
  * The Q&A tab's one way of taking a picture: a copy of :composeApp's `screenshot()`

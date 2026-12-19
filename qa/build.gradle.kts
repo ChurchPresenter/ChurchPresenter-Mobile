@@ -26,6 +26,9 @@ kotlin {
             implementation(projects.strings)
             implementation(projects.theme)
         }
+        androidUnitTest.dependencies {
+            implementation(libs.mockk)
+        }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)
