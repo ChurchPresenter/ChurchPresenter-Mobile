@@ -188,7 +188,7 @@ internal fun desktopSource(settings: AppSettings): TvSource = TvSource(
     apiKey = settings.apiKey,
 )
 
-private val settingsModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
+internal val settingsModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
 
 @Composable
 private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
