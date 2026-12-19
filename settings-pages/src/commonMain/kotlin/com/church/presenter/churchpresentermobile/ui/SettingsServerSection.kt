@@ -370,7 +370,7 @@ internal fun QrCard(
         }
     }
     val scan: @Composable (Modifier) -> Unit = { modifier ->
-        QrScanButton(onScanned = onScanned) { launch ->
+        LocalQrScanner.current.launcher(onScanned) { launch ->
             StandardButton(
                 text = stringResource(Res.string.qr_scan_button),
                 onClick = launch,

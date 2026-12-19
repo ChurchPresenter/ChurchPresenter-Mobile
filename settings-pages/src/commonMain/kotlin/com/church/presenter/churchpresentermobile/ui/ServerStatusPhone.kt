@@ -52,7 +52,6 @@ import com.church.presenter.churchpresentermobile.strings.status_permissions_tit
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_body
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -65,6 +64,7 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 internal fun ServerStatusPhone(
     state: StatusUiState,
+    appVersion: String,
     onRecheck: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -95,7 +95,7 @@ internal fun ServerStatusPhone(
                 body = stringResource(Res.string.status_not_churchpresenter_body),
                 tag = UiTags.STATUS_DIALOG_NOT_CHURCHPRESENTER,
             )
-            is StatusUiState.Success -> PhoneAnswered(state)
+            is StatusUiState.Success -> PhoneAnswered(state, appVersion)
         }
         if (state !is StatusUiState.Loading) StatusRecheckButton(onRecheck)
     }
@@ -152,11 +152,11 @@ private fun PhoneFailure(icon: ImageVector, title: String, body: String, tag: St
 
 /** A desktop that answered: the verdict, its permissions, its content, and its warnings if any. */
 @Composable
-private fun PhoneAnswered(state: StatusUiState.Success) {
+private fun PhoneAnswered(state: StatusUiState.Success, appVersion: String) {
     val status = state.status
     val warnings = state.warnings
 
-    PhoneVerdictCard(state)
+    PhoneVerdictCard(state, appVersion)
 
     // Permissions
     StatusCard(modifier = Modifier.testTag(UiTags.STATUS_DIALOG_PERMISSIONS)) {
@@ -233,7 +233,7 @@ private fun PhoneAnswered(state: StatusUiState.Success) {
 
 /** The answered desktop's verdict: connected or limited, and the server and app versions. */
 @Composable
-private fun PhoneVerdictCard(state: StatusUiState.Success) {
+private fun PhoneVerdictCard(state: StatusUiState.Success, appVersion: String) {
     val status = state.status
     val warnings = state.warnings
     val headerColor = if (warnings.isEmpty()) {

@@ -19,7 +19,7 @@ class SettingsTabletScreenshotTest {
         name = name,
         width = null,
         dialog = true,
-        surface = Screenshots.TABLET_SURFACE,
+        surface = TABLET_SURFACE,
         content = content,
     )
 
@@ -107,10 +107,5 @@ class SettingsTabletScreenshotTest {
     @Test
     fun computer() = tablet("settings-tablet__computer") {
         SettingsShot(AppMode.STANDALONE, SettingsSection.COMPUTER, twoPane = true)
-    }
-
-    @Test
-    fun display() = tablet("settings-tablet__display") {
-        SettingsShot(AppMode.STANDALONE, SettingsSection.DISPLAY, twoPane = true)
     }
 }

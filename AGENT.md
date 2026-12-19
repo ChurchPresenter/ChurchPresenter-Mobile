@@ -638,7 +638,7 @@ images they are compared against live in `composeApp/screenshots/`, committed.
   # calendar-screenshots-linux, canvas-screenshots-linux, dictionary-screenshots-linux,
   # qa-screenshots-linux, web-screenshots-linux, announcements-screenshots-linux,
   # setup-screenshots-linux, songlibrary-screenshots-linux, biblelibrary-screenshots-linux,
-  # statistics-screenshots-linux, slides-screenshots-linux
+  # statistics-screenshots-linux, slides-screenshots-linux, settings-pages-screenshots-linux
   # -> <module>/screenshots/
   git diff --stat <base-commit> -- composeApp/screenshots   # only the screens you changed should differ
   ```

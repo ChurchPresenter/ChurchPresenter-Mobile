@@ -66,7 +66,6 @@ import com.church.presenter.churchpresentermobile.strings.status_unauthorized_ti
 import com.church.presenter.churchpresentermobile.strings.status_version_line
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -97,6 +96,7 @@ private val ModalCardPadding = PaddingValues(
 internal fun ServerStatusTablet(
     state: StatusUiState,
     address: String,
+    appVersion: String,
     onRecheck: () -> Unit,
 ) {
     CompositionLocalProvider(LocalStatusMetrics provides StatusMetrics.Tablet) {
@@ -153,7 +153,7 @@ internal fun ServerStatusTablet(
                         address = address,
                         tag = UiTags.STATUS_DIALOG_NOT_CHURCHPRESENTER,
                     )
-                    is StatusUiState.Success -> Answered(state)
+                    is StatusUiState.Success -> Answered(state, appVersion)
                 }
             }
             Spacer(Modifier.height(AppTheme.spacing.spacing20))
@@ -164,7 +164,7 @@ internal fun ServerStatusTablet(
 
 /** A desktop that answered: the banner, then permissions beside content, then the issues if any. */
 @Composable
-private fun Answered(state: StatusUiState.Success) {
+private fun Answered(state: StatusUiState.Success, appVersion: String) {
     val colors = LocalAppColors.current
     val status = state.status
     val warnings = state.warnings

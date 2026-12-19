@@ -40,6 +40,9 @@ internal fun storedSettings(
     return settings
 }
 
+/** Shown as this app's version, the one the goldens were recorded with. */
+internal const val APP_VERSION = "jvm"
+
 /** A status endpoint that answers with [body], or fails with [status]. */
 internal fun statusVm(
     settings: AppSettings,
@@ -134,12 +137,15 @@ internal fun ComposeUiTest.showSettings(
     section: SettingsSection? = SettingsSection.SERVER,
     twoPane: Boolean = false,
     onThemeChange: (ThemeMode) -> Unit = {},
+    isDebugBuild: Boolean = true,
 ) = showScreen {
     SettingsScreen(
         appSettings = settings,
         onDismiss = onDismiss,
         onSaved = onSaved,
         onContact = onContact,
+        appVersion = APP_VERSION,
+        isDebugBuild = isDebugBuild,
         providedViewModel = viewModel,
         providedStatusViewModel = status,
         twoPane = twoPane,

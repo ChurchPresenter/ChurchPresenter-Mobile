@@ -69,13 +69,10 @@ import com.church.presenter.churchpresentermobile.strings.settings_test_error_ti
 import com.church.presenter.churchpresentermobile.strings.settings_tvs_on_wifi
 import com.church.presenter.churchpresentermobile.tv.SourceKind
 import com.church.presenter.churchpresentermobile.tv.TvSource
-import com.church.presenter.churchpresentermobile.ui.standalone.TvPicker
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.util.CrashReporting
-import com.church.presenter.churchpresentermobile.util.appVersion
-import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -109,7 +106,10 @@ internal fun SettingsPage(
     onCheckStatus: () -> Unit,
     onContact: () -> Unit,
     twoPane: Boolean,
+    appVersion: String,
+    isDebugBuild: Boolean = false,
     displayPage: @Composable () -> Unit = {},
+    tvPicker: @Composable (TvSource) -> Unit = {},
     onOpenServer: () -> Unit = {},
 ) {
     val scroll = rememberScrollState()
@@ -161,7 +161,7 @@ internal fun SettingsPage(
                         stringResource(Res.string.settings_tvs_on_wifi),
                         modifier = Modifier.testTag(UiTags.SETTINGS_TVS_SECTION),
                     )
-                    TvPicker(source = desktopSource(appSettings))
+                    tvPicker(desktopSource(appSettings))
                 }
                 SettingsSection.DEVICE -> DeviceSection(draft = draft, edits = edits)
                 SettingsSection.APPEARANCE -> AppearanceSection(themeMode = themeMode, onThemeMode = onThemeMode)
@@ -171,9 +171,15 @@ internal fun SettingsPage(
                     telemetryEnabled = telemetryEnabled,
                     onTelemetry = onTelemetry,
                     onOpenServer = onOpenServer,
+                    appVersion = appVersion,
+                    isDebugBuild = isDebugBuild,
                 )
                 SettingsSection.LEARN -> LearnSection()
-                SettingsSection.ABOUT -> AboutSection(status = status, onContact = onContact)
+                SettingsSection.ABOUT -> AboutSection(
+                    status = status,
+                    appVersion = appVersion,
+                    onContact = onContact,
+                )
             }
         }
     }
@@ -188,7 +194,7 @@ internal fun desktopSource(settings: AppSettings): TvSource = TvSource(
     apiKey = settings.apiKey,
 )
 
-internal val settingsModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
+val settingsModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
 
 @Composable
 private fun ModeSection(appMode: AppMode, onModeTapped: (AppMode) -> Unit) {
@@ -273,6 +279,8 @@ private fun DiagnosticsSection(
     telemetryEnabled: Boolean,
     onTelemetry: (Boolean) -> Unit,
     onOpenServer: () -> Unit,
+    appVersion: String,
+    isDebugBuild: Boolean,
 ) {
     val colors = LocalAppColors.current
     if (status != null) {
@@ -328,11 +336,11 @@ private fun DiagnosticsSection(
             )
         }
     }
-    if (isDebugBuild) DeveloperTools()
+    if (isDebugBuild) DeveloperTools(appVersion)
 }
 
 @Composable
-private fun DeveloperTools() {
+private fun DeveloperTools(appVersion: String) {
     val colors = LocalAppColors.current
     var testErrorSent by remember { mutableStateOf(false) }
     Column {
@@ -384,7 +392,7 @@ private fun DeveloperTools() {
 }
 
 @Composable
-private fun AboutSection(status: StatusUiState?, onContact: () -> Unit) {
+private fun AboutSection(status: StatusUiState?, appVersion: String, onContact: () -> Unit) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius24
     Column(

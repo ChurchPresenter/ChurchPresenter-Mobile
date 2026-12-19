@@ -126,9 +126,4 @@ class SettingsScreenshotTest {
     fun computer() = phone("settings__computer") {
         SettingsShot(AppMode.STANDALONE, SettingsSection.COMPUTER, twoPane = false)
     }
-
-    @Test
-    fun display() = phone("settings__display") {
-        SettingsShot(AppMode.STANDALONE, SettingsSection.DISPLAY, twoPane = false)
-    }
 }

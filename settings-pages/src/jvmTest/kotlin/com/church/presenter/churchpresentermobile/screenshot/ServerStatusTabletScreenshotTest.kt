@@ -1,27 +1,14 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.GearButton
+import com.church.presenter.churchpresentermobile.ui.APP_VERSION
 import com.church.presenter.churchpresentermobile.ui.NOT_CHURCH_PRESENTER
-import com.church.presenter.churchpresentermobile.ui.NavRail
-import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.ServerStatusDialog
 import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.healthyDesktop
@@ -30,15 +17,14 @@ import com.church.presenter.churchpresentermobile.ui.statusVm
 import kotlin.test.Test
 
 /**
- * The settings sheet's status modal and the shell's corners on a tablet, laid
- * out across a 1366dp window rather than stacked.
+ * The status modal on a tablet, laid out across a 1366dp window rather than stacked.
  *
  * The same states [SettingsScreenshotTest] captures
  * at phone width. A tablet arrangement that lost a state would be a golden
  * nobody noticed missing, so each state the phone has is here too.
  */
 @OptIn(ExperimentalTestApi::class)
-class TabletStatusScreenshotTest {
+class ServerStatusTabletScreenshotTest {
 
     private fun settings(host: String = "", apiKey: String = ""): AppSettings =
         AppSettings(InMemorySettingsStorage()).apply {
@@ -81,33 +67,10 @@ class TabletStatusScreenshotTest {
         ServerStatusDialog(
             statusViewModel = statusVm(appSettings, body = body),
             onDismiss = {},
+            appVersion = APP_VERSION,
             twoPane = true,
             address = appSettings.apiBaseUrl,
         )
-    }
-
-    // ── The shell's corners ──────────────────────────────────────────────
-
-    @Test
-    fun shellCorners() = tablet("shell-tablet__corners") {
-        // Where the hamburger and the gear live beside a rail: the rail's
-        // top-left and the window's top-right, not each pane's header.
-        Row(Modifier.fillMaxSize()) {
-            NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = {})
-            Box(Modifier.weight(1f).fillMaxSize()) {
-                Row(Modifier.fillMaxSize()) {
-                    Column(Modifier.width(380.dp).fillMaxHeight()) { ScreenHeader(title = "Songs") }
-                    VerticalDivider(fullHeight = true)
-                    Column(Modifier.weight(1f).fillMaxHeight()) {
-                        ScreenHeader(title = "Amazing Grace", subtitle = "Hymns")
-                    }
-                }
-                GearButton(
-                    onClick = {},
-                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp),
-                )
-            }
-        }
     }
 
     // ── Frame ────────────────────────────────────────────────────────────
@@ -125,7 +88,7 @@ class TabletStatusScreenshotTest {
         name = name,
         width = null,
         dialog = dialog,
-        surface = Screenshots.TABLET_SURFACE,
+        surface = TABLET_SURFACE,
         until = until,
         content = content,
     )

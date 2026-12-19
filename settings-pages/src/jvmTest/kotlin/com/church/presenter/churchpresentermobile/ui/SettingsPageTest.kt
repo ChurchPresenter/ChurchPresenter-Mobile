@@ -4,11 +4,14 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.tv.SourceKind
+import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -31,6 +34,7 @@ class SettingsPageTest {
         var telemetry: Boolean? = null
         var checks = 0
         var contacts = 0
+        var tvSource: TvSource? = null
     }
 
     private fun ComposeUiTest.showPage(
@@ -40,6 +44,7 @@ class SettingsPageTest {
         draftUrl: String? = null,
         twoPane: Boolean = false,
         recorder: Recorder = Recorder(),
+        isDebugBuild: Boolean = true,
     ) = showScreen {
         SettingsPage(
             section = section,
@@ -58,6 +63,9 @@ class SettingsPageTest {
             onCheckStatus = { recorder.checks++ },
             onContact = { recorder.contacts++ },
             twoPane = twoPane,
+            appVersion = APP_VERSION,
+            isDebugBuild = isDebugBuild,
+            tvPicker = { recorder.tvSource = it },
         )
     }
 
@@ -260,5 +268,34 @@ class SettingsPageTest {
     fun theSwitchBackNamesTheComputer() = runComposeUiTest {
         showScreen { ModeSwitchDialog(target = AppMode.REMOTE, onConfirm = {}, onDismiss = {}) }
         assertTrue(isShowing("on your computer"))
+    }
+
+    // ── What the app hands in ────────────────────────────────────────────
+
+    @Test
+    fun theTvsPageOffersTheConnectedComputerToTheAppsPicker() = runComposeUiTest {
+        val recorder = Recorder()
+        showPage(SettingsSection.TVS, recorder = recorder)
+
+        assertTrue(exists(UiTags.SETTINGS_TVS_SECTION))
+        val source = assertNotNull(recorder.tvSource)
+        assertEquals("192.168.1.50", source.host)
+        assertEquals(8765, source.port)
+        assertEquals(SourceKind.DESKTOP, source.kind)
+    }
+
+    @Test
+    fun aReleaseBuildHasNoDeveloperTools() = runComposeUiTest {
+        showPage(SettingsSection.DIAGNOSTICS, isDebugBuild = false)
+
+        assertTrue(exists(UiTags.SETTINGS_TELEMETRY))
+        assertFalse(exists(UiTags.SETTINGS_TEST_ERROR))
+    }
+
+    @Test
+    fun aboutNamesTheVersionTheAppGaveIt() = runComposeUiTest {
+        showPage(SettingsSection.ABOUT)
+
+        assertTrue(isShowing(APP_VERSION))
     }
 }

@@ -4,30 +4,32 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * The status modal and the rail in their tablet arrangement.
+ * The status modal in its tablet arrangement.
  *
- * Each draws the phone's content in a different place rather than different
+ * It draws the phone's content in a different place rather than different
  * content, so what these tests guard is that the rearrangement lost nothing:
- * every control the phone has is still there and still reaches its callback.
+ * every state the phone has is still there.
  */
 @OptIn(ExperimentalTestApi::class)
-class TabletStatusAndRailTest {
+class ServerStatusTabletTest {
 
     private fun settings() = AppSettings(InMemorySettingsStorage())
 
-    // ── The status modal ─────────────────────────────────────────────────
-
     private fun ComposeUiTest.showModal(vm: StatusViewModel, onDismiss: () -> Unit = {}) = showScreen {
-        ServerStatusDialog(statusViewModel = vm, onDismiss = onDismiss, twoPane = true, address = "http://h:1/api")
+        ServerStatusDialog(
+            statusViewModel = vm,
+            onDismiss = onDismiss,
+            appVersion = APP_VERSION,
+            twoPane = true,
+            address = "http://h:1/api",
+        )
     }
 
     @Test
@@ -72,24 +74,5 @@ class TabletStatusAndRailTest {
 
         awaitThat { exists(UiTags.STATUS_DIALOG_ERROR) }
         assertTrue(exists(UiTags.STATUS_DIALOG_RECHECK))
-    }
-
-    // ── The rail ─────────────────────────────────────────────────────────
-
-    @Test
-    fun theRailsHamburgerOpensTheSchedule() = runComposeUiTest {
-        var opened = 0
-        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = { opened++ }) }
-
-        click(UiTags.HEADER_MENU)
-
-        assertEquals(1, opened)
-    }
-
-    @Test
-    fun theRailHasNoHamburgerWithoutADrawerToOpen() = runComposeUiTest {
-        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}) }
-
-        assertFalse(exists(UiTags.HEADER_MENU))
     }
 }

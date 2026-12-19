@@ -32,7 +32,7 @@ class SettingsStatusDialogTest {
     private fun Dialog(vm: StatusViewModel, onDismiss: () -> Unit) {
         var open by remember { mutableStateOf(true) }
         if (open) {
-            ServerStatusDialog(statusViewModel = vm, onDismiss = {
+            ServerStatusDialog(statusViewModel = vm, appVersion = APP_VERSION, onDismiss = {
                 open = false
                 onDismiss()
             })

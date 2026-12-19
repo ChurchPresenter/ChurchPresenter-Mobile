@@ -78,6 +78,7 @@ import com.church.presenter.churchpresentermobile.strings.status_error_title
 import com.church.presenter.churchpresentermobile.strings.status_limited_functionality
 import com.church.presenter.churchpresentermobile.strings.status_not_churchpresenter_title
 import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
+import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -108,6 +109,10 @@ fun SettingsScreen(
     onSaved: () -> Unit,
     /** Opens the contact form. Settings is where people look for a way to reach support. */
     onContact: () -> Unit,
+    /** This app's version, which only its own build knows. */
+    appVersion: String,
+    /** Adds the developer tools to Diagnostics. */
+    isDebugBuild: Boolean = false,
     /**
      * Supplied by tests only, matching the seam [SongsScreen] and [BibleScreen]
      * already use. The app leaves both null and gets its own instances; a test
@@ -128,6 +133,8 @@ fun SettingsScreen(
      * that page drives, which this dialog has no business constructing.
      */
     displayPage: @Composable () -> Unit = {},
+    /** The TVs on this network, built by the shell: it finds them and sends to them. */
+    tvPicker: @Composable (TvSource) -> Unit = {},
     /** The theme picked on Appearance, applied at once rather than on Save. */
     onThemeChange: (ThemeMode) -> Unit = {},
 ) {
@@ -221,7 +228,10 @@ fun SettingsScreen(
             },
             onContact = onContact,
             twoPane = twoPane,
+            appVersion = appVersion,
+            isDebugBuild = isDebugBuild,
             displayPage = displayPage,
+            tvPicker = tvPicker,
             onOpenServer = openServer,
         )
     }
@@ -449,6 +459,8 @@ private fun SettingsHeader(
 fun ServerStatusDialog(
     statusViewModel: StatusViewModel,
     onDismiss: () -> Unit,
+    /** This app's version, shown beside the desktop's. */
+    appVersion: String,
     /** The tablet's arrangement, see [ServerStatusTablet]; [address] is the URL it names on a failure. */
     twoPane: Boolean = false,
     address: String = "",
@@ -495,6 +507,7 @@ fun ServerStatusDialog(
                         ServerStatusTablet(
                             state = uiState,
                             address = address,
+                            appVersion = appVersion,
                             onRecheck = { statusViewModel.recheck() },
                         )
                     }
@@ -502,6 +515,7 @@ fun ServerStatusDialog(
                 }
                 ServerStatusPhone(
                     state = uiState,
+                    appVersion = appVersion,
                     onRecheck = { statusViewModel.recheck() },
                     modifier = Modifier.padding(innerPadding),
                 )

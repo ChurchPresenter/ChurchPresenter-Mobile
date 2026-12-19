@@ -2,28 +2,21 @@ package com.church.presenter.churchpresentermobile.screenshot
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DevicePermissions
 import com.church.presenter.churchpresentermobile.model.ServerStatus
 import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
+import com.church.presenter.churchpresentermobile.ui.APP_VERSION
 import com.church.presenter.churchpresentermobile.ui.ServerDraft
 import com.church.presenter.churchpresentermobile.ui.ServerDraftEdits
 import com.church.presenter.churchpresentermobile.ui.SettingsPage
 import com.church.presenter.churchpresentermobile.ui.SettingsSection
 import com.church.presenter.churchpresentermobile.ui.SettingsSheet
 import com.church.presenter.churchpresentermobile.ui.settingsSections
-import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
-import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneFixture
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
-import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
-
-/** An iPhone's screen in points, for the phone settings captures. */
-internal val PHONE_SURFACE = DpSize(393.dp, 852.dp)
 
 /** The connection states the Server page explains. */
 internal enum class Desktop(val state: StatusUiState?) {
@@ -129,23 +122,10 @@ internal fun SettingsShot(
                 onCheckStatus = {},
                 onContact = {},
                 twoPane = twoPane,
-                displayPage = { ShotDisplayPage() },
+                appVersion = APP_VERSION,
+                isDebugBuild = true,
                 onOpenServer = openServer,
             )
         },
-    )
-}
-
-@Composable
-private fun ShotDisplayPage() {
-    val fixture = remember { StandaloneFixture() }
-    val settings = remember { AppSettings(InMemorySettingsStorage()) }
-    val viewModel = remember { StandaloneViewModel(fixture.engine, fixture.registry, settings, null) }
-    DisplaySettingsPage(
-        engine = fixture.engine,
-        registry = fixture.registry,
-        settings = settings,
-        photos = null,
-        providedViewModel = viewModel,
     )
 }

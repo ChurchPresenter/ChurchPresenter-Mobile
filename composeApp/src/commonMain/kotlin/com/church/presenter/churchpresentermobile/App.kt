@@ -154,6 +154,7 @@ import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.TvPicker
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -1437,6 +1438,9 @@ fun App(
             if (showSettings) {
                 SettingsScreen(
                     appSettings = appSettings,
+                    appVersion = appVersion,
+                    isDebugBuild = isDebugBuild,
+                    tvPicker = { TvPicker(source = it) },
                     initialSection = settingsSection,
                     displayPage = {
                         DisplaySettingsPage(
@@ -1560,7 +1564,11 @@ fun App(
 private fun AppFrame(themeMode: ThemeMode, content: @Composable () -> Unit) {
     val hasCamera = hasCameraAvailable()
     val scanner = remember(hasCamera) {
-        QrScanner(hasCamera) { onScanned, modifier -> QrScanButton(onScanned, modifier) }
+        QrScanner(
+            hasCamera = hasCamera,
+            launcher = { onScanned, button -> QrScanButton(onScanned, button = button) },
+            button = { onScanned, modifier -> QrScanButton(onScanned, modifier) },
+        )
     }
     AppTheme(themeMode = themeMode) {
         CompositionLocalProvider(LocalQrScanner provides scanner, content = content)
