@@ -81,7 +81,7 @@ class CcliReportScreenshotTest {
     fun songsOnTablet() = screenshot(
         "ccli-report__songs-tablet",
         width = null,
-        surface = Screenshots.TABLET_SURFACE,
+        surface = TABLET_SURFACE,
         content = report(ReportTab.SONGS),
     )
 
@@ -89,7 +89,7 @@ class CcliReportScreenshotTest {
     fun bibleOnTablet() = screenshot(
         "ccli-report__bible-tablet",
         width = null,
-        surface = Screenshots.TABLET_SURFACE,
+        surface = TABLET_SURFACE,
         content = report(ReportTab.BIBLE),
     )
 
@@ -97,7 +97,7 @@ class CcliReportScreenshotTest {
     fun activityOnTablet() = screenshot(
         "ccli-report__activity-tablet",
         width = null,
-        surface = Screenshots.TABLET_SURFACE,
+        surface = TABLET_SURFACE,
         content = report(ReportTab.ACTIVITY),
     )
 }

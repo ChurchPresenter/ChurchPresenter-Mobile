@@ -262,6 +262,33 @@ class LocalModesFlowTest {
     }
 
     @Test
+    fun theCalendarsOwnGearOpensSettings() = onTablet {
+        showApp()
+        click(UiTags.tab(AppTab.MORE))
+        awaitTag(UiTags.moreRow(MoreDestination.CALENDAR))
+        click(UiTags.moreRow(MoreDestination.CALENDAR))
+        awaitGone(UiTags.moreRow(MoreDestination.CALENDAR))
+
+        click(UiTags.HEADER_SETTINGS)
+
+        awaitTag(UiTags.SETTINGS_SAVE)
+    }
+
+    @Test
+    fun theReportOpensFromMoreAndBackReturnsToTheTools() = onPhone {
+        showApp()
+        click(UiTags.tab(AppTab.MORE))
+        awaitTag(UiTags.moreRow(MoreDestination.REPORT))
+
+        click(UiTags.moreRow(MoreDestination.REPORT))
+        awaitTag(REPORT_EMPTY)
+        click(UiTags.HEADER_BACK)
+
+        awaitGone(REPORT_EMPTY)
+        awaitTag(UiTags.moreRow(MoreDestination.REPORT))
+    }
+
+    @Test
     fun theRailsMenuOpensTheRunningOrder() = onTablet {
         showApp()
 
@@ -314,5 +341,8 @@ class LocalModesFlowTest {
     private companion object {
         /** `:canvas` keeps its tags to itself; this is its way back to the app. */
         const val CANVAS_BACK = "canvas:back"
+
+        /** `:statistics` likewise: the report on a device that has projected nothing. */
+        const val REPORT_EMPTY = "report:empty"
     }
 }

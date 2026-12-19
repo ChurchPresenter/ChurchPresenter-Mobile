@@ -875,6 +875,7 @@ kotlin {
             implementation(project(":shared-ui"))
             implementation(project(":song-chords"))
             implementation(project(":songlibrary"))
+            implementation(project(":statistics"))
             implementation(project(":strings"))
             implementation(project(":theme"))
             implementation(project(":web"))

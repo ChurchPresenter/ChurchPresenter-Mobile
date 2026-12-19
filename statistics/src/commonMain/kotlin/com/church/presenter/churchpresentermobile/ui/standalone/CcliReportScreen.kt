@@ -89,17 +89,7 @@ fun CcliReportScreen(
                 Box(modifier = Modifier.weight(1f)) {
                     if (wide) ReportTwoPane(report) else ReportStacked(report)
                 }
-                exportError?.let { message ->
-                    Text(
-                        text = stringResource(Res.string.report_export_failed, message),
-                        color = colors.danger,
-                        style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(
-                            horizontal = AppTheme.spacing.spacing16,
-                            vertical = AppTheme.spacing.spacing06,
-                        ),
-                    )
-                }
+                ExportFailure(exportError)
                 val export: (ReportExportFormat) -> Unit = { format ->
                     val file = vm.export(format)
                     share(file.bytes, file.fileName, file.mimeType)
@@ -123,6 +113,21 @@ fun CcliReportScreen(
             onDismiss = { confirmingClear = false },
         )
     }
+}
+
+/** Why the last export did not work, or nothing. Internal for its test: no export fails on the JVM. */
+@Composable
+internal fun ExportFailure(message: String?) {
+    if (message == null) return
+    Text(
+        text = stringResource(Res.string.report_export_failed, message),
+        color = LocalAppColors.current.danger,
+        style = AppTheme.typography.caption,
+        modifier = Modifier.padding(
+            horizontal = AppTheme.spacing.spacing16,
+            vertical = AppTheme.spacing.spacing06,
+        ),
+    )
 }
 
 /** The phone arrangement: one scrolling column of whichever view is open. */

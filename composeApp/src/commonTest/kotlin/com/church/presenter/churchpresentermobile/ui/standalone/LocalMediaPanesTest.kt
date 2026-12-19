@@ -140,6 +140,20 @@ class LocalMediaPanesTest {
     }
 
     @Test
+    fun draggingTheSeekBarSeeksToWhereItIsLetGo() = runComposeUiTest {
+        val actions = player()
+        onNodeWithTag(UiTags.MEDIA_SEEK).performSemanticsAction(SemanticsActions.SetProgress) { it(0.5f) }
+        assertEquals(listOf<VideoAction>(VideoAction.SeekTo(welcome.durationMs / 2)), actions)
+    }
+
+    @Test
+    fun theVolumeSliderSendsTheLevelItIsSetTo() = runComposeUiTest {
+        val actions = player()
+        onNodeWithTag(UiTags.MEDIA_VOLUME).performSemanticsAction(SemanticsActions.SetProgress) { it(0.25f) }
+        assertEquals(listOf<VideoAction>(VideoAction.SetVolume(0.25f)), actions)
+    }
+
+    @Test
     fun thePausedPreviewCarriesAPlayButton() = runComposeUiTest {
         val actions = player(positionMs = 0L)
         press(VideoTags.PLAY_OVERLAY)

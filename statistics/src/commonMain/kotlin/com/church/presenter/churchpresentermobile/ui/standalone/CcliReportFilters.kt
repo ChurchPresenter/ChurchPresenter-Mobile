@@ -169,8 +169,9 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
     }
 }
 
+/** What a range is called, in full where there is room. Internal for its test. */
 @Composable
-private fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (preset) {
+internal fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (preset) {
     ReportPreset.LAST_3_MONTHS ->
         stringResource(if (wide) Res.string.report_range_last_3_months else Res.string.report_range_3m)
     ReportPreset.LAST_6_MONTHS ->
@@ -183,7 +184,7 @@ private fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (pre
 
 /** "Year ▾" — a menu of the years with plays in them. Highlighted while one is the range. */
 @Composable
-private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
+private fun YearMenu(years: List<Int>, selected: Boolean, onPick: (Int) -> Unit, modifier: Modifier) {
     var expanded by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
         FilterChip(
@@ -217,7 +218,7 @@ private fun DateButton(
     day: LocalDate,
     onPick: (LocalDate) -> Unit,
     tag: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier,
 ) {
     val colors = LocalAppColors.current
     var picking by remember { mutableStateOf(false) }
