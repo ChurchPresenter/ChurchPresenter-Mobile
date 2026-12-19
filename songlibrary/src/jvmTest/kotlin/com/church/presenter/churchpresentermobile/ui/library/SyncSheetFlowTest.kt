@@ -3,9 +3,6 @@ package com.church.presenter.churchpresentermobile.ui.library
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import kotlin.test.Test
@@ -23,115 +20,6 @@ import kotlin.test.assertTrue
  */
 @OptIn(ExperimentalTestApi::class)
 class SyncSheetFlowTest {
-
-    private fun settings() = AppSettings(InMemorySettingsStorage())
-
-    // ── The address block ────────────────────────────────────────────────
-
-    @Test
-    fun theSheetOpensOnTheAddress() = runComposeUiTest {
-        showLibrary(libraryOf(songs = listOf(amazingGrace())))
-
-        click(LibraryTags.SYNC_CHIP)
-
-        awaitThat { exists(UiTags.ADDRESS_HOST) }
-    }
-
-    @Test
-    fun theSheetOffersAPortAlongsideTheHost() = runComposeUiTest {
-        showLibrary(libraryOf(songs = listOf(amazingGrace())))
-
-        click(LibraryTags.SYNC_CHIP)
-
-        awaitThat { exists(UiTags.ADDRESS_PORT) }
-    }
-
-    @Test
-    fun theAddressIsRememberedAsItIsTyped() = runComposeUiTest {
-        val settings = settings()
-        showLibrary(libraryOf(songs = listOf(amazingGrace())), settings = settings)
-        click(LibraryTags.SYNC_CHIP)
-        awaitThat { exists(UiTags.ADDRESS_HOST) }
-
-        type(UiTags.ADDRESS_HOST, "192.168.1.50")
-
-        awaitThat { settings.host == "192.168.1.50" }
-    }
-
-    @Test
-    fun thePortIsRememberedAsItIsTyped() = runComposeUiTest {
-        val settings = settings()
-        showLibrary(libraryOf(songs = listOf(amazingGrace())), settings = settings)
-        click(LibraryTags.SYNC_CHIP)
-        awaitThat { exists(UiTags.ADDRESS_PORT) }
-
-        type(UiTags.ADDRESS_PORT, "9000")
-
-        awaitThat { settings.port == 9000 }
-    }
-
-    @Test
-    fun anAddressAlreadySetIsShownRatherThanBlank() = runComposeUiTest {
-        val settings = settings()
-        settings.host = "192.168.1.50"
-        showLibrary(libraryOf(songs = listOf(amazingGrace())), settings = settings)
-
-        click(LibraryTags.SYNC_CHIP)
-
-        awaitThat { isShowing("192.168.1.50") }
-    }
-
-    @Test
-    fun aNonsenseHostIsRefusedRatherThanStored() = runComposeUiTest {
-        // Saving "my computer" as a host makes every later copy fail with a
-        // network error that says nothing about the cause.
-        val settings = settings()
-        settings.host = "192.168.1.50"
-        showLibrary(libraryOf(songs = listOf(amazingGrace())), settings = settings)
-        click(LibraryTags.SYNC_CHIP)
-        awaitThat { exists(UiTags.ADDRESS_HOST) }
-
-        type(UiTags.ADDRESS_HOST, "not a host")
-
-        awaitThat { settings.host == "192.168.1.50" }
-    }
-
-    @Test
-    fun aNonsensePortIsRefusedRatherThanStored() = runComposeUiTest {
-        val settings = settings()
-        settings.port = 8765
-        showLibrary(libraryOf(songs = listOf(amazingGrace())), settings = settings)
-        click(LibraryTags.SYNC_CHIP)
-        awaitThat { exists(UiTags.ADDRESS_PORT) }
-
-        type(UiTags.ADDRESS_PORT, "99999")
-
-        awaitThat { settings.port == 8765 }
-    }
-
-    @Test
-    fun theAddressBlockSitsAboveBothHalves() = runComposeUiTest {
-        showLibrary(libraryOf(songs = listOf(amazingGrace())))
-        click(LibraryTags.SYNC_CHIP)
-        awaitThat { exists(UiTags.ADDRESS_HOST) }
-
-        click(LibraryTags.syncSection(1))
-
-        awaitThat { exists(UiTags.ADDRESS_HOST) }
-    }
-
-    @Test
-    fun anAddressTypedOnOneHalfSurvivesTheSwitch() = runComposeUiTest {
-        val settings = settings()
-        showLibrary(libraryOf(songs = listOf(amazingGrace())), settings = settings)
-        click(LibraryTags.SYNC_CHIP)
-        awaitThat { exists(UiTags.ADDRESS_HOST) }
-        type(UiTags.ADDRESS_HOST, "192.168.1.50")
-
-        click(LibraryTags.syncSection(1))
-
-        awaitThat { isShowing("192.168.1.50") }
-    }
 
     // ── The two halves ───────────────────────────────────────────────────
 

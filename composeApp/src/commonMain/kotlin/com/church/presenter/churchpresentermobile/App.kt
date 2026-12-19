@@ -109,6 +109,7 @@ import com.church.presenter.churchpresentermobile.ui.BibleScreen
 import com.church.presenter.churchpresentermobile.ui.BottomTabBar
 import com.church.presenter.churchpresentermobile.ui.ContactOverlay
 import com.church.presenter.churchpresentermobile.ui.ContactScreen
+import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.DictionaryScreen
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.LocalHeaderAccessory
@@ -152,6 +153,7 @@ import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -1299,6 +1301,7 @@ fun App(
                                                 editingSongId = null
                                                 creatingSong = false
                                             },
+                                            output = { StandaloneOutputScreen(it) },
                                             modifier = Modifier.fillMaxSize(),
                                         )
                                     }
@@ -1332,6 +1335,7 @@ fun App(
                                         editingAnnouncementId = id
                                         creatingAnnouncement = id == null
                                     },
+                                    addressForm = { DesktopAddressFields(settings = appSettings) },
                                     modifier = Modifier.fillMaxSize(),
                                 )
                             }

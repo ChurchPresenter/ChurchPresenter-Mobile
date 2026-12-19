@@ -27,7 +27,6 @@ import com.church.presenter.churchpresentermobile.strings.sync_address_section
 import com.church.presenter.churchpresentermobile.strings.sync_section_bible
 import com.church.presenter.churchpresentermobile.strings.sync_section_songs
 import com.church.presenter.churchpresentermobile.strings.sync_title
-import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.verticalScrollWithScrollbar
@@ -40,6 +39,8 @@ import org.jetbrains.compose.resources.stringResource
  * operator who has just fixed it for songs should not have to fix it again for Bibles. The
  * address sits above the choice for the same reason it is here at all — in standalone there is
  * nowhere else it can be reached, and without it every copy silently targets the default host.
+ *
+ * @param addressForm The form for the computer's address. A slot, because Settings shows the same one.
  */
 @Composable
 fun SyncSheet(
@@ -47,6 +48,7 @@ fun SyncSheet(
     bibles: LocalBibleRepository,
     settings: AppSettings,
     sender: WsSender,
+    addressForm: @Composable () -> Unit,
     initialSection: SyncSection = SyncSection.SONGS,
     onDismiss: () -> Unit,
 ) {
@@ -74,7 +76,7 @@ fun SyncSheet(
                 color = colors.accent,
                 style = AppTheme.typography.labelMedium,
             )
-            DesktopAddressFields(settings = settings)
+            addressForm()
 
             SegmentedButton(
                 options = listOf(

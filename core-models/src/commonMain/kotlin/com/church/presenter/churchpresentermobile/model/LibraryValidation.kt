@@ -40,6 +40,14 @@ object LibraryValidation {
     /** Longest a single section may be before it stops fitting on a screen. */
     const val MAX_SECTION_CHARS = 2_000
 
+    /**
+     * The most text an editor field will hold. A text field lays out all of its text, not just
+     * the lines it shows, and on a low-end device a few hundred kilobytes held the main thread
+     * long enough for an ANR. Five times the longest section that can be saved still leaves
+     * room to paste a long block and split it.
+     */
+    const val MAX_FIELD_CHARS = MAX_SECTION_CHARS * 5
+
     /** Line count past which a section is unlikely to be readable on one slide. */
     const val LONG_SECTION_LINES = 12
 

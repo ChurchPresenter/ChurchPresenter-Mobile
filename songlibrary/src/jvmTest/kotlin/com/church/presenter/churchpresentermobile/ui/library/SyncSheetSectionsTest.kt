@@ -4,7 +4,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import kotlin.test.Test
@@ -136,8 +135,7 @@ class SyncSheetSectionsTest {
     fun theAddressIsOfferedAboveTheChoice() = runComposeUiTest {
         openSyncSheet()
 
-        assertTrue(exists(UiTags.ADDRESS_HOST))
-        assertTrue(exists(UiTags.ADDRESS_PORT))
+        assertTrue(exists(ADDRESS_FORM))
     }
 
     @Test
@@ -148,37 +146,18 @@ class SyncSheetSectionsTest {
         click(LibraryTags.syncSection(1))
 
         awaitThat { exists(LibraryTags.BIBLE_SYNC_FIND) }
-        assertTrue(exists(UiTags.ADDRESS_HOST))
+        assertTrue(exists(ADDRESS_FORM))
     }
 
     @Test
     fun theAddressKeepsWhatWasTypedAcrossASwitch() = runComposeUiTest {
         openSyncSheet()
-        type(UiTags.ADDRESS_HOST, "10.0.0.9")
+        type(ADDRESS_FORM, "10.0.0.9")
 
         click(LibraryTags.syncSection(1))
 
         awaitThat { exists(LibraryTags.BIBLE_SYNC_FIND) }
         assertTrue(isShowing("10.0.0.9"))
-    }
-
-    @Test
-    fun theApiKeyIsOfferedOnlyWhenItIsNeeded() = runComposeUiTest {
-        // Most churches run without one; the field appears when a key is saved
-        // or when a copy comes back 401.
-        openSyncSheet()
-
-        assertFalse(exists(UiTags.ADDRESS_API_KEY))
-        assertTrue(exists(UiTags.ADDRESS_REVEAL_KEY))
-    }
-
-    @Test
-    fun theApiKeyFieldCanBeAskedFor() = runComposeUiTest {
-        openSyncSheet()
-
-        click(UiTags.ADDRESS_REVEAL_KEY)
-
-        awaitThat { exists(UiTags.ADDRESS_API_KEY) }
     }
 
     @Test

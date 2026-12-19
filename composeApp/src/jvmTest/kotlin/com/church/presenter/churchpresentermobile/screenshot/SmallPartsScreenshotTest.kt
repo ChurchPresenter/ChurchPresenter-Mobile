@@ -13,9 +13,7 @@ import com.church.presenter.churchpresentermobile.composables.model.IconButtonSt
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_cast
 import com.church.presenter.churchpresentermobile.ui.GearButton
-import com.church.presenter.churchpresentermobile.ui.library.OutcomeCard
 import com.church.presenter.churchpresentermobile.ui.standalone.ColorSwatch
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.test.Test
 
@@ -50,21 +48,6 @@ class SmallPartsScreenshotTest {
                 onClick = {},
                 style = IconButtonStyle.Tile,
                 size = IconButtonSize.Small,
-            )
-        }
-    }
-
-    @Test
-    fun outcomeCardSuccess() = screenshot("outcome-card__success") {
-        Padded { OutcomeCard(message = "412 songs copied from your computer.", tint = LocalAppColors.current.accent) }
-    }
-
-    @Test
-    fun outcomeCardFailure() = screenshot("outcome-card__failure") {
-        Padded {
-            OutcomeCard(
-                message = "Could not reach your computer. Check that both devices are on the same Wi-Fi network.",
-                tint = LocalAppColors.current.danger,
             )
         }
     }

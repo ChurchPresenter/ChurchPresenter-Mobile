@@ -15,7 +15,7 @@ internal fun ComposeUiTest.showSongEditor(
 ) {
     setContent {
         AppTheme(themeMode = ThemeMode.DARK) {
-            SongEditorScreen(repository = repository, songId = songId, onClose = onClose)
+            SongEditorScreen(repository = repository, songId = songId, onClose = onClose, output = {})
         }
     }
 }

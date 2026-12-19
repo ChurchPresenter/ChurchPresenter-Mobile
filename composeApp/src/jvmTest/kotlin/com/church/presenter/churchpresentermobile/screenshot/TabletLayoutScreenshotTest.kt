@@ -44,6 +44,7 @@ import com.church.presenter.churchpresentermobile.ui.library.SongEditorScreen
 import com.church.presenter.churchpresentermobile.ui.library.amazingGrace
 import com.church.presenter.churchpresentermobile.ui.library.libraryOf
 import com.church.presenter.churchpresentermobile.ui.library.song
+import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import kotlin.test.Test
 
@@ -265,6 +266,7 @@ class TabletLayoutScreenshotTest {
                     sender = FakeWsSender(),
                     onEditSong = {},
                     onEditAnnouncement = {},
+                    addressForm = {},
                 )
             },
             editor = null,
@@ -287,6 +289,7 @@ class TabletLayoutScreenshotTest {
                     sender = FakeWsSender(),
                     onEditSong = {},
                     onEditAnnouncement = {},
+                    addressForm = {},
                 )
             },
             editor = {
@@ -294,6 +297,7 @@ class TabletLayoutScreenshotTest {
                     repository = repository,
                     songId = null,
                     onClose = {},
+                    output = { StandaloneOutputScreen(it) },
                     modifier = Modifier.fillMaxSize(),
                 )
             },

@@ -10,11 +10,11 @@ package com.church.presenter.churchpresentermobile.ui.library
  * Labels are no use either: compose-resources does not resolve in the wasmJs
  * test runtime, so every `stringResource` renders empty there.
  *
- * `internal`, and referenced from both sides, so a tag cannot be renamed on one
+ * Public only for the app's tests. Referenced from both sides, so a tag cannot be renamed on one
  * side alone. They carry no behaviour and are stripped from nothing — a tag is
  * a semantics property, not a view.
  */
-internal object LibraryTags {
+object LibraryTags {
 
     // ── Library list ─────────────────────────────────────────────────────
     const val SEARCH = "library:search"

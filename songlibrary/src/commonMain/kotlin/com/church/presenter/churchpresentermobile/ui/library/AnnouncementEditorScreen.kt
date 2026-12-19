@@ -21,6 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryField
+import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_field_body
 import com.church.presenter.churchpresentermobile.strings.editor_field_title
@@ -90,14 +91,14 @@ fun AnnouncementEditorScreen(
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
             TextField(
-                value = announcement.title.take(MAX_FIELD_CHARS),
-                onValueChange = { viewModel.setAnnouncementTitle(it.take(MAX_FIELD_CHARS)) },
+                value = announcement.title.take(LibraryValidation.MAX_FIELD_CHARS),
+                onValueChange = { viewModel.setAnnouncementTitle(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
                 modifier = Modifier.testTag(LibraryTags.FIELD_TITLE),
                 label = stringResource(Res.string.editor_field_title),
             )
             TextField(
-                value = announcement.body.take(MAX_FIELD_CHARS),
-                onValueChange = { viewModel.setAnnouncementBody(it.take(MAX_FIELD_CHARS)) },
+                value = announcement.body.take(LibraryValidation.MAX_FIELD_CHARS),
+                onValueChange = { viewModel.setAnnouncementBody(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
                 modifier = Modifier.testTag(LibraryTags.FIELD_BODY),
                 label = stringResource(Res.string.editor_field_body),
                 error = validation.errors[LibraryField.BODY],

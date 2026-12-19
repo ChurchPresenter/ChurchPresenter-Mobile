@@ -54,6 +54,7 @@ class LibraryScreenshotTest {
                 sender = FakeWsSender(),
                 onEditSong = {},
                 onEditAnnouncement = {},
+                addressForm = {},
             )
         }
     }
@@ -87,7 +88,7 @@ class LibraryScreenshotTest {
     @Test
     fun tablet() = screenshot(
         "library__tablet",
-        width = Screenshots.TABLET_WIDTH,
+        width = TABLET_WIDTH,
         content = library(songs = songs, notices = notices),
     )
 }

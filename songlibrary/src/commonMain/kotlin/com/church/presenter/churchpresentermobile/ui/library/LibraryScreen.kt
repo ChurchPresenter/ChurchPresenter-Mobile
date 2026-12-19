@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +31,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.church.presenter.churchpresentermobile.SyncRequestHandler
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -67,7 +65,6 @@ import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear
-import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.editor_song_edit_label
 import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
 import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
@@ -76,8 +73,6 @@ import com.church.presenter.churchpresentermobile.strings.library_bible_menu_tit
 import com.church.presenter.churchpresentermobile.strings.library_bible_none
 import com.church.presenter.churchpresentermobile.strings.library_clear_chip
 import com.church.presenter.churchpresentermobile.strings.library_delete
-import com.church.presenter.churchpresentermobile.strings.library_delete_confirm_body
-import com.church.presenter.churchpresentermobile.strings.library_delete_confirm_title
 import com.church.presenter.churchpresentermobile.strings.library_empty_body
 import com.church.presenter.churchpresentermobile.strings.library_empty_body_standalone
 import com.church.presenter.churchpresentermobile.strings.library_empty_title
@@ -125,6 +120,8 @@ import kotlin.time.Clock
  * Items carry an origin badge so the operator can tell at a glance what came
  * from the computer and what is theirs — which is the same distinction that
  * decides what a re-sync is allowed to overwrite.
+ *
+ * @param addressForm The form for the computer's address, which the copy sheet shows.
  */
 @Composable
 fun LibraryScreen(
@@ -134,6 +131,7 @@ fun LibraryScreen(
     sender: WsSender,
     onEditSong: (String?) -> Unit,
     onEditAnnouncement: (String?) -> Unit,
+    addressForm: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val viewModel: LibraryViewModel = viewModel(key = "library") {
@@ -150,64 +148,17 @@ fun LibraryScreen(
     val songs = viewModel.visibleSongs()
     val announcements = viewModel.visibleAnnouncements()
 
-    var pendingDelete by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
-    var showAddChoices by remember { mutableStateOf(false) }
-    var showSync by remember { mutableStateOf(false) }
-    var syncSection by remember { mutableStateOf(SyncSection.SONGS) }
-    var showShare by remember { mutableStateOf(false) }
-    var showClear by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf<String?>(null) }
+    val overlays = remember { LibraryOverlays() }
 
-    IncomingShareEffect { showShare = true }
-
-    if (showShare) {
-        ShareSheet(
-            repository = repository,
-            onDismiss = { showShare = false },
-            onMessage = { message = it },
-        )
-    }
-
-    // An empty state on another tab asked for this — open on the half it asked for.
-    val requestedSection by SyncRequestHandler.requested.collectAsState()
-    LaunchedEffect(requestedSection) {
-        requestedSection?.let {
-            syncSection = it
-            showSync = true
-            SyncRequestHandler.consume()
-        }
-    }
-
-    if (showSync) {
-        SyncSheet(
-            repository = repository,
-            bibles = bibles,
-            settings = settings,
-            sender = sender,
-            initialSection = syncSection,
-            onDismiss = { showSync = false },
-        )
-    }
-
-    if (showClear) {
-        ClearContentSheet(
-            repository = repository,
-            bibles = bibles,
-            settings = settings,
-            sender = sender,
-            onDismiss = { showClear = false },
-        )
-    }
-
-    pendingDelete?.let { (id, isSong) ->
-        DeleteConfirmDialog(
-            onConfirm = {
-                if (isSong) viewModel.deleteSong(id) else viewModel.deleteAnnouncement(id)
-                pendingDelete = null
-            },
-            onDismiss = { pendingDelete = null },
-        )
-    }
+    LibrarySheets(
+        overlays = overlays,
+        repository = repository,
+        bibles = bibles,
+        settings = settings,
+        sender = sender,
+        addressForm = addressForm,
+        onDelete = { id, isSong -> if (isSong) viewModel.deleteSong(id) else viewModel.deleteAnnouncement(id) },
+    )
 
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(
@@ -222,37 +173,8 @@ fun LibraryScreen(
                 modifier = Modifier.testTag(LibraryTags.SEARCH),
             )
 
-            Row(
-                // Four chips overflow a narrow phone, and the Bible one carries
-                // a translation's full name.
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-            ) {
-                SyncChip(
-                    settings = settings,
-                    onClick = { showSync = true },
-                    modifier = Modifier.testTag(LibraryTags.SYNC_CHIP),
-                )
-                BibleChip(
-                    bibles = bibles,
-                    onCopyBible = {
-                        syncSection = SyncSection.BIBLE
-                        showSync = true
-                    },
-                    modifier = Modifier.testTag(LibraryTags.BIBLE_CHIP),
-                )
-                ShareChip(
-                    onClick = { showShare = true },
-                    modifier = Modifier.testTag(LibraryTags.SHARE_CHIP),
-                )
-                StorageChip(
-                    bibles = bibles,
-                    hasContent = !library.isEmpty,
-                    onClick = { showClear = true },
-                    modifier = Modifier.testTag(LibraryTags.STORAGE_CHIP),
-                )
-            }
-            message?.let { text ->
+            LibraryChips(overlays, bibles, settings, hasContent = !library.isEmpty)
+            overlays.message?.let { text ->
                 Text(
                     text,
                     color = colors.danger,
@@ -261,17 +183,7 @@ fun LibraryScreen(
                 )
             }
 
-            SegmentedButton(
-                options = listOf(
-                    stringResource(Res.string.library_filter_all),
-                    stringResource(Res.string.library_filter_songs),
-                    stringResource(Res.string.library_filter_notices),
-                ).mapIndexed { segment, label ->
-                    SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.filter(segment)))
-                },
-                selectedIndex = FILTERS.indexOf(filter).coerceAtLeast(0),
-                onSelect = { viewModel.setFilter(FILTERS[it]) },
-            )
+            FilterButton(filter, onSelect = viewModel::setFilter)
 
             if (filter != LibraryFilter.ANNOUNCEMENTS) {
                 SongbookChips(
@@ -283,75 +195,40 @@ fun LibraryScreen(
 
             when {
                 library.isEmpty -> EmptyLibraryHint(
-                    onCopyFromComputer = {
-                        syncSection = SyncSection.SONGS
-                        showSync = true
-                    },
+                    onCopyFromComputer = { overlays.openSync(SyncSection.SONGS) },
                     onWriteSong = { onEditSong(null) },
                     modifier = Modifier.testTag(LibraryTags.EMPTY_LIBRARY),
                 )
                 songs.isEmpty() && announcements.isEmpty() ->
                     NoResultsHint(Modifier.testTag(LibraryTags.NO_RESULTS))
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-                ) {
-                    if (songs.isNotEmpty()) {
-                        item {
-                            OverlineRow(
-                                stringResource(Res.string.library_section_songs),
-                                "${songs.size}",
-                                modifier = Modifier.testTag(LibraryTags.SONGS_HEADING),
-                            )
-                        }
-                        items(songs, key = { it.id }) { song ->
-                            SongRow(
-                                song = song,
-                                onEdit = { onEditSong(song.id) },
-                                onDelete = { pendingDelete = song.id to true },
-                            )
-                        }
-                    }
-                    if (announcements.isNotEmpty()) {
-                        item {
-                            OverlineRow(
-                                stringResource(Res.string.library_section_notices),
-                                "${announcements.size}",
-                                modifier = Modifier.testTag(LibraryTags.NOTICES_HEADING),
-                            )
-                        }
-                        items(announcements, key = { it.id }) { item ->
-                            AnnouncementRow(
-                                announcement = item,
-                                onEdit = { onEditAnnouncement(item.id) },
-                                onDelete = { pendingDelete = item.id to false },
-                            )
-                        }
-                    }
-                    // Clears the FAB so the last row is reachable.
-                    item { Box(Modifier.size(72.dp)) }
-                }
+                else -> LibraryList(
+                    songs = songs,
+                    announcements = announcements,
+                    onEditSong = onEditSong,
+                    onEditAnnouncement = onEditAnnouncement,
+                    onDelete = { id, isSong -> overlays.pendingDelete = id to isSong },
+                )
             }
         }
 
-        if (showAddChoices) {
+        if (overlays.showAddChoices) {
             AddChoiceDialog(
                 onSong = {
-                    showAddChoices = false
+                    overlays.showAddChoices = false
                     onEditSong(null)
                 },
                 onAnnouncement = {
-                    showAddChoices = false
+                    overlays.showAddChoices = false
                     onEditAnnouncement(null)
                 },
-                onDismiss = { showAddChoices = false },
+                onDismiss = { overlays.showAddChoices = false },
             )
         }
 
         FloatingActionButton(
             icon = vectorResource(IconsRes.drawable.ic_add),
             contentDescription = stringResource(Res.string.library_add),
-            onClick = { showAddChoices = true },
+            onClick = { overlays.showAddChoices = true },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(AppTheme.spacing.spacing16)
@@ -359,6 +236,107 @@ fun LibraryScreen(
             intent = ButtonIntent.Default,
             text = stringResource(Res.string.library_add),
         )
+    }
+}
+
+/** Copying, the Bible in use, sharing and clearing, in one row that scrolls on a narrow phone. */
+@Composable
+private fun LibraryChips(
+    overlays: LibraryOverlays,
+    bibles: LocalBibleRepository,
+    settings: AppSettings,
+    hasContent: Boolean,
+) {
+    Row(
+        // Four chips overflow a narrow phone, and the Bible one carries
+        // a translation's full name.
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+    ) {
+        SyncChip(
+            settings = settings,
+            onClick = { overlays.showSync = true },
+            modifier = Modifier.testTag(LibraryTags.SYNC_CHIP),
+        )
+        BibleChip(
+            bibles = bibles,
+            onCopyBible = { overlays.openSync(SyncSection.BIBLE) },
+            modifier = Modifier.testTag(LibraryTags.BIBLE_CHIP),
+        )
+        ShareChip(
+            onClick = { overlays.showShare = true },
+            modifier = Modifier.testTag(LibraryTags.SHARE_CHIP),
+        )
+        StorageChip(
+            bibles = bibles,
+            hasContent = hasContent,
+            onClick = { overlays.showClear = true },
+            modifier = Modifier.testTag(LibraryTags.STORAGE_CHIP),
+        )
+    }
+}
+
+@Composable
+private fun FilterButton(filter: LibraryFilter, onSelect: (LibraryFilter) -> Unit) {
+    SegmentedButton(
+        options = listOf(
+            stringResource(Res.string.library_filter_all),
+            stringResource(Res.string.library_filter_songs),
+            stringResource(Res.string.library_filter_notices),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.filter(segment)))
+        },
+        selectedIndex = FILTERS.indexOf(filter).coerceAtLeast(0),
+        onSelect = { onSelect(FILTERS[it]) },
+    )
+}
+
+@Composable
+private fun LibraryList(
+    songs: List<LocalSong>,
+    announcements: List<LocalAnnouncement>,
+    onEditSong: (String?) -> Unit,
+    onEditAnnouncement: (String?) -> Unit,
+    onDelete: (id: String, isSong: Boolean) -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+    ) {
+        if (songs.isNotEmpty()) {
+            item {
+                OverlineRow(
+                    stringResource(Res.string.library_section_songs),
+                    "${songs.size}",
+                    modifier = Modifier.testTag(LibraryTags.SONGS_HEADING),
+                )
+            }
+            items(songs, key = { it.id }) { song ->
+                SongRow(
+                    song = song,
+                    onEdit = { onEditSong(song.id) },
+                    onDelete = { onDelete(song.id, true) },
+                )
+            }
+        }
+        if (announcements.isNotEmpty()) {
+            item {
+                OverlineRow(
+                    stringResource(Res.string.library_section_notices),
+                    "${announcements.size}",
+                    modifier = Modifier.testTag(LibraryTags.NOTICES_HEADING),
+                )
+            }
+            items(announcements, key = { it.id }) { item ->
+                AnnouncementRow(
+                    announcement = item,
+                    onEdit = { onEditAnnouncement(item.id) },
+                    onDelete = { onDelete(item.id, false) },
+                )
+            }
+        }
+        // Clears the FAB so the last row is reachable.
+        item { Box(Modifier.size(72.dp)) }
     }
 }
 
@@ -552,33 +530,6 @@ private fun AddChoiceDialog(
                 onClick = onAnnouncement,
                 modifier = Modifier.testTag(LibraryTags.ADD_NOTICE),
                 hierarchy = ButtonHierarchy.Tertiary,
-            )
-        },
-    )
-}
-
-@Composable
-private fun DeleteConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        title = stringResource(Res.string.library_delete_confirm_title),
-        onDismissRequest = onDismiss,
-        confirm = {
-            StandardButton(
-                text = stringResource(Res.string.library_delete),
-                onClick = onConfirm,
-                modifier = Modifier.testTag(LibraryTags.DELETE_CONFIRM),
-                hierarchy = ButtonHierarchy.Tertiary,
-                intent = ButtonIntent.Critical,
-            )
-        },
-        text = stringResource(Res.string.library_delete_confirm_body),
-        dismiss = {
-            StandardButton(
-                text = stringResource(Res.string.editor_cancel),
-                onClick = onDismiss,
-                modifier = Modifier.testTag(LibraryTags.DELETE_DISMISS),
-                hierarchy = ButtonHierarchy.Tertiary,
-                intent = ButtonIntent.Neutral,
             )
         },
     )

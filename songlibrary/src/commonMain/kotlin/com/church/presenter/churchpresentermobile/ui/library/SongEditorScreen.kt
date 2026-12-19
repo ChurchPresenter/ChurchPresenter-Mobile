@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -48,6 +47,7 @@ import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryField
 import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.model.SectionType
+import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.editor_add_section
 import com.church.presenter.churchpresentermobile.strings.editor_cancel
@@ -55,18 +55,14 @@ import com.church.presenter.churchpresentermobile.strings.editor_discard_body
 import com.church.presenter.churchpresentermobile.strings.editor_discard_confirm
 import com.church.presenter.churchpresentermobile.strings.editor_discard_title
 import com.church.presenter.churchpresentermobile.strings.editor_field_author
-import com.church.presenter.churchpresentermobile.strings.editor_field_book
 import com.church.presenter.churchpresentermobile.strings.editor_field_copyright
-import com.church.presenter.churchpresentermobile.strings.editor_field_number
 import com.church.presenter.churchpresentermobile.strings.editor_field_title
 import com.church.presenter.churchpresentermobile.strings.editor_keep_editing
 import com.church.presenter.churchpresentermobile.strings.editor_move_down
 import com.church.presenter.churchpresentermobile.strings.editor_move_up
-import com.church.presenter.churchpresentermobile.strings.editor_preview
 import com.church.presenter.churchpresentermobile.strings.editor_remove_section
 import com.church.presenter.churchpresentermobile.strings.editor_save
 import com.church.presenter.churchpresentermobile.strings.editor_section_text_placeholder
-import com.church.presenter.churchpresentermobile.strings.editor_sections
 import com.church.presenter.churchpresentermobile.strings.editor_song_edit_title
 import com.church.presenter.churchpresentermobile.strings.editor_song_new_title
 import com.church.presenter.churchpresentermobile.strings.editor_split_section
@@ -75,9 +71,7 @@ import com.church.presenter.churchpresentermobile.strings.section_chorus
 import com.church.presenter.churchpresentermobile.strings.section_ending
 import com.church.presenter.churchpresentermobile.strings.section_tag
 import com.church.presenter.churchpresentermobile.strings.section_verse
-import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
-import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LibraryEditorViewModel
@@ -87,9 +81,10 @@ import org.jetbrains.compose.resources.vectorResource
 /**
  * Creates and edits a song held on this device.
  *
- * The preview strip is the point of the screen: it renders through the same
- * [StandaloneOutputScreen] the TV uses, so an author sees a section that will
+ * The preview strip is the point of the screen: [output] draws it as the TV would, so an author sees a section that will
  * not fit *while typing it* rather than discovering it mid-service.
+ *
+ * @param output Draws a slide the way the audience screen does. A slot, because the output belongs to the app.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,6 +92,7 @@ fun SongEditorScreen(
     repository: LibraryRepository,
     songId: String?,
     onClose: () -> Unit,
+    output: @Composable (Slide) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val viewModel: LibraryEditorViewModel = viewModel(key = "editor_song_$songId") {
@@ -141,74 +137,41 @@ fun SongEditorScreen(
         ) {
             item {
                 TextField(
-                    value = song.title.take(MAX_FIELD_CHARS),
-                    onValueChange = { viewModel.setSongTitle(it.take(MAX_FIELD_CHARS)) },
+                    value = song.title.take(LibraryValidation.MAX_FIELD_CHARS),
+                    onValueChange = { viewModel.setSongTitle(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
                     modifier = Modifier.testTag(LibraryTags.FIELD_TITLE),
                     label = stringResource(Res.string.editor_field_title),
                     error = validation.errors[LibraryField.TITLE],
                 )
             }
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
-                    TextField(
-                        value = song.number.take(MAX_FIELD_CHARS),
-                        onValueChange = { viewModel.setSongNumber(it.take(MAX_FIELD_CHARS)) },
-                        modifier = Modifier.weight(1f).testTag(LibraryTags.FIELD_NUMBER),
-                        label = stringResource(Res.string.editor_field_number),
-                        warning = validation.warnings[LibraryField.NUMBER],
-                    )
-                    TextField(
-                        value = (song.bookName.orEmpty()).take(MAX_FIELD_CHARS),
-                        onValueChange = { viewModel.setSongBook(it.take(MAX_FIELD_CHARS)) },
-                        modifier = Modifier.weight(2f).testTag(LibraryTags.FIELD_BOOK),
-                        label = stringResource(Res.string.editor_field_book),
-                    )
-                }
+                NumberAndBook(
+                    song = song,
+                    numberWarning = validation.warnings[LibraryField.NUMBER],
+                    onNumber = viewModel::setSongNumber,
+                    onBook = viewModel::setSongBook,
+                )
             }
             item {
                 TextField(
-                    value = (song.author.orEmpty()).take(MAX_FIELD_CHARS),
-                    onValueChange = { viewModel.setSongAuthor(it.take(MAX_FIELD_CHARS)) },
+                    value = (song.author.orEmpty()).take(LibraryValidation.MAX_FIELD_CHARS),
+                    onValueChange = { viewModel.setSongAuthor(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
                     modifier = Modifier.testTag(LibraryTags.FIELD_AUTHOR),
                     label = stringResource(Res.string.editor_field_author),
                 )
             }
             item {
                 TextField(
-                    value = (song.copyright.orEmpty()).take(MAX_FIELD_CHARS),
-                    onValueChange = { viewModel.setSongCopyright(it.take(MAX_FIELD_CHARS)) },
+                    value = (song.copyright.orEmpty()).take(LibraryValidation.MAX_FIELD_CHARS),
+                    onValueChange = { viewModel.setSongCopyright(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
                     modifier = Modifier.testTag(LibraryTags.FIELD_COPYRIGHT),
                     label = stringResource(Res.string.editor_field_copyright),
                 )
             }
 
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
-                    Text(
-                        text = stringResource(Res.string.editor_preview),
-                        color = colors.muted,
-                        style = AppTheme.typography.labelSmall,
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .aspectRatio(SCREEN_ASPECT_RATIO)
-                            .clip(AppTheme.shapes.radius12),
-                    ) {
-                        StandaloneOutputScreen(preview)
-                    }
-                }
-            }
+            item { PreviewStrip { output(preview) } }
 
-            item {
-                Text(
-                    text = stringResource(Res.string.editor_sections),
-                    color = colors.accent,
-                    style = AppTheme.typography.labelMedium,
-                )
-                validation.errors[LibraryField.SECTIONS]?.let { ProblemText(it, isError = true) }
-                validation.warnings[LibraryField.SECTIONS]?.let { ProblemText(it, isError = false) }
-            }
+            item { SectionsHeading(validation) }
 
             itemsIndexed(song.sections) { index, section ->
                 SectionCard(
@@ -286,8 +249,8 @@ private fun SectionCard(
         )
 
         TextField(
-            value = text.take(MAX_FIELD_CHARS),
-            onValueChange = { onTextChange(it.take(MAX_FIELD_CHARS)) },
+            value = text.take(LibraryValidation.MAX_FIELD_CHARS),
+            onValueChange = { onTextChange(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(LibraryTags.verse(index))
@@ -419,11 +382,3 @@ private fun SectionType.label(): String = when (this) {
 }
 
 private val SECTION_TYPES = SectionType.entries
-
-/**
- * The most text an editor field will hold. A text field lays out all of its text, not just
- * the lines it shows, and on a low-end device a few hundred kilobytes held the main thread
- * long enough for an ANR. Five times the longest section that can be saved still leaves
- * room to paste a long block and split it.
- */
-internal const val MAX_FIELD_CHARS = LibraryValidation.MAX_SECTION_CHARS * 5
