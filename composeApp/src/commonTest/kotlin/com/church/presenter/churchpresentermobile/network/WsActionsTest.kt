@@ -6,7 +6,6 @@ import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.MediaItemPayload
 import com.church.presenter.churchpresentermobile.model.Presentation
 import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.model.StrongsEntry
 import com.church.presenter.churchpresentermobile.model.WebsiteItemPayload
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -120,22 +119,6 @@ class WsActionsTest {
 
         svc.clearDisplay().getOrThrow()
         assertEquals(WsMessageType.CLEAR, ws.lastType)
-    }
-
-    // ── DictionaryService ────────────────────────────────────────────────────
-
-    @Test
-    fun dictionaryProjectAndSchedule() = runTest {
-        val ws = FakeWsSender()
-        val svc = DictionaryService(settings, ws, unusedClient)
-        val entry = StrongsEntry(number = "H430", word = "Elohim", definition = "God")
-
-        svc.projectEntry(entry).getOrThrow()
-        assertEquals(WsMessageType.PROJECT, ws.lastType)
-        assertTrue(ws.lastPayload.contains("H430") || ws.lastPayload.contains("Elohim"))
-
-        svc.addEntryToSchedule(entry).getOrThrow()
-        assertEquals(WsMessageType.ADD_TO_SCHEDULE, ws.lastType)
     }
 
     // ── WebService (WS-only) ─────────────────────────────────────────────────

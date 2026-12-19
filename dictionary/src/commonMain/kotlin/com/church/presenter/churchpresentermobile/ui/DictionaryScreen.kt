@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
@@ -55,10 +56,13 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_desktop_windows_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
 import com.church.presenter.churchpresentermobile.model.StrongsEntry
 import com.church.presenter.churchpresentermobile.network.DictionaryFilter
+import com.church.presenter.churchpresentermobile.network.DictionaryService
+import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.action_go_live
@@ -81,6 +85,7 @@ import com.church.presenter.churchpresentermobile.strings.dictionary_uses
 import com.church.presenter.churchpresentermobile.strings.label_add_to_schedule
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.DictionaryBible
 import com.church.presenter.churchpresentermobile.viewmodel.DictionaryViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
@@ -110,13 +115,27 @@ internal fun Int.grouped(): String {
  * Strong's dictionary index (design screens 11a/b) + entry sheet (10a).
  * Search + Hebrew/Greek filter, entry rows with occurrence counts, and a detail
  * bottom sheet with occurrences / root / definition (tappable links) / KJV usage.
+ *
+ * @param bibleServiceFactory The Bible the reference filter picks from.
+ * @param settingsSaveToken Goes up each time Settings are saved, which repeats the search.
+ * @param pendingQuery What to search for on arrival, from an entry tapped in the schedule.
+ * @param onPendingQueryTaken The search was taken, so the caller can forget it.
+ * @param serviceFactory How the tab reaches the desktop; tests pass a fake one.
  */
 @Composable
 fun DictionaryScreen(
-    viewModel: DictionaryViewModel,
+    appSettings: AppSettings,
+    eventService: WsSender,
+    bibleServiceFactory: (AppSettings) -> DictionaryBible,
     modifier: Modifier = Modifier,
     settingsSaveToken: Int = 0,
+    pendingQuery: String? = null,
+    onPendingQueryTaken: () -> Unit = {},
+    serviceFactory: (AppSettings) -> DictionaryService = { DictionaryService(it, eventService) },
 ) {
+    val viewModel: DictionaryViewModel = viewModel(key = "dictionary") {
+        DictionaryViewModel(appSettings, eventService, serviceFactory, bibleServiceFactory)
+    }
     val colors = LocalAppColors.current
     val query by viewModel.searchQuery.collectAsState()
     val filter by viewModel.filter.collectAsState()
@@ -138,24 +157,17 @@ fun DictionaryScreen(
     val toastState = remember { ToastHostState() }
 
     LaunchedEffect(settingsSaveToken) { if (settingsSaveToken > 0) viewModel.onSettingsSaved() }
-    LaunchedEffect(actionError) {
-        actionError?.let {
-            toastState.show(it)
-            viewModel.clearActionError()
+    LaunchedEffect(pendingQuery) {
+        pendingQuery?.let {
+            if (it.isNotBlank()) viewModel.setSearchQuery(it)
+            onPendingQueryTaken()
         }
     }
+    ActionErrorToast(toastState, actionError, onShown = { viewModel.clearActionError() })
 
     Box(modifier = modifier.fillMaxSize().background(colors.background)) {
         Column(Modifier.fillMaxSize()) {
-            SearchField(
-                query = query,
-                onQueryChange = { viewModel.setSearchQuery(it) },
-                placeholder = stringResource(Res.string.dictionary_search_placeholder),
-                clearContentDescription = stringResource(Res.string.action_clear),
-                modifier = Modifier
-                    .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
-                    .testTag(UiTags.DICT_SEARCH),
-            )
+            DictionarySearchField(query = query, onQueryChange = { viewModel.setSearchQuery(it) })
             DictionaryFilterTabs(
                 filter = filter,
                 onSelect = { viewModel.setFilter(it) },
@@ -202,6 +214,30 @@ fun DictionaryScreen(
             onDismiss = { viewModel.clearSelection() },
         )
     }
+}
+
+/** Shows [error], an action the desktop refused, for as long as a toast lasts. */
+@Composable
+private fun ActionErrorToast(toastState: ToastHostState, error: String?, onShown: () -> Unit) {
+    LaunchedEffect(error) {
+        error?.let {
+            toastState.show(it)
+            onShown()
+        }
+    }
+}
+
+@Composable
+private fun DictionarySearchField(query: String, onQueryChange: (String) -> Unit) {
+    SearchField(
+        query = query,
+        onQueryChange = onQueryChange,
+        placeholder = stringResource(Res.string.dictionary_search_placeholder),
+        clearContentDescription = stringResource(Res.string.action_clear),
+        modifier = Modifier
+            .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12)
+            .testTag(UiTags.DICT_SEARCH),
+    )
 }
 
 /** All / Hebrew / Greek: which testament's lexicon the list draws from. */

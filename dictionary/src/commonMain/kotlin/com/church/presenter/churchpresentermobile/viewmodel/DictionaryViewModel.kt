@@ -7,7 +7,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
 import com.church.presenter.churchpresentermobile.model.StrongsEntry
-import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.DictionaryFilter
 import com.church.presenter.churchpresentermobile.network.DictionaryService
 import com.church.presenter.churchpresentermobile.network.WsSender
@@ -23,7 +22,6 @@ private const val SEARCH_DEBOUNCE_MS = 300L
 
 /**
  * Owns Strong's dictionary search state and the project / add-to-schedule actions.
- * Mirrors the structure of [SongsViewModel].
  */
 class DictionaryViewModel(
     private val appSettings: AppSettings,
@@ -31,11 +29,11 @@ class DictionaryViewModel(
     /**
      * Build the two REST services. Injectable so tests can drive search, lookup
      * and the reference filter without a desktop — the same seam
-     * [QAViewModel] uses. Strong's data lives on the computer, so every path
+     * `QAViewModel` uses. Strong's data lives on the computer, so every path
      * here is a request; without this the class is unreachable from a test.
      */
     serviceFactory: (AppSettings) -> DictionaryService = { DictionaryService(it, eventService) },
-    bibleServiceFactory: (AppSettings) -> BibleService = { BibleService(it, eventService) },
+    bibleServiceFactory: (AppSettings) -> DictionaryBible,
 ) : ViewModel() {
 
     private val service = serviceFactory(appSettings)
@@ -166,7 +164,7 @@ class DictionaryViewModel(
         search()
     }
 
-    /** 1-based book number the server expects, mirroring [BibleService.getChapter]. */
+    /** 1-based book number the server expects, as [DictionaryBible.getChapter] takes it. */
     private fun bookNumberOf(book: BibleBook): Int =
         book.bookId ?: (_books.value.indexOf(book) + 1)
 

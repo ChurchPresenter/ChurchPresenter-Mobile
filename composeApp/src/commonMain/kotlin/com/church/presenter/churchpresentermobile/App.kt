@@ -167,7 +167,6 @@ import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.DictionaryViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.PicturesViewModel
@@ -496,9 +495,6 @@ fun App(
     }
     val scheduleViewModel: ScheduleViewModel = viewModel(key = isDemoMode.toString()) {
         ScheduleViewModel(appSettings, eventService, isDemoMode)
-    }
-    val dictionaryViewModel: DictionaryViewModel = viewModel(key = "dictionary") {
-        DictionaryViewModel(appSettings, projectionRouter)
     }
     val announcementsViewModel: AnnouncementsViewModel = viewModel(key = "announcements") {
         AnnouncementsViewModel(appSettings, projectionRouter)
@@ -911,12 +907,6 @@ fun App(
             pendingAnnouncement = null
         }
     }
-    LaunchedEffect(pendingDictionaryQuery) {
-        pendingDictionaryQuery?.let {
-            if (it.isNotBlank()) dictionaryViewModel.setSearchQuery(it)
-            pendingDictionaryQuery = null
-        }
-    }
 
     AppTheme(themeMode = themeMode) {
         if (showSplash) {
@@ -1313,8 +1303,12 @@ fun App(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.DICTIONARY -> DictionaryScreen(
-                                        viewModel = dictionaryViewModel,
+                                        appSettings = appSettings,
+                                        eventService = projectionRouter,
+                                        bibleServiceFactory = { BibleService(it, projectionRouter) },
                                         settingsSaveToken = settingsSaveToken,
+                                        pendingQuery = pendingDictionaryQuery,
+                                        onPendingQueryTaken = { pendingDictionaryQuery = null },
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.ANNOUNCEMENTS -> AnnouncementsScreen(

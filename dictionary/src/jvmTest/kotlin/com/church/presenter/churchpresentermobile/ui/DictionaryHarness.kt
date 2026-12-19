@@ -1,18 +1,20 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.model.BibleBooksResponse
 import com.church.presenter.churchpresentermobile.model.BibleChapterInfo
-import com.church.presenter.churchpresentermobile.model.BibleChapterResponse
-import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.DictionaryVerse
 import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
 import com.church.presenter.churchpresentermobile.model.StrongsEntry
-import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.network.DictionaryService
+import com.church.presenter.churchpresentermobile.testutil.FakeBible
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.viewmodel.DictionaryViewModel
@@ -185,30 +187,26 @@ internal class FakeDesktop(
         },
     )
 
-    private fun bibleClient() = HttpClient(
-        MockEngine { request ->
-            // getBooks and getChapter share /api/bible; only the chapter request
-            // carries a chapter parameter.
-            if (request.url.parameters["chapter"] == null) {
-                respond(json.encodeToString(BibleBooksResponse.serializer(), BibleBooksResponse(books = books)))
-            } else {
-                val chapter = BibleChapterResponse(
-                    verses = (1..chapterVerseCount).map { BibleVerse(verse = it, text = "verse $it") },
-                )
-                respond(json.encodeToString(BibleChapterResponse.serializer(), chapter))
-            }
-        },
-    )
+    private val settings = AppSettings(InMemorySettingsStorage())
 
-    fun viewModel(): DictionaryViewModel {
-        val settings = AppSettings(InMemorySettingsStorage())
-        return DictionaryViewModel(
+    private val bible = FakeBible(books = { books }, verses = { chapterVerseCount })
+
+    private fun service(settings: AppSettings) = DictionaryService(settings, sender, dictionaryClient())
+
+    fun viewModel() = DictionaryViewModel(settings, sender, ::service, { bible })
+
+    /** The tab over this desktop. */
+    @Composable
+    fun Tab(settingsSaveToken: Int = 0, pendingQuery: String? = null, onPendingQueryTaken: () -> Unit = {}) =
+        DictionaryScreen(
             appSettings = settings,
             eventService = sender,
-            serviceFactory = { DictionaryService(it, sender, dictionaryClient()) },
-            bibleServiceFactory = { BibleService(it, sender, bibleClient()) },
+            bibleServiceFactory = { bible },
+            settingsSaveToken = settingsSaveToken,
+            pendingQuery = pendingQuery,
+            onPendingQueryTaken = onPendingQueryTaken,
+            serviceFactory = ::service,
         )
-    }
 
     private companion object {
         val entriesSerializer =
@@ -216,12 +214,19 @@ internal class FakeDesktop(
     }
 }
 
+/** Shows the tab with [viewModel] already in its store, so a test can read what the tab did to it. */
 @OptIn(ExperimentalTestApi::class)
 internal fun ComposeUiTest.showDictionary(
     viewModel: DictionaryViewModel,
     settingsSaveToken: Int = 0,
-) = showScreen {
-    DictionaryScreen(viewModel = viewModel, settingsSaveToken = settingsSaveToken)
+) {
+    val owner = object : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore().apply { put("dictionary", viewModel) }
+    }
+    val desktop = FakeDesktop()
+    showScreen {
+        CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { desktop.Tab(settingsSaveToken) }
+    }
 }
 
 /** Renders the entry sheet's body on its own — no sheet, no ViewModel. */

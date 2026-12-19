@@ -27,8 +27,6 @@ import com.church.presenter.churchpresentermobile.ui.BibleBooksScreen
 import com.church.presenter.churchpresentermobile.ui.BibleThreePane
 import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
 import com.church.presenter.churchpresentermobile.ui.ChaptersGrid
-import com.church.presenter.churchpresentermobile.ui.DictionaryScreen
-import com.church.presenter.churchpresentermobile.ui.FakeDesktop
 import com.church.presenter.churchpresentermobile.ui.MediaPlayerPane
 import com.church.presenter.churchpresentermobile.ui.MediaSendPane
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
@@ -219,11 +217,7 @@ class TabletMarketingScreenshotTest {
             selected = MoreDestination.DICTIONARY,
             onSelect = {},
             tool = {
-                DictionaryScreen(
-                    viewModel = FakeDesktop(entries = MarketingContent.dictionary).viewModel(),
-                    settingsSaveToken = 0,
-                    modifier = Modifier.fillMaxSize(),
-                )
+                StubDictionary(MarketingContent.dictionary)
             },
         )
     }

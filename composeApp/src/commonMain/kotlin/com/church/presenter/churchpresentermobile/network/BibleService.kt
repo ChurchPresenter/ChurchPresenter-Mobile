@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.ProjectBibleRequest
 import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.viewmodel.DictionaryBible
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -38,7 +39,7 @@ class BibleService(
     private val settings: AppSettings,
     private val wsService: WsSender,
     private val client: HttpClient = createHttpClient(),
-) : BibleReader {
+) : BibleReader, DictionaryBible {
     init {
         Logger.d(
             TAG,
@@ -257,7 +258,7 @@ class BibleService(
     }
 
     /** Releases the underlying HTTP client. Call when the owning ViewModel is cleared. */
-    fun closeClient() {
+    override fun closeClient() {
         Logger.d(TAG, "closeClient — closing HTTP client")
         client.close()
     }

@@ -33,6 +33,7 @@ MODULES = [
     ("desktop-link", "Desktop link", 0.5, [":desktop-link:jacocoTestCoverageVerification"]),
     ("detekt-rules", "Detekt rules", 0.2, [":detekt-rules:jacocoTestCoverageVerification"]),
     ("diagnostics", "Diagnostics", 0.5, [":diagnostics:jacocoTestCoverageVerification"]),
+    ("dictionary", "Dictionary", 1.0, [":dictionary:jacocoTestCoverageVerification"]),
     ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
     ("http-client", "HTTP client", 0.3, [":http-client:jacocoTestCoverageVerification"]),
     ("local-content", "Local content", 1, [":local-content:jacocoTestCoverageVerification"]),
