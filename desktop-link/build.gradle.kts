@@ -9,10 +9,10 @@ kotlin {
             api(libs.ktor.client.core)
             implementation(libs.kotlinx.serialization)
             implementation(libs.ktor.client.websockets)
-            implementation(projects.coreModels)
-            implementation(projects.diagnostics)
-            implementation(projects.httpClient)
-            implementation(projects.settings)
+            implementation(project(":core-models"))
+            implementation(project(":diagnostics"))
+            implementation(project(":http-client"))
+            implementation(project(":settings"))
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)

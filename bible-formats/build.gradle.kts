@@ -12,7 +12,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            api(projects.coreModels)
+            api(project(":core-models"))
         }
     }
 }

@@ -4,6 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -78,6 +80,23 @@ class QAAdminScreenTest {
             settingsSaveToken = settingsSaveToken,
             serviceFactory = { QAService(it, desktop.client()) },
         )
+    }
+
+    @Test
+    fun theTabLoadsWhereTheCallerPutsItWithNoSettingsSave() = runComposeUiTest {
+        val desktop = desktop()
+        showScreen {
+            val settings = remember { AppSettings(InMemorySettingsStorage()) }
+            QAAdminScreen(
+                appSettings = settings,
+                eventService = remember { ServerEventService(settings) },
+                modifier = Modifier.testTag("qa-tab"),
+                serviceFactory = { QAService(it, desktop.client()) },
+            )
+        }
+
+        awaitThat { exists(UiTags.qaCard("q1")) }
+        assertTrue(exists("qa-tab"))
     }
 
     // ── Loading ──────────────────────────────────────────────────────────

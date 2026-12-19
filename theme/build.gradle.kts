@@ -19,7 +19,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.compose.material3)
             api(libs.compose.ui)
-            api(projects.coreModels)
+            api(project(":core-models"))
             implementation(libs.compose.foundation)
             implementation(libs.compose.runtime)
         }

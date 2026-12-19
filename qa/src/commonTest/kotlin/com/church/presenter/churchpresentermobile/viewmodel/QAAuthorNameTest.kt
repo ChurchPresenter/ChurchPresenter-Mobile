@@ -103,6 +103,17 @@ class QAAuthorNameTest {
     }
 
     @Test
+    fun aDifferentNameTypedLaterIsTheAuthorButNotTheSavedName() = runVmTestUnconfined {
+        withHarness { h ->
+            h.settings.displayName = "Ada"
+            h.ready()
+
+            assertEquals("Grace", authorIn(h.add("Why?", "Grace")))
+            assertEquals("Ada", h.settings.displayName)
+        }
+    }
+
+    @Test
     fun aSavedNameIsUsedWhenTheDialogAsksForNothing() = runVmTestUnconfined {
         withHarness { h ->
             h.settings.displayName = "Ada"
