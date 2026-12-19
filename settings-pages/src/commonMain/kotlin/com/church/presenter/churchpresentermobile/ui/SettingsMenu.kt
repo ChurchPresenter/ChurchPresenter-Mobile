@@ -107,7 +107,7 @@ private fun RailRow(
     tint: Color,
     selected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius12
@@ -195,7 +195,7 @@ internal fun SettingsMenu(
 }
 
 @Composable
-private fun MenuTitle(onDone: () -> Unit, modifier: Modifier = Modifier) {
+private fun MenuTitle(onDone: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -241,7 +241,7 @@ private fun MenuTop(
 }
 
 @Composable
-private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     val tint = colors.modeTint(appMode)
     val shape = AppTheme.shapes.radius16
@@ -287,7 +287,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
 }
 
 @Composable
-private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier

@@ -1,7 +1,7 @@
 # Agent Notes — `:settings`
 
 What the operator chose, and where it is kept. Named after the desktop's `:settings` (its
-settings *pages* would be a separate feature module, as the desktop's `:app-settings` is). The
+settings *pages* are `:settings-pages`, as the desktop's are `:app-settings`). The
 repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what
 is particular to this module.
 
@@ -29,7 +29,7 @@ The packages are the ones these files had in `:composeApp` (`…churchpresenterm
   one silently resets that choice for every user; add a migration instead (see the host/port
   migration in `AppSettings`). `KEY_TELEMETRY_ENABLED` is also read by Swift (`iOSApp.swift`)
   before Kotlin starts — keep the two in step.
-- **No screens here.** The settings UI stays in the app until it becomes its own feature module.
+- **No screens here.** The settings UI is `:settings-pages`.
 - **Test helpers are copied, not shared.** `InMemorySettingsStorage` (commonTest) and
   `RecordingContext` / `FakePreferences` (androidUnitTest) have twins in
   `composeApp/src/*Test/…/testutil` (Kotlin Multiplatform has no test-fixtures source set).

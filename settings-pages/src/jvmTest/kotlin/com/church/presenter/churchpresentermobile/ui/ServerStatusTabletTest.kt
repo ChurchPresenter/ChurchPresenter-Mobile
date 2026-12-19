@@ -1,11 +1,20 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.network.StatusService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
+import com.church.presenter.churchpresentermobile.testutil.mockClient
+import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
+import io.ktor.client.engine.mock.respond
+import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -74,5 +83,27 @@ class ServerStatusTabletTest {
 
         awaitThat { exists(UiTags.STATUS_DIALOG_ERROR) }
         assertTrue(exists(UiTags.STATUS_DIALOG_RECHECK))
+    }
+
+    @Test
+    fun theFootOfTheModalChecksAgain() = runComposeUiTest {
+        var asked = 0
+        val vm = StatusViewModel(settings()) {
+            asked++
+            StatusService(
+                baseUrl = it.apiBaseUrl,
+                apiKey = it.apiKey,
+                deviceId = it.deviceId,
+                client = mockClient { respond(healthyDesktop, HttpStatusCode.OK) },
+            )
+        }
+        showModal(vm)
+        awaitThat { vm.uiState.value !is StatusUiState.Loading }
+        waitForIdle()
+        val before = asked
+
+        onNode(hasText("Recheck") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+
+        awaitThat { asked > before }
     }
 }

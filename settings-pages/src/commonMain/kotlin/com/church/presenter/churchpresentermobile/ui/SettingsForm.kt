@@ -194,6 +194,7 @@ internal fun desktopSource(settings: AppSettings): TvSource = TvSource(
     apiKey = settings.apiKey,
 )
 
+/** The modes the Mode page offers, in order; the position names each card's test tag. */
 val settingsModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)
 
 @Composable
