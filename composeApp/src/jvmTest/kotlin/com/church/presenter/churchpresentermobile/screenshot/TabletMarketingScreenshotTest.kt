@@ -256,6 +256,7 @@ class TabletMarketingScreenshotTest {
                     sender = FakeWsSender(),
                     onEditSong = {},
                     onEditAnnouncement = {},
+                    addressForm = {},
                 )
             },
             // A hymn open for editing, not a blank editor: the pane is there
@@ -265,6 +266,7 @@ class TabletMarketingScreenshotTest {
                     repository = repository,
                     songId = MarketingContent.librarySongs.first().id,
                     onClose = {},
+                    output = { StandaloneOutputScreen(it) },
                     modifier = Modifier.fillMaxSize(),
                 )
             },

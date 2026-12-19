@@ -1,0 +1,724 @@
+package com.church.presenter.churchpresentermobile.ui.library
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.chip.ActionChip
+import com.church.presenter.churchpresentermobile.composables.chip.Tag
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
+import com.church.presenter.churchpresentermobile.composables.menu.Menu
+import com.church.presenter.churchpresentermobile.composables.menu.MenuDivider
+import com.church.presenter.churchpresentermobile.composables.menu.MenuHeader
+import com.church.presenter.churchpresentermobile.composables.menu.MenuItem
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.SegmentedOption
+import com.church.presenter.churchpresentermobile.composables.model.TagIntent
+import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_add
+import com.church.presenter.churchpresentermobile.icons.ic_campaign
+import com.church.presenter.churchpresentermobile.icons.ic_cloud_download
+import com.church.presenter.churchpresentermobile.icons.ic_delete_sweep
+import com.church.presenter.churchpresentermobile.icons.ic_ios_share
+import com.church.presenter.churchpresentermobile.icons.ic_menu_book
+import com.church.presenter.churchpresentermobile.icons.ic_music_note
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.ContentOrigin
+import com.church.presenter.churchpresentermobile.model.LibrarySyncState
+import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.model.LocalSong
+import com.church.presenter.churchpresentermobile.network.WsSender
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
+import com.church.presenter.churchpresentermobile.strings.editor_song_edit_label
+import com.church.presenter.churchpresentermobile.strings.empty_action_get_content
+import com.church.presenter.churchpresentermobile.strings.empty_action_write_song
+import com.church.presenter.churchpresentermobile.strings.library_add
+import com.church.presenter.churchpresentermobile.strings.library_bible_menu_title
+import com.church.presenter.churchpresentermobile.strings.library_bible_none
+import com.church.presenter.churchpresentermobile.strings.library_clear_chip
+import com.church.presenter.churchpresentermobile.strings.library_delete
+import com.church.presenter.churchpresentermobile.strings.library_empty_body
+import com.church.presenter.churchpresentermobile.strings.library_empty_body_standalone
+import com.church.presenter.churchpresentermobile.strings.library_empty_title
+import com.church.presenter.churchpresentermobile.strings.library_filter_all
+import com.church.presenter.churchpresentermobile.strings.library_filter_notices
+import com.church.presenter.churchpresentermobile.strings.library_filter_songs
+import com.church.presenter.churchpresentermobile.strings.library_new_notice
+import com.church.presenter.churchpresentermobile.strings.library_new_song
+import com.church.presenter.churchpresentermobile.strings.library_no_results
+import com.church.presenter.churchpresentermobile.strings.library_origin_desktop
+import com.church.presenter.churchpresentermobile.strings.library_origin_edited
+import com.church.presenter.churchpresentermobile.strings.library_pane_empty_body
+import com.church.presenter.churchpresentermobile.strings.library_pane_empty_title
+import com.church.presenter.churchpresentermobile.strings.library_search_placeholder
+import com.church.presenter.churchpresentermobile.strings.library_section_notices
+import com.church.presenter.churchpresentermobile.strings.library_section_songs
+import com.church.presenter.churchpresentermobile.strings.library_sync_chip
+import com.church.presenter.churchpresentermobile.strings.share_title
+import com.church.presenter.churchpresentermobile.strings.sync_action
+import com.church.presenter.churchpresentermobile.strings.sync_days_ago
+import com.church.presenter.churchpresentermobile.strings.sync_hours_ago
+import com.church.presenter.churchpresentermobile.strings.sync_just_now
+import com.church.presenter.churchpresentermobile.strings.sync_minutes_ago
+import com.church.presenter.churchpresentermobile.strings.sync_never
+import com.church.presenter.churchpresentermobile.strings.sync_section_bible
+import com.church.presenter.churchpresentermobile.strings.tab_library
+import com.church.presenter.churchpresentermobile.ui.EmptyState
+import com.church.presenter.churchpresentermobile.ui.LibraryListPaneWidth
+import com.church.presenter.churchpresentermobile.ui.OverlineRow
+import com.church.presenter.churchpresentermobile.ui.ScreenHeader
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.LibraryFilter
+import com.church.presenter.churchpresentermobile.viewmodel.LibraryViewModel
+import kotlinx.serialization.json.Json
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
+import kotlin.time.Clock
+
+/**
+ * Browses the content that lives on this device.
+ *
+ * Tapping an item loads it into the presenter; the pencil opens the editor.
+ * Items carry an origin badge so the operator can tell at a glance what came
+ * from the computer and what is theirs — which is the same distinction that
+ * decides what a re-sync is allowed to overwrite.
+ *
+ * @param addressForm The form for the computer's address, which the copy sheet shows.
+ */
+@Composable
+fun LibraryScreen(
+    repository: LibraryRepository,
+    bibles: LocalBibleRepository,
+    settings: AppSettings,
+    sender: WsSender,
+    onEditSong: (String?) -> Unit,
+    onEditAnnouncement: (String?) -> Unit,
+    addressForm: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val viewModel: LibraryViewModel = viewModel(key = "library") {
+        LibraryViewModel(repository)
+    }
+    val colors = LocalAppColors.current
+
+    val library by viewModel.library.collectAsState()
+    val query by viewModel.query.collectAsState()
+    val filter by viewModel.filter.collectAsState()
+    val songbook by viewModel.songbook.collectAsState()
+
+    // Recomputed on every change to the query, the filter, or the library itself.
+    val songs = viewModel.visibleSongs()
+    val announcements = viewModel.visibleAnnouncements()
+
+    val overlays = remember { LibraryOverlays() }
+
+    LibrarySheets(
+        overlays = overlays,
+        repository = repository,
+        bibles = bibles,
+        settings = settings,
+        sender = sender,
+        addressForm = addressForm,
+        onDelete = { id, isSong -> if (isSong) viewModel.deleteSong(id) else viewModel.deleteAnnouncement(id) },
+    )
+
+    Box(modifier = modifier.fillMaxSize().background(colors.background)) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(horizontal = AppTheme.spacing.spacing16),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+        ) {
+            SearchField(
+                query = query,
+                onQueryChange = viewModel::setQuery,
+                placeholder = stringResource(Res.string.library_search_placeholder),
+                clearContentDescription = stringResource(Res.string.action_clear),
+                modifier = Modifier.testTag(LibraryTags.SEARCH),
+            )
+
+            LibraryChips(overlays, bibles, settings, hasContent = !library.isEmpty)
+            overlays.message?.let { text ->
+                Text(
+                    text,
+                    color = colors.danger,
+                    style = AppTheme.typography.caption,
+                    modifier = Modifier.testTag(LibraryTags.MESSAGE),
+                )
+            }
+
+            FilterButton(filter, onSelect = viewModel::setFilter)
+
+            if (filter != LibraryFilter.ANNOUNCEMENTS) {
+                SongbookChips(
+                    songbooks = viewModel.songbooks(),
+                    selected = songbook?.takeIf { it in viewModel.songbooks() },
+                    onSelect = viewModel::setSongbook,
+                )
+            }
+
+            when {
+                library.isEmpty -> EmptyLibraryHint(
+                    onCopyFromComputer = { overlays.openSync(SyncSection.SONGS) },
+                    onWriteSong = { onEditSong(null) },
+                    modifier = Modifier.testTag(LibraryTags.EMPTY_LIBRARY),
+                )
+                songs.isEmpty() && announcements.isEmpty() ->
+                    NoResultsHint(Modifier.testTag(LibraryTags.NO_RESULTS))
+                else -> LibraryList(
+                    songs = songs,
+                    announcements = announcements,
+                    onEditSong = onEditSong,
+                    onEditAnnouncement = onEditAnnouncement,
+                    onDelete = { id, isSong -> overlays.pendingDelete = id to isSong },
+                )
+            }
+        }
+
+        if (overlays.showAddChoices) {
+            AddChoiceDialog(
+                onSong = {
+                    overlays.showAddChoices = false
+                    onEditSong(null)
+                },
+                onAnnouncement = {
+                    overlays.showAddChoices = false
+                    onEditAnnouncement(null)
+                },
+                onDismiss = { overlays.showAddChoices = false },
+            )
+        }
+
+        FloatingActionButton(
+            icon = vectorResource(IconsRes.drawable.ic_add),
+            contentDescription = stringResource(Res.string.library_add),
+            onClick = { overlays.showAddChoices = true },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(AppTheme.spacing.spacing16)
+                .testTag(LibraryTags.ADD),
+            intent = ButtonIntent.Default,
+            text = stringResource(Res.string.library_add),
+        )
+    }
+}
+
+/** Copying, the Bible in use, sharing and clearing, in one row that scrolls on a narrow phone. */
+@Composable
+private fun LibraryChips(
+    overlays: LibraryOverlays,
+    bibles: LocalBibleRepository,
+    settings: AppSettings,
+    hasContent: Boolean,
+) {
+    Row(
+        // Four chips overflow a narrow phone, and the Bible one carries
+        // a translation's full name.
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+    ) {
+        SyncChip(
+            settings = settings,
+            onClick = { overlays.showSync = true },
+            modifier = Modifier.testTag(LibraryTags.SYNC_CHIP),
+        )
+        BibleChip(
+            bibles = bibles,
+            onCopyBible = { overlays.openSync(SyncSection.BIBLE) },
+            modifier = Modifier.testTag(LibraryTags.BIBLE_CHIP),
+        )
+        ShareChip(
+            onClick = { overlays.showShare = true },
+            modifier = Modifier.testTag(LibraryTags.SHARE_CHIP),
+        )
+        StorageChip(
+            bibles = bibles,
+            hasContent = hasContent,
+            onClick = { overlays.showClear = true },
+            modifier = Modifier.testTag(LibraryTags.STORAGE_CHIP),
+        )
+    }
+}
+
+@Composable
+private fun FilterButton(filter: LibraryFilter, onSelect: (LibraryFilter) -> Unit) {
+    SegmentedButton(
+        options = listOf(
+            stringResource(Res.string.library_filter_all),
+            stringResource(Res.string.library_filter_songs),
+            stringResource(Res.string.library_filter_notices),
+        ).mapIndexed { segment, label ->
+            SegmentedOption(label, modifier = Modifier.testTag(LibraryTags.filter(segment)))
+        },
+        selectedIndex = FILTERS.indexOf(filter).coerceAtLeast(0),
+        onSelect = { onSelect(FILTERS[it]) },
+    )
+}
+
+@Composable
+private fun LibraryList(
+    songs: List<LocalSong>,
+    announcements: List<LocalAnnouncement>,
+    onEditSong: (String?) -> Unit,
+    onEditAnnouncement: (String?) -> Unit,
+    onDelete: (id: String, isSong: Boolean) -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
+    ) {
+        if (songs.isNotEmpty()) {
+            item {
+                OverlineRow(
+                    stringResource(Res.string.library_section_songs),
+                    "${songs.size}",
+                    modifier = Modifier.testTag(LibraryTags.SONGS_HEADING),
+                )
+            }
+            items(songs, key = { it.id }) { song ->
+                SongRow(
+                    song = song,
+                    onEdit = { onEditSong(song.id) },
+                    onDelete = { onDelete(song.id, true) },
+                )
+            }
+        }
+        if (announcements.isNotEmpty()) {
+            item {
+                OverlineRow(
+                    stringResource(Res.string.library_section_notices),
+                    "${announcements.size}",
+                    modifier = Modifier.testTag(LibraryTags.NOTICES_HEADING),
+                )
+            }
+            items(announcements, key = { it.id }) { item ->
+                AnnouncementRow(
+                    announcement = item,
+                    onEdit = { onEditAnnouncement(item.id) },
+                    onDelete = { onDelete(item.id, false) },
+                )
+            }
+        }
+        // Clears the FAB so the last row is reachable.
+        item { Box(Modifier.size(72.dp)) }
+    }
+}
+
+@Composable
+private fun SongRow(
+    song: LocalSong,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    LibraryRow(
+        id = song.id,
+        icon = { tint ->
+            Icon(vectorResource(IconsRes.drawable.ic_music_note), null, tint = tint, modifier = Modifier.size(18.dp))
+        },
+        title = song.displayTitle,
+        subtitle = listOfNotNull(
+            song.author,
+            song.bookName,
+            "${song.sections.size} sections",
+        ).joinToString(" · "),
+        origin = song.origin,
+        onEdit = onEdit,
+        onDelete = onDelete,
+    )
+}
+
+@Composable
+private fun AnnouncementRow(
+    announcement: LocalAnnouncement,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    LibraryRow(
+        id = announcement.id,
+        icon = { tint ->
+            Icon(vectorResource(IconsRes.drawable.ic_campaign), null, tint = tint, modifier = Modifier.size(18.dp))
+        },
+        title = announcement.title.ifBlank { announcement.body.lineSequence().first() },
+        subtitle = announcement.body.lineSequence().firstOrNull().orEmpty(),
+        origin = announcement.origin,
+        onEdit = onEdit,
+        onDelete = onDelete,
+    )
+}
+
+@Composable
+private fun LibraryRow(
+    id: String,
+    icon: @Composable (Color) -> Unit,
+    title: String,
+    subtitle: String,
+    origin: ContentOrigin,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val colors = LocalAppColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(LibraryTags.row(id))
+            .clip(AppTheme.shapes.radius16)
+            .background(colors.surface)
+            // Deliberately not clickable. The Library is for writing and keeping
+            // content; a tap here used to put the item straight on the audience
+            // screen, which meant browsing your own library projected it. Going
+            // live belongs to the presenting surfaces — the Songs tab for songs,
+            // the Notices screen for notices.
+            .padding(AppTheme.spacing.spacing16),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+    ) {
+        icon(colors.muted)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
+            Text(
+                text = title,
+                color = colors.text,
+                style = AppTheme.typography.bodyMediumMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OriginBadge(origin, Modifier.testTag(LibraryTags.rowOrigin(id)))
+                if (subtitle.isNotBlank()) {
+                    Text(
+                        text = subtitle,
+                        color = colors.muted,
+                        style = AppTheme.typography.caption,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+        StandardButton(
+            text = stringResource(Res.string.library_delete),
+            onClick = onDelete,
+            modifier = Modifier.testTag(LibraryTags.rowDelete(id)),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Critical,
+        )
+        StandardButton(
+            text = stringResource(Res.string.editor_song_edit_label),
+            onClick = onEdit,
+            modifier = Modifier.testTag(LibraryTags.rowEdit(id)),
+            hierarchy = ButtonHierarchy.Tertiary,
+            intent = ButtonIntent.Default,
+        )
+    }
+}
+
+/**
+ * Shows where an item came from — the same distinction that decides whether a
+ * later desktop sync may replace it.
+ */
+@Composable
+private fun OriginBadge(origin: ContentOrigin, modifier: Modifier = Modifier) {
+    if (origin == ContentOrigin.LOCAL) return
+    val (label, intent) = when (origin) {
+        ContentOrigin.DESKTOP -> stringResource(Res.string.library_origin_desktop) to TagIntent.Neutral
+        ContentOrigin.LOCAL_OVERRIDE -> stringResource(Res.string.library_origin_edited) to TagIntent.Warning
+        ContentOrigin.LOCAL -> return
+    }
+    Tag(text = label, modifier = modifier, intent = intent, allCaps = false)
+}
+
+@Composable
+private fun EmptyLibraryHint(
+    onCopyFromComputer: () -> Unit,
+    onWriteSong: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Sync and Share sit in a chip row above this card, which an operator looking at an empty
+    // list has no reason to read as "how do I get songs onto this phone". Say it here.
+    EmptyState(
+        modifier = modifier,
+        title = stringResource(Res.string.library_empty_title),
+        body = stringResource(Res.string.library_empty_body_standalone),
+        actionLabel = stringResource(Res.string.empty_action_get_content),
+        actionIcon = vectorResource(IconsRes.drawable.ic_cloud_download),
+        onAction = onCopyFromComputer,
+        secondaryLabel = stringResource(Res.string.empty_action_write_song),
+        onSecondary = onWriteSong,
+    )
+}
+
+@Composable
+private fun NoResultsHint(modifier: Modifier = Modifier) {
+    HintCard(title = stringResource(Res.string.library_no_results), body = "", modifier = modifier)
+}
+
+@Composable
+private fun HintCard(title: String, body: String, modifier: Modifier = Modifier) {
+    val colors = LocalAppColors.current
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(AppTheme.shapes.radius16)
+            .background(colors.surface)
+            .padding(AppTheme.spacing.spacing16),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04),
+    ) {
+        Text(title, color = colors.text, style = AppTheme.typography.bodyMediumSemiBold)
+        if (body.isNotBlank()) Text(body, color = colors.muted, style = AppTheme.typography.caption)
+    }
+}
+
+@Composable
+private fun AddChoiceDialog(
+    onSong: () -> Unit,
+    onAnnouncement: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        title = stringResource(Res.string.library_add),
+        onDismissRequest = onDismiss,
+        confirm = {
+            StandardButton(
+                text = stringResource(Res.string.library_new_song),
+                onClick = onSong,
+                modifier = Modifier.testTag(LibraryTags.ADD_SONG),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        },
+        text = stringResource(Res.string.library_empty_body),
+        dismiss = {
+            StandardButton(
+                text = stringResource(Res.string.library_new_notice),
+                onClick = onAnnouncement,
+                modifier = Modifier.testTag(LibraryTags.ADD_NOTICE),
+                hierarchy = ButtonHierarchy.Tertiary,
+            )
+        },
+    )
+}
+
+/**
+ * Which translation is presented, and the switch between the ones downloaded.
+ *
+ * Here because the Library is where this device's own content is kept, and because the choice
+ * was previously reachable only from inside the copy sheet — an operator with two translations
+ * had to open "copy from a computer" to change which one their congregation sees.
+ *
+ * Absent when nothing is downloaded: an empty picker is not a feature, and the Bible tab
+ * already says how to get one.
+ */
+@Composable
+private fun BibleChip(
+    bibles: LocalBibleRepository,
+    onCopyBible: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val viewModel: BibleChoiceViewModel = viewModel(key = "library_bible_choice") {
+        BibleChoiceViewModel(bibles)
+    }
+    val installed by viewModel.installed.collectAsState()
+    val active by viewModel.active.collectAsState()
+    var expanded by remember { mutableStateOf(false) }
+
+    if (installed.isEmpty()) return
+
+    Box {
+        ActionChip(
+            label = active?.title ?: stringResource(Res.string.library_bible_none),
+            onClick = { expanded = true },
+            modifier = modifier,
+            icon = vectorResource(IconsRes.drawable.ic_menu_book),
+            dropdown = true,
+        )
+
+        Menu(expanded = expanded, onDismiss = { expanded = false }) {
+            MenuHeader(stringResource(Res.string.library_bible_menu_title))
+            installed.forEach { bible ->
+                MenuItem(
+                    text = bible.title,
+                    onClick = {
+                        viewModel.setActive(bible.id)
+                        expanded = false
+                    },
+                    modifier = Modifier.testTag(LibraryTags.bibleMenuItem(bible.id)),
+                    selected = bible.id == active?.id,
+                )
+            }
+            MenuDivider()
+            MenuItem(
+                text = stringResource(Res.string.sync_section_bible),
+                onClick = {
+                    expanded = false
+                    onCopyBible()
+                },
+                modifier = Modifier.testTag(LibraryTags.BIBLE_MENU_COPY),
+                icon = vectorResource(IconsRes.drawable.ic_cloud_download),
+            )
+        }
+    }
+}
+
+/**
+ * "Synced 3 days ago", or an invitation when it never has been.
+ *
+ * Reads the persisted sync state rather than the network, so it can answer on a
+ * Sunday morning with the router unplugged.
+ */
+@Composable
+private fun SyncChip(settings: AppSettings, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val state = remember(settings) { readSyncState(settings.librarySyncStateJson) }
+
+    val age = syncAgeFor(state, Clock.System.now().toEpochMilliseconds())
+    val label = when (age.bucket) {
+        SyncAge.Bucket.NEVER -> stringResource(Res.string.sync_never)
+        SyncAge.Bucket.JUST_NOW -> stringResource(Res.string.sync_just_now)
+        SyncAge.Bucket.MINUTES -> stringResource(Res.string.sync_minutes_ago, age.count.toString())
+        SyncAge.Bucket.HOURS -> stringResource(Res.string.sync_hours_ago, age.count.toString())
+        SyncAge.Bucket.DAYS -> stringResource(Res.string.sync_days_ago, age.count.toString())
+    }
+
+    ActionChip(
+        label = stringResource(Res.string.library_sync_chip, label, stringResource(Res.string.sync_action)),
+        onClick = onClick,
+        modifier = modifier,
+        icon = vectorResource(IconsRes.drawable.ic_cloud_download),
+    )
+}
+
+/** Opens the import/export sheet. */
+@Composable
+private fun ShareChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    ActionChip(
+        label = stringResource(Res.string.share_title),
+        onClick = onClick,
+        modifier = modifier,
+        icon = vectorResource(IconsRes.drawable.ic_ios_share),
+    )
+}
+
+/**
+ * Emptying this phone of songs or Bibles.
+ *
+ * Absent while there is nothing to clear, the way [BibleChip] hides itself with
+ * no translations installed — an offer to delete nothing is not a feature, and
+ * a destructive action sitting on a fresh install is worse than useless.
+ */
+@Composable
+private fun StorageChip(
+    bibles: LocalBibleRepository,
+    hasContent: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val bibleIndex by bibles.index.collectAsState()
+    if (!hasContent && bibleIndex.bibles.isEmpty()) return
+
+    ActionChip(
+        label = stringResource(Res.string.library_clear_chip),
+        onClick = onClick,
+        modifier = modifier,
+        icon = vectorResource(IconsRes.drawable.ic_delete_sweep),
+    )
+}
+
+/** Declaration order must match the segmented-control label order above. */
+private val FILTERS = listOf(LibraryFilter.ALL, LibraryFilter.SONGS, LibraryFilter.ANNOUNCEMENTS)
+
+/**
+ * Reads the stored sync state, falling back to "never synced".
+ *
+ * The blob is written by a previous version of the app and can be anything —
+ * truncated by a kill mid-write, or a shape this build predates. The Library
+ * tab has to open either way; a wrong chip is not worth a crash.
+ */
+internal fun readSyncState(storedJson: String): LibrarySyncState = runCatching {
+    syncStateJson.decodeFromString<LibrarySyncState>(storedJson)
+}.getOrDefault(LibrarySyncState.NEVER)
+
+/** Built once: a Json instance per call is slow, and this runs on every Library open. */
+private val syncStateJson = Json { ignoreUnknownKeys = true }
+
+/**
+ * The tablet's arrangement for the Library tab: the list on the left, whatever
+ * is being edited filling what is left.
+ *
+ * Unlike the other split tabs this one needs no header for its detail pane — the
+ * editors already draw their own, with the back arrow that closes them. What
+ * changes is only that the back arrow now empties a pane instead of returning to
+ * a screen.
+ *
+ * @param editor The open editor, or null when nothing is being edited. Built by
+ *   the caller: which of the two editors is open, and for which item, is the
+ *   shell's state machine, not this composable's.
+ */
+@Composable
+fun LibraryTwoPane(
+    list: @Composable () -> Unit,
+    editor: (@Composable () -> Unit)?,
+    modifier: Modifier = Modifier,
+    onMenu: (() -> Unit)? = null,
+    onSettings: (() -> Unit)? = null,
+) {
+    val colors = LocalAppColors.current
+    Row(modifier = modifier.fillMaxSize().background(colors.background)) {
+        Column(modifier = Modifier.width(LibraryListPaneWidth).fillMaxHeight()) {
+            ScreenHeader(
+                title = stringResource(Res.string.tab_library),
+                onMenu = onMenu,
+                onSettings = onSettings,
+            )
+            Box(modifier = Modifier.weight(1f)) { list() }
+        }
+
+        VerticalDivider(fullHeight = true)
+
+        Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+            if (editor != null) {
+                editor()
+            } else {
+                EmptyState(
+                    title = stringResource(Res.string.library_pane_empty_title),
+                    body = stringResource(Res.string.library_pane_empty_body),
+                )
+            }
+        }
+    }
+}

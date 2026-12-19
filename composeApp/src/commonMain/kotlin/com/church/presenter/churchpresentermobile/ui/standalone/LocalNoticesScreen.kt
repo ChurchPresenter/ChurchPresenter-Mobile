@@ -36,6 +36,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_campaign
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_wifi
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
+import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
@@ -45,7 +46,6 @@ import com.church.presenter.churchpresentermobile.strings.quick_text_label
 import com.church.presenter.churchpresentermobile.strings.quick_text_present
 import com.church.presenter.churchpresentermobile.strings.quick_text_save
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
-import com.church.presenter.churchpresentermobile.ui.library.MAX_FIELD_CHARS
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
@@ -148,8 +148,8 @@ private fun QuickText(
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
     ) {
         TextField(
-            value = text.take(MAX_FIELD_CHARS),
-            onValueChange = { text = it.take(MAX_FIELD_CHARS) },
+            value = text.take(LibraryValidation.MAX_FIELD_CHARS),
+            onValueChange = { text = it.take(LibraryValidation.MAX_FIELD_CHARS) },
             modifier = Modifier.testTag(StandaloneTags.QUICK_TEXT),
             label = stringResource(Res.string.quick_text_label),
             multiline = true,

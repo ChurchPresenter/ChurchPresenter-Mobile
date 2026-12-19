@@ -44,6 +44,7 @@ MODULES = [
     ("shared-ui", "Shared UI", 1, [":shared-ui:jacocoTestCoverageVerification"]),
     ("signage-core", "Signage core", 0.1, [":signage-core:jacocoTestCoverageVerification"]),
     ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
+    ("songlibrary", "Song library", 2.5, [":songlibrary:jacocoTestCoverageVerification"]),
     ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
     ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
     ("web", "Web", 1.0, [":web:jacocoTestCoverageVerification"]),

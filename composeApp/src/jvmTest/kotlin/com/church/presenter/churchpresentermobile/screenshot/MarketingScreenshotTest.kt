@@ -181,6 +181,7 @@ class MarketingScreenshotTest {
             sender = FakeWsSender(),
             onEditSong = {},
             onEditAnnouncement = {},
+            addressForm = {},
         )
     }
 

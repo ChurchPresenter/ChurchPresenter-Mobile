@@ -4,7 +4,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.MediaItemPayload
 import com.church.presenter.churchpresentermobile.model.Presentation
-import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
@@ -24,41 +23,6 @@ class WsActionsTest {
 
     private val settings get() = AppSettings(InMemorySettingsStorage())
     private val unusedClient get() = mockClient { respond("", HttpStatusCode.OK) }
-
-    // ── SongService ──────────────────────────────────────────────────────────
-
-    @Test
-    fun songSelectProjectScheduleAndSection() = runTest {
-        val ws = FakeWsSender()
-        val svc = SongService(settings, ws, unusedClient)
-        val song = Song(id = 1, number = "42", title = "Amazing Grace", bookName = "Hymns")
-
-        svc.selectSong(song).getOrThrow()
-        assertEquals(WsMessageType.SELECT_SONG, ws.lastType)
-        assertTrue(ws.lastPayload.contains("\"songNumber\":42"))
-        assertTrue(ws.lastPayload.contains("Amazing Grace"))
-
-        svc.projectSong(song).getOrThrow()
-        assertEquals(WsMessageType.PROJECT, ws.lastType)
-        assertTrue(ws.lastPayload.contains("42 - Amazing Grace")) // displayText built from number+title
-
-        svc.addSongToSchedule(song).getOrThrow()
-        assertEquals(WsMessageType.ADD_TO_SCHEDULE, ws.lastType)
-
-        svc.selectVerse("42", 2).getOrThrow()
-        assertEquals(WsMessageType.SELECT_SONG_SECTION, ws.lastType)
-        assertTrue(ws.lastPayload.contains("\"section\":2"))
-
-        svc.clearDisplay().getOrThrow()
-        assertEquals(WsMessageType.CLEAR, ws.lastType)
-    }
-
-    @Test
-    fun songActionPropagatesFailure() = runTest {
-        val ws = FakeWsSender().apply { failWith(RuntimeException("ws down")) }
-        val svc = SongService(settings, ws, unusedClient)
-        assertTrue(svc.projectSong(Song(number = "1", title = "T")).isFailure)
-    }
 
     // ── BibleService ─────────────────────────────────────────────────────────
 

@@ -8,8 +8,7 @@ import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.library.ClearContentSheet
-import com.church.presenter.churchpresentermobile.ui.library.ShareSheet
+import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.library.SyncSheet
 import com.church.presenter.churchpresentermobile.ui.library.libraryOf
 import com.church.presenter.churchpresentermobile.ui.library.song
@@ -39,22 +38,7 @@ class SheetsScreenshotTest {
             bibles = bibles(),
             settings = settings(),
             sender = FakeWsSender(),
-            onDismiss = {},
-        )
-    }
-
-    @Test
-    fun shareSheet() = screenshot("share-sheet__opened", dialog = true) {
-        ShareSheet(repository = repository(), onDismiss = {}, onMessage = {})
-    }
-
-    @Test
-    fun clearContentSheet() = screenshot("clear-content-sheet__opened", dialog = true) {
-        ClearContentSheet(
-            repository = repository(),
-            bibles = bibles(),
-            settings = settings(),
-            sender = FakeWsSender(),
+            addressForm = { DesktopAddressFields(settings = settings()) },
             onDismiss = {},
         )
     }
