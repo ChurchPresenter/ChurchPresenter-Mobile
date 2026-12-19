@@ -7,7 +7,6 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.click
-import com.church.presenter.churchpresentermobile.ui.library.LibraryTwoPane
 import com.church.presenter.churchpresentermobile.ui.showScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -192,7 +192,7 @@ class LocalModesShellTest {
     }
 
     @Test
-    fun calendarModeIsTheCalendarWithTheGear() = onPhone {
+    fun calendarModeIsTheCalendarWithTheGear() = onTablet {
         showApp(AppMode.CALENDAR)
 
         assertFalse(exists(UiTags.tab(AppTab.MORE)), "one screen needs no tab strip")

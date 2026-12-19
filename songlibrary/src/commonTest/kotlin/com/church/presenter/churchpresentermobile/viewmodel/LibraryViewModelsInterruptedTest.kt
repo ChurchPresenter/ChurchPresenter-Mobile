@@ -112,11 +112,11 @@ class LibraryViewModelsInterruptedTest {
         val storage = FullStorage()
         val viewModel = songSync(library, AppSettings(storage)) { path ->
             gate.await()
+            storage.full = true
             answer(path)
         }
         try {
             viewModel.sync()
-            storage.full = true
             gate.complete(Unit)
 
             assertIs<SyncOutcome.Success>(viewModel.outcome.filterNotNull().first())

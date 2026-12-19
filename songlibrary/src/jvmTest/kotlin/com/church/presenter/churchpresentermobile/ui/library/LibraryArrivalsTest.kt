@@ -3,8 +3,8 @@ package com.church.presenter.churchpresentermobile.ui.library
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -44,7 +44,8 @@ class LibraryArrivalsTest {
         val repository = libraryOf()
         showLibrary(repository)
 
-        IncomingFiles.offer(listOf(IncomingFile("In Christ Alone.txt", "In Christ alone my hope is found".encodeToByteArray())))
+        val lyrics = "In Christ alone my hope is found".encodeToByteArray()
+        IncomingFiles.offer(listOf(IncomingFile("In Christ Alone.txt", lyrics)))
 
         awaitThat { exists(LibraryTags.SHARE_PREVIEW) }
         assertTrue(repository.library.value.songs.isEmpty(), "previewed, not imported")
@@ -101,10 +102,10 @@ class LibraryArrivalsTest {
         assertEquals(1, repository.library.value.songs.size)
     }
 
-    /** Closes the open sheet the way a screen reader does, which is what a swipe down ends in. */
+    /** Taps beside the open sheet. The scrim is Material's own, so its label is all there is to find it by. */
     private fun ComposeUiTest.closeSheet() =
-        onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss))
-            .performSemanticsAction(SemanticsActions.Dismiss)
+        onNode(hasContentDescription("Close sheet") and hasClickAction())
+            .performSemanticsAction(SemanticsActions.OnClick)
 
     @Test
     fun everySheetClosesAndCanBeOpenedAgain() = runComposeUiTest {
