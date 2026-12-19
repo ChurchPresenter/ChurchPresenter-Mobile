@@ -11,6 +11,7 @@ Named after the desktop's `:shared-ui`. The repo-wide rules in `../AGENT.md` and
 | `ui/ScreenHeader.kt` | the app's header: `:composables`' `ScreenHeader` with the app's back/menu words, the settings gear and `LocalHeaderAccessory` (the live chip) |
 | `ui/EmptyState.kt` | a screen with nothing on it yet, and the action to take |
 | `ui/TopToastHost.kt` | where toasts appear: the top of the screen |
+| `ui/ContentActionButtons.kt`, `ui/FabStack.kt` | the Go Live, schedule and select buttons on every content screen |
 | `ui/ScrollbarModifier.kt` | `verticalScrollbar` for columns, lazy lists and grids |
 | `ui/AdaptiveLayout.kt` | the phone/tablet breakpoints and every pane width |
 | `ui/AppBackHandler.kt` + actuals | the system back gesture, where a platform has one |
@@ -44,7 +45,7 @@ The package is `com.church.presenter.churchpresentermobile.ui`, the one these fi
 |---|---|
 | `commonTest` | which "new" badges show, and that each shows once (`NewBadgesTest`) |
 | `commonTest` | the breakpoints and pane widths (`AdaptiveLayoutTest`), the scrollbar thumb's size and position for columns, lists and grids (`ScrollbarThumbTest`), that no two test tags collide (`UiTagsTest`) |
-| `jvmTest` | the header's buttons, the empty state's actions, the toast host (they compose, so they need the JVM's Skia surface); `UiHarness` is a copy of the app's helpers they use |
+| `jvmTest` | the header's buttons, the content screens' action buttons, the empty state's actions, the toast host (they compose, so they need the JVM's Skia surface); `UiHarness` is a copy of the app's helpers they use |
 | `androidUnitTest` | the Android pickers, exporters, photo picker and back handler: their reads, size limits and error messages (`DocumentReadsTest`, `DocumentExportTest`, `PhotoPickerTest`), and the composables themselves through MockK fakes and a real Compose composition on the plain JVM (`CompositionHarness`) |
 
 Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the
