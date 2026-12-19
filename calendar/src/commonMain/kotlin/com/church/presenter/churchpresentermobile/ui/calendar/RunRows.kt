@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.calendar.ClockedRow
@@ -80,7 +81,7 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
             style = AppTheme.typography.overline.copy(color = tint),
             modifier = Modifier.weight(1f),
         )
-        InlineRowActions(actions)
+        InlineRowActions(row.id, actions)
     }
 }
 
@@ -155,12 +156,12 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 timingBadges(clocked.timing, serviceStart).forEach { Tag(it, allCaps = false) }
             }
         }
-        InlineRowActions(actions)
+        InlineRowActions(row.id, actions)
     }
 }
 
 @Composable
-private fun InlineRowActions(actions: RowActions) {
+private fun InlineRowActions(rowId: String, actions: RowActions) {
     if (actions.onMoveUp == null && actions.onMoveDown == null && actions.onRemove == null) return
     Row(
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02),
@@ -171,18 +172,21 @@ private fun InlineRowActions(actions: RowActions) {
             stringResource(Res.string.calendar_move_up),
             actions.onMoveUp,
             IconButtonStyle.Plain,
+            Modifier.testTag(CalendarTags.rowMoveUp(rowId)),
         )
         SmallIconButton(
             vectorResource(IconsRes.drawable.ic_keyboard_arrow_down),
             stringResource(Res.string.calendar_move_down),
             actions.onMoveDown,
             IconButtonStyle.Plain,
+            Modifier.testTag(CalendarTags.rowMoveDown(rowId)),
         )
         SmallIconButton(
             vectorResource(IconsRes.drawable.ic_close_outlined),
             stringResource(Res.string.calendar_remove_row),
             actions.onRemove,
             IconButtonStyle.Critical,
+            Modifier.testTag(CalendarTags.rowRemove(rowId)),
         )
     }
 }
@@ -193,12 +197,14 @@ private fun SmallIconButton(
     description: String,
     onClick: (() -> Unit)?,
     style: IconButtonStyle,
+    modifier: Modifier,
 ) {
     // No action (the first row cannot move up): shown, but disabled.
     IconButton(
         icon,
         description,
         onClick = { onClick?.invoke() },
+        modifier = modifier,
         style = style,
         size = IconButtonSize.ExtraSmall,
         enabled = onClick != null,

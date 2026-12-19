@@ -14,8 +14,10 @@ import androidx.compose.ui.text.style.TextAlign
 import com.church.presenter.churchpresentermobile.calendar.sync.SyncFailReason
 import com.church.presenter.churchpresentermobile.calendar.sync.SyncStatus
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.feedback.InlineMessage
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.MessageIntent
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.calendar_cancel
 import com.church.presenter.churchpresentermobile.strings.calendar_sync_denied
@@ -175,7 +177,7 @@ private fun EnrollStart(
 ) {
     val colors = LocalAppColors.current
     if (status is SyncStatus.Unauthorized || status is SyncStatus.CodeExpired) {
-        BasicText(
+        InlineMessage(
             text = stringResource(
                 if (status is SyncStatus.CodeExpired) {
                     Res.string.calendar_sync_status_code_expired
@@ -183,7 +185,7 @@ private fun EnrollStart(
                     Res.string.calendar_sync_status_unauthorized
                 },
             ),
-            style = AppTheme.typography.caption.copy(color = colors.danger),
+            intent = MessageIntent.Error,
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
     }

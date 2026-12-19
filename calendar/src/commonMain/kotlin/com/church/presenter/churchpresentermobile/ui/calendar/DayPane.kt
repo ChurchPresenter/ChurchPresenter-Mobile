@@ -5,19 +5,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.calendar.clockText
 import com.church.presenter.churchpresentermobile.calendar.dayName
@@ -26,6 +23,8 @@ import com.church.presenter.churchpresentermobile.calendar.minutesText
 import com.church.presenter.churchpresentermobile.calendar.shortDate
 import com.church.presenter.churchpresentermobile.calendar.totalSeconds
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.feedback.EmptyState
+import com.church.presenter.churchpresentermobile.composables.feedback.SectionHeader
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -62,7 +61,7 @@ internal fun DayServices(
         if (services.isEmpty()) {
             EmptyDay(date, onAdd, onCopyLast)
         } else {
-            CalendarOverline(dayOverline(date), trailing = serviceCountText(services.size))
+            SectionHeader(dayOverline(date), trailing = serviceCountText(services.size))
             services.forEach { service ->
                 ServiceCard(
                     service,
@@ -124,48 +123,30 @@ internal fun serviceCountText(count: Int): String =
 
 @Composable
 private fun EmptyDay(date: LocalDate, onAdd: () -> Unit, onCopyLast: (() -> Unit)?) {
-    val colors = LocalAppColors.current
-    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(AppTheme.spacing.spacing20))
-        Box(
-            modifier = Modifier.size(44.dp).clip(AppTheme.shapes.radius12).background(colors.surfaceStrong),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                imageVector = vectorResource(IconsRes.drawable.ic_calendar_month_outlined),
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                colorFilter = ColorFilter.tint(colors.muted),
-            )
-        }
-        Spacer(Modifier.height(AppTheme.spacing.spacing16))
-        BasicText(
-            text = "${stringResource(Res.string.calendar_nothing_planned)}\n${shortDate(date)}",
-            style = AppTheme.typography.labelLarge.copy(color = colors.text, textAlign = TextAlign.Center),
-        )
-        Spacer(Modifier.height(AppTheme.spacing.spacing06))
-        BasicText(
-            text = stringResource(Res.string.calendar_empty_hint),
-            style = AppTheme.typography.caption.copy(color = colors.muted, textAlign = TextAlign.Center),
-        )
-        Spacer(Modifier.height(AppTheme.spacing.spacing20))
-        StandardButton(
-            text = stringResource(Res.string.calendar_add_service),
-            onClick = onAdd,
-            modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_ADD),
-        )
-        if (onCopyLast != null) {
-            Spacer(Modifier.height(AppTheme.spacing.spacing08))
+    EmptyState(
+        icon = vectorResource(IconsRes.drawable.ic_calendar_month_outlined),
+        title = "${stringResource(Res.string.calendar_nothing_planned)}\n${shortDate(date)}",
+        modifier = Modifier.padding(vertical = AppTheme.spacing.spacing20),
+        body = stringResource(Res.string.calendar_empty_hint),
+        action = {
             StandardButton(
-                text = stringResource(Res.string.calendar_copy_last, dayName(date.dayOfWeek)),
-                onClick = onCopyLast,
-                modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_COPY_LAST),
-                hierarchy = ButtonHierarchy.Secondary,
-                intent = ButtonIntent.Neutral,
+                text = stringResource(Res.string.calendar_add_service),
+                onClick = onAdd,
+                modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_ADD),
             )
-        }
-        Spacer(Modifier.height(AppTheme.spacing.spacing20))
-    }
+        },
+        secondaryAction = onCopyLast?.let { copyLast ->
+            {
+                StandardButton(
+                    text = stringResource(Res.string.calendar_copy_last, dayName(date.dayOfWeek)),
+                    onClick = copyLast,
+                    modifier = Modifier.fillMaxWidth().testTag(CalendarTags.DAY_COPY_LAST),
+                    hierarchy = ButtonHierarchy.Secondary,
+                    intent = ButtonIntent.Neutral,
+                )
+            }
+        },
+    )
 }
 
 /** The bottom "Add service" bar of the phone's month screen. */

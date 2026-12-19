@@ -41,4 +41,21 @@ class DeepLinkHandlerTest {
         assertFalse(DeepLinkHandler.handle("churchpresenter://connect?host=h&port=abc", s))
         assertFalse(DeepLinkHandler.handle("churchpresenter://connect?port=8765", s)) // no host
     }
+
+    @Test
+    fun aBlankHostAPortOutOfRangeOrNoPortIsRejectedAndLeavesTheSettingsAlone() {
+        val s = settings()
+        val host = s.host
+        listOf("host=%20&port=0", "host= &port=8765", "host=&port=8765", "host=h&port=0", "host=h&port=-1", "host=h").forEach {
+            assertFalse(DeepLinkHandler.handle("churchpresenter://connect?$it", s), it)
+        }
+        assertEquals(host, s.host)
+    }
+
+    @Test
+    fun aParameterWithNoValueIsSkippedAndTheRestStillApply() {
+        val s = settings()
+        assertTrue(DeepLinkHandler.handle("churchpresenter://connect?tablet&HOST=10.0.0.7&port=8765", s))
+        assertEquals("10.0.0.7", s.host)
+    }
 }

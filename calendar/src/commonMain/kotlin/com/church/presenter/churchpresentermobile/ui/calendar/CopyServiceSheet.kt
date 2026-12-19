@@ -29,6 +29,7 @@ import com.church.presenter.churchpresentermobile.calendar.repeatDates
 import com.church.presenter.churchpresentermobile.calendar.shortDate
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.feedback.SectionHeader
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -90,7 +91,7 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
         onClose = onDismiss,
     )
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
-    CalendarOverline(stringResource(Res.string.calendar_repeat))
+    SectionHeader(stringResource(Res.string.calendar_repeat))
     Spacer(Modifier.height(AppTheme.spacing.spacing06))
     SegmentedButton(
         options = listOf(
@@ -111,7 +112,7 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
     Spacer(Modifier.height(AppTheme.spacing.spacing12))
     DatesPreview(dates)
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
-    CalendarOverline(stringResource(Res.string.calendar_include))
+    SectionHeader(stringResource(Res.string.calendar_include))
     Spacer(Modifier.height(AppTheme.spacing.spacing06))
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
         ChoiceCard(
@@ -184,7 +185,7 @@ private fun DatesPreview(dates: List<LocalDate>) {
             .padding(AppTheme.spacing.spacing16),
         verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
-        CalendarOverline(
+        SectionHeader(
             if (dates.size == 1) {
                 stringResource(Res.string.calendar_creates_one)
             } else {

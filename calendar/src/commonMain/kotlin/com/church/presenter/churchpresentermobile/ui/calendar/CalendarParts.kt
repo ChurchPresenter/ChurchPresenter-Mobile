@@ -27,22 +27,6 @@ import com.church.presenter.churchpresentermobile.ui.standalone.parseHexColor
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 
-/** A small caps label over a group, optionally with a count on the right. */
-@Composable
-internal fun CalendarOverline(label: String, modifier: Modifier = Modifier, trailing: String? = null) {
-    val colors = LocalAppColors.current
-    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        BasicText(
-            text = label.uppercase(),
-            style = AppTheme.typography.overline.copy(color = colors.muted),
-            modifier = Modifier.weight(1f),
-        )
-        if (trailing != null) {
-            BasicText(text = trailing, style = AppTheme.typography.caption.copy(color = colors.muted))
-        }
-    }
-}
-
 /** A bordered surface card, the row and list-item shape everywhere in the planner. */
 @Composable
 internal fun CalendarCard(

@@ -23,6 +23,7 @@ import com.church.presenter.churchpresentermobile.calendar.storedTime
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.feedback.SectionHeader
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -174,7 +175,7 @@ internal fun ServiceForm(
             label = stringResource(Res.string.calendar_start_time),
         )
         Column(modifier = Modifier.weight(WIDER_COLUMN)) {
-            CalendarOverline(stringResource(Res.string.calendar_type))
+            SectionHeader(stringResource(Res.string.calendar_type))
             Spacer(Modifier.height(AppTheme.spacing.spacing06))
             SegmentedButton(
                 options = listOf(
@@ -191,7 +192,7 @@ internal fun ServiceForm(
     }
     if (templates.isNotEmpty() || onDelete == null) {
         Spacer(Modifier.height(AppTheme.spacing.spacing16))
-        CalendarOverline(stringResource(Res.string.calendar_start_from))
+        SectionHeader(stringResource(Res.string.calendar_start_from))
         Spacer(Modifier.height(AppTheme.spacing.spacing06))
         Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08)) {
             ChoiceCard(

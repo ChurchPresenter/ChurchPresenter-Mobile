@@ -170,6 +170,7 @@ internal fun BibleTab(
                         label = chapter.toString(),
                         selected = true,
                         onSelectedChange = { onChapter(chapter) },
+                        modifier = Modifier.testTag(PickerTags.OPEN_CHAPTER),
                     )
                 }
                 BasicText(

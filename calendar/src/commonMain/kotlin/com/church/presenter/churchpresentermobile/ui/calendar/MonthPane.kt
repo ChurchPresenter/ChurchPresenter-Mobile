@@ -28,6 +28,7 @@ import com.church.presenter.churchpresentermobile.calendar.monthTitle
 import com.church.presenter.churchpresentermobile.calendar.storedDate
 import com.church.presenter.churchpresentermobile.calendar.weekDays
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
+import com.church.presenter.churchpresentermobile.composables.feedback.SectionHeader
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
 import com.church.presenter.churchpresentermobile.icons.IconsRes
@@ -189,7 +190,7 @@ private fun DayCell(
 internal fun ServiceTypesLegend(services: List<PlannedService>, modifier: Modifier = Modifier) {
     val colors = LocalAppColors.current
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
-        CalendarOverline(stringResource(Res.string.calendar_service_types))
+        SectionHeader(stringResource(Res.string.calendar_service_types))
         ServiceKind.entries.forEach { kind ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,

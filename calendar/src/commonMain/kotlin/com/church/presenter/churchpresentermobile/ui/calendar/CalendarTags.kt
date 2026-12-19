@@ -86,6 +86,9 @@ internal object PickerTags {
 
     fun book(number: Int) = "picker:book:$number"
 
+    /** The chosen chapter, shown beside its book: pressing it goes back to the chapters. */
+    const val OPEN_CHAPTER = "picker:chapter:open"
+
     fun chapter(number: Int) = "picker:chapter:$number"
 
     fun verse(number: Int) = "picker:verse:$number"

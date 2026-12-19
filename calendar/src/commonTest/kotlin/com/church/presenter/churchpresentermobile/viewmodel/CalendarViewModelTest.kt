@@ -5,6 +5,7 @@ import com.church.presenter.churchpresentermobile.calendar.RepeatRule
 import com.church.presenter.churchpresentermobile.calendar.YearMonthRef
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncEngine
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncState
+import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
 import com.church.presenter.churchpresentermobile.calendar.sync.ClientKeySource
 import com.church.presenter.churchpresentermobile.calendar.sync.EnrollService
 import com.church.presenter.churchpresentermobile.calendar.sync.RelayClient
@@ -442,6 +443,28 @@ class CalendarViewModelTest {
             assertTrue(testScheduler.currentTime >= SYNC_INTERVAL_MS)
             // The timed round finishes and books the one after it, rather than stalling at Syncing.
             vm.nextSyncAt.first { it != null && it > next }
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun askingForASyncANudgeAndASecondInviteEachRunARound() = runVmTestUnconfined {
+        val pulls = MutableStateFlow(0)
+        val vm = CalendarViewModel(repository, sync = countingEngine(pulls), newId = newId)
+        try {
+            vm.syncStatus.first { it is SyncStatus.Synced && it.at.isNotEmpty() }
+            vm.pairing.syncNow()
+            pulls.first { it == 2 }
+            vm.syncStatus.first { it is SyncStatus.Synced }
+            CalendarSyncTrigger.requested()
+            pulls.first { it == 3 }
+            vm.syncStatus.first { it is SyncStatus.Synced }
+            vm.pairing.complete(
+                "churchpresenter://calendar-enroll?relay=https://sync.example.org&instance=inst-1" +
+                    "&token=devicetokendevicetoken&key=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+            )
+            pulls.first { it == 4 }
         } finally {
             tearDown(vm)
         }
