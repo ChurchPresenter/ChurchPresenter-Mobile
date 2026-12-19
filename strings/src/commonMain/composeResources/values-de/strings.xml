@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Verbindung aktuell mit:</string>
     <string name="settings_reset_to_default">Auf Standard zurücksetzen</string>
     <string name="settings_draft_url_label">Nach dem Speichern Verbindung mit:</string>
-    <string name="settings_check_status">Serverstatus prüfen</string>
     <string name="settings_developer_section">Entwickler</string>
     <string name="settings_send_test_error">Testfehler an Sentry senden</string>
     <string name="settings_test_error_sent">✓ Testfehler an Sentry gesendet</string>
     <string name="settings_check_status_description">Serverstatus prüfen</string>
     <string name="settings_status_recheck">Erneut prüfen</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">API-Schlüssel: aktiviert</string>
     <string name="settings_status_api_key_none">API-Schlüssel: keiner</string>
     <string name="settings_status_endpoints">Endpunkte</string>
     <string name="settings_status_bibles">Bibeln</string>
     <string name="settings_status_songbooks">Liederbücher</string>
-    <string name="settings_status_none">keine</string>
     <string name="status_connecting">Verbindung mit Server…</string>
     <string name="status_connected">Server verbunden</string>
     <string name="status_continue">Weiter</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">LIVE</string>
     <string name="live_state_blank">SCHWARZ</string>
     <string name="live_state_off">AUS</string>
-    <string name="settings_tvs_section">Fernseher</string>
-    <string name="settings_section_tvs_subtitle">Den Computer auf einem Fernseher zeigen</string>
     <string name="tv_picker_title">Fernseher</string>
     <string name="tv_picker_hint">Öffnen Sie ChurchPresenter auf dem Fernseher. Er erscheint dann von selbst hier.</string>
     <string name="tv_picker_needs_source">Starten Sie die Präsentation, um an einen Fernseher zu senden.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Nicht erlaubt</string>
     <string name="settings_on_the_computer">Auf dem Computer</string>
     <string name="settings_none_found">Keine gefunden</string>
-    <string name="settings_tvs_on_wifi">Fernseher in diesem Wi‑Fi</string>
     <string name="settings_device_preview">Vorschau · auf dem Computer</string>
     <string name="settings_device_preview_title">„%1$s“ möchte sich verbinden</string>
     <string name="settings_device_preview_body">Diesem Gerät erlauben, ChurchPresenter zu steuern?</string>

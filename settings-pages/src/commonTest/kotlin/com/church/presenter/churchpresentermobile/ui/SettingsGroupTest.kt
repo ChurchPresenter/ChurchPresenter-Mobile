@@ -14,7 +14,6 @@ class SettingsGroupTest {
     @Test
     fun everyOtherSectionBelongsToAGroup() {
         assertEquals(SettingsGroup.CONNECTION, SettingsSection.SERVER.group)
-        assertEquals(SettingsGroup.CONNECTION, SettingsSection.TVS.group)
         assertEquals(SettingsGroup.PRESENTING, SettingsSection.DISPLAY.group)
         assertEquals(SettingsGroup.PRESENTING, SettingsSection.COMPUTER.group)
         assertEquals(SettingsGroup.DEVICE, SettingsSection.DEVICE.group)

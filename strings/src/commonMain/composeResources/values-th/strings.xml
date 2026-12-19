@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">กำลังเชื่อมต่อกับ:</string>
     <string name="settings_reset_to_default">รีเซ็ตเป็นค่าเริ่มต้น</string>
     <string name="settings_draft_url_label">จะเชื่อมต่อหลังบันทึก:</string>
-    <string name="settings_check_status">ตรวจสอบสถานะเซิร์ฟเวอร์</string>
     <string name="settings_developer_section">นักพัฒนา</string>
     <string name="settings_send_test_error">ส่งข้อผิดพลาดทดสอบไปยัง Sentry</string>
     <string name="settings_test_error_sent">✓ ส่งข้อผิดพลาดทดสอบไปยัง Sentry แล้ว</string>
     <string name="settings_check_status_description">ตรวจสอบสถานะเซิร์ฟเวอร์</string>
     <string name="settings_status_recheck">ตรวจสอบอีกครั้ง</string>
-    <string name="settings_status_server_version">เซิร์ฟเวอร์: %1$s</string>
-    <string name="settings_status_mobile_version">มือถือ: %1$s</string>
     <string name="settings_status_api_key_enabled">คีย์ API: เปิดใช้งาน</string>
     <string name="settings_status_api_key_none">คีย์ API: ไม่มี</string>
     <string name="settings_status_endpoints">ปลายทาง</string>
     <string name="settings_status_bibles">พระคัมภีร์</string>
     <string name="settings_status_songbooks">หนังสือเพลง</string>
-    <string name="settings_status_none">ไม่มี</string>
     <string name="status_connecting">กำลังเชื่อมต่อเซิร์ฟเวอร์…</string>
     <string name="status_connected">เชื่อมต่อเซิร์ฟเวอร์แล้ว</string>
     <string name="status_continue">ดำเนินการต่อ</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">สด</string>
     <string name="live_state_blank">ว่าง</string>
     <string name="live_state_off">ปิด</string>
-    <string name="settings_tvs_section">ทีวี</string>
-    <string name="settings_section_tvs_subtitle">แสดงคอมพิวเตอร์บนทีวี</string>
     <string name="tv_picker_title">ทีวี</string>
     <string name="tv_picker_hint">เปิด ChurchPresenter บนทีวี แล้วทีวีจะปรากฏที่นี่เอง</string>
     <string name="tv_picker_needs_source">เริ่มนำเสนอเพื่อส่งไปยังทีวี</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">ไม่อนุญาต</string>
     <string name="settings_on_the_computer">บนคอมพิวเตอร์</string>
     <string name="settings_none_found">ไม่พบ</string>
-    <string name="settings_tvs_on_wifi">ทีวีใน Wi‑Fi นี้</string>
     <string name="settings_device_preview">ตัวอย่าง · บนคอมพิวเตอร์</string>
     <string name="settings_device_preview_title">“%1$s” ต้องการเชื่อมต่อ</string>
     <string name="settings_device_preview_body">อนุญาตให้อุปกรณ์นี้ควบคุม ChurchPresenter หรือไม่</string>

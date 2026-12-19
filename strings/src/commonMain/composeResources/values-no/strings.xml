@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Kobler nå til:</string>
     <string name="settings_reset_to_default">Tilbakestill til standard</string>
     <string name="settings_draft_url_label">Kobler til etter lagring:</string>
-    <string name="settings_check_status">Sjekk serverstatus</string>
     <string name="settings_developer_section">Utvikler</string>
     <string name="settings_send_test_error">Send testfeil til Sentry</string>
     <string name="settings_test_error_sent">✓ Testfeil sendt til Sentry</string>
     <string name="settings_check_status_description">Sjekk serverstatus</string>
     <string name="settings_status_recheck">Sjekk på nytt</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">API-nøkkel: aktivert</string>
     <string name="settings_status_api_key_none">API-nøkkel: ingen</string>
     <string name="settings_status_endpoints">Endepunkter</string>
     <string name="settings_status_bibles">Bibler</string>
     <string name="settings_status_songbooks">Sangbøker</string>
-    <string name="settings_status_none">ingen</string>
     <string name="status_connecting">Kobler til serveren…</string>
     <string name="status_connected">Serveren er tilkoblet</string>
     <string name="status_continue">Fortsett</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">DIREKTE</string>
     <string name="live_state_blank">BLANK</string>
     <string name="live_state_off">AV</string>
-    <string name="settings_tvs_section">TV-er</string>
-    <string name="settings_section_tvs_subtitle">Vis datamaskinen på en TV</string>
     <string name="tv_picker_title">TV-er</string>
     <string name="tv_picker_hint">Åpne ChurchPresenter på TV-en. Den dukker opp her av seg selv.</string>
     <string name="tv_picker_needs_source">Start presentasjonen for å sende til en TV.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Ikke tillatt</string>
     <string name="settings_on_the_computer">På datamaskinen</string>
     <string name="settings_none_found">Ingen funnet</string>
-    <string name="settings_tvs_on_wifi">TV-er på dette Wi‑Fi-et</string>
     <string name="settings_device_preview">Forhåndsvisning · på datamaskinen</string>
     <string name="settings_device_preview_title">«%1$s» vil koble til</string>
     <string name="settings_device_preview_body">Vil du la denne enheten styre ChurchPresenter?</string>

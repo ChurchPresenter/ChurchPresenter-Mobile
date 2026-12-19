@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Conectando actualmente a:</string>
     <string name="settings_reset_to_default">Restablecer valores predeterminados</string>
     <string name="settings_draft_url_label">Se conectará a después de guardar:</string>
-    <string name="settings_check_status">Comprobar estado del servidor</string>
     <string name="settings_developer_section">Desarrollador</string>
     <string name="settings_send_test_error">Enviar error de prueba a Sentry</string>
     <string name="settings_test_error_sent">✓ Error de prueba enviado a Sentry</string>
     <string name="settings_check_status_description">Comprobar estado del servidor</string>
     <string name="settings_status_recheck">Volver a comprobar</string>
-    <string name="settings_status_server_version">Servidor: %1$s</string>
-    <string name="settings_status_mobile_version">Móvil: %1$s</string>
     <string name="settings_status_api_key_enabled">Clave API: habilitada</string>
     <string name="settings_status_api_key_none">Clave API: ninguna</string>
     <string name="settings_status_endpoints">Endpoints</string>
     <string name="settings_status_bibles">Biblias</string>
     <string name="settings_status_songbooks">Cancioneros</string>
-    <string name="settings_status_none">ninguno</string>
     <string name="status_connecting">Conectando al servidor…</string>
     <string name="status_connected">Servidor conectado</string>
     <string name="status_continue">Continuar</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">EN VIVO</string>
     <string name="live_state_blank">NEGRO</string>
     <string name="live_state_off">APAGADO</string>
-    <string name="settings_tvs_section">Televisores</string>
-    <string name="settings_section_tvs_subtitle">Mostrar el ordenador en un televisor</string>
     <string name="tv_picker_title">Televisores</string>
     <string name="tv_picker_hint">Abre ChurchPresenter en el televisor. Aparecerá aquí solo.</string>
     <string name="tv_picker_needs_source">Empieza a presentar para enviar a un televisor.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">No permitido</string>
     <string name="settings_on_the_computer">En el ordenador</string>
     <string name="settings_none_found">No se encontró ninguno</string>
-    <string name="settings_tvs_on_wifi">Televisores en esta Wi‑Fi</string>
     <string name="settings_device_preview">Vista previa · en el ordenador</string>
     <string name="settings_device_preview_title">«%1$s» quiere conectarse</string>
     <string name="settings_device_preview_body">¿Permitir que este dispositivo controle ChurchPresenter?</string>

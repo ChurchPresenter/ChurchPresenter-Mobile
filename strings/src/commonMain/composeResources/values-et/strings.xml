@@ -238,20 +238,16 @@
     <string name="settings_active_url_label">Praegu ühendumas:</string>
     <string name="settings_reset_to_default">Lähtesta vaikeväärtusele</string>
     <string name="settings_draft_url_label">Pärast salvestamist ühendub:</string>
-    <string name="settings_check_status">Kontrolli serveri olekut</string>
     <string name="settings_developer_section">Arendaja</string>
     <string name="settings_send_test_error">Saada testviga Sentryle</string>
     <string name="settings_test_error_sent">✓ Testviga saadetud Sentryle</string>
     <string name="settings_check_status_description">Kontrolli serveri olekut</string>
     <string name="settings_status_recheck">Kontrolli uuesti</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobiil: %1$s</string>
     <string name="settings_status_api_key_enabled">API-võti: lubatud</string>
     <string name="settings_status_api_key_none">API-võti: puudub</string>
     <string name="settings_status_endpoints">Lõpp-punktid</string>
     <string name="settings_status_bibles">Piiblid</string>
     <string name="settings_status_songbooks">Lauluraamatud</string>
-    <string name="settings_status_none">puudub</string>
 
     <!-- Status Screen -->
     <string name="status_connecting">Serveriga ühendumine…</string>
@@ -1374,8 +1370,6 @@
     <string name="live_state_live">EKRAANIL</string>
     <string name="live_state_blank">MUST</string>
     <string name="live_state_off">VÄLJAS</string>
-    <string name="settings_tvs_section">Telerid</string>
-    <string name="settings_section_tvs_subtitle">Näita arvutit teleris</string>
     <string name="tv_picker_title">Telerid</string>
     <string name="tv_picker_hint">Ava teleris ChurchPresenter. See ilmub siia ise.</string>
     <string name="tv_picker_needs_source">Telerisse saatmiseks alusta esitlemist.</string>
@@ -1486,7 +1480,6 @@
     <string name="settings_not_allowed">Pole lubatud</string>
     <string name="settings_on_the_computer">Arvutis</string>
     <string name="settings_none_found">Ühtegi ei leitud</string>
-    <string name="settings_tvs_on_wifi">Telerid selles Wi‑Fi võrgus</string>
     <string name="settings_device_preview">Eelvaade · arvutis</string>
     <string name="settings_device_preview_title">„%1$s“ soovib ühenduda</string>
     <string name="settings_device_preview_body">Kas lubada sellel seadmel ChurchPresenterit juhtida?</string>

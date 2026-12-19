@@ -154,7 +154,6 @@ import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.TvPicker
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -1440,7 +1439,6 @@ fun App(
                     appSettings = appSettings,
                     appVersion = appVersion,
                     isDebugBuild = isDebugBuild,
-                    tvPicker = { TvPicker(source = it) },
                     initialSection = settingsSection,
                     displayPage = {
                         DisplaySettingsPage(

@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">अहिले यसमा जडान हुँदै:</string>
     <string name="settings_reset_to_default">पूर्वनिर्धारितमा फर्काउनुहोस्</string>
     <string name="settings_draft_url_label">सुरक्षित गरेपछि यसमा जडान हुनेछ:</string>
-    <string name="settings_check_status">सर्भरको स्थिति जाँच्नुहोस्</string>
     <string name="settings_developer_section">विकासकर्ता</string>
     <string name="settings_send_test_error">Sentry मा परीक्षण त्रुटि पठाउनुहोस्</string>
     <string name="settings_test_error_sent">✓ परीक्षण त्रुटि Sentry मा पठाइयो</string>
     <string name="settings_check_status_description">सर्भरको स्थिति जाँच्नुहोस्</string>
     <string name="settings_status_recheck">फेरि जाँच्नुहोस्</string>
-    <string name="settings_status_server_version">सर्भर: %1$s</string>
-    <string name="settings_status_mobile_version">मोबाइल: %1$s</string>
     <string name="settings_status_api_key_enabled">API कुञ्जी: सक्षम</string>
     <string name="settings_status_api_key_none">API कुञ्जी: छैन</string>
     <string name="settings_status_endpoints">एन्डपोइन्ट</string>
     <string name="settings_status_bibles">बाइबल</string>
     <string name="settings_status_songbooks">भजन पुस्तकहरू</string>
-    <string name="settings_status_none">छैन</string>
     <string name="status_connecting">सर्भरमा जडान हुँदै…</string>
     <string name="status_connected">सर्भर जडान भयो</string>
     <string name="status_continue">जारी राख्नुहोस्</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">प्रत्यक्ष</string>
     <string name="live_state_blank">खाली</string>
     <string name="live_state_off">बन्द</string>
-    <string name="settings_tvs_section">टिभी</string>
-    <string name="settings_section_tvs_subtitle">कम्प्युटरलाई टिभीमा देखाउनुहोस्</string>
     <string name="tv_picker_title">टिभी</string>
     <string name="tv_picker_hint">टिभीमा ChurchPresenter खोल्नुहोस्। यो आफैँ यहाँ देखिन्छ।</string>
     <string name="tv_picker_needs_source">टिभीमा पठाउन प्रस्तुति सुरु गर्नुहोस्।</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">अनुमति छैन</string>
     <string name="settings_on_the_computer">कम्प्युटरमा</string>
     <string name="settings_none_found">कुनै भेटिएन</string>
-    <string name="settings_tvs_on_wifi">यो Wi‑Fi मा भएका टिभीहरू</string>
     <string name="settings_device_preview">पूर्वावलोकन · कम्प्युटरमा</string>
     <string name="settings_device_preview_title">“%1$s” जडान गर्न चाहन्छ</string>
     <string name="settings_device_preview_body">यो उपकरणलाई ChurchPresenter नियन्त्रण गर्न अनुमति दिने?</string>

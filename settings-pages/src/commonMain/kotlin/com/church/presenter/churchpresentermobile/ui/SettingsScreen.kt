@@ -3,22 +3,17 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,26 +32,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.HeaderNavigation
-import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
-import com.church.presenter.churchpresentermobile.icons.ic_refresh
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
-import com.church.presenter.churchpresentermobile.strings.cd_close
 import com.church.presenter.churchpresentermobile.strings.mode_switch_cancel
 import com.church.presenter.churchpresentermobile.strings.mode_switch_confirm_action
 import com.church.presenter.churchpresentermobile.strings.mode_switch_confirm_body
@@ -65,20 +55,11 @@ import com.church.presenter.churchpresentermobile.strings.mode_switch_to_calenda
 import com.church.presenter.churchpresentermobile.strings.mode_switch_to_calendar_title
 import com.church.presenter.churchpresentermobile.strings.mode_switch_to_remote_body
 import com.church.presenter.churchpresentermobile.strings.mode_switch_to_remote_title
-import com.church.presenter.churchpresentermobile.strings.settings_check_status
 import com.church.presenter.churchpresentermobile.strings.settings_host_empty
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_host
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_port
 import com.church.presenter.churchpresentermobile.strings.settings_save
-import com.church.presenter.churchpresentermobile.strings.settings_status_recheck
 import com.church.presenter.churchpresentermobile.strings.settings_title
-import com.church.presenter.churchpresentermobile.strings.status_connected
-import com.church.presenter.churchpresentermobile.strings.status_connecting
-import com.church.presenter.churchpresentermobile.strings.status_error_title
-import com.church.presenter.churchpresentermobile.strings.status_limited_functionality
-import com.church.presenter.churchpresentermobile.strings.status_not_churchpresenter_title
-import com.church.presenter.churchpresentermobile.strings.status_unauthorized_title
-import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -133,8 +114,6 @@ fun SettingsScreen(
      * that page drives, which this dialog has no business constructing.
      */
     displayPage: @Composable () -> Unit = {},
-    /** The TVs on this network, built by the shell: it finds them and sends to them. */
-    tvPicker: @Composable (TvSource) -> Unit = {},
     /** The theme picked on Appearance, applied at once rather than on Save. */
     onThemeChange: (ThemeMode) -> Unit = {},
 ) {
@@ -231,7 +210,6 @@ fun SettingsScreen(
             appVersion = appVersion,
             isDebugBuild = isDebugBuild,
             displayPage = displayPage,
-            tvPicker = tvPicker,
             onOpenServer = openServer,
         )
     }
@@ -450,80 +428,13 @@ private fun SettingsHeader(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Server Status dialog
-// ─────────────────────────────────────────────────────────────────────────────
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ServerStatusDialog(
-    statusViewModel: StatusViewModel,
-    onDismiss: () -> Unit,
-    /** This app's version, shown beside the desktop's. */
-    appVersion: String,
-    /** The tablet's arrangement, see [ServerStatusTablet]; [address] is the URL it names on a failure. */
-    twoPane: Boolean = false,
-    address: String = "",
-) {
-    val uiState by statusViewModel.uiState.collectAsState()
-
-    val subtitle = when (val s = uiState) {
-        is StatusUiState.Loading -> stringResource(Res.string.status_connecting)
-        is StatusUiState.Error -> stringResource(Res.string.status_error_title)
-        is StatusUiState.Unauthorized -> stringResource(Res.string.status_unauthorized_title)
-        is StatusUiState.NotChurchPresenter -> stringResource(Res.string.status_not_churchpresenter_title)
-        is StatusUiState.Success -> if (s.warnings.isEmpty()) {
-            stringResource(Res.string.status_connected)
-        } else {
-            stringResource(Res.string.status_limited_functionality)
-        }
-    }
-
-    FullScreenDialog(onDismissRequest = onDismiss) {
-        Surface(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
-            Scaffold(
-                topBar = {
-                    ScreenHeader(
-                        title = stringResource(Res.string.settings_check_status),
-                        subtitle = subtitle,
-                        modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
-                        navigation = HeaderNavigation.Close,
-                        navigationDescription = stringResource(Res.string.cd_close),
-                        onNavigate = onDismiss,
-                        navigationModifier = Modifier.testTag(UiTags.STATUS_DIALOG_CLOSE),
-                        actions = {
-                            IconButton(
-                                icon = vectorResource(IconsRes.drawable.ic_refresh),
-                                contentDescription = stringResource(Res.string.settings_status_recheck),
-                                onClick = { statusViewModel.recheck() },
-                                modifier = Modifier.testTag(UiTags.STATUS_DIALOG_RECHECK),
-                            )
-                        },
-                    )
-                },
-            ) { innerPadding ->
-                if (twoPane) {
-                    Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-                        ServerStatusTablet(
-                            state = uiState,
-                            address = address,
-                            appVersion = appVersion,
-                            onRecheck = { statusViewModel.recheck() },
-                        )
-                    }
-                    return@Scaffold
-                }
-                ServerStatusPhone(
-                    state = uiState,
-                    appVersion = appVersion,
-                    onRecheck = { statusViewModel.recheck() },
-                    modifier = Modifier.padding(innerPadding),
-                )
-            }
-        }
-    }
-}
-
+/**
+ * Confirms a mode switch before it takes effect.
+ *
+ * Switching mode redirects where every projection action goes, which is not
+ * something to discover mid-service — so the dialog names the consequence
+ * rather than asking a generic "are you sure?".
+ */
 @Composable
 internal fun ModeSwitchDialog(
     target: AppMode,

@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">اکنون متصل می‌شود به:</string>
     <string name="settings_reset_to_default">بازنشانی به پیش‌فرض</string>
     <string name="settings_draft_url_label">پس از ذخیره متصل می‌شود به:</string>
-    <string name="settings_check_status">بررسی وضعیت سرور</string>
     <string name="settings_developer_section">توسعه‌دهنده</string>
     <string name="settings_send_test_error">ارسال خطای آزمایشی به Sentry</string>
     <string name="settings_test_error_sent">✓ خطای آزمایشی به Sentry ارسال شد</string>
     <string name="settings_check_status_description">بررسی وضعیت سرور</string>
     <string name="settings_status_recheck">بررسی دوباره</string>
-    <string name="settings_status_server_version">سرور: %1$s</string>
-    <string name="settings_status_mobile_version">موبایل: %1$s</string>
     <string name="settings_status_api_key_enabled">کلید API: فعال</string>
     <string name="settings_status_api_key_none">کلید API: ندارد</string>
     <string name="settings_status_endpoints">نقاط پایانی</string>
     <string name="settings_status_bibles">نسخه‌های کتاب‌مقدس</string>
     <string name="settings_status_songbooks">کتاب‌های سرود</string>
-    <string name="settings_status_none">هیچ‌کدام</string>
     <string name="status_connecting">در حال اتصال به سرور…</string>
     <string name="status_connected">سرور متصل شد</string>
     <string name="status_continue">ادامه</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">زنده</string>
     <string name="live_state_blank">سیاه</string>
     <string name="live_state_off">خاموش</string>
-    <string name="settings_tvs_section">تلویزیون‌ها</string>
-    <string name="settings_section_tvs_subtitle">نمایش رایانه روی تلویزیون</string>
     <string name="tv_picker_title">تلویزیون‌ها</string>
     <string name="tv_picker_hint">ChurchPresenter را روی تلویزیون باز کنید. خودش اینجا ظاهر می‌شود.</string>
     <string name="tv_picker_needs_source">برای ارسال به تلویزیون، ارائه را شروع کنید.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">غیرمجاز</string>
     <string name="settings_on_the_computer">روی رایانه</string>
     <string name="settings_none_found">چیزی پیدا نشد</string>
-    <string name="settings_tvs_on_wifi">تلویزیون‌های این شبکهٔ Wi‑Fi</string>
     <string name="settings_device_preview">پیش‌نمایش · روی رایانه</string>
     <string name="settings_device_preview_title">«%1$s» می‌خواهد متصل شود</string>
     <string name="settings_device_preview_body">به این دستگاه اجازهٔ کنترل ChurchPresenter داده شود؟</string>

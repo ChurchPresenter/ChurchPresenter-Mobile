@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Obecnie łączysz się z:</string>
     <string name="settings_reset_to_default">Przywróć domyślne</string>
     <string name="settings_draft_url_label">Po zapisaniu połączy się z:</string>
-    <string name="settings_check_status">Sprawdź status serwera</string>
     <string name="settings_developer_section">Deweloper</string>
     <string name="settings_send_test_error">Wyślij testowy błąd do Sentry</string>
     <string name="settings_test_error_sent">✓ Testowy błąd wysłany do Sentry</string>
     <string name="settings_check_status_description">Sprawdź status serwera</string>
     <string name="settings_status_recheck">Sprawdź ponownie</string>
-    <string name="settings_status_server_version">Serwer: %1$s</string>
-    <string name="settings_status_mobile_version">Mobilna: %1$s</string>
     <string name="settings_status_api_key_enabled">Klucz API: włączony</string>
     <string name="settings_status_api_key_none">Klucz API: brak</string>
     <string name="settings_status_endpoints">Punkty końcowe</string>
     <string name="settings_status_bibles">Biblie</string>
     <string name="settings_status_songbooks">Śpiewniki</string>
-    <string name="settings_status_none">brak</string>
     <string name="status_connecting">Łączenie z serwerem…</string>
     <string name="status_connected">Połączono z serwerem</string>
     <string name="status_continue">Kontynuuj</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">NA ŻYWO</string>
     <string name="live_state_blank">WYGASZONY</string>
     <string name="live_state_off">WYŁĄCZONY</string>
-    <string name="settings_tvs_section">Telewizory</string>
-    <string name="settings_section_tvs_subtitle">Pokaż komputer na telewizorze</string>
     <string name="tv_picker_title">Telewizory</string>
     <string name="tv_picker_hint">Otwórz ChurchPresenter na telewizorze. Pojawi się tutaj sam.</string>
     <string name="tv_picker_needs_source">Rozpocznij prezentację, aby wysłać obraz na telewizor.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Niedozwolone</string>
     <string name="settings_on_the_computer">Na komputerze</string>
     <string name="settings_none_found">Nie znaleziono</string>
-    <string name="settings_tvs_on_wifi">Telewizory w tej sieci Wi‑Fi</string>
     <string name="settings_device_preview">Podgląd · na komputerze</string>
     <string name="settings_device_preview_title">„%1$s” chce się połączyć</string>
     <string name="settings_device_preview_body">Zezwolić temu urządzeniu na sterowanie ChurchPresenter?</string>

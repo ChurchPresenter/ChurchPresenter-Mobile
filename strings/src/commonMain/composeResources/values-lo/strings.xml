@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">ກຳລັງເຊື່ອມຕໍ່ກັບ:</string>
     <string name="settings_reset_to_default">ຣີເຊັດເປັນຄ່າເລີ່ມຕົ້ນ</string>
     <string name="settings_draft_url_label">ຈະເຊື່ອມຕໍ່ຫຼັງບັນທຶກ:</string>
-    <string name="settings_check_status">ກວດສອບສະຖານະເຊີບເວີ</string>
     <string name="settings_developer_section">ນັກພັດທະນາ</string>
     <string name="settings_send_test_error">ສົ່ງຂໍ້ຜິດພາດທົດສອບໄປ Sentry</string>
     <string name="settings_test_error_sent">✓ ສົ່ງຂໍ້ຜິດພາດທົດສອບໄປ Sentry ແລ້ວ</string>
     <string name="settings_check_status_description">ກວດສອບສະຖານະເຊີບເວີ</string>
     <string name="settings_status_recheck">ກວດອີກຄັ້ງ</string>
-    <string name="settings_status_server_version">ເຊີບເວີ: %1$s</string>
-    <string name="settings_status_mobile_version">ມືຖື: %1$s</string>
     <string name="settings_status_api_key_enabled">ກະແຈ API: ເປີດໃຊ້</string>
     <string name="settings_status_api_key_none">ກະແຈ API: ບໍ່ມີ</string>
     <string name="settings_status_endpoints">ປາຍທາງ</string>
     <string name="settings_status_bibles">ພຣະຄຳພີ</string>
     <string name="settings_status_songbooks">ປຶ້ມເພງ</string>
-    <string name="settings_status_none">ບໍ່ມີ</string>
     <string name="status_connecting">ກຳລັງເຊື່ອມຕໍ່ເຊີບເວີ…</string>
     <string name="status_connected">ເຊື່ອມຕໍ່ເຊີບເວີແລ້ວ</string>
     <string name="status_continue">ສືບຕໍ່</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">ສົດ</string>
     <string name="live_state_blank">ຈໍວ່າງ</string>
     <string name="live_state_off">ປິດ</string>
-    <string name="settings_tvs_section">ໂທລະພາບ</string>
-    <string name="settings_section_tvs_subtitle">ສະແດງຄອມພິວເຕີເທິງໂທລະພາບ</string>
     <string name="tv_picker_title">ໂທລະພາບ</string>
     <string name="tv_picker_hint">ເປີດ ChurchPresenter ເທິງໂທລະພາບ. ມັນຈະປາກົດຢູ່ນີ້ເອງ.</string>
     <string name="tv_picker_needs_source">ເລີ່ມນຳສະເໜີເພື່ອສົ່ງໄປຫາໂທລະພາບ.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">ບໍ່ອະນຸຍາດ</string>
     <string name="settings_on_the_computer">ເທິງຄອມພິວເຕີ</string>
     <string name="settings_none_found">ບໍ່ພົບ</string>
-    <string name="settings_tvs_on_wifi">ໂທລະພາບໃນ Wi‑Fi ນີ້</string>
     <string name="settings_device_preview">ຕົວຢ່າງ · ເທິງຄອມພິວເຕີ</string>
     <string name="settings_device_preview_title">“%1$s” ຕ້ອງການເຊື່ອມຕໍ່</string>
     <string name="settings_device_preview_body">ອະນຸຍາດໃຫ້ອຸປະກອນນີ້ຄວບຄຸມ ChurchPresenter ບໍ?</string>

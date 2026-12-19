@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Kini menyambung ke:</string>
     <string name="settings_reset_to_default">Set semula kepada lalai</string>
     <string name="settings_draft_url_label">Akan menyambung selepas menyimpan:</string>
-    <string name="settings_check_status">Semak status pelayan</string>
     <string name="settings_developer_section">Pembangun</string>
     <string name="settings_send_test_error">Hantar ralat ujian ke Sentry</string>
     <string name="settings_test_error_sent">✓ Ralat ujian dihantar ke Sentry</string>
     <string name="settings_check_status_description">Semak status pelayan</string>
     <string name="settings_status_recheck">Semak semula</string>
-    <string name="settings_status_server_version">Pelayan: %1$s</string>
-    <string name="settings_status_mobile_version">Mudah alih: %1$s</string>
     <string name="settings_status_api_key_enabled">Kunci API: dihidupkan</string>
     <string name="settings_status_api_key_none">Kunci API: tiada</string>
     <string name="settings_status_endpoints">Titik akhir</string>
     <string name="settings_status_bibles">Alkitab</string>
     <string name="settings_status_songbooks">Buku lagu</string>
-    <string name="settings_status_none">tiada</string>
     <string name="status_connecting">Menyambung ke pelayan…</string>
     <string name="status_connected">Pelayan disambungkan</string>
     <string name="status_continue">Teruskan</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">LANGSUNG</string>
     <string name="live_state_blank">KOSONG</string>
     <string name="live_state_off">MATI</string>
-    <string name="settings_tvs_section">TV</string>
-    <string name="settings_section_tvs_subtitle">Tunjukkan komputer pada TV</string>
     <string name="tv_picker_title">TV</string>
     <string name="tv_picker_hint">Buka ChurchPresenter pada TV. Ia akan muncul di sini dengan sendirinya.</string>
     <string name="tv_picker_needs_source">Mula membentang untuk menghantar ke TV.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Tidak dibenarkan</string>
     <string name="settings_on_the_computer">Pada komputer</string>
     <string name="settings_none_found">Tiada ditemui</string>
-    <string name="settings_tvs_on_wifi">TV dalam Wi‑Fi ini</string>
     <string name="settings_device_preview">Pratonton · pada komputer</string>
     <string name="settings_device_preview_title">“%1$s” mahu bersambung</string>
     <string name="settings_device_preview_body">Benarkan peranti ini mengawal ChurchPresenter?</string>

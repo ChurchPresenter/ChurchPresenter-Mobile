@@ -66,9 +66,6 @@ import com.church.presenter.churchpresentermobile.strings.settings_test_error_bo
 import com.church.presenter.churchpresentermobile.strings.settings_test_error_send
 import com.church.presenter.churchpresentermobile.strings.settings_test_error_sent
 import com.church.presenter.churchpresentermobile.strings.settings_test_error_title
-import com.church.presenter.churchpresentermobile.strings.settings_tvs_on_wifi
-import com.church.presenter.churchpresentermobile.tv.SourceKind
-import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
@@ -109,7 +106,6 @@ internal fun SettingsPage(
     appVersion: String,
     isDebugBuild: Boolean = false,
     displayPage: @Composable () -> Unit = {},
-    tvPicker: @Composable (TvSource) -> Unit = {},
     onOpenServer: () -> Unit = {},
 ) {
     val scroll = rememberScrollState()
@@ -156,13 +152,6 @@ internal fun SettingsPage(
                     twoPane = twoPane,
                 )
                 SettingsSection.COMPUTER -> ComputerSection(appSettings = appSettings)
-                SettingsSection.TVS -> Column {
-                    GroupLabel(
-                        stringResource(Res.string.settings_tvs_on_wifi),
-                        modifier = Modifier.testTag(UiTags.SETTINGS_TVS_SECTION),
-                    )
-                    tvPicker(desktopSource(appSettings))
-                }
                 SettingsSection.DEVICE -> DeviceSection(draft = draft, edits = edits)
                 SettingsSection.APPEARANCE -> AppearanceSection(themeMode = themeMode, onThemeMode = onThemeMode)
                 SettingsSection.DIAGNOSTICS -> DiagnosticsSection(
@@ -184,15 +173,6 @@ internal fun SettingsPage(
         }
     }
 }
-
-/** The computer this phone is connected to, as a TV reaches it. */
-internal fun desktopSource(settings: AppSettings): TvSource = TvSource(
-    name = settings.host,
-    host = settings.host,
-    port = settings.port,
-    kind = SourceKind.DESKTOP,
-    apiKey = settings.apiKey,
-)
 
 /** The modes the Mode page offers, in order; the position names each card's test tag. */
 val settingsModes = listOf(AppMode.REMOTE, AppMode.STANDALONE, AppMode.CALENDAR)

@@ -94,29 +94,6 @@ internal val restrictedDesktop = """
      "permissions":{"canPresent":false,"canAddToSchedule":false,"canUploadFiles":false}}
 """.trimIndent()
 
-/**
- * A desktop too old to have the status endpoint, identified through `/songs`.
- *
- * The one connected-and-fine answer that carries no content lists: the app
- * knows the desktop is ChurchPresenter and nothing else, so the screen has
- * permissions to show and no Bibles or song books to list beside them.
- */
-internal fun olderDesktopStatusVm(settings: AppSettings): StatusViewModel =
-    StatusViewModel(settings) {
-        StatusService(
-            baseUrl = it.apiBaseUrl,
-            apiKey = it.apiKey,
-            deviceId = it.deviceId,
-            client = mockClient { path ->
-                if (path.endsWith("/status")) {
-                    respond("nope", HttpStatusCode.NotFound)
-                } else {
-                    respond("""{"song-book":[]}""", HttpStatusCode.OK)
-                }
-            },
-        )
-    }
-
 /** Something answered, but it is not ChurchPresenter. */
 internal const val NOT_CHURCH_PRESENTER = """{"message":"hello from nginx"}"""
 

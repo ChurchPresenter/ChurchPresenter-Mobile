@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Kwa sasa inaunganisha na:</string>
     <string name="settings_reset_to_default">Rudisha chaguo-msingi</string>
     <string name="settings_draft_url_label">Itaunganisha baada ya kuhifadhi:</string>
-    <string name="settings_check_status">Angalia hali ya seva</string>
     <string name="settings_developer_section">Msanidi</string>
     <string name="settings_send_test_error">Tuma hitilafu ya majaribio kwa Sentry</string>
     <string name="settings_test_error_sent">✓ Hitilafu ya majaribio imetumwa kwa Sentry</string>
     <string name="settings_check_status_description">Angalia hali ya seva</string>
     <string name="settings_status_recheck">Angalia tena</string>
-    <string name="settings_status_server_version">Seva: %1$s</string>
-    <string name="settings_status_mobile_version">Simu: %1$s</string>
     <string name="settings_status_api_key_enabled">Ufunguo wa API: umewashwa</string>
     <string name="settings_status_api_key_none">Ufunguo wa API: hakuna</string>
     <string name="settings_status_endpoints">Vituo</string>
     <string name="settings_status_bibles">Biblia</string>
     <string name="settings_status_songbooks">Vitabu vya nyimbo</string>
-    <string name="settings_status_none">hakuna</string>
     <string name="status_connecting">Inaunganisha na seva…</string>
     <string name="status_connected">Seva imeunganishwa</string>
     <string name="status_continue">Endelea</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">MOJA KWA MOJA</string>
     <string name="live_state_blank">TUPU</string>
     <string name="live_state_off">IMEZIMWA</string>
-    <string name="settings_tvs_section">Televisheni</string>
-    <string name="settings_section_tvs_subtitle">Onyesha kompyuta kwenye televisheni</string>
     <string name="tv_picker_title">Televisheni</string>
     <string name="tv_picker_hint">Fungua ChurchPresenter kwenye televisheni. Itaonekana hapa yenyewe.</string>
     <string name="tv_picker_needs_source">Anza kuwasilisha ili kutuma kwenye televisheni.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Hairuhusiwi</string>
     <string name="settings_on_the_computer">Kwenye kompyuta</string>
     <string name="settings_none_found">Hakuna kilichopatikana</string>
-    <string name="settings_tvs_on_wifi">TV kwenye Wi‑Fi hii</string>
     <string name="settings_device_preview">Onyesho la kukagua · kwenye kompyuta</string>
     <string name="settings_device_preview_title">“%1$s” inataka kuunganisha</string>
     <string name="settings_device_preview_body">Ungependa kuruhusu kifaa hiki kudhibiti ChurchPresenter?</string>

@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">現在の接続先:</string>
     <string name="settings_reset_to_default">既定値に戻す</string>
     <string name="settings_draft_url_label">保存後の接続先:</string>
-    <string name="settings_check_status">サーバーの状態を確認</string>
     <string name="settings_developer_section">開発者</string>
     <string name="settings_send_test_error">Sentry にテストエラーを送信</string>
     <string name="settings_test_error_sent">✓ テストエラーを Sentry に送信しました</string>
     <string name="settings_check_status_description">サーバーの状態を確認</string>
     <string name="settings_status_recheck">再確認</string>
-    <string name="settings_status_server_version">サーバー: %1$s</string>
-    <string name="settings_status_mobile_version">モバイル: %1$s</string>
     <string name="settings_status_api_key_enabled">API キー: 有効</string>
     <string name="settings_status_api_key_none">API キー: なし</string>
     <string name="settings_status_endpoints">エンドポイント</string>
     <string name="settings_status_bibles">聖書</string>
     <string name="settings_status_songbooks">賛美歌集</string>
-    <string name="settings_status_none">なし</string>
     <string name="status_connecting">サーバーに接続中…</string>
     <string name="status_connected">サーバーに接続しました</string>
     <string name="status_continue">続行</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">ライブ</string>
     <string name="live_state_blank">ブランク</string>
     <string name="live_state_off">オフ</string>
-    <string name="settings_tvs_section">テレビ</string>
-    <string name="settings_section_tvs_subtitle">パソコンの画面をテレビに表示</string>
     <string name="tv_picker_title">テレビ</string>
     <string name="tv_picker_hint">テレビで ChurchPresenter を開いてください。自動的にここに表示されます。</string>
     <string name="tv_picker_needs_source">テレビに送るには、まず投影を始めてください。</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">不許可</string>
     <string name="settings_on_the_computer">コンピューター側</string>
     <string name="settings_none_found">見つかりません</string>
-    <string name="settings_tvs_on_wifi">この Wi‑Fi 上のテレビ</string>
     <string name="settings_device_preview">プレビュー · コンピューター側</string>
     <string name="settings_device_preview_title">「%1$s」が接続を求めています</string>
     <string name="settings_device_preview_body">このデバイスに ChurchPresenter の操作を許可しますか？</string>

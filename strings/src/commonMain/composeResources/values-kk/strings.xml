@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Қазір қосылып жатыр:</string>
     <string name="settings_reset_to_default">Әдепкіге қайтару</string>
     <string name="settings_draft_url_label">Сақтағаннан кейін қосылады:</string>
-    <string name="settings_check_status">Сервер күйін тексеру</string>
     <string name="settings_developer_section">Әзірлеуші</string>
     <string name="settings_send_test_error">Sentry-ге сынақ қатесін жіберу</string>
     <string name="settings_test_error_sent">✓ Сынақ қатесі Sentry-ге жіберілді</string>
     <string name="settings_check_status_description">Сервер күйін тексеру</string>
     <string name="settings_status_recheck">Қайта тексеру</string>
-    <string name="settings_status_server_version">Сервер: %1$s</string>
-    <string name="settings_status_mobile_version">Мобильді: %1$s</string>
     <string name="settings_status_api_key_enabled">API кілті: қосулы</string>
     <string name="settings_status_api_key_none">API кілті: жоқ</string>
     <string name="settings_status_endpoints">Соңғы нүктелер</string>
     <string name="settings_status_bibles">Інжілдер</string>
     <string name="settings_status_songbooks">Ән жинақтары</string>
-    <string name="settings_status_none">жоқ</string>
     <string name="status_connecting">Серверге қосылуда…</string>
     <string name="status_connected">Сервер қосылды</string>
     <string name="status_continue">Жалғастыру</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">ЭФИР</string>
     <string name="live_state_blank">БОС</string>
     <string name="live_state_off">ӨШІК</string>
-    <string name="settings_tvs_section">Теледидарлар</string>
-    <string name="settings_section_tvs_subtitle">Компьютерді теледидарда көрсету</string>
     <string name="tv_picker_title">Теледидарлар</string>
     <string name="tv_picker_hint">Теледидарда ChurchPresenter-ді ашыңыз. Ол осында өздігінен пайда болады.</string>
     <string name="tv_picker_needs_source">Теледидарға жіберу үшін көрсетуді бастаңыз.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Рұқсат етілмеген</string>
     <string name="settings_on_the_computer">Компьютерде</string>
     <string name="settings_none_found">Ештеңе табылмады</string>
-    <string name="settings_tvs_on_wifi">Осы Wi‑Fi желісіндегі теледидарлар</string>
     <string name="settings_device_preview">Алдын ала қарау · компьютерде</string>
     <string name="settings_device_preview_title">«%1$s» қосылғысы келеді</string>
     <string name="settings_device_preview_body">Бұл құрылғыға ChurchPresenter-ді басқаруға рұқсат беру керек пе?</string>

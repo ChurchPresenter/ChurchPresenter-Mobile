@@ -10,7 +10,6 @@ import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_school_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_swap_horiz_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_section_title
 import com.church.presenter.churchpresentermobile.strings.settings_about_section
@@ -35,9 +34,7 @@ import com.church.presenter.churchpresentermobile.strings.settings_section_displ
 import com.church.presenter.churchpresentermobile.strings.settings_section_learn_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_section_mode_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_section_server_subtitle
-import com.church.presenter.churchpresentermobile.strings.settings_section_tvs_subtitle
 import com.church.presenter.churchpresentermobile.strings.settings_server_section
-import com.church.presenter.churchpresentermobile.strings.settings_tvs_section
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -79,12 +76,6 @@ enum class SettingsSection(
         IconsRes.drawable.ic_computer_outlined,
     ),
 
-    /** Remote only: sends the computer's output to a TV. Standalone has this on Display. */
-    TVS(
-        Res.string.settings_tvs_section,
-        Res.string.settings_section_tvs_subtitle,
-        IconsRes.drawable.ic_tv_outlined,
-    ),
     DEVICE(
         Res.string.settings_device_section,
         Res.string.settings_section_device_subtitle,

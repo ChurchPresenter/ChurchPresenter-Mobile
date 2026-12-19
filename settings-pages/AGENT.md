@@ -9,14 +9,13 @@ file adds what is particular to this module.
 
 | Where | Holds |
 |---|---|
-| `ui/SettingsScreen.kt` | the sheet the app opens, its header, the mode-switch question, and `ServerStatusDialog`. Start here |
+| `ui/SettingsScreen.kt` | the sheet the app opens, its header and the mode-switch question. Start here |
 | `ui/SettingsSection.kt`, `ui/SettingsGroup.kt` | which pages exist in which mode, and how the menu groups them |
 | `ui/SettingsMenu.kt` | the menu: a phone's first page, a tablet's left column |
 | `ui/SettingsForm.kt` | `SettingsPage`, which draws one section, and the small pages |
 | `ui/SettingsServerSection.kt`, `ui/ServerVerdict.kt` | the Server page, and what it says about the connection |
 | `ui/SettingsAppearance.kt` | the Device and Appearance pages |
 | `ui/LearnSection.kt`, `viewmodel/LearnViewModel.kt`, `network/LearnService.kt` | Tutorials & blog, read from the website |
-| `ui/ServerStatusPhone.kt`, `ui/ServerStatusTablet.kt` | the body of `ServerStatusDialog` |
 | `viewmodel/SettingsViewModel.kt` | the draft, its validation and saving it |
 
 The packages are the ones these files had in `:composeApp`, so moving them changed no import.
@@ -27,14 +26,12 @@ Keep them.
 - **Integration layer: may depend on features, and only the app may depend on it.** It needs
   `:setup` for the connection check (`StatusViewModel`).
 - **What only the app has is passed in**: its version and whether it is a debug build, the Display
-  page (`displayPage`), the TVs on the network (`tvPicker`), and the camera (`LocalQrScanner`).
+  page (`displayPage`), and the camera (`LocalQrScanner`).
 - **The menu never names a page that draws nothing.** `settingsSections` decides from the mode; a new
   page is a `SettingsSection`, a branch in `SettingsPage` and a test in `SettingsSectionTest`.
 - **The status shown belongs to the address it was checked against.** Save rechecks, and Check status
   asks the address typed in the fields, not the saved one.
 - **The theme and telemetry apply at once**; everything else waits for Save.
-- **Nothing opens `ServerStatusDialog` or the TVs page today.** The redesign took both out of the app.
-  They are kept, with their tests, until that is decided.
 
 ## Tests
 

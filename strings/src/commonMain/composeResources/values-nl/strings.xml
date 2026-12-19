@@ -238,20 +238,16 @@
     <string name="settings_active_url_label">Momenteel verbinding maken met:</string>
     <string name="settings_reset_to_default">Terugzetten naar standaard</string>
     <string name="settings_draft_url_label">Verbindt met na opslaan:</string>
-    <string name="settings_check_status">Serverstatus controleren</string>
     <string name="settings_developer_section">Ontwikkelaar</string>
     <string name="settings_send_test_error">Testfout naar Sentry sturen</string>
     <string name="settings_test_error_sent">✓ Testfout naar Sentry verzonden</string>
     <string name="settings_check_status_description">Serverstatus controleren</string>
     <string name="settings_status_recheck">Opnieuw controleren</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobiel: %1$s</string>
     <string name="settings_status_api_key_enabled">API-sleutel: ingeschakeld</string>
     <string name="settings_status_api_key_none">API-sleutel: geen</string>
     <string name="settings_status_endpoints">Endpoints</string>
     <string name="settings_status_bibles">Bijbels</string>
     <string name="settings_status_songbooks">Liedbundels</string>
-    <string name="settings_status_none">geen</string>
 
     <!-- Status Screen -->
     <string name="status_connecting">Verbinden met server…</string>
@@ -1374,8 +1370,6 @@
     <string name="live_state_live">LIVE</string>
     <string name="live_state_blank">LEEG</string>
     <string name="live_state_off">UIT</string>
-    <string name="settings_tvs_section">Tv’s</string>
-    <string name="settings_section_tvs_subtitle">Toon de computer op een tv</string>
     <string name="tv_picker_title">Tv’s</string>
     <string name="tv_picker_hint">Open ChurchPresenter op de tv. Die verschijnt hier vanzelf.</string>
     <string name="tv_picker_needs_source">Begin met presenteren om naar een tv te sturen.</string>
@@ -1486,7 +1480,6 @@
     <string name="settings_not_allowed">Niet toegestaan</string>
     <string name="settings_on_the_computer">Op de computer</string>
     <string name="settings_none_found">Niets gevonden</string>
-    <string name="settings_tvs_on_wifi">Tv’s op dit Wi‑Fi</string>
     <string name="settings_device_preview">Voorbeeld · op de computer</string>
     <string name="settings_device_preview_title">“%1$s” wil verbinding maken</string>
     <string name="settings_device_preview_body">Dit apparaat toestaan om ChurchPresenter te bedienen?</string>

@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Зараз підключення до:</string>
     <string name="settings_reset_to_default">Скинути до типового</string>
     <string name="settings_draft_url_label">Підключиться після збереження до:</string>
-    <string name="settings_check_status">Перевірити стан сервера</string>
     <string name="settings_developer_section">Розробник</string>
     <string name="settings_send_test_error">Надіслати тестову помилку до Sentry</string>
     <string name="settings_test_error_sent">✓ Тестову помилку надіслано до Sentry</string>
     <string name="settings_check_status_description">Перевірити стан сервера</string>
     <string name="settings_status_recheck">Перевірити знову</string>
-    <string name="settings_status_server_version">Сервер: %1$s</string>
-    <string name="settings_status_mobile_version">Мобільний застосунок: %1$s</string>
     <string name="settings_status_api_key_enabled">API-ключ: увімкнено</string>
     <string name="settings_status_api_key_none">API-ключ: немає</string>
     <string name="settings_status_endpoints">Кінцеві точки</string>
     <string name="settings_status_bibles">Біблії</string>
     <string name="settings_status_songbooks">Збірники пісень</string>
-    <string name="settings_status_none">немає</string>
     <string name="status_connecting">Підключення до сервера…</string>
     <string name="status_connected">Сервер підключено</string>
     <string name="status_continue">Продовжити</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">НА ЕКРАНІ</string>
     <string name="live_state_blank">ПОРОЖНЬО</string>
     <string name="live_state_off">ВИМК.</string>
-    <string name="settings_tvs_section">Телевізори</string>
-    <string name="settings_section_tvs_subtitle">Показати комп’ютер на телевізорі</string>
     <string name="tv_picker_title">Телевізори</string>
     <string name="tv_picker_hint">Відкрийте ChurchPresenter на телевізорі. Він з’явиться тут сам.</string>
     <string name="tv_picker_needs_source">Почніть показ, щоб надіслати на телевізор.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Не дозволено</string>
     <string name="settings_on_the_computer">На комп’ютері</string>
     <string name="settings_none_found">Нічого не знайдено</string>
-    <string name="settings_tvs_on_wifi">Телевізори в цій мережі Wi‑Fi</string>
     <string name="settings_device_preview">Попередній перегляд · на комп’ютері</string>
     <string name="settings_device_preview_title">«%1$s» хоче підключитися</string>
     <string name="settings_device_preview_body">Дозволити цьому пристрою керувати ChurchPresenter?</string>

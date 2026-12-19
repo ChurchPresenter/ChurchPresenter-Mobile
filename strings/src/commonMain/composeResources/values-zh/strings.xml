@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">当前连接到：</string>
     <string name="settings_reset_to_default">恢复默认</string>
     <string name="settings_draft_url_label">保存后将连接到：</string>
-    <string name="settings_check_status">检查服务器状态</string>
     <string name="settings_developer_section">开发者</string>
     <string name="settings_send_test_error">向 Sentry 发送测试错误</string>
     <string name="settings_test_error_sent">✓ 测试错误已发送到 Sentry</string>
     <string name="settings_check_status_description">检查服务器状态</string>
     <string name="settings_status_recheck">重新检查</string>
-    <string name="settings_status_server_version">服务器：%1$s</string>
-    <string name="settings_status_mobile_version">移动端：%1$s</string>
     <string name="settings_status_api_key_enabled">API 密钥：已启用</string>
     <string name="settings_status_api_key_none">API 密钥：无</string>
     <string name="settings_status_endpoints">接口</string>
     <string name="settings_status_bibles">圣经</string>
     <string name="settings_status_songbooks">诗歌本</string>
-    <string name="settings_status_none">无</string>
     <string name="status_connecting">正在连接服务器…</string>
     <string name="status_connected">服务器已连接</string>
     <string name="status_continue">继续</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">直播</string>
     <string name="live_state_blank">黑屏</string>
     <string name="live_state_off">关闭</string>
-    <string name="settings_tvs_section">电视</string>
-    <string name="settings_section_tvs_subtitle">在电视上显示电脑画面</string>
     <string name="tv_picker_title">电视</string>
     <string name="tv_picker_hint">在电视上打开 ChurchPresenter，它会自动出现在这里。</string>
     <string name="tv_picker_needs_source">开始投放后即可发送到电视。</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">不允许</string>
     <string name="settings_on_the_computer">在电脑上</string>
     <string name="settings_none_found">未找到</string>
-    <string name="settings_tvs_on_wifi">此 Wi‑Fi 中的电视</string>
     <string name="settings_device_preview">预览 · 在电脑上</string>
     <string name="settings_device_preview_title">“%1$s”请求连接</string>
     <string name="settings_device_preview_body">允许此设备控制 ChurchPresenter？</string>

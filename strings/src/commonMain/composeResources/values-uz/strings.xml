@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Hozir ulanmoqda:</string>
     <string name="settings_reset_to_default">Standart holatga qaytarish</string>
     <string name="settings_draft_url_label">Saqlangandan so'ng ulanadi:</string>
-    <string name="settings_check_status">Server holatini tekshirish</string>
     <string name="settings_developer_section">Dasturchi</string>
     <string name="settings_send_test_error">Sentry'ga sinov xatosini yuborish</string>
     <string name="settings_test_error_sent">✓ Sinov xatosi Sentry'ga yuborildi</string>
     <string name="settings_check_status_description">Server holatini tekshirish</string>
     <string name="settings_status_recheck">Qayta tekshirish</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">API kaliti: yoqilgan</string>
     <string name="settings_status_api_key_none">API kaliti: yo'q</string>
     <string name="settings_status_endpoints">Uchlar</string>
     <string name="settings_status_bibles">Muqaddas Kitoblar</string>
     <string name="settings_status_songbooks">Qo'shiq kitoblari</string>
-    <string name="settings_status_none">yo'q</string>
     <string name="status_connecting">Serverga ulanmoqda…</string>
     <string name="status_connected">Server ulandi</string>
     <string name="status_continue">Davom etish</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">JONLI</string>
     <string name="live_state_blank">BOʻSH</string>
     <string name="live_state_off">OʻCHIQ</string>
-    <string name="settings_tvs_section">Televizorlar</string>
-    <string name="settings_section_tvs_subtitle">Kompyuterni televizorda koʻrsatish</string>
     <string name="tv_picker_title">Televizorlar</string>
     <string name="tv_picker_hint">Televizorda ChurchPresenter’ni oching. U bu yerda oʻzi paydo boʻladi.</string>
     <string name="tv_picker_needs_source">Televizorga yuborish uchun namoyishni boshlang.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Ruxsat berilmagan</string>
     <string name="settings_on_the_computer">Kompyuterda</string>
     <string name="settings_none_found">Hech narsa topilmadi</string>
-    <string name="settings_tvs_on_wifi">Bu Wi‑Fi tarmogʻidagi televizorlar</string>
     <string name="settings_device_preview">Oldindan koʻrish · kompyuterda</string>
     <string name="settings_device_preview_title">“%1$s” ulanmoqchi</string>
     <string name="settings_device_preview_body">Bu qurilmaga ChurchPresenter’ni boshqarishga ruxsat berilsinmi?</string>

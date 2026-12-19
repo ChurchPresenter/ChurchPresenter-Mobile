@@ -234,20 +234,16 @@
     <string name="settings_active_url_label">Aktuálně se připojuje k:</string>
     <string name="settings_reset_to_default">Obnovit výchozí</string>
     <string name="settings_draft_url_label">Po uložení se připojí k:</string>
-    <string name="settings_check_status">Zkontrolovat stav serveru</string>
     <string name="settings_developer_section">Vývojář</string>
     <string name="settings_send_test_error">Odeslat testovací chybu do Sentry</string>
     <string name="settings_test_error_sent">✓ Testovací chyba odeslána do Sentry</string>
     <string name="settings_check_status_description">Zkontrolovat stav serveru</string>
     <string name="settings_status_recheck">Znovu zkontrolovat</string>
-    <string name="settings_status_server_version">Server: %1$s</string>
-    <string name="settings_status_mobile_version">Mobil: %1$s</string>
     <string name="settings_status_api_key_enabled">API klíč: povolen</string>
     <string name="settings_status_api_key_none">API klíč: žádný</string>
     <string name="settings_status_endpoints">Koncové body</string>
     <string name="settings_status_bibles">Bible</string>
     <string name="settings_status_songbooks">Zpěvníky</string>
-    <string name="settings_status_none">žádné</string>
     <string name="status_connecting">Připojování k serveru…</string>
     <string name="status_connected">Server připojen</string>
     <string name="status_continue">Pokračovat</string>
@@ -1343,8 +1339,6 @@
     <string name="live_state_live">ŽIVĚ</string>
     <string name="live_state_blank">PRÁZDNÉ</string>
     <string name="live_state_off">VYP.</string>
-    <string name="settings_tvs_section">Televize</string>
-    <string name="settings_section_tvs_subtitle">Zobrazit počítač na televizi</string>
     <string name="tv_picker_title">Televize</string>
     <string name="tv_picker_hint">Otevřete ChurchPresenter na televizi. Objeví se tu sám.</string>
     <string name="tv_picker_needs_source">Začněte promítat, abyste mohli posílat na televizi.</string>
@@ -1455,7 +1449,6 @@
     <string name="settings_not_allowed">Nepovoleno</string>
     <string name="settings_on_the_computer">Na počítači</string>
     <string name="settings_none_found">Nic nenalezeno</string>
-    <string name="settings_tvs_on_wifi">Televize v této síti Wi‑Fi</string>
     <string name="settings_device_preview">Náhled · na počítači</string>
     <string name="settings_device_preview_title">„%1$s“ se chce připojit</string>
     <string name="settings_device_preview_body">Povolit tomuto zařízení ovládat ChurchPresenter?</string>

@@ -20,7 +20,7 @@ internal enum class SettingsGroup(val label: StringResource) {
 internal val SettingsSection.group: SettingsGroup?
     get() = when (this) {
         SettingsSection.MODE -> null
-        SettingsSection.SERVER, SettingsSection.TVS -> SettingsGroup.CONNECTION
+        SettingsSection.SERVER -> SettingsGroup.CONNECTION
         SettingsSection.DISPLAY, SettingsSection.COMPUTER -> SettingsGroup.PRESENTING
         SettingsSection.DEVICE, SettingsSection.APPEARANCE -> SettingsGroup.DEVICE
         SettingsSection.DIAGNOSTICS, SettingsSection.LEARN, SettingsSection.ABOUT -> SettingsGroup.HELP
