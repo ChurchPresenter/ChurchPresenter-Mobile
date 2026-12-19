@@ -496,7 +496,6 @@ val viewModelBackedUiTests = listOf(
     "com.church.presenter.churchpresentermobile.ui.LearnSectionTest",
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerTest",
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerRowTest",
-    "com.church.presenter.churchpresentermobile.ui.StatusScreenTest",
     "com.church.presenter.churchpresentermobile.ui.SongsTableTest",
     "com.church.presenter.churchpresentermobile.ui.PicturesGridTest",
     "com.church.presenter.churchpresentermobile.ui.PicturesActionsTest",
@@ -874,6 +873,7 @@ kotlin {
             implementation(projects.localContent)
             implementation(projects.qa)
             implementation(projects.settings)
+            implementation(projects.setup)
             implementation(projects.sharedUi)
             implementation(projects.songChords)
             implementation(projects.strings)

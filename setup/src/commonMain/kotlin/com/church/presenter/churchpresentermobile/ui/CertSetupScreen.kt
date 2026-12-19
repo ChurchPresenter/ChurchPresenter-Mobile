@@ -1,0 +1,330 @@
+package com.church.presenter.churchpresentermobile.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
+import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.navigation.ScreenHeader
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
+import com.church.presenter.churchpresentermobile.getPlatform
+import com.church.presenter.churchpresentermobile.icons.IconsRes
+import com.church.presenter.churchpresentermobile.icons.ic_check
+import com.church.presenter.churchpresentermobile.icons.ic_lock
+import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_android_unknown_sources_title
+import com.church.presenter.churchpresentermobile.strings.cert_setup_done_button
+import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_title
+import com.church.presenter.churchpresentermobile.strings.cert_setup_fingerprint_unavailable
+import com.church.presenter.churchpresentermobile.strings.cert_setup_intro
+import com.church.presenter.churchpresentermobile.strings.cert_setup_scan_desktop_hint
+import com.church.presenter.churchpresentermobile.strings.cert_setup_scan_title
+import com.church.presenter.churchpresentermobile.strings.cert_setup_skip_button
+import com.church.presenter.churchpresentermobile.strings.cert_setup_skip_note
+import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_android_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_android_title
+import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_ios_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_step2_ios_title
+import com.church.presenter.churchpresentermobile.strings.cert_setup_step3_ios_body
+import com.church.presenter.churchpresentermobile.strings.cert_setup_step3_ios_title
+import com.church.presenter.churchpresentermobile.strings.cert_setup_subtitle
+import com.church.presenter.churchpresentermobile.strings.cert_setup_title
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
+
+/**
+ * Full-screen onboarding screen that walks first-time users through downloading
+ * and trusting the server's CA certificate.
+ *
+ * **Primary flow — QR scan (step 1):**
+ *  1. User taps "Scan QR Code" — camera opens immediately.
+ *  2. Scan the QR shown by ChurchPresenter desktop → Settings → Server → Download Cert.
+ *  3. Cert URL resolves automatically; tap "Open Certificate URL" to install.
+ *
+ * **Fallback:** if host/port are already saved the URL is pre-filled; scanning is optional.
+ *
+ * @param certFingerprint SHA-256 fingerprint from the server, or null if unknown.
+ * @param onDone          Called when the user taps "Done — Certificate Installed".
+ * @param onSkip          Called when the user taps "Skip for now".
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CertSetupScreen(
+    certFingerprint: String? = null,
+    onDone: () -> Unit,
+    onSkip: () -> Unit,
+) {
+    val platformName = remember { getPlatform().name }
+    val isIos = platformName.startsWith("iOS", ignoreCase = true)
+    val isAndroid = platformName.startsWith("Android", ignoreCase = true)
+
+    Scaffold(
+        topBar = {
+            ScreenHeader(
+                title = stringResource(Res.string.cert_setup_title),
+                subtitle = stringResource(Res.string.cert_setup_subtitle),
+                modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
+                actions = {
+                    StandardButton(
+                        text = stringResource(Res.string.cert_setup_skip_button),
+                        onClick = onSkip,
+                        modifier = Modifier.testTag(UiTags.CERT_SKIP_TOP),
+                        hierarchy = ButtonHierarchy.Tertiary,
+                        intent = ButtonIntent.Neutral,
+                    )
+                },
+            )
+        },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
+        ) {
+            // ── Hero intro row ─────────────────────────────────────────────────
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(AppTheme.shapes.full)
+                        .background(AppTheme.colors.surface),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = vectorResource(IconsRes.drawable.ic_lock),
+                        contentDescription = null,
+                        tint = AppTheme.colors.accent,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+                Text(
+                    text = stringResource(Res.string.cert_setup_intro),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.text,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            HorizontalDivider()
+
+            // ── Step 1 — Scan QR code ──────────────────────────────────────────
+            SetupStep(number = "1", title = stringResource(Res.string.cert_setup_scan_title)) {
+                // Short instruction — where to find the QR code on desktop
+                Text(
+                    text = stringResource(Res.string.cert_setup_scan_desktop_hint),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.secondary,
+                )
+
+                Spacer(Modifier.height(AppTheme.spacing.spacing10))
+
+                // Tapping opens the camera immediately
+                LocalQrScanner.current.button(
+                    { scanned ->
+                        if (scanned.startsWith("http")) {
+                            openUrl(scanned)
+                        }
+                    },
+                    Modifier.fillMaxWidth(),
+                )
+            }
+
+            HorizontalDivider()
+
+            // ── Step 2 & 3 — Platform install instructions ────────────────────
+            if (!isAndroid) {
+                SetupStep(number = "2", title = stringResource(Res.string.cert_setup_step2_ios_title)) {
+                    Text(
+                        text = stringResource(Res.string.cert_setup_step2_ios_body),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.secondary,
+                    )
+                }
+
+                SetupStep(number = "3", title = stringResource(Res.string.cert_setup_step3_ios_title)) {
+                    Text(
+                        text = stringResource(Res.string.cert_setup_step3_ios_body),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.secondary,
+                    )
+                }
+            }
+
+            if (!isIos) {
+                SetupStep(
+                    number = if (isAndroid) "2" else "4",
+                    title = stringResource(Res.string.cert_setup_step2_android_title),
+                ) {
+                    Text(
+                        text = stringResource(Res.string.cert_setup_step2_android_body),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.secondary,
+                    )
+                }
+
+                SetupStep(
+                    number = if (isAndroid) "3" else "5",
+                    title = stringResource(Res.string.cert_setup_android_unknown_sources_title),
+                ) {
+                    Text(
+                        text = stringResource(Res.string.cert_setup_android_unknown_sources_body),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.secondary,
+                    )
+                }
+            }
+
+            HorizontalDivider()
+
+            // ── Fingerprint verification ───────────────────────────────────────
+            SetupStep(number = "✓", title = stringResource(Res.string.cert_setup_fingerprint_title)) {
+                Text(
+                    text = stringResource(Res.string.cert_setup_fingerprint_body),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.secondary,
+                )
+                Spacer(Modifier.height(AppTheme.spacing.spacing06))
+                if (certFingerprint != null) {
+                    Surface(
+                        shape = AppTheme.shapes.radius08,
+                        color = AppTheme.colors.inputBg,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = certFingerprint,
+                            style = AppTheme.typography.caption,
+                            color = AppTheme.colors.secondary,
+                            softWrap = true,
+                            overflow = TextOverflow.Visible,
+                            modifier = Modifier
+                                .testTag(UiTags.CERT_FINGERPRINT)
+                                .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing06)
+                                .fillMaxWidth(),
+                        )
+                    }
+                } else {
+                    Text(
+                        text = stringResource(Res.string.cert_setup_fingerprint_unavailable),
+                        style = AppTheme.typography.caption,
+                        color = AppTheme.colors.secondary.copy(alpha = 0.6f),
+                        modifier = Modifier.testTag(UiTags.CERT_NO_FINGERPRINT),
+                    )
+                }
+            }
+
+            HorizontalDivider()
+
+            // ── Done / Skip buttons ────────────────────────────────────────────
+            StandardButton(
+                text = stringResource(Res.string.cert_setup_done_button),
+                onClick = onDone,
+                modifier = Modifier.testTag(UiTags.CERT_DONE),
+                icon = vectorResource(IconsRes.drawable.ic_check),
+                fullWidth = true,
+            )
+
+            StandardButton(
+                text = stringResource(Res.string.cert_setup_skip_button),
+                onClick = onSkip,
+                modifier = Modifier.testTag(UiTags.CERT_SKIP),
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+                fullWidth = true,
+            )
+
+            Text(
+                text = stringResource(Res.string.cert_setup_skip_note),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.secondary.copy(alpha = 0.6f),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
+
+            Spacer(Modifier.height(AppTheme.spacing.spacing08))
+        }
+    }
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/**
+ * A numbered step row — circle badge + title on one line, body content below indented.
+ * The title uses [Modifier.weight(1f)] so it wraps rather than overflows on narrow screens.
+ */
+@Composable
+private fun SetupStep(
+    number: String,
+    title: String,
+    content: @Composable () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(26.dp)
+                    .clip(AppTheme.shapes.full)
+                    .background(AppTheme.colors.accentTint)
+                    .border(1.dp, AppTheme.colors.accent.copy(alpha = 0.3f), AppTheme.shapes.full),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = number,
+                    style = AppTheme.typography.labelSmallBold,
+                    color = AppTheme.colors.accent,
+                )
+            }
+            Text(
+                text = title,
+                style = AppTheme.typography.titleSmallSemiBold,
+                color = AppTheme.colors.text,
+                modifier = Modifier.weight(1f), // ← prevents overflow on narrow screens
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 2,
+            )
+        }
+        Column(modifier = Modifier.padding(start = AppTheme.spacing.spacing36)) {
+            content()
+        }
+    }
+}

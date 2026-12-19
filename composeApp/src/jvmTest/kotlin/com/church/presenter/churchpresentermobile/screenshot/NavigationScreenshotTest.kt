@@ -3,18 +3,16 @@ package com.church.presenter.churchpresentermobile.screenshot
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
-import com.church.presenter.churchpresentermobile.ui.ModePickerScreen
 import com.church.presenter.churchpresentermobile.ui.MoreScreen
 import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import kotlin.test.Test
 
 /**
- * The screens that decide where the operator goes: the first-run mode picker,
- * the More launcher, and the running order.
+ * The screens that decide where the operator goes: the More launcher
+ * and the running order.
  *
- * All three are mode-sensitive — the More list and the mode picker both differ
- * between remote and standalone — and the running order has an empty state
- * nobody sees until the Sunday it matters.
+ * The More list differs between the modes, and the running order has an empty
+ * state nobody sees until the Sunday it matters.
  */
 class NavigationScreenshotTest {
 
@@ -39,34 +37,6 @@ class NavigationScreenshotTest {
         // Fewer rows: the destinations that need a desktop are not offered,
         // because reaching one can only end in a timeout.
         MoreScreen(mode = AppMode.STANDALONE, onSelect = {})
-    }
-
-    @Test
-    fun modePickerRemote() = screenshot(
-        "mode-picker__remote-selected",
-        width = null,
-        surface = PHONE_SURFACE,
-    ) {
-        ModePickerScreen(onModeChosen = {}, initialMode = AppMode.REMOTE)
-    }
-
-    @Test
-    fun modePickerStandalone() = screenshot(
-        "mode-picker__standalone-selected",
-        width = null,
-        surface = PHONE_SURFACE,
-    ) {
-        ModePickerScreen(onModeChosen = {}, initialMode = AppMode.STANDALONE)
-    }
-
-    @Test
-    fun modePickerCalendar() = screenshot(
-        "mode-picker__calendar-selected",
-        width = null,
-        surface = PHONE_SURFACE,
-    ) {
-        // The third card, for a phone that plans and never projects.
-        ModePickerScreen(onModeChosen = {}, initialMode = AppMode.CALENDAR)
     }
 
     @Test

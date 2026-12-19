@@ -3,9 +3,6 @@ package com.church.presenter.churchpresentermobile.screenshot
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ExperimentalTestApi
 import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.SettingsSection
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
@@ -133,25 +130,5 @@ class SettingsScreenshotTest {
     @Test
     fun display() = phone("settings__display") {
         SettingsShot(AppMode.STANDALONE, SettingsSection.DISPLAY, twoPane = false)
-    }
-
-    // ── The address fields the sync sheet shares ────────────────────────
-
-    private fun settings(host: String = ""): AppSettings =
-        AppSettings(InMemorySettingsStorage()).apply { if (host.isNotEmpty()) this.host = host }
-
-    @Test
-    fun addressFields() = screenshot("desktop-address__with-hint") {
-        DesktopAddressFields(settings = settings(host = "192.168.1.10"))
-    }
-
-    @Test
-    fun addressFieldsWithoutHint() = screenshot("desktop-address__no-hint") {
-        DesktopAddressFields(settings = settings(host = "192.168.1.10"), showHint = false)
-    }
-
-    @Test
-    fun addressFieldsEmpty() = screenshot("desktop-address__empty") {
-        DesktopAddressFields(settings = settings())
     }
 }

@@ -336,7 +336,7 @@ class PresentationsViewModelTest {
 
             assertEquals(1, list.size)
             assertEquals("Sermon.pptx", list.first().displayName)
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
             assertNull(vm.error.value)
         } finally {
             tearDown(vm)
@@ -355,7 +355,7 @@ class PresentationsViewModelTest {
             vm.isLoading.first { !it }
 
             assertNotNull(error)
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
         } finally {
             tearDown(vm)
         }
@@ -638,7 +638,7 @@ class PresentationsViewModelTest {
             val toast = vm.toastEvent.first { it != null }
 
             assertNotNull(toast)
-            assertFalse(vm.isUploading.value)
+            vm.isUploading.first { !it }
         } finally {
             tearDown(vm)
         }
@@ -737,7 +737,7 @@ class PresentationsViewModelTest {
             // The toast is posted before the spinner is cleared, so await the state asserted on.
             vm.isUploading.first { !it }
 
-            assertFalse(vm.isUploading.value)
+            vm.isUploading.first { !it }
             assertNull(vm.uploadProgress.value)
         } finally {
             tearDown(vm)

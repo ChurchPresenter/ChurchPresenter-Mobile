@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.MoreDestination
+import com.church.presenter.churchpresentermobile.ui.SetupStep
 import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 
 /**
@@ -88,9 +89,6 @@ internal fun moreScreenName(destination: MoreDestination?): String? = when (dest
     null -> null
 }
 
-/** Which full-screen step of startup, if any, is covering the app. */
-internal enum class StartupGate { SPLASH, MODE_PICKER, STATUS, CONNECT_SETUP }
-
 /** Which overlay, if any, is drawn over the tabs — the topmost when several are. */
 internal enum class AppOverlay { CONTACT, BIBLES, SETTINGS, CANVAS, SCHEDULE_DRAWER }
 
@@ -99,7 +97,7 @@ internal enum class LibraryEditor { SONG, ANNOUNCEMENT }
 
 /** Everything that decides which screen the operator is looking at. */
 internal data class ScreenLocation(
-    val gate: StartupGate? = null,
+    val gate: SetupStep? = null,
     val overlay: AppOverlay? = null,
     val tab: AppTab,
     val moreDestination: MoreDestination? = null,
@@ -121,10 +119,10 @@ internal data class ScreenLocation(
  */
 internal fun currentScreenName(where: ScreenLocation): String? = when {
     where.gate != null -> when (where.gate) {
-        StartupGate.SPLASH -> AnalyticsScreen.SPLASH
-        StartupGate.MODE_PICKER -> AnalyticsScreen.MODE_PICKER
-        StartupGate.STATUS -> AnalyticsScreen.STATUS
-        StartupGate.CONNECT_SETUP -> AnalyticsScreen.CONNECT_SETUP
+        SetupStep.SPLASH -> AnalyticsScreen.SPLASH
+        SetupStep.MODE_PICKER -> AnalyticsScreen.MODE_PICKER
+        SetupStep.STATUS -> AnalyticsScreen.STATUS
+        SetupStep.CONNECT_SETUP -> AnalyticsScreen.CONNECT_SETUP
     }
     where.overlay != null -> when (where.overlay) {
         AppOverlay.CONTACT -> AnalyticsScreen.CONTACT

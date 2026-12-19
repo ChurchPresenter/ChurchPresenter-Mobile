@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.MoreDestination
+import com.church.presenter.churchpresentermobile.ui.SetupStep
 import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -338,7 +339,7 @@ class AppNavigationRulesTest {
     @Test
     fun `a startup gate outranks everything behind it`() {
         val where = ScreenLocation(
-            gate = StartupGate.STATUS,
+            gate = SetupStep.STATUS,
             overlay = AppOverlay.SCHEDULE_DRAWER,
             tab = AppTab.SONGS,
             inSongDetail = true,
@@ -349,7 +350,7 @@ class AppNavigationRulesTest {
 
     @Test
     fun `every startup gate reports a name`() {
-        StartupGate.entries.forEach { gate ->
+        SetupStep.entries.forEach { gate ->
             assertTrue(currentScreenName(ScreenLocation(gate = gate, tab = AppTab.SONGS))!!.isNotBlank())
         }
     }

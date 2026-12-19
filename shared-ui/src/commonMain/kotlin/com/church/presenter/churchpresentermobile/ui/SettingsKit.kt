@@ -1,0 +1,133 @@
+package com.church.presenter.churchpresentermobile.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.ui.theme.AppColors
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
+
+fun AppColors.modeTint(mode: AppMode): Color = when (mode) {
+    AppMode.REMOTE -> accent
+    AppMode.STANDALONE -> greekAccent
+    AppMode.CALENDAR -> amber
+}
+
+fun Modifier.halo(color: Color, radius: Dp, width: Dp = 4.dp): Modifier = drawBehind {
+    val w = width.toPx()
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(-w / 2, -w / 2),
+        size = Size(size.width + w, size.height + w),
+        cornerRadius = CornerRadius(radius.toPx() + w / 2),
+        style = Stroke(width = w),
+    )
+}
+
+@Composable
+fun LogoTile(size: Dp, radius: Dp, crossHeight: Dp) {
+    val look = LocalAppColors.current
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(RoundedCornerShape(radius))
+            .background(
+                Brush.radialGradient(listOf(look.accent.copy(alpha = 0.28f), look.accent.copy(alpha = 0.06f))),
+            )
+            .border(1.dp, look.accent.copy(alpha = 0.25f), RoundedCornerShape(radius)),
+        contentAlignment = Alignment.Center,
+    ) {
+        CrossIcon(
+            brush = LocalAppColors.current.crossBrush,
+            modifier = Modifier.size(width = crossHeight / 2, height = crossHeight),
+        )
+    }
+}
+
+@Composable
+fun IconTile(icon: ImageVector, tint: Color, size: Dp, radius: Dp, iconSize: Dp, alpha: Float = 0.15f) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(RoundedCornerShape(radius))
+            .background(tint.copy(alpha = alpha)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(iconSize))
+    }
+}
+
+@Composable
+fun Eyebrow(text: String, color: Color, modifier: Modifier = Modifier) {
+    Text(
+        text = text.uppercase(),
+        color = color,
+        style = AppTheme.typography.overline,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun GroupLabel(text: String, modifier: Modifier = Modifier, trailing: (@Composable () -> Unit)? = null) {
+    Row(
+        modifier = modifier.fillMaxWidth().padding(
+            start = AppTheme.spacing.spacing04,
+            end = AppTheme.spacing.spacing04,
+            bottom = AppTheme.spacing.spacing10,
+        ),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Eyebrow(text, LocalAppColors.current.muted)
+        trailing?.invoke()
+    }
+}
+
+@Composable
+fun LookCard(
+    modifier: Modifier = Modifier,
+    padding: PaddingValues = PaddingValues(
+        horizontal = AppTheme.spacing.spacing20,
+        vertical = AppTheme.spacing.spacing06,
+    ),
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val look = LocalAppColors.current
+    val shape = AppTheme.shapes.radius16
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(look.surface)
+            .border(1.dp, look.border, shape)
+            .padding(padding),
+        content = content,
+    )
+}

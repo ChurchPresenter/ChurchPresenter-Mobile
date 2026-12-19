@@ -307,4 +307,33 @@ class LibraryTabFlowsTest {
 
         awaitThat { repo.library.value.songs.size == 1 }
     }
+
+    // ── Getting content on and off the phone ─────────────────────────────
+
+    @Test
+    fun theStorageChipOpensTheClearSheet() = runComposeUiTest {
+        showLibrary(mixed())
+
+        click(LibraryTags.STORAGE_CHIP)
+
+        awaitThat { exists(LibraryTags.CLEAR_SONGS) }
+    }
+
+    @Test
+    fun anEmptyPhoneHasNothingToClear() = runComposeUiTest {
+        showLibrary(libraryOf())
+
+        assertFalse(exists(LibraryTags.STORAGE_CHIP))
+    }
+
+    @Test
+    fun fetchingABibleFromItsMenuOpensTheCopySheetOnBibles() = runComposeUiTest {
+        showLibrary(mixed(), bibles = biblesWith("King James Version"))
+        click(LibraryTags.BIBLE_CHIP)
+        awaitThat { exists(LibraryTags.BIBLE_MENU_COPY) }
+
+        click(LibraryTags.BIBLE_MENU_COPY)
+
+        awaitThat { exists(LibraryTags.BIBLE_SYNC_FIND) }
+    }
 }

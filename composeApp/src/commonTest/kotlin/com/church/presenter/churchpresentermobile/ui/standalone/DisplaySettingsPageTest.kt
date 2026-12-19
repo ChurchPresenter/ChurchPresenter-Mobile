@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -9,6 +12,7 @@ import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.sink.WEB_PAGE_SINK_ID
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
@@ -226,4 +230,46 @@ class DisplaySettingsPageTest {
 
         assertTrue(exists(StandaloneTags.LOOK))
     }
+
+    // ── A video behind the words ─────────────────────────────────────────
+
+    private fun ComposeUiTest.chooseMotion(f: StandaloneFixture, videos: VideoLibrary) {
+        showDisplaySettings(f.engine, f.registry, videos = videos)
+        click(StandaloneTags.LOOK)
+        awaitThat { exists(LookTags.GRADIENT_TOP) }
+        click(StandaloneTags.backdrop(2))
+    }
+
+    @Test
+    fun aMotionBackdropWithNoVideosSaysSo() = runComposeUiTest {
+        chooseMotion(StandaloneFixture(), videoLibraryWith())
+
+        awaitThat { exists(StandaloneTags.BACKDROP_NO_VIDEOS) }
+        assertFalse(exists(StandaloneTags.BACKDROP_VIDEOS))
+    }
+
+    @Test
+    fun aVideoBackdropNeedsTheServer() = runComposeUiTest {
+        // A file on the phone is not an address a TV can open.
+        chooseMotion(StandaloneFixture(), videoLibraryWith("Clouds", baseUrl = null))
+
+        awaitThat { exists(StandaloneTags.BACKDROP_NEEDS_SERVER) }
+        assertFalse(exists(StandaloneTags.backdropVideo("v0")))
+    }
+
+    @Test
+    fun pickingAVideoBackdropSendsItsAddressAndMarksIt() = runComposeUiTest {
+        val f = StandaloneFixture()
+        chooseMotion(f, videoLibraryWith("Clouds", "Candles"))
+        awaitThat { exists(StandaloneTags.backdropVideo("v1")) }
+
+        click(StandaloneTags.backdropVideo("v1"))
+
+        awaitThat { f.engine.backdropUrl.value?.endsWith("/v1.mp4") == true }
+        awaitThat { isSelected(StandaloneTags.backdropVideo("v1")) }
+        assertFalse(isSelected(StandaloneTags.backdropVideo("v0")))
+    }
+
+    private fun ComposeUiTest.isSelected(tag: String): Boolean =
+        tagged(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected) == true
 }

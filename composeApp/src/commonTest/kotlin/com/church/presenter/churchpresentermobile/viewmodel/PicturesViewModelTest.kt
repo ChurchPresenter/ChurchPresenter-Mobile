@@ -268,7 +268,7 @@ class PicturesViewModelTest {
 
             assertEquals("Nature", folder?.displayName)
             assertEquals(2, folder?.allImages?.size)
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
             assertNull(vm.error.value)
         } finally {
             tearDown(vm)
@@ -298,7 +298,7 @@ class PicturesViewModelTest {
             val error = vm.error.first { it != null }
 
             assertNotNull(error)
-            assertFalse(vm.isLoading.value)
+            vm.isLoading.first { !it }
         } finally {
             tearDown(vm)
         }
@@ -602,7 +602,7 @@ class PicturesViewModelTest {
 
             val error = vm.error.value
             assertTrue(error != null && error.contains("failed to load folder"), "saw $error")
-            assertFalse(vm.isUploading.value)
+            vm.isUploading.first { !it }
         } finally {
             tearDown(vm)
         }

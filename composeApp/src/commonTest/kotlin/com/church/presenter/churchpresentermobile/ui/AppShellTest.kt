@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -20,8 +21,8 @@ import kotlin.test.assertTrue
  *
  * Every other UI test drives one screen with its arguments set by hand. This is
  * the only one that exercises the wiring *between* them: the splash handing over
- * to the right first screen, the setup flow, and the tab strip swapping the
- * screen behind it. That wiring is the whole of `App.kt`, and until this test
+ * to the app, and the tab strip swapping the screen behind it. Which setup
+ * screen follows the splash is `:setup`'s own test. That wiring is the whole of `App.kt`, and until this test
  * nothing executed a line of it.
  *
  * Both of `App`'s seams are load-bearing here:
@@ -73,11 +74,17 @@ class AppShellTest {
      * wait is on the screen settling into a state that has a way forward.
      */
     private fun ComposeUiTest.reachTheApp() {
-        passTheSplash()
         waitUntil(timeoutMillis = 10_000) {
             exists(UiTags.STATUS_CONTINUE) || offeredTabs().isNotEmpty()
         }
         if (exists(UiTags.STATUS_CONTINUE)) tap(UiTags.STATUS_CONTINUE)
+    }
+
+    /** The app as it is once the splash is over, which is where every test but one starts. */
+    private fun ComposeUiTest.showApp(onLaunchPing: (String) -> Unit = {}) = setContent {
+        CompositionLocalProvider(LocalSplashShown provides false) {
+            App(appSettings = settledSettings(), onLaunchPing = onLaunchPing)
+        }
     }
 
     private fun ComposeUiTest.offeredTabs() = AppTab.entries.filter { exists(UiTags.tab(it)) }
@@ -85,6 +92,7 @@ class AppShellTest {
     @Test
     fun a_settled_device_reaches_a_working_tab_strip() = runComposeUiTest {
         setContent { App(appSettings = settledSettings(), onLaunchPing = {}) }
+        passTheSplash()
         reachTheApp()
 
         assertTrue(offeredTabs().isNotEmpty(), "no tab strip after the status screen")
@@ -95,7 +103,7 @@ class AppShellTest {
         // Not "does the tap work" — whether each tab's screen composes at all.
         // A screen that throws on first composition takes the app down, and
         // nothing else renders them through App().
-        setContent { App(appSettings = settledSettings(), onLaunchPing = {}) }
+        showApp()
         reachTheApp()
 
         val tabs = offeredTabs()
@@ -107,64 +115,12 @@ class AppShellTest {
     }
 
     @Test
-    fun a_fresh_device_is_asked_to_set_up_before_it_is_shown_the_app() = runComposeUiTest {
-        // First launch must not drop someone into a Songs tab that can only time
-        // out against a computer they have not told it about yet.
-        setContent { App(appSettings = AppSettings(InMemorySettingsStorage()), onLaunchPing = {}) }
-        passTheSplash()
-
-        assertTrue(
-            exists(UiTags.CONNECT_HOST) || exists(UiTags.CONNECT_SKIP) || offeredTabs().isEmpty(),
-            "a device that has never been set up went straight to the app",
-        )
-    }
-
-    @Test
-    fun skipping_setup_records_it_and_moves_on() = runComposeUiTest {
-        // Skipping is a real choice — a church on a phone with no computer yet.
-        // What matters is that the app REMEMBERS it: without the flag, every
-        // subsequent launch drops the operator back into setup they declined.
-        val settings = AppSettings(InMemorySettingsStorage())
-        setContent { App(appSettings = settings, onLaunchPing = {}) }
-        passTheSplash()
-        waitUntil(timeoutMillis = 10_000) { exists(UiTags.CONNECT_SKIP) }
-
-        tap(UiTags.CONNECT_SKIP)
-
-        assertTrue(settings.isConnectSetupDone, "a skipped setup was not recorded as done")
-        assertTrue(settings.isSetupComplete, "setup was left incomplete after skipping")
-    }
-
-    @Test
-    fun finishing_setup_records_it_too() = runComposeUiTest {
-        val settings = AppSettings(InMemorySettingsStorage())
-        setContent { App(appSettings = settings, onLaunchPing = {}) }
-        passTheSplash()
-        waitUntil(timeoutMillis = 10_000) { exists(UiTags.CONNECT_DONE) || exists(UiTags.CONNECT_SKIP) }
-
-        if (exists(UiTags.CONNECT_DONE)) {
-            tap(UiTags.CONNECT_DONE)
-            assertTrue(settings.isConnectSetupDone, "a finished setup was not recorded as done")
-        }
-    }
-
-    @Test
-    fun a_device_that_has_finished_setup_is_not_asked_again() = runComposeUiTest {
-        // The other half of the flag's job, and the reason it is worth a test:
-        // it is read on the launch AFTER the one that wrote it.
-        setContent { App(appSettings = settledSettings(), onLaunchPing = {}) }
-        passTheSplash()
-
-        assertTrue(!exists(UiTags.CONNECT_SKIP), "a set-up device was sent back to setup")
-    }
-
-    @Test
     fun the_launch_ping_fires_once_per_launch() = runComposeUiTest {
         // Once per launch is what the live map counts; a ping per recomposition
         // would inflate one install into dozens.
         val pings = mutableListOf<String>()
-        setContent { App(appSettings = settledSettings(), onLaunchPing = { pings += it }) }
-        passTheSplash()
+        showApp(onLaunchPing = { pings += it })
+        reachTheApp()
 
         assertEquals(1, pings.size, "expected one launch ping, got ${pings.size}")
     }
@@ -175,7 +131,7 @@ class AppShellTest {
         // Q&A, the dictionary, the web page, settings, contact. Each is a branch
         // of one `when` in App.kt that nothing else executes, and any of them
         // throwing on first composition takes the whole app down.
-        setContent { App(appSettings = settledSettings(), onLaunchPing = {}) }
+        showApp()
         reachTheApp()
         tap(UiTags.tab(AppTab.MORE))
 
@@ -198,7 +154,7 @@ class AppShellTest {
     fun reopening_the_active_tab_keeps_the_shell_up() = runComposeUiTest {
         // Re-tapping the active tab is a real gesture — it returns More to its
         // launcher grid — and must not tear the strip down.
-        setContent { App(appSettings = settledSettings(), onLaunchPing = {}) }
+        showApp()
         reachTheApp()
         val first = offeredTabs().firstOrNull() ?: return@runComposeUiTest
 

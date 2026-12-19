@@ -23,7 +23,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.delay
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -55,11 +54,11 @@ class SyncProgressTest {
     """.trimIndent()
 
     /** A desktop that answers slowly, so the sheet can be seen mid-copy. */
-    private fun slowSongVm(delayMs: Long): LibrarySyncViewModel {
+    private fun songVm(desktop: HeldDesktop? = null): LibrarySyncViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
         val client = HttpClient(
             MockEngine { request ->
-                delay(delayMs)
+                desktop?.awaitRelease()
                 if (request.url.encodedPath.endsWith("/songs")) respond(catalogue) else respond(songDetail)
             },
         )
@@ -81,7 +80,7 @@ class SyncProgressTest {
             )
         }
 
-    private class BibleFixture(delayMs: Long) {
+    private class BibleFixture(desktop: HeldDesktop? = null) {
         val settings = AppSettings(InMemorySettingsStorage())
         val repository = LocalBibleRepository(InMemoryFileStorage(), now = { 0L })
         val viewModel: BibleSyncViewModel
@@ -99,7 +98,7 @@ class SyncProgressTest {
                     if (request.url.encodedPath.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) {
                         respond("""["en_KJV.spb"]""", HttpStatusCode.OK)
                     } else {
-                        delay(delayMs)
+                        desktop?.awaitRelease()
                         respond(body, HttpStatusCode.OK)
                     }
                 },
@@ -128,7 +127,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningCopyShowsProgress() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -138,7 +137,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningCopySaysWhereItHasGot() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -149,7 +148,7 @@ class SyncProgressTest {
     @Test
     fun aRunningCopyPutsTheScopeChoiceAway() = runComposeUiTest {
         // Nothing left to choose once it has started.
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -160,7 +159,7 @@ class SyncProgressTest {
     @Test
     fun aRunningCopyKeepsItsButtonPressable() = runComposeUiTest {
         // It is the way to stop; an operator must never be trapped in the sheet.
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -171,7 +170,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningCopyShowsNoResultYet() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -182,48 +181,56 @@ class SyncProgressTest {
 
     @Test
     fun stoppingACopyEndsIt() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val desktop = HeldDesktop()
+        val vm = songVm(desktop)
         showSongSync(vm)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { vm.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { !vm.progress.value.isRunning }
     }
 
     @Test
     fun stoppingACopyReportsWhatItManaged() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val desktop = HeldDesktop()
+        val vm = songVm(desktop)
         showSongSync(vm)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { vm.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { vm.outcome.value != null }
     }
 
     @Test
     fun stoppingACopyLeavesAResultLine() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val desktop = HeldDesktop()
+        val vm = songVm(desktop)
         showSongSync(vm)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { vm.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.SYNC_OUTCOME) }
     }
 
     @Test
     fun stoppingACopyTakesTheProgressBarAway() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val desktop = HeldDesktop()
+        val vm = songVm(desktop)
         showSongSync(vm)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { vm.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { !exists(LibraryTags.SYNC_PROGRESS) }
     }
@@ -231,19 +238,21 @@ class SyncProgressTest {
     @Test
     fun aStoppedCopyBringsTheScopeChoiceBack() = runComposeUiTest {
         // It did not finish, so what to take is a live question again.
-        val vm = slowSongVm(1_500)
+        val desktop = HeldDesktop()
+        val vm = songVm(desktop)
         showSongSync(vm)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { vm.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.syncScope(0)) }
     }
 
     @Test
     fun aFinishedCopyLeavesNoProgressLabel() = runComposeUiTest {
-        val vm = slowSongVm(0)
+        val vm = songVm()
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -254,7 +263,7 @@ class SyncProgressTest {
 
     @Test
     fun nothingIsRunningBeforeTheButtonIsPressed() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         assertFalse(vm.progress.value.isRunning)
@@ -263,7 +272,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningCopyStillOffersItsButton() = runComposeUiTest {
-        val vm = slowSongVm(1_500)
+        val vm = songVm(HeldDesktop())
         showSongSync(vm)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -276,7 +285,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningDownloadShowsProgress() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val f = BibleFixture(HeldDesktop())
         showBibleSync(f)
 
         startBibleDownload()
@@ -286,7 +295,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningDownloadOffersAStop() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val f = BibleFixture(HeldDesktop())
         showBibleSync(f)
 
         startBibleDownload()
@@ -296,7 +305,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningDownloadPutsThePickListAway() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val f = BibleFixture(HeldDesktop())
         showBibleSync(f)
 
         startBibleDownload()
@@ -306,55 +315,63 @@ class SyncProgressTest {
 
     @Test
     fun stoppingADownloadEndsIt() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val desktop = HeldDesktop()
+        val f = BibleFixture(desktop)
         showBibleSync(f)
         startBibleDownload()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { !f.viewModel.progress.value.isRunning }
     }
 
     @Test
     fun stoppingADownloadReportsWhatItManaged() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val desktop = HeldDesktop()
+        val f = BibleFixture(desktop)
         showBibleSync(f)
         startBibleDownload()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { f.viewModel.outcome.value != null }
     }
 
     @Test
     fun stoppingADownloadBringsThePickListBack() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val desktop = HeldDesktop()
+        val f = BibleFixture(desktop)
         showBibleSync(f)
         startBibleDownload()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.BIBLE_SYNC_DOWNLOAD) }
     }
 
     @Test
     fun aStoppedDownloadTakesTheProgressBarAway() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val desktop = HeldDesktop()
+        val f = BibleFixture(desktop)
         showBibleSync(f)
         startBibleDownload()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_PROGRESS) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { !exists(LibraryTags.BIBLE_SYNC_PROGRESS) }
     }
 
     @Test
     fun nothingDownloadsBeforeTheButtonIsPressed() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val f = BibleFixture(HeldDesktop())
         showBibleSync(f)
 
         click(LibraryTags.BIBLE_SYNC_FIND)
@@ -366,14 +383,17 @@ class SyncProgressTest {
 
     @Test
     fun aStoppedDownloadCanBeStartedAgain() = runComposeUiTest {
-        val f = BibleFixture(300)
+        val desktop = HeldDesktop()
+        val f = BibleFixture(desktop)
         showBibleSync(f)
         startBibleDownload()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_DOWNLOAD) }
 
         click(LibraryTags.bibleChoice("en_KJV.spb"))
+        desktop.hold()
         click(LibraryTags.BIBLE_SYNC_DOWNLOAD)
 
         awaitThat { f.viewModel.progress.value.isRunning || f.viewModel.outcome.value != null }
@@ -381,7 +401,7 @@ class SyncProgressTest {
 
     @Test
     fun aRunningDownloadShowsNoResultYet() = runComposeUiTest {
-        val f = BibleFixture(1_500)
+        val f = BibleFixture(HeldDesktop())
         showBibleSync(f)
 
         startBibleDownload()
@@ -392,7 +412,7 @@ class SyncProgressTest {
 
     @Test
     fun aFinishedDownloadTakesTheStopAway() = runComposeUiTest {
-        val f = BibleFixture(0)
+        val f = BibleFixture()
         showBibleSync(f)
 
         startBibleDownload()

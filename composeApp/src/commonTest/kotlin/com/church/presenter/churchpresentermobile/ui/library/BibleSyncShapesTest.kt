@@ -19,7 +19,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.delay
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -54,7 +53,7 @@ class BibleSyncShapesTest {
         manifest: String,
         bodyFor: (Int) -> String?,
         manifestStatus: HttpStatusCode,
-        delayMs: Long,
+        desktop: HeldDesktop?,
     ) {
         val settings = AppSettings(InMemorySettingsStorage())
         val repository = LocalBibleRepository(InMemoryFileStorage(), now = { 0L })
@@ -72,7 +71,7 @@ class BibleSyncShapesTest {
                             respond(manifest, HttpStatusCode.OK)
                         }
                     } else {
-                        delay(delayMs)
+                        desktop?.awaitRelease()
                         val index = path.substringAfterLast('/').toIntOrNull() ?: 0
                         bodyFor(index)?.let { respond(it) }
                             ?: respond("boom", HttpStatusCode.InternalServerError)
@@ -88,8 +87,8 @@ class BibleSyncShapesTest {
         manifest: String = """["en_KJV.spb","ru_RST77.spb"]""",
         bodyFor: (Int) -> String? = { module(if (it == 0) "King James Version" else "Synodal") },
         manifestStatus: HttpStatusCode = HttpStatusCode.OK,
-        delayMs: Long = 0L,
-    ) = Fixture(manifest, bodyFor, manifestStatus, delayMs)
+        desktop: HeldDesktop? = null,
+    ) = Fixture(manifest, bodyFor, manifestStatus, desktop)
 
     private fun ComposeUiTest.showBibleSync(f: Fixture) = showScreen {
         BibleSyncSection(
@@ -272,7 +271,7 @@ class BibleSyncShapesTest {
 
     @Test
     fun aRunningDownloadOffersTheWayToStopIt() = runComposeUiTest {
-        val f = fixture(delayMs = 1_000)
+        val f = fixture(desktop = HeldDesktop())
         showBibleSync(f)
 
         download("en_KJV.spb")
@@ -282,12 +281,14 @@ class BibleSyncShapesTest {
 
     @Test
     fun stoppingADownloadEndsIt() = runComposeUiTest {
-        val f = fixture(delayMs = 1_000)
+        val desktop = HeldDesktop()
+        val f = fixture(desktop = desktop)
         showBibleSync(f)
         download("en_KJV.spb")
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { !f.viewModel.progress.value.isRunning }
     }
@@ -297,36 +298,42 @@ class BibleSyncShapesTest {
         // Two modules, stopped during the first: the module already on the wire
         // cannot be abandoned, so what stopping means is that the rest is not
         // fetched — and the sheet has to say so rather than report "copied".
-        val f = fixture(delayMs = 1_000)
+        val desktop = HeldDesktop()
+        val f = fixture(desktop = desktop)
         showBibleSync(f)
         download("en_KJV.spb", "ru_RST77.spb")
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { f.viewModel.outcome.value is BibleSyncOutcome.Cancelled }
     }
 
     @Test
     fun aStoppedDownloadShowsItsResultLine() = runComposeUiTest {
-        val f = fixture(delayMs = 1_000)
+        val desktop = HeldDesktop()
+        val f = fixture(desktop = desktop)
         showBibleSync(f)
         download("en_KJV.spb")
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.BIBLE_SYNC_OUTCOME) }
     }
 
     @Test
     fun aStoppedDownloadSkipsTheRest() = runComposeUiTest {
-        val f = fixture(delayMs = 1_000)
+        val desktop = HeldDesktop()
+        val f = fixture(desktop = desktop)
         showBibleSync(f)
         download("en_KJV.spb", "ru_RST77.spb")
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { f.viewModel.outcome.value is BibleSyncOutcome.Cancelled }
         assertTrue(f.viewModel.installed.value.size < 2)
@@ -334,25 +341,30 @@ class BibleSyncShapesTest {
 
     @Test
     fun aStoppedDownloadPutsTheOffersBack() = runComposeUiTest {
-        val f = fixture(delayMs = 1_000)
+        val desktop = HeldDesktop()
+        val f = fixture(desktop = desktop)
         showBibleSync(f)
         download("en_KJV.spb")
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
 
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.bibleChoice("en_KJV.spb")) }
     }
 
     @Test
     fun aStoppedDownloadCanBeStartedAgain() = runComposeUiTest {
-        val f = fixture(delayMs = 1_000)
+        val desktop = HeldDesktop()
+        val f = fixture(desktop = desktop)
         showBibleSync(f)
         download("en_KJV.spb")
         awaitThat { exists(LibraryTags.BIBLE_SYNC_STOP) }
         click(LibraryTags.BIBLE_SYNC_STOP)
+        desktop.release()
         awaitThat { exists(LibraryTags.BIBLE_SYNC_DOWNLOAD) }
 
+        desktop.hold()
         click(LibraryTags.BIBLE_SYNC_DOWNLOAD)
 
         awaitThat { f.viewModel.progress.value.isRunning || f.viewModel.outcome.value != null }

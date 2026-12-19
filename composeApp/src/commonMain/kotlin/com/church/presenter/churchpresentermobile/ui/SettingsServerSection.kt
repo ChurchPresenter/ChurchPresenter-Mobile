@@ -152,7 +152,7 @@ internal fun ServerSection(
     val connected = verdict?.tone == ConnectionTone.GOOD
     val noAnswer = stringResource(Res.string.settings_host_no_answer)
     val keyRefused = stringResource(Res.string.settings_api_key_not_accepted)
-    if (hasCameraAvailable()) {
+    if (LocalQrScanner.current.hasCamera) {
         QrCard(
             tint = colors.accent,
             prominent = !connected,
