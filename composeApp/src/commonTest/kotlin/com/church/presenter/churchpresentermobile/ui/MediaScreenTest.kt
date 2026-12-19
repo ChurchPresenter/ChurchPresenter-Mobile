@@ -1,9 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
@@ -330,5 +332,19 @@ class MediaScreenTest {
 
         awaitThat { vm.source.value == MediaSource.UPLOAD }
         assertFalse(exists(UiTags.MEDIA_UPLOAD))
+    }
+
+    // ── Sliders ──────────────────────────────────────────────────────────
+
+    @Test
+    fun draggingTheSeekBarSendsTheDesktopWhereItWasLetGo() = runComposeUiTest {
+        val sender = FakeWsSender()
+        showMedia(vmWith(sender, loaded))
+
+        tagged(UiTags.MEDIA_SEEK).performSemanticsAction(SemanticsActions.SetProgress) { it(0.5f) }
+
+        awaitThat { sender.calls.isNotEmpty() }
+        assertEquals(WsMessageType.MEDIA_SEEK_TO, sender.lastType)
+        assertTrue("30000" in sender.lastPayload, sender.lastPayload)
     }
 }

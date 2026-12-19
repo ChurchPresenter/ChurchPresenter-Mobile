@@ -169,8 +169,9 @@ internal fun ReportFilters(vm: CcliReportViewModel, report: ReportData, wide: Bo
     }
 }
 
+/** What a range is called, in full where there is room. Internal for its test. */
 @Composable
-private fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (preset) {
+internal fun presetLabel(preset: ReportPreset, wide: Boolean): String = when (preset) {
     ReportPreset.LAST_3_MONTHS ->
         stringResource(if (wide) Res.string.report_range_last_3_months else Res.string.report_range_3m)
     ReportPreset.LAST_6_MONTHS ->
