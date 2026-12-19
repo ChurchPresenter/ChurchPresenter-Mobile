@@ -53,7 +53,7 @@ internal fun CopyFromDesktopButton() {
  * Owns the [BibleChoiceViewModel] it reads, as every composable here owns its own.
  */
 @Composable
-internal fun BibleTranslationPicker(
+fun BibleTranslationPicker(
     bibles: LocalBibleRepository,
     twoPane: Boolean,
     onOpenBibles: ((BiblesPage) -> Unit)?,
@@ -103,7 +103,7 @@ internal fun BibleTranslationPicker(
  * way offered; on the web, which cannot download one, it is copying one from the desktop.
  */
 @Composable
-internal fun BibleTabEmpty(onOpenBibles: ((BiblesPage) -> Unit)?, modifier: Modifier = Modifier) {
+fun BibleTabEmpty(onOpenBibles: ((BiblesPage) -> Unit)?, modifier: Modifier = Modifier) {
     NoBibleInstalled(
         onGetBibles = onOpenBibles?.let { open -> { open(BiblesPage.GET) } },
         modifier = modifier,

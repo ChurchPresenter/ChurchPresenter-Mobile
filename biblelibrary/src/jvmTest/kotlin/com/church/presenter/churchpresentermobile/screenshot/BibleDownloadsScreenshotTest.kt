@@ -378,7 +378,7 @@ class BibleDownloadsScreenshotTest {
         screenshot(
             "bible-tablet__catalog",
             width = null,
-            surface = Screenshots.TABLET_SURFACE,
+            surface = TABLET_SURFACE,
             until = {
                 onAllNodes(hasTestTag(BiblesTags.catalogRow("EBIBLE:engkjv"))).fetchSemanticsNodes().isNotEmpty()
             },

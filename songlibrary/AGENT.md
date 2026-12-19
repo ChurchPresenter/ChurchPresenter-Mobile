@@ -18,7 +18,7 @@ from a computer, share it and clear it. The repo-wide rules in `../AGENT.md` and
 | `ui/library/SyncSheet.kt`, `SongSyncSection.kt`, `BibleSyncSection.kt` | copying songs and Bibles from a computer |
 | `ui/library/ShareSheet.kt`, `IncomingFiles.kt` | exporting, importing, and files another app handed over |
 | `ui/library/ClearContentSheet.kt` | deleting what is stored |
-| `viewmodel/` | one view model per screen or sheet, and `BibleChoiceViewModel`, which the Bible tab uses too |
+| `viewmodel/` | one view model per screen or sheet. `BibleChoiceViewModel` is in `:local-content`, because `:biblelibrary` uses it too |
 | `network/BibleDownloadService.kt` | fetching a translation from the desktop |
 
 The packages are the ones these files had in `:composeApp`, so moving them changed no import.

@@ -136,6 +136,19 @@ class CatalogParsingTest {
     }
 
     @Test
+    fun `entries that leave fields out are listed with what they have and empty ones are skipped`() {
+        val zefania = ZefaniaCatalog.parse(
+            """{"tree":[{},{"path":"zefania-sharp-sourceforge-backup/Bibles/ENG/odd.zip","type":"blob"}]}""",
+            emptyMap(),
+        )
+        val beblia = BebliaCatalog.parse("""{"commit":"c0ffee","bibles":[{},{"file":"Plain.xml"}]}""", emptyMap())
+
+        assertEquals(listOf("ENG" to 0L), zefania?.map { it.language to it.sizeBytes })
+        assertEquals(listOf("Plain"), beblia?.map { it.displayName })
+        assertNull(BebliaCatalog.parse("{}", emptyMap()))
+    }
+
+    @Test
     fun `a manifest with no commit or no Bibles is refused`() {
         assertNull(BebliaCatalog.parse(beblia.replace("\"commit\":\"c0ffee\"", "\"commit\":\"\""), emptyMap()))
         assertNull(BebliaCatalog.parse("""{"commit":"c","bibles":[]}""", emptyMap()))

@@ -41,9 +41,7 @@ import com.church.presenter.churchpresentermobile.strings.bibles_source_holy_sho
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
-import com.church.presenter.churchpresentermobile.viewmodel.CatalogRow
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogView
-import com.church.presenter.churchpresentermobile.viewmodel.RowStatus
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -147,9 +145,6 @@ internal fun SourceTabs(selected: BibleSource?, onSelect: (BibleSource?) -> Unit
         onSelect = { onSelect(options[it].first) },
     )
 }
-
-/** A catalogue row's own status names the install the sheet should show, if any. */
-internal fun CatalogRow.hasInstall(): Boolean = status !is RowStatus.Available && status !is RowStatus.Installed
 
 /** The placeholder the tablet search uses, with the chosen source's size in it (5a). */
 @Composable

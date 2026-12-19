@@ -1,9 +1,15 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.SyncRequestHandler
+import com.church.presenter.churchpresentermobile.TabNavigationHandler
 import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.CatalogBible
@@ -11,11 +17,14 @@ import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallFai
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallProgress
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
+import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.InstalledBible
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.isShowing
+import com.church.presenter.churchpresentermobile.ui.library.SyncSection
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.ConvertPhase
@@ -101,6 +110,23 @@ class BibleTabEntryTest {
         show(ThemeMode.LIGHT) { BibleTabEmpty(onOpenBibles = null) }
         assertTrue(!exists(BiblesTags.EMPTY_GET))
         assertTrue(exists(BiblesTags.EMPTY))
+    }
+
+    @Test
+    fun copyingFromTheDesktopOpensTheLibraryOnItsBibleHalf() = runComposeUiTest {
+        try {
+            show { BibleTabEmpty(onOpenBibles = null) }
+            awaitThat { isShowing("Copy a Bible from your computer") }
+
+            onNode(hasText("Copy a Bible from your computer") and hasClickAction())
+                .performSemanticsAction(SemanticsActions.OnClick)
+
+            assertEquals(SyncSection.BIBLE, SyncRequestHandler.requested.value)
+            assertEquals(AppTab.LIBRARY, TabNavigationHandler.requestedTab.value)
+        } finally {
+            SyncRequestHandler.consume()
+            TabNavigationHandler.consume()
+        }
     }
 
     // ── The rest, in the light theme ────────────────────────────────────────

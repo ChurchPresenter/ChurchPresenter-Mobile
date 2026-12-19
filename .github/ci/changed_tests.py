@@ -20,8 +20,8 @@ Its classes are the top-level classes it declares whose names end in `Test` -- a
 for what it tests rather than for its class -- or, when it declares none, the file name; each is
 qualified by the file's `package` line. Added, modified, or renamed and edited: a file git sees as
 renamed unchanged was proven where it was. Screenshot suites are left out (they render golden images
-and only `screenshotTest` runs them), as are the helpers beside the tests (`*TestSupport`), which are
-not classes to run.
+and only `screenshotTest` runs them), as are the helpers beside the tests (`*TestSupport`, or a file
+like `CoroutineTest.kt` that declares no test), which are not classes to run.
 
 Prints nothing when there is no base to compare against: three runs of the whole suite is not what
 the rule asks for.
@@ -96,7 +96,10 @@ def test_classes(paths, read=lambda p: open(p, encoding="utf-8").read()):
         except OSError:
             continue
         package = PACKAGE.search(text)
-        for name in TEST_CLASS.findall(text) or [match["name"]]:
+        classes = TEST_CLASS.findall(text)
+        if not classes and "@Test" not in text:
+            continue
+        for name in classes or [match["name"]]:
             tasks.setdefault(task, []).append(f"{package.group(1)}.{name}" if package else name)
     return {task: sorted(set(classes)) for task, classes in tasks.items()}
 
