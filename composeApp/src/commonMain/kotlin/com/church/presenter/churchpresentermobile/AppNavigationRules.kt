@@ -7,13 +7,11 @@ import com.church.presenter.churchpresentermobile.ui.SetupStep
 import com.church.presenter.churchpresentermobile.util.AnalyticsScreen
 
 /**
- * The decisions `App()` makes about where the operator is, as plain functions.
+ * The decisions the app's shell makes about where the operator is, as plain functions.
  *
- * Each of these sits inside a composable that cannot be run in a test — it
- * builds a WebSocket, a server and a dozen ViewModels on the way past — while
- * being exactly the part that can be wrong. A tab left selected after a mode
- * switch strands the operator on a strip that no longer contains it; a screen
- * name that drifts silently splits one screen's figures across two rows of a
+ * `AppNavigation` holds the answers and applies them; these work them out, and are the part that can
+ * be wrong. A tab left selected after a mode switch strands the operator on a strip that no longer
+ * contains it; a screen name that drifts silently splits one screen's figures across two rows of a
  * report nobody is watching.
  */
 

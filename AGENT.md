@@ -257,6 +257,24 @@ composeApp/src/
 - **UI Components**: `SongsTable.kt`, `BibleBrowser.kt` (PascalCase, descriptive)
 - **Constants**: `ApiConstants.kt`, `UiConstants.kt` (PascalCase + "Constants")
 
+### The app's shell (`composeApp/.../shell/`)
+`App.kt` only puts these together. Dependencies are passed by hand: there is no injection framework.
+
+| File | Holds |
+|---|---|
+| `AppDependencies.kt` | what the app is built from: the desktop connection, the two catalogs, and the next two |
+| `LocalStores.kt` | everything kept on this device |
+| `Presentation.kt`, `PresentationLifecycle.kt` | the slide engine, its media and outputs; and what runs them |
+| `DesktopConnection.kt` | pings, pausing the WebSocket, demo mode, the desktop's status |
+| `AppNavigation.kt`, `NavigationEffects.kt` | where the operator is; and what keeps tabs, pager and shortcuts in step |
+| `DesktopScreens.kt` | the screens whose ViewModels must outlive a change of tab |
+| `AppLayouts.kt`, `AppHeader.kt`, `AppTabs.kt`, `MoreTab.kt`, `AppOverlays.kt`, `AppDrawer.kt`, `LiveControls.kt` | drawing it |
+
+- ❌ **NEVER** add state, an effect or a constructor call to `App.kt`. It goes in the file above that owns it.
+- ✅ A new store goes in `LocalStores`; a new output in `Presentation.registerOutputs`; a new thing that can
+  be open in `AppNavigation`, so the screen report and Back see it too.
+- ❌ **NEVER** hand a screen `AppDependencies` or `ShellScope`. Pass it the pieces it uses.
+
 ## Current Features
 
 ### Songs API Integration (Implemented)
