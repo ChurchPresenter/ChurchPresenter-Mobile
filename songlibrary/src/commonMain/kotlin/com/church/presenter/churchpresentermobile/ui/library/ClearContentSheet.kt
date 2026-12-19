@@ -89,8 +89,10 @@ fun ClearContentSheet(
 
     // Whatever was deleted must not still be on the audience screen. Local in
     // standalone, a message to the desktop in remote — the router decides.
-    LaunchedEffect(outcome) {
-        if (outcome != null) sender.sendAction(WsMessageType.CLEAR, "", fireAndForget = true)
+    // Held in a value: read live, a quick second wipe was seen by two effects and sent twice.
+    val finished = outcome
+    LaunchedEffect(finished) {
+        if (finished != null) sender.sendAction(WsMessageType.CLEAR, "", fireAndForget = true)
     }
 
     BottomSheet(onDismiss = onDismiss) {

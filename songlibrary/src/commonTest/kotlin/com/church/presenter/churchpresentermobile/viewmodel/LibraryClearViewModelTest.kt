@@ -138,6 +138,20 @@ class LibraryClearViewModelTest {
     }
 
     @Test
+    fun aSavedRunningOrderIsNotCountedAsTheCurrentOne() = runVmTestUnconfined {
+        val h = Harness()
+        h.library.upsertSetlist(
+            LocalSetlist(
+                id = "easter",
+                entries = listOf(LocalSetlistEntry(SetlistEntryType.ANNOUNCEMENT, "a1", "Welcome")),
+            ),
+        )
+        h.library.upsertSong(song("s1"))
+
+        assertEquals(0, h.viewModel.content.first { it.songCount > 0 }.serviceEntryCount)
+    }
+
+    @Test
     fun aFreshInstallHasNothingToClear() = runVmTestUnconfined {
         val h = Harness()
 

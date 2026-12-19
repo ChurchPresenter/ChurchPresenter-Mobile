@@ -5,11 +5,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.ContentOrigin
+import com.church.presenter.churchpresentermobile.model.LibraryData
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
+import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
@@ -141,5 +150,46 @@ class LibraryRedrawTest {
 
         assertEquals(listOf("new song", "old notice", "new notice"), edited)
         awaitThat { isShowing("new form") }
+    }
+
+    private fun ComposeUiTest.press(label: String) =
+        onNode(hasText(label) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+
+    @Test
+    fun anEmptyLibrarysTwoWaysInFollowTheLatestCallbacks() = runComposeUiTest {
+        val written = mutableListOf<String>()
+        var onSong by mutableStateOf<(String?) -> Unit>({ written += "old" })
+        val repository = libraryOf()
+        val bibles = biblesWith("King James Version")
+        val settings = settings("10.0.0.1")
+        val sender = FakeWsSender()
+        showScreen { LibraryScreen(repository, bibles, settings, sender, onSong, {}, { Text("form") }) }
+
+        onSong = { written += "new" }
+        waitForIdle()
+        press("Write one myself")
+        press("Copy from your computer")
+
+        assertEquals(listOf("new"), written)
+        awaitThat { isShowing("form") && exists(LibraryTags.SYNC_BUTTON) }
+    }
+
+    @Test
+    fun aRowsOriginFollowsTheSong() = runComposeUiTest {
+        // Put in whole, as a copy does: saving to the repository would mark the song as edited here.
+        val copied = amazingGrace().copy(origin = ContentOrigin.DESKTOP)
+        val files = InMemoryFileStorage()
+        val repository = LibraryRepository(files)
+        repository.replaceAll(LibraryData(songs = listOf(copied)))
+        showLibrary(repository)
+        assertTrue(exists(LibraryTags.rowOrigin("s1")))
+
+        repository.upsertSong(copied.copy(title = "Edited here", origin = ContentOrigin.LOCAL_OVERRIDE))
+        awaitThat { isShowing("Edited here") }
+        assertTrue(exists(LibraryTags.rowOrigin("s1")))
+        repository.deleteSong("s1")
+        repository.upsertSong(amazingGrace())
+
+        awaitThat { isShowing("Amazing Grace") && !exists(LibraryTags.rowOrigin("s1")) }
     }
 }

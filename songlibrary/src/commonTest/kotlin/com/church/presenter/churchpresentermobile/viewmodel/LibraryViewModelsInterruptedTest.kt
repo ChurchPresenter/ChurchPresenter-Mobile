@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import androidx.lifecycle.ViewModelStore
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
@@ -21,6 +22,8 @@ import io.ktor.client.engine.mock.respond
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -195,9 +198,80 @@ class LibraryViewModelsInterruptedTest {
         viewModel.moveSectionUp(0)
         viewModel.moveSectionDown(0)
         viewModel.moveSectionUp(5)
+        viewModel.moveSectionDown(-1)
         viewModel.splitSection(0)
         viewModel.splitSection(5)
 
         assertEquals(before, viewModel.song.value)
+    }
+
+    @Test
+    fun leavingTheLibraryClosesTheConnectionsItOpened() = runVmTestUnconfined {
+        val settings = AppSettings(InMemorySettingsStorage())
+        val songs = client { answer(it) }
+        val bibles = client { "[]" }
+        val store = ViewModelStore()
+        store.put(
+            "songs",
+            LibrarySyncViewModel(
+                LibraryRepository(InMemoryFileStorage()) { 1_000L },
+                settings,
+                SongService(settings, FakeWsSender(), songs),
+            ),
+        )
+        store.put(
+            "bibles",
+            BibleSyncViewModel(
+                LocalBibleRepository(InMemoryFileStorage(), now = { 0L }),
+                settings,
+                BibleDownloadService(settings, bibles),
+            ),
+        )
+        assertTrue(songs.isActive && bibles.isActive)
+
+        store.clear()
+
+        songs.coroutineContext.job.join()
+        bibles.coroutineContext.job.join()
+        assertFalse(songs.isActive || bibles.isActive)
+    }
+
+    @Test
+    fun aBibleResultCanBePutAway() = runVmTestUnconfined {
+        val settings = AppSettings(InMemorySettingsStorage())
+        val viewModel = BibleSyncViewModel(
+            LocalBibleRepository(InMemoryFileStorage(), now = { 0L }),
+            settings,
+            BibleDownloadService(
+                settings,
+                client { if (it.endsWith(ApiConstants.BIBLE_TRANSLATIONS_ENDPOINT)) """["en_KJV.spb"]""" else "junk" },
+            ),
+        )
+        try {
+            viewModel.loadChoices()
+            viewModel.choices.first { it.isNotEmpty() }
+            viewModel.toggle("en_KJV.spb")
+            viewModel.sync()
+            viewModel.outcome.filterNotNull().first()
+
+            viewModel.dismissOutcome()
+
+            assertNull(viewModel.outcome.value)
+        } finally {
+            tearDown(viewModel)
+        }
+    }
+
+    @Test
+    fun songsSharingANumberInABookAreListedByTitle() {
+        val library = LibraryRepository(InMemoryFileStorage()) { 1_000L }
+        listOf("Be Thou My Vision", "Amazing Grace").forEachIndexed { i, title ->
+            library.upsertSong(LocalSong(id = "s$i", number = "7", title = title, bookName = "Hymns"))
+        }
+        val viewModel = LibraryViewModel(library)
+
+        viewModel.setSongbook("Hymns")
+
+        assertEquals(listOf("Amazing Grace", "Be Thou My Vision"), viewModel.visibleSongs().map { it.title })
     }
 }

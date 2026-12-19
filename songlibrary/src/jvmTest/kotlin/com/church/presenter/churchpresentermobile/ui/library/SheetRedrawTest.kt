@@ -57,11 +57,8 @@ class SheetRedrawTest {
         val body = """{"song-book":[{"book-name":"$book","song-total":1,
             "songs":[{"id":1,"number":"1","title":"Amazing Grace"}]}]}"""
         val lyrics = """{"title":"Amazing Grace","text":"Amazing grace, how sweet the sound"}"""
-        return LibrarySyncViewModel(
-            repository,
-            settings,
-            SongService(settings, FakeWsSender(), mockClient { path -> respond(if (path.endsWith("/songs")) body else lyrics) }),
-        )
+        val client = mockClient { path -> respond(if (path.endsWith("/songs")) body else lyrics) }
+        return LibrarySyncViewModel(repository, settings, SongService(settings, FakeWsSender(), client))
     }
 
     @Test
@@ -246,5 +243,35 @@ class SheetRedrawTest {
         click(LibraryTags.DISCARD)
 
         assertEquals("new", closed)
+    }
+
+    @Test
+    fun aSecondFileReplacesThePreviewOfTheFirst() = runComposeUiTest {
+        val mine = amazingGrace().copy(title = "My arrangement")
+        val viewModel = LibraryShareViewModel(libraryOf(songs = listOf(mine)))
+        showScreen { ShareSheetContent(viewModel = viewModel, onMessage = {}) }
+        viewModel.onFilePicked("In Christ alone my hope is found", "In Christ Alone.txt")
+        awaitThat { exists(LibraryTags.shareResolve("confirm")) }
+
+        viewModel.onFilePicked(exported(), "library.cpset")
+        awaitThat { exists(LibraryTags.shareResolve("replace")) && !exists(LibraryTags.shareResolve("confirm")) }
+        viewModel.onFilePicked("In Christ alone my hope is found", "In Christ Alone.txt")
+
+        awaitThat { exists(LibraryTags.shareResolve("confirm")) && !exists(LibraryTags.shareResolve("replace")) }
+    }
+
+    @Test
+    fun aNoticeCanBeKeptAfterAskingToLeave() = runComposeUiTest {
+        var closed = false
+        showScreen { AnnouncementEditorScreen(emptyLibrary(), announcementId = null, onClose = { closed = true }) }
+        awaitThat { exists(LibraryTags.FIELD_BODY) }
+        type(LibraryTags.FIELD_BODY, "Working bee")
+        click(LibraryTags.CANCEL)
+        awaitThat { exists(LibraryTags.KEEP_EDITING) }
+
+        click(LibraryTags.KEEP_EDITING)
+
+        awaitThat { !exists(LibraryTags.DISCARD) }
+        assertTrue(isShowing("Working bee") && !closed)
     }
 }

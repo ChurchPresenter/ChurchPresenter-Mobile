@@ -322,4 +322,14 @@ class LibraryShareViewModelTest {
 
         assertIs<ShareUiState.Error>(vm.uiState.value)
     }
+
+    @Test
+    fun `lyrics that begin with a P are text and not a word file`() {
+        // A Word file is told apart by its first two letters, P and K.
+        val (vm, _) = fixture()
+
+        vm.onFilesPicked(listOf("Praise to the Lord.txt" to "Praise to the Lord, the Almighty".encodeToByteArray()))
+
+        assertEquals(1, assertIs<ShareUiState.Previewing>(vm.uiState.value).preview.newCount)
+    }
 }
