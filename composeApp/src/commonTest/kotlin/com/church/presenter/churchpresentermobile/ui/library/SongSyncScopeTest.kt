@@ -21,7 +21,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.delay
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -57,7 +56,7 @@ class SongSyncScopeTest {
     """.trimIndent()
 
     private fun vm(
-        detailDelayMs: Long = 0L,
+        desktop: HeldDesktop? = null,
         catalogueStatus: HttpStatusCode = HttpStatusCode.OK,
         repository: LibraryRepository = LibraryRepository(InMemoryFileStorage()) { 1_000L },
     ): LibrarySyncViewModel {
@@ -72,7 +71,7 @@ class SongSyncScopeTest {
                         respond(catalogue)
                     }
                 } else {
-                    delay(detailDelayMs)
+                    desktop?.awaitRelease()
                     respond(detail(path.substringAfterLast('/')))
                 }
             },
@@ -335,7 +334,7 @@ class SongSyncScopeTest {
 
     @Test
     fun aRunningCopyOffersTheWayToStopIt() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val viewModel = vm(desktop = HeldDesktop())
         showSongSync(viewModel)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -346,12 +345,14 @@ class SongSyncScopeTest {
 
     @Test
     fun stoppingACopyEndsIt() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { !viewModel.progress.value.isRunning }
     }
@@ -360,36 +361,42 @@ class SongSyncScopeTest {
     fun stoppingACopySaysItWasStopped() = runComposeUiTest {
         // Not "done": an operator who stopped a copy needs to know the library
         // is half-copied, not complete.
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { viewModel.outcome.value is SyncOutcome.Cancelled }
     }
 
     @Test
     fun aStoppedCopyShowsItsResultLine() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.SYNC_OUTCOME) }
     }
 
     @Test
     fun aStoppedCopyAccountsForWhatArrived() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { viewModel.outcome.value is SyncOutcome.Cancelled }
         assertTrue((viewModel.outcome.value as SyncOutcome.Cancelled).songCount >= 0)
@@ -398,12 +405,14 @@ class SongSyncScopeTest {
     @Test
     fun aStoppedCopyIsNotAFinishedOne() = runComposeUiTest {
         // The chip would otherwise say "synced just now" over a half-copy.
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { viewModel.outcome.value is SyncOutcome.Cancelled }
         assertFalse(viewModel.state.value.hasEverSynced)
@@ -412,12 +421,14 @@ class SongSyncScopeTest {
     @Test
     fun aStoppedCopyOffersTheScopeControlAgain() = runComposeUiTest {
         // It is a start, not a close: trying again is the sensible next act.
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { exists(LibraryTags.syncScope(0)) }
     }
@@ -425,12 +436,14 @@ class SongSyncScopeTest {
     @Test
     fun aStoppedCopyDoesNotCloseTheSheet() = runComposeUiTest {
         var done = 0
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel, onDone = { done++ })
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
 
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
 
         awaitThat { viewModel.outcome.value is SyncOutcome.Cancelled }
         assertFalse(done > 0)
@@ -438,13 +451,16 @@ class SongSyncScopeTest {
 
     @Test
     fun aStoppedCopyCanBeStartedAgain() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val desktop = HeldDesktop()
+        val viewModel = vm(desktop = desktop)
         showSongSync(viewModel)
         click(LibraryTags.SYNC_BUTTON)
         awaitThat { viewModel.progress.value.isRunning }
         click(LibraryTags.SYNC_BUTTON)
+        desktop.release()
         awaitThat { viewModel.outcome.value is SyncOutcome.Cancelled }
 
+        desktop.hold()
         click(LibraryTags.SYNC_BUTTON)
 
         awaitThat { viewModel.progress.value.isRunning }
@@ -452,7 +468,7 @@ class SongSyncScopeTest {
 
     @Test
     fun theScopeControlIsHiddenWhileACopyRuns() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val viewModel = vm(desktop = HeldDesktop())
         showSongSync(viewModel)
 
         click(LibraryTags.SYNC_BUTTON)
@@ -463,7 +479,7 @@ class SongSyncScopeTest {
 
     @Test
     fun theBookListIsHiddenWhileACopyRuns() = runComposeUiTest {
-        val viewModel = vm(detailDelayMs = 1_000)
+        val viewModel = vm(desktop = HeldDesktop())
         showSongSync(viewModel)
         chooseBooks(viewModel)
 
