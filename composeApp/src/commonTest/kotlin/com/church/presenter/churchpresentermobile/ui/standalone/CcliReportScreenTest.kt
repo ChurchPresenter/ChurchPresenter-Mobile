@@ -2,6 +2,9 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -225,5 +228,35 @@ class CcliReportScreenTest {
 
         assertTrue(exists(ReportTags.EXPORT_CSV))
         assertTrue(exists(ReportTags.EXPORT_XLS))
+    }
+
+    @Test
+    fun onATabletTheActivityViewTakesTheWholeWidth() = runComposeUiTest {
+        val f = fixture()
+        showReport(f, wide = true)
+
+        click(ReportTags.tab(2))
+
+        awaitThat { exists(ReportTags.BUSIEST) }
+        assertFalse(exists(ReportTags.rankedSong(1)), "the songs pane stayed beside it")
+    }
+
+    @Test
+    fun aRangeWithNoVersesSaysSoInEitherArrangement() = runComposeUiTest {
+        val f = fixture()
+        var wide by mutableStateOf(false)
+        showScreen {
+            Box(modifier = if (wide) Modifier else Modifier.width(360.dp)) {
+                CcliReportScreen(f.repository, providedViewModel = f.viewModel)
+            }
+        }
+        click(ReportTags.tab(1))
+        f.viewModel.setYear(2025)
+        awaitThat { exists(ReportTags.EMPTY_RANGE) }
+
+        wide = true
+
+        awaitThat { exists(ReportTags.EMPTY_RANGE) }
+        assertFalse(exists(ReportTags.verse(1)))
     }
 }

@@ -6,14 +6,18 @@ import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
 import com.church.presenter.churchpresentermobile.model.SlideMessageType
+import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.OutputSink
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VIDEO_INDEX_FILE
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -23,6 +27,8 @@ import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
 
 /**
  * Shared setup for the standalone screens' UI tests.
@@ -143,13 +149,14 @@ internal fun ComposeUiTest.showDisplaySettings(
     registry: SinkRegistry,
     photos: PhotoLibrary? = null,
     settings: AppSettings = AppSettings(InMemorySettingsStorage()),
+    videos: VideoLibrary? = null,
 ) = showScreen {
     DisplaySettingsPage(
         engine = engine,
         registry = registry,
         settings = settings,
         photos = photos,
-        providedViewModel = StandaloneViewModel(engine, registry, settings, photos),
+        providedViewModel = StandaloneViewModel(engine, registry, settings, photos, videos),
     )
 }
 
@@ -190,4 +197,20 @@ internal fun ComposeUiTest.showLocalPhotos(
         presenter = engine,
         providedViewModel = LocalPhotosViewModel(library, engine),
     )
+}
+
+/** A video library holding [titles], served from [baseUrl], or from nowhere while that is null. */
+internal fun videoLibraryWith(
+    vararg titles: String,
+    baseUrl: String? = "http://192.168.1.50:8080",
+): VideoLibrary {
+    val files = FakeVideoFiles()
+    val store = InMemoryFileStorage()
+    val videos = titles.mapIndexed { i, title -> LocalVideo(id = "v$i", title = title, fileName = "v$i.mp4") }
+    videos.forEach { files.files[it.fileName] = ByteArray(8) }
+    store.write(VIDEO_INDEX_FILE, Json.encodeToString(ListSerializer(LocalVideo.serializer()), videos))
+    return VideoLibrary(files, store, newId = { "new" }, now = { 0L }).also {
+        it.load()
+        it.serveFrom(baseUrl)
+    }
 }
