@@ -1,23 +1,21 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.network.BibleService
+import com.church.presenter.churchpresentermobile.model.BibleBook
+import com.church.presenter.churchpresentermobile.model.BibleChapterInfo
 import com.church.presenter.churchpresentermobile.network.DictionaryFilter
 import com.church.presenter.churchpresentermobile.network.DictionaryService
 import com.church.presenter.churchpresentermobile.network.WsMessageType
+import com.church.presenter.churchpresentermobile.testutil.FakeBible
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import com.church.presenter.churchpresentermobile.testutil.tearDown
-import io.ktor.client.HttpClient
-import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
-import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.headersOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlin.test.Test
@@ -40,19 +38,19 @@ class DictionaryViewModelTest {
          {"number":"G26","word":"agape","definition":"love"}]
     """.trimIndent()
 
-    private val booksJson = """{"books":[{"name":"Genesis","chapter-total":50}]}"""
+    private val genesis = BibleBook(name = "Genesis", chapterTotal = 50)
 
     private fun vm(
         ws: FakeWsSender = FakeWsSender(),
         dictionary: MockRequestHandleScope.(path: String) -> HttpResponseData = { respond(entriesJson) },
-        bible: MockRequestHandleScope.(path: String) -> HttpResponseData = { respond(booksJson) },
+        bible: FakeBible = FakeBible(books = { listOf(genesis) }, verses = { 0 }),
     ): DictionaryViewModel {
         val settings = AppSettings(InMemorySettingsStorage())
         return DictionaryViewModel(
             settings,
             ws,
             serviceFactory = { DictionaryService(it, ws, mockClient(dictionary)) },
-            bibleServiceFactory = { BibleService(it, ws, mockClient(bible)) },
+            bibleServiceFactory = { bible },
         )
     }
 
@@ -152,7 +150,7 @@ class DictionaryViewModelTest {
     @Test
     fun `a failed book list leaves the filter unavailable but search still works`() = runVmTestUnconfined {
         // Silent by design: the filter is an extra, not the feature.
-        val vm = vm(bible = { respond("no", HttpStatusCode.InternalServerError) })
+        val vm = vm(bible = FakeBible(books = { null }, verses = { null }))
         try {
             val entries = vm.entries.first { it.isNotEmpty() }
 
@@ -442,43 +440,15 @@ class DictionaryViewModelTest {
     // desktop supplied one, and otherwise from fetching the chapter — the extra
     // request exists so the dropdown is populated either way.
 
-    /**
-     * A ViewModel whose bible endpoint answers both roles.
-     *
-     * `getBooks` and `getChapter` are both `GET /api/bible`; only the query
-     * distinguishes them, which the shared [mockClient] helper does not expose.
-     * Hence a raw MockEngine here.
-     */
     private fun vmWithChapters(
         verseTotal: Int? = null,
         chapterVerses: Int = 3,
         chapterFails: Boolean = false,
     ): DictionaryViewModel {
-        val chapters = if (verseTotal != null) {
-            ""","chapters":[{"chapter":1,"verse-total":$verseTotal}]"""
-        } else {
-            ""
-        }
-        val books = """{"books":[{"name":"Genesis","chapter-total":50$chapters}]}"""
-        val verses = """{"verses":[${(1..chapterVerses).joinToString(",") { """{"verse":$it,"text":"v$it"}""" }}]}"""
-        val settings = AppSettings(InMemorySettingsStorage())
-        val ws = FakeWsSender()
-        val bibleClient = HttpClient(
-            MockEngine { request ->
-                val isChapter = request.url.parameters["chapter"] != null
-                when {
-                    isChapter && chapterFails -> respond("no", HttpStatusCode.InternalServerError)
-                    isChapter -> respond(verses, headers = headersOf(HttpHeaders.ContentType, "application/json"))
-                    else -> respond(books, headers = headersOf(HttpHeaders.ContentType, "application/json"))
-                }
-            },
+        val book = genesis.copy(
+            chapters = verseTotal?.let { listOf(BibleChapterInfo(chapter = 1, verseTotal = it)) },
         )
-        return DictionaryViewModel(
-            settings,
-            ws,
-            serviceFactory = { DictionaryService(it, ws, mockClient { respond(entriesJson) }) },
-            bibleServiceFactory = { BibleService(it, ws, bibleClient) },
-        )
+        return vm(bible = FakeBible(books = { listOf(book) }, verses = { chapterVerses.takeUnless { chapterFails } }))
     }
 
     @Test

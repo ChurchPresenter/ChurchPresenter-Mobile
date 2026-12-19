@@ -498,8 +498,6 @@ val viewModelBackedUiTests = listOf(
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerRowTest",
     "com.church.presenter.churchpresentermobile.ui.StatusScreenTest",
     "com.church.presenter.churchpresentermobile.ui.SongsTableTest",
-    "com.church.presenter.churchpresentermobile.ui.DictionaryListTest",
-    "com.church.presenter.churchpresentermobile.ui.DictionaryReferenceFilterTest",
     "com.church.presenter.churchpresentermobile.ui.PicturesGridTest",
     "com.church.presenter.churchpresentermobile.ui.PicturesActionsTest",
     "com.church.presenter.churchpresentermobile.ui.PresentationListTest",
@@ -868,6 +866,7 @@ kotlin {
             implementation(projects.composables)
             implementation(projects.coreModels)
             implementation(projects.desktopLink)
+            implementation(projects.dictionary)
             implementation(projects.fileStore)
             implementation(projects.httpClient)
             implementation(projects.icons)

@@ -1,11 +1,13 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import com.church.presenter.churchpresentermobile.model.DictionaryVerse
 import com.church.presenter.churchpresentermobile.model.DictionaryVersesResponse
-import com.church.presenter.churchpresentermobile.ui.DictionaryScreen
 import com.church.presenter.churchpresentermobile.ui.EntryDetail
 import com.church.presenter.churchpresentermobile.ui.FakeDesktop
+import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.agape
 import com.church.presenter.churchpresentermobile.ui.bara
 import kotlin.test.Test
@@ -24,12 +26,15 @@ class DictionaryScreenshotTest {
         "dictionary__results",
         until = { onAllNodes(hasText("bara", substring = true)).fetchSemanticsNodes().isNotEmpty() },
     ) {
-        DictionaryScreen(viewModel = FakeDesktop().viewModel(), settingsSaveToken = 0)
+        remember { FakeDesktop() }.Tab()
     }
 
     @Test
-    fun noEntries() = screenshot("dictionary__empty") {
-        DictionaryScreen(viewModel = FakeDesktop(entries = emptyList()).viewModel(), settingsSaveToken = 0)
+    fun noEntries() = screenshot(
+        "dictionary__empty",
+        until = { onAllNodes(hasTestTag(UiTags.DICT_LOADING)).fetchSemanticsNodes().isEmpty() },
+    ) {
+        remember { FakeDesktop(entries = emptyList()) }.Tab()
     }
 
     @Test

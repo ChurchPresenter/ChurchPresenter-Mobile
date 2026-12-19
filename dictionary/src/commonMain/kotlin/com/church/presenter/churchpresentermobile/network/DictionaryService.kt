@@ -31,8 +31,7 @@ enum class DictionaryFilter(val apiValue: String) {
  * REST + WebSocket client for the Strong's dictionary feature.
  *
  * Reads (`GET /api/dictionary`, `GET /api/dictionary/{number}`) go over HTTP with
- * the `X-Api-Key` header; project / add-to-schedule go over the shared WebSocket,
- * matching [SongService] / [BibleService].
+ * the `X-Api-Key` header; project / add-to-schedule go over the shared WebSocket.
  */
 class DictionaryService(
     private val settings: AppSettings,
