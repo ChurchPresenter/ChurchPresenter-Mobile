@@ -2,6 +2,7 @@ plugins {
     id("cp.kmp-module")
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -20,6 +21,7 @@ kotlin {
             implementation(libs.kotlinx.serialization)
             implementation(projects.composables)
             implementation(projects.diagnostics)
+            implementation(projects.httpClient)
             implementation(projects.icons)
             implementation(projects.sharedUi)
             implementation(projects.strings)
