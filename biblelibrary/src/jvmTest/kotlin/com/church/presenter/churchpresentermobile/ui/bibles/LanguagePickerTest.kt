@@ -1,9 +1,13 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
@@ -87,6 +91,19 @@ class LanguagePickerTest {
         type(BiblesTags.CATALOG_SEARCH, "ENG")
         awaitThat { exists(BiblesTags.language("eng")) }
         assertFalse(exists(BiblesTags.language("ukr")))
+    }
+
+    @Test
+    fun aLanguageAlreadyOnTheDeviceIsOneTapAwayUntilASearchStarts() = runComposeUiTest {
+        // Its row is off the list, so the only thing left to tap by that name is the quick choice.
+        showSheet(CatalogView(languages = view.languages.take(2), deviceLanguages = listOf(ukrainian)))
+        awaitThat { isShowing(ukrainian.name) }
+
+        onNode(hasText(ukrainian.name) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(listOf<String?>("ukr"), picked)
+
+        type(BiblesTags.CATALOG_SEARCH, "eng")
+        awaitThat { !isShowing(ukrainian.name) }
     }
 
     @Test

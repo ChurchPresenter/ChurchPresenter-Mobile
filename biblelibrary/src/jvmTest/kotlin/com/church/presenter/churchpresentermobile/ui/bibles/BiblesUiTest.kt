@@ -1,13 +1,17 @@
 package com.church.presenter.churchpresentermobile.ui.bibles
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.bibleimport.BibleXmlFormat
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.BibleSource
@@ -18,8 +22,10 @@ import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallPro
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.InstallState
 import com.church.presenter.churchpresentermobile.bibleimport.catalog.SourceStatus
 import com.church.presenter.churchpresentermobile.model.InstalledBible
+import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
 import com.church.presenter.churchpresentermobile.ui.tagged
 import com.church.presenter.churchpresentermobile.viewmodel.CatalogFilter
@@ -245,6 +251,67 @@ class BiblesUiTest {
         assertTrue(exists(BiblesTags.CATALOG_STALE))
     }
 
+    private fun failedWith(status: SourceStatus) =
+        ui(emptyList(), CatalogSnapshot(emptyList(), mapOf(BibleSource.ZEFANIA to status)))
+
+    @Test
+    fun aCatalogueThatDidNotLoadSaysWhy() {
+        mapOf(
+            SourceStatus.Offline to "check your connection",
+            SourceStatus.RateLimited(null) to "GitHub is limiting requests",
+            SourceStatus.Failed to "Couldn't load the list",
+        ).forEach { (status, reason) ->
+            runComposeUiTest {
+                showScreen { CatalogList(failedWith(status), actions()) }
+
+                awaitThat { isShowing(reason) }
+            }
+        }
+    }
+
+    @Test
+    fun theFirstLoadShowsThatItIsLoadingRatherThanAFailure() = runComposeUiTest {
+        val loading = CatalogUi(CatalogSnapshot.EMPTY, CatalogView(), true, CatalogFilter(), 0L)
+        showScreen { CatalogList(loading, actions()) }
+
+        assertTrue(exists(BiblesTags.CATALOG_LOADING))
+        assertFalse(exists(BiblesTags.CATALOG_FAILED))
+    }
+
+    @Test
+    fun onlyTheRateLimitedSourcesOwnListExplainsTheLimit() {
+        listOf(BibleSource.ZEFANIA to true, BibleSource.EBIBLE to false, null to false).forEach { (source, explained) ->
+            runComposeUiTest {
+                val rows = listOf(CatalogRow(catalogBible("KJV"), RowStatus.Queued))
+                val limited = CatalogSnapshot(
+                    rows.map { it.bible },
+                    mapOf(
+                        BibleSource.EBIBLE to SourceStatus.Fresh(0L),
+                        BibleSource.ZEFANIA to SourceStatus.RateLimited(null),
+                    ),
+                )
+                val view = CatalogView(rows = rows, sourceTotal = 1)
+                showScreen {
+                    CatalogList(CatalogUi(limited, view, false, CatalogFilter(source = source), 0L), actions())
+                }
+                awaitThat { isShowing("KJV") }
+
+                assertEquals(explained, isShowing("GitHub is limiting requests"), "source $source")
+            }
+        }
+    }
+
+    @Test
+    fun theListSaysHowManyDaysOldItIs() = runComposeUiTest {
+        val rows = listOf(CatalogRow(catalogBible("KJV"), RowStatus.Available))
+        val threeDays = 3 * 24 * 60 * 60 * 1000L
+        showScreen {
+            CatalogList(CatalogUi(snapshotOf(rows), CatalogView(rows), false, CatalogFilter(), threeDays), actions())
+        }
+
+        awaitThat { isShowing("3 days ago") }
+    }
+
     // ── Installing ───────────────────────────────────────────────────────────
 
     private class Pressed {
@@ -355,6 +422,21 @@ class BiblesUiTest {
     }
 
     // ── Managing what is installed ──────────────────────────────────────────
+
+    @Test
+    fun cancellingARemovalKeepsTheTranslation() = runComposeUiTest {
+        var removed: String? = null
+        showScreen {
+            InstalledList(listOf(bible("kjv", "King James Version")), "kjv", onUse = {}, onRemove = { removed = it })
+        }
+        click(BiblesTags.remove("kjv"))
+        awaitThat { isShowing("Cancel") }
+
+        onNode(hasText("Cancel") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+
+        awaitThat { !exists(BiblesTags.REMOVE_CONFIRM) }
+        assertEquals(null, removed)
+    }
 
     @Test
     fun removingATranslationAsksFirstAndPassesItsId() = runComposeUiTest {

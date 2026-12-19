@@ -8,10 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -103,10 +101,6 @@ internal fun TestamentTile(testament: Testament, size: Dp = 36.dp) {
         )
     }
 }
-
-/** A narrow vertical gap, for the few places a spacedBy would not read. */
-@Composable
-internal fun Gap(height: Dp) = Box(Modifier.width(1.dp).height(height))
 
 /** In a pair of buttons the primary one is the wider — design 3c's `flex: 1.3` against `1`. */
 internal const val PRIMARY_WEIGHT = 1.3f
