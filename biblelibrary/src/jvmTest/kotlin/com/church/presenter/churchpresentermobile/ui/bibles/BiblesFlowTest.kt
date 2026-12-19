@@ -125,6 +125,15 @@ class BiblesFlowTest {
 
     private fun ComposeUiTest.awaitRow(key: String) = awaitTag(BiblesTags.catalogRow(key))
 
+    /**
+     * Picks the Luther file and waits until it has been read. The title field is what says so: the
+     * install button is on screen, disabled, from the moment reading starts.
+     */
+    private fun ComposeUiTest.pickLuther(screen: Screen) {
+        screen.viewModels.convert.pick("luther.xml", xml)
+        awaitTag(BiblesTags.CONVERT_TITLE)
+    }
+
     /** Taps the Luther row and confirms its copyright, from whichever layout is showing. */
     private fun ComposeUiTest.startInstall(twoPane: Boolean = false) {
         awaitRow(lutherKey)
@@ -154,8 +163,7 @@ class BiblesFlowTest {
     fun aPickedFileIsConvertedOnceItsCopyrightIsConfirmedAndThenOpened() = runComposeUiTest {
         val screen = Screen()
         show(screen, BiblesPage.CONVERT)
-        screen.viewModels.convert.pick("luther.xml", xml)
-        awaitTag(BiblesTags.CONVERT_INSTALL)
+        pickLuther(screen)
         type(BiblesTags.CONVERT_TITLE, "Luther")
         type(BiblesTags.CONVERT_ABBREVIATION, "DEU_LUT")
 
@@ -174,8 +182,7 @@ class BiblesFlowTest {
     fun refusingTheCopyrightOfAFileConvertsNothing() = runComposeUiTest {
         val screen = Screen()
         show(screen, BiblesPage.CONVERT)
-        screen.viewModels.convert.pick("luther.xml", xml)
-        awaitTag(BiblesTags.CONVERT_INSTALL)
+        pickLuther(screen)
         click(BiblesTags.CONVERT_INSTALL)
         awaitTag(BiblesTags.LICENCE_CANCEL)
 
@@ -191,8 +198,7 @@ class BiblesFlowTest {
         val screen = Screen()
         val before = screen.repository.index.value.active?.title
         show(screen, BiblesPage.CONVERT, twoPane = true)
-        screen.viewModels.convert.pick("luther.xml", xml)
-        awaitTag(BiblesTags.CONVERT_INSTALL)
+        pickLuther(screen)
         click(BiblesTags.CONVERT_INSTALL)
         awaitTag(BiblesTags.LICENCE_ACCEPT)
         click(BiblesTags.LICENCE_ACCEPT)
@@ -210,8 +216,7 @@ class BiblesFlowTest {
     fun aFileThatWouldReplaceAnInstalledTranslationSaysSo() = runComposeUiTest {
         val screen = Screen()
         show(screen, BiblesPage.CONVERT)
-        screen.viewModels.convert.pick("luther.xml", xml)
-        awaitTag(BiblesTags.CONVERT_INSTALL)
+        pickLuther(screen)
         assertFalse(exists(BiblesTags.CONVERT_REPLACES))
 
         type(BiblesTags.CONVERT_ABBREVIATION, "ENG_KJV")
