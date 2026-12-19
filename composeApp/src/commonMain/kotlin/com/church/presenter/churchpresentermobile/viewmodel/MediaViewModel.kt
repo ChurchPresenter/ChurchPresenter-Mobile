@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MediaItemPayload
 import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
+import com.church.presenter.churchpresentermobile.model.domainOf
+import com.church.presenter.churchpresentermobile.model.normalizeUrl
 import com.church.presenter.churchpresentermobile.network.MediaCastService
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.network.ServerEventService

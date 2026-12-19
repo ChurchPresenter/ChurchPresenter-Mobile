@@ -6,7 +6,6 @@ import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.MediaItemPayload
 import com.church.presenter.churchpresentermobile.model.Presentation
 import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.model.WebsiteItemPayload
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
@@ -121,26 +120,6 @@ class WsActionsTest {
         assertEquals(WsMessageType.CLEAR, ws.lastType)
     }
 
-    // ── WebService (WS-only) ─────────────────────────────────────────────────
-
-    @Test
-    fun webProjectScheduleAndClear() = runTest {
-        val ws = FakeWsSender()
-        val svc = WebService(ws)
-        val page = WebsiteItemPayload(url = "https://example.com", websiteTitle = "Example")
-
-        svc.projectPage(page).getOrThrow()
-        assertEquals(WsMessageType.PROJECT, ws.lastType)
-        assertTrue(ws.lastPayload.contains("example.com"))
-
-        svc.addToSchedule(page).getOrThrow()
-        assertEquals(WsMessageType.ADD_TO_SCHEDULE, ws.lastType)
-
-        svc.clearScreen().getOrThrow()
-        assertEquals(WsMessageType.CLEAR, ws.lastType)
-        assertTrue(ws.calls.last().third) // fireAndForget
-    }
-
     // ── AnnouncementService (WS-only) ────────────────────────────────────────
 
     @Test
@@ -158,12 +137,6 @@ class WsActionsTest {
 
         svc.clearScreen().getOrThrow()
         assertEquals(WsMessageType.CLEAR, ws.lastType)
-    }
-
-    @Test
-    fun webActionPropagatesFailure() = runTest {
-        val ws = FakeWsSender().apply { failWith(RuntimeException("ws down")) }
-        assertTrue(WebService(ws).clearScreen().isFailure)
     }
 
     // ── MediaCastService (project/schedule/clear + transport controls) ───────

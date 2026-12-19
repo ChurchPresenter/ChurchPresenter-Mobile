@@ -10,10 +10,8 @@ import com.church.presenter.churchpresentermobile.ui.AnnouncementsScreen
 import com.church.presenter.churchpresentermobile.ui.BibleScreen
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SongsTable
-import com.church.presenter.churchpresentermobile.ui.WebScreen
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
-import com.church.presenter.churchpresentermobile.viewmodel.WebViewModel
 import kotlin.test.Test
 
 /**
@@ -79,10 +77,5 @@ class TabScreensScreenshotTest {
         AnnouncementsScreen(
             viewModel = AnnouncementsViewModel(settings(), FakeWsSender()),
         )
-    }
-
-    @Test
-    fun webPage() = screenshot("web__no-bookmarks") {
-        WebScreen(viewModel = WebViewModel(settings(), FakeWsSender()))
     }
 }
