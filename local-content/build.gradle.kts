@@ -6,6 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            api(libs.androidx.lifecycle.viewmodel)
             api(project(":core-models"))
             api(project(":file-store"))
             implementation(libs.kotlinx.coroutines.core)
