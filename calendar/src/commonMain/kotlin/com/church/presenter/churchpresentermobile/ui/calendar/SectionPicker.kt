@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,10 +9,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
@@ -64,11 +63,11 @@ internal fun SectionTab(
                 CalendarCard(selected = name.equals(query.trim(), ignoreCase = true), onClick = { onPick(name, hex) }) {
                     ColorDot(hex, size = 10.dp)
                     TitleText(name, style = AppTheme.typography.bodyMediumSemiBold, modifier = Modifier.weight(1f))
-                    Image(
+                    Icon(
                         imageVector = vectorResource(IconsRes.drawable.ic_add),
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        colorFilter = ColorFilter.tint(LocalAppColors.current.accent),
+                        tint = LocalAppColors.current.accent,
                     )
                 }
             }

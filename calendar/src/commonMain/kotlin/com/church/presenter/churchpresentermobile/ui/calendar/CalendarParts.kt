@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,14 +10,14 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -65,11 +64,11 @@ internal fun KindBadge(kind: String, modifier: Modifier = Modifier, size: Dp = 3
             .background(look.tint.copy(alpha = 0.18f)),
         contentAlignment = Alignment.Center,
     ) {
-        Image(
+        Icon(
             imageVector = look.icon,
             contentDescription = null,
             modifier = Modifier.size(size / 2 + 1.dp),
-            colorFilter = ColorFilter.tint(look.tint),
+            tint = look.tint,
         )
     }
 }
@@ -86,7 +85,7 @@ internal fun colorOf(hex: String): Color = parseHexColor(hex, LocalAppColors.cur
 
 @Composable
 internal fun TitleText(text: String, modifier: Modifier = Modifier, style: TextStyle = AppTheme.typography.labelLarge) {
-    BasicText(
+    Text(
         text = text,
         style = style.copy(color = LocalAppColors.current.text),
         modifier = modifier,
@@ -97,7 +96,7 @@ internal fun TitleText(text: String, modifier: Modifier = Modifier, style: TextS
 
 @Composable
 internal fun MutedText(text: String, modifier: Modifier = Modifier, maxLines: Int = 1) {
-    BasicText(
+    Text(
         text = text,
         style = AppTheme.typography.caption.copy(color = LocalAppColors.current.muted),
         modifier = modifier,

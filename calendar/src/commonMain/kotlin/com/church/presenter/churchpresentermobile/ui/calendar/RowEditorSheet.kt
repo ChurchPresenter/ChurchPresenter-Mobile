@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -119,7 +119,7 @@ internal fun RowEditorContent(
         // A heading is a divider, so there is nothing to time -- only a color to give it.
         SwatchRow(color = color, onColor = { color = it })
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
-        BasicText(
+        Text(
             text = stringResource(Res.string.calendar_section_hint),
             style = AppTheme.typography.caption.copy(color = colors.muted),
         )

@@ -10,8 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -157,7 +157,7 @@ internal fun CopyServiceContent(service: PlannedService, onCopy: (CopyChoice) ->
 private fun HowManyTimesRow(countText: String, onCount: (String) -> Unit) {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically) {
-        BasicText(
+        Text(
             text = stringResource(Res.string.calendar_how_many_times),
             style = AppTheme.typography.bodyMediumMedium.copy(color = colors.text),
             modifier = Modifier.weight(1f),
@@ -197,12 +197,12 @@ private fun DatesPreview(dates: List<LocalDate>) {
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                BasicText(
+                Text(
                     text = "${index + 1}",
                     style = AppTheme.typography.caption.copy(color = colors.muted),
                     modifier = Modifier.width(ORDINAL_WIDTH),
                 )
-                BasicText(
+                Text(
                     text = longDate(date),
                     style = AppTheme.typography.labelMedium.copy(color = colors.text),
                 )

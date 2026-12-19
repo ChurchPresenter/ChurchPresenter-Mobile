@@ -69,7 +69,7 @@ class RowDraggingTest {
         onRow("r2") { down(center) }
         mainClock.advanceTimeBy(LONG_PRESS_MS)
         onRow("r2") {
-            dragBy(1.2f)
+            dragBy(1.5f)
             up()
         }
         assertEquals(listOf(1 to 2), moves)

@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,7 +82,7 @@ internal fun MonthGrid(
                 style = IconButtonStyle.Tile,
                 size = IconButtonSize.ExtraSmall,
             )
-            BasicText(
+            Text(
                 text = monthTitle(month),
                 style = AppTheme.typography.labelLarge.copy(color = colors.text, textAlign = TextAlign.Center),
                 modifier = Modifier.weight(1f),
@@ -99,7 +99,7 @@ internal fun MonthGrid(
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
         Row(modifier = Modifier.fillMaxWidth()) {
             weekDays().forEach { day ->
-                BasicText(
+                Text(
                     text = dayShortName(day),
                     style = AppTheme.typography.overline.copy(color = colors.muted, textAlign = TextAlign.Center),
                     modifier = Modifier.weight(1f),
@@ -165,7 +165,7 @@ private fun DayCell(
             !inMonth -> colors.dim
             else -> colors.text
         }
-        BasicText(
+        Text(
             text = date.day.toString(),
             style = dayStyle.copy(color = dayColor),
         )
@@ -197,12 +197,12 @@ internal fun ServiceTypesLegend(services: List<PlannedService>, modifier: Modifi
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
                 ColorDot(kind.colorHex)
-                BasicText(
+                Text(
                     text = kindName(kind),
                     style = AppTheme.typography.caption.copy(color = colors.secondary),
                     modifier = Modifier.weight(1f),
                 )
-                BasicText(
+                Text(
                     text = services.count { it.kind == kind.id }.toString(),
                     style = AppTheme.typography.caption.copy(color = colors.muted),
                 )

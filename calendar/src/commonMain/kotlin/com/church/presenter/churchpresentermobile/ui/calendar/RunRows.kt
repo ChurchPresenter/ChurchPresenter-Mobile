@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,12 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,14 +68,14 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
     ) {
-        Image(
+        Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_drag_indicator),
             contentDescription = null,
             modifier = Modifier.size(18.dp).then(actions.handle),
-            colorFilter = ColorFilter.tint(colors.dim),
+            tint = colors.dim,
         )
         Box(modifier = Modifier.width(3.dp).height(14.dp).clip(AppTheme.shapes.radius04).background(tint))
-        BasicText(
+        Text(
             text = row.title.uppercase(),
             style = AppTheme.typography.overline.copy(color = tint),
             modifier = Modifier.weight(1f),
@@ -107,11 +106,11 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
+        Icon(
             imageVector = vectorResource(IconsRes.drawable.ic_drag_indicator),
             contentDescription = null,
             modifier = Modifier.size(18.dp).then(actions.handle),
-            colorFilter = ColorFilter.tint(colors.dim),
+            tint = colors.dim,
         )
         Spacer(Modifier.width(AppTheme.spacing.spacing06))
         Column(modifier = Modifier.weight(1f)) {
@@ -119,14 +118,14 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
-                BasicText(
+                Text(
                     text = clocked.startMinutes?.let { clockText(timeFromMinutes(it)) }.orEmpty(),
                     style = AppTheme.typography.caption.copy(color = if (isCue) colors.accent else colors.muted),
                     modifier = Modifier.width(56.dp),
                     maxLines = 1,
                 )
                 KindBadge(row.kindKey, size = 26.dp)
-                BasicText(
+                Text(
                     text = row.title,
                     style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.text),
                     modifier = Modifier.weight(1f),
@@ -134,13 +133,13 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (isCue) {
-                    BasicText(
+                    Text(
                         text = row.subtitle.ifEmpty { row.title }.uppercase(),
                         style = AppTheme.typography.overline.copy(color = colors.accent),
                     )
                 } else {
                     clocked.seconds?.let { seconds ->
-                        BasicText(
+                        Text(
                             text = formatDuration(seconds),
                             style = AppTheme.typography.labelSmall.copy(color = colors.text),
                         )

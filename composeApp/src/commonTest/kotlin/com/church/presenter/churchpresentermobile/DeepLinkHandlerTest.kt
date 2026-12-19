@@ -46,7 +46,14 @@ class DeepLinkHandlerTest {
     fun aBlankHostAPortOutOfRangeOrNoPortIsRejectedAndLeavesTheSettingsAlone() {
         val s = settings()
         val host = s.host
-        listOf("host=%20&port=0", "host= &port=8765", "host=&port=8765", "host=h&port=0", "host=h&port=-1", "host=h").forEach {
+        listOf(
+            "host=%20&port=0",
+            "host= &port=8765",
+            "host=&port=8765",
+            "host=h&port=0",
+            "host=h&port=-1",
+            "host=h",
+        ).forEach {
             assertFalse(DeepLinkHandler.handle("churchpresenter://connect?$it", s), it)
         }
         assertEquals(host, s.host)

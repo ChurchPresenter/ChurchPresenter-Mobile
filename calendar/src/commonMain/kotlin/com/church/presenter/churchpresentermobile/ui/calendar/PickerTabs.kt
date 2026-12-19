@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -173,7 +173,7 @@ internal fun BibleTab(
                         modifier = Modifier.testTag(PickerTags.OPEN_CHAPTER),
                     )
                 }
-                BasicText(
+                Text(
                     text = stringResource(Res.string.calendar_tap_verse_hint),
                     style = AppTheme.typography.caption.copy(color = colors.muted),
                     modifier = Modifier.weight(1f).padding(start = AppTheme.spacing.spacing06),
@@ -213,7 +213,7 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
                     .padding(vertical = AppTheme.spacing.spacing10),
                 contentAlignment = Alignment.Center,
             ) {
-                BasicText(
+                Text(
                     text = n.toString(),
                     style = AppTheme.typography.labelMedium.copy(color = if (inRange) colors.accent else colors.text),
                 )
@@ -261,7 +261,7 @@ internal fun MinistryTab(
                     TitleText(what, style = AppTheme.typography.bodyMediumSemiBold)
                     MutedText(listOf(who, duration).filter { it.isNotBlank() }.joinToString(" · "))
                 }
-                BasicText(
+                Text(
                     text = stringResource(Res.string.calendar_tap_add).uppercase(),
                     style = AppTheme.typography.overlineSpacing00.copy(color = LocalAppColors.current.accent),
                 )
@@ -298,7 +298,7 @@ internal fun LazyListScope.presetItems(
 
 @Composable
 internal fun HintText(text: String, modifier: Modifier = Modifier) {
-    BasicText(
+    Text(
         text = text,
         style = AppTheme.typography.caption.copy(color = LocalAppColors.current.muted),
         modifier = modifier.padding(vertical = AppTheme.spacing.spacing04),

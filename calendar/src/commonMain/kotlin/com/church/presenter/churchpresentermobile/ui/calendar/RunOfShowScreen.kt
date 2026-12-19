@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -262,7 +262,7 @@ private fun RunHeader(
             Spacer(Modifier.width(AppTheme.spacing.spacing04))
         }
         Column(modifier = Modifier.weight(1f).clickable(onClick = onEdit)) {
-            BasicText(
+            Text(
                 text = service.name,
                 style = AppTheme.typography.titleSmall.copy(color = colors.text),
                 maxLines = 1,
@@ -281,7 +281,7 @@ private class SyncLineSlot(val view: CalendarSyncView, val onClick: (() -> Unit)
 private fun ArmedSwitch(armed: Boolean, onArmed: (Boolean) -> Unit) {
     val colors = LocalAppColors.current
     Row(verticalAlignment = Alignment.CenterVertically) {
-        BasicText(
+        Text(
             text = stringResource(Res.string.calendar_armed),
             style = AppTheme.typography.labelSmall.copy(color = colors.muted),
         )

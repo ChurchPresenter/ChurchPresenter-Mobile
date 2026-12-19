@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -115,12 +115,12 @@ private fun EnrollPanel(
                 style = AppTheme.typography.bodyLargeSemiBold,
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing06))
-            BasicText(
+            Text(
                 text = stringResource(Res.string.calendar_sync_waiting_body),
                 style = AppTheme.typography.caption.copy(color = colors.secondary),
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing16))
-            BasicText(
+            Text(
                 text = flow.code.chunked(CODE_GROUP).joinToString(" "),
                 style = AppTheme.typography.displayMedium.copy(color = colors.text, textAlign = TextAlign.Center),
                 modifier = Modifier.fillMaxWidth(),
@@ -141,7 +141,7 @@ private fun EnrollPanel(
                 style = AppTheme.typography.bodyLargeSemiBold,
             )
             Spacer(Modifier.height(AppTheme.spacing.spacing06))
-            BasicText(
+            Text(
                 text = stringResource(Res.string.calendar_sync_scan_body),
                 style = AppTheme.typography.caption.copy(color = colors.secondary),
             )
@@ -158,7 +158,7 @@ private fun EnrollPanel(
             )
         }
         EnrollFlow.Done -> {
-            BasicText(
+            Text(
                 text = stringResource(Res.string.calendar_sync_done),
                 style = AppTheme.typography.bodyMediumSemiBold.copy(color = colors.accent),
             )
@@ -189,7 +189,7 @@ private fun EnrollStart(
         )
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
     }
-    BasicText(
+    Text(
         text = stringResource(Res.string.calendar_sync_intro),
         style = AppTheme.typography.caption.copy(color = colors.secondary),
     )
@@ -237,7 +237,7 @@ private fun EnrolledPanel(status: SyncStatus, actions: SyncActions) {
         is SyncStatus.Failed -> failureText(status) to colors.danger
         else -> "" to colors.muted
     }
-    BasicText(
+    Text(
         text = line,
         style = AppTheme.typography.labelMedium.copy(color = color),
     )

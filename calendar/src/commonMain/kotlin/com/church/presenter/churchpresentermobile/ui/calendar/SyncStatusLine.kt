@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -107,7 +107,7 @@ internal fun SyncStatusLine(sync: CalendarSyncView, modifier: Modifier = Modifie
     val line = syncLineFor(sync.status, sync.nextAt, sync.now) ?: return
     val text = listOfNotNull(firstPart(line), nextPart(line)).joinToString(" · ")
     val failing = line.kind == SyncLine.Kind.FAILED || line.kind == SyncLine.Kind.STOPPED
-    BasicText(
+    Text(
         text = text,
         style = AppTheme.typography.caption.copy(color = if (failing) colors.danger else colors.muted),
         modifier = modifier

@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -228,7 +228,7 @@ internal fun MonthHeader(
         }
         Column(modifier = Modifier.weight(1f)) {
             val titleStyle = if (compact) AppTheme.typography.titleMedium else AppTheme.typography.titleLarge
-            BasicText(
+            Text(
                 text = stringResource(Res.string.calendar_title),
                 style = titleStyle.copy(color = colors.text),
             )
@@ -289,7 +289,7 @@ internal fun DayHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            BasicText(
+            Text(
                 text = longDate(date),
                 style = AppTheme.typography.titleMedium.copy(color = colors.text),
             )
