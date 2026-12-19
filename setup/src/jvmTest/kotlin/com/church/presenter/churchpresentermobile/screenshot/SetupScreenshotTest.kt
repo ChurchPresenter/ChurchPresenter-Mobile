@@ -4,10 +4,8 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.CertSetupScreen
 import com.church.presenter.churchpresentermobile.ui.ConnectSetupScreen
-import com.church.presenter.churchpresentermobile.ui.ContactOverlay
-import com.church.presenter.churchpresentermobile.ui.ContactScreen
 import com.church.presenter.churchpresentermobile.ui.NOT_CHURCH_PRESENTER
-import com.church.presenter.churchpresentermobile.ui.StatusScreen
+import com.church.presenter.churchpresentermobile.ui.StatusScreenFor
 import com.church.presenter.churchpresentermobile.ui.healthyDesktop
 import com.church.presenter.churchpresentermobile.ui.restrictedDesktop
 import com.church.presenter.churchpresentermobile.ui.statusVm
@@ -29,10 +27,8 @@ class SetupScreenshotTest {
     @Test
     fun statusHealthy() = screenshot("status__healthy") {
         val settings = settings()
-        StatusScreen(
+        StatusScreenFor(
             viewModel = statusVm(settings, body = healthyDesktop),
-            onContinue = {},
-            onOpenSettings = {},
         )
     }
 
@@ -41,30 +37,24 @@ class SetupScreenshotTest {
         // Reachable, but this device may not present or upload — the screen has
         // to say which permissions are missing, not just "connected".
         val settings = settings()
-        StatusScreen(
+        StatusScreenFor(
             viewModel = statusVm(settings, body = restrictedDesktop),
-            onContinue = {},
-            onOpenSettings = {},
         )
     }
 
     @Test
     fun statusNotChurchPresenter() = screenshot("status__not-churchpresenter") {
         val settings = settings()
-        StatusScreen(
+        StatusScreenFor(
             viewModel = statusVm(settings, body = NOT_CHURCH_PRESENTER),
-            onContinue = {},
-            onOpenSettings = {},
         )
     }
 
     @Test
     fun statusUnreachable() = screenshot("status__unreachable") {
         val settings = settings()
-        StatusScreen(
+        StatusScreenFor(
             viewModel = statusVm(settings, body = "", status = HttpStatusCode.ServiceUnavailable),
-            onContinue = {},
-            onOpenSettings = {},
         )
     }
 
@@ -85,17 +75,5 @@ class SetupScreenshotTest {
     @Test
     fun certSetupWithoutFingerprint() = screenshot("cert-setup__no-fingerprint") {
         CertSetupScreen(certFingerprint = null, onDone = {}, onSkip = {})
-    }
-
-    @Test
-    fun contact() = screenshot("contact__form") {
-        ContactScreen()
-    }
-
-    @Test
-    fun contactOverCalendarMode() = screenshot("contact__overlay") {
-        // Calendar mode has no More tab, so Settings' Contact us opens the form over the planner,
-        // with a Back arrow to return to it.
-        ContactOverlay(onClose = {})
     }
 }

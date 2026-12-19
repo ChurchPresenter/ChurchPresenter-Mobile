@@ -19,6 +19,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization)
             implementation(projects.composables)
+            implementation(projects.desktopLink)
             implementation(projects.diagnostics)
             implementation(projects.icons)
             implementation(projects.sharedUi)

@@ -197,14 +197,24 @@ class StatusServiceTest {
     // desktop's connected-devices list at all.
 
     /** The headers a probe sends, with [apiKey] and [deviceName] configured. */
-    private suspend fun probeHeaders(apiKey: String, deviceName: String): io.ktor.http.Headers {
+    private suspend fun probeHeaders(
+        apiKey: String,
+        deviceName: String,
+        appVersion: String = "",
+    ): io.ktor.http.Headers {
         var seen = io.ktor.http.Headers.Empty
         val engine = MockEngine { request ->
             seen = request.headers
             respond("""{"appVersion":"1.4.2"}""", HttpStatusCode.OK)
         }
-        StatusService(baseUrl, apiKey, deviceId = "test-device", client = HttpClient(engine), deviceName = deviceName)
-            .fetchStatus()
+        StatusService(
+            baseUrl,
+            apiKey,
+            deviceId = "test-device",
+            client = HttpClient(engine),
+            deviceName = deviceName,
+            appVersion = appVersion,
+        ).fetchStatus()
         return seen
     }
 
@@ -241,5 +251,15 @@ class StatusServiceTest {
 
         assertNotNull(name)
         assertTrue(name.all { it.code < 128 }, "sent raw: $name")
+    }
+
+    @Test
+    fun `the probe says which version of the app is asking`() = runTest {
+        assertEquals("2.3.0", probeHeaders("", "", appVersion = "2.3.0")[ApiConstants.APP_VERSION_HEADER])
+    }
+
+    @Test
+    fun `the probe sends no version header when the version is unknown`() = runTest {
+        assertNull(probeHeaders("", "")[ApiConstants.APP_VERSION_HEADER])
     }
 }

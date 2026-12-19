@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.StatusService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -60,7 +62,7 @@ class StatusViewModelTest {
     @Test
     fun unauthorizedMapsToUnauthorized() = runVmTestUnconfined {
         val vm = vm { respond("", HttpStatusCode.Unauthorized) }
-        assertIs<StatusUiState.Unauthorized>(vm.settled())
+        assertEquals(HttpStatusCode.Unauthorized.value, assertIs<StatusUiState.Unauthorized>(vm.settled()).httpStatus)
     }
 
     @Test
@@ -362,6 +364,31 @@ class StatusViewModelTest {
             assertEquals(listOf(settings.apiBaseUrl to "new"), probes.drafts)
         } finally {
             tearDown(vm)
+        }
+    }
+
+    // ── With no desktop to ask ───────────────────────────────────────────
+
+    @Test
+    fun withoutADesktopNothingIsProbed() = runVmTestUnconfined {
+        var probes = 0
+        val settings = AppSettings(InMemorySettingsStorage())
+        AppModeHolder.set(settings, AppMode.CALENDAR)
+        try {
+            val vm = StatusViewModel(settings) {
+                val client = mockClient {
+                    probes++
+                    respond("", HttpStatusCode.OK)
+                }
+                StatusService("http://t/api", "", "d", client)
+            }
+            vm.recheck()
+
+            assertEquals(StatusUiState.Loading, vm.uiState.value)
+            assertEquals(0, probes)
+            tearDown(vm)
+        } finally {
+            AppModeHolder.resetForTest()
         }
     }
 }

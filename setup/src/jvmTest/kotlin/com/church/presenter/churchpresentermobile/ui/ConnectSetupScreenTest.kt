@@ -1,8 +1,11 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlin.test.Test
@@ -19,7 +22,7 @@ import kotlin.test.assertTrue
  * leave a wrong address saved: a port outside the valid range accepted, a blank
  * host accepted, or an entry that reports success while writing nothing.
  *
- * There is no camera on this runtime, so [hasCameraAvailable] is false and the
+ * No scanner is provided here, so [LocalQrScanner] has no camera and the
  * screen opens straight onto manual entry — which is the path this covers.
  */
 @OptIn(ExperimentalTestApi::class)
@@ -345,5 +348,46 @@ class ConnectSetupScreenTest {
         click(UiTags.CONNECT_DONE)
 
         assertEquals("10.0.0.1", settings.host)
+    }
+
+    // ── With a camera ────────────────────────────────────────────────────
+
+    /** A camera that reads [code] when [SCAN] is pressed. */
+    private fun ComposeUiTest.showWithCamera(code: String, appSettings: AppSettings) = showScreen {
+        val scanner = QrScanner(hasCamera = true) { onScanned, modifier ->
+            StandardButton(text = SCAN, onClick = { onScanned(code) }, modifier = modifier.testTag(SCAN))
+        }
+        CompositionLocalProvider(LocalQrScanner provides scanner) {
+            ConnectSetupScreen(appSettings = appSettings, onDone = {}, onSkip = {})
+        }
+    }
+
+    @Test
+    fun aScannedCodeConnectsWithoutTyping() = runComposeUiTest {
+        val settings = settings()
+        showWithCamera("churchpresenter://connect?host=10.0.0.7&port=9001", settings)
+        assertFalse(exists(UiTags.CONNECT_HOST), "typing was asked for although there is a camera")
+
+        click(SCAN)
+
+        assertEquals("10.0.0.7", settings.host)
+        assertEquals(9001, settings.port)
+        assertTrue(exists(UiTags.CONNECT_CONNECTED))
+    }
+
+    @Test
+    fun aCodeThatIsNotOursConnectsNothing() = runComposeUiTest {
+        val settings = settings()
+        val before = settings.host
+        showWithCamera("https://example.com/menu", settings)
+
+        click(SCAN)
+
+        assertEquals(before, settings.host)
+        assertFalse(exists(UiTags.CONNECT_CONNECTED))
+    }
+
+    private companion object {
+        const val SCAN = "Scan"
     }
 }

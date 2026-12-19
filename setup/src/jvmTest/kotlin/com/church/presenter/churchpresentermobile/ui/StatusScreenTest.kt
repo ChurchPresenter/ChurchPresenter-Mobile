@@ -1,9 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.ServerStatus
+import com.church.presenter.churchpresentermobile.model.StatusWarning
 import com.church.presenter.churchpresentermobile.network.StatusService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
@@ -15,6 +20,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -57,7 +63,7 @@ class StatusScreenTest {
         onContinue: () -> Unit = {},
         onOpenSettings: () -> Unit = {},
     ) = showScreen {
-        StatusScreen(viewModel = vm, onContinue = onContinue, onOpenSettings = onOpenSettings)
+        StatusScreenFor(viewModel = vm, onContinue = onContinue, onOpenSettings = onOpenSettings)
     }
 
     /** A desktop with content and no restrictions — nothing to warn about. */
@@ -344,5 +350,100 @@ class StatusScreenTest {
             assertFalse(exists(UiTags.STATUS_ALL_GOOD))
             assertFalse(exists(UiTags.STATUS_ERROR))
         }
+    }
+
+    // ── A check that takes its time ──────────────────────────────────────
+
+    private fun ComposeUiTest.showState(
+        state: StatusUiState,
+        twoPane: Boolean = false,
+        onContinue: () -> Unit = {},
+        onOpenSettings: () -> Unit = {},
+    ) = showScreen {
+        StatusScreen(
+            state = state,
+            appVersion = "2.3.0",
+            onRetry = {},
+            onContinue = onContinue,
+            onOpenSettings = onOpenSettings,
+            twoPane = twoPane,
+        )
+    }
+
+    @Test
+    fun aCheckThatHangsOffersAWayOut() = runComposeUiTest {
+        // An address that never answers would otherwise leave a bare spinner forever.
+        mainClock.autoAdvance = false
+        var opened = false
+        showState(StatusUiState.Loading, onOpenSettings = { opened = true })
+        mainClock.advanceTimeByFrame()
+        assertFalse(exists(UiTags.STATUS_OPEN_SETTINGS), "offered before the check had a chance")
+
+        mainClock.advanceTimeBy(6_000L)
+        click(UiTags.STATUS_OPEN_SETTINGS)
+
+        assertTrue(opened)
+    }
+
+    @Test
+    fun aHealthyDesktopMovesOnByItself() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        var continued = 0
+        showState(StatusUiState.Success(ServerStatus(), emptyList()), onContinue = { continued++ })
+        mainClock.advanceTimeBy(1_000L)
+        assertEquals(0, continued, "there was no time to read it")
+
+        mainClock.advanceTimeBy(5_000L)
+
+        assertEquals(1, continued)
+    }
+
+    @Test
+    fun aWarningWaitsForTheOperator() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        var continued = 0
+        showState(
+            StatusUiState.Success(ServerStatus(), listOf(StatusWarning.NoBibles)),
+            onContinue = { continued++ },
+        )
+
+        mainClock.advanceTimeBy(10_000L)
+
+        assertEquals(0, continued)
+    }
+
+    @Test
+    fun onlyWhatTheDesktopHasIsListed() = runComposeUiTest {
+        var state by mutableStateOf(StatusUiState.Success(ServerStatus(bibles = listOf("KJV")), emptyList()))
+        showScreen {
+            StatusScreen(state, appVersion = "2.3.0", onRetry = {}, onContinue = {}, onOpenSettings = {})
+        }
+        assertTrue(isShowing("KJV"))
+        assertFalse(isShowing("Hymns"))
+
+        state = StatusUiState.Success(ServerStatus(songbooks = listOf("Hymns")), emptyList())
+        waitForIdle()
+
+        assertTrue(isShowing("Hymns"))
+        assertFalse(isShowing("KJV"))
+    }
+
+    @Test
+    fun aTabletShowsTheSameAnswers() = runComposeUiTest {
+        var state by mutableStateOf<StatusUiState>(
+            StatusUiState.Success(ServerStatus(songbooks = listOf("Hymns")), emptyList()),
+        )
+        showScreen {
+            StatusScreen(state, "2.3.0", onRetry = {}, onContinue = {}, onOpenSettings = {}, twoPane = true)
+        }
+        assertTrue(isShowing("Hymns"))
+
+        state = StatusUiState.Success(ServerStatus(bibles = listOf("KJV")), listOf(StatusWarning.NoSongbooks))
+        waitForIdle()
+        assertTrue(exists(UiTags.STATUS_WARNINGS))
+
+        state = StatusUiState.Unauthorized(403)
+        waitForIdle()
+        assertTrue(exists(UiTags.STATUS_RETRY))
     }
 }

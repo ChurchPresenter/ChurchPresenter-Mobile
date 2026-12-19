@@ -200,7 +200,7 @@ class SyncOutcomeCardTest {
 
     @Test
     fun aRunningCopyShowsWhatItIsFetching() = runComposeUiTest {
-        val viewModel = songVm(detailDelayMs = 1_000)
+        val viewModel = songVm(desktop = HeldDesktop())
         showSongSync(viewModel)
 
         click(LibraryTags.SYNC_BUTTON)

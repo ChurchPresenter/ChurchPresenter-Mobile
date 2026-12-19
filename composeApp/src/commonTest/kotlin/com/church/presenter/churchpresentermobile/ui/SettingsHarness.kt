@@ -114,13 +114,6 @@ internal fun olderDesktopStatusVm(settings: AppSettings): StatusViewModel =
         )
     }
 
-/** Content and features to report, but this device may not present — warnings *and* information. */
-internal val restrictedWithContent = """
-    {"appVersion":"1.4.2","endpoints":["songs","bible","schedule"],
-     "bibles":["KJV"],"songbooks":["Hymns"],"features":["qa"],
-     "permissions":{"canPresent":false,"canAddToSchedule":true,"canUploadFiles":true}}
-""".trimIndent()
-
 /** Something answered, but it is not ChurchPresenter. */
 internal const val NOT_CHURCH_PRESENTER = """{"message":"hello from nginx"}"""
 
