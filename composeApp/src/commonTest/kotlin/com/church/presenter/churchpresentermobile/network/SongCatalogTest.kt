@@ -11,10 +11,13 @@ import com.church.presenter.churchpresentermobile.model.SectionType
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Runnable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -147,7 +150,49 @@ class SongCatalogTest {
         assertEquals(emptyList(), catalog.listForPlanning())
     }
 
+    @Test
+    fun planningStandaloneUsesTheLibraryAndNeverAsksTheDesktop() = runTest {
+        val catalog = SongCatalog(MutableStateFlow(AppMode.STANDALONE), ForbiddenReader(), libraryWith(localSong()))
+
+        assertEquals(listOf("Amazing Grace"), catalog.listForPlanning().map { it.title })
+    }
+
     // ── Songbooks from the desktop ───────────────────────────────────────
+
+    @Test
+    fun aDesktopWhoseSongbooksFailStillPlansAndKeepsTheOnesSentBefore() = runTest {
+        val store = SongCatalogStore(InMemoryFileStorage())
+        store.replaceAll(listOf(hymnal))
+        val remote = FakeReader(
+            songs = listOf(Song(number = "1", title = "From the desktop")),
+            books = Result.failure(IllegalStateException("too old to have them")),
+        )
+        val catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), remote, catalogStore = store)
+
+        assertEquals(listOf("From the desktop"), catalog.listForPlanning().map { it.title })
+        assertEquals(2, store.songs().size, "the songbooks sent before are not thrown away")
+    }
+
+    @Test
+    fun planningWaitsForASlowDesktopRatherThanUsingTheLibrary() = runTest {
+        val answer = CompletableDeferred<List<Song>>()
+        val slow = object : SongReader by FakeReader() {
+            override suspend fun getSongs(): Result<List<Song>> = Result.success(answer.await())
+            override suspend fun getSongCatalog(): Result<List<CatalogRecord>> {
+                yield()
+                return Result.success(listOf(hymnal))
+            }
+        }
+        val store = SongCatalogStore(InMemoryFileStorage())
+        val catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), slow, libraryWith(localSong()), store)
+
+        val planned = async { catalog.listForPlanning() }
+        yield()
+        answer.complete(listOf(Song(number = "1", title = "From the desktop")))
+
+        assertEquals(listOf("From the desktop"), planned.await().map { it.title })
+        assertEquals(2, store.songs().size)
+    }
 
     private val hymnal = CatalogRecord(
         "Hymnal",
@@ -313,6 +358,22 @@ class SongCatalogTest {
 
         assertTrue(result.isFailure)
         assertIs<NoSuchElementException>(result.exceptionOrNull())
+    }
+
+    @Test
+    fun aRowWithNoIdIsFoundByItsNumberAndTitleTogether() = runTest {
+        // A number alone is not enough: two songbooks may both have a 42.
+        val library = libraryWith(
+            localSong(id = "uuid-1", number = "42", title = "Be Thou My Vision"),
+            localSong(id = "uuid-2", number = "42", title = "Amazing Grace"),
+            localSong(id = "uuid-3", number = "7", title = "Amazing Grace"),
+        )
+        val catalog = SongCatalog(MutableStateFlow(AppMode.STANDALONE), ForbiddenReader(), library)
+
+        val loaded = catalog.detail(Song(number = "42", title = "Amazing Grace")).getOrThrow()
+
+        assertEquals("uuid-2", loaded.deck.slides.first().sourceId)
+        assertTrue(catalog.detail(Song(number = "8", title = "Amazing Grace")).isFailure)
     }
 
     // ── Mode switching ───────────────────────────────────────────────────

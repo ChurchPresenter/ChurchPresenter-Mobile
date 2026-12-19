@@ -127,4 +127,15 @@ class ProjectionRouterTest {
         f.router.sendAction(WsMessageType.CLEAR, "{}", true)
         assertEquals(2, f.remote.calls.size)
     }
+
+    @Test
+    fun `calendar mode projects nothing anywhere and does not complain`() = runTest {
+        val f = Fixture(AppMode.CALENDAR)
+
+        val result = f.router.sendAction(WsMessageType.PROJECT, "{}", false)
+
+        assertTrue(result.isSuccess)
+        assertTrue(f.remote.calls.isEmpty())
+        assertTrue(f.sink.rendered.isEmpty())
+    }
 }

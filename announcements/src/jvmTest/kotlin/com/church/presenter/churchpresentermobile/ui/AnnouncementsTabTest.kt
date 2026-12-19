@@ -47,7 +47,10 @@ class AnnouncementsTabTest {
     }
 
     /** Opens the picker for [group], which starts from a [custom] color the swatches do not have. */
-    private fun ComposeUiTest.openPicker(group: String, custom: AnnouncementsViewModel.() -> Unit): AnnouncementsViewModel {
+    private fun ComposeUiTest.openPicker(
+        group: String,
+        custom: AnnouncementsViewModel.() -> Unit,
+    ): AnnouncementsViewModel {
         val vm = AnnouncementsViewModel(settings, sender).apply(custom)
         showAnnouncements(vm)
         click(UiTags.announceCustomSwatch(group))
