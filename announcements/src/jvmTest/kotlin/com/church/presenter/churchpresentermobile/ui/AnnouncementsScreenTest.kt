@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AnnouncementType
@@ -29,9 +28,6 @@ class AnnouncementsScreenTest {
 
     private fun vmWith(sender: FakeWsSender = FakeWsSender()) =
         AnnouncementsViewModel(AppSettings(InMemorySettingsStorage()), sender)
-
-    private fun ComposeUiTest.showAnnouncements(vm: AnnouncementsViewModel) =
-        showScreen { AnnouncementsScreen(viewModel = vm) }
 
     private fun type(t: AnnouncementType) = UiTags.announceType(t.name)
 
