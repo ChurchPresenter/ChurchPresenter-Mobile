@@ -69,7 +69,9 @@ class QAMistypedAddressTest {
         val vm = QAViewModel(settings, ServerEventService(settings)) {
             QAService(
                 it,
-                mockClient { path -> respond(if (path.endsWith("/status")) "{}" else "[]", HttpStatusCode.OK) },
+                mockClient { path ->
+                    respond(if (path.endsWith("/status")) """{"sessionActive":true}""" else "[]", HttpStatusCode.OK)
+                },
             )
         }
         try {

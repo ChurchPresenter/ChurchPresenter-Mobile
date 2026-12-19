@@ -13,7 +13,7 @@ host pressed.
 |---|---|
 | `network/QAService.kt` | the desktop's `/api/qa` endpoints |
 | `viewmodel/QAViewModel.kt` | the board's state (`QAUiState`), every action on a question, and the author's name |
-| `ui/QAAdminScreen.kt` | the tab: loading, error, the two lists, the question editor and the add dialog |
+| `ui/QAAdminScreen.kt` | the tab, which owns its view model: loading, error, the two lists, the question editor and the add dialog |
 | `ui/QAQuestionCard.kt` | one question, its badge and the actions its status earns it |
 | `ui/ScrollingDialogBody.kt` | a dialog body that scrolls, with a visible thumb |
 

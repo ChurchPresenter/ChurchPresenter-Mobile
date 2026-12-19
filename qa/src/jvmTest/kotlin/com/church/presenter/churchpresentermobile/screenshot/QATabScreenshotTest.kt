@@ -1,13 +1,15 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasTestTag
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.QAService
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
-import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
+import com.church.presenter.churchpresentermobile.ui.UiTags
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -15,11 +17,12 @@ import io.ktor.http.HttpStatusCode
 import kotlin.test.Test
 
 /**
- * The Q&A tab as the app assembles it, through a real [QAViewModel] over a mock
+ * The Q&A tab as the app assembles it, through its real view model over a mock
  * desktop, so the board arrives the way it does in the app — a status call, then
  * the questions — rather than being handed a state object as [QAScreenshotTest]
  * does for the board itself.
  */
+@OptIn(ExperimentalTestApi::class)
 class QATabScreenshotTest {
 
     private val openSession = """{"sessionActive":true,"votingEnabled":true}"""
@@ -33,51 +36,61 @@ class QATabScreenshotTest {
         ]
     """.trimIndent()
 
+    /** The answer arrives on another thread, so without this a picture can be of the spinner. */
+    private val loaded: ComposeUiTest.() -> Boolean = {
+        onAllNodes(hasTestTag(UiTags.QA_LOADING)).fetchSemanticsNodes().isEmpty()
+    }
+
     private fun qaTab(
         statusBody: String = openSession,
         questionsBody: String = questions,
         status: HttpStatusCode = HttpStatusCode.OK,
     ): @Composable () -> Unit {
         val settings = AppSettings(InMemorySettingsStorage())
-        val client = HttpClient(
+        val events = ServerEventService(settings)
+        val engine = {
             MockEngine { request ->
                 when {
                     status != HttpStatusCode.OK -> respond("nope", status)
                     request.url.encodedPath.endsWith("/status") -> respond(statusBody)
                     else -> respond(questionsBody)
                 }
-            },
-        )
-        val viewModel = QAViewModel(
-            appSettings = settings,
-            eventService = ServerEventService(settings),
-            serviceFactory = { QAService(it, client) },
-        )
-        return { QAAdminScreen(viewModel = viewModel) }
+            }
+        }
+        return {
+            QAAdminScreen(
+                appSettings = settings,
+                eventService = events,
+                serviceFactory = { QAService(it, HttpClient(engine())) },
+            )
+        }
     }
 
     @Test
     fun qaTabWithQuestions() = screenshot(
         "qa-tab__open-session",
-        until = { onAllNodes(hasText("grace", substring = true)).fetchSemanticsNodes().isNotEmpty() },
+        until = loaded,
         content = qaTab(),
     )
 
     @Test
     fun qaTabNoQuestions() = screenshot(
         "qa-tab__no-questions",
+        until = loaded,
         content = qaTab(questionsBody = "[]"),
     )
 
     @Test
     fun qaTabSessionClosed() = screenshot(
         "qa-tab__session-closed",
+        until = loaded,
         content = qaTab(statusBody = """{"sessionActive":false,"votingEnabled":false}""", questionsBody = "[]"),
     )
 
     @Test
     fun qaTabDesktopUnreachable() = screenshot(
         "qa-tab__unreachable",
+        until = loaded,
         content = qaTab(status = HttpStatusCode.ServiceUnavailable),
     )
 }

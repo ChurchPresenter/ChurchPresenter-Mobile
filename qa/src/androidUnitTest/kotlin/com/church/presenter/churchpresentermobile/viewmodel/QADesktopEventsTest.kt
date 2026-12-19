@@ -27,7 +27,12 @@ class QADesktopEventsTest {
         val events = mockk<ServerEventService> { every { questionsUpdated } returns announced }
         var questions = "[]"
         val vm = QAViewModel(AppSettings(InMemorySettingsStorage()), events) {
-            QAService(it, mockClient { path -> respond(if (path.endsWith("/status")) "{}" else questions) })
+            QAService(
+                it,
+                mockClient { path ->
+                    respond(if (path.endsWith("/status")) """{"sessionActive":true}""" else questions)
+                },
+            )
         }
         try {
             vm.uiState.first { it is QAUiState.Admin }

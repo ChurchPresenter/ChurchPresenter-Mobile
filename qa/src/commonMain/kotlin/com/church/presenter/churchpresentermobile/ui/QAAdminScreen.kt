@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
 import com.church.presenter.churchpresentermobile.composables.button.SegmentedButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -43,8 +44,11 @@ import com.church.presenter.churchpresentermobile.composables.sheet.BottomSheet
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Question
 import com.church.presenter.churchpresentermobile.model.QuestionStatus
+import com.church.presenter.churchpresentermobile.network.QAService
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.qa_admin_add_question
 import com.church.presenter.churchpresentermobile.strings.qa_admin_add_question_hint
@@ -69,12 +73,23 @@ import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
+/**
+ * The Q&A tab.
+ *
+ * @param settingsSaveToken Goes up each time Settings are saved, which reloads the questions.
+ * @param serviceFactory How the tab reaches the desktop; tests pass a fake one.
+ */
 @Composable
 fun QAAdminScreen(
-    viewModel: QAViewModel,
+    appSettings: AppSettings,
+    eventService: ServerEventService,
     modifier: Modifier = Modifier,
     settingsSaveToken: Int = 0,
+    serviceFactory: (AppSettings) -> QAService = { QAService(it) },
 ) {
+    val viewModel: QAViewModel = viewModel(key = "qa") {
+        QAViewModel(appSettings, eventService, serviceFactory)
+    }
     val colors = LocalAppColors.current
     val uiState by viewModel.uiState.collectAsState()
     val actionError by viewModel.actionError.collectAsState()

@@ -1,5 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -7,7 +11,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.QAService
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.viewmodel.QAViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -65,41 +68,37 @@ class QAAdminScreenTest {
         status: HttpStatusCode = HttpStatusCode.OK,
     ) = FakeQaDesktop(status = status, statusBody = statusJson, questionsBody = questionsJson)
 
-    private fun viewModelFor(desktop: FakeQaDesktop): QAViewModel {
-        val settings = AppSettings(InMemorySettingsStorage())
-        return QAViewModel(
+    private var settingsSaveToken by mutableIntStateOf(0)
+
+    private fun ComposeUiTest.showQa(desktop: FakeQaDesktop) = showScreen {
+        val settings = remember { AppSettings(InMemorySettingsStorage()) }
+        QAAdminScreen(
             appSettings = settings,
-            eventService = ServerEventService(settings),
+            eventService = remember { ServerEventService(settings) },
+            settingsSaveToken = settingsSaveToken,
             serviceFactory = { QAService(it, desktop.client()) },
         )
-    }
-
-    private fun ComposeUiTest.showQa(vm: QAViewModel, settingsSaveToken: Int = 0) = showScreen {
-        QAAdminScreen(viewModel = vm, settingsSaveToken = settingsSaveToken)
     }
 
     // ── Loading ──────────────────────────────────────────────────────────
 
     @Test
     fun theQuestionsArriveOnTheBoard() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { exists(UiTags.qaCard("q1")) }
     }
 
     @Test
     fun theQuestionTextArrivesWithIt() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { isShowing("Why is the sky blue?") }
     }
 
     @Test
     fun aLoadedBoardShowsNoSpinner() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { exists(UiTags.qaCard("q1")) }
         assertFalse(exists(UiTags.QA_LOADING))
@@ -107,8 +106,7 @@ class QAAdminScreenTest {
 
     @Test
     fun aLoadedBoardShowsNoError() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { exists(UiTags.qaCard("q1")) }
         assertFalse(exists(UiTags.QA_ERROR))
@@ -119,8 +117,7 @@ class QAAdminScreenTest {
         // The board needs the questions *and* the session status: which one is
         // live comes from the latter.
         val backend = desktop()
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
 
         awaitThat { backend.requests.any { it.endsWith("/status") } }
         awaitThat { backend.requests.any { it.endsWith("/questions") } }
@@ -130,24 +127,21 @@ class QAAdminScreenTest {
 
     @Test
     fun aRefusedLoadIsReported() = runComposeUiTest {
-        val vm = viewModelFor(desktop(status = HttpStatusCode.Unauthorized))
-        showQa(vm)
+        showQa(desktop(status = HttpStatusCode.Unauthorized))
 
         awaitThat { exists(UiTags.QA_ERROR) }
     }
 
     @Test
     fun aRefusedLoadOffersARetry() = runComposeUiTest {
-        val vm = viewModelFor(desktop(status = HttpStatusCode.Unauthorized))
-        showQa(vm)
+        showQa(desktop(status = HttpStatusCode.Unauthorized))
 
         awaitThat { exists(UiTags.QA_RETRY) }
     }
 
     @Test
     fun aRefusedLoadShowsNoBoard() = runComposeUiTest {
-        val vm = viewModelFor(desktop(status = HttpStatusCode.Unauthorized))
-        showQa(vm)
+        showQa(desktop(status = HttpStatusCode.Unauthorized))
 
         awaitThat { exists(UiTags.QA_ERROR) }
         assertFalse(exists(UiTags.qaTab(0)))
@@ -157,8 +151,7 @@ class QAAdminScreenTest {
     fun aRefusedLoadIsNotShownAsAnEmptyQueue() = runComposeUiTest {
         // "Nothing waiting" would tell the operator there are no questions when
         // the truth is the phone cannot see them.
-        val vm = viewModelFor(desktop(status = HttpStatusCode.InternalServerError))
-        showQa(vm)
+        showQa(desktop(status = HttpStatusCode.InternalServerError))
 
         awaitThat { exists(UiTags.QA_ERROR) }
         assertFalse(exists(UiTags.QA_EMPTY_INCOMING))
@@ -167,8 +160,7 @@ class QAAdminScreenTest {
     @Test
     fun retryingAsksTheDesktopAgain() = runComposeUiTest {
         val backend = desktop(status = HttpStatusCode.Unauthorized)
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
         awaitThat { exists(UiTags.QA_RETRY) }
         val before = backend.requests.size
 
@@ -182,8 +174,7 @@ class QAAdminScreenTest {
         // Exactly the API-key case: the key was wrong, the operator fixed it,
         // and the tab must not stay on the old failure.
         val backend = desktop(status = HttpStatusCode.Unauthorized)
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
         awaitThat { exists(UiTags.QA_ERROR) }
 
         backend.status = HttpStatusCode.OK
@@ -195,8 +186,7 @@ class QAAdminScreenTest {
     @Test
     fun aRecoveredRetryClearsTheError() = runComposeUiTest {
         val backend = desktop(status = HttpStatusCode.Unauthorized)
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
         awaitThat { exists(UiTags.QA_ERROR) }
 
         backend.status = HttpStatusCode.OK
@@ -210,8 +200,8 @@ class QAAdminScreenTest {
     @Test
     fun savingSettingsReloadsTheBoard() = runComposeUiTest {
         val backend = desktop()
-        val vm = viewModelFor(backend)
-        showQa(vm, settingsSaveToken = 1)
+        settingsSaveToken = 1
+        showQa(backend)
 
         awaitThat { backend.requests.count { it.endsWith("/questions") } >= 2 }
     }
@@ -219,8 +209,7 @@ class QAAdminScreenTest {
     @Test
     fun openingWithoutASettingsSaveLoadsOnce() = runComposeUiTest {
         val backend = desktop()
-        val vm = viewModelFor(backend)
-        showQa(vm, settingsSaveToken = 0)
+        showQa(backend)
 
         awaitThat { exists(UiTags.qaCard("q1")) }
         assertEquals(1, backend.requests.count { it.endsWith("/questions") })
@@ -230,12 +219,11 @@ class QAAdminScreenTest {
     fun savingSettingsRecoversARefusedBoard() = runComposeUiTest {
         // The key the operator just entered is why this reload exists.
         val backend = desktop(status = HttpStatusCode.Unauthorized)
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
         awaitThat { exists(UiTags.QA_ERROR) }
 
         backend.status = HttpStatusCode.OK
-        vm.onSettingsSaved()
+        settingsSaveToken++
 
         awaitThat { exists(UiTags.qaCard("q1")) }
     }
@@ -244,8 +232,7 @@ class QAAdminScreenTest {
 
     @Test
     fun theQuestionsStatusDecidesItsTab() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { exists(UiTags.qaCard("q1")) }
         click(UiTags.qaTab(1))
@@ -257,16 +244,14 @@ class QAAdminScreenTest {
         val backend = desktop()
         backend.statusBody =
             """{"sessionActive":true,"displayedQuestionId":"","votingEnabled":true}"""
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
 
         awaitThat { exists(UiTags.qaVotes("q1")) }
     }
 
     @Test
     fun aDesktopWithVotingOffShowsNoVotes() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { exists(UiTags.qaCard("q1")) }
         assertFalse(exists(UiTags.qaVotes("q1")))
@@ -277,16 +262,14 @@ class QAAdminScreenTest {
         val backend = desktop()
         backend.statusBody =
             """{"sessionActive":true,"displayedQuestionId":"q1","votingEnabled":false}"""
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
 
         awaitThat { exists(UiTags.qaBadge("q1", QaBadge.LIVE)) }
     }
 
     @Test
     fun theSubmitterNameSurvivesTheRoundTrip() = runComposeUiTest {
-        val vm = viewModelFor(desktop())
-        showQa(vm)
+        showQa(desktop())
 
         awaitThat { isShowing("Sam") }
     }
@@ -295,8 +278,7 @@ class QAAdminScreenTest {
     fun anEmptyQueueIsShownAsEmptyRatherThanBroken() = runComposeUiTest {
         val backend = desktop()
         backend.questionsBody = "[]"
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
 
         awaitThat { exists(UiTags.QA_EMPTY_INCOMING) }
         assertFalse(exists(UiTags.QA_ERROR))
@@ -308,8 +290,7 @@ class QAAdminScreenTest {
         val backend = desktop()
         backend.questionsBody =
             """[{"id":"q1","text":"Odd one","timestamp":1000,"status":"WHATEVER"}]"""
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
 
         awaitThat { exists(UiTags.qaCard("q1")) }
         assertTrue(exists(UiTags.qaApprove("q1")))
@@ -318,13 +299,13 @@ class QAAdminScreenTest {
     @Test
     fun aRefusedActionIsShownToTheOperator() = runComposeUiTest {
         val backend = desktop()
-        val vm = viewModelFor(backend)
-        showQa(vm)
+        showQa(backend)
         awaitThat { exists(UiTags.qaCard("q1")) }
 
         backend.status = HttpStatusCode.Forbidden
         click(UiTags.qaApprove("q1"))
 
-        awaitThat { vm.actionError.value == null && isShowing("403") }
+        awaitThat { isShowing("403") }
+        awaitThat { !isShowing("403") }
     }
 }
