@@ -711,17 +711,6 @@ private fun StorageChip(
 /** Declaration order must match the segmented-control label order above. */
 private val FILTERS = listOf(LibraryFilter.ALL, LibraryFilter.SONGS, LibraryFilter.ANNOUNCEMENTS)
 
-// ── What the sync chip says ──────────────────────────────────────────────
-//
-// Split out of [SyncChip] because the thresholds are the part that can be
-// wrong, and a composable that reads the wall clock cannot be checked without
-// waiting out an hour. See the seam guidance in AGENT.md.
-
-/** How long ago the library was last synced, in the terms the chip reports. */
-internal data class SyncAge(val bucket: Bucket, val count: Long) {
-    enum class Bucket { NEVER, JUST_NOW, MINUTES, HOURS, DAYS }
-}
-
 /**
  * Reads the stored sync state, falling back to "never synced".
  *
@@ -735,30 +724,6 @@ internal fun readSyncState(storedJson: String): LibrarySyncState = runCatching {
 
 /** Built once: a Json instance per call is slow, and this runs on every Library open. */
 private val syncStateJson = Json { ignoreUnknownKeys = true }
-
-/**
- * Which bucket [state]'s last sync falls into as of [nowMs], and the number to
- * show with it.
- *
- * Coarse on purpose: the operator wants "this morning" or "last week", not a
- * timestamp. A clock that has gone backwards — a device correcting its time, or
- * a sync recorded on another phone — reads as "just now" rather than as a
- * negative age.
- */
-internal fun syncAgeFor(state: LibrarySyncState, nowMs: Long): SyncAge {
-    if (!state.hasEverSynced) return SyncAge(SyncAge.Bucket.NEVER, 0L)
-    val elapsedMs = (nowMs - state.lastSyncEpochMs).coerceAtLeast(0L)
-    return when {
-        elapsedMs < MINUTE_MS -> SyncAge(SyncAge.Bucket.JUST_NOW, 0L)
-        elapsedMs < HOUR_MS -> SyncAge(SyncAge.Bucket.MINUTES, elapsedMs / MINUTE_MS)
-        elapsedMs < DAY_MS -> SyncAge(SyncAge.Bucket.HOURS, elapsedMs / HOUR_MS)
-        else -> SyncAge(SyncAge.Bucket.DAYS, elapsedMs / DAY_MS)
-    }
-}
-
-private const val MINUTE_MS = 60_000L
-private const val HOUR_MS = 3_600_000L
-private const val DAY_MS = 86_400_000L
 
 /**
  * The tablet's arrangement for the Library tab: the list on the left, whatever

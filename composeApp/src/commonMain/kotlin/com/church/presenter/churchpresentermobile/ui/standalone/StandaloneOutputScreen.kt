@@ -54,7 +54,6 @@ import com.church.presenter.churchpresentermobile.model.referenceWidthFraction
 import com.church.presenter.churchpresentermobile.model.showsReference
 import com.church.presenter.churchpresentermobile.model.widthFraction
 import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
-import com.church.presenter.churchpresentermobile.ui.HEX_RADIX
 import com.church.presenter.churchpresentermobile.ui.SCREEN_ASPECT_RATIO
 import org.jetbrains.compose.resources.vectorResource
 
@@ -380,26 +379,7 @@ private fun OutputChordChart(
 /** Chords are drawn smaller than the words they sit over. */
 private const val CHORD_RATIO = 0.55f
 
-/**
- * Parses `#RRGGBB` / `#AARRGGBB`, falling back to [fallback] on anything else.
- *
- * Colors arrive from a theme the user may have typed by hand, so a malformed
- * value must degrade to a readable slide rather than crash the projector.
- */
-internal fun parseHexColor(hex: String, fallback: Color): Color {
-    val cleaned = hex.trim().removePrefix("#")
-    if (cleaned.length != RGB_HEX_LENGTH && cleaned.length != ARGB_HEX_LENGTH) return fallback
-    val value = cleaned.toLongOrNull(HEX_RADIX) ?: return fallback
-    return if (cleaned.length == RGB_HEX_LENGTH) Color(value or OPAQUE_ALPHA) else Color(value)
-}
-
 private const val HIDE_FADE_MS = 450
-
-private const val RGB_HEX_LENGTH = 6
-private const val ARGB_HEX_LENGTH = 8
-
-/** Alpha channel for a `#RRGGBB` color, which carries none of its own. */
-private const val OPAQUE_ALPHA = 0xFF000000L
 
 private const val REFERENCE_ALPHA = 0.72f
 private const val CORNER_ALPHA = 0.45f

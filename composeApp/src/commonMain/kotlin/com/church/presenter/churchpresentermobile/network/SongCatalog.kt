@@ -12,6 +12,7 @@ import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.model.SongDurations
 import com.church.presenter.churchpresentermobile.util.Logger
+import com.church.presenter.churchpresentermobile.viewmodel.PlanningSongs
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -72,7 +73,7 @@ class SongCatalog(
     /** The desktop's songbooks as last received, from the LAN or the relay, for planning away from church. */
     private val catalogStore: SongCatalogStore? = null,
     private val work: CoroutineDispatcher = Dispatchers.Default,
-) {
+) : PlanningSongs {
     /** True when songs are being served from this device rather than a desktop. */
     val isLocal: Boolean
         get() = mode.value == AppMode.STANDALONE && library != null
@@ -127,7 +128,7 @@ class SongCatalog(
      * with the church computer off. The two name a song the same way (`songbook::number`), so
      * the desktop finds either in its own library when the plan comes back.
      */
-    suspend fun listForPlanning(): List<Song> = withContext(work) {
+    override suspend fun listForPlanning(): List<Song> = withContext(work) {
         // Off the main thread: the desktop's catalog is every songbook it has, decoded and then
         // written to disk here, and the calendar's song list froze until it was done.
         if (isLocal) return@withContext list().getOrDefault(emptyList())
@@ -157,7 +158,9 @@ class SongCatalog(
     }
 
     /** How long each song usually runs on the desktop -- what the songbooks carry -- for planning a service. */
-    suspend fun durations(): SongDurations = withContext(work) { catalogStore?.durations() ?: SongDurations.NONE }
+    override suspend fun durations(): SongDurations = withContext(work) {
+        catalogStore?.durations() ?: SongDurations.NONE
+    }
 
     /**
      * Lyrics for [song], plus the deck to project.
