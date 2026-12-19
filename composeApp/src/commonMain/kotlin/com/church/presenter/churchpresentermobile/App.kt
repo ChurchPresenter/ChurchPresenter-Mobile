@@ -165,7 +165,6 @@ import com.church.presenter.churchpresentermobile.util.RemoteConfig
 import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
 import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
-import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
@@ -494,9 +493,6 @@ fun App(
     }
     val scheduleViewModel: ScheduleViewModel = viewModel(key = isDemoMode.toString()) {
         ScheduleViewModel(appSettings, eventService, isDemoMode)
-    }
-    val announcementsViewModel: AnnouncementsViewModel = viewModel(key = "announcements") {
-        AnnouncementsViewModel(appSettings, projectionRouter)
     }
     val mediaViewModel: MediaViewModel = viewModel(key = "media") {
         MediaViewModel(appSettings, eventService, projectionRouter)
@@ -889,12 +885,6 @@ fun App(
             mediaViewModel.setSource(MediaSource.URL)
             mediaViewModel.setUrl(it)
             pendingMediaUrl = null
-        }
-    }
-    LaunchedEffect(pendingAnnouncement) {
-        pendingAnnouncement?.let {
-            announcementsViewModel.preload(it)
-            pendingAnnouncement = null
         }
     }
 
@@ -1302,8 +1292,11 @@ fun App(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     MoreDestination.ANNOUNCEMENTS -> AnnouncementsScreen(
-                                        viewModel = announcementsViewModel,
+                                        appSettings = appSettings,
+                                        eventService = projectionRouter,
                                         modifier = Modifier.fillMaxSize(),
+                                        pendingItem = pendingAnnouncement,
+                                        onPendingItemTaken = { pendingAnnouncement = null },
                                     )
                                     // Standalone only: what this device itself has projected.
                                     MoreDestination.REPORT -> CcliReportScreen(

@@ -340,7 +340,7 @@ jobs:
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :web:screenshotTest --continue
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :web:screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
@@ -350,6 +350,7 @@ jobs:
           name: screenshot-diffs
           path: |
             composeApp/build/outputs/roborazzi/
+            announcements/build/outputs/roborazzi/
             composables/build/outputs/roborazzi/
             calendar/build/outputs/roborazzi/
             canvas/build/outputs/roborazzi/
@@ -366,6 +367,7 @@ jobs:
           retention-days: 7
           path: |
             composeApp/build/test-results/screenshotTest/
+            announcements/build/test-results/screenshotTest/
             composables/build/test-results/screenshotTest/
             calendar/build/test-results/screenshotTest/
             canvas/build/test-results/screenshotTest/
@@ -378,7 +380,7 @@ jobs:
       # branch: goldens are the thing being reviewed.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :web:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :web:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -427,6 +429,13 @@ jobs:
         with:
           name: web-screenshots-linux
           path: web/screenshots/
+          if-no-files-found: error
+      - name: Upload recorded announcements goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: announcements-screenshots-linux
+          path: announcements/screenshots/
           if-no-files-found: error
 
   # The Gradle build's resolved dependency graph, submitted to GitHub so Dependabot alerts cover it (a

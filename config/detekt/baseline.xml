@@ -8,7 +8,6 @@
     <ID>CyclomaticComplexMethod:ServerEventService.kt$ServerEventService$override suspend fun sendAction(type: String, payloadJson: String, fireAndForget: Boolean): Result&lt;Unit&gt;</ID>
     <ID>CyclomaticComplexMethod:ServerEventService.kt$ServerEventService$suspend fun listen()</ID>
     <ID>CyclomaticComplexMethod:SpbParser.kt$SpbParser$fun parse(text: String, fileName: String = ""): ParsedBible</ID>
-    <ID>LongMethod:AnnouncementsScreen.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun AnnouncementsScreen( viewModel: AnnouncementsViewModel, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:App.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable @Preview fun App( appSettings: AppSettings = remember { AppSettings() }, onLaunchPing: (String) -&gt; Unit = { PingReporter.pingOnOpen(it) }, )</ID>
     <ID>LongMethod:BibleSyncSection.kt$@Composable internal fun BibleSyncSection( bibles: LocalBibleRepository, settings: AppSettings, /** Supplied by tests only; the sheet owns its own otherwise. */ providedViewModel: BibleSyncViewModel? = null, providedChoice: BibleChoiceViewModel? = null, )</ID>
     <ID>LongMethod:CertSetupScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CertSetupScreen( certFingerprint: String? = null, onDone: () -&gt; Unit, onSkip: () -&gt; Unit, )</ID>
@@ -42,7 +41,6 @@
     <ID>TooGenericExceptionThrown:ServerEventService.kt$ServerEventService$throw Exception("WebSocket send timed out — connection may be broken")</ID>
     <ID>TooGenericExceptionThrown:StatusServiceTest.kt$StatusServiceTest$throw RuntimeException("Connect timeout has expired")</ID>
     <ID>TooGenericExceptionThrown:StatusViewModelTest.kt$StatusViewModelTest$throw RuntimeException("Connect timeout has expired")</ID>
-    <ID>TooManyFunctions:AnnouncementsScreen.kt$com.church.presenter.churchpresentermobile.ui.AnnouncementsScreen.kt</ID>
     <ID>TooManyFunctions:AnnouncementsViewModel.kt$AnnouncementsViewModel : ViewModel</ID>
     <ID>TooManyFunctions:AppNavigationRules.kt$com.church.presenter.churchpresentermobile.AppNavigationRules.kt</ID>
     <ID>TooManyFunctions:BibleViewModel.kt$BibleViewModel : ViewModel</ID>

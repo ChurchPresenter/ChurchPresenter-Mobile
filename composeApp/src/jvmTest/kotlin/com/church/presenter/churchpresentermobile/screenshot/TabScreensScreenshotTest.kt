@@ -4,13 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.hasText
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.ServerEventService
-import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.AnnouncementsScreen
 import com.church.presenter.churchpresentermobile.ui.BibleScreen
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SongsTable
-import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import kotlin.test.Test
 
@@ -69,13 +66,6 @@ class TabScreensScreenshotTest {
             appSettings = settings(),
             isDemoMode = true,
             settingsSaveToken = 0,
-        )
-    }
-
-    @Test
-    fun announcements() = screenshot("announcements__initial") {
-        AnnouncementsScreen(
-            viewModel = AnnouncementsViewModel(settings(), FakeWsSender()),
         )
     }
 }

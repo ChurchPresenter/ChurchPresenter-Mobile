@@ -36,10 +36,6 @@ class AnnouncementStylingTest {
     private fun vm(): AnnouncementsViewModel =
         AnnouncementsViewModel(AppSettings(InMemorySettingsStorage()), FakeWsSender())
 
-    private fun ComposeUiTest.showComposer(viewModel: AnnouncementsViewModel) = showScreen {
-        AnnouncementsScreen(viewModel = viewModel)
-    }
-
     /**
      * Presses one end of the stepper tagged [tag]: the plus when [up], else the minus.
      *
@@ -63,14 +59,14 @@ class AnnouncementStylingTest {
 
     @Test
     fun aTextNoticeAsksForWords() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.ANNOUNCE_TEXT))
     }
 
     @Test
     fun aTextNoticeAsksForNoTimes() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertFalse(exists(UiTags.ANNOUNCE_COUNTDOWN_FIELDS))
         assertFalse(exists(UiTags.ANNOUNCE_UNTIL_FIELDS))
@@ -78,7 +74,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aCountdownAsksForADuration() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNTDOWN)
 
@@ -87,7 +83,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aCountdownAsksForHoursMinutesAndSeconds() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNTDOWN)
 
@@ -98,7 +94,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aCountdownAsksForNoWords() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNTDOWN)
 
@@ -107,7 +103,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aCountdownToATimeAsksForThatTime() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
 
@@ -116,7 +112,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aCountdownToATimeAsksForAnHourAndAMinute() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
 
@@ -128,7 +124,7 @@ class AnnouncementStylingTest {
     fun aCountdownToATimeAsksForNoDuration() = runComposeUiTest {
         // The two are different questions; showing both would let the operator
         // fill in one and have the other sent.
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
 
@@ -137,7 +133,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aClockAsksForNothingButExplainsItself() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.CLOCK)
 
@@ -147,7 +143,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aCountUpAsksForNothingButExplainsItself() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNT_UP)
 
@@ -156,7 +152,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun aClockAsksForNoTimes() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.CLOCK)
 
@@ -167,7 +163,7 @@ class AnnouncementStylingTest {
     @Test
     fun goingBackToTextAsksForWordsAgain() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
         chooseType(AnnouncementType.TEXT)
@@ -177,7 +173,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun everyKindOfNoticeIsOffered() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         AnnouncementType.entries.forEach { type ->
             assertTrue(exists(UiTags.announceType(type.name)), "missing ${type.name}")
@@ -191,7 +187,7 @@ class AnnouncementStylingTest {
         // The default a service actually uses; starting at zero would mean
         // every countdown began with the operator tapping.
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
         assertEquals(0, viewModel.form.value.hours)
@@ -201,7 +197,7 @@ class AnnouncementStylingTest {
     @Test
     fun addingMinutesRaisesTheCountdown() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
         val before = viewModel.form.value.minutes
@@ -213,7 +209,7 @@ class AnnouncementStylingTest {
     @Test
     fun addingMinutesTwiceRaisesItTwice() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
         val before = viewModel.form.value.minutes
@@ -226,7 +222,7 @@ class AnnouncementStylingTest {
     @Test
     fun takingMinutesOffLowersTheCountdown() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         val before = viewModel.form.value.minutes
         step(UiTags.ANNOUNCE_MINUTES, up = true)
@@ -241,7 +237,7 @@ class AnnouncementStylingTest {
     fun aCountdownNeverGoesBelowZero() = runComposeUiTest {
         // A negative duration is not a countdown the desktop can run.
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         repeat(10) { step(UiTags.ANNOUNCE_MINUTES, up = false) }
 
@@ -251,7 +247,7 @@ class AnnouncementStylingTest {
     @Test
     fun secondsStopAtFiftyNine() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         repeat(62) { step(UiTags.ANNOUNCE_SECONDS, up = true) }
 
@@ -261,7 +257,7 @@ class AnnouncementStylingTest {
     @Test
     fun hoursStopAtTwentyThree() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         repeat(26) { step(UiTags.ANNOUNCE_HOURS, up = true) }
 
@@ -271,7 +267,7 @@ class AnnouncementStylingTest {
     @Test
     fun theStepperShowsTheNumberItHolds() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
         repeat(3) { step(UiTags.ANNOUNCE_MINUTES, up = true) }
@@ -283,7 +279,7 @@ class AnnouncementStylingTest {
     @Test
     fun eachStepperMovesOnlyItsOwnNumber() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
 
         val minutes = viewModel.form.value.minutes
@@ -298,7 +294,7 @@ class AnnouncementStylingTest {
     @Test
     fun theTargetHourStopsAtTwentyThree() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
         repeat(30) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = true) }
 
@@ -308,7 +304,7 @@ class AnnouncementStylingTest {
     @Test
     fun theTargetMinuteStopsAtFiftyNine() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
         repeat(65) { step(UiTags.ANNOUNCE_TARGET_MINUTE, up = true) }
 
@@ -318,7 +314,7 @@ class AnnouncementStylingTest {
     @Test
     fun theTargetTimeNeverGoesBelowMidnight() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
         repeat(20) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = false) }
 
@@ -329,7 +325,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun theFontSizeStepperIsOffered() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.ANNOUNCE_FONT_SIZE))
     }
@@ -338,7 +334,7 @@ class AnnouncementStylingTest {
     fun theFontSizeGoesUpInStepsOfFour() = runComposeUiTest {
         // Four keeps the ladder short enough to walk with a thumb.
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         val before = viewModel.form.value.fontSize
 
         step(UiTags.ANNOUNCE_FONT_SIZE, up = true)
@@ -349,7 +345,7 @@ class AnnouncementStylingTest {
     @Test
     fun theFontSizeGoesDownInStepsOfFour() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         val before = viewModel.form.value.fontSize
 
         step(UiTags.ANNOUNCE_FONT_SIZE, up = false)
@@ -360,7 +356,7 @@ class AnnouncementStylingTest {
     @Test
     fun theFontSizeStopsAtOneSixty() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         repeat(60) { step(UiTags.ANNOUNCE_FONT_SIZE, up = true) }
 
         assertEquals(160, viewModel.form.value.fontSize)
@@ -370,7 +366,7 @@ class AnnouncementStylingTest {
     fun theFontSizeStopsAtSixteen() = runComposeUiTest {
         // Below this nobody at the back can read it.
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         repeat(60) { step(UiTags.ANNOUNCE_FONT_SIZE, up = false) }
 
         assertEquals(16, viewModel.form.value.fontSize)
@@ -380,14 +376,14 @@ class AnnouncementStylingTest {
 
     @Test
     fun theTextColourSwatchesAreOffered() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.announceCustomSwatch("text")))
     }
 
     @Test
     fun theBackgroundColourSwatchesAreOffered() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.announceCustomSwatch("background")))
     }
@@ -395,7 +391,7 @@ class AnnouncementStylingTest {
     @Test
     fun pickingATextColourKeepsIt() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         val swatch = TEXT_SWATCHES.last()
 
         click(UiTags.announceSwatch("text", swatch))
@@ -406,7 +402,7 @@ class AnnouncementStylingTest {
     @Test
     fun pickingABackgroundColourKeepsIt() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         val swatch = BG_SWATCHES.last()
 
         click(UiTags.announceSwatch("background", swatch))
@@ -417,7 +413,7 @@ class AnnouncementStylingTest {
     @Test
     fun aTextColourDoesNotChangeTheBackground() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         val before = viewModel.form.value.backgroundColor
 
         click(UiTags.announceSwatch("text", TEXT_SWATCHES.last()))
@@ -427,14 +423,14 @@ class AnnouncementStylingTest {
 
     @Test
     fun noColourPickerIsOpenToBeginWith() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertFalse(exists(UiTags.COLOR_PICKER))
     }
 
     @Test
     fun theCustomTileOpensTheColourPicker() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         click(UiTags.announceCustomSwatch("text"))
 
@@ -443,21 +439,21 @@ class AnnouncementStylingTest {
 
     @Test
     fun theAnimationChoiceIsOffered() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.ANNOUNCE_ANIMATION))
     }
 
     @Test
     fun theAnimationMenuIsClosedToBeginWith() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertFalse(exists(UiTags.announceAnimation(AnnouncementAnimation.entries.last().name)))
     }
 
     @Test
     fun tappingTheAnimationOpensItsMenu() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         click(UiTags.ANNOUNCE_ANIMATION)
 
@@ -466,7 +462,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun theAnimationMenuListsEveryOption() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         click(UiTags.ANNOUNCE_ANIMATION)
 
@@ -478,7 +474,7 @@ class AnnouncementStylingTest {
     @Test
     fun choosingAnAnimationKeepsIt() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         val choice = AnnouncementAnimation.entries.last()
         click(UiTags.ANNOUNCE_ANIMATION)
 
@@ -489,7 +485,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun choosingAnAnimationClosesTheMenu() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
         val choice = AnnouncementAnimation.entries.last()
         click(UiTags.ANNOUNCE_ANIMATION)
 
@@ -500,7 +496,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun theAnimationDurationSliderIsOffered() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.ANNOUNCE_DURATION))
     }
@@ -509,14 +505,14 @@ class AnnouncementStylingTest {
 
     @Test
     fun aPreviewIsAlwaysShown() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         assertTrue(exists(UiTags.ANNOUNCE_PREVIEW))
     }
 
     @Test
     fun thePreviewShowsTheWordsBeingTyped() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         type(UiTags.ANNOUNCE_TEXT, "Welcome to church")
 
@@ -526,7 +522,7 @@ class AnnouncementStylingTest {
     @Test
     fun thePreviewShowsACountdownAsATime() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         repeat(20) { step(UiTags.ANNOUNCE_MINUTES, up = false) }
 
@@ -538,7 +534,7 @@ class AnnouncementStylingTest {
     @Test
     fun thePreviewCountsTheHoursToo() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN)
         repeat(20) { step(UiTags.ANNOUNCE_MINUTES, up = false) }
 
@@ -549,7 +545,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun thePreviewShowsAClockAsAClock() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.CLOCK)
 
@@ -558,7 +554,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun thePreviewShowsACountUpFromZero() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         chooseType(AnnouncementType.COUNT_UP)
 
@@ -568,7 +564,7 @@ class AnnouncementStylingTest {
     @Test
     fun thePreviewShowsTheTimeBeingCountedTo() = runComposeUiTest {
         val viewModel = vm()
-        showComposer(viewModel)
+        showAnnouncements(viewModel)
         chooseType(AnnouncementType.COUNTDOWN_TO_TIME)
         repeat(20) { step(UiTags.ANNOUNCE_TARGET_HOUR, up = false) }
 
@@ -579,7 +575,7 @@ class AnnouncementStylingTest {
 
     @Test
     fun thePreviewSurvivesAnEmptyNotice() = runComposeUiTest {
-        showComposer(vm())
+        showAnnouncements(vm())
 
         type(UiTags.ANNOUNCE_TEXT, "")
 

@@ -1,0 +1,85 @@
+plugins {
+    id("cp.kmp-module")
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
+}
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(projects.coreModels)
+            api(projects.desktopLink)
+            api(projects.settings)
+            implementation(libs.androidx.lifecycle.viewmodelCompose)
+            implementation(libs.compose.components.resources)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.ui)
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization)
+            implementation(projects.composables)
+            implementation(projects.diagnostics)
+            implementation(projects.httpClient)
+            implementation(projects.icons)
+            implementation(projects.sharedUi)
+            implementation(projects.strings)
+            implementation(projects.theme)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        jvmTest.dependencies {
+            implementation(compose.desktop.currentOs)
+            implementation(libs.compose.ui.test)
+            implementation(libs.roborazzi.composeDesktop)
+        }
+        matching { "Test" in it.name }.configureEach {
+            languageSettings.optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
+        }
+        jvmTest {
+            languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
+        }
+    }
+}
+
+compose.resources {
+    generateResClass = never
+}
+
+// The goldens in announcements/screenshots are recorded on Linux by the Tests workflow's record run, never
+// on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
+val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
+
+tasks.withType<AbstractTestTask>().configureEach {
+    if (name != "screenshotTest") filter.excludeTestsMatching(screenshotTestPackage)
+}
+
+val recordScreenshots = providers.gradleProperty("record").isPresent
+
+tasks.register<Test>("screenshotTest") {
+    group = "verification"
+    description = "Renders the Announcements tab in every state and diffs it against the committed golden."
+
+    val jvmTestCompilation = kotlin.targets.getByName("jvm").compilations.getByName("test")
+    testClassesDirs = jvmTestCompilation.output.classesDirs
+    classpath = jvmTestCompilation.output.allOutputs + (jvmTestCompilation.runtimeDependencyFiles ?: files())
+    filter.includeTestsMatching(screenshotTestPackage)
+
+    // Read inside the test JVM: set on the command line they would reach only the daemon.
+    systemProperty("roborazzi.test.record", recordScreenshots.toString())
+    systemProperty("roborazzi.test.verify", (!recordScreenshots).toString())
+    systemProperty("roborazzi.test.compare", (!recordScreenshots).toString())
+    systemProperty("roborazzi.output.dir", layout.buildDirectory.dir("outputs/roborazzi").get().asFile.path)
+
+    // The goldens are the input when verifying, so an edited PNG re-runs the task.
+    if (recordScreenshots) {
+        outputs.upToDateWhen { false }
+    } else {
+        inputs.dir(layout.projectDirectory.dir("screenshots"))
+            .withPropertyName("goldens")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    }
+    maxParallelForks = 1
+}

@@ -859,6 +859,7 @@ kotlin {
             implementation(libs.ktor.client.websockets)
             implementation(libs.ktor.serialization.json)
             implementation(libs.qrose)
+            implementation(projects.announcements)
             implementation(projects.bibleFormats)
             implementation(projects.calendar)
             implementation(projects.calendarCore)
