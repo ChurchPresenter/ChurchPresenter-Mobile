@@ -635,7 +635,7 @@ images they are compared against live in `composeApp/screenshots/`, committed.
   gh run download <run-id> -n screenshots-linux -D /tmp/goldens   # refuses to overwrite in place
   cp -R /tmp/goldens/. composeApp/screenshots/
   # modules with goldens of their own upload them separately: composables-screenshots-linux,
-  # calendar-screenshots-linux, canvas-screenshots-linux -> <module>/screenshots/
+  # calendar-screenshots-linux, canvas-screenshots-linux, qa-screenshots-linux -> <module>/screenshots/
   git diff --stat <base-commit> -- composeApp/screenshots   # only the screens you changed should differ
   ```
 
