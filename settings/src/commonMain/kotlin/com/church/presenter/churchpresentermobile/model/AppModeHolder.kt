@@ -57,4 +57,9 @@ object AppModeHolder {
     fun resetForTest() {
         _mode.value = AppMode.REMOTE
     }
+
+    /** Test hook — puts the app in [mode] even where [supportsStandalone] is false, as on the test JVM. */
+    fun setForTest(mode: AppMode) {
+        _mode.value = mode
+    }
 }

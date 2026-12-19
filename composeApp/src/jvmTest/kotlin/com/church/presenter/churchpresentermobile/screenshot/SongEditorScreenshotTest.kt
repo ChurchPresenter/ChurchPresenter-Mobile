@@ -37,7 +37,14 @@ class SongEditorScreenshotTest {
 
     private fun songEditor(song: LocalSong? = null): @Composable () -> Unit {
         val repository = libraryOf(songs = listOfNotNull(song))
-        return { SongEditorScreen(repository = repository, songId = song?.id, onClose = {}, output = { StandaloneOutputScreen(it) }) }
+        return {
+            SongEditorScreen(
+                repository = repository,
+                songId = song?.id,
+                onClose = {},
+                output = { StandaloneOutputScreen(it) },
+            )
+        }
     }
 
     @Test

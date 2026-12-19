@@ -18,7 +18,9 @@ import com.church.presenter.churchpresentermobile.model.LibraryValidation
 import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.model.ValidationResult
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.editor_field_author
 import com.church.presenter.churchpresentermobile.strings.editor_field_book
+import com.church.presenter.churchpresentermobile.strings.editor_field_copyright
 import com.church.presenter.churchpresentermobile.strings.editor_field_number
 import com.church.presenter.churchpresentermobile.strings.editor_preview
 import com.church.presenter.churchpresentermobile.strings.editor_sections
@@ -48,6 +50,25 @@ internal fun NumberAndBook(
             onValueChange = { onBook(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
             modifier = Modifier.weight(2f).testTag(LibraryTags.FIELD_BOOK),
             label = stringResource(Res.string.editor_field_book),
+        )
+    }
+}
+
+/** Who wrote a song and who holds its copyright. */
+@Composable
+internal fun CreditFields(song: LocalSong, onAuthor: (String) -> Unit, onCopyright: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
+        TextField(
+            value = (song.author.orEmpty()).take(LibraryValidation.MAX_FIELD_CHARS),
+            onValueChange = { onAuthor(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
+            modifier = Modifier.testTag(LibraryTags.FIELD_AUTHOR),
+            label = stringResource(Res.string.editor_field_author),
+        )
+        TextField(
+            value = (song.copyright.orEmpty()).take(LibraryValidation.MAX_FIELD_CHARS),
+            onValueChange = { onCopyright(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
+            modifier = Modifier.testTag(LibraryTags.FIELD_COPYRIGHT),
+            label = stringResource(Res.string.editor_field_copyright),
         )
     }
 }

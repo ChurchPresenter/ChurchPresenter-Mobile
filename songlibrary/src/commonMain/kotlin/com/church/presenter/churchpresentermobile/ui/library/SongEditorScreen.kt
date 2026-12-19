@@ -54,8 +54,6 @@ import com.church.presenter.churchpresentermobile.strings.editor_cancel
 import com.church.presenter.churchpresentermobile.strings.editor_discard_body
 import com.church.presenter.churchpresentermobile.strings.editor_discard_confirm
 import com.church.presenter.churchpresentermobile.strings.editor_discard_title
-import com.church.presenter.churchpresentermobile.strings.editor_field_author
-import com.church.presenter.churchpresentermobile.strings.editor_field_copyright
 import com.church.presenter.churchpresentermobile.strings.editor_field_title
 import com.church.presenter.churchpresentermobile.strings.editor_keep_editing
 import com.church.presenter.churchpresentermobile.strings.editor_move_down
@@ -81,8 +79,8 @@ import org.jetbrains.compose.resources.vectorResource
 /**
  * Creates and edits a song held on this device.
  *
- * The preview strip is the point of the screen: [output] draws it as the TV would, so an author sees a section that will
- * not fit *while typing it* rather than discovering it mid-service.
+ * The preview strip is the point of the screen: [output] draws it as the TV would, so an
+ * author sees a section that will not fit *while typing it* rather than discovering it mid-service.
  *
  * @param output Draws a slide the way the audience screen does. A slot, because the output belongs to the app.
  */
@@ -153,20 +151,7 @@ fun SongEditorScreen(
                 )
             }
             item {
-                TextField(
-                    value = (song.author.orEmpty()).take(LibraryValidation.MAX_FIELD_CHARS),
-                    onValueChange = { viewModel.setSongAuthor(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
-                    modifier = Modifier.testTag(LibraryTags.FIELD_AUTHOR),
-                    label = stringResource(Res.string.editor_field_author),
-                )
-            }
-            item {
-                TextField(
-                    value = (song.copyright.orEmpty()).take(LibraryValidation.MAX_FIELD_CHARS),
-                    onValueChange = { viewModel.setSongCopyright(it.take(LibraryValidation.MAX_FIELD_CHARS)) },
-                    modifier = Modifier.testTag(LibraryTags.FIELD_COPYRIGHT),
-                    label = stringResource(Res.string.editor_field_copyright),
-                )
+                CreditFields(song, onAuthor = viewModel::setSongAuthor, onCopyright = viewModel::setSongCopyright)
             }
 
             item { PreviewStrip { output(preview) } }

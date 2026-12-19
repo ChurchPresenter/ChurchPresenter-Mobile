@@ -5,6 +5,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 
 class AppModeHolderTest {
 
@@ -51,5 +52,13 @@ class AppModeHolderTest {
 
         assertEquals(AppMode.REMOTE, AppModeHolder.mode.value)
         assertEquals(AppMode.REMOTE, settings.appMode)
+    }
+
+    @Test
+    fun `the test hook sets a mode whatever the platform supports`() {
+        AppModeHolder.setForTest(AppMode.STANDALONE)
+
+        assertEquals(AppMode.STANDALONE, AppModeHolder.mode.value)
+        assertFalse(AppModeHolder.hasDesktop)
     }
 }

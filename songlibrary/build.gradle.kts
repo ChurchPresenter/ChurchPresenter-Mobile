@@ -30,6 +30,7 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)
+            implementation(project(":bible-formats"))
         }
         jvmTest.dependencies {
             implementation(compose.desktop.currentOs)

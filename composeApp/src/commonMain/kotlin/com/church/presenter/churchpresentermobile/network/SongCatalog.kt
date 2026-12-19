@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.network
 
-import com.church.presenter.churchpresentermobile.calendar.sync.CatalogRecord
 import com.church.presenter.churchpresentermobile.calendar.sync.SongCatalogStore
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.AppMode

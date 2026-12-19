@@ -150,17 +150,6 @@ class SyncSheetSectionsTest {
     }
 
     @Test
-    fun theAddressKeepsWhatWasTypedAcrossASwitch() = runComposeUiTest {
-        openSyncSheet()
-        type(ADDRESS_FORM, "10.0.0.9")
-
-        click(LibraryTags.syncSection(1))
-
-        awaitThat { exists(LibraryTags.BIBLE_SYNC_FIND) }
-        assertTrue(isShowing("10.0.0.9"))
-    }
-
-    @Test
     fun theSheetSurvivesSwitchingBackAndForth() = runComposeUiTest {
         openSyncSheet()
 

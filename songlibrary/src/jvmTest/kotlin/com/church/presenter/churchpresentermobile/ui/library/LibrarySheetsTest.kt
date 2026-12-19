@@ -85,7 +85,7 @@ class LibrarySheetsTest {
         click(LibraryTags.SYNC_CHIP)
 
         awaitThat { exists(LibraryTags.SYNC_BUTTON) }
-        assertTrue(exists(com.church.presenter.churchpresentermobile.ui.UiTags.ADDRESS_HOST))
+        assertTrue(exists(ADDRESS_FORM))
     }
 
     @Test
