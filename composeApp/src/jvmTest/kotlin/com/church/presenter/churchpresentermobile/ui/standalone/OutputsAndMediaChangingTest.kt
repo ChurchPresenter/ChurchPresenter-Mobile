@@ -22,8 +22,8 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.LocalVideo
+import com.church.presenter.churchpresentermobile.model.MirroringRoute
 import com.church.presenter.churchpresentermobile.model.SlideKind
-import com.church.presenter.churchpresentermobile.present.MirroringRoute
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.VideoTransport
@@ -261,6 +261,6 @@ class OutputsAndMediaChangingTest {
         click(StandaloneTags.backdrop(2))
         awaitThat { exists(StandaloneTags.BACKDROP_VIDEOS) && !exists(StandaloneTags.BACKDROP_PHOTOS) }
         click(StandaloneTags.backdropVideo("v0"))
-        awaitThat { f.engine.theme.value.backdropUrl?.endsWith("/v0.mp4") == true }
+        awaitThat { f.engine.backdropUrl.value?.endsWith("/v0.mp4") == true }
     }
 }

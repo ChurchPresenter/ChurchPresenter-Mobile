@@ -184,6 +184,54 @@ class BibleScreensChangingTest {
     }
 
     @Test
+    fun anOpenChapterReportsToWhoeverIsListeningNow() = runComposeUiTest {
+        var listener by mutableStateOf("before")
+        var theme by mutableStateOf(ThemeMode.DARK)
+        var live by mutableStateOf<Int?>(null)
+        var verses by mutableStateOf(listOf(long, short))
+        val told = mutableListOf<String>()
+        setContent {
+            AppTheme(themeMode = theme) {
+                val name = listener
+                BibleVersesPane(
+                    book = genesis,
+                    selectedChapter = 1,
+                    verses = verses,
+                    isProjecting = live != null,
+                    selectedVerseIndices = setOfNotNull(live),
+                    projectedVerseIndex = live,
+                    onChapterSelect = { told += "$name chapter $it" },
+                    onVerseToggleSelection = { told += "$name verse $it" },
+                    onToggleProjecting = { told += "$name cast" },
+                    onAddToSchedule = { told += "$name add" },
+                    splitsLongVerses = true,
+                    onVerseHalfTap = { index, half -> told += "$name half $index/$half" },
+                )
+            }
+        }
+        live = 1
+        theme = ThemeMode.LIGHT
+        listener = "after"
+        waitForIdle()
+        tagged(UiTags.bibleVerse(1)).assertIsSelected()
+
+        click(UiTags.bibleVerseHalf(0, 1))
+        click(UiTags.bibleVerse(1))
+        click(UiTags.FAB_CAST)
+        click(UiTags.FAB_ADD_TO_SCHEDULE)
+        assertEquals(listOf("after half 0/1", "after verse 1", "after cast", "after add"), told)
+
+        live = 0
+        waitForIdle()
+        tagged(UiTags.bibleVerseHalf(0, 0)).assertIsSelected()
+        verses = emptyList()
+        awaitThat { exists(UiTags.BIBLE_NO_VERSES) }
+        theme = ThemeMode.DARK
+        verses = listOf(short)
+        awaitThat { exists(UiTags.bibleVerse(0)) && !exists(UiTags.BIBLE_NO_VERSES) }
+    }
+
+    @Test
     fun theGridRedrawsForAnotherBookAndAnotherOpenChapter() = runComposeUiTest {
         var book by mutableStateOf(BibleBook(name = "Ruth", chapterTotal = 4))
         var open by mutableStateOf<Int?>(1)
