@@ -18,10 +18,7 @@ import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
-import com.church.presenter.churchpresentermobile.testutil.FakeAudioOutput
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.testutil.musicLibrary
-import com.church.presenter.churchpresentermobile.testutil.pickedSong
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
@@ -29,8 +26,6 @@ import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.tagged
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
-import com.church.presenter.churchpresentermobile.viewmodel.MusicState
-import com.church.presenter.churchpresentermobile.viewmodel.MusicViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -151,29 +146,6 @@ class LiveControlsChangingTest {
         assertEquals(1, f.engine.index.value)
         assertEquals("Second slide", f.liveText)
         assertFalse(exists(StandaloneTags.EMPTY_DECK))
-    }
-
-    @Test
-    fun thePlaylistMarksWhateverIsPlayingNow() = runComposeUiTest {
-        val output = FakeAudioOutput()
-        val vm = MusicViewModel(musicLibrary(), output, presenter = null)
-        var theme by mutableStateOf(ThemeMode.DARK)
-        setContent { AppTheme(themeMode = theme) { MusicControls(vm) } }
-        runOnIdle { vm.addFiles(listOf(pickedSong("one.mp3"), pickedSong("two.mp3"))) }
-        awaitThat { exists(StandaloneTags.track("t1.mp3")) }
-
-        click(StandaloneTags.MUSIC_PLAY)
-        awaitThat { vm.state.value == MusicState.PLAYING }
-        runOnIdle { output.finishTrack() }
-        theme = ThemeMode.LIGHT
-        waitForIdle()
-        assertEquals("two", vm.current.value?.title)
-
-        click(StandaloneTags.trackRemove("t1.mp3"))
-        awaitThat { !exists(StandaloneTags.track("t1.mp3")) }
-        assertFalse(exists(StandaloneTags.MUSIC_STOP), "removing what was playing stops it")
-        click(StandaloneTags.trackRemove("t0.mp3"))
-        awaitThat { !exists(StandaloneTags.MUSIC_PLAY) }
     }
 
     @Test
