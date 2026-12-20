@@ -20,7 +20,7 @@ import com.church.presenter.churchpresentermobile.model.SetlistEntryType
  * navigate anywhere useful, and moving the operator off the screen they were on
  * would be worse than ignoring the tap.
  */
-internal data class ScheduleDestination(
+data class ScheduleDestination(
     val tab: AppTab? = null,
     val moreDestination: MoreDestination? = null,
     val songTitle: String? = null,
@@ -52,7 +52,7 @@ internal data class ScheduleDestination(
  * builds, a human-readable title on older ones — so a Bible row falls back to
  * parsing "1 Kings 17:3,4,7" out of its own title rather than refusing to open.
  */
-internal fun destinationFor(item: ScheduleItem): ScheduleDestination =
+fun destinationFor(item: ScheduleItem): ScheduleDestination =
     when (item.type?.lowercase()) {
         "song" -> item.title?.let {
             ScheduleDestination(tab = AppTab.SONGS, songTitle = it, songBook = item.bookName)
@@ -104,7 +104,7 @@ internal fun destinationFor(item: ScheduleItem): ScheduleDestination =
  * passage opens on its own verses in the Bible tab, or on the tab if its title
  * cannot be read. A notice opens Announcements, where it goes live.
  */
-internal fun destinationFor(entry: LocalSetlistEntry): ScheduleDestination = when (entry.type) {
+fun destinationFor(entry: LocalSetlistEntry): ScheduleDestination = when (entry.type) {
     SetlistEntryType.SONG -> ScheduleDestination(tab = AppTab.SONGS, songTitle = entry.title)
     SetlistEntryType.BIBLE -> bibleDestination(ScheduleItem(title = entry.title))
         .takeIf { it.navigates } ?: ScheduleDestination(tab = AppTab.BIBLE)

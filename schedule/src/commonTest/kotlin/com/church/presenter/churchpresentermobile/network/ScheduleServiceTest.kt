@@ -3,7 +3,10 @@ package com.church.presenter.churchpresentermobile.network
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.http.Headers
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -47,5 +50,22 @@ class ScheduleServiceTest {
     fun nonSuccessStatusIsFailure() = runTest {
         val svc = service("nope", HttpStatusCode.InternalServerError)
         assertTrue(svc.getSchedule().isFailure)
+    }
+
+    @Test
+    fun theRequestCarriesTheApiKeyAndNamesTheDevice() = runTest {
+        var sent = Headers.Empty
+        val settings = AppSettings(InMemorySettingsStorage()).apply { apiKey = "secret-key" }
+        val client = HttpClient(
+            MockEngine { request ->
+                sent = request.headers
+                respond("[]")
+            },
+        )
+
+        ScheduleService(settings, client).getSchedule()
+
+        assertEquals("secret-key", sent[ApiConstants.API_KEY_HEADER])
+        assertEquals(settings.deviceId, sent[ApiConstants.DEVICE_ID_HEADER])
     }
 }

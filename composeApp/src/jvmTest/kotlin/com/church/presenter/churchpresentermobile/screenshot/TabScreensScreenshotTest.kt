@@ -6,7 +6,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.BibleScreen
-import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SongsTable
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import kotlin.test.Test
@@ -14,7 +13,7 @@ import kotlin.test.Test
 /**
  * The tabs as whole screens, wired the way the app wires them.
  *
- * Songs, Bible and the schedule drawer are captured in **demo mode** — the
+ * Songs and Bible are captured in **demo mode** — the
  * sample content the app itself ships for a device with no computer to talk to
  * — so these are pictures of the real screen with real data rather than of a
  * spinner or an error.
@@ -59,13 +58,4 @@ class TabScreensScreenshotTest {
 
     @Test
     fun bible() = screenshot("bible-tab__demo-library", content = bibleTab())
-
-    @Test
-    fun schedule() = screenshot("schedule-drawer__demo") {
-        ScheduleDrawerContent(
-            appSettings = settings(),
-            isDemoMode = true,
-            settingsSaveToken = 0,
-        )
-    }
 }

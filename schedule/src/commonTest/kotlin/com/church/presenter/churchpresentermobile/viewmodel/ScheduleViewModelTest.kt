@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import androidx.lifecycle.ViewModelStore
+import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.DemoData
@@ -10,12 +12,14 @@ import com.church.presenter.churchpresentermobile.testutil.mockClient
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import com.church.presenter.churchpresentermobile.testutil.tearDown
+import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -233,6 +237,62 @@ class ScheduleViewModelTest {
             vm.onSettingsSaved()
 
             assertEquals(2, built, "a new server needs a new client")
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `standalone never asks for the schedule`() = runVmTestUnconfined {
+        AppModeHolder.setForTest(AppMode.STANDALONE)
+        var asked = 0
+        val vm = liveVm {
+            asked++
+            respond(scheduleJson)
+        }
+        try {
+            vm.loadSchedule()
+
+            assertEquals(0, asked, "there is no desktop to ask")
+            assertFalse(vm.isLoading.value)
+            assertTrue(vm.items.value.isEmpty())
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `saving settings closes the connection to the old server`() = runVmTestUnconfined {
+        val clients = mutableListOf<HttpClient>()
+        val settings = settings()
+        val vm = ScheduleViewModel(settings, events(settings)) {
+            ScheduleService(it, mockClient { respond(scheduleJson) }.also(clients::add))
+        }
+        try {
+            vm.items.first { it.isNotEmpty() }
+            vm.isLoading.first { !it }
+
+            vm.onSettingsSaved()
+
+            assertFalse(clients.first().isActive)
+            assertTrue(clients.last().isActive)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `closing the drawer for good closes its connection`() = runVmTestUnconfined {
+        val client = mockClient { respond(scheduleJson) }
+        val settings = settings()
+        val vm = ScheduleViewModel(settings, events(settings)) { ScheduleService(it, client) }
+        try {
+            vm.items.first { it.isNotEmpty() }
+            vm.isLoading.first { !it }
+
+            ViewModelStore().apply { put("schedule", vm) }.clear()
+
+            assertFalse(client.isActive)
         } finally {
             tearDown(vm)
         }

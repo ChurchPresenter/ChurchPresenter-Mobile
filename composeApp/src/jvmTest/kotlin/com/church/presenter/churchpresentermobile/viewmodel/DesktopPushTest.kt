@@ -5,7 +5,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
 import com.church.presenter.churchpresentermobile.model.SongVerse
-import com.church.presenter.churchpresentermobile.network.ScheduleService
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.network.SongCatalog
 import com.church.presenter.churchpresentermobile.network.SongReader
@@ -54,27 +53,6 @@ class DesktopPushTest {
             settings.host = "127.0.0.1"
             settings.port = desktop.start()
             block()
-        }
-    }
-
-    @Test
-    fun theScheduleIsFetchedAgainWhenTheDesktopSaysItChanged() = live {
-        val asked = MutableStateFlow(0)
-        val client = mockClient {
-            asked.value++
-            respond("[]")
-        }
-        val vm = ScheduleViewModel(settings, events) { ScheduleService(it, client) }
-        try {
-            desktop.awaitReady()
-            asked.first { it == 1 }
-            vm.isLoading.first { !it }
-
-            desktop.pushes.emit("""{"type":"schedule_updated","payload":""}""")
-
-            assertEquals(2, asked.first { it > 1 })
-        } finally {
-            tearDown(vm)
         }
     }
 
