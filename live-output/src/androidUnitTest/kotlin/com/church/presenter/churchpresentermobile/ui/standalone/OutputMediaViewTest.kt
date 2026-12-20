@@ -7,6 +7,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.FrameLayout
 import android.widget.VideoView
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -138,6 +139,44 @@ class OutputMediaViewTest {
         output.frame()
 
         assertTrue(output.nodeCount > playing)
+    }
+
+    @Test
+    fun `the player follows every change made on the phone`() = runTest {
+        var url by mutableStateOf(URL)
+        var cue by mutableStateOf<VideoCue?>(null)
+        var muted by mutableStateOf(true)
+        var onPhone by mutableStateOf(false)
+        var modifier by mutableStateOf<Modifier>(Modifier)
+        val output = ComposedOutput(this)
+        output.show { OutputVideoView(url, cue, modifier, muted, onPhone) }
+        val idle = output.nodeCount
+
+        cue = VideoCue(playing = false, durationMs = 60_000L)
+        output.frame()
+        muted = false
+        output.frame()
+        onPhone = true
+        output.frame()
+        modifier = Modifier.fillMaxSize()
+        output.frame()
+        assertEquals(listOf(URL), opened, "the clip was reopened by something other than its address")
+        assertEquals(idle, output.nodeCount)
+
+        url = "http://192.168.1.20:8766/video/v2.mp4"
+        output.frame()
+        assertEquals(listOf(URL, url), opened)
+    }
+
+    @Test
+    fun `a player that is already gone does not stop the screen closing`() = runTest {
+        val output = ComposedOutput(this)
+        output.show { OutputVideoView(URL, null, Modifier, muted = true, soundOnDevice = false) }
+        every { anyConstructed<FrameLayout>().getChildAt(0) } returns null
+
+        output.leave()
+
+        verify(exactly = 0) { video.stopPlayback() }
     }
 
     private companion object {

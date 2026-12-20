@@ -299,6 +299,71 @@ class CuePlayerTest {
         verify(exactly = 0) { player.setPreferredDevice(any()) }
     }
 
+    @Test
+    fun `only a clip set to end on black asks for it`() {
+        var blacked = 0
+        val p = cuePlayer().also { it.onEndedToBlack = { blacked++ } }
+        completed.captured.onCompletion(player)
+        p.open(VideoCue(playing = true, durationMs = 60_000L, endAction = VideoEndAction.LOOP))
+        completed.captured.onCompletion(player)
+        assertEquals(0, blacked)
+
+        p.open(VideoCue(playing = true, durationMs = 60_000L, endAction = VideoEndAction.BLACK))
+        completed.captured.onCompletion(player)
+        assertEquals(1, blacked)
+    }
+
+    @Test
+    fun `nothing is sought while there is no cue or no player`() {
+        val p = cuePlayer()
+        p.correctDrift()
+        p.update(view, URL, VideoCue(playing = true, positionMs = 20_000L, durationMs = 60_000L), false, false)
+        p.correctDrift()
+
+        verify(exactly = 0) { view.seekTo(any<Int>()) }
+    }
+
+    @Test
+    fun `a surface coming or changing size leaves the player as it is`() {
+        val p = cuePlayer()
+        surfaceCallback.captured.surfaceCreated(holder)
+        p.open(VideoCue(playing = true, volume = 0.5f, durationMs = 60_000L))
+        surfaceCallback.captured.surfaceChanged(holder, 0, 1920, 1080)
+
+        p.update(view, URL, VideoCue(playing = true, volume = 0.2f, durationMs = 60_000L), false, false)
+
+        verify { player.setVolume(0.2f, 0.2f) }
+    }
+
+    @Test
+    fun `with neither headphones nor a speaker the system chooses`() {
+        assertEquals(null, phoneOutput(arrayOf(device(AudioDeviceInfo.TYPE_HDMI))))
+    }
+
+    @Test
+    fun `a clip ending with nobody listening is harmless`() {
+        cuePlayer().open(VideoCue(playing = true, durationMs = 60_000L, endAction = VideoEndAction.BLACK))
+
+        completed.captured.onCompletion(player)
+
+        verify(exactly = 0) { view.stopPlayback() }
+    }
+
+    @Test
+    fun `a clip still starting is not corrected and one taken off the wall is not touched`() {
+        val p = cuePlayer()
+        val cue = VideoCue(playing = true, positionMs = 1_000L, durationMs = 60_000L)
+        p.open(cue)
+        playing = false
+        now += 20_000L
+        p.correctDrift()
+        p.detach()
+        p.update(view, URL, cue.copy(playing = false), false, false)
+
+        verify(exactly = 1) { view.seekTo(any<Int>()) }
+        verify(exactly = 0) { view.pause() }
+    }
+
     private companion object {
         const val URL = "file:///data/videos/v1.mp4"
     }

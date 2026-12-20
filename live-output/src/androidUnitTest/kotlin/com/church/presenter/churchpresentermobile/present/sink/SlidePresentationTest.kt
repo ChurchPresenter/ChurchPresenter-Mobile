@@ -7,6 +7,9 @@ import android.view.View
 import android.view.Window
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
+import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideEnvelope
+import com.church.presenter.churchpresentermobile.present.SlideBus
 import com.church.presenter.churchpresentermobile.ui.PresentationOwners
 import com.church.presenter.churchpresentermobile.ui.standalone.ComposedOutput
 import io.mockk.every
@@ -44,7 +47,10 @@ class SlidePresentationTest {
     }
 
     @AfterTest
-    fun tearDown() = unmockkAll()
+    fun tearDown() {
+        unmockkAll()
+        SlideBus.resetForTest()
+    }
 
     private fun window() = SlidePresentation(activity, mockk(relaxed = true))
 
@@ -83,5 +89,42 @@ class SlidePresentationTest {
         window.call("onStop")
         assertTrue(redraws.isEmpty())
         verify(exactly = 1) { anyConstructed<PresentationOwners>().onDismiss() }
+    }
+
+    @Test
+    fun `each new slide is redrawn until a Cast screen must have shown it`() = runTest {
+        window().opened()
+        val output = ComposedOutput(this)
+        output.show { content.captured() }
+        redraws.clear()
+
+        SlideBus.publish(SlideEnvelope(rev = 1, slide = Slide(body = "Amazing grace")))
+        output.frame()
+
+        assertTrue(redraws.isNotEmpty())
+        output.leave()
+    }
+
+    @Test
+    fun `a redraw asked for before anything is in the window does nothing`() {
+        window().call("onStart")
+
+        redraws.first().run()
+
+        verify(exactly = 0) { anyConstructed<ComposeView>().invalidate() }
+    }
+
+    @Test
+    fun `with no slide to show the window is still drawn`() = runTest {
+        every { anyConstructed<SlidePresentation>().window } returns null
+        window().opened()
+        SlideBus.publish(SlideEnvelope(rev = 1, slide = null))
+        val output = ComposedOutput(this)
+
+        output.show { content.captured() }
+
+        verify(exactly = 0) { anyConstructed<PresentationOwners>().attachTo(any()) }
+        assertTrue(output.nodeCount > 0)
+        output.leave()
     }
 }

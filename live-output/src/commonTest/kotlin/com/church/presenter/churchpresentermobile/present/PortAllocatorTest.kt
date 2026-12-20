@@ -69,4 +69,11 @@ class PortAllocatorTest {
     fun `every candidate is a usable unprivileged port`() {
         assertTrue(candidates.all { it in PortAllocator.VALID_PORTS })
     }
+
+    @Test
+    fun aPreferredPortNoDeviceHasIsPassedOver() {
+        listOf(80, 70_000).forEach { impossible ->
+            assertEquals(8766, PortAllocator.choose(impossible, listOf(8766)) { true })
+        }
+    }
 }

@@ -11,6 +11,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
+import kotlin.time.Instant
 
 private const val MINUTE_MS = 60_000L
 
@@ -21,21 +22,20 @@ val LocalFixedClock = staticCompositionLocalOf<String?> { null }
 internal fun clockText(time: LocalDateTime): String =
     "${time.hour.toString().padStart(2, '0')}:${time.minute.toString().padStart(2, '0')}"
 
-private fun clockTextNow(): String =
-    clockText(Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()))
+private fun clockText(time: Instant): String = clockText(time.toLocalDateTime(TimeZone.currentSystemDefault()))
 
 /**
  * The time, kept current for as long as it is on screen, or null when [show] is
  * false. It waits off the main thread so a UI test's clock does not wait on it.
  */
 @Composable
-internal fun rememberClockText(show: Boolean): String? {
+internal fun rememberClockText(show: Boolean, now: () -> Instant = Clock.System::now): String? {
     val fixed = LocalFixedClock.current
-    val current by produceState(initialValue = clockTextNow()) {
+    val current by produceState(initialValue = clockText(now())) {
         withContext(Dispatchers.Default) {
             while (true) {
-                delay(MINUTE_MS - Clock.System.now().toEpochMilliseconds() % MINUTE_MS)
-                value = clockTextNow()
+                delay(MINUTE_MS - now().toEpochMilliseconds() % MINUTE_MS)
+                value = clockText(now())
             }
         }
     }

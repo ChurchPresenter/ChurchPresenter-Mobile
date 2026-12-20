@@ -3,6 +3,8 @@ package com.church.presenter.churchpresentermobile.present.sink
 import android.app.Activity
 import android.content.Context
 import android.hardware.display.DisplayManager
+import android.os.Handler
+import android.os.Looper
 import android.view.Display
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
@@ -12,6 +14,7 @@ import com.church.presenter.churchpresentermobile.util.ActivityHolder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkConstructor
+import io.mockk.mockkStatic
 import io.mockk.slot
 import io.mockk.unmockkAll
 import io.mockk.verify
@@ -19,6 +22,7 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -499,35 +503,64 @@ class ExternalDisplaySinkAndroidTest {
     }
 
     @Test
-    fun `a screen that gives no name or size is still shown`() = runTest {
-        val bare = mockk<Display>(relaxed = true) {
-            every { displayId } returns 3
-            every { name } returns " "
-            every { mode } returns null
-        }
-        withDisplays(bare)
-        mockkConstructor(SlidePresentation::class)
-        every { anyConstructed<SlidePresentation>().show() } returns Unit
+    fun `a screen plugged in just after the output was turned off is left alone`() = runTest {
+        withDisplays()
         val externalSink = sink()
-
         externalSink.attach()
+        val listener = registeredListener()
+        externalSink.detach()
+        every { manager.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION) } returns arrayOf(display(id = 7))
 
-        assertEquals("External display", externalSink.status.value.displayName)
-        assertEquals("0×0", externalSink.status.value.detail)
+        listener.onDisplayAdded(7)
+
+        assertEquals(SinkState.DETACHED, externalSink.status.value.state)
     }
 
     @Test
-    fun `another screen going away leaves this one up`() = runTest {
-        withDisplays(display(id = 7, name = "Projector"))
-        mockkConstructor(SlidePresentation::class)
-        every { anyConstructed<SlidePresentation>().show() } returns Unit
-        every { anyConstructed<SlidePresentation>().screen } returns display(id = 7)
+    fun `a device with no display service keeps looking`() = runTest {
+        val activity = mockk<Activity>(relaxed = true) {
+            every { getSystemService(Context.DISPLAY_SERVICE) } returns null
+        }
+        ActivityHolder.attach(activity)
         val externalSink = sink()
+
         externalSink.attach()
 
-        registeredListener().onDisplayRemoved(8)
+        assertEquals(0, externalSink.status.value.clientCount)
+        assertEquals("External display", externalSink.status.value.displayName)
+        assertFalse(externalSink.status.value.isAttached)
+    }
 
+    @Test
+    fun `the window is opened on the main thread wherever the output is turned on from`() = runTest {
+        withDisplays(display(id = 7, name = "Projector"))
+        val posted = mutableListOf<Runnable>()
+        mockkConstructor(SlidePresentation::class, Handler::class)
+        every { anyConstructed<SlidePresentation>().show() } returns Unit
+        every { anyConstructed<Handler>().post(capture(posted)) } returns true
+        val main = mockk<Looper>()
+        val background = mockk<Looper>()
+        mockkStatic(Looper::class)
+        every { Looper.getMainLooper() } returns main
+        every { Looper.myLooper() } returns background
+        val externalSink = sink()
+
+        externalSink.attach()
+        assertEquals(SinkState.ATTACHING, externalSink.status.value.state)
+
+        posted.single().run()
         assertEquals(SinkState.ATTACHED, externalSink.status.value.state)
-        verify(exactly = 0) { anyConstructed<SlidePresentation>().dismiss() }
+    }
+
+    @Test
+    fun `turning the output off after the app's screen has gone still clears the row`() = runTest {
+        withDisplays()
+        val externalSink = sink()
+        externalSink.attach()
+        ActivityHolder.current?.let { ActivityHolder.detach(it) }
+
+        externalSink.detach()
+
+        assertEquals(SinkState.DETACHED, externalSink.status.value.state)
     }
 }

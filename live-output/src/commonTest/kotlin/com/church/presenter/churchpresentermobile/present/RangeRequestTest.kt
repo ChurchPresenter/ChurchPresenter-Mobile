@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.present
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 class RangeRequestTest {
 
@@ -17,6 +18,15 @@ class RangeRequestTest {
     fun `a closed range is honoured`() {
         assertEquals(RangeRequest.Part(0, 1), parseByteRange("bytes=0-1", size))
         assertEquals(2L, RangeRequest.Part(0, 1).length)
+    }
+
+    @Test
+    fun `a range says which bytes it is`() {
+        val part = assertIs<RangeRequest.Part>(parseByteRange("bytes=100-199", size))
+
+        assertEquals(100L, part.start)
+        assertEquals(199L, part.end)
+        assertEquals(100L, part.length)
     }
 
     @Test

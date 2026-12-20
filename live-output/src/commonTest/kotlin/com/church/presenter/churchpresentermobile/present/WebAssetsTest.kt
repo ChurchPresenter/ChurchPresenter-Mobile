@@ -176,4 +176,15 @@ class WebAssetsTest {
 
         assertNull(assets.forPath("/not-a-bundled-file.txt"))
     }
+
+    @Test
+    fun aFileMissingFromTheBuildLeavesTheOthersServed() = runTest {
+        val assets = WebAssets.load { path ->
+            if (path.endsWith("style.css")) error("not bundled") else path.encodeToByteArray()
+        }
+
+        assertNull(assets.forPath("/style.css"))
+        assertEquals("files/present/app.js", assets.forPath("/app.js")?.bytes?.decodeToString())
+        assertTrue(WebAssets.load { error("nothing is bundled") }.isEmpty)
+    }
 }

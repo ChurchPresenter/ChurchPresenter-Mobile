@@ -6,6 +6,7 @@ import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
+import io.ktor.client.statement.readRawBytes
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.websocket.Frame
@@ -17,6 +18,7 @@ import kotlinx.coroutines.withTimeout
 import java.net.ServerSocket
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -348,7 +350,38 @@ class LocalWebServerTest {
         assertEquals(0, server.clientCount.value)
     }
 
+    @Test
+    fun `a picture larger than the connection holds at once arrives whole`() = runBlocking {
+        val large = ByteArray(LARGE_PICTURE_BYTES) { (it % 251).toByte() }
+        val bundled = WebAssets(mapOf("app.js" to WebAsset(large, "application/javascript")))
+        val server = LocalWebServer(bundled, { ServedPhoto(large, "image/jpeg") }).also { servers += it }
+        val port = server.start(0, emptyList())
+
+        withTimeout(TIMEOUT_MS) {
+            listOf("$PHOTO_ROUTE/any", "app.js").forEach { path ->
+                assertContentEquals(large, client.get("http://127.0.0.1:$port/$path").readRawBytes(), path)
+            }
+        }
+    }
+
+    @Test
+    fun `stopping lets go of a display that is still watching`() = runBlocking {
+        val (server, port) = serving()
+        server.publish("{}")
+
+        withTimeout<Unit>(TIMEOUT_MS) {
+            client.webSocket("ws://127.0.0.1:$port/live") {
+                incoming.receive()
+                server.stop()
+                assertTrue(incoming.receiveCatching().isClosed, "the display was left waiting")
+            }
+        }
+
+        assertEquals(0, server.clientCount.value)
+    }
+
     private companion object {
         const val TIMEOUT_MS = 15_000L
+        const val LARGE_PICTURE_BYTES = 8 * 1024 * 1024
     }
 }

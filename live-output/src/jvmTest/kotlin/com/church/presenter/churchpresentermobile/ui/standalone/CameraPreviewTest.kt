@@ -15,6 +15,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
+private const val FADE_MS = 1_000L
+
 /** Words over the camera on a real output and on a preview, where there is no camera to show. */
 class CameraPreviewTest {
 
@@ -53,5 +55,20 @@ class CameraPreviewTest {
 
         assertFalse(cameraFeedSupported)
         assertEquals(1, granted)
+    }
+
+    @Test
+    fun wordsTakenOffTheScreenLeaveTheCameraThere() = runComposeUiTest {
+        var slide by mutableStateOf(words)
+        showScreen { StandaloneOutputScreen(slide) }
+
+        slide = words.copy(isBlank = true)
+        mainClock.advanceTimeBy(FADE_MS)
+        slide = words.copy(theme = SlideTheme(cameraSongs = false))
+        mainClock.advanceTimeBy(FADE_MS)
+        slide = words.copy(body = "")
+        waitForIdle()
+
+        assertFalse(isShowing("Amazing grace"))
     }
 }

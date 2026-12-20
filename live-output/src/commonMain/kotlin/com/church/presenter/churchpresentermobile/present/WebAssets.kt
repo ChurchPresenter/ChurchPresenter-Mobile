@@ -70,10 +70,13 @@ class WebAssets(private val files: Map<String, WebAsset>) {
          * font should degrade the page's typography, not stop the service.
          */
         @OptIn(ExperimentalResourceApi::class)
-        suspend fun load(): WebAssets {
+        suspend fun load(): WebAssets = load(Res::readBytes)
+
+        /** [load], from wherever [read] finds the files. One that cannot be read is left out. */
+        internal suspend fun load(read: suspend (String) -> ByteArray): WebAssets {
             val loaded = buildMap {
                 FILE_NAMES.forEach { name ->
-                    runCatching { Res.readBytes("$ASSET_ROOT/$name") }
+                    runCatching { read("$ASSET_ROOT/$name") }
                         .onSuccess { put(name, WebAsset(it, contentTypeFor(name))) }
                         .onFailure { Logger.e(TAG, "missing bundled asset '$name': ${it.message}") }
                 }
