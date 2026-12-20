@@ -9,6 +9,7 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.ui.PickedPhoto
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -151,5 +152,16 @@ class LocalPhotosViewModelTest {
 
         assertEquals(shown.id, vm.projectingId.value)
         assertEquals(2, engine.deck.value.slides.size, "the deck is left as projected until the next project")
+    }
+
+    @Test
+    fun aPhotoThatCannotBeReadIsLeftOutAndTheRestAreKept() = runVmTest {
+        val library = library()
+        val vm = LocalPhotosViewModel(library, engine(), imageWork = Dispatchers.Main)
+
+        vm.addPicked(listOf(PickedPhoto("gone.jpg") { null }, PickedPhoto(bytes(1), "kept.jpg")))
+        advanceUntilIdle()
+
+        assertEquals(listOf("kept.jpg"), library.photos.value.map { it.fileName })
     }
 }

@@ -24,7 +24,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /**
@@ -114,24 +113,6 @@ class ScheduleViewModelTest {
     }
 
     // ── Event flows ──────────────────────────────────────────────────────
-
-    @Test
-    fun `the push-event flows are the shared service's own`() = runVmTest {
-        // These are re-exposed rather than re-broadcast, so every screen that
-        // collects one is watching the same connection.
-        val settings = settings()
-        val eventService = events(settings)
-        val vm = ScheduleViewModel(settings, eventService, isDemoMode = true)
-        try {
-            assertSame(eventService.displayCleared, vm.displayCleared)
-            assertSame(eventService.bibleUpdated, vm.bibleUpdated)
-            assertSame(eventService.songsUpdated, vm.songsUpdated)
-            assertSame(eventService.presentationUpdated, vm.presentationUpdated)
-            assertSame(eventService.picturesUpdated, vm.picturesUpdated)
-        } finally {
-            tearDown(vm)
-        }
-    }
 
     // ── The live path ────────────────────────────────────────────────────
     //

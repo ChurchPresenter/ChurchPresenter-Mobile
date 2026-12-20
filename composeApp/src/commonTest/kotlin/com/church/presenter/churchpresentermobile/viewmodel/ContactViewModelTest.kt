@@ -177,4 +177,23 @@ class ContactViewModelTest {
             tearDown(vm)
         }
     }
+
+    @Test
+    fun aFailureWithNoReasonShowsTheGeneralMessageAndCanBeDismissed() = runVmTest {
+        val vm = vm(outcome = ContactReporter.Outcome.Failure)
+        try {
+            vm.setName("Ada")
+            vm.setMessage("It stopped")
+            vm.send("error", "network", "rate limited")
+            advanceUntilIdle()
+            assertEquals(SendStatus.Error("error"), vm.status.value)
+
+            vm.dismissError()
+            assertEquals(SendStatus.Idle, vm.status.value)
+            vm.dismissError()
+            assertEquals(SendStatus.Idle, vm.status.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
 }

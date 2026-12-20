@@ -1,8 +1,14 @@
 package com.church.presenter.churchpresentermobile.service
 
+import android.app.Activity
 import android.app.Service
 import android.content.Intent
 import com.church.presenter.churchpresentermobile.testutil.RecordingContext
+import com.church.presenter.churchpresentermobile.util.ActivityHolder
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.spyk
+import io.mockk.verify
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -118,5 +124,30 @@ class PresentationForegroundServiceTest {
 
     private companion object {
         const val START_ID = 7
+        const val CLOSE_APP = "com.church.presenter.churchpresentermobile.CLOSE_APP"
+    }
+
+    @Test
+    fun `closing from the notification or from Recents finishes the app and stops serving`() {
+        val closes: List<(PresentationForegroundService) -> Unit> = listOf(
+            { it.onStartCommand(mockk { every { action } returns CLOSE_APP }, 0, START_ID) },
+            { it.onTaskRemoved(null) },
+        )
+        closes.forEach { close ->
+            val screen = mockk<Activity>(relaxed = true) {
+                every { isFinishing } returns false
+                every { isDestroyed } returns false
+            }
+            val service = spyk(PresentationForegroundService())
+            ActivityHolder.attach(screen)
+            try {
+                close(service)
+            } finally {
+                ActivityHolder.detach(screen)
+            }
+
+            verify { screen.finishAndRemoveTask() }
+            verify { service.stopSelf() }
+        }
     }
 }

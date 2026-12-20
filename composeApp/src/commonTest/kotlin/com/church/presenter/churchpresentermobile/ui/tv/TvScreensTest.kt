@@ -10,10 +10,12 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.tv.LiveState
+import com.church.presenter.churchpresentermobile.tv.SourceKind
 import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
 import com.church.presenter.churchpresentermobile.ui.textField
 import com.church.presenter.churchpresentermobile.ui.type
@@ -130,5 +132,48 @@ class TvScreensTest {
         showScreen { TvApp(settings()) }
 
         assertTrue(exists(TvTags.HOME_SIGNAGE))
+    }
+
+    @Test
+    fun aDesktopsAddressLeadsToItsOutputsAndIsNotRememberedYet() = runComposeUiTest {
+        val settings = settings()
+        showScreen { TvApp(settings) }
+        click(TvTags.HOME_LIVE)
+        awaitThat { exists(TvTags.ADDRESS) }
+
+        type(TvTags.ADDRESS, "127.0.0.1:8765")
+        click(TvTags.CONNECT)
+
+        awaitThat { !exists(TvTags.ADDRESS) }
+        assertFalse(exists(TvTags.LIVE), "an output has to be picked first")
+        assertNull(settings.tvLastSource)
+    }
+
+    @Test
+    fun startingOnBootIsSwitchedOnAndOffFromHome() = runComposeUiTest {
+        val settings = settings()
+        val before = settings.tvStartOnBoot
+        showScreen { TvApp(settings) }
+
+        click(TvTags.HOME_BOOT)
+        waitForIdle()
+        assertEquals(!before, settings.tvStartOnBoot)
+        click(TvTags.HOME_BOOT)
+        waitForIdle()
+        assertEquals(before, settings.tvStartOnBoot)
+    }
+
+    @Test
+    fun whatTheNetworkHasIsListedAndTheOneChosenIsTheOnePicked() = runComposeUiTest {
+        val desktop = TvSource("Main hall", "192.168.1.10", 8765, SourceKind.DESKTOP)
+        val phone = TvSource("Pixel", "192.168.1.20", 8766)
+        val picked = mutableListOf<TvSource>()
+        showScreen { SourceList(listOf(desktop, phone), last = phone, onPick = { picked += it }) }
+
+        click(TvTags.source("Pixel"))
+        click(TvTags.source("Main hall"))
+
+        assertEquals(listOf(phone, desktop), picked)
+        assertTrue(isShowing("192.168.1.20:8766"), "the last address is ready to connect to again")
     }
 }

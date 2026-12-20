@@ -130,9 +130,15 @@ private fun SinkStatus.needsMirroringGuidance(): Boolean =
  * AirPlay and Cast both arrive as an ordinary secondary display, so the sink
  * code does not care which one is in use — but the operator does, because the
  * two live behind completely different system gestures.
+ *
+ * `internal`, with the platform's answers as parameters, so every route can be tested on one.
  */
 @Composable
-private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
+internal fun MirroringGuidanceCard(
+    modifier: Modifier = Modifier,
+    route: MirroringRoute = mirroringRoute,
+    onOpenSettings: (() -> Unit)? = if (canOpenMirroringSettings) ({ openMirroringSettings() }) else null,
+) {
     val colors = LocalAppColors.current
     Column(
         modifier = modifier
@@ -144,7 +150,7 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(
-                when (mirroringRoute) {
+                when (route) {
                     MirroringRoute.AIRPLAY -> Res.string.outputs_hint_airplay
                     MirroringRoute.CAST -> Res.string.outputs_hint_cast
                     MirroringRoute.NONE -> Res.string.outputs_hint
@@ -153,10 +159,10 @@ private fun MirroringGuidanceCard(modifier: Modifier = Modifier) {
             color = colors.muted,
             style = AppTheme.typography.caption,
         )
-        if (canOpenMirroringSettings) {
+        if (onOpenSettings != null) {
             StandardButton(
                 text = stringResource(Res.string.outputs_open_cast_settings),
-                onClick = { openMirroringSettings() },
+                onClick = onOpenSettings,
                 hierarchy = ButtonHierarchy.Tertiary,
                 icon = vectorResource(IconsRes.drawable.ic_cast),
             )

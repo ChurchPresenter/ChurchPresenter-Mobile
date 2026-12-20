@@ -190,12 +190,15 @@ internal fun ColumnScope.LocalVideoListPane(
  * Add video. Where the platform keeps the camera roll out of the file picker's
  * reach (iOS), a tap asks which: the photo library or Files. Elsewhere it opens
  * the file picker straight away, which already lists the gallery.
+ *
+ * `internal`, with [asksWhere] passed in, so the question can be tested where it is never asked.
  */
 @Composable
-private fun AddVideoButton(
+internal fun AddVideoButton(
     importProgress: Float?,
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
+    asksWhere: Boolean = photosLibraryIsSeparate,
 ) {
     val onFile: (PickedMediaFile?) -> Unit = { file -> if (file != null) onPicked(file) }
     MediaFilePicker(
@@ -212,7 +215,7 @@ private fun AddVideoButton(
             var choosing by remember { mutableStateOf(false) }
             Box {
                 AddVideoRow(importProgress) {
-                    if (photosLibraryIsSeparate) choosing = true else openFiles()
+                    if (asksWhere) choosing = true else openFiles()
                 }
                 Menu(expanded = choosing, onDismiss = { choosing = false }) {
                     MenuItem(

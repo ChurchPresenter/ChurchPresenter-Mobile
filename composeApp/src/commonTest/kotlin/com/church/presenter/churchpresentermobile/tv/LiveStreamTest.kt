@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.tv
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
 import com.church.presenter.churchpresentermobile.model.SlideMessageType
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
@@ -156,5 +157,26 @@ class LiveStreamTest {
         }.take(4).toList()
 
         assertEquals("Attempt 2", assertIs<LiveState.Showing>(states[3]).slide.body)
+    }
+
+    @Test
+    fun `a slide message carrying no slide is ignored`() {
+        assertEquals(EnvelopeOutcome.Ignore, readEnvelope(message(rev = 1, body = null), -1).first)
+    }
+
+    @Test
+    fun `one connection passes on slides and endings and skips keep-alives`() = runTest {
+        val seen = phoneLiveStates(TvSource("Pixel", "192.168.1.20", 8766)) { _, onText ->
+            onText(message(rev = 1, body = "One"))
+            onText(message(rev = 2, type = SlideMessageType.PING))
+            onText(message(rev = 3, body = null, type = SlideMessageType.BYE))
+            onText(message(rev = 4, v = 99))
+            awaitCancellation()
+        }.take(4).toList()
+
+        assertEquals(
+            listOf(LiveState.Connecting, LiveState.Showing(Slide(body = "One")), LiveState.Ended, LiveState.TooNew),
+            seen,
+        )
     }
 }

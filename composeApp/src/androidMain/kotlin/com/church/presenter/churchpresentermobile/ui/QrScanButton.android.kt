@@ -231,8 +231,10 @@ private fun ScannerOverlay(onClose: () -> Unit, onScanned: (String) -> Unit) {
 /**
  * Decodes each camera frame's brightness plane with ZXing and hands over the first QR code
  * found, once. A QR code reads the same at any rotation, so frames are decoded as they come.
+ *
+ * `internal` so it can be tested on a drawn code, without a camera.
  */
-private class QrAnalyzer(private val onFound: (String) -> Unit) : ImageAnalysis.Analyzer {
+internal class QrAnalyzer(private val onFound: (String) -> Unit) : ImageAnalysis.Analyzer {
     private val reader = QRCodeReader()
     private val hints = mapOf(DecodeHintType.TRY_HARDER to true)
     private val found = AtomicBoolean(false)

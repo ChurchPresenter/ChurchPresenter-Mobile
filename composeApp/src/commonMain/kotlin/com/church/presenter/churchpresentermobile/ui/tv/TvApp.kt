@@ -254,11 +254,17 @@ private fun TvHome(
 /** Everything on the network a TV can show: computers first, then phones. */
 @Composable
 private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
-    val colors = LocalAppColors.current
     val phones = rememberFound(PHONE_SERVICE_TYPE)
     val desktops = rememberFound(DESKTOP_SERVICE_TYPE)
     val sources = desktops.map { TvSource(it.name, it.host, it.port, SourceKind.DESKTOP) } +
         phones.map { TvSource(it.name, it.host, it.port, SourceKind.PHONE) }
+    SourceList(sources, last, onPick)
+}
+
+/** The page itself, apart from the browsing, so it can be tested without a network. */
+@Composable
+internal fun SourceList(sources: List<TvSource>, last: TvSource?, onPick: (TvSource) -> Unit) {
+    val colors = LocalAppColors.current
     val first = remember { FocusRequester() }
     LaunchedEffect(sources.isEmpty()) { runCatching { first.requestFocus() } }
 

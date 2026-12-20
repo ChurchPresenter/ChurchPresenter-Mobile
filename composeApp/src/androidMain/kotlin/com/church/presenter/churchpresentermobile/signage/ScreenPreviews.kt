@@ -32,7 +32,10 @@ internal fun previewSize(width: Int, height: Int, maxWidth: Int): Pair<Int, Int>
  * a surface of its own; a video's preview is therefore a frame of its file. A
  * stream has no file, so its preview is the hole.
  */
-internal class ScreenPreviews(private val window: Window) {
+internal class ScreenPreviews(
+    private val window: Window,
+    private val sdk: Int = Build.VERSION.SDK_INT,
+) {
 
     suspend fun take(maxWidth: Int, screen: SignageScreen): PlayerMessage.Preview? {
         val playing = screen as? SignageScreen.Playing
@@ -43,7 +46,7 @@ internal class ScreenPreviews(private val window: Window) {
 
     private suspend fun windowCopy(maxWidth: Int): Bitmap? {
         val view = window.decorView
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || view.width == 0) return null
+        if (sdk < Build.VERSION_CODES.O || view.width == 0) return null
         val (width, height) = previewSize(view.width, view.height, maxWidth)
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         return suspendCancellableCoroutine { done ->

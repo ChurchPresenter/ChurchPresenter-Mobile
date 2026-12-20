@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.tv.LiveState
@@ -14,6 +16,7 @@ import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
+import com.church.presenter.churchpresentermobile.ui.tagged
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -107,5 +110,27 @@ class TvInfoOverlayTest {
         showScreen { TvLiveContent(LiveState.Lost(lastSlide = null), "Main hall") }
 
         assertTrue(isShowing("Connecting to Main hall"))
+    }
+
+    @Test
+    fun holdingOkShowsTheCardForAWhileAndAPressDoesNot() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        showScreen { TvLiveScreen(TvSource("Pixel", "127.0.0.1", 1)) }
+        mainClock.advanceTimeBy(100)
+
+        tagged(TvTags.LIVE).performKeyInput { pressKey(Key.Enter) }
+        mainClock.advanceTimeBy(100)
+        assertFalse(exists(TvTags.INFO))
+
+        tagged(TvTags.LIVE).performKeyInput {
+            keyDown(Key.Enter)
+            advanceEventTime(1_000)
+            keyUp(Key.Enter)
+        }
+        mainClock.advanceTimeBy(100)
+        assertTrue(exists(TvTags.INFO))
+
+        mainClock.advanceTimeBy(9_000)
+        assertFalse(exists(TvTags.INFO), "it goes away by itself")
     }
 }

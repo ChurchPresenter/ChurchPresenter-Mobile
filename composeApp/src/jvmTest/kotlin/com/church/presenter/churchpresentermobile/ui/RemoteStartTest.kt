@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -10,6 +11,13 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.shell.AppDependencies
+import com.church.presenter.churchpresentermobile.shell.AppNavigation
+import com.church.presenter.churchpresentermobile.shell.AppOverlays
+import com.church.presenter.churchpresentermobile.shell.DesktopScreens
+import com.church.presenter.churchpresentermobile.shell.ShellScope
+import com.church.presenter.churchpresentermobile.shell.ShellState
+import com.church.presenter.churchpresentermobile.shell.WindowShape
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -112,4 +120,23 @@ class RemoteStartTest {
             click(UiTags.MODE_SWITCH_CONFIRM)
             awaitThat { AppModeHolder.mode.value == AppMode.REMOTE }
         }
+
+    @Test
+    fun savingSettingsForTheFirstTimeLeadsOnToConnecting() = onPhone {
+        settings.isConnectSetupDone = false
+        val setup = SetupState(settings, offersModes = false, showSplash = false)
+        val navigation = AppNavigation(mutableStateOf(AppTab.SONGS)).apply { openSettings(SettingsSection.APPEARANCE) }
+        val app = AppDependencies(settings, AppModeHolder.mode)
+        val nothing = DesktopScreens({}, {}, {}, {}, {}, { _, _ -> })
+        val window = WindowShape(useRail = false, twoPane = false, tablet = false)
+        showScreen {
+            AppOverlays(ShellScope(app, navigation, ShellState(settings), nothing, window, AppMode.REMOTE), setup)
+        }
+        awaitTag(UiTags.SETTINGS_SAVE)
+
+        click(UiTags.SETTINGS_SAVE)
+
+        awaitThat { !navigation.showsSettings }
+        app.desktop.closeClient()
+    }
 }

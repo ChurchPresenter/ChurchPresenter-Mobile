@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import androidx.lifecycle.ViewModelStore
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
@@ -157,5 +158,29 @@ class MusicViewModelTest {
 
         store.write("music.json", "not json")
         assertTrue(musicLibrary(files, store).tracks.value.isEmpty())
+    }
+
+    @Test
+    fun leavingForGoodStopsTheMusic() = runVmTest {
+        val vm = model()
+        vm.play()
+        val before = output.stopped
+
+        ViewModelStore().apply { put("music", vm) }.clear()
+
+        assertEquals(before + 1, output.stopped)
+    }
+
+    @Test
+    fun onlyWordsFadeTheMusicAndOnlyWhenTheyChange() = runVmTest {
+        val vm = model()
+        vm.play()
+        runCurrent()
+        engine.setBlank(true)
+        runCurrent()
+        assertEquals(MusicState.PLAYING, vm.state.value, "an empty screen is not words")
+
+        vm.stop()
+        advanceUntilIdle()
     }
 }
