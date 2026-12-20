@@ -23,7 +23,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -42,7 +41,7 @@ fun BottomTabBar(
     selectedTab: AppTab,
     onTabSelected: (AppTab) -> Unit,
     modifier: Modifier = Modifier,
-    tabs: List<AppTab> = AppTab.forMode(AppMode.REMOTE),
+    tabs: List<AppTab>,
 ) {
     val colors = LocalAppColors.current
     val barBg = if (colors.isDark) colors.background else colors.surface

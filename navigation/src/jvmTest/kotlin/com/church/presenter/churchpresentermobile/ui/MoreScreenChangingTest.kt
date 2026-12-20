@@ -71,6 +71,7 @@ class MoreScreenChangingTest {
                         onSelect = { selected = it },
                         tool = { Text("tool for ${selected?.name}") },
                         onMenu = { menus++ },
+                        newBadges = emptySet(),
                     )
                 }
             }
