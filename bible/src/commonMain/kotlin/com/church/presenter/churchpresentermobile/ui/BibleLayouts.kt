@@ -124,7 +124,7 @@ private fun BibleOnePane(
  * standing up a ViewModel and a WebSocket to photograph three `Column`s.
  */
 @Composable
-internal fun BibleThreePane(
+fun BibleThreePane(
     book: BibleBook?,
     chapter: Int?,
     errorBanner: @Composable () -> Unit,

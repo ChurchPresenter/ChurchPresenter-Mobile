@@ -496,8 +496,6 @@ val composeUiTestPackage = "com.church.presenter.churchpresentermobile.ui.*"
 val viewModelBackedUiTests = listOf(
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerTest",
     "com.church.presenter.churchpresentermobile.ui.ScheduleDrawerRowTest",
-    "com.church.presenter.churchpresentermobile.ui.SongsTableTest",
-    "com.church.presenter.churchpresentermobile.ui.BibleTabTest",
     // The shell test composes the WHOLE app, which starts a real status check
     // and waits for it. On the single-threaded wasm runtime that request cannot
     // complete inside the Compose test clock, so the wait can only expire.
@@ -854,6 +852,7 @@ kotlin {
             implementation(libs.ktor.serialization.json)
             implementation(libs.qrose)
             implementation(project(":announcements"))
+            implementation(project(":bible"))
             implementation(project(":bible-formats"))
             implementation(project(":biblelibrary"))
             implementation(project(":calendar"))

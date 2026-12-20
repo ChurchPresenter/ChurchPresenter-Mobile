@@ -39,7 +39,6 @@ import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.ToastEvent
@@ -60,9 +59,6 @@ import com.church.presenter.churchpresentermobile.strings.toast_request_rejected
 import com.church.presenter.churchpresentermobile.strings.toast_request_rejected_reason
 import com.church.presenter.churchpresentermobile.strings.toast_session_blocked
 import com.church.presenter.churchpresentermobile.strings.toast_waiting_for_desktop
-import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
-import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
-import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
@@ -90,6 +86,8 @@ fun BibleScreen(
     settingsSaveToken: Int,
     onNavigationChanged: (book: BibleBook?, chapter: Int?) -> Unit,
     onRegisterBackAction: (action: (() -> Unit)?) -> Unit,
+    /** Drawn in place of the tab when there is no Bible to read, with the way to get one. */
+    noBibles: @Composable (Modifier) -> Unit,
     pendingNavBookName: String? = null,
     pendingNavChapter: Int? = null,
     pendingNavVerses: Set<Int> = emptySet(),
@@ -102,10 +100,8 @@ fun BibleScreen(
     /** Opens settings. Only used in [twoPane], which owns its header. */
     onSettings: (() -> Unit)? = null,
     providedViewModel: BibleViewModel? = null,
-    /** Translations on this device, for the selector above the books. Null hides the selector. */
-    bibles: LocalBibleRepository? = null,
-    /** Opens the Bibles screen on a page. Null where Bibles cannot be downloaded (the web). */
-    onOpenBibles: ((BiblesPage) -> Unit)? = null,
+    /** The translation selector, drawn above the books. */
+    translationPicker: @Composable () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     // Use the session-scoped ViewModel passed from App.kt when available.
@@ -165,7 +161,7 @@ fun BibleScreen(
     val colors = LocalAppColors.current
 
     if (hasNoLocalBibles) {
-        BibleTabEmpty(onOpenBibles, modifier)
+        noBibles(modifier)
         return
     }
 
@@ -179,7 +175,7 @@ fun BibleScreen(
             vm::selectBook,
             isLoading,
             Modifier.fillMaxSize(),
-            header = { bibles?.let { BibleTranslationPicker(it, twoPane, onOpenBibles) } },
+            header = translationPicker,
         )
     }
     val chaptersPane: @Composable (BibleBook, Int) -> Unit = { book, columns ->

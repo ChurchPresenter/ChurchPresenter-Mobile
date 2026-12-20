@@ -15,8 +15,6 @@ import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
-import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
@@ -24,10 +22,6 @@ import com.church.presenter.churchpresentermobile.model.SongVerse
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
-import com.church.presenter.churchpresentermobile.ui.BibleBooksScreen
-import com.church.presenter.churchpresentermobile.ui.BibleThreePane
-import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
-import com.church.presenter.churchpresentermobile.ui.ChaptersGrid
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
 import com.church.presenter.churchpresentermobile.ui.NavRail
 import com.church.presenter.churchpresentermobile.ui.SongDetailScreen
@@ -141,58 +135,6 @@ class TabletLayoutScreenshotTest {
                     modifier = Modifier.fillMaxSize(),
                 )
             },
-        )
-    }
-
-    // ── Bible ────────────────────────────────────────────────────────────
-
-    @Test
-    fun bibleNothingOpen() = tablet("bible-three-pane__nothing-open") { biblePanes(book = null) }
-
-    @Test
-    fun bibleWithAChapterOpen() = tablet("bible-three-pane__chapter-open") { biblePanes(book = genesis) }
-
-    @Composable
-    private fun biblePanes(book: BibleBook?) {
-        BibleThreePane(
-            book = book,
-            chapter = 1.takeIf { book != null },
-            errorBanner = {},
-            booksPane = {
-                BibleBooksScreen(
-                    books = listOf(genesis, BibleBook(name = "Exodus", chapterTotal = 40)),
-                    searchQuery = "",
-                    onSearchQueryChange = {},
-                    onBookSelect = {},
-                    modifier = Modifier.fillMaxSize(),
-                )
-            },
-            chaptersPane = { b, columns ->
-                ChaptersGrid(
-                    book = b,
-                    onChapterSelect = {},
-                    modifier = Modifier.fillMaxSize(),
-                    selectedChapter = 1,
-                    columns = columns,
-                )
-            },
-            versesPane = { b, chapter ->
-                BibleVersesPane(
-                    book = b,
-                    selectedChapter = chapter,
-                    verses = verses,
-                    isProjecting = true,
-                    selectedVerseIndices = setOf(2),
-                    projectedVerseIndex = 2,
-                    onChapterSelect = {},
-                    onVerseToggleSelection = {},
-                    onToggleProjecting = {},
-                    onAddToSchedule = {},
-                    modifier = Modifier.fillMaxSize(),
-                )
-            },
-            onMenu = {},
-            onSettings = {},
         )
     }
 
@@ -344,21 +286,4 @@ class TabletLayoutScreenshotTest {
 
     private fun verse(vararg lines: String) =
         SongVerse(type = "verse", text = lines.joinToString("\n"))
-
-    private val genesis = BibleBook(name = "Genesis", chapterTotal = 50)
-
-    private val verses = listOf(
-        BibleVerse(verse = 1, text = "In the beginning God created the heaven and the earth."),
-        BibleVerse(
-            verse = 2,
-            text = "And the earth was without form, and void; and darkness was upon " +
-                "the face of the deep.",
-        ),
-        BibleVerse(verse = 3, text = "And God said, Let there be light: and there was light."),
-        BibleVerse(
-            verse = 4,
-            text = "And God saw the light, that it was good: and God divided the " +
-                "light from the darkness.",
-        ),
-    )
 }

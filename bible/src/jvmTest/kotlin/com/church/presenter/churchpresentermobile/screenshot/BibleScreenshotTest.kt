@@ -147,7 +147,7 @@ class BibleScreenshotTest {
     @Test
     fun tablet() = screenshot(
         "bible-detail__tablet",
-        width = Screenshots.TABLET_WIDTH,
+        width = TABLET_WIDTH,
         content = detail(selectedVerseIndices = setOf(0)),
     )
 }

@@ -51,6 +51,7 @@ class BibleTabTest {
             settingsSaveToken = settingsSaveToken,
             onNavigationChanged = onNavigationChanged,
             onRegisterBackAction = onRegisterBackAction,
+            noBibles = {},
             pendingNavBookName = pendingNavBookName,
             pendingNavChapter = pendingNavChapter,
             pendingNavVerses = pendingNavVerses,

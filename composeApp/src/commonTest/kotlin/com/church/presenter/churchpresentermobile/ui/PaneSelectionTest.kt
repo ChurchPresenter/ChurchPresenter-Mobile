@@ -1,11 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,69 +19,6 @@ import kotlin.test.assertTrue
  */
 @OptIn(ExperimentalTestApi::class)
 class PaneSelectionTest {
-
-    // ── Bible: the chapter grid beside the verses ────────────────────────
-
-    @Test
-    fun theChapterPaneMarksTheOpenChapter() = runComposeUiTest {
-        showScreen {
-            ChaptersGrid(
-                book = genesis,
-                onChapterSelect = {},
-                selectedChapter = 3,
-                columns = 2,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
-
-        assertTrue(exists(UiTags.bibleChapter(3)))
-        assertTrue(exists(UiTags.bibleChapter(1)), "the other chapters are still offered")
-    }
-
-    @Test
-    fun everyChapterStaysTappableWhileOneIsOpen() = runComposeUiTest {
-        // The open chapter is drawn differently; it must not become inert, or the
-        // operator cannot return to it after wandering off.
-        var picked: Int? = null
-        showScreen {
-            ChaptersGrid(
-                book = genesis,
-                onChapterSelect = { picked = it },
-                selectedChapter = 3,
-                columns = 2,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
-
-        click(UiTags.bibleChapter(3))
-        assertEquals(3, picked)
-
-        click(UiTags.bibleChapter(5))
-        assertEquals(5, picked)
-    }
-
-    @Test
-    fun theChapterGridDrawsTheColumnCountItIsGiven() = runComposeUiTest {
-        // Two in the tablet's narrow pane, four on a phone. Both counts have to
-        // render every chapter — a grid that dropped some would strand a reading.
-        listOf(2, 4).forEach { columns ->
-            runComposeUiTest {
-                showScreen {
-                    ChaptersGrid(
-                        book = genesis,
-                        onChapterSelect = {},
-                        columns = columns,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                }
-                (1..6).forEach {
-                    assertTrue(exists(UiTags.bibleChapter(it)), "chapter $it missing at $columns columns")
-                }
-            }
-        }
-    }
-
-    // ── More: the tile grid beside the open tool ─────────────────────────
 
     @Test
     fun theLauncherMarksTheOpenTool() = runComposeUiTest {
@@ -139,6 +73,4 @@ class PaneSelectionTest {
         assertFalse(exists(UiTags.moreRow(MoreDestination.WEB)))
         assertTrue(exists(UiTags.moreRow(MoreDestination.PICTURES)))
     }
-
-    private val genesis = BibleBook(name = "Genesis", chapterTotal = 50)
 }

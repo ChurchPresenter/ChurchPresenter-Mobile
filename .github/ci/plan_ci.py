@@ -25,6 +25,7 @@ import sys
 # (directory, JUnit check name, CI minutes of its suite, tasks)
 MODULES = [
     ("announcements", "Announcements", 1.0, [":announcements:jacocoTestCoverageVerification"]),
+    ("bible", "Bible", 1.5, [":bible:jacocoTestCoverageVerification"]),
     ("bible-formats", "Bible formats", 0.5, [":bible-formats:jacocoTestCoverageVerification"]),
     ("biblelibrary", "Bible library", 1.5, [":biblelibrary:jacocoTestCoverageVerification"]),
     ("calendar", "Calendar", 1.5, [":calendar:jacocoTestCoverageVerification"]),
