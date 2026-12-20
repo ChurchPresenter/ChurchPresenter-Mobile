@@ -22,9 +22,10 @@ import org.jetbrains.compose.resources.stringResource
  *   ViewModel in.
  */
 @Composable
-internal fun ContactOverlay(
+fun ContactOverlay(
+    appVersion: String,
     onClose: () -> Unit,
-    form: @Composable (Modifier) -> Unit = { ContactScreen(modifier = it) },
+    form: @Composable (Modifier) -> Unit = { ContactScreen(appVersion, modifier = it) },
 ) {
     AppBackHandler(enabled = true, onBack = onClose)
     Column(

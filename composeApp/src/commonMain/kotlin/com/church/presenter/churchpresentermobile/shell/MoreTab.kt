@@ -15,6 +15,7 @@ import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
 import com.church.presenter.churchpresentermobile.ui.WebScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.CcliReportScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
+import com.church.presenter.churchpresentermobile.util.appVersion
 
 /** More: the launcher, and the tool opened from it in its place or, on a tablet, beside it. */
 @Composable
@@ -96,7 +97,7 @@ private fun MoreTool(destination: MoreDestination?, scope: ShellScope) {
         )
         // Standalone only: what this device itself has projected.
         MoreDestination.REPORT -> CcliReportScreen(repository = app.stores.playLog, modifier = modifier)
-        MoreDestination.CONTACT -> ContactScreen(modifier = modifier)
+        MoreDestination.CONTACT -> ContactScreen(appVersion, modifier = modifier)
         MoreDestination.WEB -> WebScreen(
             appSettings = app.settings,
             eventService = router,

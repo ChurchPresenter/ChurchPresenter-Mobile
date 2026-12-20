@@ -1,8 +1,10 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import com.church.presenter.churchpresentermobile.network.ContactReporter
+import com.church.presenter.churchpresentermobile.testutil.APP_VERSION
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.tearDown
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -19,7 +21,7 @@ class ContactViewModelTest {
     private fun vm(
         outcome: ContactReporter.Outcome = ContactReporter.Outcome.Success,
         record: MutableList<ContactReporter.ContactRequest> = mutableListOf(),
-    ) = ContactViewModel { request ->
+    ) = ContactViewModel(APP_VERSION) { request, _ ->
         record += request
         outcome
     }
@@ -156,7 +158,7 @@ class ContactViewModelTest {
     @Test
     fun aFailedSendCanBeCorrectedAndRetried() = runVmTest {
         val sent = mutableListOf<ContactReporter.ContactRequest>()
-        val vm = ContactViewModel { request ->
+        val vm = ContactViewModel(APP_VERSION) { request, _ ->
             sent += request
             ContactReporter.Outcome.NetworkError
         }
@@ -192,6 +194,55 @@ class ContactViewModelTest {
             assertEquals(SendStatus.Idle, vm.status.value)
             vm.dismissError()
             assertEquals(SendStatus.Idle, vm.status.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun theMessageSaysWhichVersionItCameFrom() = runVmTest {
+        var sentFrom = ""
+        val sent = mutableListOf<ContactReporter.ContactRequest>()
+        val vm = ContactViewModel(APP_VERSION) { request, version ->
+            sent += request
+            sentFrom = version
+            ContactReporter.Outcome.Success
+        }
+        try {
+            vm.setName("Ada")
+            vm.setMessage("Hello")
+            vm.send("error", "network", "rate limited")
+            advanceUntilIdle()
+
+            assertEquals(APP_VERSION, sentFrom)
+            assertTrue(APP_VERSION in sent.single().context, sent.single().context)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun aSecondPressWhileSendingSendsNothingMore() = runVmTest {
+        val answer = CompletableDeferred<ContactReporter.Outcome>()
+        var sends = 0
+        val vm = ContactViewModel(APP_VERSION) { _, _ ->
+            sends++
+            answer.await()
+        }
+        try {
+            vm.setName("Ada")
+            vm.setMessage("Hello")
+            vm.send("error", "network", "rate limited")
+            advanceUntilIdle()
+            assertEquals(SendStatus.Sending, vm.status.value)
+            assertFalse(vm.canSend)
+
+            vm.send("error", "network", "rate limited")
+            answer.complete(ContactReporter.Outcome.Success)
+            advanceUntilIdle()
+
+            assertEquals(1, sends)
+            assertEquals(SendStatus.Sent, vm.status.value)
         } finally {
             tearDown(vm)
         }

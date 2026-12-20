@@ -72,6 +72,7 @@ import org.jetbrains.compose.resources.vectorResource
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ContactScreen(
+    appVersion: String,
     modifier: Modifier = Modifier,
     /**
      * Injected only by tests, matching the seam [SongsTable] and
@@ -82,7 +83,7 @@ fun ContactScreen(
 ) {
     val colors = LocalAppColors.current
     val vm: ContactViewModel = providedViewModel
-        ?: viewModel(key = "contact") { ContactViewModel() }
+        ?: viewModel(key = "contact") { ContactViewModel(appVersion) }
 
     val type by vm.type.collectAsState()
     val name by vm.name.collectAsState()

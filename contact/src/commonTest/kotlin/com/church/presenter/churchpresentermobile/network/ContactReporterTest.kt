@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.network
 
+import com.church.presenter.churchpresentermobile.testutil.APP_VERSION
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -118,7 +119,7 @@ class ContactReporterTest {
 
     @Test
     fun `a message the server accepts is reported as sent`() = runTest {
-        val outcome = ContactReporter.submit(request(), answering(HttpStatusCode.OK, """{"ok":true}"""))
+        val outcome = ContactReporter.submit(request(), APP_VERSION, answering(HttpStatusCode.OK, """{"ok":true}"""))
 
         assertEquals(ContactReporter.Outcome.Success, outcome)
     }
@@ -129,6 +130,7 @@ class ContactReporterTest {
         // this endpoint is not; a bare "try again later" would strand the user.
         val outcome = ContactReporter.submit(
             request(),
+            APP_VERSION,
             answering(HttpStatusCode.TooManyRequests, """{"error":"slow down"}"""),
         )
 
@@ -139,6 +141,7 @@ class ContactReporterTest {
     fun `a rejected message carries the server's own reason`() = runTest {
         val outcome = ContactReporter.submit(
             request(),
+            APP_VERSION,
             answering(HttpStatusCode.BadRequest, """{"error":"Message is too short"}"""),
         )
 
@@ -151,6 +154,7 @@ class ContactReporterTest {
         // to be told their input was refused rather than that the network failed.
         val outcome = ContactReporter.submit(
             request(),
+            APP_VERSION,
             answering(HttpStatusCode.BadRequest, "<html>Bad Request</html>"),
         )
 
@@ -158,11 +162,12 @@ class ContactReporterTest {
     }
 
     @Test
-    fun `a forbidden client is reported as invalid, not as an outage`() = runTest {
+    fun `a forbidden client is reported as invalid rather than as an outage`() = runTest {
         // What an unrecognised `client` value gets: 403. Calling it a failure
         // would have the UI offer a retry that can never succeed.
         val outcome = ContactReporter.submit(
             request(),
+            APP_VERSION,
             answering(HttpStatusCode.Forbidden, """{"error":"unknown source"}"""),
         )
 
@@ -173,6 +178,7 @@ class ContactReporterTest {
     fun `a server error is a transient failure`() = runTest {
         val outcome = ContactReporter.submit(
             request(),
+            APP_VERSION,
             HttpClient(
                 MockEngine {
                     respondError(HttpStatusCode.InternalServerError)
@@ -189,6 +195,7 @@ class ContactReporterTest {
         // than their message.
         val outcome = ContactReporter.submit(
             request(),
+            APP_VERSION,
             HttpClient(
                 MockEngine {
                     error("Connect timeout has expired")
@@ -209,7 +216,7 @@ class ContactReporterTest {
             },
         )
 
-        ContactReporter.submit(request(), client)
+        ContactReporter.submit(request(), APP_VERSION, client)
 
         assertEquals("https://www.churchpresenter.org/api/contact-app", seen.value)
     }
@@ -225,10 +232,10 @@ class ContactReporterTest {
             },
         )
 
-        ContactReporter.submit(request(), client)
+        ContactReporter.submit(request(), APP_VERSION, client)
 
         assertTrue(
-            seen.value?.startsWith("ChurchPresenterMobile/") == true,
+            seen.value == "ChurchPresenterMobile/$APP_VERSION",
             "unexpected User-Agent: ${seen.value}",
         )
     }
@@ -236,9 +243,9 @@ class ContactReporterTest {
     @Test
     fun `the diagnostics line names the app and the platform`() {
         // Appended to the message body so a bug report says what it came from.
-        val context = ContactReporter.defaultContext()
+        val context = ContactReporter.defaultContext(APP_VERSION)
 
-        assertTrue(context.startsWith("Church Presenter Mobile "), context)
+        assertTrue(context.startsWith("Church Presenter Mobile $APP_VERSION "), context)
         assertTrue("·" in context, context)
     }
 
