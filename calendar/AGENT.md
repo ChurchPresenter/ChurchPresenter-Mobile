@@ -26,8 +26,8 @@ Keep them.
 - **Songs and passages come through `PlanningSongs` and `PlanningBible`.** They are in
   `:calendar-core`, so that `:songs`' `SongCatalog` and `:bible`'s `BibleCatalog`, which choose between
   the desktop and this device, can implement them without knowing this feature.
-- **The camera is the app's.** The sync sheet takes a `ScanButton`; the app passes its
-  `QrScanButton`, which needs CameraX or AVFoundation and is shared with the connect screens.
+- **The camera is the app's.** The sync sheet takes a `ScanButton`; the app passes
+  `:qr-scanner`'s `QrScanButton`, which is shared with the connect screens.
 - **The wall clock is handed in.** `CalendarSyncView` carries `now`, so a test or golden of the sync
   line is not racing a real clock.
 

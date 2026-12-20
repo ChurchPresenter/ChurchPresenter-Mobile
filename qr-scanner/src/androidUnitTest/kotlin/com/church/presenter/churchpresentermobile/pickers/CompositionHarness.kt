@@ -30,6 +30,9 @@ private object NoNodes : AbstractApplier<Unit>(Unit) {
  */
 internal class FakeResultRegistry : ActivityResultRegistry() {
     val launches = mutableListOf<Pair<Int, Any?>>()
+    val owner = object : ActivityResultRegistryOwner {
+        override val activityResultRegistry = this@FakeResultRegistry
+    }
 
     override fun <I, O> onLaunch(
         requestCode: Int,

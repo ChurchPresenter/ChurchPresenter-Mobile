@@ -788,9 +788,6 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
-            implementation(libs.androidx.camera.camera2)
-            implementation(libs.androidx.camera.lifecycle)
-            implementation(libs.androidx.camera.view)
             implementation(libs.androidx.core.splashscreen)
             implementation(libs.coil.gif)
             implementation(libs.compose.uiToolingPreview)
@@ -803,7 +800,6 @@ kotlin {
             implementation(libs.play.app.update)
             implementation(libs.play.review)
             implementation(libs.sentry.android)
-            implementation(libs.zxing.core)
         }
         iosMain.dependencies {
             implementation(libs.cryptography.provider.apple)
@@ -856,6 +852,7 @@ kotlin {
             implementation(project(":media-engine"))
             implementation(project(":navigation"))
             implementation(project(":qa"))
+            implementation(project(":qr-scanner"))
             implementation(project(":schedule"))
             implementation(project(":settings-pages"))
             implementation(project(":setup"))
