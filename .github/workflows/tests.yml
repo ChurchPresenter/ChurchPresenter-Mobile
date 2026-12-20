@@ -340,7 +340,7 @@ jobs:
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-controls:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-controls:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :navigation:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
@@ -362,6 +362,7 @@ jobs:
             live-controls/build/outputs/roborazzi/
             live-output/build/outputs/roborazzi/
             local-media/build/outputs/roborazzi/
+            navigation/build/outputs/roborazzi/
             qa/build/outputs/roborazzi/
             schedule/build/outputs/roborazzi/
             settings-pages/build/outputs/roborazzi/
@@ -393,6 +394,7 @@ jobs:
             live-controls/build/test-results/screenshotTest/
             live-output/build/test-results/screenshotTest/
             local-media/build/test-results/screenshotTest/
+            navigation/build/test-results/screenshotTest/
             qa/build/test-results/screenshotTest/
             schedule/build/test-results/screenshotTest/
             settings-pages/build/test-results/screenshotTest/
@@ -408,7 +410,7 @@ jobs:
       # branch: goldens are the thing being reviewed.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-controls:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-controls:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :navigation:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -493,6 +495,13 @@ jobs:
         with:
           name: local-media-screenshots-linux
           path: local-media/screenshots/
+          if-no-files-found: error
+      - name: Upload recorded navigation goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: navigation-screenshots-linux
+          path: navigation/screenshots/
           if-no-files-found: error
       - name: Upload recorded Web goldens
         if: ${{ inputs.record }}

@@ -112,7 +112,7 @@ class NavRailTest {
     @Test
     fun theRailsHamburgerOpensTheSchedule() = runComposeUiTest {
         var opened = 0
-        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, onMenu = { opened++ }) }
+        showScreen { NavRail(AppTab.SONGS, onTabSelected = {}, tabs = emptyList(), onMenu = { opened++ }) }
 
         click(UiTags.HEADER_MENU)
 
@@ -121,7 +121,7 @@ class NavRailTest {
 
     @Test
     fun theRailHasNoHamburgerWithoutADrawerToOpen() = runComposeUiTest {
-        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}) }
+        showScreen { NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = emptyList()) }
 
         assertFalse(exists(UiTags.HEADER_MENU))
     }

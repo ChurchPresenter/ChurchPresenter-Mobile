@@ -29,7 +29,6 @@ import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_menu
-import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
@@ -61,7 +60,7 @@ fun NavRail(
     selectedTab: AppTab,
     onTabSelected: (AppTab) -> Unit,
     modifier: Modifier = Modifier,
-    tabs: List<AppTab> = AppTab.forMode(AppMode.REMOTE),
+    tabs: List<AppTab>,
     onMenu: (() -> Unit)? = null,
 ) {
     val colors = LocalAppColors.current

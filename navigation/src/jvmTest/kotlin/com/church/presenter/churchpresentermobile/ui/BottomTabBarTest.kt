@@ -109,7 +109,7 @@ class BottomTabBarTest {
         for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
             setContent {
                 AppTheme(themeMode = mode) {
-                    BottomTabBar(selectedTab = AppTab.SONGS, onTabSelected = {})
+                    BottomTabBar(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = AppTab.forMode(AppMode.REMOTE))
                 }
             }
         }

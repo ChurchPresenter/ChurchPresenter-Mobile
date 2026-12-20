@@ -96,11 +96,11 @@ private data class MoreEntry(
     val title: String,
     val subtitle: String,
     val icon: ImageVector,
+    val tag: String,
     /** A small tag after the title — `New` on a tool that has just arrived. */
     val badge: String? = null,
     /** Run instead of opening a destination — the store link, which leaves the app. */
     val action: (() -> Unit)? = null,
-    val tag: String = destination?.let(UiTags::moreRow).orEmpty(),
 )
 
 /**
@@ -149,6 +149,7 @@ fun MoreScreen(
             stringResource(Res.string.more_calendar_title),
             stringResource(Res.string.more_calendar_subtitle),
             vectorResource(IconsRes.drawable.ic_calendar_month_outlined),
+            UiTags.moreRow(MoreDestination.CALENDAR),
             badge = badgeFor(MoreDestination.CALENDAR),
         ),
         MoreEntry(
@@ -156,6 +157,7 @@ fun MoreScreen(
             stringResource(Res.string.more_canvas_title),
             stringResource(Res.string.more_canvas_subtitle),
             vectorResource(IconsRes.drawable.ic_draw_outlined),
+            UiTags.moreRow(MoreDestination.CANVAS),
             badge = badgeFor(MoreDestination.CANVAS),
         ),
         MoreEntry(
@@ -163,18 +165,21 @@ fun MoreScreen(
             stringResource(Res.string.more_photos_title),
             stringResource(Res.string.more_photos_subtitle),
             vectorResource(IconsRes.drawable.ic_image_outlined),
+            UiTags.moreRow(MoreDestination.PICTURES),
         ),
         MoreEntry(
             MoreDestination.QA,
             stringResource(Res.string.more_qa_title),
             stringResource(Res.string.more_qa_subtitle),
             vectorResource(IconsRes.drawable.ic_chat_bubble_outline_outlined),
+            UiTags.moreRow(MoreDestination.QA),
         ),
         MoreEntry(
             MoreDestination.DICTIONARY,
             stringResource(Res.string.more_dictionary_title),
             stringResource(Res.string.more_dictionary_subtitle),
             vectorResource(IconsRes.drawable.ic_menu_book_outlined),
+            UiTags.moreRow(MoreDestination.DICTIONARY),
         ),
         // Same slot, two screens: the desktop's announcements, or this device's
         // own notices. The labels follow, so the subtitle does not promise
@@ -184,12 +189,14 @@ fun MoreScreen(
             stringResource(Res.string.more_announcements_title),
             stringResource(Res.string.more_announcements_subtitle),
             vectorResource(IconsRes.drawable.ic_campaign_outlined),
+            UiTags.moreRow(MoreDestination.ANNOUNCEMENTS),
         ),
         MoreEntry(
             MoreDestination.WEB,
             stringResource(Res.string.more_web_title),
             stringResource(Res.string.more_web_subtitle),
             vectorResource(IconsRes.drawable.ic_public_outlined),
+            UiTags.moreRow(MoreDestination.WEB),
         ),
         // Standalone only: what this device itself has projected, for licence reporting.
         MoreEntry(
@@ -197,12 +204,14 @@ fun MoreScreen(
             stringResource(Res.string.more_report_title),
             stringResource(Res.string.more_report_subtitle),
             vectorResource(IconsRes.drawable.ic_bar_chart_outlined),
+            UiTags.moreRow(MoreDestination.REPORT),
         ),
         MoreEntry(
             MoreDestination.CONTACT,
             stringResource(Res.string.more_contact_title),
             stringResource(Res.string.more_contact_subtitle),
             vectorResource(IconsRes.drawable.ic_mail_outline_outlined),
+            UiTags.moreRow(MoreDestination.CONTACT),
         ),
     ).filter { it.destination in available } + listOfNotNull(screenEntry(onUseAsScreen), rateEntry(rateUrl, onRate))
     MoreGrid(entries = entries, selected = selected, onSelect = onSelect, modifier = modifier)
@@ -244,10 +253,12 @@ private fun rateEntry(url: String?, onRate: (String) -> Unit): MoreEntry? {
         title = stringResource(Res.string.more_rate_title),
         subtitle = stringResource(Res.string.more_rate_subtitle),
         icon = vectorResource(IconsRes.drawable.ic_star_outline_outlined),
-        action = { onRate(url) },
+        action = rateAction(url, onRate),
         tag = UiTags.MORE_RATE,
     )
 }
+
+private fun rateAction(url: String, onRate: (String) -> Unit): () -> Unit = { onRate(url) }
 
 /** [entries] as tiles, as many to a row as fit. */
 @Composable
@@ -424,7 +435,7 @@ fun MoreTwoPane(
     modifier: Modifier = Modifier,
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
-    newBadges: Set<MoreDestination> = NewFeatures,
+    newBadges: Set<MoreDestination>,
     onBadgesShown: (Set<MoreDestination>) -> Unit = {},
 ) {
     val colors = LocalAppColors.current

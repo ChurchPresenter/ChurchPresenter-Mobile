@@ -1,16 +1,13 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
@@ -24,6 +21,7 @@ import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
 import com.church.presenter.churchpresentermobile.ui.NavRail
+import com.church.presenter.churchpresentermobile.ui.NewFeatures
 import com.church.presenter.churchpresentermobile.ui.SongDetailScreen
 import com.church.presenter.churchpresentermobile.ui.SongsListScreen
 import com.church.presenter.churchpresentermobile.ui.SongsTwoPane
@@ -53,31 +51,6 @@ import kotlin.test.Test
  */
 @OptIn(ExperimentalTestApi::class)
 class TabletLayoutScreenshotTest {
-
-    // ── The rail ─────────────────────────────────────────────────────────
-
-    /** The rail fills the height it is given, so the frame has to give it one. */
-    private fun rail(selected: AppTab, tabs: List<AppTab>): @Composable () -> Unit = {
-        Box(Modifier.height(420.dp)) {
-            NavRail(selectedTab = selected, onTabSelected = {}, tabs = tabs)
-        }
-    }
-
-    @Test
-    fun railRemote() = screenshot(
-        "nav-rail__remote",
-        width = null,
-        content = rail(AppTab.SONGS, AppTab.forMode(AppMode.REMOTE)),
-    )
-
-    @Test
-    fun railStandalone() = screenshot(
-        "nav-rail__standalone",
-        width = null,
-        // A different tab set entirely — the Library and Announcements replace
-        // Media and the desktop's decks, exactly as in the bottom strip.
-        content = rail(AppTab.LIBRARY, AppTab.forMode(AppMode.STANDALONE)),
-    )
 
     // ── Songs ────────────────────────────────────────────────────────────
 
@@ -141,18 +114,6 @@ class TabletLayoutScreenshotTest {
     // ── More ─────────────────────────────────────────────────────────────
 
     @Test
-    fun moreNothingOpen() = tablet("more-two-pane__nothing-open") {
-        MoreTwoPane(
-            mode = AppMode.REMOTE,
-            selected = null,
-            onSelect = {},
-            tool = {},
-            onMenu = {},
-            onSettings = {},
-        )
-    }
-
-    @Test
     fun moreWithAToolOpen() = tablet(
         "more-two-pane__tool-open",
         // The dictionary answers on another dispatcher; without this the golden
@@ -168,6 +129,7 @@ class TabletLayoutScreenshotTest {
             },
             onMenu = {},
             onSettings = {},
+            newBadges = NewFeatures,
         )
     }
 

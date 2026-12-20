@@ -29,15 +29,20 @@ class LaunchersOnTheirOwnTest {
     private var theme by mutableStateOf(ThemeMode.DARK)
 
     @Test
-    fun aTabStripLeftToItselfOffersTheRemoteTabs() = runComposeUiTest {
+    fun theStripAndTheRailOfferTheSameTabs() = runComposeUiTest {
         var rail by mutableStateOf(false)
         var selected by mutableStateOf(AppTab.SONGS)
+        val tabs = AppTab.forMode(AppMode.REMOTE)
         setContent {
             AppTheme(themeMode = theme) {
-                if (rail) NavRail(selected, { selected = it }) else BottomTabBar(selected, { selected = it })
+                if (rail) {
+                    NavRail(selected, { selected = it }, tabs = tabs)
+                } else {
+                    BottomTabBar(selected, { selected = it }, tabs = tabs)
+                }
             }
         }
-        AppTab.forMode(AppMode.REMOTE).forEach { assertTrue(exists(UiTags.tab(it)), "$it") }
+        tabs.forEach { assertTrue(exists(UiTags.tab(it)), "$it") }
         assertFalse(exists(UiTags.tab(AppTab.LIBRARY)), "the Library is standalone's")
         click(UiTags.tab(AppTab.BIBLE))
         assertEquals(AppTab.BIBLE, selected)
@@ -86,7 +91,13 @@ class LaunchersOnTheirOwnTest {
         setContent {
             AppTheme(themeMode = theme) {
                 Box(Modifier.size(1200.dp, 800.dp)) {
-                    MoreTwoPane(AppMode.STANDALONE, selected, { selected = it }, { Text("tool $selected") })
+                    MoreTwoPane(
+                        mode = AppMode.STANDALONE,
+                        selected = selected,
+                        onSelect = { selected = it },
+                        tool = { Text("tool $selected") },
+                        newBadges = emptySet(),
+                    )
                 }
             }
         }

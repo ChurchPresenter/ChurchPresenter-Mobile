@@ -29,6 +29,7 @@ import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
 import com.church.presenter.churchpresentermobile.ui.ChaptersGrid
 import com.church.presenter.churchpresentermobile.ui.MediaScreen
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
+import com.church.presenter.churchpresentermobile.ui.NewFeatures
 import com.church.presenter.churchpresentermobile.ui.SongDetailScreen
 import com.church.presenter.churchpresentermobile.ui.SongsListScreen
 import com.church.presenter.churchpresentermobile.ui.SongsTwoPane
@@ -183,6 +184,7 @@ class TabletMarketingScreenshotTest {
             tool = {
                 StubDictionary(MarketingContent.dictionary)
             },
+            newBadges = NewFeatures,
         )
     }
 

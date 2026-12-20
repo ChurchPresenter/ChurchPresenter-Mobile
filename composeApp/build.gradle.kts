@@ -854,6 +854,7 @@ kotlin {
             implementation(project(":local-content"))
             implementation(project(":local-media"))
             implementation(project(":media-engine"))
+            implementation(project(":navigation"))
             implementation(project(":qa"))
             implementation(project(":schedule"))
             implementation(project(":settings-pages"))
