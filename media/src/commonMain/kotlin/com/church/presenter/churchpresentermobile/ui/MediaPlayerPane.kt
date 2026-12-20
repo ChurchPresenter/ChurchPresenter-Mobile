@@ -157,7 +157,7 @@ internal fun ColumnScope.MediaPlayerPane(
  * the room can see is unmistakable at a glance.
  */
 @Composable
-internal fun MediaArtwork(
+fun MediaArtwork(
     loaded: Boolean,
     isLive: Boolean,
     modifier: Modifier = Modifier,
@@ -262,7 +262,7 @@ private fun MediaNowPlaying(
  * drag the thumb back out from under the finger.
  */
 @Composable
-internal fun MediaSeekBar(
+fun MediaSeekBar(
     progress: Float,
     positionMs: Long,
     durationMs: Long,
@@ -333,7 +333,7 @@ private fun MediaTransport(
  * mute for the desktop's player, loop for the phone's own.
  */
 @Composable
-internal fun MediaTransportRow(
+fun MediaTransportRow(
     loaded: Boolean,
     isPlaying: Boolean,
     onStop: () -> Unit,
@@ -390,7 +390,7 @@ internal fun MediaTransportRow(
  * nudging a desktop's mixer.
  */
 @Composable
-internal fun MediaVolume(
+fun MediaVolume(
     volume: Float,
     enabled: Boolean,
     onVolume: (Float) -> Unit,
@@ -430,7 +430,7 @@ internal fun MediaVolume(
  * [active] marks a toggle that is on — loop, here — in the accent colour.
  */
 @Composable
-internal fun CircleControl(
+fun CircleControl(
     icon: ImageVector,
     label: String,
     diameter: Dp,

@@ -340,7 +340,7 @@ jobs:
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :biblelibrary:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :songlibrary:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :biblelibrary:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :media:screenshotTest :qa:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :songlibrary:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
@@ -356,6 +356,7 @@ jobs:
             calendar/build/outputs/roborazzi/
             canvas/build/outputs/roborazzi/
             dictionary/build/outputs/roborazzi/
+            media/build/outputs/roborazzi/
             qa/build/outputs/roborazzi/
             settings-pages/build/outputs/roborazzi/
             setup/build/outputs/roborazzi/
@@ -379,6 +380,7 @@ jobs:
             calendar/build/test-results/screenshotTest/
             canvas/build/test-results/screenshotTest/
             dictionary/build/test-results/screenshotTest/
+            media/build/test-results/screenshotTest/
             qa/build/test-results/screenshotTest/
             settings-pages/build/test-results/screenshotTest/
             setup/build/test-results/screenshotTest/
@@ -392,7 +394,7 @@ jobs:
       # branch: goldens are the thing being reviewed.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :biblelibrary:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :songlibrary:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :biblelibrary:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :dictionary:screenshotTest :media:screenshotTest :qa:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :songlibrary:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -490,6 +492,13 @@ jobs:
         with:
           name: settings-pages-screenshots-linux
           path: settings-pages/screenshots/
+          if-no-files-found: error
+      - name: Upload recorded Media goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: media-screenshots-linux
+          path: media/screenshots/
           if-no-files-found: error
 
   # The Gradle build's resolved dependency graph, submitted to GitHub so Dependabot alerts cover it (a

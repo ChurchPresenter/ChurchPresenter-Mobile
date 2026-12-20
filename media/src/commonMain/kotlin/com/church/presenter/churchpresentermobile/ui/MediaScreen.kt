@@ -41,7 +41,7 @@ import org.jetbrains.compose.resources.stringResource
  * playing anything: a negative or absent position is reported by the desktop as
  * 0 or -1, and both have to read as the start rather than as "-1:-1".
  */
-internal fun formatTime(ms: Long): String {
+fun formatTime(ms: Long): String {
     if (ms <= 0L) return "0:00"
     val totalSec = ms / 1000
     val m = totalSec / 60
@@ -198,7 +198,7 @@ private val ShellControlsClearance = 48.dp
  * framed from plain data rather than from a live MediaViewModel.
  */
 @Composable
-internal fun MediaTwoPane(
+fun MediaTwoPane(
     player: @Composable ColumnScope.() -> Unit,
     send: @Composable ColumnScope.() -> Unit,
     toastState: ToastHostState,

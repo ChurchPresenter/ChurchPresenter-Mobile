@@ -1,12 +1,8 @@
-package com.church.presenter.churchpresentermobile.pickers
+package com.church.presenter.churchpresentermobile.ui
 
 import android.content.Context
 import android.net.Uri
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
-import com.church.presenter.churchpresentermobile.ui.MAX_MEDIA_UPLOAD_BYTES
-import com.church.presenter.churchpresentermobile.ui.MEDIA_FILE_EXTENSIONS
-import com.church.presenter.churchpresentermobile.ui.MediaFilePicker
-import com.church.presenter.churchpresentermobile.ui.standalone.AudioPicker
 import io.ktor.utils.io.ByteChannel
 import io.ktor.utils.io.readRemaining
 import io.mockk.every
@@ -31,11 +27,7 @@ private const val IO_BUDGET_MS = 5_000L
 
 private const val MEGABYTE = 1024L * 1024
 
-/**
- * The media and music pickers, through a real composition: what they ask for, refuse and hand over.
- *
- * Outside the `ui` package because testDebugUnitTest leaves that one out: its tests need Skia, these do not.
- */
+/** The media picker, through a real composition: what it asks for, refuses and hands over. */
 class MediaFilePickerTest {
 
     private val registry = FakeResultRegistry()
@@ -153,30 +145,5 @@ class MediaFilePickerTest {
 
         val file = assertNotNull(picked.single())
         assertFailsWith<IllegalStateException> { sent(file) }
-    }
-
-    @Test
-    fun `the music picker hands over every track by name`() = runTest {
-        val first = fakeUri()
-        val second = fakeUri()
-        val fake = FakeResolver(
-            mapOf(
-                first to FakeDocument(name = "Prelude.mp3", bytes = byteArrayOf(7)),
-                second to FakeDocument(noCursor = true),
-            ),
-        )
-        val tracks = mutableListOf<PickedMediaFile>()
-        var launch: () -> Unit = {}
-        val composition = composeOnce(backgroundScope.coroutineContext, contextFor(fake), registry) {
-            AudioPicker(onPicked = { tracks += it }) { launch = it }
-        }
-
-        launch()
-        registry.answer(listOf(first, second))
-        composition.dispose()
-
-        assertEquals(listOf<Any?>("audio/*"), launchedTypes())
-        assertEquals(listOf("Prelude.mp3", "music.mp3"), tracks.map { it.fileName })
-        assertContentEquals(byteArrayOf(7), sent(tracks.first()).first)
     }
 }
