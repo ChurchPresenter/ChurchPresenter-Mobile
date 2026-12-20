@@ -333,10 +333,11 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 // each suspend lambda's state switch, which JaCoCo (0.8.16 included) no longer recognises as
 // compiler-made, so the switch's unreachable branches count as missed. Same suite, same lines
 // covered: branch 78.8 -> 74.8, complexity 76.8 -> 72.6. Raise these when JaCoCo filters it.
+// Raised (2026-12-19) after more tests: branch measured 78.6, complexity 76.1.
 // Merged over cp.coverage-floors' 85% default: only the counters still below it are named.
 extra["coverageFloors"] = mapOf(
-    "BRANCH" to "0.74",
-    "COMPLEXITY" to "0.72",
+    "BRANCH" to "0.78",
+    "COMPLEXITY" to "0.75",
 )
 
 // Prints the headline numbers and a clickable file:// link so the report doesn't have to be hunted
