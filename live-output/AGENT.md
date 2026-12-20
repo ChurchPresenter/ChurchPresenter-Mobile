@@ -24,8 +24,9 @@ The packages are the ones these files had before they moved, so moving them chan
 ## Rules
 
 - **Output layer: depends on foundation and engine modules only**, never on a feature. So the page does not
-  start the TV advert (`:tv`) or Android's foreground service itself: `WebPageSink` says where it is served
-  (`onPortBound`, `onBaseUrl`, null once it stops) and `shell/Presentation.kt` in the app does both.
+  start the TV advert (`:tv`) or Android's foreground service (`:presentation-service`) itself: `WebPageSink`
+  says where it is served (`onPortBound`, `onBaseUrl`, null once it stops) and `shell/Presentation.kt` in the
+  app does both.
 - **The page needs no internet.** A hall's Wi-Fi often has none. `scripts/check_display_assets_offline.sh`
   fails on a remote reference, and on geometry that differs from `StandaloneOutputScreen`: a change to one
   is a change to both.
