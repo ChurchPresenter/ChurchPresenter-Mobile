@@ -4,7 +4,7 @@
 them back for a screen. No UI. Named after the desktop's `:media-engine`. The repo-wide rules in
 `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what is particular to this module.
 
-`:media` is something else: the Media tab, which controls what the *desktop* plays.
+`:desktop-media` is something else: the Media tab, which controls what the *desktop* plays.
 
 ## What lives here
 

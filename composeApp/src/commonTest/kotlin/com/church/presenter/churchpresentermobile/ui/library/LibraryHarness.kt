@@ -17,7 +17,7 @@ import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 
-/** Library content for the app's tests, and the library as the app shows it. :songlibrary has its own copy. */
+/** Library content for the app's tests, and the library as the app shows it. :song-library has its own copy. */
 internal fun libraryOf(
     songs: List<LocalSong> = emptyList(),
     notices: List<LocalAnnouncement> = emptyList(),

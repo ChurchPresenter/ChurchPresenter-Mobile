@@ -17,7 +17,7 @@ import kotlin.test.assertTrue
 /**
  * The copy sheet with the address form the app puts in it.
  *
- * The sheet is :songlibrary's and the form is :setup's, so only the app can check them together:
+ * The sheet is :song-library's and the form is :setup's, so only the app can check them together:
  * what is typed here is the address every copy goes to.
  */
 @OptIn(ExperimentalTestApi::class)

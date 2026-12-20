@@ -201,7 +201,7 @@ class ShellPartsTest {
     }
 
     private companion object {
-        /** `:biblelibrary` keeps its tags to itself; this is its way back to the app. */
+        /** `:bible-library` keeps its tags to itself; this is its way back to the app. */
         const val BIBLES_BACK = "bibles_catalog_back"
         val phone = WindowShape(useRail = false, twoPane = false, tablet = false)
     }

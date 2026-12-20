@@ -4,7 +4,7 @@ The **Songs** tab: the list, the open song and putting it on screen. Named after
 `:songs`. The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds
 what is particular to this module.
 
-**Not the Library tab.** Writing, importing and deleting the phone's own songs is `:songlibrary`; what
+**Not the Library tab.** Writing, importing and deleting the phone's own songs is `:song-library`; what
 it stores is `:local-content`.
 
 ## What lives here
