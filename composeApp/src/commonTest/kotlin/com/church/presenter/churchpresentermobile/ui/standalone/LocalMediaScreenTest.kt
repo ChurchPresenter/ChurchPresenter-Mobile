@@ -221,16 +221,14 @@ class LocalMediaScreenTest {
     }
 
     @Test
-    fun aVideoThatCannotBeServedSaysSoAndIsNotLoaded() = runComposeUiTest {
+    fun withNoNetworkAVideoStillPlaysFromItsFile() = runComposeUiTest {
         val h = Harness()
         h.library.serveFrom(null)
         show(h)
 
         press(VideoTags.row("v1"))
+        press(VideoTags.LIVE)
 
-        waitUntil {
-            onAllNodes(hasText("cannot be played", substring = true)).fetchSemanticsNodes().isNotEmpty()
-        }
-        assertTrue(h.engine.deck.value.isEmpty)
+        assertEquals("file:///data/videos/v1.mp4", h.engine.currentSlide.value.mediaUrl)
     }
 }
