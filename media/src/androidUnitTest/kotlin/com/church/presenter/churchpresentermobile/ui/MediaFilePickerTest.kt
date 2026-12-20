@@ -1,12 +1,8 @@
-package com.church.presenter.churchpresentermobile.pickers
+package com.church.presenter.churchpresentermobile.ui
 
 import android.content.Context
 import android.net.Uri
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
-import com.church.presenter.churchpresentermobile.ui.MAX_MEDIA_UPLOAD_BYTES
-import com.church.presenter.churchpresentermobile.ui.MEDIA_FILE_EXTENSIONS
-import com.church.presenter.churchpresentermobile.ui.MediaFilePicker
-import com.church.presenter.churchpresentermobile.ui.standalone.AudioPicker
 import io.ktor.utils.io.ByteChannel
 import io.ktor.utils.io.readRemaining
 import io.mockk.every
@@ -24,6 +20,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** How long a picker's real Dispatchers.IO read may take before the test fails instead of hanging. */
@@ -31,11 +28,7 @@ private const val IO_BUDGET_MS = 5_000L
 
 private const val MEGABYTE = 1024L * 1024
 
-/**
- * The media and music pickers, through a real composition: what they ask for, refuse and hand over.
- *
- * Outside the `ui` package because testDebugUnitTest leaves that one out: its tests need Skia, these do not.
- */
+/** The media picker, through a real composition: what it asks for, refuses and hands over. */
 class MediaFilePickerTest {
 
     private val registry = FakeResultRegistry()
@@ -156,27 +149,39 @@ class MediaFilePickerTest {
     }
 
     @Test
-    fun `the music picker hands over every track by name`() = runTest {
-        val first = fakeUri()
-        val second = fakeUri()
-        val fake = FakeResolver(
-            mapOf(
-                first to FakeDocument(name = "Prelude.mp3", bytes = byteArrayOf(7)),
-                second to FakeDocument(noCursor = true),
-            ),
-        )
-        val tracks = mutableListOf<PickedMediaFile>()
+    fun `left to its defaults the picker takes sound and refuses a whole film`() = runTest {
+        val film = fakeUri()
+        val fake = FakeResolver(mapOf(film to FakeDocument(name = "Film.mp4", size = 800 * MEGABYTE)))
+        val done = CompletableDeferred<PickedMediaFile?>()
         var launch: () -> Unit = {}
         val composition = composeOnce(backgroundScope.coroutineContext, contextFor(fake), registry) {
-            AudioPicker(onPicked = { tracks += it }) { launch = it }
+            MediaFilePicker(onFilePicked = { done.complete(it) }) { launch = it }
         }
 
         launch()
-        registry.answer(listOf(first, second))
+        registry.answer(film)
+
+        assertNull(withContext(Dispatchers.Default) { withTimeout(IO_BUDGET_MS) { done.await() } })
+        assertTrue("audio/*" in launchedTypes())
+        composition.dispose()
+    }
+
+    @Test
+    fun `the gallery is not offered apart from the file picker`() = runTest {
+        var launch: (() -> Unit)? = null
+        val context = contextFor(FakeResolver(emptyMap()))
+        val composition = composeOnce(backgroundScope.coroutineContext, context, registry) {
+            PhotosVideoPicker(
+                onFilePicked = { picked += it },
+                onError = { errors += it },
+                maxBytes = 1L,
+            ) { launch = it }
+        }
+
+        assertNotNull(launch)()
         composition.dispose()
 
-        assertEquals(listOf<Any?>("audio/*"), launchedTypes())
-        assertEquals(listOf("Prelude.mp3", "music.mp3"), tracks.map { it.fileName })
-        assertContentEquals(byteArrayOf(7), sent(tracks.first()).first)
+        assertFalse(photosLibraryIsSeparate)
+        assertTrue(registry.launches.isEmpty() && picked.isEmpty() && errors.isEmpty())
     }
 }

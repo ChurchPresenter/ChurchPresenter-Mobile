@@ -9,7 +9,9 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
@@ -397,5 +399,25 @@ class MediaScreenTest {
 
         awaitThat { isShowing("Baptism clip") }
         tagged(UiTags.MEDIA_UPLOAD).assertIsEnabled()
+    }
+
+    @Test
+    fun theClockFollowsTheThumbAndTheDesktopHearsOnlyWhereItIsLetGo() = runComposeUiTest {
+        val sender = FakeWsSender()
+        showMedia(vmWith(sender, loaded))
+        tagged(UiTags.MEDIA_POSITION).assertTextContains("0:05")
+
+        tagged(UiTags.MEDIA_SEEK).performTouchInput {
+            down(center)
+            moveTo(centerRight)
+        }
+
+        awaitThat { !isShowing("0:05") }
+        assertTrue(sender.calls.isEmpty())
+
+        tagged(UiTags.MEDIA_SEEK).performTouchInput { up() }
+
+        awaitThat { sender.calls.isNotEmpty() }
+        assertEquals(listOf(WsMessageType.MEDIA_SEEK_TO), sender.calls.map { it.first })
     }
 }

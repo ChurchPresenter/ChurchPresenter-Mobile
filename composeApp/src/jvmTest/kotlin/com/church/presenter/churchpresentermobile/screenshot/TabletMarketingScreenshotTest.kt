@@ -13,7 +13,6 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
@@ -21,15 +20,14 @@ import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideKind
+import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.BibleBooksScreen
 import com.church.presenter.churchpresentermobile.ui.BibleThreePane
 import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
 import com.church.presenter.churchpresentermobile.ui.ChaptersGrid
-import com.church.presenter.churchpresentermobile.ui.MediaPlayerPane
-import com.church.presenter.churchpresentermobile.ui.MediaSendPane
-import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
+import com.church.presenter.churchpresentermobile.ui.MediaScreen
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
 import com.church.presenter.churchpresentermobile.ui.SongDetailScreen
 import com.church.presenter.churchpresentermobile.ui.SongsListScreen
@@ -41,7 +39,8 @@ import com.church.presenter.churchpresentermobile.ui.library.SongEditorScreen
 import com.church.presenter.churchpresentermobile.ui.library.biblesWith
 import com.church.presenter.churchpresentermobile.ui.library.libraryOf
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
-import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
+import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.test.Test
 
 /**
@@ -159,49 +158,14 @@ class TabletMarketingScreenshotTest {
 
     @Test
     fun media() = tabletShot("03-media", tab = AppTab.MEDIA) {
-        val url = "https://stream.church.local/welcome.mp4"
-        MediaTwoPane(
-            player = {
-                MediaPlayerPane(
-                    playback = playing,
-                    source = MediaSource.URL,
-                    composedUrl = url,
-                    uploaded = null,
-                    progress = 0.42f,
-                    scrubbing = false,
-                    scrubValue = 0f,
-                    onScrub = {},
-                    onScrubFinished = {},
-                    onStop = {},
-                    onBack10 = {},
-                    onPlayPause = {},
-                    onForward10 = {},
-                    onMute = {},
-                    onVolume = {},
-                )
-            },
-            send = {
-                MediaSendPane(
-                    playback = playing,
-                    source = MediaSource.URL,
-                    url = url,
-                    composedUrl = url,
-                    uploaded = null,
-                    uploading = false,
-                    uploadProgress = 0f,
-                    canUploadFiles = true,
-                    maxUploadMb = 200,
-                    onAddToSchedule = {},
-                    onGoLive = {},
-                    onClearScreen = {},
-                    onSourceChange = {},
-                    onUrlChange = {},
-                    onFilePicked = {},
-                    onPickError = {},
-                )
-            },
-            toastState = ToastHostState(),
-        )
+        val appSettings = settings()
+        val viewModel = MediaViewModel(
+            appSettings = appSettings,
+            eventService = ServerEventService(appSettings),
+            sender = FakeWsSender(),
+            playbackState = MutableStateFlow(playing),
+        ).apply { setUrl("https://stream.church.local/welcome.mp4") }
+        MediaScreen(viewModel = viewModel, canUploadFiles = true, maxUploadMb = 200, twoPane = true)
     }
 
     @Test

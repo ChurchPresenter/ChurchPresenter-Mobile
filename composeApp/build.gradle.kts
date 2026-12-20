@@ -864,6 +864,7 @@ kotlin {
             implementation(project(":http-client"))
             implementation(project(":icons"))
             implementation(project(":local-content"))
+            implementation(project(":media"))
             implementation(project(":qa"))
             implementation(project(":settings"))
             implementation(project(":settings-pages"))

@@ -11,14 +11,12 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
-import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
@@ -30,9 +28,6 @@ import com.church.presenter.churchpresentermobile.ui.BibleBooksScreen
 import com.church.presenter.churchpresentermobile.ui.BibleThreePane
 import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
 import com.church.presenter.churchpresentermobile.ui.ChaptersGrid
-import com.church.presenter.churchpresentermobile.ui.MediaPlayerPane
-import com.church.presenter.churchpresentermobile.ui.MediaSendPane
-import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
 import com.church.presenter.churchpresentermobile.ui.NavRail
 import com.church.presenter.churchpresentermobile.ui.SongDetailScreen
@@ -45,7 +40,6 @@ import com.church.presenter.churchpresentermobile.ui.library.amazingGrace
 import com.church.presenter.churchpresentermobile.ui.library.libraryOf
 import com.church.presenter.churchpresentermobile.ui.library.song
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
-import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import kotlin.test.Test
 
 /**
@@ -306,56 +300,6 @@ class TabletLayoutScreenshotTest {
         )
     }
 
-    // ── Media ────────────────────────────────────────────────────────────
-
-    @Test
-    fun mediaPlaying() = tablet("media-two-pane__playing") {
-        MediaTwoPane(
-            player = {
-                MediaPlayerPane(
-                    playback = playing,
-                    source = MediaSource.URL,
-                    composedUrl = "https://stream.church.local/welcome.mp4",
-                    uploaded = null,
-                    progress = 0.42f,
-                    scrubbing = false,
-                    scrubValue = 0f,
-                    onScrub = {},
-                    onScrubFinished = {},
-                    onStop = {},
-                    onBack10 = {},
-                    onPlayPause = {},
-                    onForward10 = {},
-                    onMute = {},
-                    onVolume = {},
-                )
-            },
-            send = {
-                MediaSendPane(
-                    playback = playing,
-                    source = MediaSource.URL,
-                    url = "https://stream.church.local/welcome.mp4",
-                    composedUrl = "https://stream.church.local/welcome.mp4",
-                    uploaded = null,
-                    uploading = false,
-                    uploadProgress = 0f,
-                    canUploadFiles = true,
-                    maxUploadMb = 200,
-                    onAddToSchedule = {},
-                    onGoLive = {},
-                    onClearScreen = {},
-                    onSourceChange = {},
-                    onUrlChange = {},
-                    onFilePicked = {},
-                    onPickError = {},
-                )
-            },
-            toastState = ToastHostState(),
-            onMenu = {},
-            onSettings = {},
-        )
-    }
-
     // ── Frame ────────────────────────────────────────────────────────────
 
     /** A two-pane subject, laid out on a tablet-sized window rather than cropped to the default one. */
@@ -431,15 +375,5 @@ class TabletLayoutScreenshotTest {
             text = "And God saw the light, that it was good: and God divided the " +
                 "light from the darkness.",
         ),
-    )
-
-    private val playing = MediaPlaybackState(
-        isLive = true,
-        isLoaded = true,
-        isPlaying = true,
-        title = "Welcome video",
-        durationMs = 180_000,
-        positionMs = 42_000,
-        mediaType = "video",
     )
 }
