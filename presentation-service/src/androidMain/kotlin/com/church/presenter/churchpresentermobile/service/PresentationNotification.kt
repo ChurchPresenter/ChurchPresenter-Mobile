@@ -3,7 +3,6 @@ package com.church.presenter.churchpresentermobile.service
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -14,7 +13,6 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.text.StaticLayout
 import android.text.TextPaint
-import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.model.BODY_LINE_HEIGHT
 import com.church.presenter.churchpresentermobile.model.FOOTER_GAP
 import com.church.presenter.churchpresentermobile.model.FOOTER_WIDTH_FRACTION
@@ -53,12 +51,6 @@ internal fun buildPresentationNotification(
     nowShowing: NowShowing?,
     media: PresentationMediaSession?,
 ): Notification {
-    val openApp = PendingIntent.getActivity(
-        context,
-        0,
-        Intent(context, MainActivity::class.java),
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-    )
     val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         Notification.Builder(context, PRESENTATION_CHANNEL_ID)
     } else {
@@ -70,7 +62,7 @@ internal fun buildPresentationNotification(
         .setOngoing(true)
         .setOnlyAlertOnce(true)
         .setShowWhen(false)
-        .setContentIntent(openApp)
+        .setContentIntent(openAppIntent(context))
         .addAction(
             Notification.Action.Builder(
                 Icon.createWithResource(context, android.R.drawable.ic_menu_close_clear_cancel),
@@ -96,6 +88,17 @@ internal fun buildPresentationNotification(
     }
     return builder.build()
 }
+
+/** Opens the app as its home-screen icon does, or null where Android names no screen to open. */
+private fun openAppIntent(context: Context): PendingIntent? =
+    context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { launch ->
+        PendingIntent.getActivity(
+            context,
+            0,
+            launch,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
 
 /** The slide as a picture, edge to edge. */
 private fun slideArt(nowShowing: NowShowing): Bitmap {

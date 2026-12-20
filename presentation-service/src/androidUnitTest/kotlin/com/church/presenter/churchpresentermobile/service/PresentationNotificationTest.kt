@@ -3,11 +3,13 @@ package com.church.presenter.churchpresentermobile.service
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.media.session.MediaSession
 import android.text.Layout
 import android.text.StaticLayout
+import android.text.TextPaint
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideKind
 import com.church.presenter.churchpresentermobile.model.SlideTextAlign
@@ -176,6 +178,45 @@ class PresentationNotificationTest {
         buildPresentationNotification(context, null, showing(slide = hidden), media)
 
         verify(exactly = 1) { StaticLayout.Builder.obtain(any(), any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `words too tall for the picture are laid out smaller until they fit`() {
+        val words = mockk<StaticLayout.Builder>()
+        every { words.setAlignment(any()) } returns words
+        every { words.setLineSpacing(any(), any()) } returns words
+        every { words.setIncludePad(any()) } returns words
+        every { words.build() } returns mockk(relaxed = true) { every { height } returnsMany listOf(5_000, 100) }
+        every { StaticLayout.Builder.obtain(psalm.body, any(), any(), any(), any()) } returns words
+        mockkConstructor(TextPaint::class)
+        every { anyConstructed<TextPaint>().textSize } returns 1_000f
+
+        buildPresentationNotification(context, null, showing().copy(serif = false), media)
+
+        verify(exactly = 2) { StaticLayout.Builder.obtain(psalm.body, any(), any(), any(), any()) }
+        verify { anyConstructed<TextPaint>().textSize = 900f }
+    }
+
+    @Test
+    fun `tapping it opens the app as its icon does`() {
+        val launch = mockk<Intent>()
+        val openApp = mockk<PendingIntent>()
+        every { context.packageName } returns "the.app"
+        every { context.packageManager.getLaunchIntentForPackage("the.app") } returns launch
+        every { PendingIntent.getActivity(context, any(), launch, any()) } returns openApp
+
+        buildPresentationNotification(context, null, null, media)
+
+        verify { anyConstructed<Notification.Builder>().setContentIntent(openApp) }
+    }
+
+    @Test
+    fun `with no screen to open it still posts`() {
+        every { context.packageManager.getLaunchIntentForPackage(any()) } returns null
+
+        assertSame(notification, buildPresentationNotification(context, null, null, media))
+
+        verify { anyConstructed<Notification.Builder>().setContentIntent(null) }
     }
 
     @Test

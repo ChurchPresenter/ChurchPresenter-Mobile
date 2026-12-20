@@ -851,6 +851,7 @@ kotlin {
             implementation(project(":local-media"))
             implementation(project(":media-engine"))
             implementation(project(":navigation"))
+            implementation(project(":presentation-service"))
             implementation(project(":qa"))
             implementation(project(":qr-scanner"))
             implementation(project(":schedule"))
@@ -878,10 +879,10 @@ kotlin {
         //
         // Unit tests compile against the stub android.jar, where every method is
         // replaced by one returning a default. That leaves the framework classes
-        // this app actually depends on — PowerManager, WifiManager, RemoteMessage
-        // — inert *and* final, so they cannot be faked by hand. MockK's inline
-        // mock maker can, which is what makes the wake-lock and push paths
-        // testable without an emulator.
+        // this app actually depends on — RemoteMessage, FirebaseRemoteConfig —
+        // inert *and* final, so they cannot be faked by hand. MockK's inline
+        // mock maker can, which is what makes the push path testable without an
+        // emulator.
         //
         // Unlike Robolectric (see AGENT.md — never add it) MockK instruments only
         // the classes it is asked to mock, so the code under test is still seen by

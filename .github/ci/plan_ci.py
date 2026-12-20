@@ -47,6 +47,7 @@ MODULES = [
     ("local-media", "Local media", 1.5, [":local-media:jacocoTestCoverageVerification"]),
     ("media-engine", "Media engine", 0.5, [":media-engine:jacocoTestCoverageVerification"]),
     ("navigation", "Navigation", 1.0, [":navigation:jacocoTestCoverageVerification"]),
+    ("presentation-service", "Presentation service", 0.5, [":presentation-service:jacocoTestCoverageVerification"]),
     ("qa", "Q&A", 1.0, [":qa:jacocoTestCoverageVerification"]),
     ("qr-scanner", "QR scanner", 0.5, [":qr-scanner:jacocoTestCoverageVerification"]),
     ("schedule", "Schedule", 1.0, [":schedule:jacocoTestCoverageVerification"]),
