@@ -1,32 +1,26 @@
-# `:detekt-rules` — Agent Notes
+# `:detekt-rules`
 
-Rules, structure and commands for this module only. The repo-wide rules are in the root `AGENT.md`.
+The build's own detekt rules, copied from the ChurchPresenter desktop app so both repos fail on the
+same things. On no classpath of the app.
 
-## What it is
+**Layer:** foundation
 
-**The build's own detekt rules, copied from the ChurchPresenter desktop app's `:detekt-rules`** so
-both repos fail on the same things. Change a rule there first, then copy it here, as with
-`:signage-core`. The desktop's `ThemeTokensOnly` is left out here on purpose.
+## Entry points
 
-- `BlockingCallOnEventThread` (`live-safe`): file, network, decode and sleep calls inside a
-  composable, which runs on the main thread. A call that must stay is a line of
-  `config/architecture/live-safe-allowed.txt` — ask before adding one.
-- `HardcodedUserText` (`user-text`): a string literal handed to `Text`, or to a
-  `contentDescription`, `placeholder`, `supportingText` or `tooltip` argument.
+| Name | Kind | What it is for |
+|---|---|---|
+| `LiveSafeRuleSetProvider` | Class | the `live-safe` rule set: `BlockingCallOnEventThread` |
+| `UserTextRuleSetProvider` | Class | the `user-text` rule set: `HardcodedUserText` |
 
-A real Gradle module of this build, on no classpath of the app: `cp.detekt` (build-logic) hands its
-jar to every module's detekt as a plugin, not transitively, and the module lints itself with its own
-jar. Its layer is `foundation`.
+## What's inside
 
-## Layout
-
-| Path | Owns |
+| Where | What it holds |
 |---|---|
-| `BlockingCallOnEventThread.kt` | The rule: which call names block, which functions are composables, which lambdas leave the event thread |
-| `LiveSafeAllowlist.kt` | Reading `config/architecture/live-safe-allowed.txt`, found in the nearest directory above the file being linted |
-| `LiveSafeRuleSetProvider.kt` | The `live-safe` rule set, registered in `META-INF/services` |
-| `HardcodedUserText.kt`, `UserTextRuleSetProvider.kt` | The rule and its `user-text` rule set |
-| `resources/config/config.yml` | The rule set's defaults, so detekt's config validation knows its keys |
+| `BlockingCallOnEventThread.kt` | file, network, decode and sleep calls inside a composable, which runs on the main thread |
+| `LiveSafeAllowlist.kt` | reading `config/architecture/live-safe-allowed.txt`, found in the nearest directory above the file being linted |
+| `HardcodedUserText.kt` | a string literal handed to `Text`, or to a `contentDescription`, `placeholder`, `supportingText` or `tooltip` argument |
+| `LiveSafeRuleSetProvider.kt`, `UserTextRuleSetProvider.kt` | the two rule sets, registered in `META-INF/services` |
+| `resources/config/config.yml` | the rules' defaults, so detekt's config validation knows their keys |
 
 ## Rules
 
@@ -38,10 +32,13 @@ jar. Its layer is `foundation`.
 - detekt's class loader outlives a build in the Gradle daemon, so anything cached across files is
   keyed on what it read (the allowlist is cached on its path, size and time).
 - **Never add a line to the allowlist without asking.**
+- **Change a rule in the desktop repo first, then copy it here.** The desktop's `ThemeTokensOnly` is
+  left out on purpose.
 
-## Commands
+## Tests
 
-```bash
-./gradlew :detekt-rules:test :detekt-rules:detekt
-./gradlew :composeApp:detekt          # the rules on the app
-```
+| Source set | What it covers |
+|---|---|
+| `test` | each rule on small snippets, and reading the allowlist |
+
+`./gradlew :detekt-rules:test :detekt-rules:detekt`. The module lints itself with its own jar.

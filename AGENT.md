@@ -14,8 +14,7 @@ This document tracks coding standards, common patterns, and debugging notes for 
 ### 2. API Configuration
 - ✅ **ALWAYS** store API URLs in constants
 - ✅ **ALWAYS** use `const val` for configuration that doesn't change at runtime
-- 📍 **Location**: `network/ApiConstants.kt` or similar
-- 🔗 **Current API**: `http://<server-ip>:8765/api/songs`
+- 📍 **Location**: `network/ApiConstants.kt` in `:core-models`
 
 ### 3. Where UI comes from — **THEME FIRST, THEN `:composables`, THEN MATERIAL 3, THEN YOUR OWN**
 
@@ -97,14 +96,14 @@ IconButton(onClick = { ... }) {
     Icon(
         imageVector = vectorResource(IconsRes.drawable.ic_settings),
         contentDescription = "Settings",
-        tint = MaterialTheme.colorScheme.onPrimaryContainer
+        tint = AppTheme.colors.text
     )
 }
 IconButton(onClick = { ... }) {
     Icon(
         imageVector = vectorResource(IconsRes.drawable.ic_arrow_back),   // auto-mirrored in RTL
         contentDescription = "Back",
-        tint = MaterialTheme.colorScheme.onPrimaryContainer
+        tint = AppTheme.colors.text
     )
 }
 ```
@@ -237,89 +236,106 @@ val songs by viewModel.songs.collectAsState()
 - **Web**: JavaScript/WebAssembly support (browser)
 - **Common**: Shared Kotlin code in `commonMain/`
 
-### Source Organization
+### Modules
+Each folder with a `build.gradle.kts` is a module, named for what it does. Its `AGENT.md` says what it is
+for, how to enter it and what its rules are: **read it before working in that module**. Which module may
+depend on which is in "Layers" below.
+
+| Layer | Module | For |
+|---|---|---|
+| foundation | [`composables`](composables/AGENT.md) | the shared components |
+| foundation | [`core-models`](core-models/AGENT.md) | the app's plain data and the logic over it |
+| foundation | [`detekt-rules`](detekt-rules/AGENT.md) | the build's own lint rules |
+| foundation | [`diagnostics`](diagnostics/AGENT.md) | logging, crash reporting and platform basics |
+| foundation | [`icons`](icons/AGENT.md) | the app's icons |
+| foundation | [`settings`](settings/AGENT.md) | what the operator chose, and where it is kept |
+| foundation | [`shared-ui`](shared-ui/AGENT.md) | UI helpers that several screens share |
+| foundation | [`signage-core`](signage-core/AGENT.md) | the signage players' protocol |
+| foundation | [`song-chords`](song-chords/AGENT.md) | finding chords in lyrics |
+| foundation | [`strings`](strings/AGENT.md) | every word the app shows, in every language |
+| foundation | [`telemetry`](telemetry/AGENT.md) | analytics and remote config |
+| foundation | [`theme`](theme/AGENT.md) | the design tokens |
+| engine | [`bible-formats`](bible-formats/AGENT.md) | reading and writing Bible files |
+| engine | [`calendar-core`](calendar-core/AGENT.md) | planned services, their timing and their sync |
+| engine | [`desktop-link`](desktop-link/AGENT.md) | the live connection to the desktop |
+| engine | [`file-store`](file-store/AGENT.md) | whole documents kept on the device |
+| engine | [`http-client`](http-client/AGENT.md) | building HTTP clients |
+| engine | [`local-content`](local-content/AGENT.md) | songs, notices, Bibles and the running order on this device |
+| engine | [`media-engine`](media-engine/AGENT.md) | storing and reading this phone's photos, videos and music |
+| engine | [`standalone-engine`](standalone-engine/AGENT.md) | what is being presented without a desktop |
+| feature | [`announcements`](announcements/AGENT.md) | the Announcements tab |
+| feature | [`bible`](bible/AGENT.md) | the Bible tab |
+| feature | [`bible-library`](bible-library/AGENT.md) | getting and managing the Bibles on this device |
+| feature | [`calendar`](calendar/AGENT.md) | the calendar tab |
+| feature | [`canvas`](canvas/AGENT.md) | the drawing canvas |
+| feature | [`contact`](contact/AGENT.md) | Contact us |
+| feature | [`desktop-media`](desktop-media/AGENT.md) | the Media tab: playing on the desktop |
+| feature | [`dictionary`](dictionary/AGENT.md) | the Strong's dictionary |
+| feature | [`navigation`](navigation/AGENT.md) | the tabs, the More launcher and the mode badge |
+| feature | [`qa`](qa/AGENT.md) | the Q&A tool |
+| feature | [`qr-scanner`](qr-scanner/AGENT.md) | scanning a QR code |
+| feature | [`schedule`](schedule/AGENT.md) | the schedule drawer |
+| feature | [`setup`](setup/AGENT.md) | the splash, the mode picker and connecting |
+| feature | [`slides`](slides/AGENT.md) | the Pictures and Presentation tabs |
+| feature | [`song-library`](song-library/AGENT.md) | the Library tab |
+| feature | [`songs`](songs/AGENT.md) | the Songs tab |
+| feature | [`statistics`](statistics/AGENT.md) | the CCLI report |
+| feature | [`tv`](tv/AGENT.md) | the app on a TV |
+| feature | [`web`](web/AGENT.md) | the Web tool |
+| output | [`live-output`](live-output/AGENT.md) | the slide the room sees, and how it gets to a screen |
+| output | [`presentation-service`](presentation-service/AGENT.md) | keeping the phone serving while it presents |
+| integration | [`live-controls`](live-controls/AGENT.md) | the live bar and display settings in standalone mode |
+| integration | [`local-media`](local-media/AGENT.md) | the screens for this phone's photos, videos and music |
+| integration | [`settings-pages`](settings-pages/AGENT.md) | the settings sheet |
+| app | [`composeApp`](composeApp/AGENT.md) | the app: its entry points and shell |
+
+Every module keeps its code under the same packages, `com.church.presenter.churchpresentermobile.` and then:
+
+| Package | Holds |
+|---|---|
+| `model/` | plain data |
+| `network/` | services that talk to the desktop or the web |
+| `viewmodel/` | view models |
+| `ui/` | composables |
+
+A package is shared by several modules and says nothing about which one a file is in. Don't rename one to match.
+
+### Module agent files
+Every module has an `AGENT.md`, and a `CLAUDE.md` holding only `@AGENT.md`. They all have the same shape:
+
+```markdown
+# `:module-name`
+
+What it does, in one to three sentences.
+
+**Layer:** feature
+
+## Entry points
+| Name | Kind | What it is for |        <- the public composables, classes and functions others call
+
+## What's inside
+| Where | What it holds |                <- files or groups of files
+
+## Rules
+- **The rule.** Why, if it is not obvious.
+
+## Tests
+| Source set | What it covers |       <- screenshot tests get their own row, and the command that runs them
 ```
-composeApp/src/
-├── commonMain/
-│   └── kotlin/com/church/presenter/churchpresentermobile/
-│       ├── model/           # Data models (Song.kt, etc.)
-│       ├── network/         # API services (SongService.kt, etc.)
-│       ├── viewmodel/       # ViewModels (SongsViewModel.kt, etc.)
-│       └── ui/              # Composable UI (SongsTable.kt, etc.)
-├── androidMain/             # Android-specific code (if needed)
-└── iosMain/                 # iOS-specific code (if needed)
-```
+
+- ✅ **Describe this module only.** What another module does, who calls this one, and where the code used to
+  live don't belong. Something handed in from outside is "a slot" or "passed in", without naming who fills it.
+- ✅ **What is true of every module goes here, once**, not in each file: layers, coverage floors, CI, how to record
+  screenshots.
+- ✅ **A new module gets a row in the table above**: its link and a few words. Everything else stays in its own file.
+- ✅ **Change it with the code.** A new or renamed entry point, file or rule updates the file in the same commit.
 
 ### File Naming Convention
-- **Models**: `Song.kt`, `Album.kt` (singular, PascalCase)
+- **Models**: `Song.kt` (singular, PascalCase)
 - **Services**: `SongService.kt`, `BibleService.kt` (singular + "Service")
-- **ViewModels**: `SongsViewModel.kt`, `ScheduleViewModel.kt` (plural + "ViewModel")
-- **UI Components**: `SongsTable.kt`, `BibleBrowser.kt` (PascalCase, descriptive)
-- **Constants**: `ApiConstants.kt`, `UiConstants.kt` (PascalCase + "Constants")
-
-### The app's shell (`composeApp/.../shell/`)
-`App.kt` only puts these together. Dependencies are passed by hand: there is no injection framework.
-
-| File | Holds |
-|---|---|
-| `AppDependencies.kt` | what the app is built from: the desktop connection, the two catalogs, and the next two |
-| `LocalStores.kt` | everything kept on this device |
-| `Presentation.kt`, `PresentationLifecycle.kt` | the slide engine, its media and outputs; and what runs them |
-| `DesktopConnection.kt` | pings, pausing the WebSocket, demo mode, the desktop's status |
-| `AppNavigation.kt`, `NavigationEffects.kt` | where the operator is; and what keeps tabs, pager and shortcuts in step |
-| `DesktopScreens.kt`, `DesktopViewModels.kt` | the screens whose ViewModels must outlive a change of tab; and how each ViewModel is made |
-| `AppLayouts.kt`, `AppHeader.kt`, `AppTabs.kt`, `MoreTab.kt`, `AppOverlays.kt`, `AppDrawer.kt`, `LiveControls.kt` | drawing it |
-
-- ❌ **NEVER** add state, an effect or a constructor call to `App.kt`. It goes in the file above that owns it.
-- ✅ A new store goes in `LocalStores`; a new output in `Presentation.registerOutputs`; a new thing that can
-  be open in `AppNavigation`, so the screen report and Back see it too.
-- ❌ **NEVER** hand a screen `AppDependencies` or `ShellScope`. Pass it the pieces it uses.
-
-## Current Features
-
-### Songs API Integration (Implemented)
-**Status**: ✅ Fully implemented
-
-**Components**:
-1. **Song Model** (`model/Song.kt`)
-   - `@Serializable` for JSON deserialization
-   - Fields: id, title, artist, album, duration, url
-
-2. **SongService** (`network/SongService.kt`)
-   - Uses Ktor HttpClient with JSON content negotiation
-   - `getSongs()` - Fetches from `GET /api/songs`
-   - `selectSong(songId)` - Sends to `POST /api/songs/{id}/select`
-   - Proper error handling with `Result<T>` type
-
-3. **SongsViewModel** (`viewmodel/SongsViewModel.kt`)
-   - Manages songs list, selected song, loading, and error states
-   - Auto-loads songs on init via `LaunchedEffect`
-   - Updates states reactively
-
-4. **SongsTable UI** (`ui/SongsTable.kt`)
-   - Table format with Title, Artist, Album columns
-   - Clickable rows for selection (highlighted in secondary color)
-   - Shows loading spinner and error messages
-   - Responsive design with overflow handling
-
-**API Endpoints Used**:
-- `GET http://<server-ip>:8765/api/songs` — Fetch all songs
-- `POST http://<server-ip>:8765/api/songs/{songId}/select` — Select a song
-
-**Dependencies**:
-- Ktor Client 3.0.0
-- Kotlinx Serialization 1.6.2
-
-### Build Configuration
-- **Kotlin**: 2.3.0
-- **Compose Multiplatform**: 1.10.0
-- **Material3**: 1.10.0-alpha05
-- **Lifecycle**: 2.9.6
-
-**Files Modified**:
-- `gradle/libs.versions.toml` — Added Ktor and Serialization versions
-- `composeApp/build.gradle.kts` — Added serialization plugin and dependencies
-- `composeApp/src/commonMain/kotlin/com/church/presenter/churchpresentermobile/App.kt` — Updated to show SongsTable
+- **ViewModels**: `SongsViewModel.kt`, `ScheduleViewModel.kt` ("ViewModel" last)
+- **UI**: `SongsScreen.kt`, `ScheduleDrawer.kt` (PascalCase, descriptive)
+- **Constants**: `ApiConstants.kt`, `UiConstants.kt`
 
 ## Debugging Guidelines
 
@@ -330,23 +346,9 @@ composeApp/src/
 
 ### Common Issues and Solutions
 
-**Issue**: Network requests timeout or fail
-- **Check**: Is the API server running at `http://<server-ip>:8765`?
-- **Check**: Is the device on the same network as the API server?
-- **Fix**: Update `ApiConstants.API_BASE_URL` to correct IP/port
-- **Debug**: Add logs in `SongService.getSongs()` to see request/response
-
-**Issue**: Songs don't display in table
-- **Check**: Is `getSongs()` being called? Check `SongsViewModel.loadSongs()` logs
-- **Check**: Is the API response valid JSON? Log the raw response
-- **Check**: Does the JSON structure match `Song` data class?
-- **Debug**: Add `ignoreUnknownKeys = true` in JSON parser (already done)
-
-**Issue**: Selected song not sending request to API
-- **Check**: Is `selectSong()` being called? Add logs in `SongsViewModel.selectSong()`
-- **Check**: Is the POST request being sent? Add logs in `SongService.selectSong()`
-- **Check**: Is the API URL correct? Check `ApiConstants.SONG_SELECT_ENDPOINT`
-- **Debug**: Print request URL and response status code
+**Issue**: Network requests time out or fail
+- **Check**: Is the desktop's server on, and is the device on the same network?
+- **Check**: Do Settings → Server's host and port match the desktop's?
 
 **Issue**: Composable not updating when state changes
 - **Check**: Is state exposed via `StateFlow`?
@@ -356,45 +358,23 @@ composeApp/src/
 
 ## Dependencies
 
-### Ktor Client (HTTP Library)
-- 📦 **Core**: `io.ktor:ktor-client-core:3.0.0`
-- 📦 **Android**: `io.ktor:ktor-client-android:3.0.0`
-- 📦 **iOS**: `io.ktor:ktor-client-ios:3.0.0`
-- 📦 **JS/Web**: `io.ktor:ktor-client-js:3.0.0`
-- 📦 **Negotiation**: `io.ktor:ktor-client-content-negotiation:3.0.0`
-- 📦 **JSON**: `io.ktor:ktor-serialization-kotlinx-json:3.0.0`
-- ⚠️ **Important**: After adding these, run `./gradlew build` to sync dependencies
-- 🔍 **Symptom if missing**: `Unresolved reference: HttpClient` or similar import errors
-- ✅ **Solution**: Run Gradle sync
-
-### Kotlinx Serialization (JSON Parser)
-- 📦 **Dependency**: `org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2`
-- ⚠️ **Important**: After adding, run `./gradlew build` to sync dependencies
-- 🔍 **Symptom if missing**: `Unresolved reference: @Serializable` or JSON parsing fails
-- ✅ **Solution**: Run Gradle sync and ensure `kotlin("plugin.serialization")` is in `build.gradle.kts`
-
-### Compose (Already configured)
-- 📦 **Multiplatform**: 1.10.0
-- 📦 **Material3**: 1.10.0-alpha05
-- 📦 **Lifecycle**: 2.9.6
+Every version is in `gradle/libs.versions.toml`; look there, never in a document. A module adds a library
+through the catalog (`libs.…`).
 
 ## Platform-Specific Notes
 
 ### Android
-- Min SDK: 24
-- Target SDK: 36
-- Compile SDK: 36
-- Ktor uses `HttpClientAndroid` engine (already configured)
+- The SDK versions are in `gradle/libs.versions.toml`
+- Ktor runs on OkHttp
 
 ### iOS
 - Targets: ARM64 + Simulator ARM64
 - Framework: `ComposeApp` (static)
-- Ktor uses `HttpClientIos` engine (already configured)
+- Ktor runs on Darwin
 
-### Web (JavaScript)
-- Browser target with WebAssembly support
-- Ktor uses `HttpClientJs` engine
-- May have CORS restrictions — ensure backend allows cross-origin requests
+### Web
+- JavaScript and WebAssembly, in the browser
+- CORS applies: the desktop has to allow the page's origin
 
 ## Build conventions, layers and CI — the same as the desktop app
 
@@ -485,7 +465,7 @@ record of debt, not a place to put new debt.
   `BibleScreen`, whose two arrangements and four effects each became their own
   function.
 - ✅ **A file over the `TooManyFunctions` threshold usually wants splitting**,
-  not exempting — the two Present layouts moved to `StandaloneLayouts.kt` and
+  not exempting — the Present layouts moved to a file of their own and
   the tab specs to `TabSpec.kt`, and both files are easier to find things in.
 - 📉 **The number only ever goes down.** If a change removes entries, say so;
   if it cannot avoid adding one, that is a conversation, not a commit.
@@ -513,9 +493,10 @@ The app's report: `composeApp/build/reports/jacoco/jacocoTestReport/html/index.h
   quietly adjust the gate.
 
 ### Unit Testing
-- Tests go in `composeApp/src/commonTest/kotlin/`
-- Use existing test framework setup
-- Mock `SongService` for ViewModel tests
+- Tests live in the module whose code they test; the table at the end of this section says which source set.
+- Fake the service for a ViewModel test, through the `serviceFactory` it takes.
+- Shared test helpers (`testutil/`, `ui/UiHarness.kt`, `screenshot/Screenshots.kt`) are copied into each module
+  that needs them, because Kotlin Multiplatform has no test-fixtures source set. Change every copy together.
 
 ### Reach for a seam before declaring code untestable
 
@@ -590,8 +571,8 @@ catching nothing.
 
 ### Screenshot tests: Roborazzi, on the JVM target
 
-Golden-image tests live in `composeApp/src/jvmTest/.../screenshot/` and the
-images they are compared against live in `composeApp/screenshots/`, committed.
+Golden-image tests live in a module's `src/jvmTest/.../screenshot/`, and the images they are compared against in
+its `screenshots/` folder, committed. The commands below are the app's; another module's name works the same.
 
 ```bash
 ./gradlew :composeApp:screenshotTest -Precord   # (re)write the goldens
@@ -612,7 +593,10 @@ images they are compared against live in `composeApp/screenshots/`, committed.
   to keep in step — a state cannot end up filed away from its siblings, and the
   directory reads as one folder per thing instead of hundreds of loose PNGs.
   `screenshot()` rejects a name without `__` for that reason.
-- 🎭 **Capture the states, not the composable.** Loading, error, empty,
+- 🏠 **A composable's screenshot tests live in the module it is in**, beside its other tests, with the images in
+  that module's `screenshots/`. Moving a composable moves them too. `:composeApp` keeps only those of its own
+  shell and of screens put together from several modules.
+- 🎭 **Cover every state, not just the composable.** Loading, error, empty,
   populated, filtered, selected, standalone-vs-remote. A single "it renders"
   golden is a screenshot, not a test.
 - ❌ **NEVER Robolectric** — the rule below still stands. Roborazzi's
@@ -681,30 +665,23 @@ images they are compared against live in `composeApp/screenshots/`, committed.
   Capture each theme separately with the settings seeded to match
   (`AppScreenshotTest.settingsIn`). Cheap check after any record: a `__dark.png`
   whose mean brightness is over 50% is a light capture wearing the wrong name.
-- ✅ **`stringResource` DOES resolve on this target** (unlike wasmJs, see below),
+- ✅ **`stringResource` DOES resolve on this target**,
   so screens can be captured with their real labels.
 
 ### Sample Compose UI test
 
 ```kotlin
-class MyComposeTest {
-
-    @get:Rule val composeTestRule = createComposeRule()
-    // use createAndroidComposeRule<YourActivity>() if you need access to
-    // an activity
+@OptIn(ExperimentalTestApi::class)
+class SearchBoxTest {
 
     @Test
-    fun myTest() {
-        // Start the app
-        composeTestRule.setContent {
-            MyAppTheme {
-                MainScreen(uiState = fakeUiState, /*...*/)
-            }
-        }
+    fun clearingTheSearchReportsAnEmptyOne() = runComposeUiTest {
+        var query = "grace"
+        setContent { AppTheme { SearchBox(query, onChange = { query = it }) } }
 
-        composeTestRule.onNodeWithText("Continue").performClick()
+        onNodeWithTag(SearchTags.CLEAR).performClick()
 
-        composeTestRule.onNodeWithText("Welcome").assertIsDisplayed()
+        assertEquals("", query)
     }
 }
 ```
@@ -731,21 +708,8 @@ class MyComposeTest {
 - ❌ **NEVER select by index** (`onAllNodes(hasClickAction())[3]`). It turns any
   layout change into a failure somewhere unrelated, and it silently starts
   pointing at a different control.
-- 🌐 **On wasmJs, `stringResource` renders empty** — compose-resources does not
-  resolve in that test runtime, and its bundle loads on a real dispatcher that
-  the test clock cannot advance, so waiting does not help. That is *why* labels
-  are unusable as selectors here, and why tags are not optional.
-- 💥 **…which also means such a control has *zero width*.** A text-only button
-  whose label is a `stringResource` lays out empty, so `performClick()` — which
-  taps the centre of the node's bounds — lands outside it and silently does
-  nothing. That looks exactly like a handler which was never wired up, and cost
-  an hour to diagnose. Press with the semantics action instead:
-
-  ```kotlin
-  internal fun ComposeUiTest.click(tag: String) =
-      tagged(tag).performSemanticsAction(SemanticsActions.OnClick)
-  ```
-
+- ✅ **Press with `click(tag)`** (`ui/UiHarness.kt`), which performs the semantics action. `performClick()` taps the
+  centre of the node, and a node with no size, or under another, silently gets nothing.
 - ⚠️ **The semantics action ignores `enabled`.** It invokes the handler
   directly, so it will "press" a disabled button. To assert something is *not*
   pressable, read the state — `assertIsNotEnabled()` — never try to press it and
@@ -791,26 +755,21 @@ class MyComposeTest {
 
 | Kind | Source set | Task |
 |---|---|---|
-| Logic / ViewModel / service | `commonTest` | `:composeApp:jsBrowserTest` (the CI gate) |
-| Compose UI (`runComposeUiTest`) | `wasmJsTest` | `:composeApp:wasmJsBrowserTest` |
-| Screenshot / golden image | `jvmTest`, `screenshot` package | `:composeApp:screenshotTest` (`-Precord` to rewrite) |
-| Coverage measurement | — | `:composeApp:jacocoTestReport` (Android unit-test JVM) |
+| Logic, ViewModels, services | `commonTest` | `:<module>:jvmTest` and `:<module>:testDebugUnitTest`; the app's also run in a browser (`:composeApp:jsBrowserTest`) |
+| Compose UI (`runComposeUiTest`), real sockets | `jvmTest` | `:<module>:jvmTest` |
+| Android's own code, with MockK | `androidUnitTest` | `:<module>:testDebugUnitTest` |
+| Golden images | `jvmTest`, `screenshot` package | `:<module>:screenshotTest` (`-Precord` to rewrite) |
+| Coverage | — | `:<module>:jacocoTestCoverageVerification`, over both unit-test runs |
 
-- **Compose UI tests must live in `wasmJsTest`, not `commonTest`.** They need a Skia
-  surface; the js (legacy) Karma runtime has none and fails with
-  `org_jetbrains_skia_Surface__1nMakeRasterN32Premul is not defined`. The wasmJs
-  target ships skiko with its test bundle and runs them unchanged.
+- **Compose UI tests live in `jvmTest`, not `commonTest`.** They need a Skia surface, which the JVM target has
+  and the Android and js test runs do not. They count towards coverage.
 - ❌ **NEVER** add Robolectric to run Compose tests. Compose Multiplatform does not
   need it, and Robolectric's instrumenting classloader defeats JaCoCo — the tests
   pass while the code they exercise still reports 0% covered.
-- ⚠️ JaCoCo measures the **Android unit-test JVM**, so Compose UI tests on wasmJs
-  prove behaviour but do not move the coverage figure. Don't expect them to.
 - ⚠️ A ViewModel test that creates a ViewModel inside `runVmTest` must
   `tearDown(vm)` in a `finally` (see `testutil/CoroutineTest.kt`). Without it a
   coroutine can resume after `resetMain()` and fail an unrelated later test with
   "Dispatchers.Main was accessed when the platform dispatcher was absent".
-  `SettingsViewModelTest`, `BibleViewModelTest` and `LocalNoticesViewModelTest`
-  still need this fix; until then they are named in the Android test filter.
 
 ### Manual Testing on Android
 1. Build: `./gradlew build`
@@ -826,29 +785,8 @@ class MyComposeTest {
 
 ## Performance Tips
 
-### Network Performance
-- Cache song data locally if needed (out of scope for now)
-- Implement pagination for large song lists (future enhancement)
-- Use GZIP compression (Ktor supports automatically)
-
-### UI Performance
-- Use `LazyColumn` for large lists (already done in `SongsTable`)
-- Avoid recomposing entire table on minor changes
-- Use `key {}` for list items if available in future
-
-## Future Enhancements
-
-- [ ] Add pagination support for large datasets
-- [ ] Add search/filter functionality
-- [ ] Add sorting by Title, Artist, or Album
-- [ ] Add refresh button to manually reload songs
-- [ ] Add local caching of song list
-- [ ] Add duration formatting (seconds → MM:SS)
-- [ ] Add confirmation dialog before selecting a song
-- [ ] Add analytics for song selections
-- [ ] Support WebSocket for real-time schedule updates (from ChurchPresenter desktop)
-- [ ] Add Bible browsing feature (similar to Songs)
-- [ ] Add schedule viewing feature
+- Use `LazyColumn` for large lists, with a stable `key` for each row
+- Pass a composable only what it draws, so a change elsewhere does not redraw it
 
 ## Common Git Commands
 
@@ -863,7 +801,7 @@ git status
 git add .
 
 # Commit changes
-git commit -m "Add songs API integration"
+git commit -m "Say what changed"
 
 # Push to remote
 git push

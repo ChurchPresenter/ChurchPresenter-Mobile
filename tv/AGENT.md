@@ -1,15 +1,23 @@
-# Agent Notes — `:tv`
+# `:tv`
 
-ChurchPresenter **on a TV**: the app a television runs instead of the phone's, what it plays as a signage
-screen, and how phones, computers and TVs find each other. The repo-wide rules in `../AGENT.md` and
-`../CODING_STANDARDS.md` still apply; this file adds what is particular to this module.
+ChurchPresenter on a TV: the app a television runs instead of the phone's, what it plays as a
+signage screen, and how phones, computers and TVs find each other.
 
-Signage is one page of this app, not a module of its own, so the two never have to depend on each other.
-The schedule it runs on, shared with the desktop and the Raspberry Pi player, is `:signage-core`.
+**Layer:** feature
 
-## What lives here
+## Entry points
 
-| Where | Holds |
+| Name | Kind | What it is for |
+|---|---|---|
+| `TvApp` | Composable | the whole app on a television. `slideOutput` draws the slide |
+| `TvPicker` | Composable | the phone's list of TVs |
+| `PhoneAdvert` | Object | lets a TV find this phone; start it with the port the phone serves on |
+| `isTelevision` | Function | Android: whether this device is one |
+| `parseAddress` | Function | a typed address |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `ui/tv/TvApp.kt` | `TvApp`, with the listener, and `TvPages`, which page is up. Start here |
 | `ui/tv/TvLiveScreen.kt` | what a phone or a computer is showing |
@@ -21,38 +29,30 @@ The schedule it runs on, shared with the desktop and the Raspberry Pi player, is
 | `tv/TvControl.kt` | what a phone says to a TV |
 | `ui/standalone/TvPicker.kt`, `viewmodel/TvPickerViewModel.kt` | the phone's list of TVs, in Settings → Display |
 
-The packages are the ones these files had in `:composeApp`, so moving them changed no import. Keep them.
-
-**Still in the app:** `TvBootReceiver`, which opens the app's activity and is named in its manifest, and the
-choice in `MainActivity` between this app and the phone's. The manifest permissions are the app's too.
-
 ## Rules
 
-- **Feature layer: depends on foundation and engine modules only.** Never on the app or another feature.
-- **The app draws the slides.** It hands in `slideOutput`, its own output screen, so a TV matches the phone's
-  preview. Do not draw a slide here.
-- **The version and the build kind are handed in** (`appVersion`, `isDebugBuild`): only the app knows them.
-- **The last slide or picture stays up when the source drops.** A few seconds stale beats a black room.
-- **Back always goes one step out**, and leaving something on purpose forgets it, so a restart does not
-  jump back in.
-- **A change to signage's wire types is made in `:signage-core`'s home first**; see its `README.md`.
+- **The slide is a slot** (`slideOutput`), so a TV matches the phone's preview. Do not draw a slide
+  here.
+- **The version and the build kind are handed in** (`appVersion`, `isDebugBuild`).
+- **The last slide or picture stays up when the source drops.** A few seconds stale beats a black
+  room.
+- **Back always goes one step out**, and leaving something on purpose forgets it, so a restart does
+  not jump back in.
+- **Signage's wire types are a copy** shared with other players: they are not changed from here.
 
 ## Tests
 
-| Source set | Covers |
+| Source set | What it covers |
 |---|---|
 | `commonTest` | the streams, addresses, requests and the picker's view model |
-| `jvmTest` | the screens (they compose, so they need Skia), and the streams over real sockets |
+| `jvmTest` | the screens, and the streams over real sockets |
 | `androidUnitTest` | signage, discovery, the TV's listener, and whole screens on Android |
 
-- **`ui/ComposedTv.kt` composes an Android screen on the plain JVM**: every effect runs and nothing is drawn.
-  Use it for what is Android's own (`SignageMode`, Back, discovery), and say what is on screen with `texts()`
-  and `tags()`.
-- **Shared code is measured on the JVM run only.** An Android test proves that shared code works but does not
-  raise its coverage; that needs a test in `jvmTest` or `commonTest`.
-- **A test named `…LiveTest` uses a real socket**, so it runs in real time under a hard budget.
-
-`testutil/` and `ui/UiHarness.kt` are copies of other modules'; change them together.
-
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `TV` row in
-`.github/ci/plan_ci.py`.
+- `ui/ComposedTv.kt` composes an Android screen on the plain JVM: every effect runs and nothing is
+  drawn. Use it for what is Android's own, and say what is on screen with `texts()` and `tags()`.
+- An Android test does not raise the coverage of shared code; that needs a test in `jvmTest` or
+  `commonTest`.
+- A test named `…LiveTest` uses a real socket, so it runs in real time under a hard budget.
+- **Every composable here gets its screenshot tests in this module, one for each state it can be
+  in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
+  There are none yet.

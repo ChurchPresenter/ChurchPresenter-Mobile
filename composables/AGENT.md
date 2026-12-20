@@ -1,12 +1,25 @@
-# Agent Notes — `:composables`
+# `:composables`
 
-The app's shared components, from the **"ChurchPresenter Mobile Components"** design canvas
-(Buttons, Inputs, and Navigation and feedback pages). The repo-wide rules in `../AGENT.md`
-and `../CODING_STANDARDS.md` still apply; this file adds what is particular to this module.
+The app's shared components, from the "ChurchPresenter Mobile Components" design canvas.
 
-## Layout — mirrors the desktop app's `composables` module
+**Layer:** foundation
 
-| Folder | Holds |
+## Entry points
+
+| Name | Kind | What it is for |
+|---|---|---|
+| `StandardButton` | Composable | the button, in three hierarchies; `IconButton`, `SegmentedButton` and `FloatingActionButton` beside it |
+| `TextField` | Composable | every text input; `SearchField`, `PasswordField` and `ColorField` are its variants |
+| `AlertDialog` | Composable | a question or a short form; `FullScreenDialog` and `ColorPickerDialog` beside it |
+| `BottomSheet` | Composable | a sheet with a `body` slot |
+| `Menu` | Composable | a menu of `MenuItem`s; `Dropdown` picks one value |
+| `ToastHost` | Composable | shows what `ToastHostState` is told |
+| `ScreenHeader` | Composable | the bar over a screen |
+| `ToggleRow` | Composable | a setting that is on or off; `Switch`, `Checkbox`, `RadioButton` and `Slider` beside it |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `button/` | `StandardButton`, `IconButton`, `FloatingActionButton`, `SegmentedButton` |
 | `chip/` | `FilterChip`, `ActionChip`, `InputChip`; `Tag`, `NumberPill` |
@@ -24,42 +37,43 @@ and `../CODING_STANDARDS.md` still apply; this file adds what is particular to t
 | `live/` | `LiveChip`, `LiveBar` |
 | `progress/` | `LinearProgress`, `ProgressSpinner`, `CircularProgress`, `UploadOverlay` |
 | `model/` | the enums and small classes callers pass in (`ButtonHierarchy`, `ButtonIntent`, `ChipColor`, `TagIntent`, `MenuEntry`, `TabItem`, `NavigationItem`, `SegmentedOption`, the `*Labels` classes…) |
-| `defaults/` | `internal` metrics per component (`MobileButtonDefaults`…), read from `:theme` where the scale has the value |
+| `defaults/` | `internal` metrics per component (`MobileButtonDefaults`…), read from `AppTheme` where the scale has the value |
 | `foundation/` | `internal` plumbing: interaction state, focus ring, spinner, the clickable frame |
 
 ## Rules
 
-- 🏷️ **Standard names**: the design board's Compose signature, which is the desktop
-  module's name (`StandardButton`, `SegmentedButton`, `AlertDialog`, `LinearProgress`…)
-  or Material's. Never a name invented for one screen.
+- 🏷️ **Standard names**: the design board's Compose signature, which is the desktop module's name
+  (`StandardButton`, `SegmentedButton`, `AlertDialog`, `LinearProgress`…) or Material's. Never a
+  name invented for one screen.
 - 🧱 **Built on Material 3, restyled**, with `material3.Text` and `material3.Icon` for text and
-  icons; foundation only where Material has nothing that fits. Every color, radius, type style, spacing and shadow
-  from `AppTheme`; a measurement the theme's scale doesn't carry goes in `defaults/`.
-- 👆 **Every clickable** takes `onClick, modifier = Modifier, interactionSource = remember { … }`
-  in that order, then its options.
+  icons; foundation only where Material has nothing that fits. Every color, radius, type style,
+  spacing and shadow from `AppTheme`; a measurement the theme's scale doesn't carry goes in
+  `defaults/`.
+- 👆 **Every clickable** takes `onClick, modifier = Modifier, interactionSource = remember { … }` in
+  that order, then its options.
 - 🎛️ **States follow the States board**: Disabled > Loading > Pressed > Focused > Hovered > Rest.
-  Hover 8%, pressed 12% of the content color over the fill; no ripple, no scale; 120ms
-  ease-out. Focus ring only for keyboard focus. Disabled is solid, never see-through.
-- 🔘 **Buttons have no selected or on state on mobile.** A thing that is on is a switch,
-  chip, segment, tab or checkbox, never a filled button. Keep all three hierarchies with
-  the Default, Neutral and Critical intents; Success and Warning stay in the shared enum
-  for the floating button and later use.
-- 🔤 **No text of its own.** Labels and content descriptions come from the caller (the
-  `*Labels` classes bundle them), so they are translated with the app.
-- 🖼️ **Glyphs from `:icons`** only, as `ImageVector` parameters.
-- 🚫 **Knows nothing about the app**: no `:composeApp` models, view models or services.
-- 📈 Coverage floor 85% on every counter (`jacocoTestCoverageVerification`); detekt with
-  the root config and baseline. Never lower the floor, exclude a class, or add a baseline entry.
+  Hover 8%, pressed 12% of the content color over the fill; no ripple, no scale; 120ms ease-out.
+  Focus ring only for keyboard focus. Disabled is solid, never see-through.
+- 🔘 **Buttons have no selected or on state on mobile.** A thing that is on is a switch, chip,
+  segment, tab or checkbox, never a filled button. Keep all three hierarchies with the Default,
+  Neutral and Critical intents; Success and Warning stay in the shared enum for the floating button
+  and later use.
+- 🔤 **No text of its own.** Labels and content descriptions come from the caller (the `*Labels`
+  classes bundle them), so they are translated with the app.
+- 🖼️ **Glyphs are `ImageVector` parameters.**
+- 🚫 **Knows nothing about the app**: no app models, view models or services.
 
 ## Tests
 
-| Kind | Source set | Task |
-|---|---|---|
-| Pure logic (state priority, colors, hex parsing, calendar grid, menu placement, snapping) | `commonTest` | `:composables:jvmTest`, `:composables:testDebugUnitTest` |
-| Composing a component (needs Skia) | `jvmTest`, `v2.runComposeUiTest` in the theme via `themed {}` | `:composables:jvmTest` |
+| Source set | What it covers |
+|---|---|
+| `commonTest` | pure logic: state priority, colors, hex parsing, the calendar grid, menu placement, snapping |
+| `jvmTest` | each component, composed in the theme with `themed {}` |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: one folder per screen or component |
 
-- 🎨 The board lists each hover and pressed hex worked out; `ButtonColorsTest` checks the
-  8%/12% mix reproduces them (to one step per channel), so a token or rule change shows.
-- 👆 Component tests assert what the operator sees and does: text, content descriptions,
-  the callback and its argument, enabled/selected state. Not pixels.
-- 🚦 CI runs both test tasks, `:composables:detekt`, and the 85% coverage gate.
+- The design board lists each hover and pressed hex; `ButtonColorsTest` checks the 8% and 12% mixes
+  reproduce them.
+- **Every composable here gets its screenshot tests in this module, one for each state it can be
+  in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
+- Screenshots: `./gradlew :composables:screenshotTest` checks them. The committed images are
+  recorded on CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.
