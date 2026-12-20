@@ -42,6 +42,12 @@ class ConnectivityErrorsTest {
     }
 
     @Test
+    fun iosBadServerResponseOnTheSocketUpgradeIsExpected() {
+        val msg = "Exception in http request: Error Domain=NSURLErrorDomain Code=-1011 \"bad response\""
+        assertTrue(Exception(msg).isExpectedConnectivityError())
+    }
+
+    @Test
     fun connectionRefusedIsExpected() {
         assertTrue(Exception("Connection refused").isExpectedConnectivityError())
         assertTrue(Exception("ECONNREFUSED (Connection refused)").isExpectedConnectivityError())

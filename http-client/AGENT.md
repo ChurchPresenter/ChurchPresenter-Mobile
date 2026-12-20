@@ -25,6 +25,8 @@ moving them changed no call site. Keep it.
   the desktop can stay open for minutes); the image client has no content negotiation (Coil reads
   raw bytes) and a raised per-host cap; the socket client is the only one with WebSockets. A
   plugin on the wrong one fails as "thumbnails sometimes time out", not as an error.
+- **Android clients skip the system HTTP proxy for local addresses** (`LanDirectProxySelector`):
+  a proxy cannot reach the desktop and answers for it with a 502. Other hosts still use it.
 - **Each call builds a new client.** Services close their own in `onCleared`; a shared one would
   close under every other screen.
 - **`apiRunCatching`, not `runCatching`, around a request**: it rethrows `CancellationException`.

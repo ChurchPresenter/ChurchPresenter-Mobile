@@ -231,6 +231,26 @@ class AppUpdateTest {
         verify(exactly = 0) { CrashReporting.recordException(any()) }
     }
 
+    @Test
+    fun `Play calling the query malformed is not reported as a crash`() {
+        mockkObject(CrashReporting)
+        playFails(installError(InstallErrorCode.ERROR_INVALID_REQUEST))
+
+        check()
+
+        verify(exactly = 0) { CrashReporting.recordException(any()) }
+    }
+
+    @Test
+    fun `a Play Store that will not bind is not reported as a crash`() {
+        mockkObject(CrashReporting)
+        playFails(RuntimeException("Failed to bind to the service."))
+
+        check()
+
+        verify(exactly = 0) { CrashReporting.recordException(any()) }
+    }
+
     // ── When the install itself didn't come from Play ────────────────────
 
     @Test
