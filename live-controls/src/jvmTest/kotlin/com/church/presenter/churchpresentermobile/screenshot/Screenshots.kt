@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -14,12 +15,16 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.ui.standalone.LocalFixedClock
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import io.github.takahirom.roborazzi.captureRoboImage
 
 /** The width the phone screens are photographed at, the app's own. */
 private val PHONE_WIDTH: Dp = 360.dp
+
+/** The time on every output in a golden, whenever it is taken: the live bar's thumbnail draws the clock. */
+private const val FIXED_CLOCK = "10:30"
 
 /**
  * This module's one way of taking a picture: a copy of :composeApp's `screenshot()`
@@ -46,10 +51,12 @@ internal fun screenshot(
     listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { theme ->
         runComposeUiTest {
             setContent {
-                AppTheme(themeMode = theme) {
-                    // An explicit surface: a transparent background would leave the PNG's alpha deciding.
-                    Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                CompositionLocalProvider(LocalFixedClock provides FIXED_CLOCK) {
+                    AppTheme(themeMode = theme) {
+                        // An explicit surface: a transparent background would leave the PNG's alpha deciding.
+                        Surface(color = MaterialTheme.colorScheme.background) {
+                            Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                        }
                     }
                 }
             }
