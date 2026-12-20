@@ -306,39 +306,6 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     finalizedBy("printCoverageLink")
 }
 
-// The project's coverage floors, one per counter.
-//
-// Set at the measured figure minus two points, capped at 0.85 — a ratchet, not a
-// target: it stops a change quietly undoing coverage that already exists, while
-// leaving room for an honest refactor that moves a few lines around.
-//
-// Raising these as coverage rises is the intended direction. Lowering one, or
-// widening the report's class directories to make a build green, is the thing
-// AGENT.md forbids without the owner saying so.
-//
-// The verification task and the root `coverageFloors` report (which the pull-request
-// comment quotes) both come from cp.kmp-coverage, so the number shown is the one enforced.
-// Whole percentages, set by one rule: 85 where the measured figure has reached
-// it, and otherwise the measured figure rounded down to the next whole percent
-// below itself. 85 is the ceiling on the FLOOR, not on the ambition — coverage
-// above it is welcome, it simply does not ratchet the gate any higher.
-//
-// Measured when set (2026-12-18): instruction 90.2, branch 78.8, line 92.8,
-// complexity 76.8, method 86.3, class 92.2.
-// Re-based with the owner's OK for Compose 1.13 / Kotlin 2.4 (#140): its compiler emits
-// about twice the skip-recomposition branches in the same composables, so the same suite
-// measured branch 82.3 -> 78.8 and complexity 79.7 -> 76.8 with no source change.
-// Re-based again with the owner's OK for Kotlin 2.5 (#132): it emits throwOnFailure ahead of
-// each suspend lambda's state switch, which JaCoCo (0.8.16 included) no longer recognises as
-// compiler-made, so the switch's unreachable branches count as missed. Same suite, same lines
-// covered: branch 78.8 -> 74.8, complexity 76.8 -> 72.6. Raise these when JaCoCo filters it.
-// Raised (2026-12-19) after more tests: branch measured 78.6, complexity 76.1.
-// Merged over cp.coverage-floors' 85% default: only the counters still below it are named.
-extra["coverageFloors"] = mapOf(
-    "BRANCH" to "0.78",
-    "COMPLEXITY" to "0.75",
-)
-
 // Prints the headline numbers and a clickable file:// link so the report doesn't have to be hunted
 // for under build/. Ported from the desktop app's `printCoverageLink`, and reads the same
 // JaCoCo XML schema.

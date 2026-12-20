@@ -267,7 +267,7 @@ composeApp/src/
 | `Presentation.kt`, `PresentationLifecycle.kt` | the slide engine, its media and outputs; and what runs them |
 | `DesktopConnection.kt` | pings, pausing the WebSocket, demo mode, the desktop's status |
 | `AppNavigation.kt`, `NavigationEffects.kt` | where the operator is; and what keeps tabs, pager and shortcuts in step |
-| `DesktopScreens.kt` | the screens whose ViewModels must outlive a change of tab |
+| `DesktopScreens.kt`, `DesktopViewModels.kt` | the screens whose ViewModels must outlive a change of tab; and how each ViewModel is made |
 | `AppLayouts.kt`, `AppHeader.kt`, `AppTabs.kt`, `MoreTab.kt`, `AppOverlays.kt`, `AppDrawer.kt`, `LiveControls.kt` | drawing it |
 
 - ❌ **NEVER** add state, an effect or a constructor call to `App.kt`. It goes in the file above that owns it.
@@ -405,7 +405,7 @@ applied in the module's own `plugins { }` block, named as the desktop's are:
 | Plugin | Gives a module |
 |---|---|
 | `cp.detekt` | detekt on the shared `config/detekt/detekt.yml` and baseline, with ktlint formatting and `:detekt-rules` |
-| `cp.coverage-floors` | the JaCoCo floor: **85% on all six counters**; a module names only a counter it cannot meet yet in `extra["coverageFloors"]` (see `composeApp`) |
+| `cp.coverage-floors` | the JaCoCo floor: **85% on all six counters**; every module meets it, the app included |
 | `cp.kmp-coverage` | for a KMP module: `jacocoTestCoverageVerification` over the module's own `jacocoTestReport` |
 | `cp.test` | for a JVM module: JUnit Platform, a 10-minute timeout, the JaCoCo report and floor |
 | `cp.kmp-module` | a whole KMP library: the five targets, the Android library settings, `cp.detekt`, and the JVM + Android `jacocoTestReport` held to the floor. The namespace is `…churchpresentermobile.<module>` |

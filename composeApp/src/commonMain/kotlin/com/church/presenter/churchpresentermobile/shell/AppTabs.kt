@@ -35,7 +35,7 @@ internal fun TabScreen(tab: AppTab, scope: ShellScope, pane: PaneActions) {
         AppTab.ANNOUNCEMENTS -> NoticesTab(scope)
         // Calendar mode's whole app. It has the gear instead of a back arrow, because there is
         // nothing behind it to go back to.
-        AppTab.CALENDAR -> PlanningCalendar(scope, onBack = null, onSettings = { scope.navigation.openSettings() })
+        AppTab.CALENDAR -> PlanningCalendar(scope, onBack = null, onSettings = scope.openSettings)
         AppTab.MORE -> MoreTab(scope, pane)
         AppTab.LIBRARY -> LibraryTab(scope, pane)
     }

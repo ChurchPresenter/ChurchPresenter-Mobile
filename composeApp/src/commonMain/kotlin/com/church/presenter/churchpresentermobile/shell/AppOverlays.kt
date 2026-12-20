@@ -13,6 +13,7 @@ import com.church.presenter.churchpresentermobile.ui.SetupState
 import com.church.presenter.churchpresentermobile.ui.bibles.BiblesScreen
 import com.church.presenter.churchpresentermobile.ui.canvas.CanvasScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsPage
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
 
@@ -21,7 +22,7 @@ import com.church.presenter.churchpresentermobile.util.isDebugBuild
 internal fun AppOverlays(scope: ShellScope, setup: SetupState) {
     val navigation = scope.navigation
     if (scope.canvasOpen) CanvasOverlay(scope)
-    if (navigation.showsSettings) SettingsOverlay(scope, setup)
+    if (navigation.showsSettings) SettingsOverlay(scope, SettingsActions(scope, setup))
     navigation.biblesPage?.let { page ->
         val stores = scope.dependencies.stores
         BiblesScreen(
@@ -40,35 +41,69 @@ internal fun AppOverlays(scope: ShellScope, setup: SetupState) {
     if (navigation.showsContact) ContactOverlay(appVersion, onClose = { navigation.showsContact = false })
 }
 
+/** Go Live needs somewhere to go: this device's own page, or the desktop. */
+internal fun canvasCanGoLive(mode: AppMode, servesPhotos: Boolean, desktopConnected: Boolean): Boolean = when (mode) {
+    AppMode.STANDALONE -> servesPhotos
+    AppMode.REMOTE -> desktopConnected
+    AppMode.CALENDAR -> false
+}
+
 @Composable
 private fun CanvasOverlay(scope: ShellScope) {
     val app = scope.dependencies
     val photoBaseUrl by app.presentation.photos.baseUrl.collectAsState()
     val desktopConnected by app.desktop.connected.collectAsState()
     CanvasScreen(
-        onBack = { scope.navigation.moreDestination = null },
+        onBack = scope.closeTool,
         projector = app.presentation.canvas,
-        // Go Live needs somewhere to go.
-        canProject = when (scope.mode) {
-            AppMode.STANDALONE -> photoBaseUrl != null
-            AppMode.REMOTE -> desktopConnected
-            AppMode.CALENDAR -> false
-        },
+        canProject = canvasCanGoLive(scope.mode, servesPhotos = photoBaseUrl != null, desktopConnected),
         store = app.stores.canvas,
         pictures = app.stores.canvasPictures,
     )
 }
 
+/** What Settings leads to when the operator leaves it, one way or another. */
+internal class SettingsActions(scope: ShellScope, setup: SetupState) {
+    private val settings = scope.dependencies.settings
+    private val navigation = scope.navigation
+    private val shell = scope.shell
+
+    val contact: () -> Unit = {
+        navigation.closeSettings()
+        if (contactOpensOverlay(scope.tabs)) {
+            navigation.showsContact = true
+        } else {
+            navigation.openTool(MoreDestination.CONTACT)
+        }
+    }
+
+    val themePicked: (ThemeMode) -> Unit = { shell.themeMode = it }
+
+    val dismiss: () -> Unit = {
+        settings.isSetupComplete = true
+        navigation.closeSettings()
+    }
+
+    val saved: () -> Unit = {
+        shell.themeMode = settings.themeMode
+        shell.settingsSaved()
+        // The first save ever leads on to connecting, if that has not been done.
+        if (!settings.isConnectSetupDone) {
+            navigation.closeSettings()
+            setup.askToConnect()
+        }
+    }
+}
+
 @Composable
-private fun SettingsOverlay(scope: ShellScope, setup: SetupState) {
+private fun SettingsOverlay(scope: ShellScope, actions: SettingsActions) {
     val settings = scope.dependencies.settings
     val presentation = scope.dependencies.presentation
-    val navigation = scope.navigation
     SettingsScreen(
         appSettings = settings,
         appVersion = appVersion,
         isDebugBuild = isDebugBuild,
-        initialSection = navigation.settingsSection,
+        initialSection = scope.navigation.settingsSection,
         displayPage = {
             DisplaySettingsPage(
                 engine = presentation.engine,
@@ -79,28 +114,10 @@ private fun SettingsOverlay(scope: ShellScope, setup: SetupState) {
                 videos = presentation.videos,
             )
         },
-        onContact = {
-            navigation.closeSettings()
-            if (contactOpensOverlay(scope.tabs)) {
-                navigation.showsContact = true
-            } else {
-                navigation.openTool(MoreDestination.CONTACT)
-            }
-        },
-        onThemeChange = { scope.shell.themeMode = it },
-        onDismiss = {
-            settings.isSetupComplete = true
-            navigation.closeSettings()
-        },
-        onSaved = {
-            scope.shell.themeMode = settings.themeMode
-            scope.shell.settingsSaved()
-            // The first save ever leads on to connecting, if that has not been done.
-            if (!settings.isConnectSetupDone) {
-                navigation.closeSettings()
-                setup.askToConnect()
-            }
-        },
+        onContact = actions.contact,
+        onThemeChange = actions.themePicked,
+        onDismiss = actions.dismiss,
+        onSaved = actions.saved,
         twoPane = scope.window.twoPane,
     )
 }

@@ -7,9 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
 import com.church.presenter.churchpresentermobile.ScreenLocation
@@ -50,45 +48,69 @@ internal fun TabNavigationEffects(
     LaunchedEffect(mode, tablet) { navigation.settle(mode, tablet) }
 
     val shortcutTab by TabNavigationHandler.requestedTab.collectAsState()
-    LaunchedEffect(shortcutTab) {
-        shortcutTab?.let { tab ->
-            navigation.goTo(tab)
-            TabNavigationHandler.consume()
-        }
-    }
+    LaunchedEffect(shortcutTab) { navigation.takeShortcut(shortcutTab) }
 
-    // The tab the pager last reached, or null while it is on its way to one.
-    var reachedTab by remember { mutableStateOf<AppTab?>(null) }
-
-    // settledPage skips the pages an animation passes through. The first emission only repeats where
-    // the pager started, and taking it would undo a shortcut still waiting above.
-    //
-    // A second tap stops the first one's scroll, and the pager then settles for a moment on whatever
-    // page it was passing. Nobody chose that page: taking it would undo the second tap.
-    LaunchedEffect(pagerState, tabs) {
-        snapshotFlow { pagerState.settledPage }.drop(1).collect { page ->
-            if (reachedTab == navigation.selectedTab) navigation.goTo(tabForPage(page, tabs))
-        }
-    }
-
+    val follower = remember(navigation, pagerState, tabs) { TabFollower(navigation, pagerState, tabs) }
+    LaunchedEffect(follower) { follower.followPages() }
     val selectedTab = navigation.selectedTab
-    LaunchedEffect(selectedTab, tabs) {
-        val targetPage = pageForTab(selectedTab, tabs)
+    LaunchedEffect(follower, selectedTab) {
+        follower.scrollTo(selectedTab)
+        reportTab(selectedTab)
+    }
+}
+
+/** Opens the tab a shortcut asked for, once. */
+internal fun AppNavigation.takeShortcut(tab: AppTab?) {
+    if (tab == null) return
+    goTo(tab)
+    TabNavigationHandler.consume()
+}
+
+/** Keeps [pager] on the selected tab, and the selected tab on the page the operator swiped to. */
+internal class TabFollower(
+    private val navigation: AppNavigation,
+    private val pager: PagerState,
+    private val tabs: List<AppTab>,
+) {
+    /** The tab the pager last reached, or null while it is on its way to one. */
+    private var reachedTab: AppTab? = null
+
+    /**
+     * Selects the tab of each page a swipe settles on.
+     *
+     * settledPage skips the pages an animation passes through. The first emission only repeats where
+     * the pager started, and taking it would undo a shortcut still waiting to be taken.
+     */
+    suspend fun followPages() = snapshotFlow { pager.settledPage }.drop(1).collect(::settledOn)
+
+    /**
+     * A second tap stops the first one's scroll, and the pager then settles for a moment on whatever
+     * page it was passing. Nobody chose that page: taking it would undo the second tap.
+     */
+    private fun settledOn(page: Int) {
+        if (reachedTab == navigation.selectedTab) navigation.goTo(tabForPage(page, tabs))
+    }
+
+    suspend fun scrollTo(tab: AppTab) {
+        val targetPage = pageForTab(tab, tabs)
         reachedTab = null
         try {
             // A scroll that was stopped can leave the right page part way across.
-            if (pagerState.currentPage != targetPage || pagerState.currentPageOffsetFraction != 0f) {
-                pagerState.animateScrollToPage(targetPage)
+            if (pager.currentPage != targetPage || pager.currentPageOffsetFraction != 0f) {
+                pager.animateScrollToPage(targetPage)
             }
         } finally {
             // Also when a finger stops the scroll: from then on the page is the operator's to choose.
-            reachedTab = selectedTab
+            reachedTab = tab
         }
-        val name = selectedTab.name.lowercase()
-        Analytics.logEvent(AnalyticsEvent.TAB_SELECTED, mapOf(AnalyticsParam.TAB_NAME to name))
-        // A breadcrumb, so a crash report shows which tabs led up to it.
-        CrashReporting.log("Tab selected: $name")
     }
+}
+
+private fun reportTab(tab: AppTab) {
+    val name = tab.name.lowercase()
+    Analytics.logEvent(AnalyticsEvent.TAB_SELECTED, mapOf(AnalyticsParam.TAB_NAME to name))
+    // A breadcrumb, so a crash report shows which tabs led up to it.
+    CrashReporting.log("Tab selected: $name")
 }
 
 /** Reports the screen on show, again when an overlay closes over the one beneath it. */
@@ -118,11 +140,17 @@ internal fun DeepLinkEffect(
     val appliedCount by applied.collectAsState()
     // Read while composing, so it names the host and port the link has just written.
     val message = stringResource(Res.string.deep_link_connected, settings.host, settings.port.toString())
-    LaunchedEffect(appliedCount) {
-        if (appliedCount > 0) {
-            shell.settingsSaved()
-            if (deepLinkOpensSettings(isConnecting)) navigation.openSettings()
-            toast.show(message)
-        }
-    }
+    LaunchedEffect(appliedCount) { if (appliedCount > 0) linkApplied(shell, navigation, isConnecting, toast, message) }
+}
+
+private suspend fun linkApplied(
+    shell: ShellState,
+    navigation: AppNavigation,
+    isConnecting: Boolean,
+    toast: ToastHostState,
+    message: String,
+) {
+    shell.settingsSaved()
+    if (deepLinkOpensSettings(isConnecting)) navigation.openSettings()
+    toast.show(message)
 }

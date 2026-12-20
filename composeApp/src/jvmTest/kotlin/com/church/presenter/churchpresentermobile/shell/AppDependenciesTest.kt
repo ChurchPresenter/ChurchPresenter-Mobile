@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -84,6 +85,18 @@ class AppDependenciesTest {
 
         presentation.servedFrom(null)
         assertNull(presentation.photos.baseUrl.value)
+    }
+
+    @Test
+    fun theCanvasIsServedBesideThePhotosAndNothingElseIs() = runTest {
+        presentation.servedFrom("http://192.168.1.50:8080")
+        val picture = byteArrayOf(1, 2, 3)
+
+        presentation.canvas.show(picture, paper = "#FFFFFF", title = "Map", takeOver = true)
+
+        val address = assertNotNull(presentation.engine.currentSlide.value.mediaUrl)
+        assertContentEquals(picture, presentation.servedPhoto(address.substringAfterLast('/'))?.bytes)
+        assertNull(presentation.servedPhoto("no-such-photo"))
     }
 
     @Test

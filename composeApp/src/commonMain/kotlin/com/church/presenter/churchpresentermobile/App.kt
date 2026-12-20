@@ -98,7 +98,7 @@ fun App(
         pageCount = { tabs.size },
     )
 
-    DesktopConnectionLifecycle(appSettings, dependencies.desktop, onLaunchPing)
+    DesktopConnectionLifecycle(appSettings, dependencies.desktop, onLaunchPing, PingReporter::pingConnected)
     PresentationLifecycle(dependencies.presentation, dependencies.stores.playLog, mode)
     ReportServerAddress(appSettings, shell.settingsSaveToken)
     DeepLinkEffect(appSettings, shell, navigation, toast, setup.isConnecting)
@@ -147,7 +147,7 @@ private fun SetupGate(step: SetupStep, setup: SetupState, scope: ShellScope, sta
         },
         onConnected = scope.shell::settingsSaved,
         onRecheck = status.recheck,
-        onOpenSettings = { scope.navigation.openSettings() },
+        onOpenSettings = scope.openSettings,
     )
 }
 

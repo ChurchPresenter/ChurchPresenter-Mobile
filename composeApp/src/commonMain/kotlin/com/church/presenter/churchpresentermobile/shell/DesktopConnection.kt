@@ -17,7 +17,6 @@ import coil3.compose.LocalPlatformContext
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.network.PingReporter
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.network.createImageHttpClient
 import com.church.presenter.churchpresentermobile.pingDeviceId
@@ -40,12 +39,14 @@ import kotlinx.coroutines.flow.first
  * and pausing the WebSocket while the app is in the background.
  *
  * @param onLaunchPing how the launch ping is sent, taking the install id. Tests replace it.
+ * @param onConnectedPing how the ping for the first connection is sent, likewise.
  */
 @Composable
 internal fun DesktopConnectionLifecycle(
     settings: AppSettings,
     desktop: ServerEventService,
     onLaunchPing: (String) -> Unit,
+    onConnectedPing: (String) -> Unit,
 ) {
     LaunchedEffect(Unit) {
         onLaunchPing(pingDeviceId(settings.isTelemetryEnabled, settings.deviceId))
@@ -54,7 +55,7 @@ internal fun DesktopConnectionLifecycle(
     // Only the first connection counts, so reconnecting does not send another.
     LaunchedEffect(desktop) {
         desktop.connected.first { it }
-        PingReporter.pingConnected(pingDeviceId(settings.isTelemetryEnabled, settings.deviceId))
+        onConnectedPing(pingDeviceId(settings.isTelemetryEnabled, settings.deviceId))
     }
     // Retrying in the background keeps threads busy and can surface as a background ANR.
     val lifecycleOwner = LocalLifecycleOwner.current

@@ -78,17 +78,8 @@ internal fun OnPush(push: SharedFlow<Unit>, onPush: () -> Unit) {
 @Composable
 private fun songsScreen(scope: DesktopScreenScope): @Composable (PaneActions) -> Unit {
     val app = scope.dependencies
-    val viewModel: SongsViewModel = viewModel(key = "songs_${scope.isDemoMode}") {
-        SongsViewModel(
-            app.settings,
-            app.desktop,
-            scope.isDemoMode,
-            app.presentation.router,
-            app.presentation.engine,
-            service = app.stores.serviceOrder,
-            catalog = app.songCatalog,
-        )
-    }
+    val viewModel: SongsViewModel =
+        viewModel(key = "songs_${scope.isDemoMode}", initializer = scope.newSongsViewModel())
     OnPush(app.desktop.displayCleared) { viewModel.onDisplayCleared() }
     OnPush(app.desktop.songsUpdated) { viewModel.loadSongs(forceReload = true) }
 
@@ -116,16 +107,8 @@ private fun songsScreen(scope: DesktopScreenScope): @Composable (PaneActions) ->
 @Composable
 private fun bibleScreen(scope: DesktopScreenScope): @Composable (PaneActions) -> Unit {
     val app = scope.dependencies
-    val viewModel: BibleViewModel = viewModel(key = "bible_${scope.isDemoMode}") {
-        BibleViewModel(
-            app.settings,
-            app.presentation.router,
-            scope.isDemoMode,
-            app.presentation.engine,
-            catalog = app.bibleCatalog,
-            service = app.stores.serviceOrder,
-        )
-    }
+    val viewModel: BibleViewModel =
+        viewModel(key = "bible_${scope.isDemoMode}", initializer = scope.newBibleViewModel())
     OnPush(app.desktop.displayCleared) { viewModel.onDisplayCleared() }
     OnPush(app.desktop.bibleUpdated) { viewModel.loadBooks(forceReload = true) }
 
@@ -162,9 +145,8 @@ private fun bibleScreen(scope: DesktopScreenScope): @Composable (PaneActions) ->
 @Composable
 private fun mediaScreen(scope: DesktopScreenScope): @Composable (PaneActions) -> Unit {
     val app = scope.dependencies
-    val viewModel: MediaViewModel = viewModel(key = "media") {
-        MediaViewModel(app.settings, app.desktop, app.presentation.router)
-    }
+    val viewModel: MediaViewModel =
+        viewModel(key = "media", initializer = scope.newMediaViewModel())
     val pending = scope.navigation.pending
     LaunchedEffect(pending.mediaUrl) {
         pending.mediaUrl?.let {
@@ -189,9 +171,8 @@ private fun mediaScreen(scope: DesktopScreenScope): @Composable (PaneActions) ->
 @Composable
 private fun presentationsScreen(scope: DesktopScreenScope, imageLoader: ImageLoader): @Composable () -> Unit {
     val app = scope.dependencies
-    val viewModel: PresentationsViewModel = viewModel(key = "presentations_${scope.isDemoMode}") {
-        PresentationsViewModel(app.settings, app.presentation.router, scope.isDemoMode)
-    }
+    val viewModel: PresentationsViewModel =
+        viewModel(key = "presentations_${scope.isDemoMode}", initializer = scope.newPresentationsViewModel())
     OnPush(app.desktop.presentationUpdated) { viewModel.loadPresentations() }
 
     val pending = scope.navigation.pending
@@ -213,9 +194,8 @@ private fun presentationsScreen(scope: DesktopScreenScope, imageLoader: ImageLoa
 @Composable
 private fun picturesScreen(scope: DesktopScreenScope, imageLoader: ImageLoader): @Composable () -> Unit {
     val app = scope.dependencies
-    val viewModel: PicturesViewModel = viewModel(key = "pictures_${scope.isDemoMode}") {
-        PicturesViewModel(app.settings, app.presentation.router, scope.isDemoMode)
-    }
+    val viewModel: PicturesViewModel =
+        viewModel(key = "pictures_${scope.isDemoMode}", initializer = scope.newPicturesViewModel())
     OnPush(app.desktop.picturesUpdated) { viewModel.loadPictures() }
 
     val pending = scope.navigation.pending
@@ -241,9 +221,8 @@ private fun scheduleDrawer(
     scope: DesktopScreenScope,
 ): @Composable (onClose: () -> Unit, onItemClick: (ScheduleItem) -> Unit) -> Unit {
     val app = scope.dependencies
-    val viewModel: ScheduleViewModel = viewModel(key = scope.isDemoMode.toString()) {
-        ScheduleViewModel(app.settings, app.desktop, scope.isDemoMode)
-    }
+    val viewModel: ScheduleViewModel =
+        viewModel(key = scope.isDemoMode.toString(), initializer = scope.newScheduleViewModel())
     return { onClose, onItemClick ->
         ScheduleDrawerContent(
             appSettings = app.settings,

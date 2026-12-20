@@ -1,14 +1,19 @@
 package com.church.presenter.churchpresentermobile.service
 
 import android.content.Context
+import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
 import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import com.google.firebase.messaging.RemoteMessage
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.spyk
 import io.mockk.verify
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 /**
  * What a pushed message is shown as.
@@ -64,6 +69,18 @@ class FirebasePushMessageTest {
                     every { body } returns notificationBody
                 }
             }
+    }
+
+    @Test
+    fun `the calendar's nudge asks for a sync and shows nothing`() = runTest(UnconfinedTestDispatcher()) {
+        val harness = Harness()
+        var asked = 0
+        backgroundScope.launch { CalendarSyncTrigger.requests.collect { asked++ } }
+
+        harness.deliver(message(data = mapOf("type" to CalendarSyncTrigger.MESSAGE_TYPE)))
+
+        assertEquals(1, asked)
+        assertNull(harness.title)
     }
 
     @Test
