@@ -132,6 +132,9 @@ private val UNUSABLE_ADDRESS_MARKERS = listOf(
     "Invalid URL port",
     // Ktor's own parser, reached before any engine on some paths.
     "URLParserException",
+    // Its message, which is all a minified build keeps: the class name is obfuscated there
+    // (CHURCH-PRESENTER-MOBILE-3G, "Fail to parse url: http://host:8765:8765/api/status").
+    "Fail to parse url",
     "Illegal character in hostname",
 )
 
