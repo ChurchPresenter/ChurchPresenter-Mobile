@@ -317,4 +317,23 @@ class PlayRecorderTest {
 
         job.cancel()
     }
+
+    @Test
+    fun `anything else on the screen separates two plays of the same song`() {
+        val between = listOf(
+            Slide(kind = SlideKind.VIDEO, sourceId = "clip"),
+            Slide(kind = SlideKind.VIDEO, mediaUrl = "http://phone/clip.mp4"),
+            Slide(kind = SlideKind.CANVAS, backdropUrl = "http://phone/page.png"),
+            Slide(kind = SlideKind.SONG, body = "words nobody credited"),
+        )
+
+        between.forEach { other ->
+            val f = Fixture()
+            f.recorder.observe(song(amazingGrace), onScreen = true)
+            f.recorder.observe(other, onScreen = true)
+            f.recorder.observe(song(amazingGrace), onScreen = true)
+
+            assertEquals(listOf("Amazing Grace", "Amazing Grace"), f.songTitles, "after $other")
+        }
+    }
 }

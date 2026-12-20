@@ -108,7 +108,7 @@ class StandaloneEngineVideoTest {
     }
 
     @Test
-    fun `a local file address is accepted for a video stored on the phone, and nothing else is`() {
+    fun `a local file address is accepted for a video stored on the phone and nothing else is`() {
         assertEquals(1, SlideDeckBuilder.fromLocalVideo("file:///data/v.mp4", "v", "id").slides.size)
         assertTrue(SlideDeckBuilder.fromLocalVideo("javascript:alert(1)", "v", "id").isEmpty)
     }

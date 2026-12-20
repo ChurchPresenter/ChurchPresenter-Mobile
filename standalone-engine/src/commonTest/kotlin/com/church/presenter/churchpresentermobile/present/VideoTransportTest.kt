@@ -25,7 +25,7 @@ class VideoTransportTest {
     private fun loaded() = transport.also { it.load(video, url) }
 
     @Test
-    fun `a loaded video waits at the start, paused`() {
+    fun `a loaded video waits at the start paused`() {
         loaded()
         assertTrue(transport.state.value.isLoaded)
         assertFalse(transport.state.value.playing)
@@ -179,5 +179,41 @@ class VideoTransportTest {
         assertFalse(clocked.state.value.playing)
         assertEquals(1, ended)
         job.cancel()
+    }
+
+    @Test
+    fun `the play button plays and then pauses`() {
+        loaded().togglePlay()
+        assertTrue(transport.state.value.playing)
+
+        transport.togglePlay()
+        assertFalse(transport.state.value.playing)
+    }
+
+    @Test
+    fun `a video of unknown length plays on and never counts as ended`() {
+        transport.load(video.copy(durationMs = 0L), url)
+        transport.seekTo(-5_000L)
+        assertEquals(0L, transport.positionMs())
+
+        transport.seekTo(500_000L)
+        transport.play()
+        now += 1_000L
+
+        assertEquals(501_000L, transport.positionMs())
+        assertFalse(transport.checkEnded())
+        assertTrue(transport.state.value.playing)
+    }
+
+    @Test
+    fun `a looping or paused video is never noticed as ended`() {
+        loaded().seekTo(video.durationMs)
+        assertFalse(transport.checkEnded(), "paused at the end")
+
+        transport.setEndAction(VideoEndAction.LOOP)
+        transport.play()
+        now += video.durationMs * 2
+        assertFalse(transport.checkEnded(), "looping")
+        assertTrue(transport.state.value.playing)
     }
 }

@@ -7,6 +7,7 @@ import com.church.presenter.churchpresentermobile.model.SlideDeck
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
 import com.church.presenter.churchpresentermobile.model.SlideKind
+import com.church.presenter.churchpresentermobile.model.SlideTextSize
 import com.church.presenter.churchpresentermobile.model.SlideTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.test.Test
@@ -57,5 +58,41 @@ class StandaloneEngineEdgesTest {
 
         assertEquals(SlideBackdrop.BLACK, engine.currentSlide.value.backdrop)
         assertEquals("http://host/bg.png", engine.currentSlide.value.backdropUrl)
+    }
+
+    @Test
+    fun `the operators text size and backdrop are kept for the next slide`() {
+        val published = mutableListOf<SlideEnvelope>()
+        val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry()) { published += it }
+
+        engine.setTextSize(SlideTextSize.LARGE)
+        engine.setBackdrop(SlideBackdrop.IMAGE, "http://phone/hills.jpg")
+        engine.setDeck(SlideDeck(kind = SlideKind.SONG, slides = listOf(Slide(kind = SlideKind.SONG, body = "words"))))
+
+        assertEquals(SlideTextSize.LARGE, engine.textSize.value)
+        assertEquals(SlideBackdrop.IMAGE, engine.backdrop.value)
+        assertEquals("http://phone/hills.jpg", engine.backdropUrl.value)
+        val slide = published.last().slide
+        assertEquals(SlideTextSize.LARGE, slide?.textSize)
+        assertEquals("http://phone/hills.jpg", slide?.backdropUrl)
+    }
+
+    @Test
+    fun `refreshing a video that is not the one on screen sends nothing`() {
+        val published = mutableListOf<SlideEnvelope>()
+        val mode = MutableStateFlow(AppMode.STANDALONE)
+        val engine = StandaloneEngine(mode, SinkRegistry()) { published += it }
+        engine.setDeck(SlideDeckBuilder.fromLocalVideo("http://phone/a.mp4", "A", "a"))
+        engine.loadDeck(SlideDeckBuilder.fromLocalVideo("http://phone/b.mp4", "B", "b"))
+        val before = published.size
+
+        engine.refreshVideo()
+        assertEquals(before, published.size, "browsing another video must not put it up")
+
+        engine.setDeck(SlideDeckBuilder.fromLocalVideo("http://phone/b.mp4", "B", "b"))
+        mode.value = AppMode.REMOTE
+        val live = published.size
+        engine.refreshVideo()
+        assertEquals(live, published.size, "the desktop is presenting now")
     }
 }

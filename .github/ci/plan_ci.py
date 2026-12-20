@@ -51,6 +51,7 @@ MODULES = [
     ("slides", "Slides", 1.5, [":slides:jacocoTestCoverageVerification"]),
     ("song-chords", "Song chords", 0.5, [":song-chords:jacocoTestCoverageVerification"]),
     ("songlibrary", "Song library", 2.5, [":songlibrary:jacocoTestCoverageVerification"]),
+    ("standalone-engine", "Standalone engine", 0.5, [":standalone-engine:jacocoTestCoverageVerification"]),
     ("statistics", "Statistics", 0.5, [":statistics:jacocoTestCoverageVerification"]),
     ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
     ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),

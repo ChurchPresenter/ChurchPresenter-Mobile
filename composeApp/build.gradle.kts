@@ -875,6 +875,7 @@ kotlin {
             implementation(project(":slides"))
             implementation(project(":song-chords"))
             implementation(project(":songlibrary"))
+            implementation(project(":standalone-engine"))
             implementation(project(":statistics"))
             implementation(project(":strings"))
             implementation(project(":theme"))

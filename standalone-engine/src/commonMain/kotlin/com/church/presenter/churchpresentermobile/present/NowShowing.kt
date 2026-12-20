@@ -77,7 +77,7 @@ internal fun nowShowing(deckTitle: String, slide: Slide): NowShowing? {
  * collected. Repeats are dropped: redrawing a notification for a slide it
  * already shows only flickers it.
  */
-internal suspend fun reportNowShowing(engine: StandaloneEngine, report: (NowShowing?) -> Unit) {
+suspend fun reportNowShowing(engine: StandaloneEngine, report: (NowShowing?) -> Unit) {
     combine(engine.deck, engine.currentSlide) { deck, slide -> nowShowing(deck.title, slide) }
         .distinctUntilChanged()
         .collect(report)
