@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.shell
 
+import com.church.presenter.churchpresentermobile.library.PlayLogRepository
 import com.church.presenter.churchpresentermobile.library.createFileStore
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
@@ -11,9 +12,11 @@ import com.church.presenter.churchpresentermobile.present.CanvasProjector
 import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
 import com.church.presenter.churchpresentermobile.present.OutputSink
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.PlayRecorder
 import com.church.presenter.churchpresentermobile.present.PresentationKeepAlive
 import com.church.presenter.churchpresentermobile.present.ProjectionRouter
 import com.church.presenter.churchpresentermobile.present.RemoteCanvasProjector
+import com.church.presenter.churchpresentermobile.present.ServedPhoto
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
@@ -21,10 +24,15 @@ import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.createPhotoFiles
 import com.church.presenter.churchpresentermobile.present.createVideoFiles
 import com.church.presenter.churchpresentermobile.present.cueFor
+import com.church.presenter.churchpresentermobile.present.reportNowShowing
+import com.church.presenter.churchpresentermobile.present.runVideoClock
 import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
 import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
 import com.church.presenter.churchpresentermobile.tv.PhoneAdvert
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 /**
  * What puts a slide on a screen: the engine, the media it can show and the outputs it draws on.
@@ -81,6 +89,24 @@ internal class Presentation(
     )
 
     /**
+     * Everything that goes on while the app is open, until it is cancelled.
+     *
+     * The outputs are registered before it first waits, so whatever is started after it finds them there.
+     */
+    suspend fun run(playLog: PlayLogRepository): Unit = coroutineScope {
+        registerOutputs()
+        // A display can appear seconds after attach, or vanish mid-service.
+        outputs.all().forEach { output -> launch { output.status.collect { outputs.refreshStatuses() } } }
+        launch { photos.restore(Dispatchers.Default) }
+        launch { runVideoClock(videoTransport, engine::refreshVideo) }
+        // Counts a song or verse only while it is on an attached screen, so a rehearsal with nothing
+        // plugged in never reaches the report.
+        launch { PlayRecorder(engine.currentSlide, outputs.statuses, playLog).run() }
+        // The notification follows the engine rather than whoever changed the slide.
+        launch { reportNowShowing(engine, PresentationKeepAlive::show) }
+    }
+
+    /**
      * Registers the outputs this platform has, attached or not, so the list can say "no screen
      * connected" rather than leave the option out.
      */
@@ -111,6 +137,9 @@ internal class Presentation(
         }
     }
 
+    /** What is served under [id]: a frame of the canvas, or a photo picked for the service. */
+    internal fun servedPhoto(id: String): ServedPhoto? = canvasOutput.source.photo(id) ?: photos.source.photo(id)
+
     private fun webPage() = WebPageSink(
         preferredPort = settings.standalonePort,
         onPortBound = {
@@ -119,7 +148,7 @@ internal class Presentation(
             // Lets ChurchPresenter on a TV find this phone without anyone typing its address.
             PhoneAdvert.start(it)
         },
-        photos = { id -> canvasOutput.source.photo(id) ?: photos.source.photo(id) },
+        photos = ::servedPhoto,
         onBaseUrl = ::servedFrom,
         videos = videos.source,
     )

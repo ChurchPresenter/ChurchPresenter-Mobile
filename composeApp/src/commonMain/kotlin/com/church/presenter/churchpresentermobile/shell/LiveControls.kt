@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.ui.ModeBadge
-import com.church.presenter.churchpresentermobile.ui.SettingsSection
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -26,8 +25,8 @@ internal fun LiveControlsBar(scope: ShellScope) {
         settings = scope.dependencies.settings,
         photos = presentation.photos,
         videos = presentation.videos,
-        onCollapse = { scope.shell.collapseLiveBar(true) },
-        onOpenScreens = { scope.navigation.openSettings(SettingsSection.DISPLAY) },
+        onCollapse = scope.foldLiveBar,
+        onOpenScreens = scope.openDisplaySettings,
     )
 }
 
@@ -42,7 +41,7 @@ private fun LiveControlsChip(scope: ShellScope) {
         settings = scope.dependencies.settings,
         photos = presentation.photos,
         videos = presentation.videos,
-        onExpand = { scope.shell.collapseLiveBar(false) },
+        onExpand = scope.unfoldLiveBar,
     )
 }
 

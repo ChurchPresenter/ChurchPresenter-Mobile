@@ -39,7 +39,7 @@ internal fun AppScaffold(
     val useRail = scope.window.useRail
     val pane = PaneActions(
         onMenu = onOpenDrawer.takeIf { !useRail && scope.hasDrawer },
-        onSettings = if (useRail) null else ({ scope.navigation.openSettings() }),
+        onSettings = scope.openSettings.takeUnless { useRail },
     )
     Scaffold(
         containerColor = AppTheme.colors.background,
@@ -105,7 +105,7 @@ private fun RailLayout(scope: ShellScope, pane: PaneActions, onOpenDrawer: () ->
             }
             if (!scope.calendarOpen) {
                 WindowCorner(
-                    onSettings = { scope.navigation.openSettings() },
+                    onSettings = scope.openSettings,
                     modifier = Modifier.align(Alignment.TopEnd),
                 )
             }

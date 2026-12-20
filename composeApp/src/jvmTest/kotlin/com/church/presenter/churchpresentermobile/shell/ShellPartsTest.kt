@@ -1,10 +1,15 @@
 package com.church.presenter.churchpresentermobile.shell
 
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.DrawerState
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -14,6 +19,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.MoreDestination
+import com.church.presenter.churchpresentermobile.model.ScheduleItem
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.SetupState
 import com.church.presenter.churchpresentermobile.ui.UiTags
@@ -53,7 +59,9 @@ class ShellPartsTest {
         media = { Text("media screen") },
         presentations = { Text("presentations screen") },
         pictures = { Text("pictures screen") },
-        scheduleDrawer = { _, _ -> Text("schedule") },
+        scheduleDrawer = { _, onItemClick ->
+            Text("schedule", Modifier.testTag(SCHEDULE).clickable { onItemClick(webPage) })
+        },
     )
 
     private fun scope(mode: AppMode = AppMode.REMOTE, window: WindowShape = phone) =
@@ -143,6 +151,76 @@ class ShellPartsTest {
         assertTrue(isShowing("pictures screen"))
     }
 
+    @Test
+    fun aToolTakesWhatTheScheduleHandedItOnce() = runComposeUiTest {
+        val pending = navigation.pending
+        pending.webUrl = "https://example.org/notices"
+        pending.announcement = ScheduleItem(type = "announcement", text = "Tea in the hall")
+        pending.dictionaryQuery = "grace"
+        val tool = mutableStateOf(MoreDestination.WEB)
+        showScreen {
+            navigation.openTool(tool.value)
+            TabScreen(AppTab.MORE, scope(), PaneActions(null, null))
+        }
+
+        awaitThat { pending.webUrl == null }
+        assertTrue(isShowing("example.org/notices"))
+        tool.value = MoreDestination.ANNOUNCEMENTS
+        awaitThat { pending.announcement == null }
+        tool.value = MoreDestination.DICTIONARY
+        awaitThat { pending.dictionaryQuery == null }
+        assertTrue(isShowing("grace"))
+    }
+
+    @Test
+    fun aPresentationFromTheScheduleIsTakenOnce() = runComposeUiTest {
+        val status = DesktopStatus(StatusUiState.Loading, recheck = {}, refreshQuietly = {})
+        navigation.pending.presentationId = "easter"
+        showScreen {
+            desktopScreens(DesktopScreenScope(app, navigation, shell, status, isDemoMode = true, twoPane = false))
+                .presentations()
+        }
+
+        awaitThat { navigation.pending.presentationId == null }
+    }
+
+    @Test
+    fun aBibleCanBeFetchedFromTheBibleTab() = runComposeUiTest {
+        val mode = MutableStateFlow(AppMode.STANDALONE)
+        val local = AppDependencies(settings, mode)
+        val status = DesktopStatus(StatusUiState.Loading, recheck = {}, refreshQuietly = {})
+        showScreen {
+            desktopScreens(DesktopScreenScope(local, navigation, shell, status, isDemoMode = false, twoPane = false))
+                .bible(PaneActions(null, null))
+        }
+        awaitThat { exists(BIBLES_GET) }
+
+        click(BIBLES_GET)
+
+        assertEquals(BiblesPage.GET, navigation.biblesPage)
+        local.desktop.closeClient()
+    }
+
+    @Test
+    fun theCanvasNeedsATabletSoAPhoneDrawsNothingForIt() = runComposeUiTest {
+        navigation.openTool(MoreDestination.CANVAS)
+        showScreen { TabScreen(AppTab.MORE, scope(), PaneActions(null, null)) }
+
+        assertFalse(exists(UiTags.moreRow(MoreDestination.CANVAS)) || exists(CANVAS_BACK))
+    }
+
+    @Test
+    fun aRowInTheDesktopsScheduleClosesTheDrawerAndOpensItsTool() = runComposeUiTest {
+        val drawer = DrawerState(DrawerValue.Open)
+        showScreen { WithScheduleDrawer(scope(), drawer) { Text("the app") } }
+
+        click(SCHEDULE)
+
+        awaitThat { navigation.moreDestination == MoreDestination.WEB }
+        assertEquals(webPage.url, navigation.pending.webUrl)
+        assertEquals(DrawerValue.Closed, drawer.currentValue)
+    }
+
     // ── What covers them ─────────────────────────────────────────────────
 
     @Test
@@ -207,8 +285,17 @@ class ShellPartsTest {
     }
 
     private companion object {
+        const val SCHEDULE = "schedule"
+
+        /** `:canvas` keeps its tags to itself; this is its way back to the app. */
+        const val CANVAS_BACK = "canvas:back"
+        val webPage = ScheduleItem(type = "website", url = "https://example.org/notices")
+
         /** `:bible-library` keeps its tags to itself; this is its way back to the app. */
         const val BIBLES_BACK = "bibles_catalog_back"
+
+        /** And the button it puts on a Bible tab with no Bibles. */
+        const val BIBLES_GET = "bibles_empty_get"
         val phone = WindowShape(useRail = false, twoPane = false, tablet = false)
     }
 

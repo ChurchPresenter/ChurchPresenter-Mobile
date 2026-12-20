@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.shell
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.MoreDestination
+import com.church.presenter.churchpresentermobile.ui.SettingsSection
 
 /** What the parts of the shell draw from. Only the shell takes this; a screen is given what it needs. */
 internal class ShellScope(
@@ -26,6 +27,13 @@ internal class ShellScope(
     val calendarOpen: Boolean
         get() = navigation.selectedTab == AppTab.CALENDAR ||
             (navigation.selectedTab == AppTab.MORE && navigation.moreDestination == MoreDestination.CALENDAR)
+
+    // What the shell's own buttons do, named here so each is written once and tested without drawing it.
+    val openSettings: () -> Unit = { navigation.openSettings() }
+    val openDisplaySettings: () -> Unit = { navigation.openSettings(SettingsSection.DISPLAY) }
+    val closeTool: () -> Unit = { navigation.moreDestination = null }
+    val foldLiveBar: () -> Unit = { shell.collapseLiveBar(true) }
+    val unfoldLiveBar: () -> Unit = { shell.collapseLiveBar(false) }
 }
 
 internal fun canvasIsOpen(navigation: AppNavigation, window: WindowShape): Boolean =

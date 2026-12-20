@@ -226,6 +226,7 @@ internal class PendingContent {
 /** Opens on the tab a shortcut asked for, so the pager starts on the right page. */
 @Composable
 internal fun rememberAppNavigation(tabs: List<AppTab>): AppNavigation {
-    val tab = rememberSaveable { mutableStateOf(startTab(TabNavigationHandler.requestedTab.value, tabs)) }
+    val firstTab = startTab(TabNavigationHandler.requestedTab.value, tabs)
+    val tab = rememberSaveable { mutableStateOf(firstTab) }
     return remember(tab) { AppNavigation(tab) }
 }
