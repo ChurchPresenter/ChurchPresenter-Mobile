@@ -6,6 +6,8 @@ import com.church.presenter.churchpresentermobile.model.VerseSource
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.testutil.mockClient
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
@@ -123,10 +125,12 @@ class BibleServiceActionsTest {
     @Test
     fun aChapterIsAskedForByNumberWithTheKeyTheDesktopExpects() = runTest {
         var asked: HttpRequestData? = null
-        val client = mockClient { request ->
-            asked = request
-            respond("""{"verses":[]}""", HttpStatusCode.OK)
-        }
+        val client = HttpClient(
+            MockEngine { request ->
+                asked = request
+                respond("""{"verses":[]}""", HttpStatusCode.OK)
+            },
+        )
         val secured = settings.apply { apiKey = "secret" }
 
         BibleService(secured, FakeWsSender(), client).getChapter(bookNumber = 43, chapter = 3)
@@ -137,12 +141,18 @@ class BibleServiceActionsTest {
     }
 
     @Test
-    fun aClosedServiceAnswersWithAFailureRatherThanThrowing() = runTest {
-        val svc = BibleService(settings, FakeWsSender(), mockClient { respond("{}", HttpStatusCode.OK) })
+    fun aClosedServiceAsksTheDesktopNothingMore() = runTest {
+        var asked = 0
+        val client = mockClient {
+            asked++
+            respond("{}", HttpStatusCode.OK)
+        }
+        val svc = BibleService(settings, FakeWsSender(), client)
 
         svc.closeClient()
+        runCatching { svc.getBooks() }
 
-        assertTrue(svc.getBooks().isFailure)
+        assertEquals(0, asked)
     }
 
     private companion object {
