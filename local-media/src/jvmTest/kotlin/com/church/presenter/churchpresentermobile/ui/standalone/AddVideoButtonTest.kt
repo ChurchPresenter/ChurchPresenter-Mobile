@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -52,6 +53,44 @@ class AddVideoButtonTest {
         progress = 0.5f
         waitForIdle()
 
+        tagged(VideoTags.ADD).assertIsNotEnabled()
+    }
+
+    @Test
+    fun whereThereIsNothingToAskNoQuestionOpens() = runComposeUiTest {
+        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}) }
+
+        click(VideoTags.ADD)
+        waitForIdle()
+
+        assertFalse(exists(VideoTags.ADD_FROM_PHOTOS) || exists(VideoTags.ADD_FROM_FILES))
+    }
+
+    @Test
+    fun theButtonFollowsACopyAndWhetherThereIsAnythingToAsk() = runComposeUiTest {
+        var progress by mutableStateOf<Float?>(null)
+        var asks by mutableStateOf(false)
+        var elsewhere by mutableStateOf("before")
+        var onError by mutableStateOf<(String) -> Unit>({})
+        showScreen {
+            Text(elsewhere)
+            AddVideoButton(progress, onPicked = {}, onPickError = onError, asksWhere = asks)
+        }
+        click(VideoTags.ADD)
+        waitForIdle()
+        assertFalse(exists(VideoTags.ADD_FROM_FILES))
+
+        elsewhere = "after"
+        onError = { elsewhere = it }
+        asks = true
+        waitForIdle()
+        click(VideoTags.ADD)
+        awaitThat { exists(VideoTags.ADD_FROM_FILES) }
+        click(VideoTags.ADD_FROM_FILES)
+        awaitThat { !exists(VideoTags.ADD_FROM_FILES) }
+
+        progress = 0.4f
+        waitForIdle()
         tagged(VideoTags.ADD).assertIsNotEnabled()
     }
 }

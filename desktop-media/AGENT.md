@@ -31,7 +31,7 @@ Keep them.
   (in `:media-engine`) writes it to the request in chunks.
 - **The desktop owns the playback state.** Controls send a command and wait for the desktop to echo
   the new state; nothing here guesses it.
-- **The player's pieces are public for the app's own player.** `LocalMediaScreen` builds its
+- **The player's pieces are public for the phone's own player.** `:local-media` builds its
   transport from `MediaTwoPane`, `MediaArtwork`, `MediaSeekBar`, `MediaTransportRow`, `MediaVolume`,
   `CircleControl` and `formatTime`. A change to one shows on both screens.
 

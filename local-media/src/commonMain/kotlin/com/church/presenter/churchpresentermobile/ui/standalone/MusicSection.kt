@@ -32,8 +32,10 @@ import com.church.presenter.churchpresentermobile.icons.ic_play_arrow_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_stop_outlined
 import com.church.presenter.churchpresentermobile.library.createFileStore
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.present.AudioOutput
 import com.church.presenter.churchpresentermobile.present.MusicLibrary
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoFiles
 import com.church.presenter.churchpresentermobile.present.createAudioOutput
 import com.church.presenter.churchpresentermobile.present.createMusicFiles
 import com.church.presenter.churchpresentermobile.present.musicSupported
@@ -54,9 +56,13 @@ import org.jetbrains.compose.resources.vectorResource
 /** Music to go with the pictures. Draws nothing where the platform cannot play it. */
 @Composable
 internal fun MusicSection(presenter: StandaloneEngine?) {
-    if (!musicSupported) return
-    val files = createMusicFiles() ?: return
-    val output = createAudioOutput() ?: return
+    if (musicSupported) MusicSection(createMusicFiles(), createAudioOutput(), presenter)
+}
+
+/** The section over what this platform keeps and plays music with: `internal` so a test can supply both. */
+@Composable
+internal fun MusicSection(files: VideoFiles?, output: AudioOutput?, presenter: StandaloneEngine?) {
+    if (files == null || output == null) return
     val vm: MusicViewModel = viewModel(key = "music") {
         MusicViewModel(MusicLibrary(files, createFileStore()) { generateUUID() }, output, presenter, AppSettings())
     }

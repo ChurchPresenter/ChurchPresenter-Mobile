@@ -5,9 +5,11 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SlideKind
+import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.present.MusicLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoFiles
 import com.church.presenter.churchpresentermobile.testutil.FakeAudioOutput
 import com.church.presenter.churchpresentermobile.testutil.FakeMusicFiles
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
@@ -15,6 +17,7 @@ import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStora
 import com.church.presenter.churchpresentermobile.testutil.musicLibrary
 import com.church.presenter.churchpresentermobile.testutil.pickedSong
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -243,14 +246,13 @@ class MusicViewModelTest {
         advanceUntilIdle()
         assertEquals(MusicState.PLAYING, vm.state.value, "a title with no words is not the service starting")
 
-        engine.setBlank(true)
         engine.setDeck(song("Amazing grace"))
-        if (!engine.isBlank.value) engine.setBlank(true)
-        val blanked = engine.currentSlide.value.isBlank
+        engine.setBlank(true)
+        advanceUntilIdle()
+        assertEquals(MusicState.PLAYING, vm.state.value, "the hall sees nothing of it yet")
+
         engine.setBlank(false)
         advanceUntilIdle()
-
-        assertTrue(blanked)
         assertEquals(MusicState.STOPPED, vm.state.value)
     }
 
@@ -271,5 +273,47 @@ class MusicViewModelTest {
 
     private fun song(words: String) = SlideDeckBuilder.fromAnnouncement(words, null, "s").let { deck ->
         deck.copy(slides = deck.slides.map { it.copy(kind = SlideKind.SONG, body = words) })
+    }
+
+    @Test
+    fun aVerseAfterASongOfTheSameWordsStillFadesTheMusic() = runVmTest {
+        val vm = model()
+        engine.setDeck(song("Holy"))
+        vm.play()
+        runCurrent()
+
+        engine.setBlank(true)
+        runCurrent()
+        engine.setBlank(false)
+        runCurrent()
+        assertEquals(MusicState.PLAYING, vm.state.value, "the same song coming back is not a new one")
+
+        engine.setDeck(bibleVerse("Holy"))
+        advanceUntilIdle()
+
+        assertEquals(MusicState.STOPPED, vm.state.value)
+    }
+
+    @Test
+    fun tracksAreListedOneByOneAsTheyFinishCopying() = runVmTest {
+        val stored = FakeMusicFiles()
+        val copied = List(2) { CompletableDeferred<Unit>() }
+        val slow = object : VideoFiles by stored {
+            override suspend fun importFrom(file: PickedMediaFile, name: String, onProgress: (Long) -> Unit): Long {
+                copied[stored.names.size].await()
+                return stored.importFrom(file, name, onProgress)
+            }
+        }
+        var next = 0
+        val vm = model(MusicLibrary(slow, InMemoryFileStorage()) { "t${next++}" })
+        assertTrue(vm.tracks.value.isEmpty())
+
+        copied[0].complete(Unit)
+        runCurrent()
+        assertEquals(listOf("one"), vm.tracks.value.map { it.title })
+
+        copied[1].complete(Unit)
+        runCurrent()
+        assertEquals(listOf("one", "two"), vm.tracks.value.map { it.title })
     }
 }

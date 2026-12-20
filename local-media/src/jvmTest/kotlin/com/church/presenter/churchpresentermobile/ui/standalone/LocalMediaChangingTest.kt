@@ -3,27 +3,36 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SlideKind
+import com.church.presenter.churchpresentermobile.present.AudioOutput
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoFiles
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.present.cueFor
 import com.church.presenter.churchpresentermobile.testutil.FakeAudioOutput
+import com.church.presenter.churchpresentermobile.testutil.FakeMusicFiles
 import com.church.presenter.churchpresentermobile.testutil.musicLibrary
 import com.church.presenter.churchpresentermobile.testutil.pickedSong
 import com.church.presenter.churchpresentermobile.ui.UiTags
@@ -41,6 +50,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /** The videos and the playlist while the operator is looking: a change of theme, of video, of whoever listens. */
@@ -106,9 +116,11 @@ class LocalMediaChangingTest {
 
         click(VideoTags.delete("v2"))
         awaitThat { exists(VideoTags.DELETE_CONFIRM) }
+        listener = "third"
+        waitForIdle()
         click(VideoTags.DELETE_CONFIRM)
         awaitThat { !exists(VideoTags.DELETE_CONFIRM) }
-        assertEquals("second delete v2", told.last())
+        assertEquals("third delete v2", told.last(), "the question was open when the listener changed")
 
         looping = null
         videos = listOf(welcome.copy(title = "Welcome home"))
@@ -242,5 +254,61 @@ class LocalMediaChangingTest {
         assertFalse(exists(LocalPhotosTags.MUSIC_STOP), "removing what was playing stops it")
         click(LocalPhotosTags.trackRemove("t0.mp3"))
         awaitThat { !exists(LocalPhotosTags.MUSIC_PLAY) }
+    }
+
+    @Test
+    fun theMusicSectionKeepsItsPlayerAndIsNotThereWithoutOne() = runComposeUiTest {
+        val output = FakeAudioOutput()
+        var files by mutableStateOf<VideoFiles?>(null)
+        var player by mutableStateOf<AudioOutput?>(output)
+        var presenter by mutableStateOf<StandaloneEngine?>(null)
+        var playlist: MusicViewModel? = null
+        showThemed {
+            MusicSection(files, player, presenter)
+            if (files != null) playlist = viewModel(key = "music") { error("the section made no player") }
+        }
+        assertFalse(exists(LocalPhotosTags.MUSIC_ADD))
+
+        files = FakeMusicFiles()
+        awaitThat { exists(LocalPhotosTags.MUSIC_ADD) }
+        assertFalse(exists(LocalPhotosTags.MUSIC_PLAY), "there is nothing to play yet")
+
+        val first = playlist
+        player = FakeAudioOutput()
+        files = FakeMusicFiles()
+        presenter = StandaloneFixture().engine
+        waitForIdle()
+        assertSame(first, playlist, "the music would stop if the playlist were made again")
+
+        player = null
+        awaitThat { !exists(LocalPhotosTags.MUSIC_ADD) }
+        assertTrue(output.played.isEmpty())
+    }
+
+    @Test
+    fun somethingElseChangingOnTheScreenLeavesTheMediaAsItWas() = runComposeUiTest {
+        var engine by mutableStateOf(StandaloneFixture().engine)
+        val photos = photoLibraryWith(1)
+        val library = videoLibraryWith("Welcome")
+        val transport = VideoTransport(clock = { 0L })
+        var elsewhere by mutableStateOf("before")
+        showThemed {
+            Text(elsewhere)
+            Column(Modifier.size(600.dp, 1600.dp)) {
+                Box(Modifier.weight(1f)) { LocalMediaScreen(library, transport, engine) }
+                Box(Modifier.weight(1f)) { LocalPhotosScreen(photos, engine) }
+            }
+        }
+        onNodeWithTag(VideoTags.row("v0"), useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+        awaitThat { transport.state.value.video?.id == "v0" }
+        val loaded = transport.state.value.seq
+
+        elsewhere = "after"
+        awaitThat { isShowing("after") }
+        engine = StandaloneFixture().engine
+        waitForIdle()
+
+        assertEquals(loaded, transport.state.value.seq, "the video was loaded again")
+        assertTrue(exists(LocalPhotosTags.photo("p0")))
     }
 }

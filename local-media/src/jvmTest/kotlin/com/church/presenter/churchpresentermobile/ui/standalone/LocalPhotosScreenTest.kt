@@ -449,4 +449,20 @@ class LocalPhotosScreenTest {
         assertTrue(fixtures[0].engine.deck.value.isEmpty, "the slideshow left behind shows nothing")
         assertEquals(1, fixtures[1].engine.index.value)
     }
+
+    @Test
+    fun aRunningSlideshowCanStillBeStoppedOnceItsPhotosAreGone() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val library = photoLibraryWith(1)
+        showLocalPhotos(library, f.engine)
+        click(LocalPhotosTags.SLIDESHOW_PLAY)
+        awaitThat { exists(LocalPhotosTags.SLIDESHOW_STOP) }
+
+        click(LocalPhotosTags.photoRemove("p0"))
+        awaitThat { exists(LocalPhotosTags.PHOTOS_EMPTY) }
+        click(LocalPhotosTags.SLIDESHOW_STOP)
+
+        awaitThat { !exists(LocalPhotosTags.SLIDESHOW_STOP) }
+        assertTrue(f.engine.deck.value.isEmpty || !f.engine.currentSlide.value.isLive)
+    }
 }

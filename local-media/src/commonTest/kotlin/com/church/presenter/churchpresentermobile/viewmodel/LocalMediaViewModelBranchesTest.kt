@@ -7,6 +7,7 @@ import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VideoFiles
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.cueFor
@@ -14,6 +15,7 @@ import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.utils.io.writeFully
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -132,6 +134,37 @@ class LocalMediaViewModelBranchesTest {
 
             assertTrue(h.library.videos.value.isEmpty())
             assertTrue(h.published.isEmpty())
+        }
+    }
+
+    @Test
+    fun `progress is shown while a slow video copies and never past the end`() = runVmTest {
+        val stored = FakeVideoFiles()
+        val finish = CompletableDeferred<Unit>()
+        val slow = object : VideoFiles by stored {
+            override suspend fun importFrom(file: PickedMediaFile, name: String, onProgress: (Long) -> Unit): Long {
+                onProgress(file.sizeBytes / 2)
+                finish.await()
+                return stored.importFrom(file, name, onProgress)
+            }
+        }
+        val library = VideoLibrary(slow, InMemoryFileStorage(), newId = { "a" }, now = { 0L })
+        library.serveFrom("http://phone")
+        val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry())
+        val vm = LocalMediaViewModel(library, VideoTransport(clock = { 0L }), engine)
+        try {
+            vm.import(picked("a.mp4", size = 100L))
+            runCurrent()
+            assertEquals(0.5f, vm.importProgress.value)
+            assertTrue(vm.videos.value.isEmpty())
+
+            finish.complete(Unit)
+            runCurrent()
+
+            assertNull(vm.importProgress.value)
+            assertEquals("a", vm.transportState.value.video?.id)
+        } finally {
+            tearDown(vm)
         }
     }
 }

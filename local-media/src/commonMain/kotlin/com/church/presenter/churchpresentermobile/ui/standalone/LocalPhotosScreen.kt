@@ -206,9 +206,9 @@ private fun PhotoTile(
     enabled: Boolean,
     onClick: () -> Unit,
     onRemove: () -> Unit,
-    modifier: Modifier = Modifier,
-    removeModifier: Modifier = Modifier,
-    liveModifier: Modifier = Modifier,
+    modifier: Modifier,
+    removeModifier: Modifier,
+    liveModifier: Modifier,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius12

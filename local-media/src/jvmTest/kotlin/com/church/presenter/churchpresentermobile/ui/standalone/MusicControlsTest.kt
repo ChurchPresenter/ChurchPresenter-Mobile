@@ -73,4 +73,15 @@ class MusicControlsTest {
         assertEquals(0.5f, outputs[1].level)
         assertEquals(1f, outputs[0].level)
     }
+
+    @Test
+    fun addingWhereNothingCanBePickedLeavesThePlaylistEmpty() = runComposeUiTest {
+        val vm = MusicViewModel(musicLibrary(), FakeAudioOutput(), presenter = null)
+        setContent { MusicControls(vm) }
+
+        click(LocalPhotosTags.MUSIC_ADD)
+        waitForIdle()
+
+        assertEquals(emptyList(), vm.tracks.value)
+    }
 }

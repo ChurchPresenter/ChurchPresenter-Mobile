@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -341,5 +342,54 @@ class LocalMediaPanesTest {
         list(emptyList(), supported = false)
         assertFalse(exists(VideoTags.ADD))
         assertFalse(exists(VideoTags.EMPTY))
+    }
+
+    @Test
+    fun thePlayerIsUntouchedByWhatHappensAroundItUntilItsSoundIsTaken() = runComposeUiTest {
+        val sent = mutableListOf<VideoAction>()
+        val onAction: (VideoAction) -> Unit = { sent += it }
+        val state = loaded.copy(sound = VideoSound.PHONE)
+        var elsewhere by mutableStateOf("before")
+        var phoneSound by mutableStateOf(true)
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                Column {
+                    Text(elsewhere)
+                    LocalPlayerPane(
+                        state, LocalVideoStatus.READY, 42_000L, null, null, onScreen = false, blank = false,
+                        onAction = onAction, phoneSoundAvailable = phoneSound,
+                    )
+                }
+            }
+        }
+        elsewhere = "after"
+        waitForIdle()
+        assertTrue(sent.isEmpty())
+
+        phoneSound = false
+        waitForIdle()
+
+        assertEquals(listOf<VideoAction>(VideoAction.SetSound(VideoSound.HALL)), sent)
+    }
+
+    @Test
+    fun theSoundCanStayOnThePhoneUnlessToldOtherwise() = runComposeUiTest {
+        val chosen = mutableListOf<VideoSound>()
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                VideoOptionsCard(
+                    VideoEndAction.HOLD,
+                    VideoSound.HALL,
+                    enabled = true,
+                    onEndAction = {},
+                    onSound = { chosen += it },
+                )
+            }
+        }
+
+        press(VideoTags.SOUND)
+        press(VideoTags.option(VideoTags.SOUND, VideoSound.PHONE.name))
+
+        assertEquals(listOf(VideoSound.PHONE), chosen)
     }
 }
