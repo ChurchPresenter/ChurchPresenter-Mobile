@@ -23,10 +23,7 @@ import kotlin.test.assertTrue
 /**
  * Tests [MediaCastService]'s WebSocket surface: casting a URL, and the transport
  * controls behind the player bar.
- *
- * `uploadMedia` is not covered here — it streams through an internally-built
- * upload client with no request timeout and no injection seam, so a unit test
- * cannot reach it.
+ * Uploads go through an injected client, so no desktop is needed for those either.
  */
 class MediaCastServiceTest {
 
@@ -286,5 +283,29 @@ class MediaCastServiceTest {
         assertIs<ApiException>(error)
         assertEquals(413, error.httpStatus)
         assertEquals("Too large", error.reason)
+    }
+
+    /** What an upload of [file] declares: the API key it carries, and its length. */
+    private suspend fun declared(file: PickedMediaFile, apiKey: String): Pair<String?, Long?> {
+        var sent: Pair<String?, Long?> = null to null
+        val client = HttpClient(
+            MockEngine { request ->
+                sent = request.headers[ApiConstants.API_KEY_HEADER] to request.body.contentLength
+                respond("""{"ok":true}""")
+            },
+        )
+        val settings = AppSettings(InMemorySettingsStorage()).apply { this.apiKey = apiKey }
+        MediaCastService(settings, FakeWsSender(), client).uploadMedia(file) { }.getOrThrow()
+        return sent
+    }
+
+    @Test
+    fun anUploadCarriesTheApiKeyAndTheFilesSize() = runTest {
+        assertEquals("secret" to 300L, declared(picked(size = 300L), apiKey = "secret"))
+    }
+
+    @Test
+    fun withNoKeyAndNoKnownSizeAnUploadClaimsNeither() = runTest {
+        assertEquals(null to null, declared(picked(size = 0L), apiKey = ""))
     }
 }

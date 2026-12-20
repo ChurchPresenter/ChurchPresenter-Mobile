@@ -167,30 +167,27 @@ class MediaViewModel(
         return null
     }
 
-    fun goLive() {
-        val payload = buildPayload() ?: return
-        viewModelScope.launch {
-            service.goLive(payload).fold(
-                onSuccess = {
-                    _liveUrl.value = payload.mediaUrl
-                    _message.value = "Live"
-                },
-                onFailure = { e ->
-                    Logger.e(TAG, "goLive failed: ${e.message}", e)
-                    _message.value = e.message ?: "Failed to go live"
-                },
-            )
-        }
-    }
+    fun goLive() = send(service::goLive, sent = "Live", failed = "Failed to go live") { _liveUrl.value = it.mediaUrl }
 
-    fun addToSchedule() {
+    fun addToSchedule() = send(service::addToSchedule, sent = "Added to schedule", failed = "Failed to add to schedule")
+
+    /** Sends what is composed through [action], then says [sent], or why not: the desktop's reason, else [failed]. */
+    private fun send(
+        action: suspend (MediaItemPayload) -> Result<Unit>,
+        sent: String,
+        failed: String,
+        onSent: (MediaItemPayload) -> Unit = {},
+    ) {
         val payload = buildPayload() ?: return
         viewModelScope.launch {
-            service.addToSchedule(payload).fold(
-                onSuccess = { _message.value = "Added to schedule" },
+            action(payload).fold(
+                onSuccess = {
+                    onSent(payload)
+                    _message.value = sent
+                },
                 onFailure = { e ->
-                    Logger.e(TAG, "addToSchedule failed: ${e.message}", e)
-                    _message.value = e.message ?: "Failed to add to schedule"
+                    Logger.e(TAG, "$failed: ${e.message}", e)
+                    _message.value = e.message ?: failed
                 },
             )
         }
@@ -217,11 +214,15 @@ class MediaViewModel(
     fun stopPlayback() = command(service::stop)
     fun seekForward() = command(service::seekForward)
     fun seekBackward() = command(service::seekBackward)
-    fun seekTo(positionMs: Long) = command { service.seekTo(positionMs) }
-    fun setVolume(volume: Float) = command { service.setVolume(volume) }
+    fun seekTo(positionMs: Long) = command(positionMs, service::seekTo)
+    fun setVolume(volume: Float) = command(volume, service::setVolume)
     fun muteToggle() = command(service::muteToggle)
 
     private fun command(send: suspend () -> Result<Unit>) {
         viewModelScope.launch { send() }
+    }
+
+    private fun <T> command(value: T, send: suspend (T) -> Result<Unit>) {
+        viewModelScope.launch { send(value) }
     }
 }

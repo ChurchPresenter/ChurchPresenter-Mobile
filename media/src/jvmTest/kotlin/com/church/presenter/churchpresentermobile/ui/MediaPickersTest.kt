@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -73,5 +75,31 @@ class MediaPickersTest {
 
         assertFalse(photosLibraryIsSeparate)
         assertTrue(picked.isEmpty() && errors.isEmpty())
+    }
+
+    @Test
+    fun aPickerIsLeftAloneWhenOnlyItsNeighbourChanges() = runComposeUiTest {
+        var label by mutableStateOf("before")
+        var drawn = 0
+        val onPicked: OnMediaPickedCallback = { picked += it }
+        val onError: (String) -> Unit = { errors += it }
+        val extensions = setOf("mp4")
+        val button: @Composable (() -> Unit) -> Unit = {
+            drawn++
+            Text("Pick")
+        }
+        showScreen {
+            Column {
+                Text(label)
+                MediaFilePicker(onPicked, onError, 1L, extensions, button)
+                MediaFilePicker(onFilePicked = onPicked, content = button)
+            }
+        }
+        val drawnAtFirst = drawn
+
+        label = "after"
+
+        awaitThat { isShowing("after") }
+        assertEquals(drawnAtFirst, drawn)
     }
 }

@@ -218,4 +218,13 @@ class MediaPlayerPartsTest {
         val sending = onNodeWithTag(UiTags.MEDIA_WILL_SEND).fetchSemanticsNode().config[SemanticsProperties.Text]
         assertTrue(sending != nothing, sending.toString())
     }
+
+    @Test
+    fun theUploadButtonIsStillOfferedAfterAPickThatChoseNothing() = runComposeUiTest {
+        showScreen { Send(MediaSource.UPLOAD, null) }
+
+        click(UiTags.MEDIA_UPLOAD)
+
+        tagged(UiTags.MEDIA_UPLOAD).assertIsEnabled()
+    }
 }
