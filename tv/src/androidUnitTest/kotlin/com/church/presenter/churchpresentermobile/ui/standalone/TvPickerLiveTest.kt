@@ -42,7 +42,6 @@ class TvPickerLiveTest {
 
     private val lobby = mockk<NsdServiceInfo> {
         every { serviceName } returns "Lobby"
-        @Suppress("DEPRECATION") // What the code under test reads: the replacement is API 34+.
         every { host } returns InetAddress.getByName("127.0.0.1")
         every { port } returns TV_CONTROL_PORT
     }
@@ -50,7 +49,6 @@ class TvPickerLiveTest {
         every { discoverServices(any<String>(), any(), any<NsdManager.DiscoveryListener>()) } answers {
             thirdArg<NsdManager.DiscoveryListener>().onServiceFound(lobby)
         }
-        @Suppress("DEPRECATION")
         every { resolveService(any(), any<NsdManager.ResolveListener>()) } answers {
             secondArg<NsdManager.ResolveListener>().onServiceResolved(lobby)
         }

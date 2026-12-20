@@ -113,7 +113,7 @@ class LiveStreamTest {
     }
 
     @Test
-    fun `an unreadable message is ignored, never fatal`() {
+    fun `an unreadable message is ignored and never fatal`() {
         assertEquals(EnvelopeOutcome.Ignore, readEnvelope("not json", 3).first)
     }
 

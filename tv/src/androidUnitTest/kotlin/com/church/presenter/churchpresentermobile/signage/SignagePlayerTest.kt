@@ -516,16 +516,16 @@ class SignagePlayerTest {
     }
 
     @Test
-    fun `a file said to be sent but not kept leaves the playlist that was playing`() = runTest {
+    fun `a file gone again before the switch leaves the playlist that was playing`() = runTest {
         paired()
-        val liar = object : ContentSource {
-            override suspend fun manifest() = "v1" to manifest(image("lost"))
-
-            @Suppress("UNCHECKED_CAST") // The one caller asks whether the file was kept.
-            override suspend fun <T> file(sha256: String, consume: (InputStream) -> T): T = true as T
+        val sent = source(manifest(image("lost")), "v1", "lost")
+        val vanishing = object : ContentSource {
+            override suspend fun manifest() = sent.manifest()
+            override suspend fun <T> file(sha256: String, consume: (InputStream) -> T): T =
+                sent.file(sha256, consume).also { store.files.file(sha256).delete() }
         }
 
-        assertIs<SyncResult.Failed>(ManifestSync(store, liar).sync())
+        assertIs<SyncResult.Failed>(ManifestSync(store, vanishing).sync())
         assertNull(store.manifest())
     }
 

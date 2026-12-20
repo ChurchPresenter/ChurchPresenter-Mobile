@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Composition
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.ProvidedValue
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
@@ -97,10 +98,12 @@ private val composeOwnerClass = Class.forName("androidx.compose.ui.node.Owner").
  * Where Compose reads everything the window gives it: clipboard, focus, fonts, keyboard. It keeps both to
  * itself, so they are reached by name; a stand-in there answers for all of them at once.
  */
-@Suppress("UNCHECKED_CAST") // What the getter returns, whose type Compose does not publish.
-private val composeOwner = Class.forName("androidx.compose.ui.platform.CompositionLocalsKt")
-    .getMethod("getLocalOwner")
-    .invoke(null) as ProvidableCompositionLocal<Any>
+private fun provideOwner(owner: Any): ProvidedValue<*> {
+    val locals = Class.forName("androidx.compose.ui.platform.CompositionLocalsKt")
+    val local = locals.getMethod("getLocalOwner").invoke(null)
+    return ProvidableCompositionLocal::class.java.getMethod("provides", Any::class.java)
+        .invoke(local, owner) as ProvidedValue<*>
+}
 
 /** What an activity is to the screen it shows: its lifecycle, its ViewModels and its back gesture. */
 private class Owner : OnBackPressedDispatcherOwner, NavigationEventDispatcherOwner, ViewModelStoreOwner {
@@ -143,7 +146,7 @@ internal class ComposedTv(files: File, private val scope: CoroutineScope) {
         scope.launch(clock) { recomposer.runRecomposeAndApplyChanges() }
         composition.setContent {
             CompositionLocalProvider(
-                composeOwner provides view,
+                provideOwner(view),
                 LocalConfiguration provides Configuration(),
                 LocalContext provides activity,
                 LocalDensity provides Density(1f),
@@ -164,8 +167,7 @@ internal class ComposedTv(files: File, private val scope: CoroutineScope) {
     /** Presses OK on the control carrying [tag]. */
     fun click(tag: String) {
         val control = root.nodes().map(::modifiers).first { held -> held.any { it.tag() == tag } }
-        @Suppress("UNCHECKED_CAST") // Clickable's own field, which is a plain () -> Unit.
-        (control.firstNotNullOf { it.read("onClick") } as () -> Unit)()
+        (control.firstNotNullOf { it.read("onClick") } as Function0<*>)()
     }
 
     /** Presses Back. */
