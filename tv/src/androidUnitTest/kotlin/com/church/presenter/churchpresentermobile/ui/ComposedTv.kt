@@ -7,32 +7,22 @@ import android.view.View
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.runtime.AbstractApplier
+import androidx.compose.runtime.Applier
 import androidx.compose.runtime.BroadcastFrameClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Composition
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.InspectableValue
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalFontFamilyResolver
-import androidx.compose.ui.platform.LocalGraphicsContext
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalProvidableLocaleList
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalTextToolbar
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalViewConfiguration
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.Density
@@ -47,6 +37,7 @@ import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import androidx.savedstate.compose.LocalSavedStateRegistryOwner
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineScope
@@ -67,24 +58,15 @@ private object Words : ResourceReader {
     private val record =
         "string|any|${Base64.getEncoder().encodeToString(RESOURCE_WORDS.toByteArray())}".toByteArray()
 
-    override suspend fun read(path: String) = record
+    /** Every icon is an empty one. */
+    private val icon = """
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"/>
+    """.trim().toByteArray()
+
+    override suspend fun read(path: String) = icon
     override suspend fun readPart(path: String, offset: Long, size: Long) = record
     override fun getUri(path: String) = path
-}
-
-/** Keeps the tree of what was composed, without laying any of it out. */
-private class Nodes(private val children: MutableMap<Any, MutableList<Any>> = mutableMapOf()) :
-    AbstractApplier<Any>(Unit) {
-
-    private fun under(parent: Any) = children.getOrPut(parent) { mutableListOf() }
-
-    fun all(from: Any = root): List<Any> = under(from).flatMap { listOf(it) + all(it) }
-
-    override fun insertTopDown(index: Int, instance: Any) = under(current).add(index, instance)
-    override fun insertBottomUp(index: Int, instance: Any) = Unit
-    override fun remove(index: Int, count: Int) = repeat(count) { under(current).removeAt(index) }
-    override fun move(from: Int, to: Int, count: Int) = error("nothing on this screen moves")
-    override fun onClear() = children.clear()
 }
 
 /** [name] read off an object whose class Compose keeps to itself. */
@@ -98,6 +80,27 @@ private fun Any.read(name: String): Any? =
 /** Every modifier given to a node, in order. The node holds them until it is laid out, which it never is here. */
 private fun modifiers(node: Any): List<Modifier.Element> =
     (node.read("pendingModifier") as? Modifier ?: Modifier).foldIn(emptyList()) { found, element -> found + element }
+
+/** Compose's own tree, which it keeps to itself: the root every node goes under, and what puts them there. */
+private val rootNode: Any get() = Class.forName("androidx.compose.ui.node.LayoutNode").getConstructor().newInstance()
+
+private fun applierOf(root: Any) =
+    Class.forName("androidx.compose.ui.node.UiApplier").getConstructor(root.javaClass).newInstance(root) as Applier<*>
+
+/** Every node under this one, outermost first. */
+private fun Any.nodes(): List<Any> =
+    (javaClass.getMethod("getChildrenInfo").invoke(this) as List<*>).filterNotNull().flatMap { listOf(it) + it.nodes() }
+
+private val composeOwnerClass = Class.forName("androidx.compose.ui.node.Owner").kotlin
+
+/**
+ * Where Compose reads everything the window gives it: clipboard, focus, fonts, keyboard. It keeps both to
+ * itself, so they are reached by name; a stand-in there answers for all of them at once.
+ */
+@Suppress("UNCHECKED_CAST") // What the getter returns, whose type Compose does not publish.
+private val composeOwner = Class.forName("androidx.compose.ui.platform.CompositionLocalsKt")
+    .getMethod("getLocalOwner")
+    .invoke(null) as ProvidableCompositionLocal<Any>
 
 /** What an activity is to the screen it shows: its lifecycle, its ViewModels and its back gesture. */
 private class Owner : OnBackPressedDispatcherOwner, NavigationEventDispatcherOwner, ViewModelStoreOwner {
@@ -119,12 +122,12 @@ private class Owner : OnBackPressedDispatcherOwner, NavigationEventDispatcherOwn
  * @param files The app's private folder, where signage keeps what it plays.
  */
 internal class ComposedTv(files: File, private val scope: CoroutineScope) {
-    val view = mockk<View>(relaxed = true)
+    val view = mockk<View>(relaxed = true, moreInterfaces = arrayOf(composeOwnerClass))
     private val clock = BroadcastFrameClock()
     private val recomposer = Recomposer(scope.coroutineContext + clock)
-    private val nodes = Nodes()
+    private val root = rootNode
     private val owner = Owner()
-    private val composition = Composition(nodes, recomposer)
+    private val composition = Composition(applierOf(root), recomposer)
     private var frame = 0L
     private val activity = mockk<Activity>(relaxed = true) {
         every { filesDir } returns files
@@ -140,28 +143,19 @@ internal class ComposedTv(files: File, private val scope: CoroutineScope) {
         scope.launch(clock) { recomposer.runRecomposeAndApplyChanges() }
         composition.setContent {
             CompositionLocalProvider(
+                composeOwner provides view,
                 LocalConfiguration provides Configuration(),
                 LocalContext provides activity,
                 LocalDensity provides Density(1f),
-                LocalFontFamilyResolver provides mockk(relaxed = true),
-                LocalClipboard provides mockk(relaxed = true),
-                LocalFocusManager provides mockk(relaxed = true),
-                LocalGraphicsContext provides mockk(relaxed = true),
-                LocalHapticFeedback provides mockk(relaxed = true),
-                LocalInputModeManager provides mockk(relaxed = true),
                 LocalLifecycleOwner provides owner,
                 LocalNavigationEventDispatcherOwner provides owner,
                 LocalOnBackPressedDispatcherOwner provides owner,
-                LocalSoftwareKeyboardController provides mockk(relaxed = true),
-                LocalTextToolbar provides mockk(relaxed = true),
-                LocalUriHandler provides mockk(relaxed = true),
                 LocalViewModelStoreOwner provides owner,
-                LocalWindowInfo provides mockk(relaxed = true),
+                LocalSavedStateRegistryOwner provides mockk(relaxed = true),
                 LocalLayoutDirection provides LayoutDirection.Ltr,
                 LocalProvidableLocaleList provides LocaleList(Locale("en")),
                 LocalResourceReader provides Words,
                 LocalView provides view,
-                LocalViewConfiguration provides mockk(relaxed = true),
                 content = content,
             )
         }
@@ -169,7 +163,7 @@ internal class ComposedTv(files: File, private val scope: CoroutineScope) {
 
     /** Presses OK on the control carrying [tag]. */
     fun click(tag: String) {
-        val control = nodes.all().map(::modifiers).first { held -> held.any { it.tag() == tag } }
+        val control = root.nodes().map(::modifiers).first { held -> held.any { it.tag() == tag } }
         @Suppress("UNCHECKED_CAST") // Clickable's own field, which is a plain () -> Unit.
         (control.firstNotNullOf { it.read("onClick") } as () -> Unit)()
     }
@@ -179,9 +173,7 @@ internal class ComposedTv(files: File, private val scope: CoroutineScope) {
 
     /** Draws frames until [condition] holds; the test's budget is what stops it. */
     suspend fun until(condition: () -> Boolean) {
-        var n=0
         while (!condition()) {
- if(n++==100) println("DBG tags=${tags()} texts=${texts()} state=${recomposer.currentState.value} pending=${recomposer.hasPendingWork}")
             frame()
             delay(POLL_MS)
         }
@@ -194,15 +186,15 @@ internal class ComposedTv(files: File, private val scope: CoroutineScope) {
         clock.sendFrame(frame)
     }
 
-    fun texts(): List<String> = nodes.all().flatMap(::modifiers).mapNotNull { it.read("text") as? String }
+    fun texts(): List<String> = root.nodes().flatMap(::modifiers).mapNotNull { it.read("text") as? String }
 
-    fun tags(): List<String> = nodes.all().flatMap(::modifiers).mapNotNull { it.tag() }
+    fun tags(): List<String> = root.nodes().flatMap(::modifiers).mapNotNull { it.tag() }
 
     private fun Modifier.Element.tag(): String? =
         takeIf { (it as? InspectableValue)?.nameFallback == "testTag" }?.read("tag") as? String
 
     /** Whether something is drawn from [file], as a picture is. */
-    fun draws(file: File): Boolean = nodes.all().flatMap(::modifiers).any { file.path in it.toString() }
+    fun draws(file: File): Boolean = root.nodes().flatMap(::modifiers).any { file.path in it.toString() }
 
     /** Takes signage off the screen and ends what ran for it. */
     fun leave() {

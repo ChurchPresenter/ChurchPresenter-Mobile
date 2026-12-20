@@ -134,11 +134,15 @@ private fun PlayingItem(item: PlaylistItem, file: File?, onVideoEnded: () -> Uni
                 modifier = Modifier.fillMaxSize(),
             )
             MediaKind.VIDEO, MediaKind.STREAM ->
-                VideoItem(source?.toUri()?.toString() ?: shown.url.orEmpty(), onVideoEnded)
+                VideoItem(videoAddress(shown, source), onVideoEnded)
             MediaKind.WEB -> Unit
         }
     }
 }
+
+/** Where a video is played from: the file this TV holds, or a stream's address. */
+internal fun videoAddress(item: PlaylistItem, file: File?): String =
+    file?.toUri()?.toString() ?: item.url.orEmpty()
 
 @Composable
 private fun VideoItem(uri: String, onEnded: () -> Unit) {

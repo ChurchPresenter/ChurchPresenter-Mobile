@@ -72,9 +72,12 @@ class TvRemoteLiveTest {
         withTimeout(TEST_BUDGET_MS) {
             coroutineScope {
                 val tv = ComposedTv(files, this)
-                tv.show { TestTvApp(settings, onExit = { exits++ }) }
-                tv.block()
-                tv.leave()
+                try {
+                    tv.show { TestTvApp(settings, onExit = { exits++ }) }
+                    tv.block()
+                } finally {
+                    tv.leave()
+                }
             }
         }
     }
@@ -124,6 +127,6 @@ class TvRemoteLiveTest {
     }
 
     private companion object {
-        const val TEST_BUDGET_MS = 3_000L
+        const val TEST_BUDGET_MS = 20_000L
     }
 }

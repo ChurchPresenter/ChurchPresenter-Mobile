@@ -113,20 +113,52 @@ fun TvApp(
     settings: AppSettings = remember { AppSettings() },
     onExit: (() -> Unit)? = null,
 ) {
-    var page by remember {
-        mutableStateOf(
-            when {
-                settings.tvSignageOn && signageOffered(isDebugBuild) -> TvPage.Signage
-                else -> settings.tvLastSource?.let { TvPage.Live(it) } ?: TvPage.Home
-            },
-        )
-    }
-    var startOnBoot by remember { mutableStateOf(settings.tvStartOnBoot) }
     val control = remember { TvControlServer() }
     DisposableEffect(control) {
         control.start()
         onDispose { control.stop() }
     }
+    val requested by control.requested.collectAsState()
+    val homeRequests by control.home.collectAsState()
+    val flag = RemoteConfig.getBoolean(RemoteConfigKeys.FEATURE_TV_SIGNAGE, RemoteConfigDefaults.FEATURE_TV_SIGNAGE)
+    TvPages(
+        appVersion = appVersion,
+        offersSignage = signageOffered(signageSupported, isDebugBuild, flag),
+        slideOutput = slideOutput,
+        settings = settings,
+        requested = requested,
+        homeRequests = homeRequests,
+        onTaken = control::consume,
+        onExit = onExit,
+    )
+}
+
+/**
+ * The pages themselves, apart from the listener, so they can be tested without a phone.
+ *
+ * @param requested What a phone last asked for; [onTaken] says it has been acted on.
+ * @param homeRequests How many times a phone has asked the TV to stop.
+ */
+@Composable
+internal fun TvPages(
+    appVersion: String,
+    offersSignage: Boolean,
+    slideOutput: @Composable (Slide) -> Unit,
+    settings: AppSettings,
+    requested: TvSource?,
+    homeRequests: Int,
+    onTaken: () -> Unit,
+    onExit: (() -> Unit)?,
+) {
+    var page by remember {
+        mutableStateOf(
+            when {
+                settings.tvSignageOn && offersSignage -> TvPage.Signage
+                else -> settings.tvLastSource?.let { TvPage.Live(it) } ?: TvPage.Home
+            },
+        )
+    }
+    var startOnBoot by remember { mutableStateOf(settings.tvStartOnBoot) }
     val show: (TvSource) -> Unit = { source ->
         settings.tvLastSource = source
         settings.tvSignageOn = false
@@ -136,14 +168,12 @@ fun TvApp(
     val choose: (TvSource) -> Unit = { source ->
         if (source.kind == SourceKind.DESKTOP) page = TvPage.Outputs(source) else show(source)
     }
-    val requested by control.requested.collectAsState()
     LaunchedEffect(requested) {
         requested?.let { source ->
             choose(source)
-            control.consume()
+            onTaken()
         }
     }
-    val homeRequests by control.home.collectAsState()
     LaunchedEffect(homeRequests) {
         if (homeRequests > 0) {
             settings.tvLastSource = null
@@ -159,7 +189,7 @@ fun TvApp(
                 if (onExit != null) AppBackHandler(onBack = onExit)
                 TvHome(
                     onLive = { page = TvPage.Pick },
-                    onSignage = if (signageOffered(isDebugBuild)) {
+                    onSignage = if (offersSignage) {
                         (
                             {
                                 settings.tvSignageOn = true
@@ -210,10 +240,8 @@ fun TvApp(
  * so it stays off behind a flag until a release with that has shipped; a debug
  * build always has it, for testing against a desktop built from the branch.
  */
-private fun signageOffered(isDebugBuild: Boolean): Boolean {
-    val flag = RemoteConfig.getBoolean(RemoteConfigKeys.FEATURE_TV_SIGNAGE, RemoteConfigDefaults.FEATURE_TV_SIGNAGE)
-    return signageSupported && (isDebugBuild || flag)
-}
+internal fun signageOffered(supported: Boolean, isDebugBuild: Boolean, flag: Boolean): Boolean =
+    supported && (isDebugBuild || flag)
 
 @Composable
 private fun TvHome(

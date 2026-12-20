@@ -6,6 +6,9 @@ import io.ktor.http.HttpHeaders
 import io.ktor.server.application.install
 import io.ktor.server.cio.CIO
 import io.ktor.server.engine.embeddedServer
+import io.ktor.server.response.header
+import io.ktor.server.response.respondText
+import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.server.websocket.WebSockets
@@ -16,7 +19,10 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import org.churchpresenter.signage.core.IdleCard
+import org.churchpresenter.signage.core.Manifest
 import org.churchpresenter.signage.core.PlayerMessage
+import org.churchpresenter.signage.core.ScreenSettings
 import org.churchpresenter.signage.core.ServerMessage
 import org.churchpresenter.signage.core.SignageJson
 import java.io.File
@@ -40,6 +46,14 @@ class SignagePairingLiveTest {
         files.deleteRecursively()
     }
 
+    private val manifest = Manifest(
+        ownerId = "church",
+        screen = ScreenSettings(name = "Lobby"),
+        playlists = emptyList(),
+        idleCard = IdleCard(title = "Welcome to First Church"),
+        timeZone = "UTC",
+    )
+
     private suspend fun DefaultWebSocketServerSession.tell(message: ServerMessage) =
         send(Frame.Text(SignageJson.encodeToString(ServerMessage.serializer(), message)))
 
@@ -56,6 +70,10 @@ class SignagePairingLiveTest {
         val server = embeddedServer(CIO, port = 0) {
             install(WebSockets)
             routing {
+                get("/api/signage/manifest") {
+                    call.response.header(HttpHeaders.ETag, "\"v1\"")
+                    call.respondText(SignageJson.encodeToString(Manifest.serializer(), manifest))
+                }
                 webSocket("/api/signage/ws") {
                     val hello = hello()
                     if (hello.pairingCode != null) {
@@ -76,18 +94,23 @@ class SignagePairingLiveTest {
                 store.saveIdentity(store.identity().copy(lastAddress = address))
                 coroutineScope {
                     val tv = ComposedTv(files, this)
-                    tv.show { SignageMode(appVersion = "1.0") }
+                    try {
+                        tv.show { SignageMode(appVersion = "1.0") }
 
-                    tv.until { TvTags.PAIRING_CODE in tv.tags() }
-                    assertEquals(true, code.await() in tv.texts())
+                        tv.until { TvTags.PAIRING_CODE in tv.tags() }
+                        assertEquals(true, code.await() in tv.texts())
 
-                    approved.complete(Unit)
-                    tv.until { returned.isCompleted }
-                    val (token, secondCode) = returned.await()
-                    assertEquals("Bearer token", token)
-                    assertNull(secondCode, "a paired TV gives no code")
-                    tv.until { TvTags.PAIRING_CODE !in tv.tags() }
-                    tv.leave()
+                        approved.complete(Unit)
+                        tv.until { returned.isCompleted }
+                        val (token, secondCode) = returned.await()
+                        assertEquals("Bearer token", token)
+                        assertNull(secondCode, "a paired TV gives no code")
+                        tv.until { "Welcome to First Church" in tv.texts() }
+                        tv.until { "Lobby" in tv.texts() }
+                        assertEquals(false, TvTags.PAIRING_CODE in tv.tags())
+                    } finally {
+                        tv.leave()
+                    }
                 }
             }
         } finally {

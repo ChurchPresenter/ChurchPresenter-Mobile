@@ -170,6 +170,22 @@ class SignageModeTest {
     }
 
     @Test
+    fun `a video is played from its file and a stream from its address`() = runTest {
+        mockkStatic(Uri::class)
+        every { Uri.fromFile(any()) } answers { mockk { every { this@mockk.toString() } returns "file:held" } }
+        every { Uri.parse(any()) } returns mockk()
+        val stream = PlaylistItem(kind = MediaKind.STREAM, url = "rtsp://camera")
+
+        assertEquals("file:held", videoAddress(PlaylistItem(kind = MediaKind.VIDEO), File("clip.mp4")))
+        assertEquals("rtsp://camera", videoAddress(stream, null))
+        assertEquals("", videoAddress(PlaylistItem(kind = MediaKind.STREAM), null))
+
+        paired(IdleCard("First Church"), stream)
+        assertTrue(tv().texts().isEmpty())
+        verify { Uri.parse("rtsp://camera") }
+    }
+
+    @Test
     fun `the screen is kept awake only while signage is on it`() = runTest {
         val tv = tv()
         verify { tv.view.keepScreenOn = true }

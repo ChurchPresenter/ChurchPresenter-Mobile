@@ -42,6 +42,7 @@ import com.church.presenter.churchpresentermobile.tv.showOnTv
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.TvPickerViewModel
+import io.ktor.client.HttpClient
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -64,12 +65,7 @@ fun TvPicker(
     val viewModel: TvPickerViewModel = providedViewModel ?: viewModel(key = "tv_picker") {
         // Made here, not remembered: the ViewModel outlives this screen, and a
         // client closed with the screen would fail every send after reopening it.
-        val client = createActionHttpClient()
-        TvPickerViewModel(
-            show = { tv, what -> showOnTv(client, tv, what) },
-            clear = { tv -> clearTv(client, tv) },
-            release = client::close,
-        )
+        tvPickerViewModel(createActionHttpClient())
     }
     val finder = remember { ServiceFinder(TV_SERVICE_TYPE) }
     DisposableEffect(finder) {
@@ -90,6 +86,13 @@ fun TvPicker(
         modifier = modifier,
     )
 }
+
+/** A ViewModel that tells TVs over [client] and closes it when it is done. */
+internal fun tvPickerViewModel(client: HttpClient) = TvPickerViewModel(
+    show = { tv, what -> showOnTv(client, tv, what) },
+    clear = { tv -> clearTv(client, tv) },
+    release = client::close,
+)
 
 /** The list itself, separate so it can be tested without a network to browse. */
 @Composable
