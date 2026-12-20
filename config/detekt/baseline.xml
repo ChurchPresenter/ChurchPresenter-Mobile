@@ -33,7 +33,6 @@
     <ID>ReturnCount:MediaViewModel.kt$MediaViewModel$private fun buildPayload(): MediaItemPayload?</ID>
     <ID>ReturnCount:NetworkErrorMapper.kt$fun Throwable.toFriendlyNetworkMessage(): String</ID>
     <ID>ReturnCount:SongsViewModel.kt$SongsViewModel$fun toggleProjecting()</ID>
-    <ID>SwallowedException:QrScanButton.android.kt$e: ActivityNotFoundException</ID>
     <ID>TooGenericExceptionCaught:LocalWebServer.mobile.kt$LocalWebServer$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ServerEventService.kt$ServerEventService$e: Exception</ID>
     <ID>TooGenericExceptionThrown:ServerEventService.kt$ServerEventService$throw Exception("WebSocket not connected to ${settings.wsBaseUrl}")</ID>

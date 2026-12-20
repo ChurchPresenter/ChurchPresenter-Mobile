@@ -1,43 +1,15 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.UIKitView
-import com.church.presenter.churchpresentermobile.composables.button.IconButton
-import com.church.presenter.churchpresentermobile.composables.button.StandardButton
-import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
-import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
-import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
-import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.model.IconButtonStyle
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_close
-import com.church.presenter.churchpresentermobile.icons.ic_qr_code_scanner
-import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.action_cancel
-import com.church.presenter.churchpresentermobile.strings.cd_close
-import com.church.presenter.churchpresentermobile.strings.qr_camera_denied_body
-import com.church.presenter.churchpresentermobile.strings.qr_camera_denied_title
-import com.church.presenter.churchpresentermobile.strings.qr_camera_open_settings
-import com.church.presenter.churchpresentermobile.strings.qr_scan_button
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
 import platform.AVFoundation.AVAuthorizationStatusAuthorized
 import platform.AVFoundation.AVAuthorizationStatusNotDetermined
 import platform.AVFoundation.AVCaptureConnection
@@ -96,88 +68,54 @@ actual fun QrScanButton(
     button: (@Composable (onClick: () -> Unit) -> Unit)?,
 ) {
     if (runningOnMac) return
-    var showScanner by remember { mutableStateOf(false) }
-    var showDenied by remember { mutableStateOf(false) }
-    val currentOnScanned by rememberUpdatedState(onScanned)
-
-    val launch: () -> Unit = {
-        when (AVCaptureDevice.authorizationStatusForMediaType(AVMediaTypeVideo)) {
-            AVAuthorizationStatusAuthorized -> showScanner = true
-            // The completion runs on an arbitrary queue, not necessarily main.
-            AVAuthorizationStatusNotDetermined ->
-                AVCaptureDevice.requestAccessForMediaType(AVMediaTypeVideo) { granted ->
-                    dispatch_async(dispatch_get_main_queue()) {
-                        if (granted) showScanner = true else showDenied = true
+    val state = remember { ScanState() }
+    ScanControls(
+        state = state,
+        onLaunch = {
+            when (AVCaptureDevice.authorizationStatusForMediaType(AVMediaTypeVideo)) {
+                AVAuthorizationStatusAuthorized -> state.onPermission(true)
+                // The completion runs on an arbitrary queue, not necessarily main.
+                AVAuthorizationStatusNotDetermined ->
+                    AVCaptureDevice.requestAccessForMediaType(AVMediaTypeVideo) { granted ->
+                        dispatch_async(dispatch_get_main_queue()) { state.onPermission(granted) }
                     }
-                }
-            else -> showDenied = true
-        }
-    }
-    if (button != null) {
-        button(launch)
-    } else {
-        StandardButton(
-            text = stringResource(Res.string.qr_scan_button),
-            onClick = launch,
-            modifier = modifier,
-            hierarchy = ButtonHierarchy.Secondary,
-            intent = ButtonIntent.Neutral,
-            icon = vectorResource(IconsRes.drawable.ic_qr_code_scanner),
-        )
-    }
-
-    if (showDenied) {
-        CameraDeniedDialog(onDismiss = { showDenied = false })
-    }
-
-    if (showScanner) {
-        // Keep AVFoundation objects alive for the lifetime of the overlay
-        val session = remember { AVCaptureSession() }
-        val delegate = remember {
-            QrMetadataDelegate { value ->
-                stopSession(session)
-                showScanner = false
-                currentOnScanned(value)
+                else -> state.onPermission(false)
             }
-        }
+        },
+        onOpenSettings = ::openAppSettings,
+        onScanned = onScanned,
+        modifier = modifier,
+        button = button,
+        camera = { onFound -> CameraPreview(onFound) },
+    )
+}
 
-        // A full-screen Dialog, never inline: drawn in place, the overlay was confined to whatever
-        // row held the button — after the settings redesign, a small card — and the camera showed
-        // as a black box there with no usable preview.
-        FullScreenDialog(onDismissRequest = { showScanner = false }) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black),
-            ) {
-                UIKitView(
-                    // Preview first, start second. Attaching the layer takes the session's
-                    // configuration lock on the main thread; queued after a start, it waited
-                    // out the whole of startRunning and hung the UI (CHURCH-PRESENTER-MOBILE-2A).
-                    factory = {
-                        CameraPreviewView(session).also { startSession(session, delegate) }
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                )
-
-                // Compose close button — positioned above any iOS status bar content
-                IconButton(
-                    icon = vectorResource(IconsRes.drawable.ic_close),
-                    contentDescription = stringResource(Res.string.cd_close),
-                    onClick = { showScanner = false },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .safeDrawingPadding()
-                        .padding(AppTheme.spacing.spacing16),
-                    style = IconButtonStyle.Tile,
-                )
-            }
+/** What the camera sees, reading it for a code. */
+@OptIn(ExperimentalForeignApi::class)
+@Composable
+private fun CameraPreview(onFound: (String) -> Unit) {
+    val currentOnFound by rememberUpdatedState(onFound)
+    // Keep AVFoundation objects alive for the lifetime of the overlay
+    val session = remember { AVCaptureSession() }
+    val delegate = remember {
+        QrMetadataDelegate { value ->
+            stopSession(session)
+            currentOnFound(value)
         }
+    }
+    UIKitView(
+        // Preview first, start second. Attaching the layer takes the session's
+        // configuration lock on the main thread; queued after a start, it waited
+        // out the whole of startRunning and hung the UI (CHURCH-PRESENTER-MOBILE-2A).
+        factory = {
+            CameraPreviewView(session).also { startSession(session, delegate) }
+        },
+        modifier = Modifier.fillMaxSize(),
+    )
 
-        // Guarantee the session is stopped when the overlay leaves composition
-        DisposableEffect(session) {
-            onDispose { stopSession(session) }
-        }
+    // Guarantee the session is stopped when the overlay leaves composition
+    DisposableEffect(session) {
+        onDispose { stopSession(session) }
     }
 }
 
@@ -200,37 +138,14 @@ private val runningOnMac: Boolean by lazy {
     NSProcessInfo.processInfo.let { it.iOSAppOnMac || it.macCatalystApp }
 }
 
-@Composable
-private fun CameraDeniedDialog(onDismiss: () -> Unit) {
-    AlertDialog(
-        title = stringResource(Res.string.qr_camera_denied_title),
-        onDismissRequest = onDismiss,
-        confirm = {
-            StandardButton(
-                text = stringResource(Res.string.qr_camera_open_settings),
-                onClick = {
-                    onDismiss()
-                    NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { url ->
-                        UIApplication.sharedApplication.openURL(
-                            url,
-                            options = emptyMap<Any?, Any>(),
-                            completionHandler = null,
-                        )
-                    }
-                },
-                hierarchy = ButtonHierarchy.Tertiary,
-            )
-        },
-        text = stringResource(Res.string.qr_camera_denied_body),
-        dismiss = {
-            StandardButton(
-                text = stringResource(Res.string.action_cancel),
-                onClick = onDismiss,
-                hierarchy = ButtonHierarchy.Tertiary,
-                intent = ButtonIntent.Neutral,
-            )
-        },
-    )
+private fun openAppSettings() {
+    NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { url ->
+        UIApplication.sharedApplication.openURL(
+            url,
+            options = emptyMap<Any?, Any>(),
+            completionHandler = null,
+        )
+    }
 }
 
 // ── AVFoundation helpers ───────────────────────────────────────────────────
