@@ -17,4 +17,11 @@ class ContactReporterBranchesTest {
     fun `an error body with no reason field gives nothing to show`() {
         assertNull(ContactReporter.parseErrorMessage("{}"))
     }
+
+    @Test
+    fun `only the browser build names itself as the web client`() {
+        assertEquals(ContactReporter.CLIENT_WEB, ContactReporter.clientId("web"))
+        assertEquals(ContactReporter.CLIENT_NATIVE, ContactReporter.clientId("android"))
+        assertEquals(ContactReporter.CLIENT_NATIVE, ContactReporter.clientId("ios"))
+    }
 }

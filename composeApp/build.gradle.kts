@@ -857,6 +857,7 @@ kotlin {
             implementation(project(":calendar-core"))
             implementation(project(":canvas"))
             implementation(project(":composables"))
+            implementation(project(":contact"))
             implementation(project(":core-models"))
             implementation(project(":desktop-link"))
             implementation(project(":dictionary"))

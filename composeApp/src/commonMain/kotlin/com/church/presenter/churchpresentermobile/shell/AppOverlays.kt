@@ -37,7 +37,7 @@ internal fun AppOverlays(scope: ShellScope, setup: SetupState) {
             },
         )
     }
-    if (navigation.showsContact) ContactOverlay(onClose = { navigation.showsContact = false })
+    if (navigation.showsContact) ContactOverlay(appVersion, onClose = { navigation.showsContact = false })
 }
 
 @Composable

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
 import com.church.presenter.churchpresentermobile.network.ContactReporter
+import com.church.presenter.churchpresentermobile.testutil.APP_VERSION
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.tearDown
 import kotlin.test.Test
@@ -34,7 +35,7 @@ class ContactEmailTest {
 
     @Test
     fun theErrorShowsOnlyAfterLeavingAFilledField() = runVmTest {
-        val viewModel = ContactViewModel(submit = { ContactReporter.Outcome.Success })
+        val viewModel = ContactViewModel(APP_VERSION, submit = { _, _ -> ContactReporter.Outcome.Success })
         try {
             viewModel.onEmailFieldLeft()
             assertFalse(viewModel.showEmailError.value)
@@ -51,7 +52,7 @@ class ContactEmailTest {
     @Test
     fun aBadAddressHoldsTheMessageBackAndShowsWhy() = runVmTest {
         var sent = 0
-        val viewModel = ContactViewModel(submit = {
+        val viewModel = ContactViewModel(APP_VERSION, submit = { _, _ ->
             sent++
             ContactReporter.Outcome.Success
         })
@@ -73,7 +74,7 @@ class ContactEmailTest {
 
     @Test
     fun aGoodAddressLetsTheMessageGo() = runVmTest {
-        val viewModel = ContactViewModel(submit = { ContactReporter.Outcome.Success })
+        val viewModel = ContactViewModel(APP_VERSION, submit = { _, _ -> ContactReporter.Outcome.Success })
         try {
             viewModel.setName("Ann")
             viewModel.setMessage("Hello")

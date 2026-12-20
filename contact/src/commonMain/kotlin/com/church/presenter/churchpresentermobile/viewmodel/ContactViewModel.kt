@@ -42,11 +42,13 @@ sealed interface SendStatus {
 /**
  * The contact form: what the user typed, and the one press that sends it.
  *
+ * @param appVersion Sent along with the message, so a bug report says which build it came from.
  * @param submit Injected so the send path is testable without a socket. Defaults
  *   to the real reporter.
  */
 class ContactViewModel(
-    private val submit: suspend (ContactReporter.ContactRequest) -> ContactReporter.Outcome =
+    private val appVersion: String,
+    private val submit: suspend (ContactReporter.ContactRequest, appVersion: String) -> ContactReporter.Outcome =
         ContactReporter::submit,
 ) : ViewModel() {
 
@@ -103,7 +105,7 @@ class ContactViewModel(
         name = _name.value.trim(),
         message = _message.value.trim(),
         email = _email.value.trim(),
-        context = ContactReporter.defaultContext(),
+        context = ContactReporter.defaultContext(appVersion),
         client = ContactReporter.clientId(),
     )
 
@@ -129,7 +131,7 @@ class ContactViewModel(
         if (!canSend) return
         _status.value = SendStatus.Sending
         viewModelScope.launch {
-            val outcome = submit(buildRequest())
+            val outcome = submit(buildRequest(), appVersion)
             _status.value = statusFor(outcome, errorText, networkText, rateLimitedText)
             Logger.d(TAG, "send — outcome=$outcome")
         }

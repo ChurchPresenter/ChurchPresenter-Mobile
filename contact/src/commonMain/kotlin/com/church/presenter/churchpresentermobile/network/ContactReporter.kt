@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.network
 
 import com.church.presenter.churchpresentermobile.getPlatform
-import com.church.presenter.churchpresentermobile.util.appVersion
 import io.ktor.client.HttpClient
 import io.ktor.client.request.header
 import io.ktor.client.request.post
@@ -85,14 +84,14 @@ object ContactReporter {
     @Serializable
     private data class ErrorBody(val error: String? = null)
 
-    /** The client id for the platform this build is running on. */
-    internal fun clientId(): String =
-        if (getPlatform().os == "web") CLIENT_WEB else CLIENT_NATIVE
+    /** The client id for [os], by default the platform this build is running on. */
+    internal fun clientId(os: String = getPlatform().os): String =
+        if (os == "web") CLIENT_WEB else CLIENT_NATIVE
 
     /** Non-sensitive diagnostics appended to the message body to aid bug-report triage. */
-    fun defaultContext(): String = "Church Presenter Mobile $appVersion · ${getPlatform().name}"
+    fun defaultContext(appVersion: String): String = "Church Presenter Mobile $appVersion · ${getPlatform().name}"
 
-    suspend fun submit(request: ContactRequest): Outcome = submit(request, http)
+    suspend fun submit(request: ContactRequest, appVersion: String): Outcome = submit(request, appVersion, http)
 
     /**
      * The same submission over a supplied [client].
@@ -102,7 +101,7 @@ object ContactReporter {
      * and where the server's own reason comes from — lives between the POST and
      * the [Outcome], and none of it should need a live endpoint to check.
      */
-    internal suspend fun submit(request: ContactRequest, client: HttpClient): Outcome {
+    internal suspend fun submit(request: ContactRequest, appVersion: String, client: HttpClient): Outcome {
         val result = apiRunCatching {
             client.post(ENDPOINT) {
                 // The server's fallback identification, for parity with the desktop.
