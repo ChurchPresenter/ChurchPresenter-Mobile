@@ -25,6 +25,7 @@ import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
 import com.church.presenter.churchpresentermobile.tv.isTelevision
 import com.church.presenter.churchpresentermobile.ui.LocalUseAsScreen
+import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneOutputScreen
 import com.church.presenter.churchpresentermobile.ui.tv.TvApp
 import com.church.presenter.churchpresentermobile.util.ActivityHolder
 import com.church.presenter.churchpresentermobile.util.AppReview
@@ -33,6 +34,8 @@ import com.church.presenter.churchpresentermobile.util.CrashReporting
 import com.church.presenter.churchpresentermobile.util.RemoteConfig
 import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
 import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
+import com.church.presenter.churchpresentermobile.util.appVersion
+import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import kotlin.concurrent.thread
 import com.church.presenter.churchpresentermobile.strings.R as StringsR
 
@@ -103,8 +106,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             var asScreen by remember { mutableStateOf(false) }
             when {
-                isTelevision() -> TvApp()
-                asScreen -> TvApp(onExit = { asScreen = false })
+                isTelevision() -> TvScreen()
+                asScreen -> TvScreen(onExit = { asScreen = false })
                 else -> CompositionLocalProvider(LocalUseAsScreen provides { asScreen = true }) { App() }
             }
         }
@@ -247,4 +250,15 @@ internal fun shortcutTab(action: String?): AppTab? = when (action) {
 @Composable
 fun AppAndroidPreview() {
     App()
+}
+
+/** The TV's own app, drawing a phone's slides with the screen the phone previews them on. */
+@Composable
+private fun TvScreen(onExit: (() -> Unit)? = null) {
+    TvApp(
+        appVersion = appVersion,
+        isDebugBuild = isDebugBuild,
+        slideOutput = { slide -> StandaloneOutputScreen(slide) },
+        onExit = onExit,
+    )
 }

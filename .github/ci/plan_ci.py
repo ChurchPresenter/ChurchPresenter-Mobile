@@ -57,6 +57,7 @@ MODULES = [
     ("statistics", "Statistics", 0.5, [":statistics:jacocoTestCoverageVerification"]),
     ("telemetry", "Telemetry", 0.5, [":telemetry:jacocoTestCoverageVerification"]),
     ("theme", "Theme", 0.5, [":theme:jacocoTestCoverageVerification"]),
+    ("tv", "TV", 1.0, [":tv:jacocoTestCoverageVerification"]),
     ("web", "Web", 1.0, [":web:jacocoTestCoverageVerification"]),
 ]
 
