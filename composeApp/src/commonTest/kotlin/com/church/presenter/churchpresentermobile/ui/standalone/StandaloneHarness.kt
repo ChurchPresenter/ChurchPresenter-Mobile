@@ -22,7 +22,6 @@ import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.showScreen
-import com.church.presenter.churchpresentermobile.viewmodel.LocalPhotosViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -185,18 +184,6 @@ internal fun photoLibraryWith(count: Int, baseUrl: String? = "http://192.168.1.5
     library.serveFrom(baseUrl)
     repeat(count) { i -> library.add("photo$i.jpg", byteArrayOf(1, 2, 3)) }
     return library
-}
-
-@OptIn(ExperimentalTestApi::class)
-internal fun ComposeUiTest.showLocalPhotos(
-    library: PhotoLibrary,
-    engine: StandaloneEngine?,
-) = showScreen {
-    LocalPhotosScreen(
-        library = library,
-        presenter = engine,
-        providedViewModel = LocalPhotosViewModel(library, engine),
-    )
 }
 
 /** A video library holding [titles], served from [baseUrl], or from nowhere while that is null. */

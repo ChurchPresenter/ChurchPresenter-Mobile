@@ -429,8 +429,9 @@ missing from the file fails the check.
 `.github/workflows/tests.yml`, shaped like the desktop's `test.yml`. Side by side:
 `offline-assets`, `detekt` (with `checkModuleLayers`), `js-tests`, `app`
 (`composeApp`'s suites and floor, on every change), `modules`, `changed-tests`
-and `screenshots`. Then `test` posts the failing tests, the test counts per
-suite and the coverage table on the pull request, lists every job's result, and
+and `screenshots`. Then `test` posts the failing tests, each module's unit
+and screenshot test counts (`.github/ci/test_table.py`) and the coverage table on
+the pull request, lists every job's result, and
 passes only if every job passed or was deliberately skipped. `test` is the check
 main requires, so a job added to the workflow is gated without touching branch
 protection — add it to `test`'s `needs`.
@@ -659,7 +660,7 @@ images they are compared against live in `composeApp/screenshots/`, committed.
   # statistics-screenshots-linux, slides-screenshots-linux, settings-pages-screenshots-linux,
   # desktop-media-screenshots-linux, schedule-screenshots-linux,
   # contact-screenshots-linux, songs-screenshots-linux, bible-screenshots-linux,
-  # live-output-screenshots-linux
+  # live-output-screenshots-linux, local-media-screenshots-linux
   # -> <module>/screenshots/
   git diff --stat <base-commit> -- composeApp/screenshots   # only the screens you changed should differ
   ```

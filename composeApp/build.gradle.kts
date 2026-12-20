@@ -499,7 +499,6 @@ val viewModelBackedUiTests = listOf(
     // and waits for it. On the single-threaded wasm runtime that request cannot
     // complete inside the Compose test clock, so the wait can only expire.
     "com.church.presenter.churchpresentermobile.ui.AppShellTest",
-    "com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreenTest",
 )
 
 // configureEach on the supertype rather than tasks.named: the Android unit-test
@@ -853,6 +852,7 @@ kotlin {
             implementation(project(":http-client"))
             implementation(project(":icons"))
             implementation(project(":local-content"))
+            implementation(project(":local-media"))
             implementation(project(":media-engine"))
             implementation(project(":qa"))
             implementation(project(":schedule"))

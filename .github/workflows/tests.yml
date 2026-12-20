@@ -340,7 +340,7 @@ jobs:
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-output:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
@@ -360,6 +360,7 @@ jobs:
             desktop-media/build/outputs/roborazzi/
             dictionary/build/outputs/roborazzi/
             live-output/build/outputs/roborazzi/
+            local-media/build/outputs/roborazzi/
             qa/build/outputs/roborazzi/
             schedule/build/outputs/roborazzi/
             settings-pages/build/outputs/roborazzi/
@@ -389,6 +390,7 @@ jobs:
             desktop-media/build/test-results/screenshotTest/
             dictionary/build/test-results/screenshotTest/
             live-output/build/test-results/screenshotTest/
+            local-media/build/test-results/screenshotTest/
             qa/build/test-results/screenshotTest/
             schedule/build/test-results/screenshotTest/
             settings-pages/build/test-results/screenshotTest/
@@ -404,7 +406,7 @@ jobs:
       # branch: goldens are the thing being reviewed.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-output:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -475,6 +477,13 @@ jobs:
         with:
           name: live-output-screenshots-linux
           path: live-output/screenshots/
+          if-no-files-found: error
+      - name: Upload recorded local media goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: local-media-screenshots-linux
+          path: local-media/screenshots/
           if-no-files-found: error
       - name: Upload recorded Web goldens
         if: ${{ inputs.record }}
@@ -609,9 +618,9 @@ jobs:
           merge-multiple: true
           path: composeApp/build/
 
-      # The failure message and stack trace of every failed test in the pull request itself, the
-      # failing line annotated, and per suite how many tests ran, passed, were skipped and failed. It
-      # never fails the job on its own: the suites already decided that.
+      # The failing line of every failed test annotated, and a check per module. It never fails the job on
+      # its own: the suites already decided that. Its comment is off: "Test and coverage tables" below
+      # posts one that tells unit tests from screenshots, which this action cannot.
       # Only the modules that ran in this build are listed (plan_ci.py report-inputs).
       - name: Which test results to report
         id: junit_inputs
@@ -630,12 +639,11 @@ jobs:
           verbose_summary: false
           fail_on_failure: false
           require_tests: false
-          comment: true
-          updateComment: true
+          comment: false
 
-      - name: Coverage table
+      - name: Test and coverage tables
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        # A fork's pull request gets a read-only token, so the comment cannot be posted there; the
+        # A fork's pull request gets a read-only token, so the comments cannot be posted there; the
         # numbers are still on the run summary.
         continue-on-error: true
         env:
@@ -645,15 +653,20 @@ jobs:
           ./gradlew coverageFloors -q > floors.csv || true
           python3 .github/ci/coverage_table.py floors.csv > coverage.md
 
-          # Upsert: one comment per pull request, found by the marker on its first line.
-          id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
-                 --jq '.[] | select(.body | startswith("<!-- coverage-table -->")) | .id' | head -1)
-          if [ -n "$id" ]; then
-            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/$id" -F body=@coverage.md >/dev/null
-          else
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@coverage.md >/dev/null
-          fi
-          cat coverage.md >> "$GITHUB_STEP_SUMMARY"
+          python3 .github/ci/test_table.py > tests.md
+          cat tests.md coverage.md >> "$GITHUB_STEP_SUMMARY"
+
+          # Upsert: one comment of each kind per pull request, found by the marker on its first line.
+          for name in test coverage; do
+            [ "$name" = test ] && file=tests.md || file=coverage.md
+            id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
+                   --jq ".[] | select(.body | startswith(\"<!-- ${name}-table -->\")) | .id" | head -1)
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/$id" -F body=@"$file" >/dev/null
+            else
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@"$file" >/dev/null
+            fi
+          done
 
       # The verdict. Every job's result, and the tests each suite ran, on the run's summary page. Success
       # or a deliberate skip (no module affected; the three-run check on a push) passes; anything else

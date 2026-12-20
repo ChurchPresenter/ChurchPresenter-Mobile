@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
@@ -10,27 +9,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
-import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.NamedTheme
 import com.church.presenter.churchpresentermobile.model.SlideTheme
-import com.church.presenter.churchpresentermobile.present.VideoTransportState
-import com.church.presenter.churchpresentermobile.ui.standalone.AddVideoButton
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalPlayerPane
 import com.church.presenter.churchpresentermobile.ui.standalone.LookPresets
 import com.church.presenter.churchpresentermobile.ui.standalone.MirroringGuidanceCard
-import com.church.presenter.churchpresentermobile.ui.standalone.VideoTags
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
-import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
-import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -123,19 +113,6 @@ class LaunchersOnTheirOwnTest {
     }
 
     @Test
-    fun addVideoGoesStraightToTheFilesWhereThereIsNothingToAsk() = runComposeUiTest {
-        var progress by mutableStateOf<Float?>(null)
-        setContent { AppTheme(themeMode = theme) { AddVideoButton(progress, {}, {}) } }
-        tagged(VideoTags.ADD).assertIsEnabled()
-        assertFalse(exists(VideoTags.ADD_FROM_PHOTOS))
-
-        progress = 0.5f
-        waitForIdle()
-
-        tagged(VideoTags.ADD).assertIsNotEnabled()
-    }
-
-    @Test
     fun theLooksAreOfferedWithNothingSaved() = runComposeUiTest {
         val presets = listOf(NamedTheme("Plain", SlideTheme()))
         val picked = mutableListOf<String>()
@@ -158,45 +135,5 @@ class LaunchersOnTheirOwnTest {
         theme = ThemeMode.LIGHT
         awaitThat { isShowing("Easter") }
         assertTrue(isShowing("Plain") && picked.isEmpty())
-    }
-
-    @Test
-    fun thePlayerFollowsTheVideoLoadedAndUp() = runComposeUiTest {
-        val video = LocalVideo(id = "v1", title = "Welcome", fileName = "v1.mp4", durationMs = 60_000L)
-        var state by mutableStateOf(VideoTransportState())
-        var up by mutableStateOf(false)
-        var position by mutableStateOf(0L)
-        val actions = mutableListOf<VideoAction>()
-        setContent {
-            AppTheme(themeMode = theme) {
-                Column {
-                    LocalPlayerPane(
-                        state = state,
-                        status = LocalVideoStatus.READY,
-                        positionMs = position,
-                        previewCue = null,
-                        thumbnailPath = null,
-                        onScreen = up,
-                        blank = false,
-                        onAction = { actions += it },
-                    )
-                }
-            }
-        }
-        tagged(VideoTags.LIVE).assertIsNotEnabled()
-
-        state = VideoTransportState(video = video, url = "http://phone/video/v1.mp4")
-        position = 30_000L
-        awaitThat { isShowing("0:30 / 1:00") }
-        tagged(VideoTags.BLANK).assertIsNotEnabled()
-        up = true
-        theme = ThemeMode.LIGHT
-        waitForIdle()
-        tagged(VideoTags.BLANK).assertIsEnabled()
-        click(UiTags.MEDIA_PLAY_PAUSE)
-        assertEquals(listOf<VideoAction>(VideoAction.TogglePlay), actions)
-
-        state = VideoTransportState()
-        awaitThat { !isShowing("1:00") }
     }
 }

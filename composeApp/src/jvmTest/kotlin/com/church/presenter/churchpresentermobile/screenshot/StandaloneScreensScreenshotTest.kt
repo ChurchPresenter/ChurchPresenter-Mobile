@@ -8,12 +8,10 @@ import com.church.presenter.churchpresentermobile.ui.standalone.DisplaySettingsP
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveBar
 import com.church.presenter.churchpresentermobile.ui.standalone.LiveChip
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalNoticesScreen
-import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.StandaloneFixture
 import com.church.presenter.churchpresentermobile.ui.standalone.libraryWith
 import com.church.presenter.churchpresentermobile.ui.standalone.notice
 import com.church.presenter.churchpresentermobile.ui.standalone.photoLibraryWith
-import com.church.presenter.churchpresentermobile.viewmodel.LocalPhotosViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import kotlin.test.Test
 
@@ -127,41 +125,6 @@ class StandaloneScreensScreenshotTest {
             repository = libraryWith(notice("n1")),
             presenter = fixture.engine,
             hasOutput = false,
-        )
-    }
-
-    @Test
-    fun photos() = screenshot("local-photos__populated") {
-        val fixture = StandaloneFixture()
-        val library = photoLibraryWith(count = 4)
-        LocalPhotosScreen(
-            library = library,
-            presenter = fixture.engine,
-            providedViewModel = LocalPhotosViewModel(library, fixture.engine),
-        )
-    }
-
-    @Test
-    fun photosEmpty() = screenshot("local-photos__empty") {
-        val fixture = StandaloneFixture()
-        val library = photoLibraryWith(count = 0)
-        LocalPhotosScreen(
-            library = library,
-            presenter = fixture.engine,
-            providedViewModel = LocalPhotosViewModel(library, fixture.engine),
-        )
-    }
-
-    @Test
-    fun photosBeforeTheServerIsUp() = screenshot("local-photos__no-server") {
-        // Photos are picked but the phone's own server has no address yet, so
-        // none of them can be shown.
-        val fixture = StandaloneFixture()
-        val library = photoLibraryWith(count = 2, baseUrl = null)
-        LocalPhotosScreen(
-            library = library,
-            presenter = fixture.engine,
-            providedViewModel = LocalPhotosViewModel(library, fixture.engine),
         )
     }
 }
