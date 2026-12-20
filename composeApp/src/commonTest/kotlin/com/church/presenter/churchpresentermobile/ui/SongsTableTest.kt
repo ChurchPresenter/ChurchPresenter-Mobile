@@ -4,6 +4,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.viewmodel.SongsViewModel
@@ -327,5 +328,18 @@ class SongsTableTest {
 
         awaitThat { vm.songs.value.isNotEmpty() }
         assertFalse(handled)
+    }
+
+    @Test
+    fun aMessageIsShownOnceThenForgotten() = runComposeUiTest {
+        val vm = demoVm()
+        showSongsTab(vm)
+
+        vm.addSongToSchedule()
+        assertEquals(ToastEvent.NoSongSelected, vm.toastEvent.value)
+        waitForIdle()
+        mainClock.advanceTimeBy(4_000)
+
+        awaitThat { vm.toastEvent.value == null }
     }
 }

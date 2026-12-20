@@ -498,4 +498,34 @@ class BibleViewModelEdgesTest {
             tearDown(vm)
         }
     }
+
+    @Test
+    fun `a schedule row opens its book under any name the desktop gives it`() = runVmTest {
+        val john = BibleBook(name = "Ioan", bookName = "Evanghelia dupa Ioan", chapterTotal = 21, bookId = 43)
+        listOf("ioan", "evanghelia dupa ioan").forEach { asked ->
+            val vm = remoteVm(Desk(listOf(genesis, john), chapterOne))
+            try {
+                vm.navigateToBookAndChapter(asked, 3)
+                advanceUntilIdle()
+
+                assertEquals(john, vm.selectedBook.value, asked)
+                assertEquals(3, vm.selectedChapter.value)
+            } finally {
+                tearDown(vm)
+            }
+        }
+    }
+
+    @Test
+    fun `a schedule row for a book this Bible does not have opens nothing`() = runVmTest {
+        val vm = remoteVm()
+        try {
+            vm.navigateToBookAndChapter("Tobit", 3)
+            advanceUntilIdle()
+
+            assertNull(vm.selectedBook.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
 }

@@ -1,5 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -15,6 +19,7 @@ import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -346,5 +351,51 @@ class MediaScreenTest {
         awaitThat { sender.calls.isNotEmpty() }
         assertEquals(WsMessageType.MEDIA_SEEK_TO, sender.lastType)
         assertTrue("30000" in sender.lastPayload, sender.lastPayload)
+    }
+
+    @Test
+    fun aMessageIsShownOnceThenForgotten() = runComposeUiTest {
+        val vm = vmWith()
+        showMedia(vm)
+
+        vm.goLive()
+        awaitThat { vm.message.value != null }
+        mainClock.advanceTimeBy(4_000)
+
+        awaitThat { vm.message.value == null }
+    }
+
+    @Test
+    fun theFileButtonSaysHowFarTheUploadIsThenNamesTheFile() = runComposeUiTest {
+        var uploaded by mutableStateOf<UploadedMedia?>(null)
+        showScreen {
+            Column {
+                MediaSendPane(
+                    playback = null,
+                    source = MediaSource.UPLOAD,
+                    url = "",
+                    composedUrl = "",
+                    uploaded = uploaded,
+                    uploading = uploaded == null,
+                    uploadProgress = 0.4f,
+                    canUploadFiles = true,
+                    maxUploadMb = 200,
+                    onAddToSchedule = {},
+                    onGoLive = {},
+                    onClearScreen = {},
+                    onSourceChange = {},
+                    onUrlChange = {},
+                    onFilePicked = {},
+                    onPickError = {},
+                )
+            }
+        }
+        assertTrue(isShowing("40"))
+        tagged(UiTags.MEDIA_UPLOAD).assertIsNotEnabled()
+
+        uploaded = UploadedMedia("/media/clip.mp4", "Baptism clip", "local")
+
+        awaitThat { isShowing("Baptism clip") }
+        tagged(UiTags.MEDIA_UPLOAD).assertIsEnabled()
     }
 }

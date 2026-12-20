@@ -1,15 +1,24 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SlideTextSize
+import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.showScreen
+import com.church.presenter.churchpresentermobile.ui.textField
 import com.church.presenter.churchpresentermobile.ui.type
+import com.church.presenter.churchpresentermobile.viewmodel.StandaloneViewModel
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -399,5 +408,57 @@ class DisplayLookTest {
 
         awaitThat { exists(LookTags.GRADIENT_TOP) }
         assertTrue(exists(StandaloneTags.DISPLAY_OUTPUTS))
+    }
+
+    @Test
+    fun tappingTheLookInUseOpensItForEditing() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val vm = showDisplayFor(f)
+        vm.saveCurrentTheme("Sunday")
+        val saved = LookTags.savedTheme("Sunday")
+        awaitThat { onAllNodes(hasScrollAction()).fetchSemanticsNodes().isNotEmpty() }
+
+        click(saved)
+
+        awaitThat { exists(LookTags.GRADIENT_TOP) }
+    }
+
+    @Test
+    fun theLookOffersTheCamerasSwitchesOnlyOverTheCamera() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val vm = showDisplayFor(f)
+        click(StandaloneTags.LOOK)
+        awaitThat { exists(LookTags.GRADIENT_TOP) }
+        assertFalse(exists(StandaloneTags.CAMERA_SONGS))
+
+        vm.setBackdrop(SlideBackdrop.CAMERA)
+        awaitThat { exists(StandaloneTags.CAMERA_SONGS) }
+        val before = f.engine.theme.value.cameraSongs
+        click(StandaloneTags.CAMERA_SONGS)
+
+        awaitThat { f.engine.theme.value.cameraSongs != before }
+    }
+
+    private fun ComposeUiTest.showDisplayFor(f: StandaloneFixture): StandaloneViewModel {
+        val settings = AppSettings(InMemorySettingsStorage())
+        val vm = StandaloneViewModel(f.engine, f.registry, settings, null)
+        showScreen { DisplaySettingsPage(f.engine, f.registry, settings, providedViewModel = vm) }
+        return vm
+    }
+
+    @Test
+    fun aLookSavedWithNoNameIsGivenOneNoOtherLookHas() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val vm = showDisplayFor(f)
+        repeat(2) { round ->
+            // Saving closes the sheet, so each look is made from a fresh one.
+            click(StandaloneTags.LOOK)
+            awaitThat { exists(LookTags.THEME_SAVE_CONFIRM) }
+            textField(LookTags.THEME_NAME).performTextClearance()
+            click(LookTags.THEME_SAVE_CONFIRM)
+            awaitThat { vm.savedThemes.value.size == round + 1 && !exists(LookTags.THEME_SAVE_CONFIRM) }
+        }
+
+        assertEquals(2, vm.savedThemes.value.map { it.name }.toSet().size)
     }
 }

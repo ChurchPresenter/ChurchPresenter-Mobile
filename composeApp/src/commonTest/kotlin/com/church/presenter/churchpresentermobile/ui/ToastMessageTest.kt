@@ -173,4 +173,10 @@ class ToastMessageTest {
     fun theBibleTabSaysNothingAboutAnUploadEvent() {
         assertTrue(bibleMessage(ToastEvent.UploadUnsupported).isEmpty())
     }
+
+    @Test
+    fun bothTabsSayTheDesktopIsStillDeciding() {
+        assertTrue(songMessage(ToastEvent.WaitingForDesktop).isNotBlank())
+        assertTrue(bibleMessage(ToastEvent.WaitingForDesktop).isNotBlank())
+    }
 }

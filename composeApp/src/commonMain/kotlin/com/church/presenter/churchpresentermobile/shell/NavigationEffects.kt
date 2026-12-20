@@ -25,6 +25,7 @@ import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.AnalyticsEvent
 import com.church.presenter.churchpresentermobile.util.AnalyticsParam
 import com.church.presenter.churchpresentermobile.util.CrashReporting
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 
@@ -96,8 +97,9 @@ internal fun DeepLinkEffect(
     navigation: AppNavigation,
     toast: ToastHostState,
     isConnecting: Boolean,
+    applied: StateFlow<Int> = DeepLinkHandler.appliedCount,
 ) {
-    val appliedCount by DeepLinkHandler.appliedCount.collectAsState()
+    val appliedCount by applied.collectAsState()
     // Read while composing, so it names the host and port the link has just written.
     val message = stringResource(Res.string.deep_link_connected, settings.host, settings.port.toString())
     LaunchedEffect(appliedCount) {

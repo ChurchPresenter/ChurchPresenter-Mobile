@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import androidx.lifecycle.ViewModelStore
 import com.church.presenter.churchpresentermobile.testutil.runVmTest
 import com.church.presenter.churchpresentermobile.testutil.tearDown
 import com.church.presenter.churchpresentermobile.tv.FoundService
@@ -68,5 +69,37 @@ class TvPickerViewModelTest {
         } finally {
             tearDown(vm)
         }
+    }
+
+    @Test
+    fun `a TV that will not stop is still called showing and named as out of reach`() = runVmTest {
+        val vm = TvPickerViewModel(
+            show = { _, _ -> Result.success(Unit) },
+            clear = { Result.failure(IllegalStateException("refused")) },
+        )
+        try {
+            vm.send(tv, source)
+            advanceUntilIdle()
+            vm.stop(tv)
+            advanceUntilIdle()
+            assertEquals("Lobby", vm.showingOn.value)
+            assertEquals("Lobby", vm.failedOn.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `leaving frees the connection`() = runVmTest {
+        var released = 0
+        val vm = TvPickerViewModel(
+            show = { _, _ -> Result.success(Unit) },
+            clear = { Result.success(Unit) },
+            release = { released++ },
+        )
+
+        ViewModelStore().apply { put("tv", vm) }.clear()
+
+        assertEquals(1, released)
     }
 }

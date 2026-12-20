@@ -779,4 +779,25 @@ class MediaViewModelTest {
             tearDown(vm)
         }
     }
+
+    @Test
+    fun `a name that is only separators falls back to the site`() {
+        assertEquals("example.org", mediaTitleFrom("https://example.org/_-_.mp4"))
+    }
+
+    @Test
+    fun `adding and clearing say something even when the desktop gives no reason`() = runVmTestUnconfined {
+        val (adding, _) = failingVm(IllegalStateException())
+        val (clearing, _) = failingVm(IllegalStateException())
+        try {
+            adding.setUrl("https://example.org/clip.mp4")
+            adding.addToSchedule()
+            assertTrue(adding.message.first { it != null }.orEmpty().isNotBlank())
+
+            clearing.clearScreen()
+            assertTrue(clearing.message.first { it != null }.orEmpty().isNotBlank())
+        } finally {
+            tearDown(adding, clearing)
+        }
+    }
 }

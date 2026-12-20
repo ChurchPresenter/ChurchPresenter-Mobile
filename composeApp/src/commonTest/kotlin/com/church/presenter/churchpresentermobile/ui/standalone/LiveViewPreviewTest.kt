@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
@@ -435,5 +436,21 @@ class LiveViewPreviewTest {
         click(StandaloneTags.BLANK)
 
         awaitThat { f.engine.isBlank.value }
+    }
+
+    @Test
+    fun overTheCameraTheLiveViewCanChooseWhichWordsAreDrawn() = runComposeUiTest {
+        val f = StandaloneFixture()
+        showLiveView(f)
+        assertFalse(exists(StandaloneTags.CAMERA_BIBLE))
+
+        f.engine.setBackdrop(SlideBackdrop.CAMERA)
+        awaitThat { exists(StandaloneTags.CAMERA_BIBLE) }
+        val before = f.engine.theme.value
+        click(StandaloneTags.CAMERA_BIBLE)
+        click(StandaloneTags.CAMERA_LOWER_THIRD)
+
+        awaitThat { f.engine.theme.value.cameraBible != before.cameraBible }
+        awaitThat { f.engine.theme.value.cameraLowerThird != before.cameraLowerThird }
     }
 }

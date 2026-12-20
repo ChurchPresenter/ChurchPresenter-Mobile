@@ -40,7 +40,8 @@ class ShellStateTest {
     @Test
     fun uploadsWaitForTheDesktopToAllowThem() {
         assertFalse(status(StatusUiState.Loading).canUploadFiles)
-        assertFalse(status(StatusUiState.Success(ServerStatus(), emptyList())).canUploadFiles)
+        val refused = ServerStatus(permissions = DevicePermissions(canUploadFiles = false))
+        assertFalse(status(StatusUiState.Success(refused, emptyList())).canUploadFiles)
 
         val granted = ServerStatus(permissions = DevicePermissions(canUploadFiles = true, maxMediaUploadMb = 50))
         val allowed = status(StatusUiState.Success(granted, emptyList()))

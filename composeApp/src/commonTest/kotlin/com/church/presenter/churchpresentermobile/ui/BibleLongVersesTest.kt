@@ -1,0 +1,127 @@
+package com.church.presenter.churchpresentermobile.ui
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.model.BibleVerse
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/** Verses too long for one slide, drawn as the two halves that go up, and moving between chapters. */
+@OptIn(ExperimentalTestApi::class)
+class BibleLongVersesTest {
+
+    private val first = "Then the king gathered the people together and spoke to them at great length " +
+        "about the house that was to be built upon the hill."
+    private val second = "And all the people answered with one voice that they would bring of their " +
+        "gold and their silver until the work was finished."
+    private val long = BibleVerse(verse = 1, text = "$first $second")
+    private val short = BibleVerse(verse = 2, text = "And it was so")
+
+    private fun ComposeUiTest.showVerses(
+        verses: List<BibleVerse> = listOf(long, short),
+        splits: Boolean = true,
+        projected: Int? = null,
+        half: Int? = null,
+        isLoading: Boolean = false,
+        onToggle: (Int) -> Unit = {},
+        onHalf: (Int, Int) -> Unit = { _, _ -> },
+    ) = showScreen {
+        BibleVersesPane(
+            book = genesis,
+            selectedChapter = 1,
+            verses = verses,
+            isProjecting = projected != null,
+            selectedVerseIndices = setOfNotNull(projected),
+            projectedVerseIndex = projected,
+            onChapterSelect = {},
+            onVerseToggleSelection = onToggle,
+            onToggleProjecting = {},
+            onAddToSchedule = {},
+            isLoading = isLoading,
+            splitsLongVerses = splits,
+            projectedHalf = half,
+            onVerseHalfTap = onHalf,
+        )
+    }
+
+    @Test
+    fun onlyALongVerseIsDrawnAsTwoHalves() = runComposeUiTest {
+        showVerses()
+
+        assertTrue(exists(UiTags.bibleVerseHalf(0, 0)) && exists(UiTags.bibleVerseHalf(0, 1)))
+        assertFalse(exists(UiTags.bibleVerseHalf(1, 0)))
+        assertTrue(isShowing(first) && isShowing(second))
+    }
+
+    @Test
+    fun aDesktopThatDoesNotSplitGetsTheVerseWhole() = runComposeUiTest {
+        showVerses(splits = false)
+
+        assertFalse(exists(UiTags.bibleVerseHalf(0, 0)))
+        assertTrue(isShowing("$first $second"))
+    }
+
+    @Test
+    fun eachHalfReportsItselfAndAShortVerseItsIndex() = runComposeUiTest {
+        val halves = mutableListOf<Pair<Int, Int>>()
+        val toggled = mutableListOf<Int>()
+        showVerses(onToggle = { toggled += it }, onHalf = { index, half -> halves += index to half })
+
+        click(UiTags.bibleVerseHalf(0, 1))
+        click(UiTags.bibleVerseHalf(0, 0))
+        click(UiTags.bibleVerse(1))
+
+        assertEquals(listOf(0 to 1, 0 to 0), halves)
+        assertEquals(listOf(1), toggled)
+    }
+
+    @Test
+    fun onlyTheHalfOnScreenIsMarked() = runComposeUiTest {
+        showVerses(projected = 0, half = 1)
+
+        tagged(UiTags.bibleVerseHalf(0, 1)).assertIsSelected()
+        tagged(UiTags.bibleVerseHalf(0, 0)).assertIsNotSelected()
+    }
+
+    @Test
+    fun aChapterStillLoadingIsNotCalledEmpty() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        showVerses(verses = emptyList(), isLoading = true)
+        mainClock.advanceTimeBy(100)
+
+        assertFalse(exists(UiTags.BIBLE_NO_VERSES))
+    }
+
+    @Test
+    fun aChapterOpenedFromElsewhereIsFollowedWithoutAskingForAnother() = runComposeUiTest {
+        var chapter by mutableStateOf(1)
+        val asked = mutableListOf<Int>()
+        showScreen {
+            BibleVersesPane(
+                book = genesis,
+                selectedChapter = chapter,
+                verses = chapterOne,
+                isProjecting = false,
+                selectedVerseIndices = emptySet(),
+                projectedVerseIndex = null,
+                onChapterSelect = { asked += it },
+                onVerseToggleSelection = {},
+                onToggleProjecting = {},
+                onAddToSchedule = {},
+            )
+        }
+        chapter = 3
+        waitForIdle()
+
+        assertTrue(exists(UiTags.bibleVerse(0)), "chapter three is the page on show")
+        assertEquals(emptyList(), asked)
+    }
+}

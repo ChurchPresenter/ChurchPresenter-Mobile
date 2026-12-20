@@ -6,12 +6,8 @@ import android.widget.VideoView
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -26,7 +22,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
@@ -42,8 +37,6 @@ import com.church.presenter.churchpresentermobile.signage.SignagePlayer
 import com.church.presenter.churchpresentermobile.signage.SignageScreen
 import com.church.presenter.churchpresentermobile.signage.SignageStore
 import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.tv_signage_pair_body
-import com.church.presenter.churchpresentermobile.strings.tv_signage_pair_title
 import com.church.presenter.churchpresentermobile.strings.tv_signage_searching
 import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.KeepScreenOn
@@ -128,42 +121,6 @@ private fun SignageContent(screen: SignageScreen, onVideoEnded: () -> Unit) {
         is SignageScreen.Idle -> IdleCard(screen.title, screen.logo)
         SignageScreen.Blank -> Box(Modifier.fillMaxSize().background(Color.Black))
         is SignageScreen.Playing -> PlayingItem(screen.item, screen.file, onVideoEnded)
-    }
-}
-
-/** The code, large enough to read from where the church's computer is. */
-@Composable
-private fun PairingCard(code: String) {
-    Column(
-        modifier = Modifier.fillMaxSize().background(Color.Black).padding(64.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
-    ) {
-        Text(stringResource(Res.string.tv_signage_pair_title), color = Color.White, fontSize = 28.sp)
-        Text(
-            code,
-            color = Color.White,
-            fontSize = 96.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.testTag(TvTags.PAIRING_CODE),
-        )
-        Text(
-            stringResource(Res.string.tv_signage_pair_body),
-            color = Color.White.copy(alpha = 0.7f),
-            fontSize = 20.sp,
-        )
-    }
-}
-
-@Composable
-private fun IdleCard(title: String, logo: File?) {
-    Column(
-        modifier = Modifier.fillMaxSize().background(Color.Black),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
-    ) {
-        logo?.let { AsyncImage(model = it, contentDescription = null, modifier = Modifier.size(200.dp)) }
-        if (title.isNotBlank()) Text(title, color = Color.White, fontSize = 40.sp)
     }
 }
 
