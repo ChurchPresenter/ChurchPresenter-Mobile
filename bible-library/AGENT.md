@@ -1,17 +1,23 @@
-# Agent Notes — `:bible-library`
+# `:bible-library`
 
-Getting, converting and managing the Bibles kept on this device: the online catalog, the installs, the
-conversion of a Bible file, the list of what is installed, and the translation selector. The repo-wide
-rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what is particular to
-this module.
+Getting, converting and managing the Bibles kept on this device: the online catalog, installs,
+converting a Bible file, the list of what is installed, and the translation picker.
 
-**Reading a Bible is not here.** The Bible tab, its books, chapters and verses, is `:bible`. Copying a
-translation from a computer is `:song-library`'s copy sheet. The files themselves are stored by
-`:local-content` and parsed by `:bible-formats`.
+**Layer:** feature
 
-## What lives here
+## Entry points
 
-| Where | Holds |
+| Name | Kind | What it is for |
+|---|---|---|
+| `BiblesScreen` | Composable | the full-screen overlay; `BiblesPage` says which page it opens on |
+| `BibleTranslationPicker` | Composable | the translation picker for a Bible tab |
+| `BibleTabEmpty` | Composable | what a Bible tab shows before there is a Bible |
+| `BibleDownloads` | Class | installs in progress. Create one for the whole app |
+| `BibleWebCatalog` | Class | the online list, kept for the session |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `ui/bibles/BiblesScreen.kt` | the overlay the app opens, and its phone pages. Start here |
 | `ui/bibles/BiblesTablet.kt` | the same in three panes |
@@ -21,36 +27,25 @@ translation from a computer is `:song-library`'s copy sheet. The files themselve
 | `bibleimport/catalog/` | reading the three online sources, caching them, downloading and installing |
 | `viewmodel/` | the catalog's and the conversion's view models |
 
-The packages are the ones these files had in `:composeApp`, so moving them changed no import.
-Keep them.
-
 ## Rules
 
-- **Feature layer: depends on foundation and engine modules only.** Never on the app or another
-  feature. `BibleChoiceViewModel` is in `:local-content` because `:song-library` uses it too.
-- **`BibleDownloads` is created by the app and outlives the screen**, so an install goes on after the
-  screen is closed. Never create one inside a screen.
-- **The copyright question stands in front of every install and conversion.** Do not add a way round it.
-- **No web build downloads.** There the Bible tab offers copying from the desktop, through
-  `SyncRequestHandler` and `TabNavigationHandler` (`:shared-ui`).
-- **This module names no cryptography provider.** The app supplies one per platform; the tests bring
-  the JDK's.
+- **`BibleDownloads` outlives the screen**, so an install goes on after the screen is closed. Never
+  create one inside a screen.
+- **The copyright question stands in front of every install and conversion.** Do not add a way round
+  it.
+- **No web build downloads.** There the empty tab offers copying from the desktop instead.
+- **This module names no cryptography provider**: whoever runs it supplies one. The tests bring the
+  JDK's.
 
 ## Tests
 
-| Source set | Covers |
+| Source set | What it covers |
 |---|---|
 | `commonTest` | the catalog, the installer and the view models, on `FakeWebFetcher` |
-| `jvmTest` | the screens (they compose, so they need Skia) |
-| `jvmTest`, `screenshot` package | golden images, against `bible-library/screenshots/`; only `:bible-library:screenshotTest` runs them |
+| `jvmTest` | the screens |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `bible-catalog`, `bible-convert`, `bible-empty`, `bible-install`, `bible-installed`, `bible-licence`, `bible-selector`, `bible-tablet` |
 
-`testutil/` and `ui/UiHarness.kt` are copies of the app's; change them together.
-
-### Screenshots
-
-`screenshot/Screenshots.kt` is a cut-down copy of the app's harness, framed the same way. The
-goldens are Linux images: re-record them on CI as the root `AGENT.md` describes, and take this
-module's set from the `bible-library-screenshots-linux` artifact. Never commit a Mac `-Precord`.
-
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Bible library`
-row in `.github/ci/plan_ci.py`.
+- **Every composable here gets its screenshot tests in this module, one for each state it can be
+  in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
+- Screenshots: `./gradlew :bible-library:screenshotTest` checks them. The committed images are
+  recorded on CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.

@@ -1,24 +1,29 @@
-# Agent Notes — `:contact`
+# `:contact`
 
-**Contact us**: a feature request, bug report, feedback or testimonial, sent to the ChurchPresenter
-team. The desktop has the same form, and both feed one inbox. The repo-wide rules in `../AGENT.md` and
-`../CODING_STANDARDS.md` still apply; this file adds what is particular to this module.
+Contact us: a feature request, bug report, feedback or testimonial, sent to the ChurchPresenter
+team.
 
-## What lives here
+**Layer:** feature
 
-| Where | Holds |
+## Entry points
+
+| Name | Kind | What it is for |
+|---|---|---|
+| `ContactScreen` | Composable | the form |
+| `ContactOverlay` | Composable | the form over the whole app, where there is no tab to put it in |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `ui/ContactScreen.kt` | the form. Start here |
-| `ui/ContactOverlay.kt` | the form over the whole app, for calendar mode, which has no More tab |
+| `ui/ContactOverlay.kt` | the form over the whole app, for a mode with no tab to put it in |
 | `viewmodel/ContactViewModel.kt` | what was typed, when it may be sent, and what came back |
 | `network/ContactReporter.kt` | the POST to the website, and what each answer means |
 
-The packages are the ones these files had in `:composeApp`. Keep them.
-
 ## Rules
 
-- **Feature layer: depends on foundation and engine modules only.** The app's version is the app's to
-  know, so it is passed in as `appVersion`.
+- **The app's version is passed in** (`appVersion`).
 - **It needs no desktop**, only the internet, so it works in every mode. Do not gate it on one.
 - **`CLIENT_NATIVE` and `CLIENT_WEB` are the server's words.** Its `api/contact-app.ts` answers any
   other with a 403, and nothing in the app would show why.
@@ -27,22 +32,15 @@ The packages are the ones these files had in `:composeApp`. Keep them.
 
 ## Tests
 
-| Source set | Covers |
+| Source set | What it covers |
 |---|---|
 | `commonTest` | the reporter and the view model |
-| `jvmTest` | the form and the overlay (they compose, so they need Skia) |
-| `jvmTest`, `screenshot` package | golden images, against `contact/screenshots/`; only `:contact:screenshotTest` runs them |
+| `jvmTest` | the form and the overlay |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `contact` |
 
-**No test may reach churchpresenter.org**: hand the reporter a `MockEngine`, and the view model a
-`submit` of your own.
-
-`testutil/CoroutineTest.kt` and `ui/UiHarness.kt` are copies of other modules'; change them together.
-
-### Screenshots
-
-`screenshot/Screenshots.kt` is a cut-down copy of the app's harness, framed the same way. The
-goldens are Linux images: re-record them on CI as the root `AGENT.md` describes, and take this
-module's set from the `contact-screenshots-linux` artifact. Never commit a Mac `-Precord`.
-
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Contact`
-row in `.github/ci/plan_ci.py`.
+- **No test may reach churchpresenter.org**: hand the reporter a `MockEngine`, and the view model a
+  `submit` of your own.
+- **Every composable here gets its screenshot tests in this module, one for each state it can be
+  in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
+- Screenshots: `./gradlew :contact:screenshotTest` checks them. The committed images are recorded on
+  CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.

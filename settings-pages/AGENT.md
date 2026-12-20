@@ -1,13 +1,19 @@
-# Agent Notes — `:settings-pages`
+# `:settings-pages`
 
-The settings sheet: its menu, every page behind it, and the Tutorials & blog page. What the choices
-*are* and where they are kept is `:settings`; the desktop's module for the same screens is
-`:app-settings`. The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this
-file adds what is particular to this module.
+The settings sheet: its menu, every page behind it, and the Tutorials & blog page.
 
-## What lives here
+**Layer:** integration
 
-| Where | Holds |
+## Entry points
+
+| Name | Kind | What it is for |
+|---|---|---|
+| `SettingsScreen` | Composable | the whole sheet |
+| `SettingsSection` | Class | the pages, for opening the sheet on one |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `ui/SettingsScreen.kt` | the sheet the app opens, its header and the mode-switch question. Start here |
 | `ui/SettingsSection.kt`, `ui/SettingsGroup.kt` | which pages exist in which mode, and how the menu groups them |
@@ -18,37 +24,26 @@ file adds what is particular to this module.
 | `ui/LearnSection.kt`, `viewmodel/LearnViewModel.kt`, `network/LearnService.kt` | Tutorials & blog, read from the website |
 | `viewmodel/SettingsViewModel.kt` | the draft, its validation and saving it |
 
-The packages are the ones these files had in `:composeApp`, so moving them changed no import.
-Keep them.
-
 ## Rules
 
-- **Integration layer: may depend on features, and only the app may depend on it.** It needs
-  `:setup` for the connection check (`StatusViewModel`).
-- **What only the app has is passed in**: its version and whether it is a debug build, the Display
-  page (`displayPage`), and the camera (`LocalQrScanner`).
-- **The menu never names a page that draws nothing.** `settingsSections` decides from the mode; a new
-  page is a `SettingsSection`, a branch in `SettingsPage` and a test in `SettingsSectionTest`.
-- **The status shown belongs to the address it was checked against.** Save rechecks, and Check status
-  asks the address typed in the fields, not the saved one.
+- **What this module cannot know is passed in**: the version, whether it is a debug build, the
+  Display page (`displayPage`) and the camera (`LocalQrScanner`).
+- **The menu never names a page that draws nothing.** `settingsSections` decides from the mode; a
+  new page is a `SettingsSection`, a branch in `SettingsPage` and a test in `SettingsSectionTest`.
+- **The status shown belongs to the address it was checked against.** Save rechecks, and Check
+  status asks the address typed in the fields, not the saved one.
 - **The theme and telemetry apply at once**; everything else waits for Save.
 
 ## Tests
 
-| Source set | Covers |
+| Source set | What it covers |
 |---|---|
 | `commonTest` | the view models, which sections each mode has, the verdict on a connection |
-| `jvmTest` | the sheet and its pages (they compose, so they need Skia). `SettingsHarness` opens the sheet with a desktop that answers, refuses or is not there |
-| `jvmTest`, `screenshot` package | golden images, against `settings-pages/screenshots/`; only `:settings-pages:screenshotTest` runs them |
+| `jvmTest` | the sheet and its pages. `SettingsHarness` opens the sheet with a desktop that answers, refuses or is not there |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `learn`, `settings`, `settings-tablet` |
 
-The Display page's two goldens are in the app, which builds that page.
-`testutil/` and `ui/UiHarness.kt` are copies of the app's; change them together.
-
-### Screenshots
-
-`screenshot/Screenshots.kt` is a cut-down copy of the app's harness, framed the same way. The
-goldens are Linux images: re-record them on CI as the root `AGENT.md` describes, and take this
-module's set from the `settings-pages-screenshots-linux` artifact. Never commit a Mac `-Precord`.
-
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Settings pages`
-row in `.github/ci/plan_ci.py`.
+- `SettingsHarness` opens the sheet with a desktop that answers, refuses or is not there.
+- **Every composable here gets its screenshot tests in this module, one for each state it can be
+  in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
+- Screenshots: `./gradlew :settings-pages:screenshotTest` checks them. The committed images are
+  recorded on CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.

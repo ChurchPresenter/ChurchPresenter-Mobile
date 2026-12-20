@@ -1,19 +1,29 @@
-# Agent Notes — `:local-content`
+# `:local-content`
 
-What the church keeps on this device: its songs and notices, the Bibles it has downloaded, the
-canvas, the record of what was projected, and the running order — with the ways that content gets
-in and out (reading other formats, sharing a set, copying from the desktop, the CCLI report). The
-repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what is
-particular to this module.
+What the church keeps on this device: its songs and notices, downloaded Bibles, the canvas, the
+running order and the record of what was projected, with the ways that content gets in and out.
 
-Most of it serves standalone mode (the Library tab, local songs, the running order, the play log),
-but not all: the downloaded Bibles are also the fallback when the desktop drops mid-service, and
-the canvas is kept here in both modes. Hence the name — it says where the content lives, which
-holds in either mode. The desktop has no module like it; it reads its own folders directly.
+**Layer:** engine
 
-## What lives here
+## Entry points
 
-| File | Holds |
+| Name | Kind | What it is for |
+|---|---|---|
+| `LibraryRepository` | Class | the songs and notices |
+| `ServiceOrder` | Class | the running order of the service in progress |
+| `LocalBibleRepository` | Class | the downloaded Bibles |
+| `CanvasRepository` | Class | the canvas; `CanvasPictures` for the pictures on it |
+| `PlayLogRepository` | Class | what this device has projected |
+| `LibrarySearch` | Object | ranks songs and notices against what was typed |
+| `LibrarySyncService` | Class | copies songs from the desktop; `BibleSyncService` copies Bibles |
+| `SongBatchParser` | Object | songs out of a text file; `DocxText` gets the text out of a Word file |
+| `CpsetSerializer` | Object | reads and writes a `.cpset` |
+| `CcliExport` | Object | the CCLI report as a file |
+| `BibleChoiceViewModel` | Class | which installed translation is in use |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `LibraryRepository.kt` | the songs and notices: one JSON document, written through on every change, with a backup a corrupt read falls back to |
 | `LibrarySearch.kt` | ranking songs and notices against what was typed |
@@ -27,35 +37,23 @@ holds in either mode. The desktop has no module like it; it reads its own folder
 | `PlayLogRepository.kt` | the dated record of what this device projected |
 | `CcliExport.kt`, `XlsxWriter.kt` | the CCLI report as CSV and as a spreadsheet |
 
-The package is the one these files had in `:composeApp` (`…churchpresentermobile.library`), so
-moving them changed no call site. Keep it.
-
 ## Rules
 
-- **Engine layer: depends on `:core-models`, `:file-store`, `:bible-formats` and `:diagnostics`.**
-  Not on the app, not on `:desktop-link` or any network code, and never on a feature.
-- **No platform code and no Compose.** The module is `commonMain` only. What needs the platform is
-  passed in: `CanvasPictures` takes `prepare` (shrink a photo) and `measure` (a picture's size),
-  which the app supplies from its image pipeline (`downscaleImage`, `decodedImageSize`).
-- **The desktop is reached through functions, not services.** `LibrarySyncService` and
-  `BibleSyncService` take `fetchCatalogue`/`fetchDetail` and `listTranslations`/
-  `downloadTranslation`; the app wires them to its network services. Keep it that way, so this
-  module never learns the wire format.
+- **No network code.** The desktop is reached through functions handed in: `LibrarySyncService` and
+  `BibleSyncService` take `fetchCatalogue`/`fetchDetail` and
+  `listTranslations`/`downloadTranslation`, so this module never learns the wire format.
+- **No platform code and no Compose.** What needs the platform is passed in: `CanvasPictures` takes
+  `prepare` (shrink a photo) and `measure` (a picture's size).
 - **Every store is its own file** (`library.json`, `bibles.json` plus one per translation,
   `canvas.json`, `play_log.json`), so a play never rewrites the library and a song edit never
   rewrites a Bible. Don't merge them.
-- **A write keeps the previous good copy.** A phone killed mid-write during a service must not
-  lose a hand-typed songbook; keep the backup-and-fallback when touching a repository.
+- **A write keeps the previous good copy.** A phone killed mid-write during a service must not lose
+  a hand-typed songbook; keep the backup-and-fallback when touching a repository.
 - **Clocks are injected** (`now`), so tests are deterministic and the models stay free of clock
   access.
 
 ## Tests
 
-| Source set | Covers |
+| Source set | What it covers |
 |---|---|
 | `commonTest` | every repository against `InMemoryFileStorage` (writes, backups, corrupt reads), search ranking, merging, both sync services against fake fetches, the parsers, `.cpset` round trips, the CCLI CSV and spreadsheet |
-
-`testutil/InMemoryFileStorage` and `model/ReportFixtures`, `model/CanvasLogicFixtures` are copies
-of the app's; the app keeps its own for its screens' tests, so change both together.
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the
-`Local content` row in `.github/ci/plan_ci.py`.

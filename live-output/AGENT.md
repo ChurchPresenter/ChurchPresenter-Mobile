@@ -1,13 +1,24 @@
-# Agent Notes — `:live-output`
+# `:live-output`
 
-**What the room sees in standalone mode**: the slide as it is drawn on a screen, and the two ways it gets
-there, an external display or the web page this phone serves. Named after the desktop's `:live-output`. The
-repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what is particular
-to this module.
+What the room sees in standalone mode: the slide as it is drawn on a screen, and the two ways it
+gets there, an external display or the web page this phone serves.
 
-## What lives here
+**Layer:** output
 
-| Where | Holds |
+## Entry points
+
+| Name | Kind | What it is for |
+|---|---|---|
+| `StandaloneOutputScreen` | Composable | the slide, filling whatever it is given |
+| `WebPageSink` | Class | the web page as an output |
+| `createExternalDisplaySink` | Function | a TV on a cable, Cast or AirPlay as an output; null where there is none |
+| `OutputVideoView` | Composable | a video as the hall sees it |
+| `rememberCameraAccess` | Composable | asking for the camera; `cameraFeedSupported` says whether there is one to show |
+| `ExternalDisplayScenes` | Object | iOS: where Swift hands over each external screen |
+
+## What's inside
+
+| Where | What it holds |
 |---|---|
 | `ui/standalone/StandaloneOutputScreen.kt` | the slide, filling whatever it is given: the hall screen, the live bar's preview, a look's preview |
 | `ui/standalone/Output*.kt`, `SlideTransitions.kt` | its parts: clock, alignment, canvas frame, web and video views |
@@ -17,36 +28,29 @@ to this module.
 | `present/WebAssets.kt` | the page's files, read from `composeResources/files/present/` |
 | `present/RangeRequest.kt`, `PortAllocator.kt`, `NetworkInfo.kt` | byte ranges, choosing a port, this phone's address |
 | `present/sink/ExternalDisplaySink.kt` + actuals | a TV on a cable, Cast or AirPlay |
-| `ExternalDisplayScenes` (iOS) | where `iOSApp.swift` hands over each external screen; the app exports this module for it |
-
-The packages are the ones these files had before they moved, so moving them changed no import. Keep them.
+| `ExternalDisplayScenes` (iOS) | where `iOSApp.swift` hands over each external screen |
 
 ## Rules
 
-- **Output layer: depends on foundation and engine modules only**, never on a feature. So the page does not
-  start the TV advert (`:tv`) or Android's foreground service (`:presentation-service`) itself: `WebPageSink`
-  says where it is served (`onPortBound`, `onBaseUrl`, null once it stops) and `shell/Presentation.kt` in the
-  app does both.
-- **The page needs no internet.** A hall's Wi-Fi often has none. `scripts/check_display_assets_offline.sh`
-  fails on a remote reference, and on geometry that differs from `StandaloneOutputScreen`: a change to one
-  is a change to both.
+- **The page starts nothing else.** `WebPageSink` says where it is served (`onPortBound`,
+  `onBaseUrl`, null once it stops), and the caller acts on it.
+- **The page needs no internet.** A hall's Wi-Fi often has none.
+  `scripts/check_display_assets_offline.sh` fails on a remote reference, and on geometry that
+  differs from `StandaloneOutputScreen`: a change to one is a change to both.
 - **An output never raises UI of its own and never takes focus.** It is on the wall.
 - **A failed attach says why** on the output's row and leaves the other outputs running.
 - **Never hold a video in memory**: it is served a range at a time.
 
-What chooses and controls the output is `:live-controls`.
-
 ## Tests
 
-| Source set | Covers |
+| Source set | What it covers |
 |---|---|
 | `commonTest` | the web page's output over `FakeDisplayServer`, ports, byte ranges, the page's files |
 | `androidUnitTest` | the real server over a real socket, the external display, the video player, the camera |
-| `jvmTest` | the slide as drawn; `screenshot/` holds its goldens (`screenshots/output/`) |
+| `jvmTest` | the slide as drawn |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `output` |
 
-The app's `PhoneToTvTest` joins this server to `:tv`. `pickers/CompositionHarness.kt`, `ui/UiHarness.kt` and
-`screenshot/Screenshots.kt` are copies of the app's; change them together. The goldens are recorded on Linux
-by the Tests workflow (`../AGENT.md`).
-
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Live output` row in
-`.github/ci/plan_ci.py`.
+- **Every composable here gets its screenshot tests in this module, one for each state it can be
+  in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
+- Screenshots: `./gradlew :live-output:screenshotTest` checks them. The committed images are
+  recorded on CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.
