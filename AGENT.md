@@ -241,6 +241,54 @@ Each folder with a `build.gradle.kts` is a module, named for what it does. Its `
 for, how to enter it and what its rules are: **read it before working in that module**. Which module may
 depend on which is in "Layers" below.
 
+| Layer | Module | For |
+|---|---|---|
+| foundation | [`composables`](composables/AGENT.md) | the shared components |
+| foundation | [`core-models`](core-models/AGENT.md) | the app's plain data and the logic over it |
+| foundation | [`detekt-rules`](detekt-rules/AGENT.md) | the build's own lint rules |
+| foundation | [`diagnostics`](diagnostics/AGENT.md) | logging, crash reporting and platform basics |
+| foundation | [`icons`](icons/AGENT.md) | the app's icons |
+| foundation | [`settings`](settings/AGENT.md) | what the operator chose, and where it is kept |
+| foundation | [`shared-ui`](shared-ui/AGENT.md) | UI helpers that several screens share |
+| foundation | [`signage-core`](signage-core/AGENT.md) | the signage players' protocol |
+| foundation | [`song-chords`](song-chords/AGENT.md) | finding chords in lyrics |
+| foundation | [`strings`](strings/AGENT.md) | every word the app shows, in every language |
+| foundation | [`telemetry`](telemetry/AGENT.md) | analytics and remote config |
+| foundation | [`theme`](theme/AGENT.md) | the design tokens |
+| engine | [`bible-formats`](bible-formats/AGENT.md) | reading and writing Bible files |
+| engine | [`calendar-core`](calendar-core/AGENT.md) | planned services, their timing and their sync |
+| engine | [`desktop-link`](desktop-link/AGENT.md) | the live connection to the desktop |
+| engine | [`file-store`](file-store/AGENT.md) | whole documents kept on the device |
+| engine | [`http-client`](http-client/AGENT.md) | building HTTP clients |
+| engine | [`local-content`](local-content/AGENT.md) | songs, notices, Bibles and the running order on this device |
+| engine | [`media-engine`](media-engine/AGENT.md) | storing and reading this phone's photos, videos and music |
+| engine | [`standalone-engine`](standalone-engine/AGENT.md) | what is being presented without a desktop |
+| feature | [`announcements`](announcements/AGENT.md) | the Announcements tab |
+| feature | [`bible`](bible/AGENT.md) | the Bible tab |
+| feature | [`bible-library`](bible-library/AGENT.md) | getting and managing the Bibles on this device |
+| feature | [`calendar`](calendar/AGENT.md) | the calendar tab |
+| feature | [`canvas`](canvas/AGENT.md) | the drawing canvas |
+| feature | [`contact`](contact/AGENT.md) | Contact us |
+| feature | [`desktop-media`](desktop-media/AGENT.md) | the Media tab: playing on the desktop |
+| feature | [`dictionary`](dictionary/AGENT.md) | the Strong's dictionary |
+| feature | [`navigation`](navigation/AGENT.md) | the tabs, the More launcher and the mode badge |
+| feature | [`qa`](qa/AGENT.md) | the Q&A tool |
+| feature | [`qr-scanner`](qr-scanner/AGENT.md) | scanning a QR code |
+| feature | [`schedule`](schedule/AGENT.md) | the schedule drawer |
+| feature | [`setup`](setup/AGENT.md) | the splash, the mode picker and connecting |
+| feature | [`slides`](slides/AGENT.md) | the Pictures and Presentation tabs |
+| feature | [`song-library`](song-library/AGENT.md) | the Library tab |
+| feature | [`songs`](songs/AGENT.md) | the Songs tab |
+| feature | [`statistics`](statistics/AGENT.md) | the CCLI report |
+| feature | [`tv`](tv/AGENT.md) | the app on a TV |
+| feature | [`web`](web/AGENT.md) | the Web tool |
+| output | [`live-output`](live-output/AGENT.md) | the slide the room sees, and how it gets to a screen |
+| output | [`presentation-service`](presentation-service/AGENT.md) | keeping the phone serving while it presents |
+| integration | [`live-controls`](live-controls/AGENT.md) | the live bar and display settings in standalone mode |
+| integration | [`local-media`](local-media/AGENT.md) | the screens for this phone's photos, videos and music |
+| integration | [`settings-pages`](settings-pages/AGENT.md) | the settings sheet |
+| app | [`composeApp`](composeApp/AGENT.md) | the app: its entry points and shell |
+
 Every module keeps its code under the same packages, `com.church.presenter.churchpresentermobile.` and then:
 
 | Package | Holds |
@@ -279,6 +327,7 @@ What it does, in one to three sentences.
   live don't belong. Something handed in from outside is "a slot" or "passed in", without naming who fills it.
 - ✅ **What is true of every module goes here, once**, not in each file: layers, coverage floors, CI, how to record
   screenshots.
+- ✅ **A new module gets a row in the table above**: its link and a few words. Everything else stays in its own file.
 - ✅ **Change it with the code.** A new or renamed entry point, file or rule updates the file in the same commit.
 
 ### File Naming Convention
