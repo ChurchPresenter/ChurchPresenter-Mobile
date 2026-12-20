@@ -114,6 +114,17 @@ class TvPagesTest {
     }
 
     @Test
+    fun theAppStartsOnItsOwnSettingsWhenGivenNone() = runComposeUiTest {
+        var version by mutableStateOf("1.0")
+        setContent { TvApp(version, isDebugBuild = false, slideOutput = slideWords) }
+        assertTrue(exists(TvTags.HOME_LIVE))
+
+        version = "1.1"
+        waitForIdle()
+        assertTrue(exists(TvTags.HOME_LIVE))
+    }
+
+    @Test
     fun signageIsOfferedOnlyWhereItCanPlayAndHasBeenSwitchedOn() {
         assertFalse(signageOffered(supported = false, isDebugBuild = true, flag = true))
         assertFalse(signageOffered(supported = true, isDebugBuild = false, flag = false))

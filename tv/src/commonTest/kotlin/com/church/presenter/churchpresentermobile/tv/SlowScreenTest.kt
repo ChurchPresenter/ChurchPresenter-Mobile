@@ -97,7 +97,9 @@ class SlowScreenTest {
                 onBytes(byteArrayOf(1)) // Too short to be a picture: passed over.
                 repeat(BURST) { onBytes(frame) }
             },
-            compositor = { FrameCompositor(decode = { picture }, paint = { _, _, _ -> }, create = { _, _ -> picture }) },
+            compositor = {
+                FrameCompositor(decode = { picture }, paint = { _, _, _ -> }, create = { _, _ -> picture })
+            },
         )
 
         val seen = states.onEach { delay(SLOW_MS) }.take(2 * BURST + 2).toList()

@@ -67,7 +67,8 @@ class SignageModeTest {
     }
 
     private fun held(words: String): String {
-        val sha = MessageDigest.getInstance("SHA-256").digest(words.toByteArray()).joinToString("") { "%02x".format(it) }
+        val digest = MessageDigest.getInstance("SHA-256").digest(words.toByteArray())
+        val sha = digest.joinToString("") { "%02x".format(it) }
         store.files.put(sha, words.byteInputStream())
         return sha
     }

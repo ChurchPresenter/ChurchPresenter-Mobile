@@ -3,6 +3,8 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -83,8 +85,14 @@ class TvPickerChangingTest {
         // Nothing can be found on this machine, so both show how to get a TV onto the network.
         var source by mutableStateOf<TvSource?>(null)
         var given by mutableStateOf<TvPickerViewModel?>(null)
-        setContent { AppTheme { TvPicker(source, providedViewModel = given) } }
+        setContent {
+            AppTheme {
+                TvPicker(source, providedViewModel = given)
+                TvPicker(source, Modifier.testTag(SECOND))
+            }
+        }
         assertTrue(exists(TvPickerTags.TVS_EMPTY))
+        assertTrue(exists(SECOND))
 
         source = TvSource("Pixel", "192.168.1.20", 8766)
         given = TvPickerViewModel(show = { _, _ -> Result.success(Unit) }, clear = { Result.success(Unit) })
@@ -92,5 +100,9 @@ class TvPickerChangingTest {
 
         assertTrue(exists(TvPickerTags.TVS_EMPTY))
         assertFalse(exists(TvPickerTags.TVS_NEED_SOURCE))
+    }
+
+    private companion object {
+        const val SECOND = "second picker"
     }
 }

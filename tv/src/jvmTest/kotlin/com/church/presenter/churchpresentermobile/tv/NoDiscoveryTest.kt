@@ -1,7 +1,7 @@
 package com.church.presenter.churchpresentermobile.tv
 
-import com.church.presenter.churchpresentermobile.viewmodel.TvPickerViewModel
 import androidx.lifecycle.ViewModelStore
+import com.church.presenter.churchpresentermobile.viewmodel.TvPickerViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

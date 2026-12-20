@@ -539,4 +539,16 @@ class SignagePlayerTest {
         assertTrue(store.identity().isPaired)
         assertEquals("First Church", store.identity().ownerName)
     }
+
+    @Test
+    fun `a stream with no address and a web page are never played`() {
+        val playlist = Playlist(
+            "p1",
+            "Welcome",
+            listOf(null, "", " ").map { PlaylistItem(kind = MediaKind.STREAM, url = it) } +
+                PlaylistItem(kind = MediaKind.WEB, url = "https://example.org"),
+        )
+
+        assertTrue(playableItems(playlist) { true }.isEmpty())
+    }
 }

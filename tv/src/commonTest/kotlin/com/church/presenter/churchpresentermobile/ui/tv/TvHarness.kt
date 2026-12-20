@@ -11,4 +11,4 @@ internal val slideWords: @Composable (Slide) -> Unit = { slide -> Text(slide.bod
 /** The TV's app as a release build of the phone app starts it. */
 @Composable
 internal fun TestTvApp(settings: AppSettings, isDebugBuild: Boolean = false, onExit: (() -> Unit)? = null) =
-    TvApp(appVersion = "1.0", isDebugBuild = isDebugBuild, slideOutput = slideWords, settings = settings, onExit = onExit)
+    TvApp(appVersion = "1.0", isDebugBuild, slideOutput = slideWords, settings = settings, onExit = onExit)
