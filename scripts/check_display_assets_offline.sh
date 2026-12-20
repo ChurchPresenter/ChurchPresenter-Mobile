@@ -13,7 +13,7 @@
 
 set -euo pipefail
 
-ASSET_DIR="composeApp/src/commonMain/composeResources/files/present"
+ASSET_DIR="live-output/src/commonMain/composeResources/files/present"
 
 if [ ! -d "$ASSET_DIR" ]; then
   echo "error: $ASSET_DIR not found (run from the repo root)" >&2

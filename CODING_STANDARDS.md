@@ -45,7 +45,8 @@ All strings live in the `:strings` module: Compose strings in
 itself reads (launcher label, shortcuts, notification channels) in
 `strings/src/androidMain/res/values/strings.xml`, referenced from Kotlin as
 `com.church.presenter.churchpresentermobile.strings.R as StringsR`.
-`:composeApp`'s own `Res` now holds only non-string resources (`files/`, `drawable/`).
+The web page `:live-output` serves is the only other Compose resource (`files/present/`), read through that
+module's own `Res`.
 
 ### ✅ DO: Use constants for configuration and API-related strings
 ```kotlin

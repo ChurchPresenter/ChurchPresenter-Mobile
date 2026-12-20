@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import com.church.presenter.churchpresentermobile.ui.QrAnalyzer
 import com.church.presenter.churchpresentermobile.ui.QrScanButton
 import com.church.presenter.churchpresentermobile.ui.hasCameraAvailable
-import com.church.presenter.churchpresentermobile.ui.standalone.rememberCameraAccess
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 import io.mockk.every
@@ -19,9 +18,8 @@ import kotlinx.coroutines.test.runTest
 import java.nio.ByteBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
-/** Asking for the camera, and reading a code from what it sees. */
+/** Asking for the camera to scan with, and reading a code from what it sees. */
 class CameraAccessTest {
 
     private val registry = FakeResultRegistry()
@@ -36,34 +34,6 @@ class CameraAccessTest {
 
     private fun TestScope.compose(context: Context, content: @Composable () -> Unit) =
         composeOnce(backgroundScope.coroutineContext, context, registry, content = content)
-
-    @Test
-    fun `a camera already allowed is used without asking`() = runTest {
-        var granted = 0
-        var open: () -> Unit = {}
-        compose(phone(mayUseCamera = true)) { open = rememberCameraAccess { granted++ } }
-
-        open()
-
-        assertEquals(1, granted)
-        assertTrue(registry.launches.isEmpty())
-    }
-
-    @Test
-    fun `otherwise it is asked for and used only if allowed`() = runTest {
-        var granted = 0
-        var open: () -> Unit = {}
-        compose(phone(mayUseCamera = false)) { open = rememberCameraAccess { granted++ } }
-
-        open()
-        assertEquals(Manifest.permission.CAMERA, registry.launches.single().second)
-        registry.answer(false)
-        assertEquals(0, granted)
-
-        open()
-        registry.answer(true)
-        assertEquals(1, granted)
-    }
 
     @Test
     fun `scanning asks for the camera the first time`() = runTest {
