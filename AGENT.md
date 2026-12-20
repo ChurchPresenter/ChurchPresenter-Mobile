@@ -137,9 +137,9 @@ IconButton(onClick = { ... }) {
   `AppTheme.colors.text` / `.secondary` / `.muted`.
 - 📏 Hairlines (`1.dp` borders/dividers) and one-off geometry inside a drawing (canvas paths,
   slide previews) are not tokens.
-- 🕰️ **Existing code** still has ~670 `fontSize` and ~300 `RoundedCornerShape` literals from
-  before the theme. Don't add more; when you touch a composable, move what you touched onto the
-  theme.
+- 🖼️ **What keeps its own sizes** is what gets projected or drawn, not the app around it: the canvas
+  page (`CanvasPageLooks.kt`), the slide (`StandaloneOutputScreen.kt`), the announcement preview and
+  the TV's signage. Any other literal is left over from before the theme: move it when you touch it.
 
 ### 5. Type Annotations
 - ❌ **AVOID**: `width: androidx.compose.ui.unit.Dp = 120.dp`
