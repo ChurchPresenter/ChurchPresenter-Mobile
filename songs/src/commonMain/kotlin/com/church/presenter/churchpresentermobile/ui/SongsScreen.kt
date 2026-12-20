@@ -249,13 +249,13 @@ private fun ReportSongDetail(
  * title, settings) and the detail's names the open song, and neither belongs in
  * a bar spanning both.
  *
- * `internal` rather than private so it can be driven with plain data: reaching
+ * Not private so it can be driven with plain data: reaching
  * this arrangement through [SongsTable] would mean standing up a ViewModel, a
  * settings object and a WebSocket to exercise a `Row`. See AGENT.md, "reach for
  * a seam before declaring code untestable".
  */
 @Composable
-internal fun SongsTwoPane(
+fun SongsTwoPane(
     showDetail: Boolean,
     detailTitle: String?,
     detailSubtitle: String?,

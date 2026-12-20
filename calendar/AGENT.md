@@ -15,7 +15,6 @@ the operator sees and presses.
 | `ui/calendar/CalendarScreen.kt` | the tab, which owns its view model and picks the phone or two-pane arrangement |
 | `ui/calendar/` | the month and day panes, the run of show and its rows, the row editor and pickers, the service, copy and sync sheets, the sync line, the test tags (`CalendarTags`, `SheetTags`) |
 | `viewmodel/CalendarViewModel.kt` | the planner's state and every edit, grouped as `services`, `rows` and `pairing` |
-| `viewmodel/PlanningSources.kt` | `PlanningSongs` and `PlanningBible`, where the pickers read songs and passages from |
 
 The packages are the ones these files had in `:composeApp`, so moving them changed no call site.
 Keep them.
@@ -24,9 +23,9 @@ Keep them.
 
 - **Feature layer: depends on foundation and engine modules only.** Never on the app or another
   feature.
-- **Songs and passages come through `PlanningSongs` and `PlanningBible`.** The app's `SongCatalog`
-  and `BibleCatalog` implement them and stay in `:composeApp`, where they choose between the desktop
-  and this device.
+- **Songs and passages come through `PlanningSongs` and `PlanningBible`.** They are in
+  `:calendar-core`, so that `:songs`' `SongCatalog` and the app's `BibleCatalog`, which choose between
+  the desktop and this device, can implement them without knowing this feature.
 - **The camera is the app's.** The sync sheet takes a `ScanButton`; the app passes its
   `QrScanButton`, which needs CameraX or AVFoundation and is shared with the connect screens.
 - **The wall clock is handed in.** `CalendarSyncView` carries `now`, so a test or golden of the sync

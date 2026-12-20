@@ -733,6 +733,8 @@ kotlin {
             // Swift reaches into :diagnostics (IosCrashlyticsReporterBridge), so its classes are
             // exported under their own names rather than hidden behind a module prefix.
             export(project(":diagnostics"))
+            // And ReviewPrompt, asked from iOSApp.swift.
+            export(project(":settings"))
             // Likewise IosAnalyticsBridge, set from iOSApp.swift.
             export(project(":telemetry"))
             freeCompilerArgs += listOf("-Xbinary=bundleId=com.church.presenter.churchpresentermobile")
@@ -832,6 +834,7 @@ kotlin {
         }
         commonMain.dependencies {
             api(project(":diagnostics"))
+            api(project(":settings"))
             api(project(":telemetry"))
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
@@ -868,13 +871,13 @@ kotlin {
             implementation(project(":media"))
             implementation(project(":qa"))
             implementation(project(":schedule"))
-            implementation(project(":settings"))
             implementation(project(":settings-pages"))
             implementation(project(":setup"))
             implementation(project(":shared-ui"))
             implementation(project(":slides"))
             implementation(project(":song-chords"))
             implementation(project(":songlibrary"))
+            implementation(project(":songs"))
             implementation(project(":standalone-engine"))
             implementation(project(":statistics"))
             implementation(project(":strings"))

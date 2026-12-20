@@ -14,10 +14,11 @@ is particular to this module.
 | `model/AppModeHolder.kt` | the app mode as a `StateFlow`, written through `AppSettings` |
 | `model/DesktopAddress.kt` | validating and saving the desktop's address |
 | `model/PlatformCapabilities*.kt` | what this platform can do — standalone, an embedded server, an external display, which mirroring route — which `AppSettings` consults so a build never stores a mode it cannot run |
+| `util/ReviewPrompt.kt` | when the in-app review prompt is due, counted in go-lives; Swift asks it at launch (`iOSApp.swift`), so the app's framework exports this module |
 | `present/SlideshowTimes.kt` | the picture times on offer and the default one |
 
 The packages are the ones these files had in `:composeApp` (`…churchpresentermobile.model`,
-`…churchpresentermobile.present`), so moving them changed no call site. Keep them.
+`.present` and `.util`), so moving them changed no call site. Keep them.
 
 ## Rules
 
@@ -39,7 +40,7 @@ The packages are the ones these files had in `:composeApp` (`…churchpresenterm
 
 | Source set | Covers |
 |---|---|
-| `commonTest` | every setting's default and round trip, the migrations, the app-mode holder, desktop-address validation |
+| `commonTest` | every setting's default and round trip, the migrations, the app-mode holder, desktop-address validation, when the review prompt is due |
 | `androidUnitTest` | the SharedPreferences store over `FakePreferences` |
 
 Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the

@@ -1,30 +1,23 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.test.hasText
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.ui.BibleScreen
-import com.church.presenter.churchpresentermobile.ui.SongsTable
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import kotlin.test.Test
 
 /**
- * The tabs as whole screens, wired the way the app wires them.
+ * The Bible tab as a whole screen, wired the way the app wires it.
  *
- * Songs and Bible are captured in **demo mode** — the
- * sample content the app itself ships for a device with no computer to talk to
- * — so these are pictures of the real screen with real data rather than of a
- * spinner or an error.
+ * Captured in **demo mode** — the sample content the app itself ships for a device with no computer
+ * to talk to — so this is a picture of the real screen with real data rather than of a spinner or an
+ * error.
  */
 class TabScreensScreenshotTest {
 
     private fun settings() = AppSettings(InMemorySettingsStorage())
-
-    private fun songsTab(): @Composable () -> Unit = {
-        SongsTable(appSettings = settings(), isDemoMode = true, settingsSaveToken = 0)
-    }
 
     private fun bibleTab(): @Composable () -> Unit {
         val appSettings = settings()
@@ -40,21 +33,6 @@ class TabScreensScreenshotTest {
             )
         }
     }
-
-    @Test
-    fun songs() = screenshot(
-        "songs-tab__demo-library",
-        until = { onAllNodes(hasText("Amazing", substring = true)).fetchSemanticsNodes().isNotEmpty() },
-        content = songsTab(),
-    )
-
-    @Test
-    fun songsOnATablet() = screenshot(
-        "songs-tab__tablet",
-        width = Screenshots.TABLET_WIDTH,
-        until = { onAllNodes(hasText("Amazing", substring = true)).fetchSemanticsNodes().isNotEmpty() },
-        content = songsTab(),
-    )
 
     @Test
     fun bible() = screenshot("bible-tab__demo-library", content = bibleTab())
