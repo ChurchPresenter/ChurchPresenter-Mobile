@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.viewmodel
 
+import androidx.lifecycle.ViewModelStore
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.ServiceOrder
 import com.church.presenter.churchpresentermobile.model.ApiException
@@ -32,6 +33,7 @@ import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.respond
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -402,5 +404,127 @@ class SongsViewModelEdgesTest {
         } finally {
             tearDown(vm)
         }
+    }
+
+    // ── A desktop that takes a moment over everything ────────────────────
+
+    /** Answers every action a moment later, with [result]. */
+    private class Slow(private val result: Result<Unit> = Result.success(Unit)) : WsSender {
+        val sent = mutableListOf<String>()
+
+        override suspend fun sendAction(type: String, payloadJson: String, fireAndForget: Boolean): Result<Unit> {
+            delay(10)
+            sent += type
+            return result
+        }
+    }
+
+    @Test
+    fun `a slow desktop still gets every action in the order it was pressed`() = runVmTest {
+        val sender = Slow()
+        val vm = remoteVm(desktopWithGrace(), sender)
+        try {
+            openGrace(vm)
+            vm.toggleProjecting()
+            advanceUntilIdle()
+            vm.selectVerse(0)
+            advanceUntilIdle()
+            vm.toggleProjecting()
+            advanceUntilIdle()
+            vm.clearDisplay()
+            advanceUntilIdle()
+            vm.addSongToSchedule()
+            advanceUntilIdle()
+
+            assertEquals(
+                listOf(
+                    WsMessageType.SELECT_SONG,
+                    WsMessageType.PROJECT,
+                    WsMessageType.SELECT_SONG_SECTION,
+                    WsMessageType.CLEAR,
+                    WsMessageType.CLEAR,
+                    WsMessageType.ADD_TO_SCHEDULE,
+                ),
+                sender.sent,
+            )
+            assertEquals(ToastEvent.SongAddedToSchedule("Amazing Grace"), vm.toastEvent.value)
+            assertFalse(vm.isProjecting.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `a slow desktop that refuses everything leaves nothing shown as live`() = runVmTest {
+        val vm = remoteVm(desktopWithGrace(), Slow(Result.failure(ApiException(403, "denied"))))
+        try {
+            openGrace(vm)
+            vm.toggleProjecting()
+            vm.selectVerse(0)
+            advanceUntilIdle()
+            assertEquals(ToastEvent.RequestDenied, vm.toastEvent.value)
+            assertFalse(vm.isProjecting.value)
+
+            vm.toastShown()
+            vm.clearDisplay()
+            vm.addSongToSchedule()
+            advanceUntilIdle()
+            assertEquals(ToastEvent.RequestDenied, vm.toastEvent.value)
+            assertFalse(vm.scheduleAdded.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    // ── Standalone with a piece missing ──────────────────────────────────
+
+    @Test
+    fun `standalone with no screen engine or order hands the action to the sender`() = runVmTest {
+        val sender = FakeWsSender()
+        val vm = remoteVm(Desktop(), sender, MutableStateFlow(AppMode.STANDALONE), library())
+        try {
+            openGrace(vm)
+
+            vm.toggleProjecting()
+            vm.addSongToSchedule()
+            advanceUntilIdle()
+
+            val sent = sender.calls.map { it.first }
+            assertTrue(WsMessageType.PROJECT in sent, "$sent")
+            assertTrue(WsMessageType.ADD_TO_SCHEDULE in sent, "$sent")
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `a song asked for by songbook opens even from a list that names none`() = runVmTest {
+        val unnamed = grace.copy(bookName = null)
+        val vm = remoteVm(Desktop(listOf(unnamed)).apply { detail = Result.success(graceDetail) })
+        try {
+            advanceUntilIdle()
+            vm.openSongByTitle("Amazing Grace", "Hymns")
+            advanceUntilIdle()
+
+            assertEquals(unnamed, vm.selectedSong.value)
+            assertTrue(vm.availableBooks.value.isEmpty())
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `leaving the tab for good stops its work`() = runVmTest {
+        val desktop = desktopWithGrace()
+        val mode = MutableStateFlow(AppMode.REMOTE)
+        val vm = remoteVm(desktop, mode = mode, library = library())
+        advanceUntilIdle()
+
+        ViewModelStore().apply { put("songs", vm) }.clear()
+        mode.value = AppMode.STANDALONE
+        advanceUntilIdle()
+
+        assertEquals(listOf(grace), vm.songs.value, "nothing reloads once it is gone")
+        assertEquals(1, desktop.asked)
     }
 }
