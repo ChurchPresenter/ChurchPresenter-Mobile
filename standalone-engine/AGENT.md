@@ -5,8 +5,8 @@ the operator is in them, and whether the screens are live or blank. The repo-wid
 `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what is particular to this
 module.
 
-**The screens themselves are not here.** An external display, the phone's web page and the photos and
-videos they show are the app's: it implements `OutputSink` and registers it.
+**The screens themselves are not here.** An external display and the phone's web page are the app's: it
+implements `OutputSink` and registers it. The photos and videos they show are kept by `:media-engine`.
 
 ## What lives here
 
