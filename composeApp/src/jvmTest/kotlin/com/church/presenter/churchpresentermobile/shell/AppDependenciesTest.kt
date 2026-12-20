@@ -6,6 +6,9 @@ import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideKind
 import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
+import com.church.presenter.churchpresentermobile.present.SinkState
+import com.church.presenter.churchpresentermobile.present.SinkStatus
+import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -72,5 +75,26 @@ class AppDependenciesTest {
         presentation.videoTransport.load(LocalVideo(id = "id", title = "Clip", fileName = "clip.mp4"), url)
 
         assertNotNull(presentation.engine.videoCue(Slide(kind = SlideKind.VIDEO, mediaUrl = url)))
+    }
+
+    @Test
+    fun photosAreServedOnlyWhileThereIsAnAddress() {
+        presentation.servedFrom("http://192.168.1.50:8080")
+        assertEquals("http://192.168.1.50:8080", presentation.photos.baseUrl.value)
+
+        presentation.servedFrom(null)
+        assertNull(presentation.photos.baseUrl.value)
+    }
+
+    @Test
+    fun onlyAnIphoneHandsTheSoundToAConnectedDisplay() {
+        fun output(id: String, state: SinkState) = SinkStatus(id = id, displayName = id, state = state)
+        val display = listOf(output("web", SinkState.ATTACHED), output(EXTERNAL_DISPLAY_SINK_ID, SinkState.ATTACHED))
+
+        assertTrue(soundIsOnTheDisplay("ios", display))
+        assertFalse(soundIsOnTheDisplay("android", display))
+        assertFalse(soundIsOnTheDisplay("ios", listOf(output(EXTERNAL_DISPLAY_SINK_ID, SinkState.DETACHED))))
+        assertFalse(soundIsOnTheDisplay("ios", listOf(output("web", SinkState.ATTACHED))), "a browser is not a display")
+        assertFalse(soundIsOnTheDisplay("ios", emptyList()))
     }
 }

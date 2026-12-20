@@ -551,7 +551,7 @@ class StandaloneLookTest {
     }
 
     @Test
-    fun `several looks are kept, newest last`() {
+    fun `several looks are kept newest last`() {
         // The order the list is drawn in; reversing it would move the buttons
         // under the operator between services.
         val (viewModel, _) = vm()

@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -85,5 +86,44 @@ class MoreScreenChangingTest {
 
         click(UiTags.HEADER_MENU)
         assertEquals(1, menus)
+    }
+
+    @Test
+    fun theTabletsLauncherChangesItsToolsAndButtonsWithTheMode() = runComposeUiTest {
+        var mode by mutableStateOf(AppMode.REMOTE)
+        var settings by mutableStateOf<(() -> Unit)?>(null)
+        var badges by mutableStateOf(emptySet<MoreDestination>())
+        val shown = mutableListOf<Set<MoreDestination>>()
+        val picked = mutableListOf<MoreDestination>()
+        var opened = 0
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                Box(Modifier.size(1200.dp, 800.dp)) {
+                    MoreTwoPane(
+                        mode = mode,
+                        selected = null,
+                        onSelect = { picked += it },
+                        tool = {},
+                        modifier = Modifier.padding(1.dp),
+                        onSettings = settings,
+                        newBadges = badges,
+                        onBadgesShown = { shown += it },
+                    )
+                }
+            }
+        }
+        assertFalse(exists(UiTags.HEADER_SETTINGS))
+        assertFalse(exists(UiTags.moreRow(MoreDestination.REPORT)))
+
+        mode = AppMode.STANDALONE
+        settings = { opened++ }
+        badges = setOf(MoreDestination.CANVAS, MoreDestination.QA)
+
+        awaitThat { exists(UiTags.moreRow(MoreDestination.REPORT)) }
+        awaitThat { shown == listOf(setOf(MoreDestination.CANVAS)) }
+        click(UiTags.HEADER_SETTINGS)
+        click(UiTags.moreRow(MoreDestination.CANVAS))
+        assertEquals(1, opened)
+        assertEquals(listOf(MoreDestination.CANVAS), picked)
     }
 }

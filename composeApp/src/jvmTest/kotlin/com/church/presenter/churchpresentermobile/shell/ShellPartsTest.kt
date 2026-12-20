@@ -1,7 +1,10 @@
 package com.church.presenter.churchpresentermobile.shell
 
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -20,6 +23,9 @@ import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
+import com.church.presenter.churchpresentermobile.util.RemoteConfig
+import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
+import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.test.AfterTest
@@ -204,5 +210,20 @@ class ShellPartsTest {
         /** `:bible-library` keeps its tags to itself; this is its way back to the app. */
         const val BIBLES_BACK = "bibles_catalog_back"
         val phone = WindowShape(useRail = false, twoPane = false, tablet = false)
+    }
+
+    @Test
+    fun onlyAReleaseBuildObeysTheRemoteDemoSwitch() = runComposeUiTest {
+        var isDebug by mutableStateOf(false)
+        RemoteConfig.init(mapOf(RemoteConfigKeys.IS_DEMO_MODE to true))
+        try {
+            showScreen { Text(if (key(isDebug) { rememberDemoMode(isDebug) }) "demo" else "live data") }
+            assertTrue(isShowing("demo"))
+
+            isDebug = true
+            awaitThat { isShowing("live data") }
+        } finally {
+            RemoteConfig.init(mapOf(RemoteConfigKeys.IS_DEMO_MODE to RemoteConfigDefaults.IS_DEMO_MODE))
+        }
     }
 }

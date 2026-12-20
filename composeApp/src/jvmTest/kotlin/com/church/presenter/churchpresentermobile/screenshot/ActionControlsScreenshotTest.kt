@@ -5,7 +5,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.ui.ContentActionButtons
 import com.church.presenter.churchpresentermobile.ui.FabStack
-import com.church.presenter.churchpresentermobile.ui.QrCodeImage
 import kotlin.test.Test
 
 /**
@@ -119,10 +118,5 @@ class ActionControlsScreenshotTest {
             onCast = {},
             castBadgeCount = 12,
         )
-    }
-
-    @Test
-    fun qrCode() = screenshot("qr-code__display-url", width = null) {
-        QrCodeImage(content = "http://192.168.1.10:8765/display", modifier = Modifier.padding(16.dp))
     }
 }

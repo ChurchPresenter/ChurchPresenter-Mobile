@@ -6,9 +6,10 @@ package com.church.presenter.churchpresentermobile.ui.standalone
  * Every label on these screens is a `stringResource`, which renders empty in
  * the wasmJs test runtime — Prev, Next, Blank, Clear and Live would all be
  * zero-width buttons that a positional tap misses. See the "tag it, don't count
- * it" section of AGENT.md.
+ * it" section of AGENT.md. Public for the app's tests, which reach these screens
+ * through the shell.
  */
-internal object StandaloneTags {
+object StandaloneTags {
 
     // ── The live bar, and the chip it folds into ─────────────────────────
     const val CAMERA_SONGS = "camera:songs"
@@ -56,6 +57,7 @@ internal object StandaloneTags {
     const val DISPLAY_OUTPUTS = "display:outputs"
     const val OUTPUTS_EMPTY = "outputs:empty"
     const val OUTPUTS_GUIDANCE = "outputs:guidance"
+    const val OUTPUTS_FOREGROUND = "outputs:foreground"
 
     /** One screen the phone can project onto. */
     fun sink(id: String) = "outputs:sink:$id"

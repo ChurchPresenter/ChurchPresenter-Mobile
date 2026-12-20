@@ -311,7 +311,7 @@ private fun rememberNewBadges(
 }
 
 @Composable
-private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun MoreRow(entry: MoreEntry, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16
     Row(

@@ -183,4 +183,18 @@ class AppNavigationTest {
     }
 
     private fun tool(destination: MoreDestination) = ScheduleDestination(AppTab.MORE, destination)
+
+    @Test
+    fun theReportIsToldHowDeepTheOperatorIsInTheBible() {
+        val navigation = on(AppTab.BIBLE)
+        fun location() = navigation.location(gate = null, canvasOpen = false, drawerOpen = false)
+        assertFalse(location().bibleHasBook || location().bibleHasChapter)
+
+        navigation.bibleBook = BibleBook(name = "John")
+        assertTrue(location().bibleHasBook)
+        assertFalse(location().bibleHasChapter)
+
+        navigation.bibleChapter = 3
+        assertTrue(location().bibleHasChapter)
+    }
 }

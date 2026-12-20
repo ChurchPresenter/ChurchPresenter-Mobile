@@ -89,13 +89,15 @@ internal fun ReportServerAddress(settings: AppSettings, settingsSaveToken: Int) 
  *
  * Read at once so there is a value before the fetch, then again when it completes. A debug build
  * never fetches, so it always works against live data.
+ *
+ * @param isDebug which kind of build this is. A parameter so a test can be the release one.
  */
 @Composable
-internal fun rememberDemoMode(): Boolean {
+internal fun rememberDemoMode(isDebug: Boolean = isDebugBuild): Boolean {
     fun flag() = RemoteConfig.getBoolean(RemoteConfigKeys.IS_DEMO_MODE, RemoteConfigDefaults.IS_DEMO_MODE)
 
-    var isDemoMode by remember { mutableStateOf(startsInDemoMode(isDebug = isDebugBuild, remoteFlag = flag())) }
-    if (!isDebugBuild) {
+    var isDemoMode by remember { mutableStateOf(startsInDemoMode(isDebug = isDebug, remoteFlag = flag())) }
+    if (!isDebug) {
         LaunchedEffect(Unit) { RemoteConfig.fetchAndActivate { _ -> isDemoMode = flag() } }
     }
     LaunchedEffect(isDemoMode) { Logger.d("App", "isDemoMode = $isDemoMode") }

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.NamedTheme
+import com.church.presenter.churchpresentermobile.model.SettingsStorage
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideFont
 import com.church.presenter.churchpresentermobile.model.SlideTheme
@@ -309,5 +310,78 @@ class SavedLookTest {
         assertEquals("My look", untakenLookName("My look", emptyList()))
         assertEquals("My look 2", untakenLookName("My look", listOf("My look")))
         assertEquals("My look 3", untakenLookName("My look", listOf("My look", "My look 2", "Sunday")))
+    }
+
+    @Test
+    fun aRemovedVideoLeavesTheBackdropAsItWas() = runVmTest {
+        val engine = engine()
+        val viewModel = StandaloneViewModel(
+            engine,
+            SinkRegistry(),
+            AppSettings(InMemorySettingsStorage()),
+            videos = videos(),
+        )
+        try {
+            engine.setBackdrop(SlideBackdrop.BLACK)
+
+            viewModel.applyTheme(NamedTheme("Waves", SlideTheme(), SlideBackdrop.VIDEO, "gone.mp4"))
+
+            assertEquals(SlideBackdrop.BLACK, engine.backdrop.value)
+            assertEquals("Waves", viewModel.lookName.value)
+        } finally {
+            tearDown(viewModel)
+        }
+    }
+
+    @Test
+    fun aLookSavedBeforeItsPhotoWasChosenIsDrawnOnTheGradient() = runVmTest {
+        val engine = engine()
+        val viewModel = StandaloneViewModel(
+            engine,
+            SinkRegistry(),
+            AppSettings(InMemorySettingsStorage()),
+            photos = photos(),
+        )
+        try {
+            viewModel.setBackdrop(SlideBackdrop.IMAGE)
+            viewModel.saveCurrentTheme("Sunday")
+
+            val saved = viewModel.savedThemes.value.single()
+            assertNull(saved.backdropMedia)
+            assertEquals(SlideBackdrop.GRADIENT to null, viewModel.thumbnailBackdrop(saved))
+        } finally {
+            tearDown(viewModel)
+        }
+    }
+
+    @Test
+    fun aLookIsStillThereForThisServiceWhenItCannotBeStored() = runVmTest {
+        val full = object : SettingsStorage by InMemorySettingsStorage() {
+            override fun putString(key: String, value: String) {
+                if (key == "saved_themes") error("disk full")
+            }
+        }
+        val viewModel = StandaloneViewModel(engine(), SinkRegistry(), AppSettings(full))
+        try {
+            viewModel.saveCurrentTheme("Sunday")
+
+            assertEquals(listOf("Sunday"), viewModel.savedThemes.value.map { it.name })
+        } finally {
+            tearDown(viewModel)
+        }
+    }
+
+    @Test
+    fun anOldReferenceSettingThatMakesNoSenseIsIgnored() = runVmTest {
+        val settings = AppSettings(InMemorySettingsStorage())
+        settings.slideThemeJson = """{"brandLine":"Grace","showReference":"sometimes"}"""
+        val engine = engine()
+        val viewModel = StandaloneViewModel(engine, SinkRegistry(), settings)
+        try {
+            assertEquals("Grace", engine.theme.value.brandLine)
+            assertEquals(SlideTheme().showSongReference, engine.theme.value.showSongReference)
+        } finally {
+            tearDown(viewModel)
+        }
     }
 }

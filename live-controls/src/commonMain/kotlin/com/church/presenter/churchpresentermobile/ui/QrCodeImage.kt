@@ -21,7 +21,7 @@ import io.github.alexzhirkevich.qrose.rememberQrCodePainter
  * card is a QR most scanners refuse, and the quiet zone around it is part of the
  * spec rather than padding taste.
  *
- * Note the asymmetry with [QrScanButton], which only *reads* codes; generating
+ * Note the asymmetry with `QrScanButton`, which only *reads* codes; generating
  * one is what lets someone point a phone at the operator's screen and join as a
  * display without typing an IP address.
  */

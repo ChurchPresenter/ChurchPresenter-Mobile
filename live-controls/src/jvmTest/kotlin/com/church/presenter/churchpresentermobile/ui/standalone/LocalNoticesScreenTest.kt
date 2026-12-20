@@ -1,13 +1,21 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
+import com.church.presenter.churchpresentermobile.ui.showScreen
 import com.church.presenter.churchpresentermobile.ui.type
+import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -442,5 +450,24 @@ class LocalNoticesScreenTest {
         click(StandaloneTags.QUICK_TEXT_SAVE)
 
         awaitThat { library.announcements.singleOrNull()?.body == "Offering" }
+    }
+
+    @Test
+    fun theScreenDrivesWhicheverPresenterItIsGiven() = runComposeUiTest {
+        val library = libraryWith(notice("n1"))
+        val fixtures = List(2) { StandaloneFixture() }
+        val models = fixtures.map { LocalNoticesViewModel(library, it.engine) }
+        var shown by mutableStateOf(0)
+        showScreen {
+            LocalNoticesScreen(library, fixtures[shown].engine, hasOutput = true, Modifier.padding(1.dp), models[shown])
+        }
+
+        shown = 1
+        waitForIdle()
+        click(StandaloneTags.noticeProject("n1"))
+        awaitThat { exists(StandaloneTags.noticeClear("n1")) }
+
+        assertEquals("Coffee in the hall", fixtures[1].liveText)
+        assertTrue(fixtures[0].liveText.isNullOrEmpty(), "the presenter left behind shows nothing")
     }
 }
