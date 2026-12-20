@@ -1,7 +1,9 @@
 package com.church.presenter.churchpresentermobile.network
 
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.engine.okhttp.OkHttpConfig
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.websocket.WebSockets
@@ -17,7 +19,15 @@ private val lenientJson = Json {
     ignoreUnknownKeys = true
 }
 
+/** Sends requests for a computer on this network straight to it; see [LanDirectProxySelector]. */
+private fun HttpClientConfig<OkHttpConfig>.bypassProxyOnLan() {
+    engine {
+        config { proxySelector(LanDirectProxySelector) }
+    }
+}
+
 actual fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
+    bypassProxyOnLan()
     install(HttpTimeout) {
         requestTimeoutMillis = ApiConstants.REQUEST_TIMEOUT_MS
         connectTimeoutMillis = ApiConstants.CONNECT_TIMEOUT_MS
@@ -27,6 +37,7 @@ actual fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
 }
 
 actual fun createActionHttpClient(): HttpClient = HttpClient(OkHttp) {
+    bypassProxyOnLan()
     install(HttpTimeout) {
         connectTimeoutMillis = ApiConstants.CONNECT_TIMEOUT_MS
         requestTimeoutMillis = null // no timeout — waits for user Allow/Deny
@@ -36,6 +47,7 @@ actual fun createActionHttpClient(): HttpClient = HttpClient(OkHttp) {
 }
 
 actual fun createImageHttpClient(): HttpClient = HttpClient(OkHttp) {
+    bypassProxyOnLan()
     install(HttpTimeout) {
         // Thumbnails are generated on-demand by the desktop and can be slow under a
         // burst of grid requests, so give them generous timeouts.
@@ -60,6 +72,7 @@ actual fun createImageHttpClient(): HttpClient = HttpClient(OkHttp) {
 }
 
 actual fun createWebSocketClient(): HttpClient = HttpClient(OkHttp) {
+    bypassProxyOnLan()
     install(HttpTimeout) {
         // Bound the WS connect so a reconnect attempt against an unreachable
         // server fails fast instead of blocking ~10s on OkHttp's default.

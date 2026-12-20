@@ -291,6 +291,15 @@ class NetworkErrorMapperTest {
     }
 
     @Test
+    fun aMinifiedUrlParseFailureIsNotADefect() {
+        // The release build obfuscates URLParserException, so only the message is left.
+        val failure = Exception("Fail to parse url: http://10.0.0.2:8765:8765/api/status")
+
+        assertTrue(failure.isUnusableAddressError())
+        assertFalse(failure.shouldReportAsNonFatal())
+    }
+
+    @Test
     fun anOrdinaryBugIsStillReported() {
         // The suppression must stay narrow — this is the case it must not swallow.
         assertFalse(Exception("Attempt to invoke method on a null object").isUnusableAddressError())

@@ -79,6 +79,9 @@ private val CONNECTIVITY_MESSAGE_MARKERS = listOf(
     "could not be found",
     "Code=-1004", // NSURLError could not connect to host
     "Code=-1009", // NSURLError not connected to internet
+    // NSURLErrorBadServerResponse: iOS's form of "Expected HTTP 101" below — whatever answered
+    // the /ws upgrade did not speak WebSocket (CHURCH-PRESENTER-MOBILE-H).
+    "Code=-1011",
     // NSURLErrorNetworkConnectionLost — the socket was severed mid-request
     // (Wi-Fi handoff, router restart, phone walking out of range). The
     // Android equivalents ("Connection reset", "unexpected end of stream")

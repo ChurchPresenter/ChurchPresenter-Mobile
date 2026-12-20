@@ -45,6 +45,9 @@ object AppUpdate {
         // background install — the operator's phone, not our code. See
         // CHURCH-PRESENTER-MOBILE-1K.
         InstallErrorCode.ERROR_INSTALL_NOT_ALLOWED,
+        // Play refusing the query itself, seen on a device whose store is a vendor's
+        // variant. Nothing in the request is ours to change (CHURCH-PRESENTER-MOBILE-3E).
+        InstallErrorCode.ERROR_INVALID_REQUEST,
     )
 
     /**
@@ -94,6 +97,8 @@ object AppUpdate {
                 // as noise rather than reporting it to crash reporting.
                 if (e is InstallException && e.errorCode in EXPECTED_NO_PLAY_ERRORS) {
                     Logger.d(TAG, "Skipping update check — no Play Store (errorCode=${e.errorCode})")
+                } else if (e.isPlayStoreUnbindable()) {
+                    Logger.d(TAG, "Skipping update check — the Play Store service would not bind")
                 } else if (e.isPlayStoreGone()) {
                     Logger.d(TAG, "Skipping update check — the Play Store service went away: ${e.message}")
                 } else {
@@ -130,6 +135,14 @@ object AppUpdate {
             Logger.e(TAG, "Update flow not started: ${e.message}", e)
         }
     }
+
+    /**
+     * True when Play Core could not bind to the Play Store's service at all. It has no error
+     * code and its class is minified, so the message is what identifies it
+     * (CHURCH-PRESENTER-MOBILE-1J).
+     */
+    private fun Throwable.isPlayStoreUnbindable(): Boolean =
+        message?.contains("Failed to bind to the service") == true
 
     /**
      * True when the Play Store's update service died while answering — the Play
