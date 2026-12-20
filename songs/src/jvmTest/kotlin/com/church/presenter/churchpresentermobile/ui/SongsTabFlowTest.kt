@@ -261,4 +261,58 @@ class SongsTabFlowTest {
         assertTrue(exists(UiTags.verseLivePill(0)))
         assertTrue(vm.isProjecting.value)
     }
+
+    @Test
+    fun onATabletTheListPaneCarriesTheMenuAndSettings() = runComposeUiTest {
+        val pressed = mutableListOf<String>()
+        val vm = demoVm()
+        showScreen {
+            SongsTable(
+                appSettings = settings,
+                isDemoMode = true,
+                settingsSaveToken = 0,
+                twoPane = true,
+                onMenu = { pressed += "menu" },
+                onSettings = { pressed += "settings" },
+                pendingNavSongTitle = "How Great Thou Art",
+                pendingNavSongBook = "Hymnal",
+                providedViewModel = vm,
+                modifier = Modifier.size(1200.dp, 800.dp),
+            )
+        }
+        awaitThat { exists(UiTags.verseCard(0)) }
+        assertEquals("How Great Thou Art", vm.selectedSong.value?.title)
+
+        click(UiTags.HEADER_MENU)
+        click(UiTags.HEADER_SETTINGS)
+
+        assertEquals(listOf("menu", "settings"), pressed)
+    }
+
+    @Test
+    fun backStillLeavesASongThatFailedAfterTheSettingsAreSaved() = runComposeUiTest {
+        var token by mutableStateOf(0)
+        var title: String? = "stale"
+        var back: (() -> Unit)? = null
+        val vm = vm(Desktop(Result.failure(IllegalStateException("no words")), answering(grace)))
+        showScreen {
+            SongsTable(
+                appSettings = settings,
+                settingsSaveToken = token,
+                onDetailChanged = { shown, _ -> title = shown },
+                onRegisterBackAction = { back = it },
+                providedViewModel = vm,
+            )
+        }
+        awaitThat { exists(UiTags.songCard("42", "Hymns")) }
+        click(UiTags.songCard("42", "Hymns"))
+        awaitThat { exists(UiTags.SONG_DETAIL_ERROR) }
+
+        token = 1
+        awaitThat { title == null }
+        back?.invoke()
+
+        awaitThat { exists(UiTags.songCard("42", "Hymns")) }
+        awaitThat { back == null }
+    }
 }

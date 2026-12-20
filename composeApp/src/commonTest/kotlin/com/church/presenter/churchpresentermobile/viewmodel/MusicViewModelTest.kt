@@ -110,9 +110,10 @@ class MusicViewModelTest {
         assertEquals(0f, output.level)
     }
 
-    private fun bibleVerse(words: String = "In the beginning") = SlideDeckBuilder.fromAnnouncement(words, null, "v").let { deck ->
-        deck.copy(slides = deck.slides.map { it.copy(kind = SlideKind.BIBLE) })
-    }
+    private fun bibleVerse(words: String = "In the beginning") =
+        SlideDeckBuilder.fromAnnouncement(words, null, "v").let { deck ->
+            deck.copy(slides = deck.slides.map { it.copy(kind = SlideKind.BIBLE) })
+        }
 
     @Test
     fun removingTheTrackThatIsPlayingStopsIt() = runVmTest {

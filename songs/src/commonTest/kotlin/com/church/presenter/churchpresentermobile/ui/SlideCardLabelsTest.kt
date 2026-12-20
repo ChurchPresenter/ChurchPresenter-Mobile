@@ -65,4 +65,11 @@ class SlideCardLabelsTest {
 
         assertEquals(listOf("Chorus 1", "Chorus 2"), labels)
     }
+
+    @Test
+    fun aSectionKnownOnlyByItsNameUsesThat() {
+        val labels = slideCardLabels(listOf(SongVerse(name = " bridge "), SongVerse(label = "2nd ending")))
+
+        assertEquals(listOf("Bridge", "2nd ending"), labels)
+    }
 }

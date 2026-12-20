@@ -403,4 +403,18 @@ class SongCatalogTest {
         assertFalse(catalog.isLocal)
         assertEquals(listOf("From the desktop"), catalog.list().getOrThrow().map { it.title })
     }
+
+    @Test
+    fun planningWithNowhereToKeepTheSongbooksStillUsesTheDesktopsList() = runTest {
+        val remote = FakeReader(
+            songs = listOf(Song(number = "42", title = "Amazing Grace", bookName = "Hymnal")),
+            books = Result.success(listOf(hymnal)),
+        )
+        val catalog = SongCatalog(MutableStateFlow(AppMode.REMOTE), remote)
+
+        val songs = catalog.listForPlanning()
+
+        assertEquals(listOf("Amazing Grace"), songs.map { it.title })
+        assertEquals(null, catalog.durations().secondsFor(songs.single()))
+    }
 }
