@@ -1,12 +1,12 @@
 # Agent Notes — `:bible`
 
 The **Bible** tab: the books, a chapter's verses and putting them on screen. Named as the phone's other
-tabs are (`:songs`, `:media`). The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still
+tabs are (`:songs`, `:calendar`). The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still
 apply; this file adds what is particular to this module.
 
 **The same thing is `:bible-tab` on the desktop**, whose own `:bible` is the loaded Bible file. Here
 that file is read by `:bible-formats` and kept by `:local-content`. Finding and installing Bibles is
-`:biblelibrary`.
+`:bible-library`.
 
 ## What lives here
 
@@ -26,7 +26,7 @@ Keep them.
 ## Rules
 
 - **Feature layer: depends on foundation and engine modules only.** Never on the app or another
-  feature. The translation selector and the empty tab are `:biblelibrary`'s, so the app hands them in
+  feature. The translation selector and the empty tab are `:bible-library`'s, so the app hands them in
   as `translationPicker` and `noBibles`.
 - **A Bible on this device is read first, in both modes.** Songs do not work that way; `BibleCatalog`
   says why.

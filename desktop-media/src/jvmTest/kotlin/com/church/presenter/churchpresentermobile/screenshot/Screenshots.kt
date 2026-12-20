@@ -38,8 +38,8 @@ private const val CONTENT_TIMEOUT_MS = 5_000L
  * Change both together.
  *
  * ```
- * ./gradlew :media:screenshotTest -Precord   # (re)write the goldens (on CI: AGENT.md)
- * ./gradlew :media:screenshotTest            # verify against them
+ * ./gradlew :desktop-media:screenshotTest -Precord   # (re)write the goldens (on CI: AGENT.md)
+ * ./gradlew :desktop-media:screenshotTest            # verify against them
  * ```
  *
  * @param name `<subject>__<state>`: the subject is the folder under `screenshots/`, the state the file.

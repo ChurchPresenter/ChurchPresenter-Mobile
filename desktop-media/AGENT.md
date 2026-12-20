@@ -1,9 +1,9 @@
-# Agent Notes — `:media`
+# Agent Notes — `:desktop-media`
 
 The **Media** tab: a control surface for the video or sound the desktop is playing, and the way to send
-it a network URL or a file from the phone. Nothing is played on the phone. Named after the desktop's
-`:media`. The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds
-what is particular to this module.
+it a network URL or a file from the phone. Nothing is played on the phone. It is the desktop's `:media`,
+named here for whose media it controls. The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md`
+still apply; this file adds what is particular to this module.
 
 **The phone's own videos, photos and music are not here.** Those screens need the app's
 `StandaloneEngine`, so they are still in the app.
@@ -43,7 +43,7 @@ Keep them.
 | `commonTest` | the view model, the service and what it sends |
 | `jvmTest` | the screen (it composes, so it needs Skia) |
 | `androidUnitTest` | the Android file picker, through a real composition and MockK fakes |
-| `jvmTest`, `screenshot` package | golden images, against `media/screenshots/`; only `:media:screenshotTest` runs them |
+| `jvmTest`, `screenshot` package | golden images, against `desktop-media/screenshots/`; only `:desktop-media:screenshotTest` runs them |
 
 `testutil/`, `ui/UiHarness.kt`, `AndroidFakes` and `CompositionHarness` are copies of other modules';
 change them together.
@@ -52,7 +52,7 @@ change them together.
 
 `screenshot/Screenshots.kt` is a cut-down copy of the app's harness, framed the same way. The
 goldens are Linux images: re-record them on CI as the root `AGENT.md` describes, and take this
-module's set from the `media-screenshots-linux` artifact. Never commit a Mac `-Precord`.
+module's set from the `desktop-media-screenshots-linux` artifact. Never commit a Mac `-Precord`.
 
-Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Media`
+Held to the 85% default floor on every counter (`cp.kmp-module`); CI runs it as the `Desktop media`
 row in `.github/ci/plan_ci.py`.

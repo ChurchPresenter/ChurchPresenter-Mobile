@@ -31,8 +31,8 @@ internal val TABLET_WIDTH: Dp = 840.dp
  * Change both together.
  *
  * ```
- * ./gradlew :songlibrary:screenshotTest -Precord   # (re)write the goldens (on CI: AGENT.md)
- * ./gradlew :songlibrary:screenshotTest            # verify against them
+ * ./gradlew :song-library:screenshotTest -Precord   # (re)write the goldens (on CI: AGENT.md)
+ * ./gradlew :song-library:screenshotTest            # verify against them
  * ```
  *
  * @param name `<subject>__<state>`: the subject is the folder under `screenshots/`, the state the file.

@@ -55,7 +55,7 @@ compose.resources {
     generateResClass = never
 }
 
-// The goldens in media/screenshots are recorded on Linux by the Tests workflow's record run, never
+// The goldens in desktop-media/screenshots are recorded on Linux by the Tests workflow's record run, never
 // on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
 
