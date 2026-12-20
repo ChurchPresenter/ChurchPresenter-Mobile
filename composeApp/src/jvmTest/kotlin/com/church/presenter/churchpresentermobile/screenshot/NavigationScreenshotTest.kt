@@ -1,31 +1,14 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
 import com.church.presenter.churchpresentermobile.model.AppMode
-import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
-import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.ui.MoreScreen
-import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import kotlin.test.Test
 
 /**
- * The screens that decide where the operator goes: the More launcher
- * and the running order.
- *
- * The More list differs between the modes, and the running order has an empty
- * state nobody sees until the Sunday it matters.
+ * The screen that decides where the operator goes: the More launcher, whose
+ * list differs between the modes.
  */
 class NavigationScreenshotTest {
-
-    private val entries = listOf(
-        LocalSetlistEntry(type = SetlistEntryType.SONG, reference = "1", title = "Amazing Grace"),
-        LocalSetlistEntry(type = SetlistEntryType.BIBLE, reference = "John 3:16", title = "John 3:16"),
-        LocalSetlistEntry(
-            type = SetlistEntryType.ANNOUNCEMENT,
-            reference = "welcome",
-            title = "Welcome and notices",
-        ),
-        LocalSetlistEntry(type = SetlistEntryType.SONG, reference = "104", title = "How Great Thou Art"),
-    )
 
     @Test
     fun moreRemote() = screenshot("more__remote") {
@@ -43,22 +26,5 @@ class NavigationScreenshotTest {
     fun moreCalendar() = screenshot("more__calendar") {
         // One row: everything else here either drives a desktop or projects.
         MoreScreen(mode = AppMode.CALENDAR, onSelect = {})
-    }
-
-    @Test
-    fun serviceOrderPopulated() = screenshot("service-order__populated") {
-        ServiceOrderDrawerContent(entries = entries)
-    }
-
-    @Test
-    fun serviceOrderSingleEntry() = screenshot("service-order__single-entry") {
-        // One row is both first and last, so both reorder controls are disabled
-        // — a state the four-row capture cannot show.
-        ServiceOrderDrawerContent(entries = entries.take(1))
-    }
-
-    @Test
-    fun serviceOrderEmpty() = screenshot("service-order__empty") {
-        ServiceOrderDrawerContent(entries = emptyList())
     }
 }
