@@ -93,7 +93,10 @@ class SlowScreenTest {
         }
         val states = desktopLiveStates(
             phone,
-            connect = { _, onBytes -> repeat(BURST) { onBytes(frame) } },
+            connect = { _, onBytes ->
+                onBytes(byteArrayOf(1)) // Too short to be a picture: passed over.
+                repeat(BURST) { onBytes(frame) }
+            },
             compositor = { FrameCompositor(decode = { picture }, paint = { _, _, _ -> }, create = { _, _ -> picture }) },
         )
 

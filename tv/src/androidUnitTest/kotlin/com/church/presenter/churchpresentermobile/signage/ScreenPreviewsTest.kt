@@ -66,7 +66,10 @@ class ScreenPreviewsTest {
         copying(PixelCopy.SUCCESS)
         val stream = SignageScreen.Playing(PlaylistItem(kind = MediaKind.STREAM, url = "rtsp://a"), null)
 
-        listOf(SignageScreen.Blank, stream).forEach { screen ->
+        val picture = SignageScreen.Playing(PlaylistItem(kind = MediaKind.IMAGE), File("slide.png"))
+        val videoNotHere = SignageScreen.Playing(PlaylistItem(kind = MediaKind.VIDEO), null)
+
+        listOf(SignageScreen.Blank, stream, picture, videoNotHere).forEach { screen ->
             val preview = ScreenPreviews(window(), Build.VERSION_CODES.O).take(480, screen)
 
             assertEquals(480 to 270, preview?.let { it.width to it.height })

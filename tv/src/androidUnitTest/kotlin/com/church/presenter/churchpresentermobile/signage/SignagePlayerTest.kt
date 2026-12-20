@@ -514,4 +514,29 @@ class SignagePlayerTest {
 
         assertNull(player.identify.value)
     }
+
+    @Test
+    fun `a file said to be sent but not kept leaves the playlist that was playing`() = runTest {
+        paired()
+        val liar = object : ContentSource {
+            override suspend fun manifest() = "v1" to manifest(image("lost"))
+
+            @Suppress("UNCHECKED_CAST") // The one caller asks whether the file was kept.
+            override suspend fun <T> file(sha256: String, consume: (InputStream) -> T): T = true as T
+        }
+
+        assertIs<SyncResult.Failed>(ManifestSync(store, liar).sync())
+        assertNull(store.manifest())
+    }
+
+    @Test
+    fun `a TV belongs to a church only with both its token and its owner`() = runTest {
+        assertFalse(PlayerIdentity("id", token = "t").isPaired)
+        assertFalse(PlayerIdentity("id", ownerId = "church").isPaired)
+
+        player().handle(ServerMessage.Paired("t", "church", "First Church"), "a:1")
+
+        assertTrue(store.identity().isPaired)
+        assertEquals("First Church", store.identity().ownerName)
+    }
 }

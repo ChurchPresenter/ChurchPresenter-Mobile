@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
@@ -185,5 +186,19 @@ class TvScreensTest {
 
         assertEquals(listOf(phone, desktop), picked)
         assertTrue(isShowing("192.168.1.20:8766"), "the last address is ready to connect to again")
+    }
+
+    @Test
+    fun goOnTheKeyboardConnectsAsTheButtonDoes() = runComposeUiTest {
+        val settings = settings()
+        showScreen { TestTvApp(settings) }
+        click(TvTags.HOME_LIVE)
+        awaitThat { exists(TvTags.ADDRESS) }
+
+        type(TvTags.ADDRESS, "127.0.0.1:1")
+        textField(TvTags.ADDRESS).performImeAction()
+
+        awaitThat { exists(TvTags.LIVE) }
+        assertEquals(1, settings.tvLastSource?.port)
     }
 }

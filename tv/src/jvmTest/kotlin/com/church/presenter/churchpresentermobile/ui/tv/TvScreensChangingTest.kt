@@ -3,7 +3,9 @@ package com.church.presenter.churchpresentermobile.ui.tv
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
@@ -189,9 +191,10 @@ class TvScreensChangingTest {
         setContent {
             PairingCard(code)
             IdleCard(title, logo)
-            TvMessage(title)
+            TvMessage(title, Modifier.testTag(MESSAGE))
         }
         assertTrue(isShowing("123456"))
+        assertTrue(exists(MESSAGE))
 
         code = "654321"
         title = ""
@@ -200,5 +203,9 @@ class TvScreensChangingTest {
 
         assertTrue(isShowing("654321"))
         assertFalse(isShowing("First Church"))
+    }
+
+    private companion object {
+        const val MESSAGE = "message"
     }
 }

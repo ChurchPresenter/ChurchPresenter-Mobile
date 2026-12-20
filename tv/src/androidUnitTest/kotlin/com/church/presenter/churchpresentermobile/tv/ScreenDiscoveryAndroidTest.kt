@@ -226,4 +226,15 @@ class ScreenDiscoveryAndroidTest {
         assertFalse(deviceOf(Configuration.UI_MODE_TYPE_NORMAL).isTelevision())
         assertFalse(deviceOf(null).isTelevision())
     }
+
+    @Test
+    fun `an advert outlives the screen that started it without trouble`() {
+        PhoneAdvert.start(8766)
+        assertEquals(1, advertising.size)
+
+        ActivityHolder.detach(activity)
+        PhoneAdvert.stop()
+
+        verify(exactly = 0) { nsd.unregisterService(any()) }
+    }
 }
