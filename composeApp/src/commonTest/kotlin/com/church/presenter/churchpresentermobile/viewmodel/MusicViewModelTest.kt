@@ -110,9 +110,10 @@ class MusicViewModelTest {
         assertEquals(0f, output.level)
     }
 
-    private fun bibleVerse() = SlideDeckBuilder.fromAnnouncement("In the beginning", null, "v").let { deck ->
-        deck.copy(slides = deck.slides.map { it.copy(kind = SlideKind.BIBLE) })
-    }
+    private fun bibleVerse(words: String = "In the beginning") =
+        SlideDeckBuilder.fromAnnouncement(words, null, "v").let { deck ->
+            deck.copy(slides = deck.slides.map { it.copy(kind = SlideKind.BIBLE) })
+        }
 
     @Test
     fun removingTheTrackThatIsPlayingStopsIt() = runVmTest {
@@ -182,5 +183,53 @@ class MusicViewModelTest {
 
         vm.stop()
         advanceUntilIdle()
+    }
+
+    @Test
+    fun theNextVerseFadesMusicStartedOverAnEarlierOne() = runVmTest {
+        val vm = model()
+        engine.setDeck(bibleVerse())
+        vm.play()
+        advanceUntilIdle()
+        assertEquals(MusicState.PLAYING, vm.state.value, "music started over a verse is deliberate")
+
+        engine.setDeck(bibleVerse("And the earth was without form"))
+        advanceUntilIdle()
+
+        assertEquals(MusicState.STOPPED, vm.state.value)
+    }
+
+    @Test
+    fun wordsHeldBackFromTheScreenDoNotFadeTheMusic() = runVmTest {
+        val vm = model()
+        vm.play()
+        runCurrent()
+
+        engine.setLive(false)
+        engine.setDeck(bibleVerse())
+        advanceUntilIdle()
+        assertEquals(MusicState.PLAYING, vm.state.value)
+
+        engine.setLive(true)
+        advanceUntilIdle()
+        assertEquals(MusicState.STOPPED, vm.state.value)
+    }
+
+    @Test
+    fun withNoScreenToWatchTheMusicPlaysUntilItIsStopped() = runVmTest {
+        val vm = MusicViewModel(musicLibrary(), output, presenter = null)
+        vm.play()
+        assertEquals(MusicState.STOPPED, vm.state.value, "nothing to play yet")
+
+        vm.addFiles(listOf(pickedSong("one.mp3")))
+        advanceUntilIdle()
+        vm.setVolume(0.5f)
+        vm.play(vm.tracks.value.single())
+        advanceUntilIdle()
+
+        assertEquals(MusicState.PLAYING, vm.state.value)
+        assertEquals(0.5f, output.level)
+        vm.stop()
+        assertEquals(MusicState.STOPPED, vm.state.value)
     }
 }

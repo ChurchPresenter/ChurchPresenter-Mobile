@@ -40,79 +40,7 @@ class ToastMessageTest {
         return resolved
     }
 
-    private fun songMessage(event: ToastEvent) = resolve { event.songToastMessage() }
     private fun bibleMessage(event: ToastEvent) = resolve { event.bibleToastMessage() }
-
-    // ── The songs tab ────────────────────────────────────────────────────
-
-    @Test
-    fun aSongGoingLiveSaysSo() {
-        assertTrue(songMessage(ToastEvent.SongLive).isNotBlank())
-    }
-
-    @Test
-    fun aFailedRequestSaysSo() {
-        assertTrue(songMessage(ToastEvent.RequestFailed).isNotBlank())
-    }
-
-    @Test
-    fun havingNoSongSelectedSaysSo() {
-        assertTrue(songMessage(ToastEvent.NoSongSelected).isNotBlank())
-    }
-
-    @Test
-    fun aDeniedRequestSaysSo() {
-        assertTrue(songMessage(ToastEvent.RequestDenied).isNotBlank())
-    }
-
-    @Test
-    fun aBlockedSessionSaysSo() {
-        assertTrue(songMessage(ToastEvent.SessionBlocked).isNotBlank())
-    }
-
-    @Test
-    fun aSongAddedToTheScheduleSaysSo() {
-        assertTrue(songMessage(ToastEvent.SongAddedToSchedule("Amazing Grace")).isNotBlank())
-    }
-
-    @Test
-    fun aSongAddedToTheScheduleIsNamed() {
-        // The operator adds several in a row; which one landed matters.
-        assertTrue(songMessage(ToastEvent.SongAddedToSchedule("Amazing Grace")).contains("Amazing Grace"))
-    }
-
-    @Test
-    fun aFailedProjectionSaysWhy() {
-        assertTrue(songMessage(ToastEvent.FailedToProject("timeout")).contains("timeout"))
-    }
-
-    @Test
-    fun aFailedScheduleAddSaysWhy() {
-        assertTrue(songMessage(ToastEvent.FailedToAddSchedule("timeout")).contains("timeout"))
-    }
-
-    @Test
-    fun aRejectedRequestQuotesTheStatus() {
-        assertTrue(songMessage(ToastEvent.RequestRejected(503)).contains("503"))
-    }
-
-    @Test
-    fun aRejectedRequestWithAReasonQuotesIt() {
-        assertTrue(songMessage(ToastEvent.RequestRejectedWithReason("no key")).contains("no key"))
-    }
-
-    @Test
-    fun theSongsTabSaysNothingAboutABibleEvent() {
-        // It belongs to another tab; a snackbar here would be an empty one.
-        assertTrue(songMessage(ToastEvent.BibleLive).isEmpty())
-    }
-
-    @Test
-    fun theSongsTabSaysNothingAboutAnUploadEvent() {
-        assertTrue(songMessage(ToastEvent.UploadFileTooLarge).isEmpty())
-    }
-
-    // ── The Bible tab ────────────────────────────────────────────────────
 
     @Test
     fun aVerseGoingLiveSaysSo() {
@@ -175,8 +103,7 @@ class ToastMessageTest {
     }
 
     @Test
-    fun bothTabsSayTheDesktopIsStillDeciding() {
-        assertTrue(songMessage(ToastEvent.WaitingForDesktop).isNotBlank())
+    fun theBibleTabSaysTheDesktopIsStillDeciding() {
         assertTrue(bibleMessage(ToastEvent.WaitingForDesktop).isNotBlank())
     }
 }

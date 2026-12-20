@@ -1,5 +1,9 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -9,6 +13,9 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SlideKind
@@ -22,6 +29,7 @@ import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.cueFor
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
+import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
@@ -144,5 +152,83 @@ class LocalMediaScreenTest {
         assertTrue(exists(VideoTags.ADD))
         press(VideoTags.row(h.library.videos.value.last().id))
         onNodeWithTag(VideoTags.TITLE).assertTextEquals("Welcome")
+    }
+
+    private val owner = object : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+    }
+
+    @Test
+    fun turningTheTabletKeepsTheVideoLoadedAndLive() = runComposeUiTest {
+        val h = Harness()
+        var twoPane by mutableStateOf(false)
+        var theme by mutableStateOf(ThemeMode.DARK)
+        val pressed = mutableListOf<String>()
+        setContent {
+            AppTheme(themeMode = theme) {
+                CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                    LocalMediaScreen(
+                        h.library,
+                        h.transport,
+                        h.engine,
+                        twoPane = twoPane,
+                        onMenu = { pressed += "menu" },
+                        onSettings = { pressed += "settings" },
+                    )
+                }
+            }
+        }
+        press(VideoTags.row("v1"))
+        press(VideoTags.LIVE)
+
+        twoPane = true
+        theme = ThemeMode.LIGHT
+        waitForIdle()
+
+        onNodeWithTag(VideoTags.TITLE).assertTextEquals("Welcome")
+        assertEquals(SlideKind.VIDEO, h.engine.currentSlide.value.kind)
+        press(UiTags.HEADER_MENU)
+        press(UiTags.HEADER_SETTINGS)
+        assertEquals(listOf("menu", "settings"), pressed)
+
+        press(VideoTags.row("v2"))
+        onNodeWithTag(VideoTags.TITLE).assertTextEquals("Countdown")
+    }
+
+    @Test
+    fun soundMovesToTheHallWhenThePhoneCanNoLongerKeepIt() = runComposeUiTest {
+        val h = Harness()
+        var phoneSound by mutableStateOf(true)
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                LocalMediaScreen(
+                    h.library,
+                    h.transport,
+                    h.engine,
+                    phoneSoundAvailable = phoneSound,
+                    providedViewModel = h.viewModel,
+                )
+            }
+        }
+        press(VideoTags.row("v1"))
+        runOnIdle { h.transport.setSound(VideoSound.PHONE) }
+        waitForIdle()
+        assertEquals(VideoSound.PHONE, h.transport.state.value.sound)
+
+        phoneSound = false
+
+        waitUntil { h.transport.state.value.sound == VideoSound.HALL }
+    }
+
+    @Test
+    fun withNoNetworkAVideoStillPlaysFromItsFile() = runComposeUiTest {
+        val h = Harness()
+        h.library.serveFrom(null)
+        show(h)
+
+        press(VideoTags.row("v1"))
+        press(VideoTags.LIVE)
+
+        assertEquals("file:///data/videos/v1.mp4", h.engine.currentSlide.value.mediaUrl)
     }
 }

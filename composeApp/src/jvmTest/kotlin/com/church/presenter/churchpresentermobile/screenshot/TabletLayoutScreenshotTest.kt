@@ -88,21 +88,6 @@ class TabletLayoutScreenshotTest {
     // ── Songs ────────────────────────────────────────────────────────────
 
     @Test
-    fun songsNothingOpen() = tablet("songs-two-pane__nothing-open") {
-        songsPane(showDetail = false, projecting = false)
-    }
-
-    @Test
-    fun songsWithASongOpen() = tablet("songs-two-pane__song-open") {
-        songsPane(showDetail = true, projecting = false)
-    }
-
-    @Test
-    fun songsWithAVerseLive() = tablet("songs-two-pane__verse-live") {
-        songsPane(showDetail = true, projecting = true)
-    }
-
-    @Test
     fun songsRightToLeft() = tablet(
         "songs-two-pane__right-to-left",
         direction = LayoutDirection.Rtl,
@@ -112,22 +97,22 @@ class TabletLayoutScreenshotTest {
         // because which edge it lands on is the whole point.
         Row(Modifier.fillMaxSize()) {
             NavRail(selectedTab = AppTab.SONGS, onTabSelected = {}, tabs = AppTab.forMode(AppMode.REMOTE))
-            songsPane(showDetail = true, projecting = true)
+            songsPane()
         }
     }
 
     @Composable
-    private fun songsPane(showDetail: Boolean, projecting: Boolean) {
+    private fun songsPane() {
         SongsTwoPane(
-            showDetail = showDetail,
-            detailTitle = "Amazing Grace".takeIf { showDetail },
+            showDetail = true,
+            detailTitle = "Amazing Grace",
             detailSubtitle = "Hymns",
             onMenu = {},
             onSettings = {},
             listPane = {
                 SongsListScreen(
                     songs = songs,
-                    selectedSong = songs.first().takeIf { showDetail },
+                    selectedSong = songs.first(),
                     isLoading = false,
                     error = null,
                     searchQuery = "",
@@ -147,8 +132,8 @@ class TabletLayoutScreenshotTest {
                     detail = amazingGraceDetail,
                     isLoading = false,
                     error = null,
-                    selectedVerseIndex = 1.takeIf { projecting },
-                    isProjecting = projecting,
+                    selectedVerseIndex = 1,
+                    isProjecting = true,
                     onVerseSelected = {},
                     onToggleProjecting = {},
                     onAddToSchedule = {},

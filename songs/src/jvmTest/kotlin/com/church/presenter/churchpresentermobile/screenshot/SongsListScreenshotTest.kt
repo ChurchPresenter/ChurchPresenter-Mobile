@@ -107,7 +107,7 @@ class SongsListScreenshotTest {
     @Test
     fun onATabletWidth() = screenshot(
         "songs-list__tablet",
-        width = Screenshots.TABLET_WIDTH,
+        width = TABLET_WIDTH,
         content = songsList(),
     )
 }

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -94,5 +95,15 @@ class SongsListContentTest {
         showSongs(songs = emptyList())
 
         assertTrue(exists(UiTags.SONGS_EMPTY_NO_SONGS))
+    }
+
+    @Test
+    fun songsAreInNumberOrderWithUnnumberedOnesLast() = runComposeUiTest {
+        showSongs(songs = listOf(song("10", "Tenth"), song("A1", "Appendix", book = null), song("2", "Second", " ")))
+
+        val tops = listOf(card("2", " "), card("10"), card("A1", null)).map { tagged(it).fetchSemanticsNode() }
+            .map { it.boundsInRoot.top }
+
+        assertEquals(tops.sorted(), tops)
     }
 }

@@ -1,10 +1,19 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -387,5 +396,34 @@ class LocalPhotosScreenTest {
         val library = photoLibraryWith(3)
 
         assertEquals(listOf("p0", "p1", "p2"), library.photos.value.map { it.id })
+    }
+
+    @Test
+    fun theScreenOnItsOwnProjectsAPhotoAndTakesItDownAgain() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val library = photoLibraryWith(2)
+        val owner = object : ViewModelStoreOwner {
+            override val viewModelStore = ViewModelStore()
+        }
+        var theme by mutableStateOf(ThemeMode.DARK)
+        setContent {
+            AppTheme(themeMode = theme) {
+                CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                    LocalPhotosScreen(library, f.engine)
+                }
+            }
+        }
+        awaitThat { exists(StandaloneTags.photo("p0")) }
+        click(StandaloneTags.photo("p0"))
+        awaitThat { exists(StandaloneTags.photoLive("p0")) }
+
+        theme = ThemeMode.LIGHT
+        waitForIdle()
+        click(StandaloneTags.photo("p1"))
+        awaitThat { exists(StandaloneTags.photoLive("p1")) }
+        assertFalse(exists(StandaloneTags.photoLive("p0")))
+
+        click(StandaloneTags.PHOTOS_CLEAR)
+        awaitThat { !exists(StandaloneTags.photoLive("p1")) }
     }
 }

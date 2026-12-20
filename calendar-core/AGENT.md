@@ -20,9 +20,10 @@ particular to this module.
 | `calendar/sync/ClientKeySource.kt` | the relay key, from Remote Config |
 | `calendar/sync/CalendarSyncTrigger.kt` | when a sync runs |
 | `calendar/sync/SongCatalogStore.kt` | the song catalogue the calendar's rows refer to |
+| `viewmodel/PlanningSources.kt` | `PlanningSongs` and `PlanningBible`, where the calendar's pickers read songs and passages from; the catalogs implement them |
 
-The packages are the ones these files had in `:composeApp` (`…churchpresentermobile.calendar` and
-`.calendar.sync`), so moving them changed no call site. Keep them.
+The packages are the ones these files had in `:composeApp` (`…churchpresentermobile.calendar`,
+`.calendar.sync` and `.viewmodel`), so moving them changed no call site. Keep them.
 
 ## Rules
 
