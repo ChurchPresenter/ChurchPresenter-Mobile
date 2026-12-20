@@ -2,7 +2,6 @@ package com.church.presenter.churchpresentermobile.present
 
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
-import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -10,6 +9,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+
+private const val EXTERNAL_DISPLAY_SINK_ID = "external_display"
 
 class SinkRegistryTest {
 

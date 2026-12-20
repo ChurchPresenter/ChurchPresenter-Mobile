@@ -49,7 +49,7 @@ class NowShowingTest {
     }
 
     @Test
-    fun `the deck names it, like a track title`() {
+    fun `the deck names it like a track title`() {
         assertEquals("Amazing Grace", nowShowing("Amazing Grace", verse())?.title)
     }
 
@@ -90,7 +90,7 @@ class NowShowingTest {
     }
 
     @Test
-    fun `output held back is off, even when also blanked`() {
+    fun `output held back is off even when also blanked`() {
         // Nothing reaches the room either way; "off" is the one to fix first.
         assertEquals(ScreenState.OFF, nowShowing("Amazing Grace", verse(isLive = false, isBlank = true))?.state)
     }
@@ -113,7 +113,7 @@ class NowShowingTest {
     }
 
     @Test
-    fun `a black backdrop is pictured black, not as the theme's gradient`() {
+    fun `a black backdrop is pictured black not as the theme's gradient`() {
         val showing = assertNotNull(nowShowing("Amazing Grace", verse(backdrop = SlideBackdrop.BLACK)))
 
         assertEquals("#000000", showing.backgroundTop)
@@ -128,7 +128,7 @@ class NowShowingTest {
     // ── Following the engine ─────────────────────────────────────────────
 
     @Test
-    fun `every step reaches the shade, and a repeat does not`() = runTest {
+    fun `every step reaches the shade and a repeat does not`() = runTest {
         val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry())
         val reported = mutableListOf<NowShowing?>()
         val job = launch { reportNowShowing(engine) { reported += it } }
