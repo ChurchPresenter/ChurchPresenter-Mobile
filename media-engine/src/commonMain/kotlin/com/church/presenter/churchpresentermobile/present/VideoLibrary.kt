@@ -16,7 +16,7 @@ private const val TAG = "VideoLibrary"
 const val VIDEO_ROUTE = "video"
 
 /** The document listing every imported video, next to the song library. */
-internal const val VIDEO_INDEX_FILE = "videos.json"
+const val VIDEO_INDEX_FILE = "videos.json"
 
 /** Extensions a phone, a TV and a browser can all be expected to play. */
 val VIDEO_IMPORT_EXTENSIONS: Set<String> = setOf("mp4", "m4v", "mov", "webm")

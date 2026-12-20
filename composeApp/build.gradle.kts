@@ -867,6 +867,7 @@ kotlin {
             implementation(project(":icons"))
             implementation(project(":local-content"))
             implementation(project(":media"))
+            implementation(project(":media-engine"))
             implementation(project(":qa"))
             implementation(project(":schedule"))
             implementation(project(":settings-pages"))

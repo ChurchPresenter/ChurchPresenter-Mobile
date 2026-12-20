@@ -1,8 +1,8 @@
 package com.church.presenter.churchpresentermobile.present
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
-import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import com.church.presenter.churchpresentermobile.util.clearAppContext
 import com.church.presenter.churchpresentermobile.util.initAppContext
 import io.mockk.every
@@ -33,6 +33,12 @@ class VideoFilesAndroidTest {
     fun cleanUp() {
         unmockkAll()
         dir.deleteRecursively()
+    }
+
+    /** An app whose private files are in [files], or that has nowhere for them yet. */
+    private fun contextKeeping(files: File?): Context = mockk {
+        every { applicationContext } returns this@mockk
+        every { filesDir } returns files
     }
 
     private fun retrieverReturns(
@@ -161,7 +167,7 @@ class VideoFilesAndroidTest {
 
     @Test
     fun `pictures and videos are kept in the app's own storage and found again`() {
-        initAppContext(RecordingContext(files = dir))
+        initAppContext(contextKeeping(dir))
         try {
             val photo = byteArrayOf(1, 2, 3)
             assertNotNull(createPhotoFiles()).write("p1", photo)
@@ -176,7 +182,7 @@ class VideoFilesAndroidTest {
 
     @Test
     fun `an app whose storage is not ready keeps nothing rather than crashing`() {
-        initAppContext(RecordingContext(files = null))
+        initAppContext(contextKeeping(null))
         try {
             assertNull(createVideoFiles())
             assertNull(createPhotoFiles())

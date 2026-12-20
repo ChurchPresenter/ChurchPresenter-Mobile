@@ -2,7 +2,7 @@ package com.church.presenter.churchpresentermobile.present
 
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
-import com.church.presenter.churchpresentermobile.model.getAppContext
+import com.church.presenter.churchpresentermobile.util.appContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -22,7 +22,7 @@ private const val THREE_QUARTER_TURN = 270
 
 /** The app's private files directory — no permissions needed, cleared on uninstall. */
 internal actual fun videoStorageDirectory(): String? =
-    getAppContext()?.filesDir?.let { File(it, DIRECTORY).apply { mkdirs() } }?.absolutePath
+    appContext()?.filesDir?.let { File(it, DIRECTORY).apply { mkdirs() } }?.absolutePath
 
 internal actual fun readFileRange(path: String, offset: Long, length: Int): ByteArray? {
     val file = File(path)
