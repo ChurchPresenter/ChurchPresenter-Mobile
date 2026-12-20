@@ -198,9 +198,9 @@ private fun NoticeRow(
     isLive: Boolean,
     onProject: () -> Unit,
     onClear: () -> Unit,
-    modifier: Modifier = Modifier,
-    projectModifier: Modifier = Modifier,
-    clearModifier: Modifier = Modifier,
+    modifier: Modifier,
+    projectModifier: Modifier,
+    clearModifier: Modifier,
 ) {
     val colors = LocalAppColors.current
     Column(

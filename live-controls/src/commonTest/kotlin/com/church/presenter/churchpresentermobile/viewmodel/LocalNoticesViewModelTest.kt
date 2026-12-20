@@ -191,7 +191,7 @@ class LocalNoticesViewModelTest {
     // ── Remote mode ──────────────────────────────────────────────────────
 
     @Test
-    fun `with no presenter, projecting does nothing at all`() = runVmTest {
+    fun `with no presenter projecting does nothing at all`() = runVmTest {
         // Remote mode has no local presenter — the press must not mark a notice
         // live when nothing can possibly be showing it.
         val f = Fixture(notices = listOf(welcome), withPresenter = false)
@@ -206,7 +206,7 @@ class LocalNoticesViewModelTest {
     }
 
     @Test
-    fun `with no presenter, clearing is still safe`() = runVmTest {
+    fun `with no presenter clearing is still safe`() = runVmTest {
         val f = Fixture(notices = listOf(welcome), withPresenter = false)
         try {
             f.viewModel.clear()

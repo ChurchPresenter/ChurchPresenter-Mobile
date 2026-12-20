@@ -1,14 +1,18 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
@@ -187,5 +191,61 @@ class LiveControlsChangingTest {
     private fun ComposeUiTest.pressSaved(name: String) {
         click(LookTags.savedTheme(name))
         waitForIdle()
+    }
+
+    @Test
+    fun theBarAndChipKeepTheLiveSlideWhenTheShellHandsThemNewPieces() = runComposeUiTest {
+        val f = StandaloneFixture()
+        var photos by mutableStateOf(photoLibraryWith(1))
+        var videos by mutableStateOf(videoLibraryWith("Waves"))
+        var kept by mutableStateOf(settings)
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                    Column {
+                        LiveChip(f.engine, f.registry, kept, {}, Modifier.testTag("chip"), photos, videos)
+                        LiveBar(f.engine, f.registry, kept, {}, {}, Modifier.padding(1.dp), photos, videos)
+                    }
+                }
+            }
+        }
+        f.load("First slide", "Second slide")
+        awaitThat { exists(StandaloneTags.LIVE_BAR) }
+        click(StandaloneTags.LIVE_BAR_NEXT)
+        awaitThat { isShowing("2/2") }
+
+        photos = photoLibraryWith(2)
+        videos = videoLibraryWith("Waves", "Clouds")
+        kept = AppSettings(InMemorySettingsStorage())
+        waitForIdle()
+
+        assertTrue(isShowing("2/2"))
+        assertEquals("Second slide", f.liveText)
+    }
+
+    @Test
+    fun theLiveViewDrivesWhicheverEngineItIsGiven() = runComposeUiTest {
+        val fixtures = List(2) { StandaloneFixture() }
+        val models = fixtures.map { StandaloneViewModel(it.engine, it.registry, settings, null) }
+        var shown by mutableStateOf(0)
+        var cleared = 0
+        fixtures.forEach { it.load("First slide", "Second slide") }
+        setContent { AppTheme(themeMode = ThemeMode.DARK) { LiveViewContent(models[shown]) { cleared++ } } }
+        awaitThat { exists(StandaloneTags.section(1)) }
+
+        shown = 1
+        waitForIdle()
+        click(StandaloneTags.NEXT)
+        awaitThat { fixtures[1].liveText == "Second slide" }
+        click(StandaloneTags.PREV)
+        awaitThat { fixtures[1].liveText == "First slide" }
+        click(StandaloneTags.LIVE)
+        awaitThat { !fixtures[1].engine.isLive.value }
+        click(StandaloneTags.CLEAR)
+        awaitThat { fixtures[1].engine.deck.value.isEmpty }
+
+        assertEquals(1, cleared)
+        assertTrue(fixtures[0].engine.isLive.value)
+        assertEquals("First slide", fixtures[0].liveText, "the engine left behind is untouched")
     }
 }

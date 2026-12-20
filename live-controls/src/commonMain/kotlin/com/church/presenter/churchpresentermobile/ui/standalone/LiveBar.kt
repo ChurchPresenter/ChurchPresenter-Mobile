@@ -332,7 +332,7 @@ internal fun LiveViewContent(viewModel: StandaloneViewModel, onCleared: () -> Un
 
 /** The real renderer, small — the same pixels the room sees, not a mock-up. */
 @Composable
-private fun Thumbnail(slide: Slide, width: Dp, modifier: Modifier = Modifier) {
+private fun Thumbnail(slide: Slide, width: Dp, modifier: Modifier) {
     val colors = LocalAppColors.current
     Box(
         modifier = modifier
@@ -363,7 +363,7 @@ private fun StateLabel(isLive: Boolean, isBlank: Boolean) {
  * the state worth a glance before the service starts.
  */
 @Composable
-private fun ScreensDot(sinks: List<SinkStatus>, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ScreensDot(sinks: List<SinkStatus>, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     val connected = sinks.any { it.isAttached }
     val label = stringResource(Res.string.cd_live_screens)
@@ -385,33 +385,24 @@ private fun ScreensDot(sinks: List<SinkStatus>, onClick: () -> Unit, modifier: M
     }
 }
 
-/**
- * One of the bar's buttons. Not [com.church.presenter.churchpresentermobile.ui.IconTileButton],
- * which has no disabled state — ◀ at the first slide must read as unavailable,
- * not as a button that does nothing.
- */
+/** The bar's Blank button, filled in while the screen is blanked. */
 @Composable
 private fun BarButton(
     icon: ImageVector,
     label: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    active: Boolean = false,
+    modifier: Modifier,
+    active: Boolean,
 ) {
     val colors = LocalAppColors.current
-    val tint = when {
-        active -> colors.background
-        enabled -> colors.text
-        else -> colors.text.copy(alpha = 0.3f)
-    }
+    val tint = if (active) colors.background else colors.text
     Box(
         modifier = modifier
             .size(34.dp)
             .clip(AppTheme.shapes.radius12)
             .background(if (active) colors.text else colors.surface)
             .border(1.dp, colors.border, AppTheme.shapes.radius12)
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(imageVector = icon, contentDescription = label, tint = tint, modifier = Modifier.size(18.dp))

@@ -33,8 +33,7 @@ The packages are the ones these files had before they moved, so moving them chan
 - **A failed attach says why** on the output's row and leaves the other outputs running.
 - **Never hold a video in memory**: it is served a range at a time.
 
-What chooses and controls the output stays in the app: `LiveBar`, `LookSheet`, `OutputTargets`,
-`DisplaySettingsPage`, `CameraControls`.
+What chooses and controls the output is `:live-controls`.
 
 ## Tests
 

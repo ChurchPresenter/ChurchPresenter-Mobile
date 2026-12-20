@@ -228,15 +228,20 @@ class PresentationForegroundService : Service() {
             // every slide change did it inline (see LatestOnly).
             renderer.submit(
                 work = { runCatching { buildPresentationNotification(context, url, nowShowing, media) } },
-                deliver = { built ->
-                    // Re-checked on the main thread, where onDestroy runs: an ongoing
-                    // notification posted after the service stopped could not be swiped away.
-                    if (!running) return@submit
-                    built.mapCatching {
-                        context.getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, it)
-                    }.onFailure { Logger.e(TAG, "could not update the notification: ${it.message}") }
-                },
+                deliver = { built -> post(context, built) },
             )
+        }
+
+        /**
+         * Puts up a notification that has finished drawing. Re-checks the service on the
+         * main thread, where onDestroy runs: an ongoing notification posted after it
+         * stopped could not be swiped away. `internal` so that can be tested.
+         */
+        internal fun post(context: Context, built: Result<Notification>) {
+            if (!running) return
+            built.mapCatching {
+                context.getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, it)
+            }.onFailure { Logger.e(TAG, "could not update the notification: ${it.message}") }
         }
 
         /** What the notification's Close button sends this service. */

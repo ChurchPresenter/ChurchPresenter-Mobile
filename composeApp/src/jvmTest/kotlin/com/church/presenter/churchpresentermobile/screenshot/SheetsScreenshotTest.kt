@@ -3,8 +3,6 @@ package com.church.presenter.churchpresentermobile.screenshot
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.library.LocalBibleRepository
 import com.church.presenter.churchpresentermobile.model.AppSettings
-import com.church.presenter.churchpresentermobile.model.SlideTextSize
-import com.church.presenter.churchpresentermobile.model.SlideTheme
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -12,7 +10,6 @@ import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.library.SyncSheet
 import com.church.presenter.churchpresentermobile.ui.library.libraryOf
 import com.church.presenter.churchpresentermobile.ui.library.song
-import com.church.presenter.churchpresentermobile.ui.standalone.LookSheet
 import kotlin.test.Test
 
 /**
@@ -39,20 +36,6 @@ class SheetsScreenshotTest {
             settings = settings(),
             sender = FakeWsSender(),
             addressForm = { DesktopAddressFields(settings = settings()) },
-            onDismiss = {},
-        )
-    }
-
-    @Test
-    fun lookSheet() = screenshot("look-sheet__opened", dialog = true) {
-        LookSheet(
-            theme = SlideTheme(),
-            onThemeChange = {},
-            showChords = false,
-            onShowChordsChange = {},
-            textSize = SlideTextSize.MEDIUM,
-            onTextSizeChange = {},
-            onSaveTheme = {},
             onDismiss = {},
         )
     }

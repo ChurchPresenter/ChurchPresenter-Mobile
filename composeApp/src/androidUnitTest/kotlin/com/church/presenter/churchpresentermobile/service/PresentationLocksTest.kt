@@ -1,6 +1,7 @@
 package com.church.presenter.churchpresentermobile.service
 
 import android.app.Notification
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.net.wifi.WifiManager
@@ -207,5 +208,40 @@ class PresentationLocksTest {
 
         service.onStartCommand(Intent(), 0, 1)
         service.onDestroy()
+    }
+
+    @Test
+    fun `a new slide redraws the notification only while the service runs`() {
+        val drawn = mockk<Notification>()
+        val manager = mockk<NotificationManager>(relaxed = true)
+        val context = mockk<Context>(relaxed = true) {
+            every { getSystemService(NotificationManager::class.java) } returns manager
+        }
+        val started = Started()
+
+        started.start()
+        PresentationForegroundService.post(context, Result.success(drawn))
+        verify(exactly = 1) { manager.notify(any(), drawn) }
+
+        // The drawing finished after the service stopped: posting it would leave it stuck.
+        started.service.onDestroy()
+        PresentationForegroundService.post(context, Result.success(drawn))
+        verify(exactly = 1) { manager.notify(any(), drawn) }
+    }
+
+    @Test
+    fun `a notification that cannot be drawn or posted leaves the service running`() {
+        val context = mockk<Context>(relaxed = true) {
+            every { getSystemService(NotificationManager::class.java) } returns null
+        }
+        val started = Started()
+        started.start()
+
+        PresentationForegroundService.show(context, null)
+        PresentationForegroundService.post(context, Result.failure(IllegalStateException("no memory")))
+        PresentationForegroundService.post(context, Result.success(mockk()))
+
+        verify(exactly = 0) { started.service.stopSelf() }
+        started.service.onDestroy()
     }
 }

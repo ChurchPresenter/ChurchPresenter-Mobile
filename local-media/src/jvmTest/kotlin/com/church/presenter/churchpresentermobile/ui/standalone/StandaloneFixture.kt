@@ -21,7 +21,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * A real engine with a fake screen behind it, and libraries already holding something: a copy of what
- * these tests use of :composeApp's StandaloneHarness.kt. Change both together.
+ * these tests use of :live-controls' StandaloneHarness.kt. Change both together.
  */
 internal class StandaloneFixture {
     val registry = SinkRegistry()

@@ -117,7 +117,7 @@ fun NavRail(
 
 /** Cross + wordmark, stacked the way the design's rail header stacks them. */
 @Composable
-private fun BrandMark(modifier: Modifier = Modifier) {
+private fun BrandMark(modifier: Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier.testTag(UiTags.NAV_RAIL_BRAND),

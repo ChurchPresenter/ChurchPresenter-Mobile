@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import com.church.presenter.churchpresentermobile.getPlatform
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.QrScanButton
@@ -44,20 +45,21 @@ internal fun TabScreen(tab: AppTab, scope: ShellScope, pane: PaneActions) {
 private fun LocalMediaTab(scope: ShellScope, pane: PaneActions) {
     val presentation = scope.dependencies.presentation
     val outputs by presentation.outputs.statuses.collectAsState()
-    // iOS moves the sound to an external display with the picture.
-    val soundIsOnTheDisplay = getPlatform().os == "ios" &&
-        outputs.any { it.id == EXTERNAL_DISPLAY_SINK_ID && it.isAttached }
     LocalMediaScreen(
         library = presentation.videos,
         transport = presentation.videoTransport,
         engine = presentation.engine,
-        phoneSoundAvailable = !soundIsOnTheDisplay,
+        phoneSoundAvailable = !soundIsOnTheDisplay(getPlatform().os, outputs),
         twoPane = scope.window.twoPane,
         onMenu = pane.onMenu,
         onSettings = pane.onSettings,
         modifier = Modifier.fillMaxSize(),
     )
 }
+
+/** Whether a video is heard from the screen rather than this phone: iOS moves the sound there with the picture. */
+internal fun soundIsOnTheDisplay(os: String, outputs: List<SinkStatus>): Boolean =
+    os == "ios" && outputs.any { it.id == EXTERNAL_DISPLAY_SINK_ID && it.isAttached }
 
 @Composable
 private fun NoticesTab(scope: ShellScope) {

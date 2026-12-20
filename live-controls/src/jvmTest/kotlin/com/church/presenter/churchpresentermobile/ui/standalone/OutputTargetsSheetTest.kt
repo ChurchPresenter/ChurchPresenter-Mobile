@@ -1,10 +1,15 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.model.MirroringRoute
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
+import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
@@ -341,5 +346,37 @@ class OutputTargetsSheetTest {
         showScreen { OutputTargetsContent(listOf(external(state = SinkState.ATTACHING))) }
 
         assertTrue(isShowing("External display"))
+    }
+
+    // ── What only some phones are told ───────────────────────────────────
+
+    @Test
+    fun aPhoneThatMirrorsIsToldHowUntilAScreenIsConnected() = runComposeUiTest {
+        var route by mutableStateOf(MirroringRoute.AIRPLAY)
+        var screen by mutableStateOf(external())
+        showScreen { OutputTargetsContent(listOf(browser(), screen), route = route) }
+        assertTrue(exists(StandaloneTags.OUTPUTS_GUIDANCE))
+
+        screen = external(SinkState.ATTACHED)
+        awaitThat { !exists(StandaloneTags.OUTPUTS_GUIDANCE) }
+
+        screen = external(SinkState.DETACHED)
+        route = MirroringRoute.CAST
+        awaitThat { exists(StandaloneTags.OUTPUTS_GUIDANCE) }
+
+        route = MirroringRoute.NONE
+        awaitThat { !exists(StandaloneTags.OUTPUTS_GUIDANCE) }
+    }
+
+    @Test
+    fun aPhoneThatServesOnlyWhileOpenWarnsBesideTheAddress() = runComposeUiTest {
+        var foregroundOnly by mutableStateOf(true)
+        showScreen { OutputTargetsContent(listOf(browser()), foregroundOnly = foregroundOnly) }
+        assertTrue(exists(StandaloneTags.OUTPUTS_FOREGROUND))
+
+        foregroundOnly = false
+
+        awaitThat { !exists(StandaloneTags.OUTPUTS_FOREGROUND) }
+        assertTrue(exists(StandaloneTags.sinkUrl("browser")))
     }
 }

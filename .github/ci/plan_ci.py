@@ -41,6 +41,7 @@ MODULES = [
     ("dictionary", "Dictionary", 1.0, [":dictionary:jacocoTestCoverageVerification"]),
     ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
     ("http-client", "HTTP client", 0.3, [":http-client:jacocoTestCoverageVerification"]),
+    ("live-controls", "Live controls", 2, [":live-controls:jacocoTestCoverageVerification"]),
     ("live-output", "Live output", 1.5, [":live-output:jacocoTestCoverageVerification"]),
     ("local-content", "Local content", 1, [":local-content:jacocoTestCoverageVerification"]),
     ("local-media", "Local media", 1.5, [":local-media:jacocoTestCoverageVerification"]),

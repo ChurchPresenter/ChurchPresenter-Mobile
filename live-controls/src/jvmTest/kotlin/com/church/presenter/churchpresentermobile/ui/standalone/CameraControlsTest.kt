@@ -6,6 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -50,5 +53,18 @@ class CameraControlsTest {
         waitForIdle()
 
         assertTrue(onAllNodesWithText("Amazing grace").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    @Test
+    fun aTapAnywhereClosesTheFullScreenView() = runComposeUiTest {
+        setContent { CameraFullScreenButton(slide) }
+        onNodeWithTag(StandaloneTags.CAMERA_FULL_SCREEN).performClick()
+        waitForIdle()
+        assertTrue(onAllNodesWithText("Amazing grace").fetchSemanticsNodes().isNotEmpty())
+
+        onNode(hasClickAction() and hasAnyDescendant(hasText("Amazing grace")), useUnmergedTree = true).performClick()
+        waitForIdle()
+
+        assertTrue(onAllNodesWithText("Amazing grace").fetchSemanticsNodes().isEmpty())
     }
 }

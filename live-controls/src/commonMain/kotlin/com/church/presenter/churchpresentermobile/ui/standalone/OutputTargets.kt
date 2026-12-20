@@ -66,9 +66,16 @@ import org.jetbrains.compose.resources.vectorResource
  * once before a service, so it lives in Settings now; the live bar's status dot
  * is the shortcut back here. It does not scroll on its own — the settings page
  * around it does.
+ *
+ * `internal`, with the platform's answers as parameters, so what an iPhone is told can be tested here.
  */
 @Composable
-internal fun OutputTargetsContent(sinks: List<SinkStatus>, modifier: Modifier = Modifier) {
+internal fun OutputTargetsContent(
+    sinks: List<SinkStatus>,
+    modifier: Modifier = Modifier,
+    route: MirroringRoute = mirroringRoute,
+    foregroundOnly: Boolean = isForegroundOnlyServer,
+) {
     val colors = LocalAppColors.current
     run {
         Column(
@@ -99,13 +106,13 @@ internal fun OutputTargetsContent(sinks: List<SinkStatus>, modifier: Modifier = 
                     // Only the browser sink has an address worth showing; the
                     // external display has nothing for the user to type.
                     status.webUrl()?.let { url ->
-                        DisplayUrlCard(url, Modifier.testTag(StandaloneTags.sinkUrl(status.id)))
+                        DisplayUrlCard(url, foregroundOnly, Modifier.testTag(StandaloneTags.sinkUrl(status.id)))
                     }
                     // Guidance belongs under the row it explains, and only while
                     // that row has nothing connected — once the TV is showing the
                     // slide, instructions for connecting it are just noise.
-                    if (status.needsMirroringGuidance()) {
-                        MirroringGuidanceCard(Modifier.testTag(StandaloneTags.OUTPUTS_GUIDANCE))
+                    if (status.needsMirroringGuidance(route)) {
+                        MirroringGuidanceCard(Modifier.testTag(StandaloneTags.OUTPUTS_GUIDANCE), route)
                     }
                 }
             }
@@ -119,10 +126,10 @@ internal fun OutputTargetsContent(sinks: List<SinkStatus>, modifier: Modifier = 
  * [MirroringRoute.NONE] platforms are excluded: with nothing to point the
  * operator at, a card would only say "connect a screen" twice.
  */
-private fun SinkStatus.needsMirroringGuidance(): Boolean =
+private fun SinkStatus.needsMirroringGuidance(route: MirroringRoute): Boolean =
     id == EXTERNAL_DISPLAY_SINK_ID &&
         !isAttached &&
-        mirroringRoute != MirroringRoute.NONE
+        route != MirroringRoute.NONE
 
 /**
  * How to get a TV attached, in the platform's own words.
@@ -175,7 +182,7 @@ internal fun MirroringGuidanceCard(
  * across a room and with a QR for anyone holding a phone.
  */
 @Composable
-private fun DisplayUrlCard(url: String, modifier: Modifier = Modifier) {
+private fun DisplayUrlCard(url: String, foregroundOnly: Boolean, modifier: Modifier) {
     val colors = LocalAppColors.current
     Column(
         modifier = modifier
@@ -202,11 +209,12 @@ private fun DisplayUrlCard(url: String, modifier: Modifier = Modifier) {
             color = colors.muted,
             style = AppTheme.typography.caption,
         )
-        if (isForegroundOnlyServer) {
+        if (foregroundOnly) {
             Text(
                 text = stringResource(Res.string.outputs_ios_foreground_warning),
                 color = colors.warning,
                 style = AppTheme.typography.caption,
+                modifier = Modifier.testTag(StandaloneTags.OUTPUTS_FOREGROUND),
             )
         }
     }
@@ -217,7 +225,7 @@ private fun SinkStatus.webUrl(): String? =
     detail?.takeIf { isAttached && it.startsWith("http://") }
 
 @Composable
-private fun SinkRow(status: SinkStatus, modifier: Modifier = Modifier) {
+private fun SinkRow(status: SinkStatus, modifier: Modifier) {
     val colors = LocalAppColors.current
     val tint = when (status.state) {
         SinkState.ATTACHED -> colors.accent

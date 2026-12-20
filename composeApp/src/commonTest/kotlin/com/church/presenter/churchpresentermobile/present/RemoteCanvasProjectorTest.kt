@@ -13,9 +13,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -121,5 +123,20 @@ class RemoteCanvasProjectorTest {
         )
         assertEquals(CanvasShowResult.FAILED, showResultOf(HttpStatusCode.Unauthorized, ""))
         assertEquals(CanvasShowResult.UNSUPPORTED, showResultOf(HttpStatusCode.NotFound, "Not Found"))
+    }
+
+    @Test
+    fun `without a key none is sent`() = runTest {
+        settings.apiKey = ""
+        projector().show(byteArrayOf(1), "#000000", "", takeOver = true)
+        assertFalse(requests.single().headers.contains("X-Api-Key"))
+    }
+
+    @Test
+    fun `leaving the canvas mid-request is not reported as a failure`() = runTest {
+        val left = HttpClient(MockEngine { throw CancellationException("left the canvas") })
+        val projector = RemoteCanvasProjector(settings, live, left)
+        assertFailsWith<CancellationException> { projector.show(byteArrayOf(1), "#000000", "", takeOver = true) }
+        assertFailsWith<CancellationException> { projector.stop() }
     }
 }
