@@ -12,6 +12,7 @@ kotlin {
             api(project(":core-models"))
             api(project(":settings"))
             implementation(libs.androidx.lifecycle.viewmodelCompose)
+            implementation(libs.coil.compose)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
@@ -31,7 +32,6 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
-            implementation(libs.coil.compose)
             implementation(libs.ktor.server.cio)
             implementation(libs.ktor.server.core)
             implementation(project(":signage-core"))

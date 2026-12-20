@@ -143,18 +143,19 @@ private fun PlayingItem(item: PlaylistItem, file: File?, onVideoEnded: () -> Uni
 @Composable
 private fun VideoItem(uri: String, onEnded: () -> Unit) {
     AndroidView(
-        factory = { context ->
-            VideoView(context).apply {
-                setVideoURI(uri.toUri())
-                setOnPreparedListener { it.start() }
-                setOnCompletionListener { onEnded() }
-                // A stream that will not play is passed over, never left as an error dialog.
-                setOnErrorListener { _, _, _ ->
-                    onEnded()
-                    true
-                }
-            }
-        },
+        factory = { context -> VideoView(context).apply { play(uri, onEnded) } },
         modifier = Modifier.fillMaxSize(),
     )
+}
+
+/** Plays [uri], calling [onEnded] when it is over. `internal` only so a test can do it without a window. */
+internal fun VideoView.play(uri: String, onEnded: () -> Unit) {
+    setVideoURI(uri.toUri())
+    setOnPreparedListener { it.start() }
+    setOnCompletionListener { onEnded() }
+    // A stream that will not play is passed over, never left as an error dialog.
+    setOnErrorListener { _, _, _ ->
+        onEnded()
+        true
+    }
 }

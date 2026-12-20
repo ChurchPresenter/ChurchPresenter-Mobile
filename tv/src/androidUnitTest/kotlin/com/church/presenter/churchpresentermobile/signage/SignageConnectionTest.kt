@@ -10,6 +10,7 @@ import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -261,5 +262,33 @@ class SignageConnectionTest {
         session.incoming.close()
 
         assertEquals(SessionNext.STAY, session.result.await())
+    }
+
+    @Test
+    fun `a slow connection holds messages back and loses none`() = runTest {
+        // Both ways unbuffered: each side waits for the other at every message.
+        val incoming = Channel<Frame>()
+        val outgoing = Channel<Frame>()
+        val session = async { connection().session("a:1", paired(), incoming, outgoing) }
+        val heard = ArrayList<PlayerMessage>()
+        val listening = backgroundScope.launch {
+            for (frame in outgoing) {
+                delay(50)
+                heard += message((frame as Frame.Text).readText())
+            }
+        }
+        incoming.send(server(ServerMessage.Identify(seconds = 5)))
+        player.outgoing.send(PlayerMessage.Preview("jpeg", 480, 270, 0))
+        advanceTimeBy(60_200)
+
+        incoming.send(server(ServerMessage.Wipe))
+        incoming.send(server(ServerMessage.Released))
+
+        assertEquals(SessionNext.RECONNECT, session.await())
+        listening.cancel()
+        assertIs<PlayerMessage.Hello>(heard.first())
+        assertEquals(2, heard.count { it is PlayerMessage.Status })
+        assertEquals(1, heard.count { it is PlayerMessage.Preview })
+        assertEquals(listOf("a:1", "a:1"), synced, "once on connecting and once after the wipe")
     }
 }

@@ -115,7 +115,7 @@ class TvInfoOverlayTest {
     @Test
     fun holdingOkShowsTheCardForAWhileAndAPressDoesNot() = runComposeUiTest {
         mainClock.autoAdvance = false
-        showScreen { TvLiveScreen(TvSource("Pixel", "127.0.0.1", 1)) }
+        showScreen { TvLiveScreen(TvSource("Pixel", "127.0.0.1", 1), slideWords) }
         mainClock.advanceTimeBy(100)
 
         tagged(TvTags.LIVE).performKeyInput { pressKey(Key.Enter) }

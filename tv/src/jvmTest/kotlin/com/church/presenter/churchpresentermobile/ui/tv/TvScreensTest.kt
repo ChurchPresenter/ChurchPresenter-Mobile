@@ -8,6 +8,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
+import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
 import com.church.presenter.churchpresentermobile.tv.LiveState
 import com.church.presenter.churchpresentermobile.tv.SourceKind
@@ -76,6 +77,15 @@ class TvScreensTest {
             waitForIdle()
             assertTrue(exists(TvTags.LIVE), "$state")
         }
+    }
+
+    @Test
+    fun aTvDrawsTheGradientRatherThanItsOwnCamera() {
+        val camera = Slide(body = "Amazing grace", backdrop = SlideBackdrop.CAMERA)
+        val black = camera.copy(backdrop = SlideBackdrop.BLACK)
+
+        assertEquals(SlideBackdrop.GRADIENT, camera.withoutCamera().backdrop)
+        assertEquals(black, black.withoutCamera())
     }
 
     // ── Getting to a phone ───────────────────────────────────────────────
