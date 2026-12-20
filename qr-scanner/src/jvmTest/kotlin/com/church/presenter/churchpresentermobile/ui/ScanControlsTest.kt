@@ -153,13 +153,18 @@ class ScanControlsTest {
 
     @Test
     fun aComputerHasNoScannerToOffer() = runComposeUiTest {
-        var hasCamera = true
+        var answers by mutableStateOf(emptyList<Boolean>())
+        var asked by mutableStateOf(0)
+        val tagged = Modifier.testTag(BUTTON)
         setContent {
-            hasCamera = hasCameraAvailable()
-            QrScanButton(onScanned = {}, modifier = Modifier.testTag(BUTTON))
+            Text("asked $asked")
+            answers = listOf(hasCameraAvailable())
+            QrScanButton(onScanned = {}, modifier = tagged)
         }
+        asked++
+        waitForIdle()
 
-        assertFalse(hasCamera)
+        assertEquals(listOf(false), answers)
         onNodeWithTag(BUTTON).assertDoesNotExist()
     }
 

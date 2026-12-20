@@ -47,7 +47,7 @@ actual fun QrScanButton(
         onScanned = onScanned,
         modifier = modifier,
         button = button,
-        camera = { onFound -> CameraPreview(onFound, onNoCamera = state.close) },
+        camera = { onFound -> CameraPreview(onFound, onNoCamera = state.close, read = ::readFrames) },
     )
 }
 

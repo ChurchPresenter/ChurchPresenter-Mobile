@@ -30,9 +30,17 @@ import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** What the camera sees, reading each frame for a code. [onNoCamera] is told when there is none to open. */
+/**
+ * What the camera sees, reading each frame for a code. [onNoCamera] is told when there is none to open.
+ *
+ * @param read Starts reading frames: [readFrames], except in a test, where CameraX cannot build one.
+ */
 @Composable
-internal fun CameraPreview(onFound: (String) -> Unit, onNoCamera: () -> Unit) {
+internal fun CameraPreview(
+    onFound: (String) -> Unit,
+    onNoCamera: () -> Unit,
+    read: (onFound: (String) -> Unit) -> FrameReader,
+) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentOnFound by rememberUpdatedState(onFound)
@@ -43,23 +51,31 @@ internal fun CameraPreview(onFound: (String) -> Unit, onNoCamera: () -> Unit) {
 
     DisposableEffect(lifecycleOwner) {
         val mainExecutor = ContextCompat.getMainExecutor(context)
-        val analysisExecutor = Executors.newSingleThreadExecutor()
         val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
-        val analysis = ImageAnalysis.Builder()
-            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-            .build()
-        analysis.setAnalyzer(
-            analysisExecutor,
-            QrAnalyzer { value -> mainExecutor.execute { currentOnFound(value) } },
-        )
-        val camera = CameraBinding(ProcessCameraProvider.getInstance(context), preview, analysis)
+        val reader = read { value -> mainExecutor.execute { currentOnFound(value) } }
+        val camera = CameraBinding(ProcessCameraProvider.getInstance(context), preview, reader.useCase)
         camera.open(lifecycleOwner, mainExecutor) { currentOnNoCamera() }
 
         onDispose {
             camera.close()
-            analysis.clearAnalyzer()
-            analysisExecutor.shutdown()
+            reader.stop()
         }
+    }
+}
+
+/** The part of the camera that reads frames, and what stops it. */
+internal class FrameReader(val useCase: UseCase, val stop: () -> Unit)
+
+/** Reads the newest frame each time, on a thread of its own, until a code is found. */
+internal fun readFrames(onFound: (String) -> Unit): FrameReader {
+    val executor = Executors.newSingleThreadExecutor()
+    val analysis = ImageAnalysis.Builder()
+        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+        .build()
+    analysis.setAnalyzer(executor, QrAnalyzer(onFound))
+    return FrameReader(analysis) {
+        analysis.clearAnalyzer()
+        executor.shutdown()
     }
 }
 

@@ -4,10 +4,13 @@ import android.content.Context
 import android.os.Looper
 import android.view.ViewConfiguration
 import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.UseCase
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import com.google.common.util.concurrent.ListenableFuture
 import io.mockk.every
@@ -15,7 +18,6 @@ import io.mockk.mockk
 import io.mockk.mockkConstructor
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.slot
 import io.mockk.unmockkAll
 import io.mockk.verify
 import kotlinx.coroutines.test.runTest
@@ -29,8 +31,9 @@ import kotlin.test.assertEquals
 class CameraPreviewTest {
 
     private val cameras = mockk<ProcessCameraProvider>(relaxed = true)
-    private val analysis = mockk<ImageAnalysis>(relaxed = true)
-    private val analyzer = slot<ImageAnalysis.Analyzer>()
+    private val frames = mockk<UseCase>()
+    private var analyzer: QrAnalyzer? = null
+    private var stopped = 0
     private val found = mutableListOf<String>()
     private var noCamera = 0
 
@@ -42,11 +45,9 @@ class CameraPreviewTest {
         every { ViewConfiguration.get(any()) } returns mockk(relaxed = true)
         every { ContextCompat.getMainExecutor(any()) } returns Executor { it.run() }
         every { ContextCompat.getColor(any(), any()) } returns 0
-        mockkConstructor(PreviewView::class, Preview.Builder::class, ImageAnalysis.Builder::class)
+        mockkConstructor(PreviewView::class, Preview.Builder::class)
         every { anyConstructed<PreviewView>().surfaceProvider } returns mockk()
         every { anyConstructed<Preview.Builder>().build() } returns mockk(relaxed = true)
-        every { anyConstructed<ImageAnalysis.Builder>().build() } returns analysis
-        every { analysis.setAnalyzer(any(), capture(analyzer)) } returns Unit
         val ready = mockk<ListenableFuture<ProcessCameraProvider>> {
             every { addListener(any(), any()) } answers { secondArg<Executor>().execute(firstArg()) }
             every { isDone } returns true
@@ -61,22 +62,46 @@ class CameraPreviewTest {
     @AfterTest
     fun tearDown() = unmockkAll()
 
+    private fun read(onFound: (String) -> Unit): FrameReader {
+        analyzer = QrAnalyzer(onFound)
+        return FrameReader(frames) { stopped++ }
+    }
+
     @Test
     fun `a code in front of the camera is handed over and the camera is let go`() = runTest {
         every { cameras.hasCamera(any()) } returns true
         val screen = ComposedScreen(this)
-        screen.show { CameraPreview(onFound = { found += it }, onNoCamera = { noCamera++ }) }
+        screen.show { CameraPreview(onFound = { found += it }, onNoCamera = { noCamera++ }, read = ::read) }
         verify(exactly = 1) {
-            cameras.bindToLifecycle(any(), CameraSelector.DEFAULT_BACK_CAMERA, any<Preview>(), analysis)
+            cameras.bindToLifecycle(any(), CameraSelector.DEFAULT_BACK_CAMERA, any<Preview>(), frames)
         }
 
-        analyzer.captured.analyze(frameShowing("a link"))
+        analyzer?.analyze(frameShowing("a link"))
         assertEquals(listOf("a link"), found)
         assertEquals(0, noCamera)
 
         screen.leave()
-        verify(exactly = 1) { cameras.unbind(any<Preview>(), analysis) }
-        verify(exactly = 1) { analysis.clearAnalyzer() }
+        verify(exactly = 1) { cameras.unbind(any<Preview>(), frames) }
+        assertEquals(1, stopped)
+    }
+
+    @Test
+    fun `a code read after the screen changed goes to the screen as it is now`() = runTest {
+        every { cameras.hasCamera(any()) } returns true
+        var screenName by mutableStateOf("first")
+        val screen = ComposedScreen(this)
+        screen.show {
+            val name = screenName
+            CameraPreview(onFound = { found += "$name: $it" }, onNoCamera = { noCamera++ }, read = ::read)
+        }
+
+        screenName = "second"
+        screen.frame()
+        analyzer?.analyze(frameShowing("a link"))
+
+        assertEquals(listOf("second: a link"), found)
+        verify(exactly = 1) { cameras.bindToLifecycle(any(), any<CameraSelector>(), any<Preview>(), frames) }
+        screen.leave()
     }
 
     @Test
@@ -84,7 +109,7 @@ class CameraPreviewTest {
         every { cameras.hasCamera(any()) } returns false
         val screen = ComposedScreen(this)
 
-        screen.show { CameraPreview(onFound = { found += it }, onNoCamera = { noCamera++ }) }
+        screen.show { CameraPreview(onFound = { found += it }, onNoCamera = { noCamera++ }, read = ::read) }
 
         assertEquals(1, noCamera)
         screen.leave()

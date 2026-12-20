@@ -3,7 +3,13 @@ package com.church.presenter.churchpresentermobile.pickers
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.church.presenter.churchpresentermobile.ui.ComposedScreen
 import com.church.presenter.churchpresentermobile.ui.QrAnalyzer
 import com.church.presenter.churchpresentermobile.ui.QrScanButton
 import com.church.presenter.churchpresentermobile.ui.frame
@@ -55,6 +61,32 @@ class CameraAccessTest {
         tap()
 
         assertTrue(registry.launches.isEmpty())
+    }
+
+    @Test
+    fun `the button keeps working as the screen around it changes`() = runTest {
+        var label by mutableStateOf("Scan")
+        var tap: () -> Unit = {}
+        val drawn = mutableListOf<String>()
+        val screen = ComposedScreen(this)
+        every { screen.activity.checkPermission(any(), any(), any()) } returns PackageManager.PERMISSION_DENIED
+        screen.show {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides registry.owner) {
+                val text = label
+                QrScanButton(onScanned = {}, button = {
+                    drawn += text
+                    tap = it
+                })
+            }
+        }
+        label = "Scan again"
+        screen.frame()
+
+        tap()
+
+        assertEquals(listOf("Scan", "Scan again"), drawn)
+        assertEquals(Manifest.permission.CAMERA, registry.launches.single().second)
+        screen.leave()
     }
 
     @Test
