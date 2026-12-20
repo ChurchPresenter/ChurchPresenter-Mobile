@@ -41,8 +41,16 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import io.ktor.client.engine.mock.respond
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 import org.jetbrains.compose.resources.stringResource
+import java.util.concurrent.Executor
+import javax.swing.SwingUtilities
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -52,6 +60,16 @@ import kotlin.test.assertTrue
 /** The Bible tab used end to end: every control pressed on screen, and what it did to the passage. */
 @OptIn(ExperimentalTestApi::class)
 class BibleTabFlowTest {
+
+    /**
+     * The app's view models live on one UI thread. A test host has none, and without one their work
+     * is spread over a pool of threads, where loads that always follow each other can overlap.
+     */
+    @BeforeTest
+    fun useTheUiThread() = Dispatchers.setMain(Executor(SwingUtilities::invokeLater).asCoroutineDispatcher())
+
+    @AfterTest
+    fun releaseTheUiThread() = Dispatchers.resetMain()
 
     private val settings = AppSettings(InMemorySettingsStorage())
     private val bibles = LocalBibleRepository(InMemoryFileStorage()) { 1L }
@@ -73,19 +91,23 @@ class BibleTabFlowTest {
 
     private val genesisOnly = Result.success(listOf(BibleBook(name = "Genesis", chapterTotal = 50, bookId = 1)))
 
-    private fun demoVm() = BibleViewModel(settings, ServerEventService(settings), isDemoMode = true)
+    private fun ComposeUiTest.demoVm() = runOnUiThread {
+        BibleViewModel(settings, ServerEventService(settings), isDemoMode = true)
+    }
 
-    private fun vm(reader: BibleReader, mode: AppMode = AppMode.REMOTE): BibleViewModel {
+    private fun ComposeUiTest.vm(reader: BibleReader, mode: AppMode = AppMode.REMOTE): BibleViewModel {
         val modes = MutableStateFlow(mode)
         val sender = FakeWsSender()
-        return BibleViewModel(
-            appSettings = settings,
-            eventService = sender,
-            presenter = StandaloneEngine(modes, SinkRegistry()),
-            mode = modes,
-            catalog = BibleCatalog(modes, reader, bibles),
-            serviceFactory = { BibleService(it, sender, mockClient { respond("{}") }) },
-        )
+        return runOnUiThread {
+            BibleViewModel(
+                appSettings = settings,
+                eventService = sender,
+                presenter = StandaloneEngine(modes, SinkRegistry()),
+                mode = modes,
+                catalog = BibleCatalog(modes, reader, bibles),
+                serviceFactory = { BibleService(it, sender, mockClient { respond("{}") }) },
+            )
+        }
     }
 
     private fun install(firstVerse: String) = bibles.install(

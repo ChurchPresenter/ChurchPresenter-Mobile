@@ -1,7 +1,18 @@
 package com.church.presenter.churchpresentermobile.present
 
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import java.net.Inet4Address
+import java.net.InetAddress
+import java.net.NetworkInterface
+import java.net.SocketException
+import java.util.Collections
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -14,9 +25,10 @@ import kotlin.test.assertTrue
  * to tell why.
  *
  * The implementation walks `java.net.NetworkInterface`, which is real on the
- * unit-test JVM, so this runs against the machine's actual interfaces. It
- * therefore asserts the contract rather than a particular address — a build
- * agent with no network is a legitimate "no address" case.
+ * unit-test JVM, so most of these run against the machine's actual interfaces and
+ * assert the contract rather than a particular address — a build agent with no
+ * network is a legitimate "no address" case. Which of several is chosen needs a
+ * phone's own interfaces, which those tests stand in for.
  */
 class NetworkInfoAndroidTest {
 
@@ -69,5 +81,75 @@ class NetworkInfoAndroidTest {
         val address = localIpAddress()
 
         assertTrue(address == null || address.isNotBlank())
+    }
+
+    // ── Choosing between a phone's interfaces ────────────────────────────
+
+    @AfterTest
+    fun releaseInterfaces() = unmockkStatic(NetworkInterface::class)
+
+    private fun interfaceOf(
+        name: String,
+        vararg addresses: InetAddress,
+        up: Boolean = true,
+        loopback: Boolean = false,
+    ): NetworkInterface = mockk {
+        every { this@mockk.name } returns name
+        every { isUp } returns up
+        every { isLoopback } returns loopback
+        every { inetAddresses } answers { Collections.enumeration(addresses.toList()) }
+    }
+
+    private fun ip(address: String): InetAddress = InetAddress.getByName(address)
+
+    private fun phoneHas(vararg interfaces: NetworkInterface) {
+        mockkStatic(NetworkInterface::class)
+        every { NetworkInterface.getNetworkInterfaces() } answers { Collections.enumeration(interfaces.toList()) }
+    }
+
+    @Test
+    fun `Wi-Fi is offered ahead of mobile data a TV could never reach`() {
+        phoneHas(interfaceOf("rmnet0", ip("100.64.0.9")), interfaceOf("wlan0", ip("fe80::1"), ip("192.168.1.20")))
+
+        assertEquals("192.168.1.20", localIpAddress())
+    }
+
+    @Test
+    fun `the phone's own hotspot counts as Wi-Fi`() {
+        phoneHas(interfaceOf("rmnet0", ip("100.64.0.9")), interfaceOf("swlan0", ip("192.168.43.1")))
+
+        assertEquals("192.168.43.1", localIpAddress())
+    }
+
+    @Test
+    fun `an interface that is down or only the phone itself is passed over for whatever is left`() {
+        phoneHas(
+            interfaceOf("wlan0", ip("192.168.1.20"), up = false),
+            interfaceOf("lo", ip("127.0.0.1"), loopback = true),
+            interfaceOf("eth0", ip("127.0.0.2"), ip("10.0.0.5")),
+        )
+
+        assertEquals("10.0.0.5", localIpAddress())
+    }
+
+    @Test
+    fun `an address with no text is not offered`() {
+        val nameless = listOf(null, "").map { text ->
+            mockk<Inet4Address> {
+                every { isLoopbackAddress } returns false
+                every { hostAddress } returns text
+            }
+        }
+        phoneHas(interfaceOf("wlan0", *nameless.toTypedArray()))
+
+        assertNull(localIpAddress())
+    }
+
+    @Test
+    fun `a phone that will not list its interfaces has no address rather than crashing`() {
+        mockkStatic(NetworkInterface::class)
+        every { NetworkInterface.getNetworkInterfaces() } throws SocketException("denied")
+
+        assertNull(localIpAddress())
     }
 }
