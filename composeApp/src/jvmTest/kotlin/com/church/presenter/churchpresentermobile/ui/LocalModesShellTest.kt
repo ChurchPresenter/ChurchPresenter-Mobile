@@ -27,7 +27,7 @@ import kotlin.test.assertTrue
 /**
  * The app shell in the two modes without a desktop, and the Library tab as the app wires it.
  *
- * The Library's screens are `:songlibrary`'s, with two holes the shell fills: the slide preview in the
+ * The Library's screens are `:song-library`'s, with two holes the shell fills: the slide preview in the
  * song editor and the address form in the copy sheet. Only here are the real ones in place. The store
  * behind it is in memory on this JVM, so nothing written here outlives the test.
  */
