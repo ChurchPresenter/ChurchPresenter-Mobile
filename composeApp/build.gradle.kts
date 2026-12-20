@@ -820,7 +820,6 @@ kotlin {
             implementation(libs.play.review)
             implementation(libs.sentry.android)
             implementation(libs.zxing.core)
-            implementation(project(":signage-core"))
         }
         iosMain.dependencies {
             implementation(libs.cryptography.provider.apple)
@@ -881,6 +880,7 @@ kotlin {
             implementation(project(":statistics"))
             implementation(project(":strings"))
             implementation(project(":theme"))
+            implementation(project(":tv"))
             implementation(project(":web"))
         }
         commonTest.dependencies {

@@ -22,8 +22,9 @@ Named after the desktop's `:shared-ui`. The repo-wide rules in `../AGENT.md` and
 | `ui/standalone/ColorField.kt`, `ColorPicking.kt` | reading a typed hex color, and picking one |
 | `ui/UiTags.kt` | every test tag, named once for the screen and its test |
 | `ui/UiConstants.kt` | the slide aspect ratio, the hex radix |
+| `util/ActivityHolder.kt` (Android) | the activity on screen now, for what needs one outside a composable |
 
-The package is `com.church.presenter.churchpresentermobile.ui`, the one these files had in
+The packages are `com.church.presenter.churchpresentermobile.ui` and `.util`, the ones these files had in
 `:composeApp`, so moving them changed no call site. Keep it.
 
 ## Rules

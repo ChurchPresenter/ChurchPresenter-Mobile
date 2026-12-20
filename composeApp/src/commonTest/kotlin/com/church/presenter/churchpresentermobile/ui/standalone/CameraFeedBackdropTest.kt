@@ -18,7 +18,6 @@ import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.model.SlideBackdrop
 import com.church.presenter.churchpresentermobile.model.SlideKind
 import com.church.presenter.churchpresentermobile.model.SlideTheme
-import com.church.presenter.churchpresentermobile.ui.tv.withoutCamera
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -63,13 +62,6 @@ class CameraFeedBackdropTest {
         assertTrue(slide(SlideKind.SONG).forLowerThird().theme.autoFitText)
         assertFalse(slide(SlideKind.SONG, SlideTheme(cameraLowerThird = false)).inLowerThird())
         assertFalse(slide(SlideKind.VIDEO, media = "http://x/v.mp4").inLowerThird())
-    }
-
-    @Test
-    fun aTvDrawsTheGradientRatherThanItsOwnCamera() {
-        assertEquals(SlideBackdrop.GRADIENT, slide(SlideKind.SONG).withoutCamera().backdrop)
-        val black = slide(SlideKind.SONG).copy(backdrop = SlideBackdrop.BLACK)
-        assertEquals(black, black.withoutCamera())
     }
 
     @Test
