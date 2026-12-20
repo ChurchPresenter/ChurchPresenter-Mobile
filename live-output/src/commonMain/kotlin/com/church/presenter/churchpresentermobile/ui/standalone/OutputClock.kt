@@ -15,7 +15,7 @@ import kotlin.time.Clock
 private const val MINUTE_MS = 60_000L
 
 /** The time a screenshot test draws, so a picture does not change with the hour it was taken. */
-internal val LocalFixedClock = staticCompositionLocalOf<String?> { null }
+val LocalFixedClock = staticCompositionLocalOf<String?> { null }
 
 /** The clock's words: 24-hour, as the browser page shows them. */
 internal fun clockText(time: LocalDateTime): String =

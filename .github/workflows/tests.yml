@@ -340,7 +340,7 @@ jobs:
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
         if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-output:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
@@ -359,6 +359,7 @@ jobs:
             contact/build/outputs/roborazzi/
             desktop-media/build/outputs/roborazzi/
             dictionary/build/outputs/roborazzi/
+            live-output/build/outputs/roborazzi/
             qa/build/outputs/roborazzi/
             schedule/build/outputs/roborazzi/
             settings-pages/build/outputs/roborazzi/
@@ -387,6 +388,7 @@ jobs:
             contact/build/test-results/screenshotTest/
             desktop-media/build/test-results/screenshotTest/
             dictionary/build/test-results/screenshotTest/
+            live-output/build/test-results/screenshotTest/
             qa/build/test-results/screenshotTest/
             schedule/build/test-results/screenshotTest/
             settings-pages/build/test-results/screenshotTest/
@@ -402,7 +404,7 @@ jobs:
       # branch: goldens are the thing being reviewed.
       - name: Record screenshots
         if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
+        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-output:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
       - name: Upload recorded goldens
         if: ${{ inputs.record }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -466,6 +468,13 @@ jobs:
         with:
           name: song-library-screenshots-linux
           path: song-library/screenshots/
+          if-no-files-found: error
+      - name: Upload recorded live output goldens
+        if: ${{ inputs.record }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-output-screenshots-linux
+          path: live-output/screenshots/
           if-no-files-found: error
       - name: Upload recorded Web goldens
         if: ${{ inputs.record }}

@@ -275,7 +275,6 @@ tasks.register<JacocoReport>("jacocoTestReport") {
         files(
             "src/commonMain/kotlin",
             "src/androidMain/kotlin",
-            "src/mobileMain/kotlin",
             "src/jvmMain/kotlin",
         ),
     )
@@ -704,14 +703,6 @@ kotlin {
                 withJs()
                 withWasmJs()
             }
-            // Android + iOS share everything that needs real device APIs the
-            // browser has no analogue for — chiefly the standalone presenter's
-            // embedded HTTP/WebSocket server. One Ktor CIO implementation
-            // serves both (JVM artifact on Android, Kotlin/Native on iOS).
-            group("mobile") {
-                withAndroidTarget()
-                withIos()
-            }
         }
     }
 
@@ -733,6 +724,8 @@ kotlin {
             export(project(":diagnostics"))
             // And ReviewPrompt, asked from iOSApp.swift.
             export(project(":settings"))
+            // ExternalDisplayScenes, which iOSApp.swift hands each external screen to.
+            export(project(":live-output"))
             // Likewise IosAnalyticsBridge, set from iOSApp.swift.
             export(project(":telemetry"))
             freeCompilerArgs += listOf("-Xbinary=bundleId=com.church.presenter.churchpresentermobile")
@@ -794,14 +787,6 @@ kotlin {
             kotlin.srcDir(generateProvenanceConfig.map { layout.buildDirectory.dir("generated/provenance") })
         }
 
-        getByName("mobileMain").dependencies {
-            implementation(libs.ktor.server.cio)
-            implementation(libs.ktor.server.core)
-            implementation(libs.ktor.server.websockets)
-        }
-
-
-
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.camera.camera2)
@@ -831,6 +816,7 @@ kotlin {
         }
         commonMain.dependencies {
             api(project(":diagnostics"))
+            api(project(":live-output"))
             api(project(":settings"))
             api(project(":telemetry"))
             implementation(libs.androidx.lifecycle.runtimeCompose)

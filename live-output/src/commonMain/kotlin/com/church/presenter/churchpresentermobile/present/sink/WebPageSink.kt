@@ -4,13 +4,11 @@ import com.church.presenter.churchpresentermobile.model.SlideEnvelope
 import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.present.OutputSink
 import com.church.presenter.churchpresentermobile.present.PhotoSource
-import com.church.presenter.churchpresentermobile.present.PresentationKeepAlive
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
 import com.church.presenter.churchpresentermobile.present.VideoSource
 import com.church.presenter.churchpresentermobile.present.WebAssets
 import com.church.presenter.churchpresentermobile.present.localIpAddress
-import com.church.presenter.churchpresentermobile.tv.PhoneAdvert
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -123,11 +121,6 @@ class WebPageSink(
                 detail = url,
                 clientCount = 0,
             )
-            // Hold the CPU and Wi-Fi awake for as long as we are serving, or the
-            // display drops out the moment the operator's phone locks.
-            PresentationKeepAlive.start(url)
-            // Let ChurchPresenter on a TV find this phone without anyone typing its address.
-            PhoneAdvert.start(port)
             // Bring a display that connects later straight up to date.
             lastEnvelope?.let { instance.publish(json.encodeToString(it)) }
             clientWatcher = scope.launch {
@@ -147,8 +140,6 @@ class WebPageSink(
 
     override suspend fun detach() {
         onBaseUrl(null)
-        PresentationKeepAlive.stop()
-        PhoneAdvert.stop()
         // Joined, not just cancelled: a collector still mid-update after this
         // returns would write over the reset below.
         clientWatcher?.cancelAndJoin()

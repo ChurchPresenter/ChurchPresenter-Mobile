@@ -262,7 +262,7 @@ class WebPageSinkDetachTest {
     }
 
     @Test
-    fun `re-attaching asks for the port it was given, not the one it bound`() = runTest {
+    fun `re-attaching asks for the port it was given and not the one it bound`() = runTest {
         // The sink is told which port to prefer by whoever remembered it; it
         // does not quietly keep its own.
         val server = FakeDisplayServer(boundPort = 9123)

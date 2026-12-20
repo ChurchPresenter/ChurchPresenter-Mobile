@@ -1,6 +1,6 @@
 package com.church.presenter.churchpresentermobile.present
 
-import churchpresentermobile.composeapp.generated.resources.Res
+import com.church.presenter.churchpresentermobile.liveoutput.Res
 import com.church.presenter.churchpresentermobile.util.Logger
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 

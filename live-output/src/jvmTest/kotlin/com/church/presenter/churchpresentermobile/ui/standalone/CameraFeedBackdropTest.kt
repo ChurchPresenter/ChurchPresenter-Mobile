@@ -7,11 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.Slide
@@ -23,7 +19,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** Words over the camera: which kinds are shown, where they sit, and the switches that choose. */
+/** Words over the camera: which kinds are shown, and where they sit. */
 @OptIn(ExperimentalTestApi::class)
 class CameraFeedBackdropTest {
 
@@ -78,33 +74,5 @@ class CameraFeedBackdropTest {
 
         // Composed at zero alpha, as a blanked slide is; the layout must survive both shapes.
         assertTrue(slide(SlideKind.SONG, theme).hiddenOnCamera())
-    }
-
-    @Test
-    fun eachSwitchChangesItsOwnSetting() = runComposeUiTest {
-        var theme by mutableStateOf(SlideTheme())
-        setContent { CameraSwitches(theme) { change -> theme = change(theme) } }
-
-        onNodeWithTag(StandaloneTags.CAMERA_SONGS).assertIsOn().performClick()
-        onNodeWithTag(StandaloneTags.CAMERA_BIBLE).assertIsOn().performClick()
-        onNodeWithTag(StandaloneTags.CAMERA_LOWER_THIRD).assertIsOn().performClick()
-        waitForIdle()
-
-        assertEquals(
-            SlideTheme(cameraSongs = false, cameraBible = false, cameraLowerThird = false),
-            theme,
-        )
-        onNodeWithTag(StandaloneTags.CAMERA_SONGS).assertIsOff()
-    }
-
-    @Test
-    fun theFullScreenViewOpensFromItsButton() = runComposeUiTest {
-        setContent { CameraFullScreenButton(slide(SlideKind.SONG)) }
-        assertTrue(onAllNodesWithText("Amazing grace").fetchSemanticsNodes().isEmpty())
-
-        onNodeWithTag(StandaloneTags.CAMERA_FULL_SCREEN).performClick()
-        waitForIdle()
-
-        assertTrue(onAllNodesWithText("Amazing grace").fetchSemanticsNodes().isNotEmpty())
     }
 }

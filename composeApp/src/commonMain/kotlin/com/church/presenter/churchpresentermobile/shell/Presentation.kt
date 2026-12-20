@@ -11,6 +11,7 @@ import com.church.presenter.churchpresentermobile.present.CanvasProjector
 import com.church.presenter.churchpresentermobile.present.LocalVideoFiles
 import com.church.presenter.churchpresentermobile.present.OutputSink
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
+import com.church.presenter.churchpresentermobile.present.PresentationKeepAlive
 import com.church.presenter.churchpresentermobile.present.ProjectionRouter
 import com.church.presenter.churchpresentermobile.present.RemoteCanvasProjector
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
@@ -22,6 +23,7 @@ import com.church.presenter.churchpresentermobile.present.createVideoFiles
 import com.church.presenter.churchpresentermobile.present.cueFor
 import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
 import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
+import com.church.presenter.churchpresentermobile.tv.PhoneAdvert
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -96,15 +98,29 @@ internal class Presentation(
         outputs.refreshStatuses()
     }
 
+    /** The page is at [address] now; null once nothing is served. */
+    private fun servedFrom(address: String?) {
+        photos.serveFrom(address)
+        videos.serveFrom(address)
+        if (address == null) {
+            PresentationKeepAlive.stop()
+            PhoneAdvert.stop()
+        } else {
+            // Holds the CPU and Wi-Fi awake while serving, or the display drops out the moment the phone locks.
+            PresentationKeepAlive.start(address)
+        }
+    }
+
     private fun webPage() = WebPageSink(
         preferredPort = settings.standalonePort,
-        // Remembered, so the address given to the TV is the same next service.
-        onPortBound = { settings.standalonePort = it },
-        photos = { id -> canvasOutput.source.photo(id) ?: photos.source.photo(id) },
-        onBaseUrl = {
-            photos.serveFrom(it)
-            videos.serveFrom(it)
+        onPortBound = {
+            // Remembered, so the address given to the TV is the same next service.
+            settings.standalonePort = it
+            // Lets ChurchPresenter on a TV find this phone without anyone typing its address.
+            PhoneAdvert.start(it)
         },
+        photos = { id -> canvasOutput.source.photo(id) ?: photos.source.photo(id) },
+        onBaseUrl = ::servedFrom,
         videos = videos.source,
     )
 }
