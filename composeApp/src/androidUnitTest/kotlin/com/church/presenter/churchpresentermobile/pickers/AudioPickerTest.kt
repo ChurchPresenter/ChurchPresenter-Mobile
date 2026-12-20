@@ -32,7 +32,10 @@ class AudioPickerTest {
                 second to FakeDocument(noCursor = true),
             ),
         )
-        val context: Context = mockk { every { contentResolver } returns fake.resolver }
+        val context: Context = mockk {
+            every { applicationContext } returns this@mockk
+            every { contentResolver } returns fake.resolver
+        }
         val tracks = mutableListOf<PickedMediaFile>()
         var launch: () -> Unit = {}
         val composition = composeOnce(backgroundScope.coroutineContext, context, registry) {

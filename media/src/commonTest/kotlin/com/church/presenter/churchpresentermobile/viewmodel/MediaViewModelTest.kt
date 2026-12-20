@@ -58,7 +58,7 @@ class MediaViewModelTest {
     }
 
     @Test
-    fun `a url with no file names itself after the host, minus the TLD`() {
+    fun `a url with no file names itself after the host without the TLD`() {
         // Documents current behaviour rather than ideal: with no path segment the
         // host becomes the "file name", and substringBeforeLast('.') then treats
         // the TLD as an extension. "example.org/" reads as "example", and
@@ -761,7 +761,7 @@ class MediaViewModelTest {
     }
 
     @Test
-    fun `an uploaded file is what goes live, not the url field`() = runVmTestUnconfined {
+    fun `an uploaded file is what goes live and not the url field`() = runVmTestUnconfined {
         val (vm, ws) = uploadVm {
             respond("""{"ok":true,"path":"/media/clip.mp4","name":"Clip","mediaType":"local"}""")
         }
@@ -799,5 +799,37 @@ class MediaViewModelTest {
         } finally {
             tearDown(adding, clearing)
         }
+    }
+
+    @Test
+    fun `an upload that fails without a reason still says something`() = runVmTestUnconfined {
+        val (vm, _) = uploadVm { throw IllegalStateException() }
+        try {
+            vm.uploadPicked(picked())
+            vm.uploading.first { !it }
+
+            assertTrue(vm.message.value.orEmpty().isNotBlank())
+            assertNull(vm.uploaded.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `adding with nothing composed asks for a url and sends nothing`() = runVmTestUnconfined {
+        val (vm, ws) = uploadVm { respond("") }
+        try {
+            vm.addToSchedule()
+
+            assertTrue(vm.message.value.orEmpty().isNotBlank())
+            assertTrue(ws.calls.isEmpty())
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `an address with no site in it is its own title`() {
+        assertEquals("", mediaTitleFrom(""))
     }
 }

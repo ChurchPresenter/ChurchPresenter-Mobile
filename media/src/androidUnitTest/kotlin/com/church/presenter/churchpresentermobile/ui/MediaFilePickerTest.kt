@@ -20,6 +20,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** How long a picker's real Dispatchers.IO read may take before the test fails instead of hanging. */
@@ -145,5 +146,42 @@ class MediaFilePickerTest {
 
         val file = assertNotNull(picked.single())
         assertFailsWith<IllegalStateException> { sent(file) }
+    }
+
+    @Test
+    fun `left to its defaults the picker takes sound and refuses a whole film`() = runTest {
+        val film = fakeUri()
+        val fake = FakeResolver(mapOf(film to FakeDocument(name = "Film.mp4", size = 800 * MEGABYTE)))
+        val done = CompletableDeferred<PickedMediaFile?>()
+        var launch: () -> Unit = {}
+        val composition = composeOnce(backgroundScope.coroutineContext, contextFor(fake), registry) {
+            MediaFilePicker(onFilePicked = { done.complete(it) }) { launch = it }
+        }
+
+        launch()
+        registry.answer(film)
+
+        assertNull(withContext(Dispatchers.Default) { withTimeout(IO_BUDGET_MS) { done.await() } })
+        assertTrue("audio/*" in launchedTypes())
+        composition.dispose()
+    }
+
+    @Test
+    fun `the gallery is not offered apart from the file picker`() = runTest {
+        var launch: (() -> Unit)? = null
+        val context = contextFor(FakeResolver(emptyMap()))
+        val composition = composeOnce(backgroundScope.coroutineContext, context, registry) {
+            PhotosVideoPicker(
+                onFilePicked = { picked += it },
+                onError = { errors += it },
+                maxBytes = 1L,
+            ) { launch = it }
+        }
+
+        assertNotNull(launch)()
+        composition.dispose()
+
+        assertFalse(photosLibraryIsSeparate)
+        assertTrue(registry.launches.isEmpty() && picked.isEmpty() && errors.isEmpty())
     }
 }

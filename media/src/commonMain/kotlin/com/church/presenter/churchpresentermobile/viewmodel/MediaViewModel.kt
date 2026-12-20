@@ -213,11 +213,15 @@ class MediaViewModel(
 
     // ── Transport controls — the desktop echoes updated state back via [playback] ──
 
-    fun playPause() { viewModelScope.launch { service.playPause() } }
-    fun stopPlayback() { viewModelScope.launch { service.stop() } }
-    fun seekForward() { viewModelScope.launch { service.seekForward() } }
-    fun seekBackward() { viewModelScope.launch { service.seekBackward() } }
-    fun seekTo(positionMs: Long) { viewModelScope.launch { service.seekTo(positionMs) } }
-    fun setVolume(volume: Float) { viewModelScope.launch { service.setVolume(volume) } }
-    fun muteToggle() { viewModelScope.launch { service.muteToggle() } }
+    fun playPause() = command(service::playPause)
+    fun stopPlayback() = command(service::stop)
+    fun seekForward() = command(service::seekForward)
+    fun seekBackward() = command(service::seekBackward)
+    fun seekTo(positionMs: Long) = command { service.seekTo(positionMs) }
+    fun setVolume(volume: Float) = command { service.setVolume(volume) }
+    fun muteToggle() = command(service::muteToggle)
+
+    private fun command(send: suspend () -> Result<Unit>) {
+        viewModelScope.launch { send() }
+    }
 }

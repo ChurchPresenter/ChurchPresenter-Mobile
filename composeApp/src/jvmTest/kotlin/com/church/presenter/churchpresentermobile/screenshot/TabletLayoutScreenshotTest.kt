@@ -17,7 +17,6 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
-import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.model.SongDetail
@@ -376,15 +375,5 @@ class TabletLayoutScreenshotTest {
             text = "And God saw the light, that it was good: and God divided the " +
                 "light from the darkness.",
         ),
-    )
-
-    private val playing = MediaPlaybackState(
-        isLive = true,
-        isLoaded = true,
-        isPlaying = true,
-        title = "Welcome video",
-        durationMs = 180_000,
-        positionMs = 42_000,
-        mediaType = "video",
     )
 }
