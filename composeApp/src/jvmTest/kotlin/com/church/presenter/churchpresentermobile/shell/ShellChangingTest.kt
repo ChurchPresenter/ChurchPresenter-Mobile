@@ -19,6 +19,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.MoreDestination
@@ -62,7 +63,10 @@ class ShellChangingTest {
     private var theme by mutableStateOf(ThemeMode.DARK)
 
     @AfterTest
-    fun close() = app.desktop.closeClient()
+    fun close() {
+        app.desktop.closeClient()
+        AppModeHolder.resetForTest()
+    }
 
     private val screens = DesktopScreens(
         songs = { Text("songs screen") },
@@ -269,6 +273,8 @@ class ShellChangingTest {
         awaitThat { !exists(CANVAS_BACK) }
         assertNull(navigation.moreDestination)
 
+        // Settings reads the app-wide mode, and has a Display page only in standalone.
+        AppModeHolder.setForTest(AppMode.STANDALONE)
         navigation.openSettings(SettingsSection.DISPLAY)
         awaitThat { exists(UiTags.SETTINGS_DISPLAY_SECTION) }
         theme = ThemeMode.DARK
