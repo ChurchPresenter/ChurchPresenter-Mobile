@@ -5,8 +5,8 @@ it a network URL or a file from the phone. Nothing is played on the phone. It is
 named here for whose media it controls. The repo-wide rules in `../AGENT.md` and `../CODING_STANDARDS.md`
 still apply; this file adds what is particular to this module.
 
-**The phone's own videos, photos and music are not here.** Those screens need the app's
-`StandaloneEngine`, so they are still in the app.
+**The phone's own videos, photos and music are not here.** They are kept by `:media-engine`, and their
+screens are still in the app.
 
 ## What lives here
 
@@ -19,7 +19,6 @@ still apply; this file adds what is particular to this module.
 | `ui/PhotosVideoPicker.kt` + actuals | the photo library, which only iOS keeps apart from its files |
 | `viewmodel/MediaViewModel.kt` | the source, the upload, what is live, and the messages |
 | `network/MediaCastService.kt` | the desktop's media upload and its WebSocket actions |
-| `network/PickedMediaFile.kt` | a picked file that streams its bytes when sent |
 
 The packages are the ones these files had in `:composeApp`, so moving them changed no import.
 Keep them.
@@ -29,7 +28,7 @@ Keep them.
 - **Feature layer: depends on foundation and engine modules only.** Never on the app or another
   feature.
 - **Never hold a picked file in memory.** A video is larger than an Android heap; `PickedMediaFile`
-  writes it to the request in chunks.
+  (in `:media-engine`) writes it to the request in chunks.
 - **The desktop owns the playback state.** Controls send a command and wait for the desktop to echo
   the new state; nothing here guesses it.
 - **The player's pieces are public for the app's own player.** `LocalMediaScreen` builds its

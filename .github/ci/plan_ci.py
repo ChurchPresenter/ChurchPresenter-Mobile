@@ -42,6 +42,7 @@ MODULES = [
     ("file-store", "File store", 0.3, [":file-store:jacocoTestCoverageVerification"]),
     ("http-client", "HTTP client", 0.3, [":http-client:jacocoTestCoverageVerification"]),
     ("local-content", "Local content", 1, [":local-content:jacocoTestCoverageVerification"]),
+    ("media-engine", "Media engine", 0.5, [":media-engine:jacocoTestCoverageVerification"]),
     ("qa", "Q&A", 1.0, [":qa:jacocoTestCoverageVerification"]),
     ("schedule", "Schedule", 1.0, [":schedule:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),

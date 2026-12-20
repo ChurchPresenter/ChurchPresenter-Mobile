@@ -9,6 +9,7 @@ kotlin {
         commonMain.dependencies {
             api(project(":core-models"))
             api(project(":desktop-link"))
+            api(project(":media-engine"))
             api(project(":settings"))
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.compose.components.resources)
