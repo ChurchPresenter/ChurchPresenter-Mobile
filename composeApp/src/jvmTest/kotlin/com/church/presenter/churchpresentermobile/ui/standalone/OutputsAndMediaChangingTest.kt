@@ -250,6 +250,7 @@ class OutputsAndMediaChangingTest {
         awaitThat { exists(StandaloneTags.sink("tv")) }
         theme = ThemeMode.LIGHT
         screen.publish(SinkStatus("tv", "Hall TV", SinkState.ATTACHED, "1080p"))
+        f.registry.refreshStatuses()
         awaitThat { isShowing("1080p") }
 
         click(StandaloneTags.LOOK)

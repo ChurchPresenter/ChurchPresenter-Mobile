@@ -5,6 +5,7 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
+import com.church.presenter.churchpresentermobile.model.DemoData
 import com.church.presenter.churchpresentermobile.model.ToastEvent
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleReader
@@ -21,6 +22,7 @@ import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.respond
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
@@ -191,6 +193,60 @@ class BibleViewModelSlowDesktopTest {
 
             assertFalse(vm.hasNoLocalBibles.value)
             assertEquals(listOf("In the beginning", "And the earth"), vm.verses.value.map { it.displayText })
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `standalone with no screen to drive still asks for the verse to go up`() = runVmTest {
+        val sender = Slow()
+        val bibles = LocalBibleRepository(InMemoryFileStorage()) { 1L }
+        bibles.install(
+            "en_KJV.spb",
+            "##Title:\tKing James Version\n##Abbreviation:\tKJV\n1\tGenesis\t50\n-----\n" +
+                "B001C001V001\t1\t1\t1\tIn the beginning\n",
+        )
+        val vm = vm(sender, AppMode.STANDALONE, bibles)
+        try {
+            advanceUntilIdle()
+            vm.selectBook(vm.books.value.first())
+            vm.selectChapter(1)
+            vm.verses.first { it.isNotEmpty() }
+            vm.toggleVerseSelection(0)
+
+            vm.toggleProjecting()
+            advanceUntilIdle()
+
+            assertEquals(listOf(WsMessageType.SELECT_BIBLE_VERSE), sender.sent)
+            assertTrue(vm.isProjecting.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun `a demo moves the screen on this device and sends nothing`() = runVmTest {
+        val sender = Slow()
+        val modes = MutableStateFlow(AppMode.REMOTE)
+        val engine = StandaloneEngine(modes, SinkRegistry())
+        val settings = AppSettings(InMemorySettingsStorage())
+        val vm = BibleViewModel(settings, sender, isDemoMode = true, presenter = engine, mode = modes)
+        try {
+            vm.selectBook(DemoData.books.first())
+            vm.selectChapter(1)
+            advanceUntilIdle()
+            vm.toggleVerseSelection(1)
+            vm.toggleProjecting()
+            assertTrue(vm.isProjecting.value)
+
+            vm.selectVerse(0)
+            vm.toggleHold()
+            vm.toggleProjecting()
+            advanceUntilIdle()
+
+            assertFalse(vm.isProjecting.value)
+            assertTrue(sender.sent.isEmpty())
         } finally {
             tearDown(vm)
         }
