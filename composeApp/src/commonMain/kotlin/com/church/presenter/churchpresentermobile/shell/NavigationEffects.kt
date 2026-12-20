@@ -7,6 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
 import com.church.presenter.churchpresentermobile.ScreenLocation
@@ -54,19 +57,32 @@ internal fun TabNavigationEffects(
         }
     }
 
+    // The tab the pager last reached, or null while it is on its way to one.
+    var reachedTab by remember { mutableStateOf<AppTab?>(null) }
+
     // settledPage skips the pages an animation passes through. The first emission only repeats where
     // the pager started, and taking it would undo a shortcut still waiting above.
+    //
+    // A second tap stops the first one's scroll, and the pager then settles for a moment on whatever
+    // page it was passing. Nobody chose that page: taking it would undo the second tap.
     LaunchedEffect(pagerState, tabs) {
         snapshotFlow { pagerState.settledPage }.drop(1).collect { page ->
-            navigation.goTo(tabForPage(page, tabs))
+            if (reachedTab == navigation.selectedTab) navigation.goTo(tabForPage(page, tabs))
         }
     }
 
     val selectedTab = navigation.selectedTab
     LaunchedEffect(selectedTab, tabs) {
         val targetPage = pageForTab(selectedTab, tabs)
-        if (pagerState.currentPage != targetPage) {
-            pagerState.animateScrollToPage(targetPage)
+        reachedTab = null
+        try {
+            // A scroll that was stopped can leave the right page part way across.
+            if (pagerState.currentPage != targetPage || pagerState.currentPageOffsetFraction != 0f) {
+                pagerState.animateScrollToPage(targetPage)
+            }
+        } finally {
+            // Also when a finger stops the scroll: from then on the page is the operator's to choose.
+            reachedTab = selectedTab
         }
         val name = selectedTab.name.lowercase()
         Analytics.logEvent(AnalyticsEvent.TAB_SELECTED, mapOf(AnalyticsParam.TAB_NAME to name))
