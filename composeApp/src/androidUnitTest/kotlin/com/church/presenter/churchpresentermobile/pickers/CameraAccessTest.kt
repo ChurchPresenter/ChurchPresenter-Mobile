@@ -18,7 +18,6 @@ import kotlinx.coroutines.test.runTest
 import java.nio.ByteBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /** Asking for the camera to scan with, and reading a code from what it sees. */
 class CameraAccessTest {

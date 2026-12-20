@@ -99,7 +99,7 @@ internal class Presentation(
     }
 
     /** The page is at [address] now; null once nothing is served. */
-    private fun servedFrom(address: String?) {
+    internal fun servedFrom(address: String?) {
         photos.serveFrom(address)
         videos.serveFrom(address)
         if (address == null) {

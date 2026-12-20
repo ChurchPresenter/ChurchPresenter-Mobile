@@ -497,4 +497,37 @@ class ExternalDisplaySinkAndroidTest {
         assertEquals(SinkState.ATTACHED, externalSink.status.value.state)
         assertEquals("Projector", externalSink.status.value.displayName)
     }
+
+    @Test
+    fun `a screen that gives no name or size is still shown`() = runTest {
+        val bare = mockk<Display>(relaxed = true) {
+            every { displayId } returns 3
+            every { name } returns " "
+            every { mode } returns null
+        }
+        withDisplays(bare)
+        mockkConstructor(SlidePresentation::class)
+        every { anyConstructed<SlidePresentation>().show() } returns Unit
+        val externalSink = sink()
+
+        externalSink.attach()
+
+        assertEquals("External display", externalSink.status.value.displayName)
+        assertEquals("0×0", externalSink.status.value.detail)
+    }
+
+    @Test
+    fun `another screen going away leaves this one up`() = runTest {
+        withDisplays(display(id = 7, name = "Projector"))
+        mockkConstructor(SlidePresentation::class)
+        every { anyConstructed<SlidePresentation>().show() } returns Unit
+        every { anyConstructed<SlidePresentation>().screen } returns display(id = 7)
+        val externalSink = sink()
+        externalSink.attach()
+
+        registeredListener().onDisplayRemoved(8)
+
+        assertEquals(SinkState.ATTACHED, externalSink.status.value.state)
+        verify(exactly = 0) { anyConstructed<SlidePresentation>().dismiss() }
+    }
 }
