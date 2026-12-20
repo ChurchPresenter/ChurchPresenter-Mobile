@@ -24,7 +24,6 @@ import com.church.presenter.churchpresentermobile.ui.ScreenHeader
 import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SongDetailScreen
 import com.church.presenter.churchpresentermobile.ui.SongsTable
-import com.church.presenter.churchpresentermobile.ui.genesis
 import com.church.presenter.churchpresentermobile.ui.library.LibraryScreen
 import com.church.presenter.churchpresentermobile.ui.library.biblesWith
 import com.church.presenter.churchpresentermobile.ui.library.libraryOf
@@ -105,7 +104,7 @@ class MarketingScreenshotTest {
         header = { ScreenHeader(title = "Genesis 1", onBack = {}) },
     ) {
         BibleDetailScreen(
-            book = genesis,
+            book = MarketingContent.bibleBooks.first(),
             selectedChapter = 1,
             verses = MarketingContent.genesisOne,
             isLoading = false,

@@ -33,6 +33,7 @@ dependencyResolutionManagement {
 }
 
 include(":announcements")
+include(":bible")
 include(":bible-formats")
 include(":biblelibrary")
 include(":calendar")

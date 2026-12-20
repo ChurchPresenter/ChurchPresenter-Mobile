@@ -24,7 +24,7 @@ import kotlin.test.assertTrue
  * belong elsewhere are asserted to produce none.
  */
 @OptIn(ExperimentalTestApi::class)
-class ToastMessageTest {
+class BibleToastMessageTest {
 
     /** Renders [message] and reports what it resolved to. */
     private fun resolve(message: @Composable () -> String): String {

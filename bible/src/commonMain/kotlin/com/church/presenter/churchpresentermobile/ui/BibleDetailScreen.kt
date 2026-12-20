@@ -119,7 +119,7 @@ fun BibleDetailScreen(
  * without the chapter grid that the phone shows *instead of* them.
  */
 @Composable
-internal fun BibleVersesPane(
+fun BibleVersesPane(
     book: BibleBook,
     selectedChapter: Int,
     verses: List<BibleVerse>,
@@ -237,7 +237,7 @@ internal fun BibleVersesPane(
  *   also produced five on a large phone, where four is what the design says.
  */
 @Composable
-internal fun ChaptersGrid(
+fun ChaptersGrid(
     book: BibleBook,
     onChapterSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,

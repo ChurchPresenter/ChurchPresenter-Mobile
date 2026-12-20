@@ -13,7 +13,6 @@ The dictionary's data is on the desktop. Every search is a request; there is no 
 |---|---|
 | `network/DictionaryService.kt` | the desktop's `/api/dictionary` endpoints, and the project and schedule actions over the socket |
 | `viewmodel/DictionaryViewModel.kt` | the search, the reference filter, the open entry and what was sent |
-| `viewmodel/DictionaryBible.kt` | the Bible the reference filter picks from |
 | `ui/DictionaryScreen.kt` | the tab, which owns its view model: the search, the filters, the list and the entry sheet |
 
 The packages are the ones these files had in `:composeApp`, so moving them changed no call site.
@@ -23,8 +22,8 @@ Keep them.
 
 - **Feature layer: depends on foundation and engine modules only.** Never on the app or another
   feature.
-- **Books and chapters come through `DictionaryBible`.** The app's `BibleService` implements it and
-  stays in `:composeApp`.
+- **Books and chapters come through `DictionaryBible`.** It is in `:desktop-link`, beside the
+  `BibleService` that implements it.
 - **An entry tapped in the schedule arrives as `pendingQuery`.** The tab takes it and calls
   `onPendingQueryTaken`; the app never reaches into the view model.
 - **The entry itself is `:core-models`' `StrongsEntry`**, and the test tags are `:shared-ui`'s

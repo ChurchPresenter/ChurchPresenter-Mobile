@@ -17,6 +17,9 @@ import com.church.presenter.churchpresentermobile.ui.PicturesScreen
 import com.church.presenter.churchpresentermobile.ui.PresentationScreen
 import com.church.presenter.churchpresentermobile.ui.ScheduleDrawerContent
 import com.church.presenter.churchpresentermobile.ui.SongsTable
+import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
+import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
+import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
@@ -129,6 +132,7 @@ private fun bibleScreen(scope: DesktopScreenScope): @Composable (PaneActions) ->
     val navigation = scope.navigation
     // Not on the web: its storage cannot hold a Bible, and the archives refuse a browser.
     val canDownload = remember { getPlatform().os != "web" }
+    val openBibles: ((BiblesPage) -> Unit)? = if (canDownload) ({ navigation.biblesPage = it }) else null
     return { pane ->
         BibleScreen(
             providedViewModel = viewModel,
@@ -148,8 +152,8 @@ private fun bibleScreen(scope: DesktopScreenScope): @Composable (PaneActions) ->
             pendingNavVerses = navigation.pending.bibleVerses,
             onPendingNavHandled = navigation.pending::bibleTaken,
             onScheduleRefresh = scope.shell::scheduleChanged,
-            bibles = app.stores.bibles,
-            onOpenBibles = if (canDownload) ({ navigation.biblesPage = it }) else null,
+            noBibles = { modifier -> BibleTabEmpty(openBibles, modifier) },
+            translationPicker = { BibleTranslationPicker(app.stores.bibles, scope.twoPane, openBibles) },
             modifier = Modifier.fillMaxSize(),
         )
     }

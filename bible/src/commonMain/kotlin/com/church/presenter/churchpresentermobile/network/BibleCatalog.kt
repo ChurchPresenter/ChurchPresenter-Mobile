@@ -21,15 +21,6 @@ import kotlinx.coroutines.withContext
 private const val TAG = "BibleCatalog"
 
 /**
- * The read side of the Bible feature, so [BibleCatalog] can be tested — and satisfied by a
- * downloaded module — without an HTTP client. [BibleService] already implements both methods.
- */
-interface BibleReader {
-    suspend fun getBooks(): Result<List<BibleBook>>
-    suspend fun getChapter(bookNumber: Int, chapter: Int): Result<List<BibleVerse>>
-}
-
-/**
  * Where Bible text comes from, decided per call by the current [AppMode] and by what is
  * installed. The content twin of [SongCatalog], with one deliberate difference.
  *

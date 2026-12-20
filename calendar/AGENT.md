@@ -24,7 +24,7 @@ Keep them.
 - **Feature layer: depends on foundation and engine modules only.** Never on the app or another
   feature.
 - **Songs and passages come through `PlanningSongs` and `PlanningBible`.** They are in
-  `:calendar-core`, so that `:songs`' `SongCatalog` and the app's `BibleCatalog`, which choose between
+  `:calendar-core`, so that `:songs`' `SongCatalog` and `:bible`'s `BibleCatalog`, which choose between
   the desktop and this device, can implement them without knowing this feature.
 - **The camera is the app's.** The sync sheet takes a `ScanButton`; the app passes its
   `QrScanButton`, which needs CameraX or AVFoundation and is shared with the connect screens.

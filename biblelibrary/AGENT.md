@@ -5,7 +5,7 @@ conversion of a Bible file, the list of what is installed, and the translation s
 rules in `../AGENT.md` and `../CODING_STANDARDS.md` still apply; this file adds what is particular to
 this module.
 
-**Reading a Bible is not here.** The Bible tab, its books, chapters and verses, is the app's. Copying a
+**Reading a Bible is not here.** The Bible tab, its books, chapters and verses, is `:bible`. Copying a
 translation from a computer is `:songlibrary`'s copy sheet. The files themselves are stored by
 `:local-content` and parsed by `:bible-formats`.
 

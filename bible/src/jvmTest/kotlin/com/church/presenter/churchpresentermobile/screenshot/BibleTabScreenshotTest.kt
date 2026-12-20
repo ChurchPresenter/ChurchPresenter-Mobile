@@ -15,7 +15,7 @@ import kotlin.test.Test
  * to talk to — so this is a picture of the real screen with real data rather than of a spinner or an
  * error.
  */
-class TabScreensScreenshotTest {
+class BibleTabScreenshotTest {
 
     private fun settings() = AppSettings(InMemorySettingsStorage())
 
@@ -29,6 +29,7 @@ class TabScreensScreenshotTest {
                 settingsSaveToken = 0,
                 onNavigationChanged = { _, _ -> },
                 onRegisterBackAction = {},
+                noBibles = {},
                 providedViewModel = viewModel,
             )
         }

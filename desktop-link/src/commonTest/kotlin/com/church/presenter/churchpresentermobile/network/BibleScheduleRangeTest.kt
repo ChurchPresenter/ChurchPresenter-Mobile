@@ -107,7 +107,7 @@ class BibleScheduleRangeTest {
     }
 
     @Test
-    fun `the text is joined in verse order, not tap order`() = runTest {
+    fun `the text is joined in verse order and not tap order`() = runTest {
         val f = Fixture()
 
         f.service.addBibleToSchedule(
@@ -121,7 +121,7 @@ class BibleScheduleRangeTest {
     }
 
     @Test
-    fun `the message is an add-to-schedule, not a projection`() = runTest {
+    fun `the message is an add-to-schedule and not a projection`() = runTest {
         // The distinction is the whole point of the button: this must not put
         // the verse on the screen in the room.
         val f = Fixture()

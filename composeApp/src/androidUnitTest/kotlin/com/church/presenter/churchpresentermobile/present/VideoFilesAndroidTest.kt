@@ -2,7 +2,9 @@ package com.church.presenter.churchpresentermobile.present
 
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
+import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import com.church.presenter.churchpresentermobile.util.clearAppContext
+import com.church.presenter.churchpresentermobile.util.initAppContext
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -16,8 +18,11 @@ import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /** What Android reads out of a video at import: its length, its shape and a still. */
 class VideoFilesAndroidTest {
@@ -69,6 +74,15 @@ class VideoFilesAndroidTest {
         // Stored as landscape pixels plus a quarter turn.
         retrieverReturns("30000", "1920", "1080", "90", frame = null)
 
+        assertEquals(VideoProbe(30_000L, 1080, 1920), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
+    }
+
+    @Test
+    fun `a clip shot upside down keeps its shape and one shot upright the other way does not`() = runBlocking {
+        retrieverReturns("30000", "1920", "1080", "180", frame = null)
+        assertEquals(VideoProbe(30_000L, 1920, 1080), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
+
+        retrieverReturns("30000", "1920", "1080", "270", frame = null)
         assertEquals(VideoProbe(30_000L, 1080, 1920), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
     }
 
@@ -142,5 +156,32 @@ class VideoFilesAndroidTest {
 
         assertNull(videoStorageDirectory())
         assertNull(createVideoFiles())
+        assertNull(createPhotoFiles())
+    }
+
+    @Test
+    fun `pictures and videos are kept in the app's own storage and found again`() {
+        initAppContext(RecordingContext(files = dir))
+        try {
+            val photo = byteArrayOf(1, 2, 3)
+            assertNotNull(createPhotoFiles()).write("p1", photo)
+
+            assertContentEquals(photo, assertNotNull(createPhotoFiles()).read("p1"))
+            val kept = File(assertNotNull(createVideoFiles()).pathOf("v1.mp4"))
+            assertTrue(kept.path.startsWith(dir.path), "kept outside the app's storage: $kept")
+        } finally {
+            clearAppContext()
+        }
+    }
+
+    @Test
+    fun `an app whose storage is not ready keeps nothing rather than crashing`() {
+        initAppContext(RecordingContext(files = null))
+        try {
+            assertNull(createVideoFiles())
+            assertNull(createPhotoFiles())
+        } finally {
+            clearAppContext()
+        }
     }
 }
