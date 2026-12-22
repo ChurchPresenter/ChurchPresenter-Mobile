@@ -328,7 +328,6 @@ private fun LabelledStepper(
             range = min..max,
             decreaseContentDescription = stringResource(Res.string.cd_decrease, label),
             increaseContentDescription = stringResource(Res.string.cd_increase, label),
-            modifier = Modifier.fillMaxWidth(),
             step = step,
         )
     }
