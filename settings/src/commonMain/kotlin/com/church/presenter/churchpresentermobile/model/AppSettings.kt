@@ -14,6 +14,7 @@ private const val TAG = "AppSettings"
 private const val KEY_HOST = "server_host"
 private const val KEY_PORT = "server_port"
 private const val KEY_API_KEY = "api_key"
+private const val KEY_QA_PASSWORD = "qa_password"
 private const val KEY_THEME_MODE = "theme_mode"
 private const val KEY_SETTINGS_VERSION = "settings_version"
 private const val KEY_DEVICE_ID = "device_id"
@@ -119,6 +120,11 @@ class AppSettings(
     var apiKey: String
         get() = storage.getString(KEY_API_KEY, "")
         set(value) { storage.putString(KEY_API_KEY, value) }
+
+    /** The desktop's own Q&A password. Empty string means none was needed, and the [apiKey] stands in for it. */
+    var qaPassword: String
+        get() = storage.getString(KEY_QA_PASSWORD, "")
+        set(value) { storage.putString(KEY_QA_PASSWORD, value) }
 
     /**
      * A stable unique identifier for this app installation.

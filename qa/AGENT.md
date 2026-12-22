@@ -18,13 +18,16 @@ screen. The session itself runs on the desktop.
 | `network/QAService.kt` | the desktop's `/api/qa` endpoints |
 | `viewmodel/QAViewModel.kt` | the board's state (`QAUiState`), every action on a question, and the author's name |
 | `ui/QAAdminScreen.kt` | the tab, which owns its view model: loading, error, the two lists, the question editor and the add dialog |
+| `ui/QAPasswordForm.kt` | asks for the desktop's Q&A password when it refuses the board |
 | `ui/QAQuestionCard.kt` | one question, its badge and the actions its status earns it |
 | `ui/ScrollingDialogBody.kt` | a dialog body that scrolls, with a visible thumb |
 
 ## Rules
 
-- **The admin endpoints want the API key twice**: as the API key and as the Q&A admin password.
-  `QAService.applyApiKey` sends both.
+- **The admin endpoints check the desktop's Q&A password, or its API key when it has none.**
+  `QAService.applyApiKey` sends the saved password, and the API key in its place when none is saved.
+- **A 401 asks for the password; it is not an error.** A saved password the desktop refuses is
+  forgotten and the API key tried before asking, since the password may have been removed there.
 
 ## Tests
 

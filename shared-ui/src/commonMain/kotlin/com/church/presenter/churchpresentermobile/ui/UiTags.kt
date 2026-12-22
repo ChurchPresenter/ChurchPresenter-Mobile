@@ -271,6 +271,8 @@ object UiTags {
     const val QA_LOADING = "qa:loading"
     const val QA_ERROR = "qa:error"
     const val QA_RETRY = "qa:retry"
+    const val QA_PASSWORD = "qa:password"
+    const val QA_PASSWORD_SUBMIT = "qa:password-submit"
     const val QA_EMPTY_INCOMING = "qa:empty:incoming"
     const val QA_EMPTY_FINISHED = "qa:empty:finished"
     const val QA_ADD = "qa:add"

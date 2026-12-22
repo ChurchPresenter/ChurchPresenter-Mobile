@@ -111,10 +111,13 @@ object ApiConstants {
 
     /**
      * Header the server's Q&A admin endpoints authenticate with (see the desktop
-     * `CompanionServer.checkQaAdmin`). When the server has the API key enabled it
-     * sets the Q&A admin password to the API key, so we send the same value here.
+     * `CompanionServer.checkQaAdmin`). The desktop's own Q&A password when it has
+     * one, otherwise its API key.
      */
     const val QA_ADMIN_PASSWORD_HEADER = "X-QA-Password"
+
+    /** The same password as a query parameter, for one a header cannot carry. */
+    const val QA_ADMIN_PASSWORD_PARAM = "password"
     const val DEVICE_ID_HEADER = "X-Device-Id"
 
     /**
