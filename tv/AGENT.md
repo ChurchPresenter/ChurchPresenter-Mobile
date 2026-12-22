@@ -20,7 +20,9 @@ signage screen, and how phones, computers and TVs find each other.
 | Where | What it holds |
 |---|---|
 | `ui/tv/TvApp.kt` | `TvApp`, with the listener, and `TvPages`, which page is up. Start here |
+| `ui/tv/TvPageLayout.kt` | the pages' margins and scrolling, and whether they stack: a phone can be the screen too |
 | `ui/tv/TvLiveScreen.kt` | what a phone or a computer is showing |
+| `ui/tv/TvSourcePicker.kt` | the computers and phones on the network, and typing an address |
 | `ui/tv/TvOutputPicker.kt` | which of a computer's outputs to show |
 | `ui/tv/SignageMode.kt`, `SignageCards.kt` | signage on the screen; it plays on Android only |
 | `signage/` (Android) | the signage player: its connection, its files, its schedule and its previews |

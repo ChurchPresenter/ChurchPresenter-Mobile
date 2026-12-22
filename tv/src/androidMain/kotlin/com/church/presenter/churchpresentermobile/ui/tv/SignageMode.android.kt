@@ -17,12 +17,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.net.toUri
 import coil3.compose.AsyncImage
@@ -40,6 +37,7 @@ import com.church.presenter.churchpresentermobile.strings.tv_signage_searching
 import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.KeepScreenOn
 import com.church.presenter.churchpresentermobile.tv.ServiceFinder
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 import org.churchpresenter.signage.core.MediaKind
 import org.churchpresenter.signage.core.PlaylistItem
@@ -97,14 +95,13 @@ actual fun SignageMode(appVersion: String) {
     }
     val screen by player.screen.collectAsState()
     val identify by player.identify.collectAsState()
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black).testTag(TvTags.SIGNAGE)) {
+    Box(modifier = Modifier.fillMaxSize().background(AppTheme.colors.background).testTag(TvTags.SIGNAGE)) {
         SignageContent(screen, onVideoEnded = player::itemEnded)
         identify?.let { name ->
             Text(
                 text = name,
-                color = Color.White,
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
+                color = AppTheme.colors.text,
+                style = AppTheme.typography.displayLarge,
                 modifier = Modifier.align(Alignment.Center),
             )
         }
@@ -117,7 +114,7 @@ private fun SignageContent(screen: SignageScreen, onVideoEnded: () -> Unit) {
         SignageScreen.Searching -> TvMessage(stringResource(Res.string.tv_signage_searching))
         is SignageScreen.Pairing -> PairingCard(screen.code)
         is SignageScreen.Idle -> IdleCard(screen.title, screen.logo)
-        SignageScreen.Blank -> Box(Modifier.fillMaxSize().background(Color.Black))
+        SignageScreen.Blank -> Box(Modifier.fillMaxSize().background(AppTheme.colors.background))
         is SignageScreen.Playing -> PlayingItem(screen.item, screen.file, onVideoEnded)
     }
 }

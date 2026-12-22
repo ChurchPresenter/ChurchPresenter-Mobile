@@ -1,11 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -16,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.network.createActionHttpClient
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -59,11 +55,13 @@ internal fun OutputPicker(
         outputs = found
         found.singleOrNull()?.takeUnless { it.needsKey }?.let { onPick(desktop.copy(output = it.number)) }
     }
-    Column(
-        modifier = Modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing64),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
-    ) {
-        Text(desktop.name, color = colors.text, style = AppTheme.typography.displayMedium)
+    val shape = currentTvPageShape()
+    TvScrollingPage(shape, Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
+        Text(
+            desktop.name,
+            color = colors.text,
+            style = if (shape.compact) AppTheme.typography.displaySmall else AppTheme.typography.displayMedium,
+        )
         val found = outputs
         when {
             found == null -> Text(
@@ -82,7 +80,10 @@ internal fun OutputPicker(
                     title = stringResource(Res.string.tv_outputs_retry),
                     body = null,
                     onClick = { attempt++ },
-                    modifier = Modifier.width(380.dp).testTag(TvTags.OUTPUTS_RETRY),
+                    modifier = Modifier
+                        .widthIn(max = AppTheme.sizes.size600)
+                        .fillMaxWidth()
+                        .testTag(TvTags.OUTPUTS_RETRY),
                 )
             }
             else -> OutputList(found, key, onKey = { key = it }) { onPick(desktop.copy(output = it, apiKey = key)) }
@@ -102,14 +103,20 @@ private fun OutputList(
             title = stringResource(Res.string.tv_output_number, output.number),
             body = if (output.needsKey) stringResource(Res.string.tv_output_needs_key) else null,
             onClick = { onPick(output.number) },
-            modifier = Modifier.width(380.dp).testTag(TvTags.output(output.number)),
+            modifier = Modifier
+                .widthIn(max = AppTheme.sizes.size600)
+                .fillMaxWidth()
+                .testTag(TvTags.output(output.number)),
         )
     }
     if (outputs.any { it.needsKey }) {
         TextField(
             value = key,
             onValueChange = onKey,
-            modifier = Modifier.width(380.dp).testTag(TvTags.OUTPUT_KEY),
+            modifier = Modifier
+                .widthIn(max = AppTheme.sizes.size600)
+                .fillMaxWidth()
+                .testTag(TvTags.OUTPUT_KEY),
             label = stringResource(Res.string.tv_output_key),
         )
     }

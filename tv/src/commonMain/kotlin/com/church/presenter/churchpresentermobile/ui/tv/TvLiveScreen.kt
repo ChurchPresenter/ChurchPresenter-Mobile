@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.input.key.KeyEventType
@@ -102,7 +101,7 @@ internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> 
  */
 @Composable
 internal fun TvLiveContent(state: LiveState, sourceName: String, slideOutput: @Composable (Slide) -> Unit) {
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black).testTag(TvTags.LIVE)) {
+    Box(modifier = Modifier.fillMaxSize().background(AppTheme.colors.background).testTag(TvTags.LIVE)) {
         when (state) {
             LiveState.Connecting -> TvMessage(stringResource(Res.string.tv_connecting, sourceName))
             is LiveState.Showing -> slideOutput(state.slide.withoutCamera())

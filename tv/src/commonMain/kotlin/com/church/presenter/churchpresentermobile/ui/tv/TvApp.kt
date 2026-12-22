@@ -12,11 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -31,41 +26,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
-import com.church.presenter.churchpresentermobile.strings.tv_address_hint
-import com.church.presenter.churchpresentermobile.strings.tv_address_invalid
 import com.church.presenter.churchpresentermobile.strings.tv_boot_off
 import com.church.presenter.churchpresentermobile.strings.tv_boot_on
 import com.church.presenter.churchpresentermobile.strings.tv_boot_title
-import com.church.presenter.churchpresentermobile.strings.tv_connect
-import com.church.presenter.churchpresentermobile.strings.tv_enter_address
-import com.church.presenter.churchpresentermobile.strings.tv_kind_computer
-import com.church.presenter.churchpresentermobile.strings.tv_kind_phone
 import com.church.presenter.churchpresentermobile.strings.tv_live_body
 import com.church.presenter.churchpresentermobile.strings.tv_live_title
-import com.church.presenter.churchpresentermobile.strings.tv_pick_hint
-import com.church.presenter.churchpresentermobile.strings.tv_pick_searching
-import com.church.presenter.churchpresentermobile.strings.tv_pick_title
 import com.church.presenter.churchpresentermobile.strings.tv_signage_body
 import com.church.presenter.churchpresentermobile.strings.tv_signage_soon
 import com.church.presenter.churchpresentermobile.strings.tv_signage_title
-import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
-import com.church.presenter.churchpresentermobile.tv.FoundService
-import com.church.presenter.churchpresentermobile.tv.PHONE_SERVICE_TYPE
-import com.church.presenter.churchpresentermobile.tv.ServiceFinder
 import com.church.presenter.churchpresentermobile.tv.SourceKind
 import com.church.presenter.churchpresentermobile.tv.TvControlServer
 import com.church.presenter.churchpresentermobile.tv.TvSource
-import com.church.presenter.churchpresentermobile.tv.parseAddress
 import com.church.presenter.churchpresentermobile.ui.AppBackHandler
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -253,31 +231,27 @@ private fun TvHome(
     val colors = LocalAppColors.current
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    Column(
-        modifier = Modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing64),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing32),
+    val shape = currentTvPageShape()
+    TvScrollingPage(
+        shape = shape,
+        verticalArrangement = Arrangement.spacedBy(
+            if (shape.compact) AppTheme.spacing.spacing16 else AppTheme.spacing.spacing32,
+        ),
     ) {
-        Text(stringResource(Res.string.app_title), color = colors.text, style = AppTheme.typography.displayLarge)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
-        ) {
-            TvCard(
-                title = stringResource(Res.string.tv_live_title),
-                body = stringResource(Res.string.tv_live_body),
-                onClick = onLive,
-                modifier = Modifier.weight(1f).focusRequester(first).testTag(TvTags.HOME_LIVE),
-            )
-            // Shown even when it cannot be chosen yet, so a church that came for
-            // signage sees it is on its way rather than missing.
-            TvCard(
-                title = stringResource(Res.string.tv_signage_title),
-                body = stringResource(
-                    if (onSignage != null) Res.string.tv_signage_body else Res.string.tv_signage_soon,
-                ),
-                onClick = onSignage,
-                modifier = Modifier.weight(1f).testTag(TvTags.HOME_SIGNAGE),
-            )
+        Text(
+            stringResource(Res.string.app_title),
+            color = colors.text,
+            style = if (shape.compact) AppTheme.typography.displaySmall else AppTheme.typography.displayLarge,
+        )
+        if (shape.stacked) {
+            HomeCards(onLive, onSignage, first, Modifier.fillMaxWidth())
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24),
+            ) {
+                HomeCards(onLive, onSignage, first, Modifier.weight(1f))
+            }
         }
         TvCard(
             title = stringResource(Res.string.tv_boot_title),
@@ -288,129 +262,28 @@ private fun TvHome(
     }
 }
 
-/** Everything on the network a TV can show: computers first, then phones. */
+/** What this screen can be: laid out by the caller, side by side or one above the other. */
 @Composable
-private fun SourcePicker(last: TvSource?, onPick: (TvSource) -> Unit) {
-    val phones = rememberFound(PHONE_SERVICE_TYPE)
-    val desktops = rememberFound(DESKTOP_SERVICE_TYPE)
-    val sources = desktops.map { TvSource(it.name, it.host, it.port, SourceKind.DESKTOP) } +
-        phones.map { TvSource(it.name, it.host, it.port, SourceKind.PHONE) }
-    SourceList(sources, last, onPick)
-}
-
-/** The page itself, apart from the browsing, so it can be tested without a network. */
-@Composable
-internal fun SourceList(sources: List<TvSource>, last: TvSource?, onPick: (TvSource) -> Unit) {
-    val colors = LocalAppColors.current
-    val first = remember { FocusRequester() }
-    LaunchedEffect(sources.isEmpty()) { runCatching { first.requestFocus() } }
-
-    Row(
-        modifier = Modifier.fillMaxSize().background(colors.background).padding(AppTheme.spacing.spacing64),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing48),
-    ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
-            Text(
-                stringResource(Res.string.tv_pick_title),
-                color = colors.text,
-                style = AppTheme.typography.displayMedium,
-            )
-            if (sources.isEmpty()) {
-                Text(
-                    stringResource(Res.string.tv_pick_searching),
-                    color = colors.text,
-                    style = AppTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(Res.string.tv_pick_hint),
-                    color = colors.muted,
-                    style = AppTheme.typography.bodyLarge,
-                )
-            }
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
-                items(sources, key = { it.name }) { source ->
-                    TvCard(
-                        title = source.name,
-                        body = stringResource(
-                            if (source.kind == SourceKind.DESKTOP) {
-                                Res.string.tv_kind_computer
-                            } else {
-                                Res.string.tv_kind_phone
-                            },
-                        ),
-                        onClick = { onPick(source) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .then(if (source == sources.first()) Modifier.focusRequester(first) else Modifier)
-                            .testTag(TvTags.source(source.name)),
-                    )
-                }
-            }
-        }
-        AddressEntry(
-            initial = last?.let { "${it.host}:${it.port}" }.orEmpty(),
-            onConnect = onPick,
-            modifier = Modifier.width(380.dp),
-            focus = if (sources.isEmpty()) first else null,
-        )
-    }
-}
-
-/** What advertises [serviceType] now, browsed for as long as the caller is on screen. */
-@Composable
-private fun rememberFound(serviceType: String): List<FoundService> {
-    val finder = remember(serviceType) { ServiceFinder(serviceType) }
-    DisposableEffect(finder) {
-        finder.start()
-        onDispose { finder.stop() }
-    }
-    return finder.found.collectAsState().value
-}
-
-/** The fallback: something on another network, or not advertising. */
-@Composable
-private fun AddressEntry(
-    initial: String,
-    onConnect: (TvSource) -> Unit,
-    modifier: Modifier = Modifier,
-    focus: FocusRequester? = null,
+private fun HomeCards(
+    onLive: () -> Unit,
+    onSignage: (() -> Unit)?,
+    first: FocusRequester,
+    modifier: Modifier,
 ) {
-    val colors = LocalAppColors.current
-    var text by remember { mutableStateOf(initial) }
-    var invalid by remember { mutableStateOf(false) }
-    val connect = {
-        val source = parseAddress(text)
-        invalid = source == null
-        source?.let(onConnect)
-    }
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
-        Text(
-            stringResource(Res.string.tv_enter_address),
-            color = colors.text,
-            style = AppTheme.typography.titleLarge,
-        )
-        TextField(
-            value = text,
-            onValueChange = {
-                text = it
-                invalid = false
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(if (focus != null) Modifier.focusRequester(focus) else Modifier)
-                .testTag(TvTags.ADDRESS),
-            placeholder = stringResource(Res.string.tv_address_hint),
-            error = if (invalid) stringResource(Res.string.tv_address_invalid) else null,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
-            keyboardActions = KeyboardActions(onGo = { connect() }),
-        )
-        TvCard(
-            title = stringResource(Res.string.tv_connect),
-            body = null,
-            onClick = { connect() },
-            modifier = Modifier.fillMaxWidth().testTag(TvTags.CONNECT),
-        )
-    }
+    TvCard(
+        title = stringResource(Res.string.tv_live_title),
+        body = stringResource(Res.string.tv_live_body),
+        onClick = onLive,
+        modifier = modifier.focusRequester(first).testTag(TvTags.HOME_LIVE),
+    )
+    // Shown even when it cannot be chosen yet, so a church that came for
+    // signage sees it is on its way rather than missing.
+    TvCard(
+        title = stringResource(Res.string.tv_signage_title),
+        body = stringResource(if (onSignage != null) Res.string.tv_signage_body else Res.string.tv_signage_soon),
+        onClick = onSignage,
+        modifier = modifier.testTag(TvTags.HOME_SIGNAGE),
+    )
 }
 
 /**
@@ -435,7 +308,11 @@ internal fun TvCard(
         modifier = modifier
             .clip(shape)
             .background(if (focused) colors.accentTint else colors.surface)
-            .border(if (focused) 4.dp else 1.dp, if (focused) colors.accent else colors.border, shape)
+            .border(
+                width = if (focused) AppTheme.spacing.spacing04 else 1.dp,
+                color = if (focused) colors.accent else colors.border,
+                shape = shape,
+            )
             .then(
                 if (onClick == null) {
                     Modifier
@@ -476,10 +353,16 @@ internal object TvTags {
     fun output(number: Int) = "tv:outputs:output:$number"
 }
 
-/** The page behind a TV that is not showing a slide: plain, dark, centred words. */
+/** The page behind a TV that is not showing a slide: plain, centred words. */
 @Composable
 internal fun TvMessage(text: String, modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
-        Text(text, color = Color.White.copy(alpha = 0.7f), style = AppTheme.typography.displaySmall)
+    Box(modifier = modifier.fillMaxSize().background(AppTheme.colors.background), contentAlignment = Alignment.Center) {
+        Text(
+            text,
+            color = AppTheme.colors.muted,
+            style = AppTheme.typography.displaySmall,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(AppTheme.spacing.spacing24),
+        )
     }
 }
