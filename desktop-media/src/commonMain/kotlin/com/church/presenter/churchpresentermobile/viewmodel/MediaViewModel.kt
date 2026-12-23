@@ -12,6 +12,10 @@ import com.church.presenter.churchpresentermobile.network.MediaPreview
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.network.WsSender
+import com.church.presenter.churchpresentermobile.present.VIDEO_SKIP_MS
+import com.church.presenter.churchpresentermobile.present.skip
+import com.church.presenter.churchpresentermobile.present.stop
+import com.church.presenter.churchpresentermobile.present.togglePlay
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -253,12 +257,12 @@ class MediaViewModel(
     // ── Transport controls: they drive the video being shown. The preview's own player answers at
     // once; the desktop echoes updated state back via [playback]. ──
 
-    fun playPause() = drive(preview::togglePlay, service::playPause)
-    fun stopPlayback() = drive(preview::stop, service::stop)
-    fun seekForward() = drive(preview::forward, service::seekForward)
-    fun seekBackward() = drive(preview::back, service::seekBackward)
-    fun seekTo(positionMs: Long) = drive({ preview.seekTo(positionMs) }, { service.seekTo(positionMs) })
-    fun setVolume(volume: Float) = drive({ preview.setVolume(volume) }, { service.setVolume(volume) })
+    fun playPause() = drive(preview.transport::togglePlay, service::playPause)
+    fun stopPlayback() = drive(preview.transport::stop, service::stop)
+    fun seekForward() = drive({ preview.transport.skip(VIDEO_SKIP_MS) }, service::seekForward)
+    fun seekBackward() = drive({ preview.transport.skip(-VIDEO_SKIP_MS) }, service::seekBackward)
+    fun seekTo(positionMs: Long) = drive({ preview.transport.seekTo(positionMs) }, { service.seekTo(positionMs) })
+    fun setVolume(volume: Float) = drive({ preview.transport.setVolume(volume) }, { service.setVolume(volume) })
     fun muteToggle() = drive(preview::toggleMute, service::muteToggle)
 
     private fun drive(here: () -> Unit, onDesktop: suspend () -> Result<Unit>) {

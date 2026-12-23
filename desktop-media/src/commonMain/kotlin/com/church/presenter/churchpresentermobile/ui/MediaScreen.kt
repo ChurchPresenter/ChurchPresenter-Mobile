@@ -74,7 +74,6 @@ fun MediaScreen(
     videoPlayer: @Composable (url: String, cue: VideoCue?, muted: Boolean, modifier: Modifier) -> Unit =
         { _, _, _, _ -> },
 ) {
-    val colors = LocalAppColors.current
     val url by viewModel.url.collectAsState()
     val message by viewModel.message.collectAsState()
     val playback by viewModel.playback.collectAsState()
@@ -106,12 +105,7 @@ fun MediaScreen(
         else -> 0f
     }
 
-    LaunchedEffect(message) {
-        message?.let {
-            toastState.show(it)
-            viewModel.clearMessage()
-        }
-    }
+    MediaMessages(message, toastState, viewModel::clearMessage)
 
     // Read by both halves — the send actions name the URL the player composed,
     // so it cannot live inside either one.
@@ -186,14 +180,36 @@ fun MediaScreen(
         return
     }
 
-    Box(modifier = modifier.fillMaxSize().background(colors.background)) {
+    MediaOnePane(player = playerPane, send = sendPane, toastState = toastState, modifier = modifier)
+}
+
+/** Shows each message once. */
+@Composable
+private fun MediaMessages(message: String?, toastState: ToastHostState, onShown: () -> Unit) {
+    LaunchedEffect(message) {
+        message?.let {
+            toastState.show(it)
+            onShown()
+        }
+    }
+}
+
+/** The phone's arrangement: the player, then everything that loads or sends media, in one scroll. */
+@Composable
+private fun MediaOnePane(
+    player: @Composable ColumnScope.() -> Unit,
+    send: @Composable ColumnScope.() -> Unit,
+    toastState: ToastHostState,
+    modifier: Modifier,
+) {
+    Box(modifier = modifier.fillMaxSize().background(AppTheme.colors.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         ) {
-            playerPane()
+            player()
             Spacer(Modifier.height(AppTheme.spacing.spacing20))
-            sendPane()
+            send()
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.shell
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.church.presenter.churchpresentermobile.library.addPhoto
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.network.BibleService

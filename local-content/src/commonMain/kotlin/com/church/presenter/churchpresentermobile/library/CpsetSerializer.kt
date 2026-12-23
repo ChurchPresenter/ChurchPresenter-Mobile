@@ -83,13 +83,6 @@ object CpsetSerializer {
         emit("]")
     }
 
-    /**
-     * This set as another phone can read it: videos and photos stay on this phone, and an app
-     * from before they could be scheduled could not open a file that names one.
-     */
-    private fun LocalSetlist.withoutLocalFiles(): LocalSetlist =
-        copy(entries = entries.filter { it.type.travels })
-
     /** Builds a document containing the whole library. */
     fun exportLibrary(
         library: LibraryData,
@@ -248,3 +241,10 @@ object CpsetSerializer {
     private fun LocalAnnouncement.importKey(): String =
         title.trim().lowercase().ifEmpty { body.trim().lowercase().take(IMPORT_KEY_BODY_CHARS) }
 }
+
+/**
+ * This set as another phone can read it: videos and photos stay on this phone, and an app
+ * from before they could be scheduled could not open a file that names one.
+ */
+private fun LocalSetlist.withoutLocalFiles(): LocalSetlist =
+    copy(entries = entries.filter { it.type.travels })

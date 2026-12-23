@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.composables.foundation
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.luminance
 import com.church.presenter.churchpresentermobile.composables.assertColorNear
 import com.church.presenter.churchpresentermobile.composables.button.iconButtonRest
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
@@ -11,8 +12,11 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppColors
 import com.church.presenter.churchpresentermobile.ui.theme.appColorsFor
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** The contrast a control needs with what is behind it. */
+private const val READABLE = 4.5f
 
 /**
  * The component boards list each hover and pressed color worked out; these check that the
@@ -131,19 +135,32 @@ class ButtonColorsTest {
 
     @Test
     fun floatingIntentsMatchTheBoard() {
-        assertEquals(light.amberStroke, light.floatingRest(ButtonIntent.Warning).content)
+        assertEquals(light.warning, light.floatingRest(ButtonIntent.Warning).container)
+        assertEquals(light.background, light.floatingRest(ButtonIntent.Warning).content)
         assertEquals(light.dangerFill, light.floatingRest(ButtonIntent.Critical).container)
         assertEquals(dark.dangerFill, dark.floatingRest(ButtonIntent.Critical).container)
         assertEquals(light.accent, light.floatingRest(ButtonIntent.Success).container)
         assertEquals(light.accent, light.floatingRest(ButtonIntent.Default).container)
         val neutral = light.floatingRest(ButtonIntent.Neutral)
-        assertEquals(light.accent, neutral.content)
-        assertNotNull(neutral.edge)
-        assertColorNear(Color(0xFFECF4EF), light.layered(neutral, Look.Hovered).container)
-        assertColorNear(
-            Color(0xFFCE9B47),
-            light.layered(light.floatingRest(ButtonIntent.Warning), Look.Pressed).container,
-        )
+        assertEquals(light.text, neutral.container)
+        assertEquals(light.background, neutral.content)
+        assertNull(neutral.edge)
+    }
+
+    @Test
+    fun aFloatingButtonStandsOutFromThePageInBothThemes() {
+        listOf(light, dark).forEach { colors ->
+            ButtonIntent.entries.forEach { intent ->
+                val rest = colors.floatingRest(intent)
+                assertTrue(contrast(rest.container, colors.background) >= READABLE, "$intent on the page")
+                assertTrue(contrast(rest.content, rest.container) >= READABLE, "$intent icon on its button")
+            }
+        }
+    }
+
+    private fun contrast(a: Color, b: Color): Float {
+        val (darker, lighter) = listOf(a.luminance(), b.luminance()).sorted()
+        return (lighter + 0.05f) / (darker + 0.05f)
     }
 
     @Test

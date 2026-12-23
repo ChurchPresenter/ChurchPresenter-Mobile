@@ -121,7 +121,12 @@ internal fun ColumnScope.MediaPlayerPane(
 
     if (video != null) {
         MediaArtwork(isLive = isLive, modifier = Modifier.testTag(UiTags.MEDIA_PICTURE)) {
-            VideoBox(video, playing = playback?.isPlaying == true, started = (playback?.positionMs ?: 0L) > 0L, onPlayPause)
+            VideoBox(
+                video,
+                playing = playback?.isPlaying == true,
+                started = (playback?.positionMs ?: 0L) > 0L,
+                onPlayPause,
+            )
         }
         Spacer(Modifier.height(AppTheme.spacing.spacing16))
     }

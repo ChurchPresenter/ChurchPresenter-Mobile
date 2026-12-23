@@ -98,9 +98,9 @@ class MoreDestinationTest {
     }
 
     @Test
-    fun everyModeIsAnswered() {
-        for (mode in AppMode.entries) {
-            assertTrue(MoreDestination.forMode(mode).isNotEmpty(), "$mode has no More entries")
-        }
+    fun calendarModeHasNothingUnderMore() {
+        // It has no More tab: what was there, Contact us, is in Settings.
+        assertTrue(MoreDestination.forMode(AppMode.CALENDAR).isEmpty())
+        assertTrue(MoreDestination.forMode(AppMode.CALENDAR, tablet = true).isEmpty())
     }
 }

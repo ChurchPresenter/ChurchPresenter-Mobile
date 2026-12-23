@@ -8,12 +8,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -50,65 +48,10 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
-@Composable
-internal fun SettingsSectionList(
-    sections: List<SettingsSection>,
-    current: SettingsSection,
-    appMode: AppMode,
-    onSelect: (SettingsSection) -> Unit,
-    onDone: () -> Unit,
-    status: StatusUiState?,
-    address: String,
-    modifier: Modifier = Modifier,
-    links: List<MenuLink> = emptyList(),
-) {
-    val colors = LocalAppColors.current
-    val scroll = rememberScrollState()
-    Column(modifier = modifier.fillMaxHeight().background(colors.surface).statusBarsPadding()) {
-        MenuTitle(onDone)
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScrollbar(scroll)
-                .verticalScroll(scroll)
-                .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing20),
-        ) {
-            MenuTop(sections, appMode, status, address, onSelect, modeSelected = current == SettingsSection.MODE)
-            groupsOf(sections).forEach { (group, rows) ->
-                Eyebrow(
-                    stringResource(group.label),
-                    colors.muted,
-                    modifier = Modifier.padding(
-                        start = AppTheme.spacing.spacing10,
-                        end = AppTheme.spacing.spacing10,
-                        top = AppTheme.spacing.spacing20,
-                        bottom = AppTheme.spacing.spacing08,
-                    ),
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
-                    rows.forEach { section ->
-                        links.filter { it.above == section }.forEach { RailLink(it, colors.groupTint(group, appMode)) }
-                        RailRow(
-                            labels = section.rowLabels(),
-                            tint = colors.groupTint(group, appMode),
-                            selected = section == current,
-                            onClick = { onSelect(section) },
-                            modifier = Modifier.testTag(UiTags.settingsSection(section.name)),
-                        )
-                    }
-                }
-            }
-            Column(Modifier.padding(top = AppTheme.spacing.spacing20)) {
-                links.filter { it.above == null }.forEach { RailLink(it, colors.amber) }
-            }
-        }
-    }
-}
-
 /** What a menu row says: a page's name, or a link's. */
 internal class MenuRowLabels(val title: StringResource, val subtitle: StringResource, val icon: DrawableResource)
 
-private fun SettingsSection.rowLabels() = MenuRowLabels(title, subtitle, icon)
+internal fun SettingsSection.rowLabels() = MenuRowLabels(title, subtitle, icon)
 
 /** A row of the menu with no page behind it: it leaves Settings. */
 internal class MenuLink(
@@ -146,46 +89,8 @@ internal fun menuLinks(onContact: () -> Unit, onRate: (() -> Unit)?): List<MenuL
 )
 
 @Composable
-private fun RailLink(link: MenuLink, tint: Color) =
-    RailRow(link.labels, tint, selected = false, onClick = link.onOpen, modifier = Modifier.testTag(link.tag))
-
-@Composable
 private fun LinkRow(link: MenuLink, tint: Color) =
     MenuRow(link.labels, tint, onClick = link.onOpen, modifier = Modifier.testTag(link.tag))
-
-@Composable
-private fun RailRow(
-    labels: MenuRowLabels,
-    tint: Color,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier,
-) {
-    val colors = LocalAppColors.current
-    val shape = AppTheme.shapes.radius12
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(if (selected) colors.surfaceStrong else Color.Transparent)
-            .border(1.dp, if (selected) colors.accent.copy(alpha = 0.45f) else Color.Transparent, shape)
-            .clickable(role = Role.Tab, onClick = onClick)
-            .padding(horizontal = AppTheme.spacing.spacing10, vertical = AppTheme.spacing.spacing10),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-    ) {
-        IconTile(vectorResource(labels.icon), tint, size = 34.dp, radius = AppTheme.radius.radius12, iconSize = 18.dp)
-        Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(labels.title), color = colors.text, style = AppTheme.typography.labelLarge)
-            Text(
-                stringResource(labels.subtitle),
-                color = colors.muted,
-                style = AppTheme.typography.caption,
-                modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
-            )
-        }
-    }
-}
 
 @Composable
 internal fun SettingsMenu(
@@ -248,7 +153,7 @@ internal fun SettingsMenu(
 
 /** The tablet menu's top bar, as tall as the page's beside it. */
 @Composable
-private fun MenuTitle(onDone: () -> Unit) {
+internal fun MenuTitle(onDone: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -268,7 +173,7 @@ private fun MenuTitle(onDone: () -> Unit) {
 }
 
 @Composable
-private fun MenuTop(
+internal fun MenuTop(
     sections: List<SettingsSection>,
     appMode: AppMode,
     status: StatusUiState?,

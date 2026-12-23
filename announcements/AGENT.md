@@ -19,6 +19,7 @@ desktop's screen or in its schedule, and keeping a list of saved ones.
 | `viewmodel/AnnouncementsViewModel.kt` | the form, the saved announcements and what to tell the operator |
 | `ui/AnnouncementsScreen.kt` | the tab, which owns its view model: the actions, the saved list, the color picker |
 | `ui/AnnouncementFields.kt` | the controls of the form |
+| `ui/AnnouncementColors.kt` | its color swatches |
 | `ui/AnnouncementPreview.kt` | the preview card, and the caps label over each group |
 
 ## Rules

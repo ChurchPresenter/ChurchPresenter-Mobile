@@ -1,10 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,14 +10,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.input.Stepper
@@ -32,8 +24,6 @@ import com.church.presenter.churchpresentermobile.composables.model.DividerInset
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
 import com.church.presenter.churchpresentermobile.model.AnnouncementAnimation
 import com.church.presenter.churchpresentermobile.model.AnnouncementType
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -53,7 +43,6 @@ import com.church.presenter.churchpresentermobile.strings.announcements_animatio
 import com.church.presenter.churchpresentermobile.strings.announcements_clock_desc
 import com.church.presenter.churchpresentermobile.strings.announcements_count_up_desc
 import com.church.presenter.churchpresentermobile.strings.announcements_text_placeholder
-import com.church.presenter.churchpresentermobile.strings.cd_custom_color
 import com.church.presenter.churchpresentermobile.strings.cd_decrease
 import com.church.presenter.churchpresentermobile.strings.cd_increase
 import com.church.presenter.churchpresentermobile.strings.overline_animation
@@ -64,13 +53,9 @@ import com.church.presenter.churchpresentermobile.strings.stepper_hour
 import com.church.presenter.churchpresentermobile.strings.stepper_hrs
 import com.church.presenter.churchpresentermobile.strings.stepper_min
 import com.church.presenter.churchpresentermobile.strings.stepper_sec
-import com.church.presenter.churchpresentermobile.strings.swatch_background
-import com.church.presenter.churchpresentermobile.strings.swatch_text
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
-import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.AnnouncementForm
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 private const val LAST_HOUR = 23
@@ -81,10 +66,6 @@ private const val LAST_SECOND = 59
 private const val MIN_FONT_SIZE = 16
 private const val MAX_FONT_SIZE = 160
 private const val MAX_ANIMATION_SECONDS = 30f
-
-/** Widened for the UI tests, which press a swatch by the color it carries. */
-internal val TEXT_SWATCHES = listOf("#FFFFFF", "#F5C518", "#22C55E")
-internal val BG_SWATCHES = listOf("#000000", "#1E3A8A", "#7F1D1D")
 
 /** What kind of announcement it is: words, or one of the timers. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -214,91 +195,6 @@ private fun TimeSteppers(parts: List<TimePart>, modifier: Modifier = Modifier) {
                         onClick = null,
                         modifier = Modifier.testTag(part.tag),
                         trailing = { LabelStepper(part.label, part.value, 0..part.max, part.onChange) },
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** The text color and the background color, each from a few swatches or the picker. */
-@Composable
-internal fun ColorFields(
-    form: AnnouncementForm,
-    onUpdate: ((AnnouncementForm) -> AnnouncementForm) -> Unit,
-    onOpenPicker: (PickerTarget) -> Unit,
-) {
-    Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing24)) {
-        SwatchGroup(
-            stringResource(Res.string.swatch_text),
-            TEXT_SWATCHES,
-            form.textColor,
-            onSelect = { hex -> onUpdate { it.copy(textColor = hex) } },
-            onOpenPicker = { onOpenPicker(PickerTarget.TEXT) },
-            group = "text",
-        )
-        SwatchGroup(
-            stringResource(Res.string.swatch_background),
-            BG_SWATCHES,
-            form.backgroundColor,
-            onSelect = { hex -> onUpdate { it.copy(backgroundColor = hex) } },
-            onOpenPicker = { onOpenPicker(PickerTarget.BACKGROUND) },
-            group = "background",
-        )
-    }
-}
-
-@Composable
-private fun SwatchGroup(
-    label: String,
-    swatches: List<String>,
-    selected: String,
-    onSelect: (String) -> Unit,
-    onOpenPicker: () -> Unit,
-    group: String,
-) {
-    val colors = LocalAppColors.current
-    val isCustom = swatches.none { it.equals(selected, ignoreCase = true) }
-    Column {
-        Overline(label)
-        Row(horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10)) {
-            swatches.forEach { hex ->
-                val isSel = selected.equals(hex, ignoreCase = true)
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(AppTheme.shapes.radius12)
-                        .background(parseHex(hex))
-                        .border(
-                            width = if (isSel) 2.dp else 1.dp,
-                            color = if (isSel) colors.accent else colors.border,
-                            shape = AppTheme.shapes.radius12,
-                        )
-                        .testTag(UiTags.announceSwatch(group, hex))
-                        .clickable { onSelect(hex) },
-                )
-            }
-            // Custom color picker — shows the current custom color when active
-            Box(
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(AppTheme.shapes.radius12)
-                    .background(if (isCustom) parseHex(selected) else colors.inputBg)
-                    .border(
-                        width = if (isCustom) 2.dp else 1.dp,
-                        color = if (isCustom) colors.accent else colors.border,
-                        shape = AppTheme.shapes.radius12,
-                    )
-                    .testTag(UiTags.announceCustomSwatch(group))
-                    .clickable(onClick = onOpenPicker),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (!isCustom) {
-                    Icon(
-                        vectorResource(IconsRes.drawable.ic_palette_outlined),
-                        contentDescription = stringResource(Res.string.cd_custom_color),
-                        tint = colors.muted,
-                        modifier = Modifier.size(16.dp),
                     )
                 }
             }

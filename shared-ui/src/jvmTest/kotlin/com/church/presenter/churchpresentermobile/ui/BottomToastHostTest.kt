@@ -10,10 +10,10 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
-import kotlin.test.Test
-import kotlin.test.assertFalse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlin.test.Test
+import kotlin.test.assertFalse
 
 /**
  * Where a screen's confirmations appear. Every screen sends its toasts through

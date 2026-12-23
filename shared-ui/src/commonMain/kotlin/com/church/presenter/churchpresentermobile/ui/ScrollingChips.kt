@@ -37,6 +37,9 @@ import org.jetbrains.compose.resources.vectorResource
 /** How much of the visible row one press of an arrow moves it by. */
 private const val ARROW_SCROLL_FRACTION = 0.6f
 
+/** The part of the fade that is fully clear, under the arrow. */
+private const val CLEAR_FRACTION = 0.5f
+
 /**
  * Chips on one line. Where some are out of sight the line fades out under an arrow, which scrolls to
  * them, so that a hidden choice is not mistaken for a missing one.
@@ -105,7 +108,7 @@ private fun DrawScope.fadeEdge(edge: Float, inner: Float) {
     drawRect(
         Brush.horizontalGradient(
             0f to Color.Transparent,
-            0.5f to Color.Transparent,
+            CLEAR_FRACTION to Color.Transparent,
             1f to Color.Black,
             startX = edge,
             endX = inner,

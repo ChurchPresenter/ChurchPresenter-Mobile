@@ -7,13 +7,9 @@ import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.VideoSound
 import com.church.presenter.churchpresentermobile.model.expectedPositionMs
 import com.church.presenter.churchpresentermobile.network.MediaPreview
-import com.church.presenter.churchpresentermobile.present.VIDEO_SKIP_MS
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.cue
 import com.church.presenter.churchpresentermobile.present.pause
-import com.church.presenter.churchpresentermobile.present.skip
-import com.church.presenter.churchpresentermobile.present.stop
-import com.church.presenter.churchpresentermobile.present.togglePlay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlin.math.abs
@@ -32,7 +28,8 @@ private const val FOLLOW_PAUSED_TOLERANCE_MS = 300L
  */
 class UploadPreview(private val clock: () -> Long) {
 
-    private val transport = VideoTransport(clock)
+    /** What the player's buttons press while it is this phone's own. */
+    internal val transport = VideoTransport(clock)
     private var upload: UploadedMedia? = null
     private var following: VideoCue? = null
     private var followingSince = 0L
@@ -101,15 +98,10 @@ class UploadPreview(private val clock: () -> Long) {
         if (!transport.checkEnded()) report()
     }
 
-    fun togglePlay() = transport.togglePlay()
     fun pause() {
         if (transport.state.value.playing) transport.pause()
     }
-    fun stop() = transport.stop()
-    fun back() = transport.skip(-VIDEO_SKIP_MS)
-    fun forward() = transport.skip(VIDEO_SKIP_MS)
-    fun seekTo(positionMs: Long) = transport.seekTo(positionMs)
-    fun setVolume(volume: Float) = transport.setVolume(volume)
+
     fun toggleMute() = transport.setSound(
         if (transport.state.value.sound == VideoSound.OFF) VideoSound.HALL else VideoSound.OFF,
     )
