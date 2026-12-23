@@ -33,11 +33,13 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Slide
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.app_title
+import com.church.presenter.churchpresentermobile.strings.more_screen_title
 import com.church.presenter.churchpresentermobile.strings.tv_boot_off
 import com.church.presenter.churchpresentermobile.strings.tv_boot_on
 import com.church.presenter.churchpresentermobile.strings.tv_boot_title
 import com.church.presenter.churchpresentermobile.strings.tv_live_body
 import com.church.presenter.churchpresentermobile.strings.tv_live_title
+import com.church.presenter.churchpresentermobile.strings.tv_pick_title
 import com.church.presenter.churchpresentermobile.strings.tv_signage_body
 import com.church.presenter.churchpresentermobile.strings.tv_signage_soon
 import com.church.presenter.churchpresentermobile.strings.tv_signage_title
@@ -75,7 +77,8 @@ private sealed interface TvPage {
  * with nobody touching it.
  *
  * @param onExit Set when a phone opened this from the app rather than a TV
- * launching it: Back on the home page then returns to the app.
+ * launching it: every page then has a header with a back button, and Back on the
+ * home page returns to the app.
  * @param appVersion What a signage player tells the desktop it runs.
  * @param isDebugBuild A debug build always offers signage; see [signageOffered].
  * @param slideOutput Draws a phone's slide: the app's own output screen, so the TV matches its preview.
@@ -159,13 +162,14 @@ internal fun TvPages(
             page = TvPage.Home
         }
     }
+    val back = stepBack(page, settings, onExit) { page = it }
+    AppBackHandler(enabled = back != null) { back?.invoke() }
+    var filled by remember(page) { mutableStateOf(false) }
     // Dark always: a TV is in a room with the lights down, and white would glare.
     AppTheme(themeMode = ThemeMode.DARK) {
-        when (val current = page) {
-            TvPage.Home -> {
-                // On a phone the receiver is a visit: Back from its home leaves it.
-                if (onExit != null) AppBackHandler(onBack = onExit)
-                TvHome(
+        TvFrame(page, back.takeIf { onExit != null }, filled) {
+            when (val current = page) {
+                TvPage.Home -> TvHome(
                     onLive = { page = TvPage.Pick },
                     onSignage = if (offersSignage) {
                         (
@@ -183,34 +187,62 @@ internal fun TvPages(
                         settings.tvStartOnBoot = startOnBoot
                     },
                 )
-            }
-            TvPage.Signage -> {
-                // Back leaves signage on purpose, so a restart stays on the home screen.
-                AppBackHandler {
-                    settings.tvSignageOn = false
-                    page = TvPage.Home
-                }
-                SignageMode(appVersion)
-            }
-            TvPage.Pick -> {
-                AppBackHandler { page = TvPage.Home }
-                SourcePicker(last = settings.tvLastSource, onPick = choose)
-            }
-            is TvPage.Outputs -> {
-                AppBackHandler { page = TvPage.Pick }
-                OutputPicker(current.desktop, onPick = show)
-            }
-            is TvPage.Live -> {
-                // Back means "show something else": forget the source, so a
-                // restart does not jump straight back into it.
-                AppBackHandler {
-                    settings.tvLastSource = null
-                    page = TvPage.Pick
-                }
-                TvLiveScreen(current.source, slideOutput)
+                TvPage.Signage -> SignageMode(appVersion, onFilled = { filled = it })
+                TvPage.Pick -> SourcePicker(last = settings.tvLastSource, onPick = choose)
+                is TvPage.Outputs -> OutputPicker(current.desktop, onPick = show)
+                is TvPage.Live -> TvLiveScreen(current.source, slideOutput, onFilled = { filled = it })
             }
         }
     }
+}
+
+/** What Back does on [page]: one step out, or null where there is nowhere to go. */
+private fun stepBack(
+    page: TvPage,
+    settings: AppSettings,
+    onExit: (() -> Unit)?,
+    go: (TvPage) -> Unit,
+): (() -> Unit)? = when (page) {
+    // On a phone the receiver is a visit: Back from its home leaves it.
+    TvPage.Home -> onExit
+    // Back leaves signage on purpose, so a restart stays on the home screen.
+    TvPage.Signage -> {
+        {
+            settings.tvSignageOn = false
+            go(TvPage.Home)
+        }
+    }
+    TvPage.Pick -> {
+        { go(TvPage.Home) }
+    }
+    is TvPage.Outputs -> {
+        { go(TvPage.Pick) }
+    }
+    // Back means "show something else": forget the source, so a
+    // restart does not jump straight back into it.
+    is TvPage.Live -> {
+        {
+            settings.tvLastSource = null
+            go(TvPage.Pick)
+        }
+    }
+}
+
+/** The page's header where it has one. A television has none ([onBack] is null): its remote has a Back key. */
+@Composable
+private fun TvFrame(page: TvPage, onBack: (() -> Unit)?, filled: Boolean, content: @Composable () -> Unit) {
+    if (onBack == null) {
+        content()
+        return
+    }
+    val title = when (page) {
+        TvPage.Home -> stringResource(Res.string.more_screen_title)
+        TvPage.Pick -> stringResource(Res.string.tv_pick_title)
+        TvPage.Signage -> stringResource(Res.string.tv_signage_title)
+        is TvPage.Outputs -> page.desktop.name
+        is TvPage.Live -> page.source.name
+    }
+    TvHeadedPage(title, onBack, filled, content)
 }
 
 /**
@@ -228,7 +260,6 @@ private fun TvHome(
     startOnBoot: Boolean,
     onToggleBoot: () -> Unit,
 ) {
-    val colors = LocalAppColors.current
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     val shape = currentTvPageShape()
@@ -238,11 +269,7 @@ private fun TvHome(
             if (shape.compact) AppTheme.spacing.spacing16 else AppTheme.spacing.spacing32,
         ),
     ) {
-        Text(
-            stringResource(Res.string.app_title),
-            color = colors.text,
-            style = if (shape.compact) AppTheme.typography.displaySmall else AppTheme.typography.displayLarge,
-        )
+        TvPageTitle(stringResource(Res.string.app_title), shape, wide = AppTheme.typography.displayLarge)
         if (shape.stacked) {
             HomeCards(onLive, onSignage, first, Modifier.fillMaxWidth())
         } else {
@@ -334,6 +361,7 @@ internal fun TvCard(
 
 /** Names the TV screens' controls for a UI test; see the "tag it" section of AGENT.md. */
 internal object TvTags {
+    const val BACK = "tv:back"
     const val HOME_LIVE = "tv:home:live"
     const val HOME_SIGNAGE = "tv:home:signage"
     const val HOME_BOOT = "tv:home:boot"

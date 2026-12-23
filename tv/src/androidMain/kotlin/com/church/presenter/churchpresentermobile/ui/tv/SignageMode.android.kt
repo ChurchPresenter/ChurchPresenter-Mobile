@@ -58,7 +58,7 @@ actual val signageSupported: Boolean get() = Build.VERSION.SDK_INT >= Build.VERS
  * `tv_off` block shows black and the TV's own timer turns it off.
  */
 @Composable
-actual fun SignageMode(appVersion: String) {
+actual fun SignageMode(appVersion: String, onFilled: (Boolean) -> Unit) {
     KeepScreenOn()
     val context = LocalContext.current
     val finder = remember { ServiceFinder(DESKTOP_SERVICE_TYPE) }
@@ -94,6 +94,8 @@ actual fun SignageMode(appVersion: String) {
         ).run()
     }
     val screen by player.screen.collectAsState()
+    val fills = screen != SignageScreen.Searching && screen !is SignageScreen.Pairing
+    LaunchedEffect(fills) { onFilled(fills) }
     val identify by player.identify.collectAsState()
     Box(modifier = Modifier.fillMaxSize().background(AppTheme.colors.background).testTag(TvTags.SIGNAGE)) {
         SignageContent(screen, onVideoEnded = player::itemEnded)

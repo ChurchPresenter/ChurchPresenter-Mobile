@@ -103,11 +103,7 @@ internal fun SourceList(sources: List<TvSource>, last: TvSource?, onPick: (TvSou
 @Composable
 private fun SourceHeading(searching: Boolean, shape: TvPageShape) {
     val colors = LocalAppColors.current
-    Text(
-        stringResource(Res.string.tv_pick_title),
-        color = colors.text,
-        style = if (shape.compact) AppTheme.typography.displaySmall else AppTheme.typography.displayMedium,
-    )
+    TvPageTitle(stringResource(Res.string.tv_pick_title), shape)
     if (searching) {
         Text(
             stringResource(Res.string.tv_pick_searching),

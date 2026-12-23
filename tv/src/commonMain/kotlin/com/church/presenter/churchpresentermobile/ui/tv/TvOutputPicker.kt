@@ -57,11 +57,7 @@ internal fun OutputPicker(
     }
     val shape = currentTvPageShape()
     TvScrollingPage(shape, Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
-        Text(
-            desktop.name,
-            color = colors.text,
-            style = if (shape.compact) AppTheme.typography.displaySmall else AppTheme.typography.displayMedium,
-        )
+        TvPageTitle(desktop.name, shape)
         val found = outputs
         when {
             found == null -> Text(

@@ -57,9 +57,15 @@ private const val INFO_SHOWN_MS = 8_000L
  * What a source is showing, full screen. A phone's slide is drawn by
  * [slideOutput], the same renderer as its preview, Cast and HDMI; a
  * desktop's output arrives as finished pictures, so the TV matches its projector.
+ *
+ * @param onFilled Told whether a slide or picture fills the screen, rather than a message.
  */
 @Composable
-internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> Unit) {
+internal fun TvLiveScreen(
+    source: TvSource,
+    slideOutput: @Composable (Slide) -> Unit,
+    onFilled: (Boolean) -> Unit = {},
+) {
     KeepScreenOn()
     val client = remember { createWebSocketClient() }
     DisposableEffect(client) { onDispose { client.close() } }
@@ -70,6 +76,8 @@ internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> 
         }
     }
     val state by states.collectAsState(initial = LiveState.Connecting)
+    val fills = state.fillsScreen()
+    LaunchedEffect(source, fills) { onFilled(fills) }
     var infoShown by remember { mutableStateOf(false) }
     val okKey = remember { HeldOkKey() }
     val focus = remember { FocusRequester() }
@@ -93,6 +101,12 @@ internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> 
         TvLiveContent(state, source.name, slideOutput)
         if (infoShown) TvInfoOverlay(source, state, Modifier.align(Alignment.TopEnd))
     }
+}
+
+private fun LiveState.fillsScreen(): Boolean = when (this) {
+    is LiveState.Showing, is LiveState.Picture -> true
+    is LiveState.Lost -> lastSlide != null || lastPicture != null
+    LiveState.Connecting, LiveState.Ended, LiveState.TooNew -> false
 }
 
 /**
