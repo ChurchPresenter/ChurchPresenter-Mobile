@@ -381,7 +381,8 @@ private fun VerseRow(
     }
     val isSplit = halves.size > 1
     val highlighted = isProjected || isSelected
-    // A split verse on screen tints only the half the room is seeing.
+    // A split verse on screen tints only the half the room is seeing. The strong tint, because the plain
+    // one is as light as the page itself in the light theme.
     val rowTinted = highlighted && !(isSplit && isProjected)
     val leftBorderColor = if (highlighted) colors.accent else Color.Transparent
     val textColor = if (highlighted) colors.text else colors.secondary
@@ -390,7 +391,7 @@ private fun VerseRow(
             .fillMaxWidth()
             .testTag(UiTags.bibleVerse(index))
             .selectable(selected = highlighted, onClick = if (isSplit) ({ onHalfTap(0) }) else onToggle)
-            .background(if (rowTinted) colors.accentTint else colors.background)
+            .background(if (rowTinted) colors.accentTintStrong else colors.background)
             .drawBehind { drawRect(color = leftBorderColor, size = Size(3.dp.toPx(), size.height)) }
             .padding(horizontal = AppTheme.spacing.spacing20, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.Top,
@@ -414,7 +415,7 @@ private fun VerseRow(
                             .fillMaxWidth()
                             .testTag(UiTags.bibleVerseHalf(index, half))
                             .selectable(selected = live, onClick = { onHalfTap(half) })
-                            .background(if (live) colors.accentTint else Color.Transparent)
+                            .background(if (live) colors.accentTintStrong else Color.Transparent)
                             .padding(vertical = AppTheme.spacing.spacing04),
                     ) {
                         VerseText(text, textColor)

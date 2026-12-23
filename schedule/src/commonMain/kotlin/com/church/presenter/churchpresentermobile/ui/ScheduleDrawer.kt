@@ -290,7 +290,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.scheduleRow(index))
-            .background(if (item.active) colors.accentTint else colors.background)
+            .background(if (item.active) colors.accentTintStrong else colors.background)
             .drawBehind {
                 drawRect(color = leftBorder, size = Size(3.dp.toPx(), size.height))
             }
@@ -327,7 +327,7 @@ private fun ScheduleItemRow(item: ScheduleItem, index: Int, onClick: () -> Unit 
                     style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = colors.muted,
+                    color = if (item.active) colors.secondary else colors.muted,
                 )
             }
         }

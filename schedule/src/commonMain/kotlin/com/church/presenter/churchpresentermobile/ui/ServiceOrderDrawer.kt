@@ -205,7 +205,7 @@ private fun ServiceOrderRow(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.orderRow(index))
-            .background(if (isLive) colors.accentTint else colors.background)
+            .background(if (isLive) colors.accentTintStrong else colors.background)
             .drawBehind { drawRect(color = leftBorder, size = Size(3.dp.toPx(), size.height)) }
             .clickable(onClick = onClick)
             .padding(
