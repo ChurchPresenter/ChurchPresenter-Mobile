@@ -17,6 +17,7 @@ import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -189,5 +190,32 @@ class TvPagesTest {
         onNodeWithText("A slide").performTouchInput { click() }
         mainClock.advanceTimeBy(1_000)
         assertTrue(exists(TvTags.BACK))
+    }
+
+    @Test
+    fun theHeaderNamesTheSourceAndItsBackForgetsIt() = runComposeUiTest {
+        exit = {}
+        showPages()
+        requested = phone
+        awaitThat { exists(TvTags.LIVE) }
+        assertTrue(isShowing("Pixel"))
+
+        click(TvTags.BACK)
+
+        awaitThat { exists(TvTags.ADDRESS) }
+        assertNull(settings.tvLastSource)
+    }
+
+    @Test
+    fun theHeadersBackLeavesSignageForGood() = runComposeUiTest {
+        exit = {}
+        showPages()
+        click(TvTags.HOME_SIGNAGE)
+        awaitThat { !exists(TvTags.HOME_SIGNAGE) }
+
+        click(TvTags.BACK)
+
+        awaitThat { exists(TvTags.HOME_SIGNAGE) }
+        assertFalse(settings.tvSignageOn)
     }
 }

@@ -18,6 +18,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -154,5 +155,20 @@ class MediaPreviewTest {
 
         awaitThat { vm.preview.player.value?.isPlaying == false }
         assertEquals("/media/clip.mp4", vm.liveUrl.value)
+    }
+
+    @Test
+    fun aVideoIsNotReadyUntilItsPictureHasBeenRead() = runComposeUiTest {
+        val picture = CompletableDeferred<MediaPreview?>()
+        showScreen { MediaScreen(vm, canUploadFiles = true, maxUploadMb = 200) }
+
+        vm.uploadPicked(PickedMediaFile("clip.mp4", 1L, preview = { picture.await() }) { _, _ -> })
+        awaitThat { vm.uploading.value }
+        assertEquals(null, vm.uploaded.value)
+
+        picture.complete(MediaPreview("file:///clip.mp4", 60_000L, ImageBitmap(16, 9)))
+
+        awaitThat { vm.uploaded.value != null && !vm.uploading.value }
+        assertEquals(60_000L, vm.preview.player.value?.durationMs)
     }
 }

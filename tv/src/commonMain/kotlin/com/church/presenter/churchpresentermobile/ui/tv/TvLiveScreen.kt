@@ -103,7 +103,8 @@ internal fun TvLiveScreen(
     }
 }
 
-private fun LiveState.fillsScreen(): Boolean = when (this) {
+/** Whether a slide or picture is up, edge to edge, rather than a message. */
+internal fun LiveState.fillsScreen(): Boolean = when (this) {
     is LiveState.Showing, is LiveState.Picture -> true
     is LiveState.Lost -> lastSlide != null || lastPicture != null
     LiveState.Connecting, LiveState.Ended, LiveState.TooNew -> false
