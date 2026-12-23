@@ -73,6 +73,7 @@ private fun NoticesTab(scope: ShellScope) {
         repository = scope.dependencies.stores.library,
         presenter = presentation.engine,
         hasOutput = outputs.any { it.isAttached },
+        onAddToSchedule = scope.dependencies.stores.serviceOrder::add,
         modifier = Modifier.fillMaxSize(),
     )
 }

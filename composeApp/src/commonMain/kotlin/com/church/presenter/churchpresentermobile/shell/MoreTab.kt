@@ -68,6 +68,9 @@ private fun MoreTool(destination: MoreDestination?, scope: ShellScope) {
         MoreDestination.PICTURES if scope.mode == AppMode.STANDALONE -> LocalPhotosScreen(
             library = app.presentation.photos,
             presenter = app.presentation.engine,
+            onAddToSchedule = { app.stores.serviceOrder.addPhoto(it.id, it.fileName) },
+            openPhotoId = pending.localPhotoId,
+            onPhotoOpened = { pending.localPhotoId = null },
             modifier = modifier,
         )
         MoreDestination.PICTURES -> scope.screens.pictures()

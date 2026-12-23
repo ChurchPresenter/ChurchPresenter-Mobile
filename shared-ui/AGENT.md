@@ -12,6 +12,7 @@ UI helpers that several screens share and that need the app's words or settings.
 | `EmptyState` | Composable | a screen with nothing on it yet |
 | `TopToastHost` | Composable | where toasts appear |
 | `ContentActionButtons` | Composable | Go Live, schedule and select on a content screen |
+| `addToScheduleWithToast` | Composable | adds to the schedule on this phone, and says so in a toast |
 | `AppBackHandler` | Composable | the system back gesture |
 | `TextDocumentPicker` | Composable | opening a file; the other pickers and the exporters are beside it |
 | `PhotoPickerLauncher` | Composable | the photo picker |
@@ -30,6 +31,7 @@ UI helpers that several screens share and that need the app's words or settings.
 | `ui/EmptyState.kt` | a screen with nothing on it yet, and the action to take |
 | `ui/TopToastHost.kt` | where toasts appear: the top of the screen |
 | `ui/ContentActionButtons.kt`, `ui/FabStack.kt` | the Go Live, schedule and select buttons on every content screen |
+| `ui/AddToSchedule.kt` | adding to the schedule on this phone, with its toast |
 | `ui/ScrollingChips.kt` | a line of chips, fading out under an arrow where there are more |
 | `ui/ScrollbarModifier.kt` | `verticalScrollbar` for columns, lazy lists and grids |
 | `ui/AdaptiveLayout.kt` | the phone/tablet breakpoints and every pane width |

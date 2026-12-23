@@ -18,7 +18,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,7 +45,6 @@ import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
-import com.church.presenter.churchpresentermobile.strings.toast_song_added_to_schedule
 import com.church.presenter.churchpresentermobile.ui.CircleControl
 import com.church.presenter.churchpresentermobile.ui.MediaArtwork
 import com.church.presenter.churchpresentermobile.ui.MediaSeekBar
@@ -54,14 +52,13 @@ import com.church.presenter.churchpresentermobile.ui.MediaTransportRow
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
 import com.church.presenter.churchpresentermobile.ui.MediaVolume
 import com.church.presenter.churchpresentermobile.ui.TopToastHost
+import com.church.presenter.churchpresentermobile.ui.addToScheduleWithToast
 import com.church.presenter.churchpresentermobile.ui.formatTime
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -122,15 +119,7 @@ fun LocalMediaScreen(
             onVideoOpened()
         }
     }
-    val coroutineScope = rememberCoroutineScope()
-    val schedule: ((LocalVideo) -> Unit)? = onAddToSchedule?.let { add ->
-        { video ->
-            add(video)
-            coroutineScope.launch {
-                toastState.show(getString(Res.string.toast_song_added_to_schedule, video.title))
-            }
-        }
-    }
+    val schedule = addToScheduleWithToast(toastState, onAddToSchedule) { it.title }
 
     val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable) }
     val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }

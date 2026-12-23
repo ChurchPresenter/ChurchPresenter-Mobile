@@ -178,6 +178,7 @@ internal class PendingContent {
     var presentationId by mutableStateOf<String?>(null)
     var mediaUrl by mutableStateOf<String?>(null)
     var localVideoId by mutableStateOf<String?>(null)
+    var localPhotoId by mutableStateOf<String?>(null)
     var webUrl by mutableStateOf<String?>(null)
     var announcement by mutableStateOf<ScheduleItem?>(null)
     var dictionaryQuery by mutableStateOf<String?>(null)
@@ -208,6 +209,7 @@ internal class PendingContent {
             MoreDestination.PICTURES -> {
                 pictureFolderId = destination.pictureFolderId
                 pictureImageIndex = destination.pictureImageIndex
+                localPhotoId = destination.localPhotoId
             }
             MoreDestination.ANNOUNCEMENTS -> announcement = destination.announcement
             MoreDestination.WEB -> webUrl = destination.webUrl

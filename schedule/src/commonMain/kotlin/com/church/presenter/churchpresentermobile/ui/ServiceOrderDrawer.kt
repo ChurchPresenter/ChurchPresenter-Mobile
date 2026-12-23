@@ -43,6 +43,7 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
@@ -55,6 +56,7 @@ import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.announcements_title
 import com.church.presenter.churchpresentermobile.strings.cd_close
 import com.church.presenter.churchpresentermobile.strings.cd_delete
+import com.church.presenter.churchpresentermobile.strings.more_photos_title
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_empty
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_item_count
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_title
@@ -326,6 +328,13 @@ private fun styleFor(type: SetlistEntryType): EntryStyle {
                 colors.accent,
                 colors.accentTint,
                 Res.string.tab_media,
+            )
+        SetlistEntryType.PHOTO ->
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_image_outlined),
+                colors.schedulePictureFg,
+                colors.schedulePictureBg,
+                Res.string.more_photos_title,
             )
     }
 }

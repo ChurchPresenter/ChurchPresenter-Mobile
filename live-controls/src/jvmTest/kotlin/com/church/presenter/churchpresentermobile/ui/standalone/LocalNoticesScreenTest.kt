@@ -459,7 +459,13 @@ class LocalNoticesScreenTest {
         val models = fixtures.map { LocalNoticesViewModel(library, it.engine) }
         var shown by mutableStateOf(0)
         showScreen {
-            LocalNoticesScreen(library, fixtures[shown].engine, hasOutput = true, Modifier.padding(1.dp), models[shown])
+            LocalNoticesScreen(
+                library,
+                fixtures[shown].engine,
+                hasOutput = true,
+                modifier = Modifier.padding(1.dp),
+                providedViewModel = models[shown],
+            )
         }
 
         shown = 1

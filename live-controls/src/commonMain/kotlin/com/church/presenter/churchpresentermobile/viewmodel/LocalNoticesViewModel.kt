@@ -94,6 +94,13 @@ class LocalNoticesViewModel(
         )
     }
 
+    /** Deletes [announcement], taking it off the screen first if it is the one there. */
+    fun delete(announcement: LocalAnnouncement) {
+        // Asked of the engine: a song put up since would still leave this notice's id in [liveId].
+        if (presenter?.deck?.value?.slideAt(0)?.sourceId == announcement.id) clear()
+        repository.deleteAnnouncement(announcement.id)
+    }
+
     /** Takes the notice off the screen. */
     fun clear() {
         presenter?.clear()

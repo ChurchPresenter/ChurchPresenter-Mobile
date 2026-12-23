@@ -85,15 +85,22 @@ enum class SetlistEntryType {
     BIBLE,
     ANNOUNCEMENT,
 
-    /** A video kept on this phone. It never leaves it, so an export drops these. */
+    /** A video kept on this phone. */
     VIDEO,
+
+    /** A photo picked on this phone. */
+    PHOTO,
+    ;
+
+    /** False for a file kept on this phone: it never leaves it, so an export drops these. */
+    val travels: Boolean get() = this != VIDEO && this != PHOTO
 }
 
 /**
  * One item in a service running order.
  *
  * @param reference For [SetlistEntryType.BIBLE], a passage such as `John:3:16-18`.
- *   For the others, the id of the owning [LocalSong] / [LocalAnnouncement] / [LocalVideo].
+ *   For the others, the id of the owning [LocalSong] / [LocalAnnouncement] / [LocalVideo], or of the photo.
  */
 @Serializable
 data class LocalSetlistEntry(

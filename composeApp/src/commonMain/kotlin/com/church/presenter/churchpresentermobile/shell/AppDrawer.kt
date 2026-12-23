@@ -56,11 +56,20 @@ private fun RunningOrder(scope: ShellScope, onClose: () -> Unit, onOpen: (Schedu
     val serviceOrder = scope.dependencies.stores.serviceOrder
     val entries by serviceOrder.entries.collectAsState(initial = serviceOrder.current)
     val videos by scope.dependencies.presentation.videos.videos.collectAsState()
+    val photos by scope.dependencies.presentation.photos.photos.collectAsState()
+    val library by scope.dependencies.stores.library.library.collectAsState()
     val liveDeck by scope.dependencies.presentation.engine.deck.collectAsState()
     ServiceOrderDrawerContent(
         entries = entries,
         liveTitle = liveDeck.title.takeUnless { liveDeck.isEmpty },
-        isMissing = { entry -> entry.type == SetlistEntryType.VIDEO && videos.none { it.id == entry.reference } },
+        isMissing = { entry ->
+            when (entry.type) {
+                SetlistEntryType.VIDEO -> videos.none { it.id == entry.reference }
+                SetlistEntryType.PHOTO -> photos.none { it.id == entry.reference }
+                SetlistEntryType.ANNOUNCEMENT -> library.announcements.none { it.id == entry.reference }
+                SetlistEntryType.SONG, SetlistEntryType.BIBLE -> false
+            }
+        },
         onMove = { from, to -> serviceOrder.move(from, to) },
         onRemove = { index -> serviceOrder.removeAt(index) },
         onClear = { serviceOrder.clear() },

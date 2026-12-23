@@ -93,6 +93,11 @@ class ServiceOrder(private val repository: LibraryRepository) {
         LocalSetlistEntry(type = SetlistEntryType.VIDEO, reference = video.id, title = video.title),
     )
 
+    /** Adds a photo from the Photos screen, by its id there. */
+    fun addPhoto(id: String, title: String) = append(
+        LocalSetlistEntry(type = SetlistEntryType.PHOTO, reference = id, title = title),
+    )
+
     /** Removes the entry at [index]; out-of-range indices are ignored. */
     fun removeAt(index: Int) {
         val entries = current

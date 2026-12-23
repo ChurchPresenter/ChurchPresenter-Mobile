@@ -22,5 +22,7 @@ internal object LocalPhotosTags {
 
     fun photoRemove(id: String) = "localPhotos:photo:$id:remove"
 
+    fun photoSchedule(id: String) = "localPhotos:photo:$id:schedule"
+
     fun photoLive(id: String) = "localPhotos:photo:$id:live"
 }
