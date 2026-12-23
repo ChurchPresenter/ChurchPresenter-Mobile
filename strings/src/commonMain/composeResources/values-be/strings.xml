@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Захаваць</string>
     <string name="qa_admin_cancel">Скасаваць</string>
     <string name="qa_admin_error_retry">Паўтарыць</string>
+    <string name="qa_password_title">Патрэбен пароль для П&amp;А</string>
+    <string name="qa_password_label">Пароль адміністратара</string>
+    <string name="qa_password_hint">Увядзіце пароль адміністратара з акна аддаленага кіравання П&amp;А на камп’ютары. Калі там пароля няма, праверце API-ключ у Наладах.</string>
+    <string name="qa_password_refused">Камп’ютар не прыняў гэты пароль.</string>
+    <string name="qa_password_show">Паказаць пароль</string>
+    <string name="qa_password_hide">Схаваць пароль</string>
+    <string name="qa_password_continue">Працягнуць</string>
     <string name="action_clear_display">Ачысціць экран</string>
     <string name="action_hold_display">Утрымліваць экран</string>
     <string name="action_multi_select">Выбраць некалькі</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ЗАХАВАНА</string>
     <string name="announcements_add_new">+ Новая</string>
     <string name="announcements_no_saved">Пакуль няма захаваных аб'яў. Складзіце адну і націсніце «+ Новая».</string>
+    <string name="color_picker_invalid_hex">Увядзіце колер, напрыклад #1A2B3C</string>
+    <string name="cd_decrease">Паменшыць: %1$s</string>
+    <string name="cd_increase">Павялічыць: %1$s</string>
     <string name="color_picker_title">Выберыце колер</string>
     <string name="cd_custom_color">Уласны колер</string>
     <string name="announcements_preview_placeholder">Ваша аб'ява</string>

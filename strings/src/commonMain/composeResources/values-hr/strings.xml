@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Spremi</string>
     <string name="qa_admin_cancel">Odustani</string>
     <string name="qa_admin_error_retry">Pokušaj ponovno</string>
+    <string name="qa_password_title">Potrebna je lozinka za Pitanja</string>
+    <string name="qa_password_label">Administratorska lozinka</string>
+    <string name="qa_password_hint">Unesite administratorsku lozinku iz prozora za daljinsko upravljanje pitanjima na računalu. Ako ondje nije postavljena, provjerite API ključ u Postavkama.</string>
+    <string name="qa_password_refused">Računalo nije prihvatilo ovu lozinku.</string>
+    <string name="qa_password_show">Prikaži lozinku</string>
+    <string name="qa_password_hide">Sakrij lozinku</string>
+    <string name="qa_password_continue">Nastavi</string>
     <string name="action_clear_display">Očisti zaslon</string>
     <string name="action_hold_display">Zamrzni zaslon</string>
     <string name="action_multi_select">Odaberi više</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">SPREMLJENE</string>
     <string name="announcements_add_new">+ Nova</string>
     <string name="announcements_no_saved">Još nema spremljenih obavijesti. Sastavite jednu i dodirnite „+ Nova”.</string>
+    <string name="color_picker_invalid_hex">Unesite boju, na primjer #1A2B3C</string>
+    <string name="cd_decrease">Smanji: %1$s</string>
+    <string name="cd_increase">Povećaj: %1$s</string>
     <string name="color_picker_title">Odaberite boju</string>
     <string name="cd_custom_color">Prilagođena boja</string>
     <string name="announcements_preview_placeholder">Vaša obavijest</string>

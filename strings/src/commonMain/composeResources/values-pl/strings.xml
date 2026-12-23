@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Zapisz</string>
     <string name="qa_admin_cancel">Anuluj</string>
     <string name="qa_admin_error_retry">Spróbuj ponownie</string>
+    <string name="qa_password_title">Wymagane hasło do pytań i odpowiedzi</string>
+    <string name="qa_password_label">Hasło administratora</string>
+    <string name="qa_password_hint">Wpisz hasło administratora z okna zdalnego sterowania pytaniami i odpowiedziami na komputerze. Jeśli nie jest tam ustawione, sprawdź klucz API w Ustawieniach.</string>
+    <string name="qa_password_refused">Komputer nie zaakceptował tego hasła.</string>
+    <string name="qa_password_show">Pokaż hasło</string>
+    <string name="qa_password_hide">Ukryj hasło</string>
+    <string name="qa_password_continue">Dalej</string>
     <string name="action_clear_display">Wyczyść ekran</string>
     <string name="action_hold_display">Wstrzymaj ekran</string>
     <string name="action_multi_select">Wybierz wiele</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ZAPISANE</string>
     <string name="announcements_add_new">+ Nowe</string>
     <string name="announcements_no_saved">Brak zapisanych ogłoszeń. Utwórz jedno i stuknij „+ Nowe”.</string>
+    <string name="color_picker_invalid_hex">Wpisz kolor, na przykład #1A2B3C</string>
+    <string name="cd_decrease">Zmniejsz: %1$s</string>
+    <string name="cd_increase">Zwiększ: %1$s</string>
     <string name="color_picker_title">Wybierz kolor</string>
     <string name="cd_custom_color">Kolor niestandardowy</string>
     <string name="announcements_preview_placeholder">Twoje ogłoszenie</string>

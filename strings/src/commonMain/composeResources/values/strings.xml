@@ -112,7 +112,7 @@
     <string name="qa_admin_save">Save</string>
     <string name="qa_admin_cancel">Cancel</string>
     <string name="qa_admin_error_retry">Retry</string>
-    <!-- Shown when the desktop has its own Q&A password. English-only for now. -->
+    <!-- Shown when the desktop has its own Q&A password. -->
     <string name="qa_password_title">Q&amp;A password needed</string>
     <string name="qa_password_label">Admin password</string>
     <string name="qa_password_hint">Enter the admin password from the Q&amp;A remote window on the computer. If none is set there, check the API key in Settings.</string>

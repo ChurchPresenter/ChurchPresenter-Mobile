@@ -223,6 +223,13 @@
     <string name="qa_admin_save">ذخیره</string>
     <string name="qa_admin_cancel">لغو</string>
     <string name="qa_admin_error_retry">تلاش دوباره</string>
+    <string name="qa_password_title">گذرواژهٔ پرسش و پاسخ لازم است</string>
+    <string name="qa_password_label">گذرواژهٔ مدیر</string>
+    <string name="qa_password_hint">گذرواژهٔ مدیر را از پنجرهٔ کنترل از راه دور پرسش و پاسخ در رایانه وارد کنید. اگر آنجا گذرواژه‌ای تنظیم نشده، کلید API را در تنظیمات بررسی کنید.</string>
+    <string name="qa_password_refused">رایانه این گذرواژه را نپذیرفت.</string>
+    <string name="qa_password_show">نمایش گذرواژه</string>
+    <string name="qa_password_hide">پنهان کردن گذرواژه</string>
+    <string name="qa_password_continue">ادامه</string>
     <string name="action_clear_display">پاک کردن صفحه</string>
     <string name="action_hold_display">ثابت نگه داشتن صفحه</string>
     <string name="action_multi_select">انتخاب چندتایی</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ذخیره‌شده‌ها</string>
     <string name="announcements_add_new">+ جدید</string>
     <string name="announcements_no_saved">هنوز اعلان ذخیره‌شده‌ای نیست. یکی بنویسید و «+ جدید» را بزنید.</string>
+    <string name="color_picker_invalid_hex">رنگی مانند #1A2B3C وارد کنید</string>
+    <string name="cd_decrease">کاهش %1$s</string>
+    <string name="cd_increase">افزایش %1$s</string>
     <string name="color_picker_title">یک رنگ انتخاب کنید</string>
     <string name="cd_custom_color">رنگ سفارشی</string>
     <string name="announcements_preview_placeholder">اعلان شما</string>

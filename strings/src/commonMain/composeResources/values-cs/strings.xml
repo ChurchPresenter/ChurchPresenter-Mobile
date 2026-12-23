@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Uložit</string>
     <string name="qa_admin_cancel">Zrušit</string>
     <string name="qa_admin_error_retry">Zkusit znovu</string>
+    <string name="qa_password_title">Je potřeba heslo pro otázky a odpovědi</string>
+    <string name="qa_password_label">Heslo správce</string>
+    <string name="qa_password_hint">Zadejte heslo správce z okna dálkového ovládání otázek a odpovědí v počítači. Pokud tam žádné není, zkontrolujte API klíč v Nastavení.</string>
+    <string name="qa_password_refused">Počítač toto heslo nepřijal.</string>
+    <string name="qa_password_show">Zobrazit heslo</string>
+    <string name="qa_password_hide">Skrýt heslo</string>
+    <string name="qa_password_continue">Pokračovat</string>
     <string name="action_clear_display">Vymazat obrazovku</string>
     <string name="action_hold_display">Podržet obrazovku</string>
     <string name="action_multi_select">Vybrat více</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ULOŽENÉ</string>
     <string name="announcements_add_new">+ Nové</string>
     <string name="announcements_no_saved">Zatím žádná uložená oznámení. Vytvořte jedno a klepněte na „+ Nové“.</string>
+    <string name="color_picker_invalid_hex">Zadejte barvu, například #1A2B3C</string>
+    <string name="cd_decrease">Snížit: %1$s</string>
+    <string name="cd_increase">Zvýšit: %1$s</string>
     <string name="color_picker_title">Vyberte barvu</string>
     <string name="cd_custom_color">Vlastní barva</string>
     <string name="announcements_preview_placeholder">Vaše oznámení</string>

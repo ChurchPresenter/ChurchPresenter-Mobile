@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Hifadhi</string>
     <string name="qa_admin_cancel">Ghairi</string>
     <string name="qa_admin_error_retry">Jaribu tena</string>
+    <string name="qa_password_title">Nenosiri la Maswali linahitajika</string>
+    <string name="qa_password_label">Nenosiri la msimamizi</string>
+    <string name="qa_password_hint">Weka nenosiri la msimamizi kutoka dirisha la udhibiti wa mbali wa Maswali kwenye kompyuta. Ikiwa halijawekwa huko, angalia ufunguo wa API kwenye Mipangilio.</string>
+    <string name="qa_password_refused">Kompyuta haikukubali nenosiri hili.</string>
+    <string name="qa_password_show">Onyesha nenosiri</string>
+    <string name="qa_password_hide">Ficha nenosiri</string>
+    <string name="qa_password_continue">Endelea</string>
     <string name="action_clear_display">Futa skrini</string>
     <string name="action_hold_display">Gandisha skrini</string>
     <string name="action_multi_select">Chagua nyingi</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">YALIYOHIFADHIWA</string>
     <string name="announcements_add_new">+ Mpya</string>
     <string name="announcements_no_saved">Bado hakuna matangazo yaliyohifadhiwa. Tunga moja kisha gusa “+ Mpya”.</string>
+    <string name="color_picker_invalid_hex">Weka rangi kama #1A2B3C</string>
+    <string name="cd_decrease">Punguza %1$s</string>
+    <string name="cd_increase">Ongeza %1$s</string>
     <string name="color_picker_title">Chagua rangi</string>
     <string name="cd_custom_color">Rangi maalum</string>
     <string name="announcements_preview_placeholder">Tangazo lako</string>

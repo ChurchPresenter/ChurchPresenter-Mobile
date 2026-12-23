@@ -223,6 +223,13 @@
     <string name="qa_admin_save">सुरक्षित गर्नुहोस्</string>
     <string name="qa_admin_cancel">रद्द गर्नुहोस्</string>
     <string name="qa_admin_error_retry">पुनः प्रयास गर्नुहोस्</string>
+    <string name="qa_password_title">प्रश्नोत्तरको पासवर्ड चाहिन्छ</string>
+    <string name="qa_password_label">एडमिन पासवर्ड</string>
+    <string name="qa_password_hint">कम्प्युटरको प्रश्नोत्तर रिमोट विन्डोमा भएको एडमिन पासवर्ड हाल्नुहोस्। त्यहाँ पासवर्ड छैन भने, सेटिङमा API कुञ्जी जाँच्नुहोस्।</string>
+    <string name="qa_password_refused">कम्प्युटरले यो पासवर्ड स्वीकार गरेन।</string>
+    <string name="qa_password_show">पासवर्ड देखाउनुहोस्</string>
+    <string name="qa_password_hide">पासवर्ड लुकाउनुहोस्</string>
+    <string name="qa_password_continue">जारी राख्नुहोस्</string>
     <string name="action_clear_display">पर्दा खाली गर्नुहोस्</string>
     <string name="action_hold_display">पर्दा रोक्नुहोस्</string>
     <string name="action_multi_select">धेरै छान्नुहोस्</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">सुरक्षित गरिएका</string>
     <string name="announcements_add_new">+ नयाँ</string>
     <string name="announcements_no_saved">अझै कुनै सुरक्षित सूचना छैन। एउटा लेख्नुहोस् र “+ नयाँ” थिच्नुहोस्।</string>
+    <string name="color_picker_invalid_hex">#1A2B3C जस्तो रङ हाल्नुहोस्</string>
+    <string name="cd_decrease">%1$s घटाउनुहोस्</string>
+    <string name="cd_increase">%1$s बढाउनुहोस्</string>
     <string name="color_picker_title">रङ छान्नुहोस्</string>
     <string name="cd_custom_color">आफ्नै रङ</string>
     <string name="announcements_preview_placeholder">तपाईंको सूचना</string>

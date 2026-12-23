@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Spara</string>
     <string name="qa_admin_cancel">Avbryt</string>
     <string name="qa_admin_error_retry">Försök igen</string>
+    <string name="qa_password_title">Lösenord för frågor krävs</string>
+    <string name="qa_password_label">Administratörslösenord</string>
+    <string name="qa_password_hint">Ange administratörslösenordet från fjärrstyrningsfönstret för frågor på datorn. Om inget är angivet där, kontrollera API-nyckeln i Inställningar.</string>
+    <string name="qa_password_refused">Datorn godkände inte det här lösenordet.</string>
+    <string name="qa_password_show">Visa lösenord</string>
+    <string name="qa_password_hide">Dölj lösenord</string>
+    <string name="qa_password_continue">Fortsätt</string>
     <string name="action_clear_display">Rensa skärmen</string>
     <string name="action_hold_display">Frys skärmen</string>
     <string name="action_multi_select">Välj flera</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">SPARADE</string>
     <string name="announcements_add_new">+ Nytt</string>
     <string name="announcements_no_saved">Inga sparade meddelanden än. Skriv ett och tryck på ”+ Nytt”.</string>
+    <string name="color_picker_invalid_hex">Ange en färg som #1A2B3C</string>
+    <string name="cd_decrease">Minska %1$s</string>
+    <string name="cd_increase">Öka %1$s</string>
     <string name="color_picker_title">Välj en färg</string>
     <string name="cd_custom_color">Egen färg</string>
     <string name="announcements_preview_placeholder">Ditt meddelande</string>

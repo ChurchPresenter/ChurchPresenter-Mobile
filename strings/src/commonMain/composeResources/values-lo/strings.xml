@@ -223,6 +223,13 @@
     <string name="qa_admin_save">ບັນທຶກ</string>
     <string name="qa_admin_cancel">ຍົກເລີກ</string>
     <string name="qa_admin_error_retry">ລອງໃໝ່</string>
+    <string name="qa_password_title">ຕ້ອງໃຊ້ລະຫັດຜ່ານຖາມ-ຕອບ</string>
+    <string name="qa_password_label">ລະຫັດຜ່ານຜູ້ດູແລ</string>
+    <string name="qa_password_hint">ໃສ່ລະຫັດຜ່ານຜູ້ດູແລຈາກໜ້າຕ່າງຄວບຄຸມຖາມ-ຕອບທາງໄກໃນຄອມພິວເຕີ. ຖ້າບໍ່ໄດ້ຕັ້ງໄວ້, ໃຫ້ກວດກະແຈ API ໃນການຕັ້ງຄ່າ.</string>
+    <string name="qa_password_refused">ຄອມພິວເຕີບໍ່ຍອມຮັບລະຫັດຜ່ານນີ້.</string>
+    <string name="qa_password_show">ສະແດງລະຫັດຜ່ານ</string>
+    <string name="qa_password_hide">ເຊື່ອງລະຫັດຜ່ານ</string>
+    <string name="qa_password_continue">ຕໍ່ໄປ</string>
     <string name="action_clear_display">ລ້າງຈໍ</string>
     <string name="action_hold_display">ຄ້າງຈໍ</string>
     <string name="action_multi_select">ເລືອກຫຼາຍລາຍການ</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ທີ່ບັນທຶກໄວ້</string>
     <string name="announcements_add_new">+ ໃໝ່</string>
     <string name="announcements_no_saved">ຍັງບໍ່ມີປະກາດທີ່ບັນທຶກໄວ້. ຂຽນອັນໜຶ່ງແລ້ວແຕະ “+ ໃໝ່”.</string>
+    <string name="color_picker_invalid_hex">ໃສ່ສີ ເຊັ່ນ #1A2B3C</string>
+    <string name="cd_decrease">ຫຼຸດ %1$s</string>
+    <string name="cd_increase">ເພີ່ມ %1$s</string>
     <string name="color_picker_title">ເລືອກສີ</string>
     <string name="cd_custom_color">ສີກຳນົດເອງ</string>
     <string name="announcements_preview_placeholder">ປະກາດຂອງທ່ານ</string>

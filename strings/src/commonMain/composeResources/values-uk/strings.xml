@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Зберегти</string>
     <string name="qa_admin_cancel">Скасувати</string>
     <string name="qa_admin_error_retry">Повторити</string>
+    <string name="qa_password_title">Потрібен пароль для запитань</string>
+    <string name="qa_password_label">Пароль адміністратора</string>
+    <string name="qa_password_hint">Введіть пароль адміністратора з вікна віддаленого керування запитаннями на комп’ютері. Якщо там його не встановлено, перевірте API-ключ у Налаштуваннях.</string>
+    <string name="qa_password_refused">Комп’ютер не прийняв цей пароль.</string>
+    <string name="qa_password_show">Показати пароль</string>
+    <string name="qa_password_hide">Сховати пароль</string>
+    <string name="qa_password_continue">Продовжити</string>
     <string name="action_clear_display">Очистити екран</string>
     <string name="action_hold_display">Утримати екран</string>
     <string name="action_multi_select">Вибрати кілька</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ЗБЕРЕЖЕНІ</string>
     <string name="announcements_add_new">+ Нове</string>
     <string name="announcements_no_saved">Ще немає збережених оголошень. Створіть одне та натисніть «+ Нове».</string>
+    <string name="color_picker_invalid_hex">Введіть колір, наприклад #1A2B3C</string>
+    <string name="cd_decrease">Зменшити: %1$s</string>
+    <string name="cd_increase">Збільшити: %1$s</string>
     <string name="color_picker_title">Виберіть колір</string>
     <string name="cd_custom_color">Власний колір</string>
     <string name="announcements_preview_placeholder">Ваше оголошення</string>

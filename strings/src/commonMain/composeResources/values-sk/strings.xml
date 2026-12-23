@@ -71,6 +71,13 @@
     <string name="qa_admin_save">Uložiť</string>
     <string name="qa_admin_cancel">Zrušiť</string>
     <string name="qa_admin_error_retry">Skúsiť znova</string>
+    <string name="qa_password_title">Je potrebné heslo pre Q&amp;A</string>
+    <string name="qa_password_label">Heslo správcu</string>
+    <string name="qa_password_hint">Zadajte heslo správcu z okna diaľkového ovládania Q&amp;A v počítači. Ak tam nie je nastavené, skontrolujte API kľúč v Nastaveniach.</string>
+    <string name="qa_password_refused">Počítač toto heslo neprijal.</string>
+    <string name="qa_password_show">Zobraziť heslo</string>
+    <string name="qa_password_hide">Skryť heslo</string>
+    <string name="qa_password_continue">Pokračovať</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Biblia — čoskoro</string>
@@ -374,6 +381,9 @@
     <string name="announcements_saved_label">ULOŽENÉ</string>
     <string name="announcements_add_new">+ Nový</string>
     <string name="announcements_no_saved">Zatiaľ žiadne uložené oznamy. Vytvorte jeden a ťuknite na „+ Nový“.</string>
+    <string name="color_picker_invalid_hex">Zadajte farbu, napríklad #1A2B3C</string>
+    <string name="cd_decrease">Znížiť: %1$s</string>
+    <string name="cd_increase">Zvýšiť: %1$s</string>
     <string name="color_picker_title">Vyberte farbu</string>
     <string name="cd_custom_color">Vlastná farba</string>
     <string name="announcements_preview_placeholder">Váš oznam</string>

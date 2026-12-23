@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Simpan</string>
     <string name="qa_admin_cancel">Batal</string>
     <string name="qa_admin_error_retry">Coba lagi</string>
+    <string name="qa_password_title">Perlu kata sandi Tanya Jawab</string>
+    <string name="qa_password_label">Kata sandi admin</string>
+    <string name="qa_password_hint">Masukkan kata sandi admin dari jendela kendali jarak jauh Tanya Jawab di komputer. Jika tidak ada, periksa kunci API di Pengaturan.</string>
+    <string name="qa_password_refused">Komputer tidak menerima kata sandi ini.</string>
+    <string name="qa_password_show">Tampilkan kata sandi</string>
+    <string name="qa_password_hide">Sembunyikan kata sandi</string>
+    <string name="qa_password_continue">Lanjut</string>
     <string name="action_clear_display">Bersihkan layar</string>
     <string name="action_hold_display">Bekukan layar</string>
     <string name="action_multi_select">Pilih beberapa</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">TERSIMPAN</string>
     <string name="announcements_add_new">+ Baru</string>
     <string name="announcements_no_saved">Belum ada pengumuman tersimpan. Buat satu lalu ketuk “+ Baru”.</string>
+    <string name="color_picker_invalid_hex">Masukkan warna seperti #1A2B3C</string>
+    <string name="cd_decrease">Kurangi %1$s</string>
+    <string name="cd_increase">Tambah %1$s</string>
     <string name="color_picker_title">Pilih warna</string>
     <string name="cd_custom_color">Warna khusus</string>
     <string name="announcements_preview_placeholder">Pengumuman Anda</string>

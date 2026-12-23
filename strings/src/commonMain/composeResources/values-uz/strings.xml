@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Saqlash</string>
     <string name="qa_admin_cancel">Bekor qilish</string>
     <string name="qa_admin_error_retry">Qayta urinish</string>
+    <string name="qa_password_title">Savol-javob paroli kerak</string>
+    <string name="qa_password_label">Administrator paroli</string>
+    <string name="qa_password_hint">Kompyuterdagi savol-javobni masofadan boshqarish oynasidagi administrator parolini kiriting. U yerda parol o‘rnatilmagan bo‘lsa, Sozlamalarda API kalitini tekshiring.</string>
+    <string name="qa_password_refused">Kompyuter bu parolni qabul qilmadi.</string>
+    <string name="qa_password_show">Parolni ko‘rsatish</string>
+    <string name="qa_password_hide">Parolni yashirish</string>
+    <string name="qa_password_continue">Davom etish</string>
     <string name="action_clear_display">Ekranni tozalash</string>
     <string name="action_hold_display">Ekranni muzlatish</string>
     <string name="action_multi_select">Bir nechtasini tanlash</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">SAQLANGAN</string>
     <string name="announcements_add_new">+ Yangi</string>
     <string name="announcements_no_saved">Hali saqlangan e'lonlar yo'q. Bittasini yozing va “+ Yangi” tugmasini bosing.</string>
+    <string name="color_picker_invalid_hex">#1A2B3C kabi rang kiriting</string>
+    <string name="cd_decrease">Kamaytirish: %1$s</string>
+    <string name="cd_increase">Oshirish: %1$s</string>
     <string name="color_picker_title">Rang tanlang</string>
     <string name="cd_custom_color">Maxsus rang</string>
     <string name="announcements_preview_placeholder">Sizning e'loningiz</string>

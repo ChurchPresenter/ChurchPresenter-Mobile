@@ -223,6 +223,13 @@
     <string name="qa_admin_save">I-save</string>
     <string name="qa_admin_cancel">Kanselahin</string>
     <string name="qa_admin_error_retry">Subukan muli</string>
+    <string name="qa_password_title">Kailangan ang password ng Q&amp;A</string>
+    <string name="qa_password_label">Password ng admin</string>
+    <string name="qa_password_hint">Ilagay ang password ng admin mula sa Q&amp;A remote window sa kompyuter. Kung walang nakatakda roon, tingnan ang API key sa Mga setting.</string>
+    <string name="qa_password_refused">Hindi tinanggap ng kompyuter ang password na ito.</string>
+    <string name="qa_password_show">Ipakita ang password</string>
+    <string name="qa_password_hide">Itago ang password</string>
+    <string name="qa_password_continue">Magpatuloy</string>
     <string name="action_clear_display">I-clear ang screen</string>
     <string name="action_hold_display">I-freeze ang screen</string>
     <string name="action_multi_select">Pumili ng marami</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">NAKA-SAVE</string>
     <string name="announcements_add_new">+ Bago</string>
     <string name="announcements_no_saved">Wala pang naka-save na anunsyo. Gumawa ng isa at i-tap ang “+ Bago”.</string>
+    <string name="color_picker_invalid_hex">Maglagay ng kulay tulad ng #1A2B3C</string>
+    <string name="cd_decrease">Bawasan ang %1$s</string>
+    <string name="cd_increase">Dagdagan ang %1$s</string>
     <string name="color_picker_title">Pumili ng kulay</string>
     <string name="cd_custom_color">Custom na kulay</string>
     <string name="announcements_preview_placeholder">Ang anunsyo mo</string>

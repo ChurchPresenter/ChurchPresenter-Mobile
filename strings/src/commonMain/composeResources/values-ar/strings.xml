@@ -223,6 +223,13 @@
     <string name="qa_admin_save">حفظ</string>
     <string name="qa_admin_cancel">إلغاء</string>
     <string name="qa_admin_error_retry">إعادة المحاولة</string>
+    <string name="qa_password_title">مطلوب كلمة مرور الأسئلة والأجوبة</string>
+    <string name="qa_password_label">كلمة مرور المشرف</string>
+    <string name="qa_password_hint">أدخل كلمة مرور المشرف من نافذة التحكم عن بُعد بالأسئلة والأجوبة على الحاسوب. إذا لم تكن هناك كلمة مرور، فتحقق من مفتاح API في الإعدادات.</string>
+    <string name="qa_password_refused">لم يقبل الحاسوب كلمة المرور هذه.</string>
+    <string name="qa_password_show">إظهار كلمة المرور</string>
+    <string name="qa_password_hide">إخفاء كلمة المرور</string>
+    <string name="qa_password_continue">متابعة</string>
     <string name="action_clear_display">امسح الشاشة</string>
     <string name="action_hold_display">تثبيت الشاشة</string>
     <string name="action_multi_select">تحديد متعدد</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">المحفوظة</string>
     <string name="announcements_add_new">+ جديد</string>
     <string name="announcements_no_saved">لا توجد إعلانات محفوظة بعد. اكتب واحدًا ثم اضغط «+ جديد».</string>
+    <string name="color_picker_invalid_hex">أدخل لونًا مثل #1A2B3C</string>
+    <string name="cd_decrease">إنقاص %1$s</string>
+    <string name="cd_increase">زيادة %1$s</string>
     <string name="color_picker_title">اختر لونًا</string>
     <string name="cd_custom_color">لون مخصّص</string>
     <string name="announcements_preview_placeholder">إعلانك</string>

@@ -223,6 +223,13 @@
     <string name="qa_admin_save">सहेजें</string>
     <string name="qa_admin_cancel">रद्द करें</string>
     <string name="qa_admin_error_retry">पुनः प्रयास करें</string>
+    <string name="qa_password_title">प्रश्नोत्तर का पासवर्ड चाहिए</string>
+    <string name="qa_password_label">एडमिन पासवर्ड</string>
+    <string name="qa_password_hint">कंप्यूटर पर प्रश्नोत्तर की रिमोट विंडो में दिया गया एडमिन पासवर्ड डालें। अगर वहाँ कोई पासवर्ड नहीं है, तो सेटिंग में API कुंजी जाँचें।</string>
+    <string name="qa_password_refused">कंप्यूटर ने यह पासवर्ड स्वीकार नहीं किया।</string>
+    <string name="qa_password_show">पासवर्ड दिखाएँ</string>
+    <string name="qa_password_hide">पासवर्ड छिपाएँ</string>
+    <string name="qa_password_continue">आगे बढ़ें</string>
     <string name="action_clear_display">स्क्रीन साफ़ करें</string>
     <string name="action_hold_display">स्क्रीन रोकें</string>
     <string name="action_multi_select">एकाधिक चुनें</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">सहेजी गई</string>
     <string name="announcements_add_new">+ नई</string>
     <string name="announcements_no_saved">अभी कोई सहेजी गई घोषणा नहीं। एक लिखें और “+ नई” पर टैप करें।</string>
+    <string name="color_picker_invalid_hex">#1A2B3C जैसा रंग डालें</string>
+    <string name="cd_decrease">%1$s घटाएँ</string>
+    <string name="cd_increase">%1$s बढ़ाएँ</string>
     <string name="color_picker_title">रंग चुनें</string>
     <string name="cd_custom_color">कस्टम रंग</string>
     <string name="announcements_preview_placeholder">आपकी घोषणा</string>

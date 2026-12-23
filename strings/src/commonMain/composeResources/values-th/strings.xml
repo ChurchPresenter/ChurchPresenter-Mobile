@@ -223,6 +223,13 @@
     <string name="qa_admin_save">บันทึก</string>
     <string name="qa_admin_cancel">ยกเลิก</string>
     <string name="qa_admin_error_retry">ลองอีกครั้ง</string>
+    <string name="qa_password_title">ต้องใช้รหัสผ่านถาม-ตอบ</string>
+    <string name="qa_password_label">รหัสผ่านผู้ดูแล</string>
+    <string name="qa_password_hint">ป้อนรหัสผ่านผู้ดูแลจากหน้าต่างควบคุมถาม-ตอบระยะไกลบนคอมพิวเตอร์ หากไม่ได้ตั้งไว้ ให้ตรวจสอบคีย์ API ในการตั้งค่า</string>
+    <string name="qa_password_refused">คอมพิวเตอร์ไม่ยอมรับรหัสผ่านนี้</string>
+    <string name="qa_password_show">แสดงรหัสผ่าน</string>
+    <string name="qa_password_hide">ซ่อนรหัสผ่าน</string>
+    <string name="qa_password_continue">ต่อไป</string>
     <string name="action_clear_display">ล้างหน้าจอ</string>
     <string name="action_hold_display">ค้างหน้าจอ</string>
     <string name="action_multi_select">เลือกหลายรายการ</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ที่บันทึกไว้</string>
     <string name="announcements_add_new">+ ใหม่</string>
     <string name="announcements_no_saved">ยังไม่มีประกาศที่บันทึกไว้ เขียนสักรายการแล้วแตะ “+ ใหม่”</string>
+    <string name="color_picker_invalid_hex">ป้อนสี เช่น #1A2B3C</string>
+    <string name="cd_decrease">ลด %1$s</string>
+    <string name="cd_increase">เพิ่ม %1$s</string>
     <string name="color_picker_title">เลือกสี</string>
     <string name="cd_custom_color">สีกำหนดเอง</string>
     <string name="announcements_preview_placeholder">ประกาศของคุณ</string>

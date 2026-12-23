@@ -71,6 +71,13 @@
     <string name="qa_admin_save">Salvează</string>
     <string name="qa_admin_cancel">Anulează</string>
     <string name="qa_admin_error_retry">Reîncearcă</string>
+    <string name="qa_password_title">Este necesară parola pentru Î&amp;R</string>
+    <string name="qa_password_label">Parola de administrator</string>
+    <string name="qa_password_hint">Introdu parola de administrator din fereastra de control de la distanță Î&amp;R de pe computer. Dacă nu este setată niciuna, verifică cheia API în Setări.</string>
+    <string name="qa_password_refused">Computerul nu a acceptat această parolă.</string>
+    <string name="qa_password_show">Arată parola</string>
+    <string name="qa_password_hide">Ascunde parola</string>
+    <string name="qa_password_continue">Continuă</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Biblia — în curând</string>
@@ -374,6 +381,9 @@
     <string name="announcements_saved_label">SALVATE</string>
     <string name="announcements_add_new">+ Nou</string>
     <string name="announcements_no_saved">Niciun anunț salvat încă. Compune unul și apasă „+ Nou”.</string>
+    <string name="color_picker_invalid_hex">Introdu o culoare precum #1A2B3C</string>
+    <string name="cd_decrease">Micșorează: %1$s</string>
+    <string name="cd_increase">Mărește: %1$s</string>
     <string name="color_picker_title">Alege o culoare</string>
     <string name="cd_custom_color">Culoare personalizată</string>
     <string name="announcements_preview_placeholder">Anunțul tău</string>

@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Speichern</string>
     <string name="qa_admin_cancel">Abbrechen</string>
     <string name="qa_admin_error_retry">Erneut versuchen</string>
+    <string name="qa_password_title">Q&amp;A-Passwort erforderlich</string>
+    <string name="qa_password_label">Admin-Passwort</string>
+    <string name="qa_password_hint">Geben Sie das Admin-Passwort aus dem Q&amp;A-Fernsteuerungsfenster am Computer ein. Ist dort keines festgelegt, prüfen Sie den API-Schlüssel in den Einstellungen.</string>
+    <string name="qa_password_refused">Der Computer hat dieses Passwort nicht akzeptiert.</string>
+    <string name="qa_password_show">Passwort anzeigen</string>
+    <string name="qa_password_hide">Passwort verbergen</string>
+    <string name="qa_password_continue">Weiter</string>
     <string name="action_clear_display">Anzeige leeren</string>
     <string name="action_hold_display">Anzeige halten</string>
     <string name="action_multi_select">Mehrere auswählen</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">GESPEICHERT</string>
     <string name="announcements_add_new">+ Neu</string>
     <string name="announcements_no_saved">Noch keine gespeicherten Ankündigungen. Erstellen Sie eine und tippen Sie auf „+ Neu“.</string>
+    <string name="color_picker_invalid_hex">Geben Sie eine Farbe wie #1A2B3C ein</string>
+    <string name="cd_decrease">%1$s verringern</string>
+    <string name="cd_increase">%1$s erhöhen</string>
     <string name="color_picker_title">Farbe wählen</string>
     <string name="cd_custom_color">Benutzerdefinierte Farbe</string>
     <string name="announcements_preview_placeholder">Ihre Ankündigung</string>
