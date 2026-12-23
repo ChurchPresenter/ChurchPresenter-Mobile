@@ -3,6 +3,8 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -15,7 +17,6 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The contact form over the whole app, with a Back arrow to the screen it covered.
  *
- * For a mode with no More tab to open it in — calendar mode, whose only screen is the planner.
  * Reached from Settings, where every mode offers Contact us.
  *
  * @param form The form itself; replaced only by tests, which have no ViewModel store to build its
@@ -36,6 +37,7 @@ fun ContactOverlay(
     ) {
         ScreenHeader(title = stringResource(Res.string.contact_us_title), onBack = onClose)
         HorizontalDivider()
-        form(Modifier.weight(1f))
+        // Over the tab bar too, so it clears the system bar and the keyboard itself.
+        form(Modifier.weight(1f).navigationBarsPadding().imePadding())
     }
 }

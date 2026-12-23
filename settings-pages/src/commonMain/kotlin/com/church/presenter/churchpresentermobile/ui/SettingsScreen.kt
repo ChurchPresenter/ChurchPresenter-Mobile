@@ -45,6 +45,8 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
+import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.mode_switch_cancel
@@ -116,6 +118,8 @@ fun SettingsScreen(
     displayPage: @Composable () -> Unit = {},
     /** The theme picked on Appearance, applied at once rather than on Save. */
     onThemeChange: (ThemeMode) -> Unit = {},
+    /** The store page "Rate the app" opens; null, where there is no store, leaves the row out. */
+    rateUrl: String? = storeReviewUrl,
 ) {
     val viewModel: SettingsViewModel = providedViewModel
         ?: viewModel { SettingsViewModel(appSettings) }
@@ -222,6 +226,7 @@ fun SettingsScreen(
         initialSection = initialSection,
         onDismiss = dismiss,
         onSave = save,
+        links = menuLinks(onContact, onRate = rateUrl?.let { url -> { openUrl(url) } }),
         page = page,
     )
 }
@@ -268,6 +273,7 @@ private fun PendingModeSwitch(target: AppMode?, appSettings: AppSettings, onDone
  * back. Save acts on the whole draft, so it is on every page that edits it.
  *
  * @param status The desktop connection, or null in a mode that has no desktop.
+ * @param links The menu's rows that lead out of Settings, see [menuLinks].
  * @param page The page for one section, given the way to open the Server page.
  */
 @Composable
@@ -280,6 +286,7 @@ internal fun SettingsSheet(
     initialSection: SettingsSection?,
     onDismiss: () -> Unit,
     onSave: () -> Unit,
+    links: List<MenuLink> = emptyList(),
     page: @Composable (SettingsSection, () -> Unit) -> Unit,
 ) {
     val colors = LocalAppColors.current
@@ -316,6 +323,7 @@ internal fun SettingsSheet(
                         status = status,
                         address = address,
                         modifier = Modifier.width(SettingsSectionPaneWidth),
+                        links = links,
                     )
                     VerticalDivider(fullHeight = true)
                 }
@@ -337,6 +345,7 @@ internal fun SettingsSheet(
                             status = status,
                             address = address,
                             modifier = Modifier.fillMaxSize(),
+                            links = links,
                         )
                     }
                 }
@@ -363,7 +372,7 @@ private fun SettingsHeader(
                 text = stringResource(Res.string.settings_save),
                 onClick = onSave,
                 modifier = Modifier.testTag(UiTags.SETTINGS_SAVE),
-                hierarchy = ButtonHierarchy.Primary,
+                hierarchy = ButtonHierarchy.Tertiary,
             )
         }
     }

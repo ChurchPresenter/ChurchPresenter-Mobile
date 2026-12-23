@@ -31,15 +31,23 @@ import com.church.presenter.churchpresentermobile.composables.model.ButtonHierar
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
+import com.church.presenter.churchpresentermobile.icons.ic_mail_outline_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_star_outline_outlined
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_section_title
+import com.church.presenter.churchpresentermobile.strings.more_contact_subtitle
+import com.church.presenter.churchpresentermobile.strings.more_contact_title
+import com.church.presenter.churchpresentermobile.strings.more_rate_subtitle
+import com.church.presenter.churchpresentermobile.strings.more_rate_title
 import com.church.presenter.churchpresentermobile.strings.settings_connection_tap_to_fix
 import com.church.presenter.churchpresentermobile.strings.settings_done
 import com.church.presenter.churchpresentermobile.strings.settings_title
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -53,6 +61,7 @@ internal fun SettingsSectionList(
     status: StatusUiState?,
     address: String,
     modifier: Modifier = Modifier,
+    links: List<MenuLink> = emptyList(),
 ) {
     val colors = LocalAppColors.current
     val scroll = rememberScrollState()
@@ -88,8 +97,9 @@ internal fun SettingsSectionList(
             )
             Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing02)) {
                 rows.forEach { section ->
+                    links.filter { it.above == section }.forEach { RailLink(it, colors.groupTint(group, appMode)) }
                     RailRow(
-                        section = section,
+                        labels = section.rowLabels(),
                         tint = colors.groupTint(group, appMode),
                         selected = section == current,
                         onClick = { onSelect(section) },
@@ -98,12 +108,63 @@ internal fun SettingsSectionList(
                 }
             }
         }
+        Column(Modifier.padding(top = AppTheme.spacing.spacing20)) {
+            links.filter { it.above == null }.forEach { RailLink(it, colors.amber) }
+        }
     }
 }
 
+/** What a menu row says: a page's name, or a link's. */
+internal class MenuRowLabels(val title: StringResource, val subtitle: StringResource, val icon: DrawableResource)
+
+private fun SettingsSection.rowLabels() = MenuRowLabels(title, subtitle, icon)
+
+/** A row of the menu with no page behind it: it leaves Settings. */
+internal class MenuLink(
+    val labels: MenuRowLabels,
+    val tag: String,
+    /** The page it is listed above, or null for a place of its own under them all. */
+    val above: SettingsSection?,
+    val onOpen: () -> Unit,
+)
+
+/** The menu's links, in every mode. [onRate] is null where there is no store to rate the app in. */
+internal fun menuLinks(onContact: () -> Unit, onRate: (() -> Unit)?): List<MenuLink> = listOfNotNull(
+    MenuLink(
+        MenuRowLabels(
+            Res.string.more_contact_title,
+            Res.string.more_contact_subtitle,
+            IconsRes.drawable.ic_mail_outline_outlined,
+        ),
+        UiTags.SETTINGS_CONTACT_ROW,
+        SettingsSection.ABOUT,
+        onContact,
+    ),
+    onRate?.let {
+        MenuLink(
+            MenuRowLabels(
+                Res.string.more_rate_title,
+                Res.string.more_rate_subtitle,
+                IconsRes.drawable.ic_star_outline_outlined,
+            ),
+            UiTags.SETTINGS_RATE,
+            above = null,
+            it,
+        )
+    },
+)
+
+@Composable
+private fun RailLink(link: MenuLink, tint: Color) =
+    RailRow(link.labels, tint, selected = false, onClick = link.onOpen, modifier = Modifier.testTag(link.tag))
+
+@Composable
+private fun LinkRow(link: MenuLink, tint: Color) =
+    MenuRow(link.labels, tint, onClick = link.onOpen, modifier = Modifier.testTag(link.tag))
+
 @Composable
 private fun RailRow(
-    section: SettingsSection,
+    labels: MenuRowLabels,
     tint: Color,
     selected: Boolean,
     onClick: () -> Unit,
@@ -122,11 +183,11 @@ private fun RailRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        IconTile(vectorResource(section.icon), tint, size = 34.dp, radius = AppTheme.radius.radius12, iconSize = 18.dp)
+        IconTile(vectorResource(labels.icon), tint, size = 34.dp, radius = AppTheme.radius.radius12, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(section.title), color = colors.text, style = AppTheme.typography.labelLarge)
+            Text(stringResource(labels.title), color = colors.text, style = AppTheme.typography.labelLarge)
             Text(
-                stringResource(section.subtitle),
+                stringResource(labels.subtitle),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
@@ -144,6 +205,7 @@ internal fun SettingsMenu(
     status: StatusUiState?,
     address: String,
     modifier: Modifier = Modifier,
+    links: List<MenuLink> = emptyList(),
 ) {
     val colors = LocalAppColors.current
     val scroll = rememberScrollState()
@@ -182,13 +244,22 @@ internal fun SettingsMenu(
             LookCard(padding = PaddingValues(0.dp)) {
                 rows.forEachIndexed { index, section ->
                     if (index > 0) HorizontalDivider()
+                    links.filter { it.above == section }.forEach { link ->
+                        LinkRow(link, colors.groupTint(group, appMode))
+                        HorizontalDivider()
+                    }
                     MenuRow(
-                        section = section,
+                        labels = section.rowLabels(),
                         tint = colors.groupTint(group, appMode),
                         onClick = { onSelect(section) },
                         modifier = Modifier.testTag(UiTags.settingsSection(section.name)),
                     )
                 }
+            }
+        }
+        links.filter { it.above == null }.forEach { link ->
+            Box(Modifier.padding(top = AppTheme.spacing.spacing24)) {
+                LookCard(padding = PaddingValues(0.dp)) { LinkRow(link, colors.amber) }
             }
         }
     }
@@ -287,7 +358,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
 }
 
 @Composable
-private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, modifier: Modifier) {
+private fun MenuRow(labels: MenuRowLabels, tint: Color, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier
@@ -297,11 +368,11 @@ private fun MenuRow(section: SettingsSection, tint: Color, onClick: () -> Unit, 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
     ) {
-        IconTile(vectorResource(section.icon), tint, size = 32.dp, radius = AppTheme.radius.radius08, iconSize = 17.dp)
+        IconTile(vectorResource(labels.icon), tint, size = 32.dp, radius = AppTheme.radius.radius08, iconSize = 17.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(section.title), color = colors.text, style = AppTheme.typography.bodyLargeSemiBold)
+            Text(stringResource(labels.title), color = colors.text, style = AppTheme.typography.bodyLargeSemiBold)
             Text(
-                stringResource(section.subtitle),
+                stringResource(labels.subtitle),
                 color = colors.muted,
                 style = AppTheme.typography.caption,
                 modifier = Modifier.padding(top = AppTheme.spacing.spacing02),

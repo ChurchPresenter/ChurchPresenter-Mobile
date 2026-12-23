@@ -103,18 +103,9 @@ class AppTabTest {
                 MoreDestination.CALENDAR,
                 MoreDestination.PICTURES,
                 MoreDestination.REPORT,
-                MoreDestination.CONTACT,
             ),
             MoreDestination.forMode(AppMode.STANDALONE),
         )
-    }
-
-    @Test
-    fun `contact is reachable in both modes`() {
-        // It posts to a public endpoint on the internet, so it needs no desktop —
-        // and a user stuck in standalone is exactly the one with something to report.
-        assertTrue(MoreDestination.CONTACT in MoreDestination.forMode(AppMode.STANDALONE))
-        assertTrue(MoreDestination.CONTACT in MoreDestination.forMode(AppMode.REMOTE))
     }
 
     @Test

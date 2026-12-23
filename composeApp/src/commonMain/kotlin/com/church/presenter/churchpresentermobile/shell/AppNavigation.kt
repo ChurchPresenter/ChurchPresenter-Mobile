@@ -61,7 +61,7 @@ internal class AppNavigation(tab: MutableState<AppTab>) {
         private set
     var biblesPage by mutableStateOf<BiblesPage?>(null)
 
-    /** The contact form over the app, for a mode with no More tab to hold it. */
+    /** The contact form over the app, opened from Settings. */
     var showsContact by mutableStateOf(false)
 
     /** What a tap in the schedule drawer asked each screen to open. */
@@ -107,6 +107,12 @@ internal class AppNavigation(tab: MutableState<AppTab>) {
     fun closeSettings() {
         showsSettings = false
         settingsSection = null
+    }
+
+    /** Back to Settings, the one place the form is opened from. */
+    fun closeContact() {
+        showsContact = false
+        openSettings()
     }
 
     /** Applies a tap in the schedule drawer. One with nowhere to go leaves the tab as it is. */

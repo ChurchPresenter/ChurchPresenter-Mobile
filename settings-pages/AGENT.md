@@ -30,6 +30,8 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
   Display page (`displayPage`) and the camera (`LocalQrScanner`).
 - **The menu never names a page that draws nothing.** `settingsSections` decides from the mode; a
   new page is a `SettingsSection`, a branch in `SettingsPage` and a test in `SettingsSectionTest`.
+- **"Contact us" and "Rate the app" are links, not pages** (`menuLinks`): they lead out of Settings,
+  in every mode. Rating is left out where there is no store.
 - **The status shown belongs to the address it was checked against.** Save rechecks, and Check
   status asks the address typed in the fields, not the saved one.
 - **The theme and telemetry apply at once**; everything else waits for Save.

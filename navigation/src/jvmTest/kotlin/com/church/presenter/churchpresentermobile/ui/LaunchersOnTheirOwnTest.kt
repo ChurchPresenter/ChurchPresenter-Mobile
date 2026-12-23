@@ -59,7 +59,6 @@ class LaunchersOnTheirOwnTest {
     fun usingThePhoneAsAScreenIsOfferedWhereTheHostHasAReceiver() = runComposeUiTest {
         var opened = 0
         var receiver by mutableStateOf<(() -> Unit)?>(null)
-        val rated = mutableListOf<String>()
         setContent {
             AppTheme(themeMode = theme) {
                 CompositionLocalProvider(LocalUseAsScreen provides receiver) {
@@ -67,8 +66,6 @@ class LaunchersOnTheirOwnTest {
                         mode = AppMode.STANDALONE,
                         onSelect = {},
                         selected = MoreDestination.REPORT,
-                        rateUrl = "https://store.example/app",
-                        onRate = { rated += it },
                     )
                 }
             }
@@ -79,10 +76,8 @@ class LaunchersOnTheirOwnTest {
         awaitThat { exists(UiTags.MORE_SCREEN) }
         theme = ThemeMode.LIGHT
         click(UiTags.MORE_SCREEN)
-        click(UiTags.MORE_RATE)
 
         assertEquals(1, opened)
-        assertEquals(listOf("https://store.example/app"), rated)
     }
 
     @Test
@@ -103,9 +98,9 @@ class LaunchersOnTheirOwnTest {
         }
         assertFalse(exists(UiTags.HEADER_MENU) || exists(UiTags.HEADER_SETTINGS))
 
-        click(UiTags.moreRow(MoreDestination.CONTACT))
+        click(UiTags.moreRow(MoreDestination.PICTURES))
 
-        awaitThat { isShowing("tool CONTACT") }
+        awaitThat { isShowing("tool PICTURES") }
     }
 
     @Test

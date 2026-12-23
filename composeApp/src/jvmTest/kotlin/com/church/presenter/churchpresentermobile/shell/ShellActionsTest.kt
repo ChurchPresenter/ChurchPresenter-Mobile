@@ -80,16 +80,17 @@ class ShellActionsTest {
     }
 
     @Test
-    fun contactLeavesSettingsForWhereverTheModeKeepsTheForm() {
-        navigation.openSettings()
-        SettingsActions(scope(), setup).contact()
-        assertEquals(MoreDestination.CONTACT, navigation.moreDestination)
-        assertFalse(navigation.showsSettings || navigation.showsContact)
+    fun contactTakesThePlaceOfSettingsAndGivesItBack() {
+        for (mode in AppMode.entries) {
+            navigation.openSettings()
+            SettingsActions(scope(mode), setup).contact()
+            assertTrue(navigation.showsContact)
+            assertFalse(navigation.showsSettings)
 
-        navigation.openSettings()
-        SettingsActions(scope(AppMode.CALENDAR), setup).contact()
-        assertTrue(navigation.showsContact)
-        assertFalse(navigation.showsSettings)
+            navigation.closeContact()
+            assertTrue(navigation.showsSettings)
+            assertFalse(navigation.showsContact)
+        }
     }
 
     @Test

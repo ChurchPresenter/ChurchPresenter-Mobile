@@ -84,14 +84,6 @@ class MoreDestinationTest {
     }
 
     @Test
-    fun contactIsAlwaysReachable() {
-        // It posts to a public endpoint, so it works with no desktop at all — and
-        // it is how someone reports that the rest is broken.
-        assertTrue(MoreDestination.CONTACT in remote)
-        assertTrue(MoreDestination.CONTACT in standalone)
-    }
-
-    @Test
     fun neitherModeListsADestinationTwice() {
         assertEquals(remote.size, remote.toSet().size)
         assertEquals(standalone.size, standalone.toSet().size)

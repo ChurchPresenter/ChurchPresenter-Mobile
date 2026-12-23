@@ -64,7 +64,6 @@ enum class MoreDestination {
 
     /** Standalone-only: the CCLI report of what this device has projected. */
     REPORT,
-    CONTACT,
     ;
 
     companion object {
@@ -95,14 +94,10 @@ enum class MoreDestination {
          */
         fun forMode(mode: AppMode, tablet: Boolean = false): List<MoreDestination> {
             val all = when (mode) {
-                // CONTACT is in both: it posts to a public endpoint on the
-                // internet, so it needs no desktop, and a user who hits a problem in
-                // standalone is exactly the one with something to report.
-                AppMode.REMOTE -> listOf(CALENDAR, CANVAS, PICTURES, QA, DICTIONARY, ANNOUNCEMENTS, WEB, CONTACT)
-                AppMode.STANDALONE -> listOf(CALENDAR, CANVAS, PICTURES, REPORT, CONTACT)
-                // Calendar mode has no More tab, so this list only settles a Contact
-                // left open from another mode.
-                AppMode.CALENDAR -> listOf(CONTACT)
+                AppMode.REMOTE -> listOf(CALENDAR, CANVAS, PICTURES, QA, DICTIONARY, ANNOUNCEMENTS, WEB)
+                AppMode.STANDALONE -> listOf(CALENDAR, CANVAS, PICTURES, REPORT)
+                // Calendar mode has no More tab.
+                AppMode.CALENDAR -> emptyList()
             }
             return if (tablet) all else all - CANVAS
         }

@@ -149,7 +149,7 @@ class LocalModesFlowTest {
         showApp()
         plan("Amazing Grace")
         click(UiTags.tab(AppTab.MORE))
-        awaitTag(UiTags.moreRow(MoreDestination.CONTACT))
+        awaitTag(UiTags.moreRow(MoreDestination.REPORT))
         click(UiTags.HEADER_MENU)
         awaitTag(UiTags.orderRow(0))
 
@@ -207,16 +207,15 @@ class LocalModesFlowTest {
     }
 
     @Test
-    fun contactUsInSettingsOpensTheFormBehindMore() = onPhone {
+    fun contactUsInSettingsOpensTheFormAndComesBackToSettings() = onPhone {
         showApp()
         openSettingsPage(SettingsSection.ABOUT)
 
         click(UiTags.SETTINGS_CONTACT)
 
         awaitTag(UiTags.CONTACT_MESSAGE)
-        assertFalse(exists(UiTags.CONTACT_OVERLAY), "More is there to hold it")
         click(UiTags.HEADER_BACK)
-        awaitTag(UiTags.moreRow(MoreDestination.CONTACT))
+        awaitTag(UiTags.SETTINGS_CONTACT_ROW)
     }
 
     @Test
@@ -229,7 +228,7 @@ class LocalModesFlowTest {
         click(UiTags.HEADER_BACK)
 
         awaitGone(UiTags.CONTACT_OVERLAY)
-        assertTrue(exists(UiTags.HEADER_SETTINGS))
+        awaitTag(UiTags.SETTINGS_CONTACT_ROW)
     }
 
     // ── The tablet's shell ───────────────────────────────────────────────────
