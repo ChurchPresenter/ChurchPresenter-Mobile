@@ -115,6 +115,7 @@ internal fun ComposeUiTest.showSettings(
     twoPane: Boolean = false,
     onThemeChange: (ThemeMode) -> Unit = {},
     isDebugBuild: Boolean = true,
+    rateUrl: String? = null,
 ) = showScreen {
     SettingsScreen(
         appSettings = settings,
@@ -128,6 +129,7 @@ internal fun ComposeUiTest.showSettings(
         twoPane = twoPane,
         initialSection = section,
         onThemeChange = onThemeChange,
+        rateUrl = rateUrl,
     )
 }
 

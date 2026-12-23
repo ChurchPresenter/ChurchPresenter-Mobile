@@ -268,4 +268,15 @@ class AppSettingsTest {
         assertEquals(7, reopened.appOpenCount)
         assertEquals("tok", reopened.fcmToken)
     }
+
+    @Test
+    fun theQaPasswordIsRememberedApartFromTheApiKey() {
+        val storage = InMemorySettingsStorage()
+        assertEquals("", AppSettings(storage).qaPassword)
+
+        AppSettings(storage).qaPassword = "questions"
+
+        assertEquals("questions", AppSettings(storage).qaPassword)
+        assertEquals("", AppSettings(storage).apiKey)
+    }
 }

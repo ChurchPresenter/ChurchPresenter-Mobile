@@ -50,4 +50,17 @@ class ScheduleScreenshotTest {
     fun serviceOrderEmpty() = screenshot("service-order__empty") {
         ServiceOrderDrawerContent(entries = emptyList())
     }
+
+    @Test
+    fun serviceOrderLocalFiles() = screenshot("service-order__videos-and-photos") {
+        // The last video was deleted after it was scheduled.
+        ServiceOrderDrawerContent(
+            entries = listOf(
+                LocalSetlistEntry(SetlistEntryType.VIDEO, "v1", "Countdown - 5 min"),
+                LocalSetlistEntry(SetlistEntryType.PHOTO, "p1", "sunrise.jpg"),
+                LocalSetlistEntry(SetlistEntryType.VIDEO, "v2", "Welcome video"),
+            ),
+            isMissing = { it.reference == "v2" },
+        )
+    }
 }

@@ -1,10 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -111,5 +113,29 @@ class ServiceOrderListingTest {
         showServiceOrder(entries = emptyList())
 
         assertTrue(exists(UiTags.DRAWER_COUNT))
+    }
+
+    @Test
+    fun aVideoAndAPhotoSayWhichTheyAre() = runComposeUiTest {
+        showServiceOrder(
+            entries = listOf(
+                LocalSetlistEntry(SetlistEntryType.VIDEO, "v1", "Countdown"),
+                LocalSetlistEntry(SetlistEntryType.PHOTO, "p1", "sunrise.jpg"),
+            ),
+        )
+
+        assertTrue(isShowing("Countdown") && isShowing("Media"))
+        assertTrue(isShowing("sunrise.jpg") && isShowing("Photos"))
+    }
+
+    @Test
+    fun onlyAnEntryWhoseFileIsGoneSaysSo() = runComposeUiTest {
+        val kept = LocalSetlistEntry(SetlistEntryType.VIDEO, "v1", "Countdown")
+        val gone = LocalSetlistEntry(SetlistEntryType.VIDEO, "v2", "Welcome")
+
+        showServiceOrder(entries = listOf(kept, gone), isMissing = { it == gone })
+
+        assertEquals(1, onAllNodes(hasText("No longer on this phone"), true).fetchSemanticsNodes().size)
+        assertTrue(isShowing("Welcome"), "it stays listed, so that it can be removed")
     }
 }

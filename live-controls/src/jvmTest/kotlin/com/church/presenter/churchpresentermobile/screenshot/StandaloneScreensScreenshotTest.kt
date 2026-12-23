@@ -107,6 +107,7 @@ class StandaloneScreensScreenshotTest {
             ),
             presenter = fixture.engine,
             hasOutput = true,
+            onAddToSchedule = {},
         )
     }
 

@@ -93,4 +93,11 @@ class QATabScreenshotTest {
         until = loaded,
         content = qaTab(status = HttpStatusCode.ServiceUnavailable),
     )
+
+    @Test
+    fun qaTabPasswordNeeded() = screenshot(
+        "qa-tab__password-needed",
+        until = loaded,
+        content = qaTab(status = HttpStatusCode.Unauthorized),
+    )
 }

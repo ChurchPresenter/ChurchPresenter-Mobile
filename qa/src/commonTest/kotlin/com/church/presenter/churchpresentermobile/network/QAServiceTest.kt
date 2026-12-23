@@ -7,6 +7,7 @@ import com.church.presenter.churchpresentermobile.testutil.mockClient
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -261,5 +262,42 @@ class QAServiceTest {
         assertTrue(svc.displayQuestion("q1").isFailure)
         assertTrue(svc.clearDisplay().isFailure)
         assertTrue(svc.fetchQuestions().isFailure)
+    }
+
+    @Test
+    fun theDesktopsOwnPasswordIsSentInPlaceOfTheApiKey() = runTest {
+        var request: HttpRequestData? = null
+        val client = HttpClient(
+            MockEngine {
+                request = it
+                respond("{}")
+            },
+        )
+        val settings = AppSettings(InMemorySettingsStorage()).apply {
+            apiKey = "s3cret"
+            qaPassword = "questions"
+        }
+
+        QAService(settings, client).clearDisplay()
+
+        assertEquals("s3cret", request?.headers?.get("X-Api-Key"))
+        assertEquals("questions", request?.headers?.get("X-QA-Password"))
+    }
+
+    @Test
+    fun aPasswordAHeaderCannotCarryGoesInTheAddress() = runTest {
+        var request: HttpRequestData? = null
+        val client = HttpClient(
+            MockEngine {
+                request = it
+                respond("{}")
+            },
+        )
+        val settings = AppSettings(InMemorySettingsStorage()).apply { qaPassword = "пароль" }
+
+        QAService(settings, client).clearDisplay()
+
+        assertEquals("пароль", request?.url?.parameters?.get("password"))
+        assertNull(request?.headers?.get("X-QA-Password"))
     }
 }

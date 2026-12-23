@@ -11,6 +11,7 @@ import com.church.presenter.churchpresentermobile.ui.ServerDraftEdits
 import com.church.presenter.churchpresentermobile.ui.SettingsPage
 import com.church.presenter.churchpresentermobile.ui.SettingsSection
 import com.church.presenter.churchpresentermobile.ui.SettingsSheet
+import com.church.presenter.churchpresentermobile.ui.menuLinks
 import com.church.presenter.churchpresentermobile.ui.settingsSections
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 
@@ -52,6 +53,7 @@ internal fun SettingsShot(
         appMode = mode,
         twoPane = twoPane,
         initialSection = page,
+        links = menuLinks(onContact = {}, onRate = {}),
         onDismiss = {},
         onSave = {},
         page = { section, openServer ->

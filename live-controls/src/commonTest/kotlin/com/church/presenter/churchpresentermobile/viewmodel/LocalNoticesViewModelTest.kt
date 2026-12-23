@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.SlideKind
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
@@ -269,6 +270,65 @@ class LocalNoticesViewModelTest {
             val saved = f.viewModel.notices.value.single()
             assertEquals("Welcome everyone", saved.title)
             assertEquals("Welcome everyone\nService at ten", saved.body)
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    // ── Deleting ─────────────────────────────────────────────────────────
+
+    @Test
+    fun `deleting a notice takes only that one out of the library`() = runVmTest {
+        val f = Fixture(notices = listOf(welcome, giving))
+        try {
+            f.viewModel.delete(welcome)
+
+            assertEquals(listOf("a2"), f.repository.announcements.map { it.id })
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    @Test
+    fun `deleting the notice on the screen takes it off`() = runVmTest {
+        val f = Fixture(notices = listOf(welcome))
+        try {
+            f.viewModel.project(welcome)
+
+            f.viewModel.delete(welcome)
+
+            assertNull(f.viewModel.liveId.value)
+            assertTrue(f.engine.deck.value.slides.none { it.sourceId == "a1" })
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    @Test
+    fun `deleting another notice leaves the screen alone`() = runVmTest {
+        val f = Fixture(notices = listOf(welcome, giving))
+        try {
+            f.viewModel.project(welcome)
+
+            f.viewModel.delete(giving)
+
+            assertEquals("a1", f.viewModel.liveId.value)
+            assertEquals("a1", f.engine.deck.value.slides.first().sourceId)
+        } finally {
+            tearDown(f.viewModel)
+        }
+    }
+
+    @Test
+    fun `deleting a notice shown before something else leaves what is up now`() = runVmTest {
+        val f = Fixture(notices = listOf(welcome))
+        try {
+            f.viewModel.project(welcome)
+            f.engine.setDeck(SlideDeckBuilder.fromAnnouncement("From another tab", id = "other"))
+
+            f.viewModel.delete(welcome)
+
+            assertEquals("other", f.engine.deck.value.slides.first().sourceId)
         } finally {
             tearDown(f.viewModel)
         }

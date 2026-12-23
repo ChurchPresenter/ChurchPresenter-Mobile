@@ -1,7 +1,9 @@
 package com.church.presenter.churchpresentermobile.library
 
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.LocalSong
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
@@ -275,5 +277,32 @@ class ServiceOrderTest {
         order.clear()
 
         assertTrue(order.titles().isEmpty())
+    }
+
+    @Test
+    fun aVideoIsReferencedByItsId() {
+        val (order, _) = order()
+
+        order.add(LocalVideo(id = "v1", title = "Countdown", fileName = "v1.mp4"))
+
+        assertEquals(LocalSetlistEntry(SetlistEntryType.VIDEO, "v1", "Countdown"), order.current.single())
+    }
+
+    @Test
+    fun aPhotoIsReferencedByItsId() {
+        val (order, _) = order()
+
+        order.addPhoto("p1", "sunrise.jpg")
+
+        assertEquals(LocalSetlistEntry(SetlistEntryType.PHOTO, "p1", "sunrise.jpg"), order.current.single())
+    }
+
+    @Test
+    fun aSongFromTheLibraryIsReferencedByItsId() {
+        val (order, _) = order()
+
+        order.add(LocalSong(id = "s1", title = "Amazing Grace"))
+
+        assertEquals(LocalSetlistEntry(SetlistEntryType.SONG, "s1", "Amazing Grace"), order.current.single())
     }
 }

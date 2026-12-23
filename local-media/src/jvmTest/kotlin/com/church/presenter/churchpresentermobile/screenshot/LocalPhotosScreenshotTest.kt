@@ -16,6 +16,7 @@ class LocalPhotosScreenshotTest {
         LocalPhotosScreen(
             library = library,
             presenter = fixture.engine,
+            onAddToSchedule = {},
             providedViewModel = LocalPhotosViewModel(library, fixture.engine),
         )
     }
@@ -40,6 +41,19 @@ class LocalPhotosScreenshotTest {
         LocalPhotosScreen(
             library = library,
             presenter = fixture.engine,
+            providedViewModel = LocalPhotosViewModel(library, fixture.engine),
+        )
+    }
+
+    @Test
+    fun photoOpenedFromTheSchedule() = screenshot("local-photos__opened-from-schedule") {
+        val fixture = StandaloneFixture()
+        val library = photoLibraryWith(count = 4)
+        LocalPhotosScreen(
+            library = library,
+            presenter = fixture.engine,
+            onAddToSchedule = {},
+            openPhotoId = "p2",
             providedViewModel = LocalPhotosViewModel(library, fixture.engine),
         )
     }
