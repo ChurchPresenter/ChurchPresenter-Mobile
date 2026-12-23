@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -24,9 +25,13 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.input.Stepper
+import com.church.presenter.churchpresentermobile.composables.list.ListGroup
+import com.church.presenter.churchpresentermobile.composables.list.ListRow
 import com.church.presenter.churchpresentermobile.composables.menu.Dropdown
+import com.church.presenter.churchpresentermobile.composables.model.DividerInset
 import com.church.presenter.churchpresentermobile.composables.model.MenuEntry
 import com.church.presenter.churchpresentermobile.composables.selection.SliderRow
+import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_palette_outlined
 import com.church.presenter.churchpresentermobile.model.AnnouncementAnimation
@@ -129,60 +134,90 @@ internal fun TypeFields(form: AnnouncementForm, onUpdate: ((AnnouncementForm) ->
 @Composable
 private fun CountdownFields(form: AnnouncementForm, onUpdate: ((AnnouncementForm) -> AnnouncementForm) -> Unit) {
     Overline(stringResource(Res.string.overline_duration))
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
-        modifier = Modifier.testTag(UiTags.ANNOUNCE_COUNTDOWN_FIELDS),
-    ) {
-        LabelledStepper(
-            stringResource(Res.string.stepper_hrs),
-            form.hours,
-            0,
-            LAST_HOUR,
-            Modifier.weight(1f),
-            tag = UiTags.ANNOUNCE_HOURS,
-        ) { v -> onUpdate { it.copy(hours = v) } }
-        LabelledStepper(
-            stringResource(Res.string.stepper_min),
-            form.minutes,
-            0,
-            LAST_MINUTE,
-            Modifier.weight(1f),
-            tag = UiTags.ANNOUNCE_MINUTES,
-        ) { v -> onUpdate { it.copy(minutes = v) } }
-        LabelledStepper(
-            stringResource(Res.string.stepper_sec),
-            form.seconds,
-            0,
-            LAST_SECOND,
-            Modifier.weight(1f),
-            tag = UiTags.ANNOUNCE_SECONDS,
-        ) { v -> onUpdate { it.copy(seconds = v) } }
-    }
+    TimeSteppers(
+        listOf(
+            TimePart(stringResource(Res.string.stepper_hrs), form.hours, LAST_HOUR, UiTags.ANNOUNCE_HOURS) { v ->
+                onUpdate { it.copy(hours = v) }
+            },
+            TimePart(stringResource(Res.string.stepper_min), form.minutes, LAST_MINUTE, UiTags.ANNOUNCE_MINUTES) { v ->
+                onUpdate { it.copy(minutes = v) }
+            },
+            TimePart(stringResource(Res.string.stepper_sec), form.seconds, LAST_SECOND, UiTags.ANNOUNCE_SECONDS) { v ->
+                onUpdate { it.copy(seconds = v) }
+            },
+        ),
+        Modifier.testTag(UiTags.ANNOUNCE_COUNTDOWN_FIELDS),
+    )
 }
 
 @Composable
 private fun UntilFields(form: AnnouncementForm, onUpdate: ((AnnouncementForm) -> AnnouncementForm) -> Unit) {
     Overline(stringResource(Res.string.overline_target_time))
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
-        modifier = Modifier.testTag(UiTags.ANNOUNCE_UNTIL_FIELDS),
-    ) {
-        LabelledStepper(
-            stringResource(Res.string.stepper_hour),
-            form.targetHour,
-            0,
-            LAST_HOUR,
-            Modifier.weight(1f),
-            tag = UiTags.ANNOUNCE_TARGET_HOUR,
-        ) { v -> onUpdate { it.copy(targetHour = v) } }
-        LabelledStepper(
-            stringResource(Res.string.stepper_min),
-            form.targetMinute,
-            0,
-            LAST_MINUTE,
-            Modifier.weight(1f),
-            tag = UiTags.ANNOUNCE_TARGET_MINUTE,
-        ) { v -> onUpdate { it.copy(targetMinute = v) } }
+    TimeSteppers(
+        listOf(
+            TimePart(
+                stringResource(Res.string.stepper_hour),
+                form.targetHour,
+                LAST_HOUR,
+                UiTags.ANNOUNCE_TARGET_HOUR,
+            ) { v -> onUpdate { it.copy(targetHour = v) } },
+            TimePart(
+                stringResource(Res.string.stepper_min),
+                form.targetMinute,
+                LAST_MINUTE,
+                UiTags.ANNOUNCE_TARGET_MINUTE,
+            ) { v -> onUpdate { it.copy(targetMinute = v) } },
+        ),
+        Modifier.testTag(UiTags.ANNOUNCE_UNTIL_FIELDS),
+    )
+}
+
+/** One number of a time: its hours, its minutes or its seconds, from 0 to [max]. */
+private class TimePart(
+    val label: String,
+    val value: Int,
+    val max: Int,
+    val tag: String,
+    val onChange: (Int) -> Unit,
+)
+
+/**
+ * The numbers of a time, side by side where every stepper has its full width, and otherwise (any
+ * phone) one to a row: a squeezed stepper loses its + button.
+ */
+@Composable
+private fun TimeSteppers(parts: List<TimePart>, modifier: Modifier = Modifier) {
+    val gap = AppTheme.spacing.spacing10
+    // The shared stepper's −, value and +.
+    val stepperWidth = AppTheme.sizes.size48 + AppTheme.sizes.size56 + AppTheme.sizes.size48
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        if (maxWidth >= stepperWidth * parts.size + gap * (parts.size - 1)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                parts.forEach { part ->
+                    LabelledStepper(
+                        label = part.label,
+                        value = part.value,
+                        min = 0,
+                        max = part.max,
+                        modifier = Modifier.weight(1f),
+                        tag = part.tag,
+                        onChange = part.onChange,
+                    )
+                }
+            }
+        } else {
+            ListGroup {
+                parts.forEachIndexed { index, part ->
+                    if (index > 0) HorizontalDivider(inset = DividerInset.Start)
+                    ListRow(
+                        headline = part.label,
+                        onClick = null,
+                        modifier = Modifier.testTag(part.tag),
+                        trailing = { LabelStepper(part.label, part.value, 0..part.max, part.onChange) },
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -322,15 +357,21 @@ private fun LabelledStepper(
 ) {
     Column(modifier.testTag(tag)) {
         Overline(label)
-        Stepper(
-            value = value,
-            onValueChange = onChange,
-            range = min..max,
-            decreaseContentDescription = stringResource(Res.string.cd_decrease, label),
-            increaseContentDescription = stringResource(Res.string.cd_increase, label),
-            step = step,
-        )
+        LabelStepper(label, value, min..max, onChange, step)
     }
+}
+
+/** The shared stepper, whose buttons say which number they change. */
+@Composable
+private fun LabelStepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit, step: Int = 1) {
+    Stepper(
+        value = value,
+        onValueChange = onChange,
+        range = range,
+        decreaseContentDescription = stringResource(Res.string.cd_decrease, label),
+        increaseContentDescription = stringResource(Res.string.cd_increase, label),
+        step = step,
+    )
 }
 
 @Composable
