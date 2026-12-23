@@ -355,4 +355,29 @@ class LocalMediaScreenTest {
         assertEquals("v1", h.transport.state.value.video?.id)
         assertEquals(SlideKind.BLANK, h.engine.currentSlide.value.kind, "opening is not projecting")
     }
+
+    @Test
+    fun aVideoDeletedSinceItWasScheduledLeavesThePlayerAlone() = runComposeUiTest {
+        val h = Harness()
+        show(h)
+        press(VideoTags.row("v1"))
+
+        h.viewModel.open("gone")
+
+        assertEquals("v1", h.transport.state.value.video?.id)
+    }
+
+    @Test
+    fun theScheduleButtonFollowsWhetherThereIsOne() = runComposeUiTest {
+        val h = Harness()
+        var add by mutableStateOf<((LocalVideo) -> Unit)?>(null)
+        showScreen {
+            LocalMediaScreen(h.library, h.transport, h.engine, onAddToSchedule = add, providedViewModel = h.viewModel)
+        }
+        assertFalse(exists(VideoTags.schedule("v2")))
+
+        add = {}
+
+        awaitThat { exists(VideoTags.schedule("v2")) }
+    }
 }

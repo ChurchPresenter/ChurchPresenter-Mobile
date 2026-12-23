@@ -44,7 +44,6 @@ class TvRemoteLiveTest {
     private val lobby = FoundService("Lobby", "127.0.0.1", TV_CONTROL_PORT)
     private val phone = TvSource("Pixel", "127.0.0.1", 1)
     private val desktop = TvSource("Main hall", "127.0.0.1", 2, SourceKind.DESKTOP)
-    private var exits = 0
 
     private val activity = mockk<Activity> {
         every { isFinishing } returns false
@@ -73,7 +72,7 @@ class TvRemoteLiveTest {
             coroutineScope {
                 val tv = ComposedTv(files, this)
                 try {
-                    tv.show { TestTvApp(settings, onExit = { exits++ }) }
+                    tv.show { TestTvApp(settings) }
                     tv.block()
                 } finally {
                     tv.leave()
@@ -83,15 +82,11 @@ class TvRemoteLiveTest {
     }
 
     @Test
-    fun `back on the home page leaves and back anywhere else goes one step out`() = onTv {
-        back()
-        assertEquals(1, exits)
-
+    fun `back goes one step out`() = onTv {
         click(TvTags.HOME_LIVE)
         until { TvTags.ADDRESS in tags() }
         back()
         until { TvTags.HOME_LIVE in tags() }
-        assertEquals(1, exits)
     }
 
     @Test

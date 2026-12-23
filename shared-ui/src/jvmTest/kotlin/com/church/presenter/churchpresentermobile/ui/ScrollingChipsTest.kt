@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -70,5 +73,24 @@ class ScrollingChipsTest {
 
         onNodeWithTag("chip0").assertIsDisplayed()
         onNodeWithTag("chip1").assertIsDisplayed()
+    }
+
+    @Test
+    fun aRowThatGrowsStartsToScroll() = runComposeUiTest {
+        var count by mutableStateOf(2)
+        var gap by mutableStateOf(4.dp)
+        showScreen {
+            ScrollingChips(Modifier.width(200.dp).testTag(ROW), gap) {
+                repeat(count) { Box(Modifier.width(80.dp).height(32.dp).testTag("chip$it")) { Text("Chip $it") } }
+            }
+        }
+
+        count = 4
+        gap = 8.dp
+        waitForIdle()
+        onNodeWithTag("chip3").assertIsNotDisplayed()
+        repeat(3) { pressEdge(end = true) }
+
+        onNodeWithTag("chip3").assertIsDisplayed()
     }
 }

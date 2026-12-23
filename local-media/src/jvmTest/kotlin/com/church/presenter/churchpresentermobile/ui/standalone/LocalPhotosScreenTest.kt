@@ -9,6 +9,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
@@ -510,5 +511,38 @@ class LocalPhotosScreenTest {
 
         awaitThat { opened == 1 }
         assertTrue(exists(LocalPhotosTags.photo("p0")))
+    }
+
+    @Test
+    fun thePhotoOpenedWhileTheScreenIsUpIsScrolledTo() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val library = photoLibraryWith(60)
+        val model = LocalPhotosViewModel(library, f.engine)
+        val opened = mutableListOf<String?>()
+        var id by mutableStateOf<String?>(null)
+        var add by mutableStateOf<((StoredPhoto) -> Unit)?>(null)
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                LocalPhotosScreen(
+                    library = library,
+                    presenter = f.engine,
+                    onAddToSchedule = add,
+                    openPhotoId = id,
+                    onPhotoOpened = {
+                        opened += id
+                        id = null
+                    },
+                    providedViewModel = model,
+                )
+            }
+        }
+        assertFalse(exists(LocalPhotosTags.photo("p59")))
+
+        id = "p59"
+        awaitThat { exists(LocalPhotosTags.photo("p59")) }
+        add = {}
+        awaitThat { exists(LocalPhotosTags.photoSchedule("p59")) }
+
+        assertEquals(listOf<String?>("p59"), opened)
     }
 }

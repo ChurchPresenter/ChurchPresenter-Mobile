@@ -182,4 +182,13 @@ class UploadPreviewTest {
         assertFalse(previewsHere(player, null, MediaSource.URL))
         assertFalse(previewsHere(null, null, MediaSource.UPLOAD))
     }
+
+    @Test
+    fun onlyThisUploadLiveOnTheDesktopCounts() {
+        assertTrue(desktop().isShowing(clip))
+        assertFalse(desktop(live = false).isShowing(clip))
+        assertFalse(desktop().copy(isLoaded = false).isShowing(clip))
+        assertFalse(desktop(source = "").isShowing(clip))
+        assertFalse(desktop(source = "/media/other.mp4").isShowing(clip))
+    }
 }

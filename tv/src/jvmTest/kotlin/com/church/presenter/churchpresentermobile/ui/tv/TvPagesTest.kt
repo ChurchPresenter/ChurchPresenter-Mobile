@@ -1,10 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui.tv
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -13,6 +17,7 @@ import com.church.presenter.churchpresentermobile.tv.TvSource
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -130,5 +135,59 @@ class TvPagesTest {
         assertFalse(signageOffered(supported = true, isDebugBuild = false, flag = false))
         assertTrue(signageOffered(supported = true, isDebugBuild = true, flag = false))
         assertTrue(signageOffered(supported = true, isDebugBuild = false, flag = true))
+    }
+
+    // ── On a phone or tablet used as the screen ──────────────────────────
+
+    @Test
+    fun aTelevisionHasNoHeader() = runComposeUiTest {
+        showPages()
+
+        assertFalse(exists(TvTags.BACK))
+    }
+
+    @Test
+    fun theHeadersBackGoesOneStepOutAndFromHomeLeaves() = runComposeUiTest {
+        var exits = 0
+        exit = { exits++ }
+        showPages()
+
+        click(TvTags.HOME_LIVE)
+        awaitThat { exists(TvTags.ADDRESS) }
+        click(TvTags.BACK)
+        awaitThat { exists(TvTags.HOME_LIVE) }
+        assertEquals(0, exits)
+
+        click(TvTags.BACK)
+        assertEquals(1, exits)
+    }
+
+    @Test
+    fun backFromAComputersOutputsReturnsToTheList() = runComposeUiTest {
+        exit = {}
+        showPages()
+        requested = desktop
+        awaitThat { exists(TvTags.NO_OUTPUTS) }
+
+        click(TvTags.BACK)
+
+        awaitThat { exists(TvTags.ADDRESS) }
+    }
+
+    @Test
+    fun overASlideTheHeaderGoesAndATouchBringsItBack() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        setContent {
+            AppTheme { TvHeadedPage("Pixel", onBack = {}, filled = true) { Text("A slide") } }
+        }
+        mainClock.advanceTimeBy(1_000)
+        assertTrue(exists(TvTags.BACK))
+
+        mainClock.advanceTimeBy(6_000)
+        assertFalse(exists(TvTags.BACK))
+
+        onNodeWithText("A slide").performTouchInput { click() }
+        mainClock.advanceTimeBy(1_000)
+        assertTrue(exists(TvTags.BACK))
     }
 }

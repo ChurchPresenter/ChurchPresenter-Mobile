@@ -15,8 +15,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The contrast a control needs with what is behind it. */
+/** The contrast a floating button needs with the page, and its icon with the button (WCAG 1.4.11). */
 private const val READABLE = 4.5f
+private const val VISIBLE_ICON = 3f
 
 /**
  * The component boards list each hover and pressed color worked out; these check that the
@@ -153,7 +154,7 @@ class ButtonColorsTest {
             ButtonIntent.entries.forEach { intent ->
                 val rest = colors.floatingRest(intent)
                 assertTrue(contrast(rest.container, colors.background) >= READABLE, "$intent on the page")
-                assertTrue(contrast(rest.content, rest.container) >= READABLE, "$intent icon on its button")
+                assertTrue(contrast(rest.content, rest.container) >= VISIBLE_ICON, "$intent icon on its button")
             }
         }
     }

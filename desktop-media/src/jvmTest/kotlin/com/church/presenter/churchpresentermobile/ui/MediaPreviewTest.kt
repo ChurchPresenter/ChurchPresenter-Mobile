@@ -120,4 +120,39 @@ class MediaPreviewTest {
 
         assertFalse(exists(UiTags.MEDIA_PICTURE))
     }
+
+    @Test
+    fun theClockMovesWhileItPlaysHere() = runComposeUiTest {
+        showUploaded()
+        vm.playPause()
+
+        now = 12_000L
+
+        awaitThat { vm.preview.player.value?.positionMs == 12_000L }
+        now = 60_000L
+        awaitThat { vm.preview.player.value?.isPlaying == false }
+    }
+
+    @Test
+    fun aSecondVideoTakesThePlaceOfTheFirst() = runComposeUiTest {
+        showUploaded()
+        vm.playPause()
+
+        val next = MediaPreview("file:///next.mp4", 30_000L, ImageBitmap(16, 9))
+        vm.uploadPicked(PickedMediaFile("next.mp4", 1L, preview = { next }) { _, _ -> })
+
+        awaitThat { vm.preview.player.value?.durationMs == 30_000L }
+        assertEquals(false, vm.preview.player.value?.isPlaying)
+    }
+
+    @Test
+    fun goingLiveStopsThePreview() = runComposeUiTest {
+        showUploaded()
+        vm.playPause()
+
+        vm.goLive()
+
+        awaitThat { vm.preview.player.value?.isPlaying == false }
+        assertEquals("/media/clip.mp4", vm.liveUrl.value)
+    }
 }
