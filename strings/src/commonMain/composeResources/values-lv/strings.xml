@@ -749,6 +749,7 @@
     <string name="notices_empty">Vēl nav paziņojumu. Uzrakstiet vienu cilnē Bibliotēka.</string>
     <string name="service_order_move_up">Pārvietot uz augšu</string>
     <string name="service_order_move_down">Pārvietot uz leju</string>
+    <string name="service_order_missing">Vairs nav šajā tālrunī</string>
     <string name="tab_library">Bibliotēka</string>
     <string name="standalone_title">Rādīt</string>
     <string name="standalone_source">Avots</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Ierakstiet jebko, ko rādīt</string>
     <string name="quick_text_present">Rādīt</string>
     <string name="quick_text_save">Saglabāt vēlākam</string>
-    <string name="standalone_backdrop_motion">Kustība</string>
-    <string name="standalone_backdrop_no_videos">Šajā ierīcē vēl nav video. Pievienojiet tos sadaļā Vairāk → Multivide.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Šajā ierīcē vēl nav video. Pievienojiet tos cilnē Multivide.</string>
     <string name="standalone_backdrop_videos_need_server">Vispirms ieslēdziet pārlūka ekrānu — video tiek pasniegti no tā.</string>
     <string name="standalone_photo_dim">Fotoattēla aptumšošana</string>
     <string name="standalone_dim_none">Nav</string>

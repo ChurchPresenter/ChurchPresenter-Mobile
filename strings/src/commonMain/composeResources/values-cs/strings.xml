@@ -749,6 +749,7 @@
     <string name="notices_empty">Zatím žádná oznámení. Napište nějaké na kartě Knihovna.</string>
     <string name="service_order_move_up">Posunout nahoru</string>
     <string name="service_order_move_down">Posunout dolů</string>
+    <string name="service_order_missing">Už není v tomto telefonu</string>
     <string name="tab_library">Knihovna</string>
     <string name="standalone_title">Promítat</string>
     <string name="standalone_source">Zdroj</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Napište cokoli k zobrazení</string>
     <string name="quick_text_present">Promítnout</string>
     <string name="quick_text_save">Uložit na později</string>
-    <string name="standalone_backdrop_motion">Pohyb</string>
-    <string name="standalone_backdrop_no_videos">V tomto zařízení zatím nejsou žádná videa. Přidejte je v Více → Média.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">V tomto zařízení zatím nejsou žádná videa. Přidejte je na kartě Média.</string>
     <string name="standalone_backdrop_videos_need_server">Nejprve zapněte obrazovku v prohlížeči – videa se poskytují z ní.</string>
     <string name="standalone_photo_dim">Ztmavení fotky</string>
     <string name="standalone_dim_none">Žádné</string>

@@ -780,6 +780,7 @@
     <string name="notices_empty">Ainda não há avisos. Escreva um na aba Biblioteca.</string>
     <string name="service_order_move_up">Mover para cima</string>
     <string name="service_order_move_down">Mover para baixo</string>
+    <string name="service_order_missing">Não está mais neste telefone</string>
     <string name="tab_library">Biblioteca</string>
     <string name="standalone_title">Apresentar</string>
     <string name="standalone_source">Origem</string>
@@ -1529,8 +1530,8 @@
     <string name="quick_text_label">Digite qualquer coisa para mostrar</string>
     <string name="quick_text_present">Apresentar</string>
     <string name="quick_text_save">Salvar para depois</string>
-    <string name="standalone_backdrop_motion">Movimento</string>
-    <string name="standalone_backdrop_no_videos">Ainda não há vídeos neste dispositivo. Adicione alguns em Mais → Mídia.</string>
+    <string name="standalone_backdrop_motion">Vídeo</string>
+    <string name="standalone_backdrop_no_videos">Ainda não há vídeos neste dispositivo. Adicione alguns na aba Mídia.</string>
     <string name="standalone_backdrop_videos_need_server">Ative primeiro a tela do navegador — os vídeos são servidos por ela.</string>
     <string name="standalone_photo_dim">Escurecimento da foto</string>
     <string name="standalone_dim_none">Nenhum</string>

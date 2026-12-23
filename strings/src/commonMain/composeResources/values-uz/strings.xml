@@ -749,6 +749,7 @@
     <string name="notices_empty">Hali e'lonlar yo'q. Kutubxona bo'limida e'lon yozing.</string>
     <string name="service_order_move_up">Yuqoriga surish</string>
     <string name="service_order_move_down">Pastga surish</string>
+    <string name="service_order_missing">Endi bu telefonda yo‘q</string>
     <string name="tab_library">Kutubxona</string>
     <string name="standalone_title">Namoyish</string>
     <string name="standalone_source">Manba</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Ko‘rsatish uchun istalgan matnni yozing</string>
     <string name="quick_text_present">Ko‘rsatish</string>
     <string name="quick_text_save">Keyinroq uchun saqlash</string>
-    <string name="standalone_backdrop_motion">Harakatli</string>
-    <string name="standalone_backdrop_no_videos">Bu qurilmada hali videolar yo‘q. Ularni Ko‘proq → Media bo‘limida qo‘shing.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Bu qurilmada hali videolar yo‘q. Ularni Media bo‘limida qo‘shing.</string>
     <string name="standalone_backdrop_videos_need_server">Avval Brauzer ekranini yoqing — videolar u orqali uzatiladi.</string>
     <string name="standalone_photo_dim">Suratni qoraytirish</string>
     <string name="standalone_dim_none">Yo‘q</string>

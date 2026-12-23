@@ -749,6 +749,7 @@
     <string name="notices_empty">Inga meddelanden än. Skriv ett under fliken Bibliotek.</string>
     <string name="service_order_move_up">Flytta upp</string>
     <string name="service_order_move_down">Flytta ner</string>
+    <string name="service_order_missing">Finns inte längre på den här telefonen</string>
     <string name="tab_library">Bibliotek</string>
     <string name="standalone_title">Presentera</string>
     <string name="standalone_source">Källa</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Skriv vad som helst för att visa det</string>
     <string name="quick_text_present">Visa</string>
     <string name="quick_text_save">Spara till senare</string>
-    <string name="standalone_backdrop_motion">Rörelse</string>
-    <string name="standalone_backdrop_no_videos">Inga videor på den här enheten än. Lägg till några under Mer → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Inga videor på den här enheten än. Lägg till några på fliken Media.</string>
     <string name="standalone_backdrop_videos_need_server">Slå på webbläsarskärmen först – videorna hämtas därifrån.</string>
     <string name="standalone_photo_dim">Fotodämpning</string>
     <string name="standalone_dim_none">Ingen</string>

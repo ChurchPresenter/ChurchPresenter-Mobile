@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import com.church.presenter.churchpresentermobile.ScheduleDestination
 import com.church.presenter.churchpresentermobile.destinationFor
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.coroutines.launch
@@ -54,10 +55,12 @@ internal fun WithScheduleDrawer(scope: ShellScope, drawerState: DrawerState, con
 private fun RunningOrder(scope: ShellScope, onClose: () -> Unit, onOpen: (ScheduleDestination) -> Unit) {
     val serviceOrder = scope.dependencies.stores.serviceOrder
     val entries by serviceOrder.entries.collectAsState(initial = serviceOrder.current)
+    val videos by scope.dependencies.presentation.videos.videos.collectAsState()
     val liveDeck by scope.dependencies.presentation.engine.deck.collectAsState()
     ServiceOrderDrawerContent(
         entries = entries,
         liveTitle = liveDeck.title.takeUnless { liveDeck.isEmpty },
+        isMissing = { entry -> entry.type == SetlistEntryType.VIDEO && videos.none { it.id == entry.reference } },
         onMove = { from, to -> serviceOrder.move(from, to) },
         onRemove = { index -> serviceOrder.removeAt(index) },
         onClear = { serviceOrder.clear() },

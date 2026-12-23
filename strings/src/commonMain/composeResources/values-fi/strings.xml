@@ -749,6 +749,7 @@
     <string name="notices_empty">Ei vielä tiedotteita. Kirjoita sellainen Kirjasto-välilehdellä.</string>
     <string name="service_order_move_up">Siirrä ylös</string>
     <string name="service_order_move_down">Siirrä alas</string>
+    <string name="service_order_missing">Ei enää tässä puhelimessa</string>
     <string name="tab_library">Kirjasto</string>
     <string name="standalone_title">Esitä</string>
     <string name="standalone_source">Lähde</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Kirjoita mitä tahansa näytettäväksi</string>
     <string name="quick_text_present">Esitä</string>
     <string name="quick_text_save">Tallenna myöhemmäksi</string>
-    <string name="standalone_backdrop_motion">Liike</string>
-    <string name="standalone_backdrop_no_videos">Tässä laitteessa ei ole vielä videoita. Lisää niitä kohdassa Lisää → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Tässä laitteessa ei ole vielä videoita. Lisää niitä Media-välilehdellä.</string>
     <string name="standalone_backdrop_videos_need_server">Ota ensin selainnäyttö käyttöön — videot jaetaan sen kautta.</string>
     <string name="standalone_photo_dim">Kuvan tummennus</string>
     <string name="standalone_dim_none">Ei mitään</string>

@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ import com.church.presenter.churchpresentermobile.composables.feedback.ToastHost
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.VideoSound
@@ -44,6 +46,7 @@ import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
+import com.church.presenter.churchpresentermobile.strings.toast_song_added_to_schedule
 import com.church.presenter.churchpresentermobile.ui.CircleControl
 import com.church.presenter.churchpresentermobile.ui.MediaArtwork
 import com.church.presenter.churchpresentermobile.ui.MediaSeekBar
@@ -57,6 +60,8 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
@@ -85,6 +90,11 @@ fun LocalMediaScreen(
     twoPane: Boolean = false,
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
+    /** Adds a video to the service's running order; null leaves the button out. */
+    onAddToSchedule: ((LocalVideo) -> Unit)? = null,
+    /** A video to load into the player, by id, until [onVideoOpened]: a tap in the schedule drawer. */
+    openVideoId: String? = null,
+    onVideoOpened: () -> Unit = {},
     /**
      * False while the device cannot keep sound to itself — an iPad or iPhone with
      * a TV on AirPlay or a cable, where iOS sends every sound the app makes to the
@@ -106,8 +116,24 @@ fun LocalMediaScreen(
         }
     }
 
+    LaunchedEffect(openVideoId) {
+        if (openVideoId != null) {
+            viewModel.open(openVideoId)
+            onVideoOpened()
+        }
+    }
+    val coroutineScope = rememberCoroutineScope()
+    val schedule: ((LocalVideo) -> Unit)? = onAddToSchedule?.let { add ->
+        { video ->
+            add(video)
+            coroutineScope.launch {
+                toastState.show(getString(Res.string.toast_song_added_to_schedule, video.title))
+            }
+        }
+    }
+
     val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable) }
-    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library) }
+    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }
 
     if (twoPane) {
         MediaTwoPane(

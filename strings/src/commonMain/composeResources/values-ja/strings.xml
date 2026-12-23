@@ -749,6 +749,7 @@
     <string name="notices_empty">お知らせはまだありません。ライブラリタブで作成してください。</string>
     <string name="service_order_move_up">上へ移動</string>
     <string name="service_order_move_down">下へ移動</string>
+    <string name="service_order_missing">この端末にはもうありません</string>
     <string name="tab_library">ライブラリ</string>
     <string name="standalone_title">表示</string>
     <string name="standalone_source">ソース</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">表示したい内容を入力</string>
     <string name="quick_text_present">表示</string>
     <string name="quick_text_save">後で使うために保存</string>
-    <string name="standalone_backdrop_motion">モーション</string>
-    <string name="standalone_backdrop_no_videos">この端末にはまだ動画がありません。その他 → メディア で追加してください。</string>
+    <string name="standalone_backdrop_motion">動画</string>
+    <string name="standalone_backdrop_no_videos">この端末にはまだ動画がありません。メディアタブで追加してください。</string>
     <string name="standalone_backdrop_videos_need_server">先にブラウザー画面をオンにしてください — 動画はそこから配信されます。</string>
     <string name="standalone_photo_dim">写真の暗さ</string>
     <string name="standalone_dim_none">なし</string>

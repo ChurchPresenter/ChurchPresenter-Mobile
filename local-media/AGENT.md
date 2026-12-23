@@ -28,6 +28,8 @@ device, and for putting them on the wall.
   so an operator who knows one knows the other.
 - **Loading is browsing, not projecting.** Choosing a video fills the player; only Live reaches the
   hall.
+- **Adding to the schedule is a callback** (`onAddToSchedule`), and a row tapped there comes back as
+  `openVideoId`, which loads the video and leaves the hall alone.
 - **What plays outlives the screen.** `VideoLibrary`, `VideoTransport` and `StandaloneEngine` are
   passed in, so a clip keeps playing when the operator changes tab.
 - **Never hold a picked file in memory**: it is copied in chunks.

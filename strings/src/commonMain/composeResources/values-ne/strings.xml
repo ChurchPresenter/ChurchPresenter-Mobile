@@ -749,6 +749,7 @@
     <string name="notices_empty">अझै कुनै सूचना छैन। पुस्तकालय ट्याबमा एउटा लेख्नुहोस्।</string>
     <string name="service_order_move_up">माथि सार्नुहोस्</string>
     <string name="service_order_move_down">तल सार्नुहोस्</string>
+    <string name="service_order_missing">अब यो फोनमा छैन</string>
     <string name="tab_library">पुस्तकालय</string>
     <string name="standalone_title">प्रस्तुत</string>
     <string name="standalone_source">स्रोत</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">देखाउन जे पनि टाइप गर्नुहोस्</string>
     <string name="quick_text_present">देखाउनुहोस्</string>
     <string name="quick_text_save">पछिका लागि सुरक्षित गर्नुहोस्</string>
-    <string name="standalone_backdrop_motion">गति</string>
-    <string name="standalone_backdrop_no_videos">यो यन्त्रमा अझै कुनै भिडियो छैन। थप → मिडियामा केही थप्नुहोस्।</string>
+    <string name="standalone_backdrop_motion">भिडियो</string>
+    <string name="standalone_backdrop_no_videos">यो यन्त्रमा अझै कुनै भिडियो छैन। मिडिया ट्याबमा केही थप्नुहोस्।</string>
     <string name="standalone_backdrop_videos_need_server">पहिले ब्राउजर पर्दा खोल्नुहोस् — भिडियोहरू त्यहीँबाट दिइन्छन्।</string>
     <string name="standalone_photo_dim">तस्बिर अँध्यारो पार्ने</string>
     <string name="standalone_dim_none">कुनै पनि होइन</string>

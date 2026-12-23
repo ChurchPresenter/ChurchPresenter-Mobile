@@ -84,13 +84,16 @@ enum class SetlistEntryType {
     SONG,
     BIBLE,
     ANNOUNCEMENT,
+
+    /** A video kept on this phone. It never leaves it, so an export drops these. */
+    VIDEO,
 }
 
 /**
  * One item in a service running order.
  *
  * @param reference For [SetlistEntryType.BIBLE], a passage such as `John:3:16-18`.
- *   For the others, the id of the owning [LocalSong] / [LocalAnnouncement].
+ *   For the others, the id of the owning [LocalSong] / [LocalAnnouncement] / [LocalVideo].
  */
 @Serializable
 data class LocalSetlistEntry(

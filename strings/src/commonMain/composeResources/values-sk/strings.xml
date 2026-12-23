@@ -780,6 +780,7 @@
     <string name="notices_empty">Zatiaľ žiadne oznamy. Napíšte ho na karte Knižnica.</string>
     <string name="service_order_move_up">Posunúť nahor</string>
     <string name="service_order_move_down">Posunúť nadol</string>
+    <string name="service_order_missing">Už nie je v tomto telefóne</string>
     <string name="tab_library">Knižnica</string>
     <string name="standalone_title">Premietať</string>
     <string name="standalone_source">Zdroj</string>
@@ -1529,8 +1530,8 @@
     <string name="quick_text_label">Napíšte čokoľvek na zobrazenie</string>
     <string name="quick_text_present">Premietať</string>
     <string name="quick_text_save">Uložiť na neskôr</string>
-    <string name="standalone_backdrop_motion">Pohyb</string>
-    <string name="standalone_backdrop_no_videos">V tomto zariadení zatiaľ nie sú videá. Pridajte ich v Viac → Médiá.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">V tomto zariadení zatiaľ nie sú videá. Pridajte ich na karte Médiá.</string>
     <string name="standalone_backdrop_videos_need_server">Najprv zapnite obrazovku v prehliadači — videá sa poskytujú cez ňu.</string>
     <string name="standalone_photo_dim">Stmavenie fotky</string>
     <string name="standalone_dim_none">Žiadne</string>

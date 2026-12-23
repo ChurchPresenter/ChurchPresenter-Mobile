@@ -749,6 +749,7 @@
     <string name="notices_empty">Noch keine Ankündigungen. Schreiben Sie eine im Tab Bibliothek.</string>
     <string name="service_order_move_up">Nach oben</string>
     <string name="service_order_move_down">Nach unten</string>
+    <string name="service_order_missing">Nicht mehr auf diesem Telefon</string>
     <string name="tab_library">Bibliothek</string>
     <string name="standalone_title">Präsentieren</string>
     <string name="standalone_source">Quelle</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Beliebigen Text zum Anzeigen eingeben</string>
     <string name="quick_text_present">Präsentieren</string>
     <string name="quick_text_save">Für später speichern</string>
-    <string name="standalone_backdrop_motion">Bewegt</string>
-    <string name="standalone_backdrop_no_videos">Noch keine Videos auf diesem Gerät. Fügen Sie welche unter Mehr → Medien hinzu.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Noch keine Videos auf diesem Gerät. Fügen Sie welche im Tab „Medien“ hinzu.</string>
     <string name="standalone_backdrop_videos_need_server">Schalten Sie zuerst den Browser-Bildschirm ein – die Videos werden von dort bereitgestellt.</string>
     <string name="standalone_photo_dim">Foto abdunkeln</string>
     <string name="standalone_dim_none">Keine</string>

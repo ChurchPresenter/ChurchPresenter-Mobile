@@ -749,6 +749,7 @@
     <string name="notices_empty">Todavía no hay anuncios. Escriba uno en la pestaña Biblioteca.</string>
     <string name="service_order_move_up">Subir</string>
     <string name="service_order_move_down">Bajar</string>
+    <string name="service_order_missing">Ya no está en este teléfono</string>
     <string name="tab_library">Biblioteca</string>
     <string name="standalone_title">Presentar</string>
     <string name="standalone_source">Fuente</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Escriba lo que quiera mostrar</string>
     <string name="quick_text_present">Presentar</string>
     <string name="quick_text_save">Guardar para después</string>
-    <string name="standalone_backdrop_motion">Movimiento</string>
-    <string name="standalone_backdrop_no_videos">Todavía no hay vídeos en este dispositivo. Añada algunos en Más → Multimedia.</string>
+    <string name="standalone_backdrop_motion">Vídeo</string>
+    <string name="standalone_backdrop_no_videos">Todavía no hay vídeos en este dispositivo. Añada algunos en la pestaña Multimedia.</string>
     <string name="standalone_backdrop_videos_need_server">Active primero la pantalla del navegador: los vídeos se sirven desde ella.</string>
     <string name="standalone_photo_dim">Oscurecer la foto</string>
     <string name="standalone_dim_none">Ninguno</string>

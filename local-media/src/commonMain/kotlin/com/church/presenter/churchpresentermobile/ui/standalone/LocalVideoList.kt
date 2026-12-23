@@ -47,6 +47,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_add
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_folder_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_photo_library_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.icons.ic_video_library_outlined
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
@@ -71,6 +72,7 @@ import com.church.presenter.churchpresentermobile.strings.local_media_loops
 import com.church.presenter.churchpresentermobile.strings.local_media_unsupported
 import com.church.presenter.churchpresentermobile.strings.local_media_videos
 import com.church.presenter.churchpresentermobile.strings.local_media_videos_summary
+import com.church.presenter.churchpresentermobile.strings.media_add_to_schedule
 import com.church.presenter.churchpresentermobile.ui.MediaFilePicker
 import com.church.presenter.churchpresentermobile.ui.PhotosVideoPicker
 import com.church.presenter.churchpresentermobile.ui.formatTime
@@ -87,7 +89,11 @@ private const val SELECTED_BORDER_ALPHA = 0.45f
 
 /** Collects the list half's state and hands it to [LocalVideoListPane]. */
 @Composable
-internal fun ColumnScope.LocalVideoList(viewModel: LocalMediaViewModel, library: VideoLibrary) {
+internal fun ColumnScope.LocalVideoList(
+    viewModel: LocalMediaViewModel,
+    library: VideoLibrary,
+    onAddToSchedule: ((LocalVideo) -> Unit)? = null,
+) {
     val videos by viewModel.videos.collectAsState()
     val state by viewModel.transportState.collectAsState()
     val importProgress by viewModel.importProgress.collectAsState()
@@ -102,6 +108,7 @@ internal fun ColumnScope.LocalVideoList(viewModel: LocalMediaViewModel, library:
         onDelete = viewModel::delete,
         onPicked = viewModel::import,
         onPickError = viewModel::showMessage,
+        onAddToSchedule = onAddToSchedule,
     )
 }
 
@@ -124,6 +131,7 @@ internal fun ColumnScope.LocalVideoListPane(
     onDelete: (LocalVideo) -> Unit,
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
+    onAddToSchedule: ((LocalVideo) -> Unit)? = null,
 ) {
     val colors = LocalAppColors.current
     var pendingDelete by remember { mutableStateOf<LocalVideo?>(null) }
@@ -181,6 +189,7 @@ internal fun ColumnScope.LocalVideoListPane(
                 looping = video.id == loopingId,
                 onClick = { onSelect(video) },
                 onDelete = { pendingDelete = video },
+                onAddToSchedule = onAddToSchedule?.let { add -> { add(video) } },
             )
         }
     }
@@ -303,6 +312,7 @@ private fun VideoRow(
     looping: Boolean,
     onClick: () -> Unit,
     onDelete: () -> Unit,
+    onAddToSchedule: (() -> Unit)?,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16
@@ -344,13 +354,24 @@ private fun VideoRow(
                 )
             }
         }
-        IconButton(
-            icon = vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
-            contentDescription = stringResource(Res.string.local_media_cd_delete),
-            onClick = onDelete,
-            modifier = Modifier.testTag(VideoTags.delete(video.id)),
-            size = IconButtonSize.ExtraSmall,
-        )
+        Row {
+            if (onAddToSchedule != null) {
+                IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_playlist_add),
+                    contentDescription = stringResource(Res.string.media_add_to_schedule),
+                    onClick = onAddToSchedule,
+                    modifier = Modifier.testTag(VideoTags.schedule(video.id)),
+                    size = IconButtonSize.ExtraSmall,
+                )
+            }
+            IconButton(
+                icon = vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
+                contentDescription = stringResource(Res.string.local_media_cd_delete),
+                onClick = onDelete,
+                modifier = Modifier.testTag(VideoTags.delete(video.id)),
+                size = IconButtonSize.ExtraSmall,
+            )
+        }
     }
 }
 

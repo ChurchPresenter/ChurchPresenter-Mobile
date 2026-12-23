@@ -749,6 +749,7 @@
     <string name="notices_empty">Объявлений пока нет. Напишите объявление на вкладке «Библиотека».</string>
     <string name="service_order_move_up">Переместить вверх</string>
     <string name="service_order_move_down">Переместить вниз</string>
+    <string name="service_order_missing">Больше нет на этом телефоне</string>
     <string name="tab_library">Библиотека</string>
     <string name="standalone_title">Показ</string>
     <string name="standalone_source">Источник</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Введите любой текст для показа</string>
     <string name="quick_text_present">Показать</string>
     <string name="quick_text_save">Сохранить на потом</string>
-    <string name="standalone_backdrop_motion">Движение</string>
-    <string name="standalone_backdrop_no_videos">На этом устройстве пока нет видео. Добавьте их в разделе Ещё → Медиа.</string>
+    <string name="standalone_backdrop_motion">Видео</string>
+    <string name="standalone_backdrop_no_videos">На этом устройстве пока нет видео. Добавьте их на вкладке «Медиа».</string>
     <string name="standalone_backdrop_videos_need_server">Сначала включите экран в браузере — видео раздаются через него.</string>
     <string name="standalone_photo_dim">Затемнение фото</string>
     <string name="standalone_dim_none">Нет</string>

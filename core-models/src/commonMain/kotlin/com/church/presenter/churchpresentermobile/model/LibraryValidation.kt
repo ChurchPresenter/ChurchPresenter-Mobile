@@ -130,6 +130,8 @@ object LibraryValidation {
                 SetlistEntryType.ANNOUNCEMENT -> library.announcements.none { it.id == entry.reference }
                 // Bible references are passages, not library ids — nothing to resolve.
                 SetlistEntryType.BIBLE -> false
+                // Videos are kept apart from the library, so it cannot tell.
+                SetlistEntryType.VIDEO -> false
             }
         }
         if (missing > 0) {

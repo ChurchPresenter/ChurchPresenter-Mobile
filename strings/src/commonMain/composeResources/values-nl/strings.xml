@@ -780,6 +780,7 @@
     <string name="notices_empty">Nog geen mededelingen. Schrijf er een op het tabblad Bibliotheek.</string>
     <string name="service_order_move_up">Omhoog</string>
     <string name="service_order_move_down">Omlaag</string>
+    <string name="service_order_missing">Niet meer op deze telefoon</string>
     <string name="tab_library">Bibliotheek</string>
     <string name="standalone_title">Presenteren</string>
     <string name="standalone_source">Bron</string>
@@ -1529,8 +1530,8 @@
     <string name="quick_text_label">Typ iets om te tonen</string>
     <string name="quick_text_present">Presenteren</string>
     <string name="quick_text_save">Bewaren voor later</string>
-    <string name="standalone_backdrop_motion">Beweging</string>
-    <string name="standalone_backdrop_no_videos">Nog geen video’s op dit apparaat. Voeg ze toe via Meer → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Nog geen video’s op dit apparaat. Voeg ze toe op het tabblad Media.</string>
     <string name="standalone_backdrop_videos_need_server">Zet eerst het browserscherm aan — de video’s worden daarvandaan geladen.</string>
     <string name="standalone_photo_dim">Foto verduisteren</string>
     <string name="standalone_dim_none">Geen</string>

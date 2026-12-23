@@ -749,6 +749,7 @@
     <string name="notices_empty">Aucune annonce pour l'instant. Rédigez-en une dans l'onglet Bibliothèque.</string>
     <string name="service_order_move_up">Monter</string>
     <string name="service_order_move_down">Descendre</string>
+    <string name="service_order_missing">N’est plus sur ce téléphone</string>
     <string name="tab_library">Bibliothèque</string>
     <string name="standalone_title">Présenter</string>
     <string name="standalone_source">Source</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Saisissez un texte à afficher</string>
     <string name="quick_text_present">Présenter</string>
     <string name="quick_text_save">Enregistrer pour plus tard</string>
-    <string name="standalone_backdrop_motion">Animé</string>
-    <string name="standalone_backdrop_no_videos">Aucune vidéo sur cet appareil pour l’instant. Ajoutez-en dans Plus → Média.</string>
+    <string name="standalone_backdrop_motion">Vidéo</string>
+    <string name="standalone_backdrop_no_videos">Aucune vidéo sur cet appareil pour l’instant. Ajoutez-en dans l’onglet Média.</string>
     <string name="standalone_backdrop_videos_need_server">Activez d’abord l’écran Navigateur — les vidéos sont servies par celui-ci.</string>
     <string name="standalone_photo_dim">Assombrissement de la photo</string>
     <string name="standalone_dim_none">Aucun</string>

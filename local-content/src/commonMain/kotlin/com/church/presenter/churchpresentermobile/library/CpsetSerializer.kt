@@ -13,6 +13,7 @@ import com.church.presenter.churchpresentermobile.model.LibraryData
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.LocalSetlist
 import com.church.presenter.churchpresentermobile.model.LocalSong
+import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
@@ -83,6 +84,13 @@ object CpsetSerializer {
         emit("]")
     }
 
+    /**
+     * This set as another phone can read it: a video stays on this phone, and an app from before
+     * [SetlistEntryType.VIDEO] could not open a file that names one.
+     */
+    private fun LocalSetlist.withoutVideos(): LocalSetlist =
+        copy(entries = entries.filterNot { it.type == SetlistEntryType.VIDEO })
+
     /** Builds a document containing the whole library. */
     fun exportLibrary(
         library: LibraryData,
@@ -95,7 +103,7 @@ object CpsetSerializer {
         name = name,
         songs = library.songs,
         announcements = library.announcements,
-        setlists = library.setlists,
+        setlists = library.setlists.map { it.withoutVideos() },
     )
 
     /**
@@ -118,7 +126,7 @@ object CpsetSerializer {
             name = setlist.name,
             songs = library.songs.filter { it.id in referenced },
             announcements = library.announcements.filter { it.id in referenced },
-            setlists = listOf(setlist),
+            setlists = listOf(setlist.withoutVideos()),
         )
     }
 

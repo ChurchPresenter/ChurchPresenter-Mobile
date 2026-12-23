@@ -749,6 +749,7 @@
     <string name="notices_empty">Ingen kunngjøringer ennå. Skriv en i Bibliotek-fanen.</string>
     <string name="service_order_move_up">Flytt opp</string>
     <string name="service_order_move_down">Flytt ned</string>
+    <string name="service_order_missing">Ikke lenger på denne telefonen</string>
     <string name="tab_library">Bibliotek</string>
     <string name="standalone_title">Vis</string>
     <string name="standalone_source">Kilde</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Skriv hva som helst for å vise det</string>
     <string name="quick_text_present">Vis</string>
     <string name="quick_text_save">Lagre til senere</string>
-    <string name="standalone_backdrop_motion">Bevegelse</string>
-    <string name="standalone_backdrop_no_videos">Ingen videoer på denne enheten ennå. Legg til noen under Mer → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Ingen videoer på denne enheten ennå. Legg til noen i Media-fanen.</string>
     <string name="standalone_backdrop_videos_need_server">Slå på nettleserskjermen først — videoene hentes derfra.</string>
     <string name="standalone_photo_dim">Bildedemping</string>
     <string name="standalone_dim_none">Ingen</string>

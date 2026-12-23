@@ -177,6 +177,7 @@ internal class PendingContent {
         private set
     var presentationId by mutableStateOf<String?>(null)
     var mediaUrl by mutableStateOf<String?>(null)
+    var localVideoId by mutableStateOf<String?>(null)
     var webUrl by mutableStateOf<String?>(null)
     var announcement by mutableStateOf<ScheduleItem?>(null)
     var dictionaryQuery by mutableStateOf<String?>(null)
@@ -193,7 +194,10 @@ internal class PendingContent {
                 bibleVerses = destination.bibleVerses
             }
             AppTab.PRESENTATION -> presentationId = destination.presentationId
-            AppTab.MEDIA -> mediaUrl = destination.mediaUrl
+            AppTab.MEDIA -> {
+                mediaUrl = destination.mediaUrl
+                localVideoId = destination.localVideoId
+            }
             AppTab.MORE -> takeForTool(destination)
             else -> Unit
         }

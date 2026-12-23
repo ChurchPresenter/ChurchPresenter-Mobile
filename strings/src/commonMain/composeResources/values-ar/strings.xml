@@ -749,6 +749,7 @@
     <string name="notices_empty">لا توجد إعلانات بعد. اكتب إعلانًا في تبويب المكتبة.</string>
     <string name="service_order_move_up">نقل لأعلى</string>
     <string name="service_order_move_down">نقل لأسفل</string>
+    <string name="service_order_missing">لم يعد موجودًا على هذا الهاتف</string>
     <string name="tab_library">المكتبة</string>
     <string name="standalone_title">العرض</string>
     <string name="standalone_source">المصدر</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">اكتب أي شيء لعرضه</string>
     <string name="quick_text_present">اعرض</string>
     <string name="quick_text_save">حفظ لوقت لاحق</string>
-    <string name="standalone_backdrop_motion">متحركة</string>
-    <string name="standalone_backdrop_no_videos">لا توجد مقاطع فيديو على هذا الجهاز بعد. أضف بعضها من المزيد ← الوسائط.</string>
+    <string name="standalone_backdrop_motion">فيديو</string>
+    <string name="standalone_backdrop_no_videos">لا توجد مقاطع فيديو على هذا الجهاز بعد. أضف بعضها من علامة التبويب الوسائط.</string>
     <string name="standalone_backdrop_videos_need_server">شغّل شاشة المتصفح أولًا — فمقاطع الفيديو تُقدَّم منها.</string>
     <string name="standalone_photo_dim">تعتيم الصورة</string>
     <string name="standalone_dim_none">بلا</string>

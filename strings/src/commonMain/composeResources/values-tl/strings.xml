@@ -749,6 +749,7 @@
     <string name="notices_empty">Wala pang anunsyo. Sumulat ng isa sa tab na Library.</string>
     <string name="service_order_move_up">Ilipat pataas</string>
     <string name="service_order_move_down">Ilipat pababa</string>
+    <string name="service_order_missing">Wala na sa teleponong ito</string>
     <string name="tab_library">Library</string>
     <string name="standalone_title">Ipakita</string>
     <string name="standalone_source">Pinagmulan</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Mag-type ng kahit ano para ipakita</string>
     <string name="quick_text_present">Ipakita</string>
     <string name="quick_text_save">I-save para mamaya</string>
-    <string name="standalone_backdrop_motion">Gumagalaw</string>
-    <string name="standalone_backdrop_no_videos">Wala pang video sa device na ito. Magdagdag sa Higit pa → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Wala pang video sa device na ito. Magdagdag sa tab na Media.</string>
     <string name="standalone_backdrop_videos_need_server">I-on muna ang Browser screen — doon nagmumula ang mga video.</string>
     <string name="standalone_photo_dim">Pagdilim ng larawan</string>
     <string name="standalone_dim_none">Wala</string>

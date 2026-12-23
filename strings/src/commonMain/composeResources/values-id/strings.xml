@@ -749,6 +749,7 @@
     <string name="notices_empty">Belum ada pengumuman. Tulis di tab Pustaka.</string>
     <string name="service_order_move_up">Pindah ke atas</string>
     <string name="service_order_move_down">Pindah ke bawah</string>
+    <string name="service_order_missing">Tidak ada lagi di ponsel ini</string>
     <string name="tab_library">Pustaka</string>
     <string name="standalone_title">Tampil</string>
     <string name="standalone_source">Sumber</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Ketik apa saja untuk ditampilkan</string>
     <string name="quick_text_present">Tampilkan</string>
     <string name="quick_text_save">Simpan untuk nanti</string>
-    <string name="standalone_backdrop_motion">Gerak</string>
-    <string name="standalone_backdrop_no_videos">Belum ada video di perangkat ini. Tambahkan di Lainnya → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Belum ada video di perangkat ini. Tambahkan di tab Media.</string>
     <string name="standalone_backdrop_videos_need_server">Nyalakan layar Browser terlebih dahulu — video disajikan dari sana.</string>
     <string name="standalone_photo_dim">Penggelapan foto</string>
     <string name="standalone_dim_none">Tidak ada</string>

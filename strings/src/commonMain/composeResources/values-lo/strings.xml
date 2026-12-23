@@ -749,6 +749,7 @@
     <string name="notices_empty">ຍັງບໍ່ມີປະກາດ. ຂຽນໄດ້ໃນແຖບຄັງ.</string>
     <string name="service_order_move_up">ຍ້າຍຂຶ້ນ</string>
     <string name="service_order_move_down">ຍ້າຍລົງ</string>
+    <string name="service_order_missing">ບໍ່ຢູ່ໃນໂທລະສັບນີ້ແລ້ວ</string>
     <string name="tab_library">ຄັງ</string>
     <string name="standalone_title">ສະແດງ</string>
     <string name="standalone_source">ແຫຼ່ງ</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">ພິມຫຍັງກໍໄດ້ເພື່ອສະແດງ</string>
     <string name="quick_text_present">ສະແດງ</string>
     <string name="quick_text_save">ບັນທຶກໄວ້ໃຊ້ພາຍຫຼັງ</string>
-    <string name="standalone_backdrop_motion">ເຄື່ອນໄຫວ</string>
-    <string name="standalone_backdrop_no_videos">ຍັງບໍ່ມີວິດີໂອໃນອຸປະກອນນີ້. ເພີ່ມໄດ້ທີ່ ເພີ່ມເຕີມ → ສື່.</string>
+    <string name="standalone_backdrop_motion">ວິດີໂອ</string>
+    <string name="standalone_backdrop_no_videos">ຍັງບໍ່ມີວິດີໂອໃນອຸປະກອນນີ້. ເພີ່ມໄດ້ທີ່ແຖບ ສື່.</string>
     <string name="standalone_backdrop_videos_need_server">ເປີດຈໍ Browser ກ່ອນ — ວິດີໂອຖືກສົ່ງມາຈາກມັນ.</string>
     <string name="standalone_photo_dim">ການເຮັດໃຫ້ຮູບມືດລົງ</string>
     <string name="standalone_dim_none">ບໍ່ມີ</string>

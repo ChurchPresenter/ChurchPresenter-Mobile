@@ -749,6 +749,7 @@
     <string name="notices_empty">ยังไม่มีประกาศ เขียนประกาศได้ในแท็บคลัง</string>
     <string name="service_order_move_up">เลื่อนขึ้น</string>
     <string name="service_order_move_down">เลื่อนลง</string>
+    <string name="service_order_missing">ไม่มีในโทรศัพท์นี้แล้ว</string>
     <string name="tab_library">คลัง</string>
     <string name="standalone_title">แสดง</string>
     <string name="standalone_source">แหล่งที่มา</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">พิมพ์อะไรก็ได้เพื่อแสดง</string>
     <string name="quick_text_present">แสดง</string>
     <string name="quick_text_save">บันทึกไว้ใช้ภายหลัง</string>
-    <string name="standalone_backdrop_motion">ภาพเคลื่อนไหว</string>
-    <string name="standalone_backdrop_no_videos">ยังไม่มีวิดีโอในอุปกรณ์นี้ เพิ่มได้ที่ เพิ่มเติม → สื่อ</string>
+    <string name="standalone_backdrop_motion">วิดีโอ</string>
+    <string name="standalone_backdrop_no_videos">ยังไม่มีวิดีโอในอุปกรณ์นี้ เพิ่มได้ที่แท็บสื่อ</string>
     <string name="standalone_backdrop_videos_need_server">เปิดหน้าจอเบราว์เซอร์ก่อน — วิดีโอให้บริการจากหน้าจอนั้น</string>
     <string name="standalone_photo_dim">การหรี่รูปภาพ</string>
     <string name="standalone_dim_none">ไม่มี</string>

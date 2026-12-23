@@ -749,6 +749,7 @@
     <string name="notices_empty">Još nema obavijesti. Napišite jednu u kartici Knjižnica.</string>
     <string name="service_order_move_up">Pomakni gore</string>
     <string name="service_order_move_down">Pomakni dolje</string>
+    <string name="service_order_missing">Više nije na ovom telefonu</string>
     <string name="tab_library">Knjižnica</string>
     <string name="standalone_title">Prikaz</string>
     <string name="standalone_source">Izvor</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Upišite bilo što za prikaz</string>
     <string name="quick_text_present">Prikaži</string>
     <string name="quick_text_save">Spremi za kasnije</string>
-    <string name="standalone_backdrop_motion">Pokret</string>
-    <string name="standalone_backdrop_no_videos">Na ovom uređaju još nema videozapisa. Dodajte ih u Više → Mediji.</string>
+    <string name="standalone_backdrop_motion">Videozapis</string>
+    <string name="standalone_backdrop_no_videos">Na ovom uređaju još nema videozapisa. Dodajte ih na kartici Mediji.</string>
     <string name="standalone_backdrop_videos_need_server">Najprije uključite zaslon preglednika — videozapisi se poslužuju s njega.</string>
     <string name="standalone_photo_dim">Zatamnjenje fotografije</string>
     <string name="standalone_dim_none">Bez</string>

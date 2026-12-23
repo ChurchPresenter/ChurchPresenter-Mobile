@@ -749,6 +749,7 @@
     <string name="notices_empty">Bado hakuna matangazo. Andika moja kwenye kichupo cha Maktaba.</string>
     <string name="service_order_move_up">Sogeza juu</string>
     <string name="service_order_move_down">Sogeza chini</string>
+    <string name="service_order_missing">Haipo tena kwenye simu hii</string>
     <string name="tab_library">Maktaba</string>
     <string name="standalone_title">Wasilisha</string>
     <string name="standalone_source">Chanzo</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Andika chochote cha kuonyesha</string>
     <string name="quick_text_present">Wasilisha</string>
     <string name="quick_text_save">Hifadhi kwa baadaye</string>
-    <string name="standalone_backdrop_motion">Mwendo</string>
-    <string name="standalone_backdrop_no_videos">Bado hakuna video kwenye kifaa hiki. Ongeza baadhi katika Zaidi → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Bado hakuna video kwenye kifaa hiki. Ongeza baadhi katika kichupo cha Media.</string>
     <string name="standalone_backdrop_videos_need_server">Washa skrini ya Kivinjari kwanza — video hutolewa kutoka hapo.</string>
     <string name="standalone_photo_dim">Kufifisha picha</string>
     <string name="standalone_dim_none">Hakuna</string>

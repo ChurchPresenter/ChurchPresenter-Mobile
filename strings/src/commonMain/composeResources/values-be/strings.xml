@@ -749,6 +749,7 @@
     <string name="notices_empty">Аб'яў пакуль няма. Напішыце аб'яву на ўкладцы Бібліятэка.</string>
     <string name="service_order_move_up">Уверх</string>
     <string name="service_order_move_down">Уніз</string>
+    <string name="service_order_missing">Больш няма на гэтым тэлефоне</string>
     <string name="tab_library">Бібліятэка</string>
     <string name="standalone_title">Паказ</string>
     <string name="standalone_source">Крыніца</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Увядзіце любы тэкст для паказу</string>
     <string name="quick_text_present">Паказаць</string>
     <string name="quick_text_save">Захаваць на потым</string>
-    <string name="standalone_backdrop_motion">Рух</string>
-    <string name="standalone_backdrop_no_videos">На гэтай прыладзе пакуль няма відэа. Дадайце іх у Яшчэ → Медыя.</string>
+    <string name="standalone_backdrop_motion">Відэа</string>
+    <string name="standalone_backdrop_no_videos">На гэтай прыладзе пакуль няма відэа. Дадайце іх на ўкладцы «Медыя».</string>
     <string name="standalone_backdrop_videos_need_server">Спачатку ўключыце экран у браўзеры — відэа раздаюцца з яго.</string>
     <string name="standalone_photo_dim">Зацямненне фота</string>
     <string name="standalone_dim_none">Няма</string>

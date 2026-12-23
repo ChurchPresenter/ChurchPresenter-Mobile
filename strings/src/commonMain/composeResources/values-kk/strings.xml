@@ -749,6 +749,7 @@
     <string name="notices_empty">Әлі хабарландырулар жоқ. Кітапхана қойындысында жазыңыз.</string>
     <string name="service_order_move_up">Жоғары жылжыту</string>
     <string name="service_order_move_down">Төмен жылжыту</string>
+    <string name="service_order_missing">Енді бұл телефонда жоқ</string>
     <string name="tab_library">Кітапхана</string>
     <string name="standalone_title">Көрсету</string>
     <string name="standalone_source">Дереккөз</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">Көрсету үшін кез келген мәтінді теріңіз</string>
     <string name="quick_text_present">Көрсету</string>
     <string name="quick_text_save">Кейінге сақтау</string>
-    <string name="standalone_backdrop_motion">Қозғалыс</string>
-    <string name="standalone_backdrop_no_videos">Бұл құрылғыда әлі бейнелер жоқ. Қосымша → Медиа бөлімінде қосыңыз.</string>
+    <string name="standalone_backdrop_motion">Бейне</string>
+    <string name="standalone_backdrop_no_videos">Бұл құрылғыда әлі бейнелер жоқ. Медиа қойындысында қосыңыз.</string>
     <string name="standalone_backdrop_videos_need_server">Алдымен Браузер экранын қосыңыз — бейнелер сол арқылы беріледі.</string>
     <string name="standalone_photo_dim">Суретті күңгірттеу</string>
     <string name="standalone_dim_none">Жоқ</string>

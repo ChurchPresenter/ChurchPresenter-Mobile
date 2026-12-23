@@ -780,6 +780,7 @@
     <string name="notices_empty">Teateid veel pole. Kirjuta üks vahekaardil Kogu.</string>
     <string name="service_order_move_up">Liiguta üles</string>
     <string name="service_order_move_down">Liiguta alla</string>
+    <string name="service_order_missing">Pole enam selles telefonis</string>
     <string name="tab_library">Kogu</string>
     <string name="standalone_title">Esitle</string>
     <string name="standalone_source">Allikas</string>
@@ -1529,8 +1530,8 @@
     <string name="quick_text_label">Kirjuta midagi kuvamiseks</string>
     <string name="quick_text_present">Esitle</string>
     <string name="quick_text_save">Salvesta hilisemaks</string>
-    <string name="standalone_backdrop_motion">Liikuv</string>
-    <string name="standalone_backdrop_no_videos">Selles seadmes pole veel videoid. Lisa neid menüüs Rohkem → Meedia.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Selles seadmes pole veel videoid. Lisa neid vahekaardil Meedia.</string>
     <string name="standalone_backdrop_videos_need_server">Lülita esmalt sisse brauseri ekraan — videoid jagatakse selle kaudu.</string>
     <string name="standalone_photo_dim">Foto tumendamine</string>
     <string name="standalone_dim_none">Puudub</string>

@@ -749,6 +749,7 @@
     <string name="notices_empty">هنوز اعلانی نیست. یکی را در زبانهٔ کتابخانه بنویسید.</string>
     <string name="service_order_move_up">انتقال به بالا</string>
     <string name="service_order_move_down">انتقال به پایین</string>
+    <string name="service_order_missing">دیگر روی این تلفن نیست</string>
     <string name="tab_library">کتابخانه</string>
     <string name="standalone_title">نمایش</string>
     <string name="standalone_source">منبع</string>
@@ -1498,8 +1499,8 @@
     <string name="quick_text_label">هر چیزی برای نمایش بنویسید</string>
     <string name="quick_text_present">نمایش</string>
     <string name="quick_text_save">ذخیره برای بعد</string>
-    <string name="standalone_backdrop_motion">متحرک</string>
-    <string name="standalone_backdrop_no_videos">هنوز ویدیویی روی این دستگاه نیست. از بیشتر ← رسانه اضافه کنید.</string>
+    <string name="standalone_backdrop_motion">ویدیو</string>
+    <string name="standalone_backdrop_no_videos">هنوز ویدیویی روی این دستگاه نیست. از زبانهٔ رسانه اضافه کنید.</string>
     <string name="standalone_backdrop_videos_need_server">ابتدا صفحهٔ مرورگر را روشن کنید — ویدیوها از طریق آن ارائه می‌شوند.</string>
     <string name="standalone_photo_dim">تیره‌سازی عکس</string>
     <string name="standalone_dim_none">هیچ</string>

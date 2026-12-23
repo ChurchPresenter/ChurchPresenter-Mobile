@@ -4,6 +4,7 @@ import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.LocalSetlist
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.LocalSong
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.util.Logger
@@ -85,6 +86,11 @@ class ServiceOrder(private val repository: LibraryRepository) {
      */
     fun addPassage(reference: String, title: String) = append(
         LocalSetlistEntry(type = SetlistEntryType.BIBLE, reference = reference, title = title),
+    )
+
+    /** Adds a video from the Media tab. */
+    fun add(video: LocalVideo) = append(
+        LocalSetlistEntry(type = SetlistEntryType.VIDEO, reference = video.id, title = video.title),
     )
 
     /** Removes the entry at [index]; out-of-range indices are ignored. */
