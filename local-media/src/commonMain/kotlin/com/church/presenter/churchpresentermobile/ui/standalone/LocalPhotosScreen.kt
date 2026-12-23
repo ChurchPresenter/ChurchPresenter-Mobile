@@ -60,9 +60,9 @@ import com.church.presenter.churchpresentermobile.strings.cd_delete
 import com.church.presenter.churchpresentermobile.strings.pictures_no_items
 import com.church.presenter.churchpresentermobile.strings.pictures_pick_from_device
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
+import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.OnPhotoPickedCallback
 import com.church.presenter.churchpresentermobile.ui.PhotoPickerLauncher
-import com.church.presenter.churchpresentermobile.ui.TopToastHost
 import com.church.presenter.churchpresentermobile.ui.addToScheduleWithToast
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -182,7 +182,7 @@ fun LocalPhotosScreen(
                 onAddToSchedule = schedule,
             )
         }
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 

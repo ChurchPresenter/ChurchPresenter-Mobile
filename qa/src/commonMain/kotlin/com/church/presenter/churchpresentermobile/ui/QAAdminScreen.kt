@@ -160,7 +160,7 @@ fun QAAdminScreen(
             )
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = true)
     }
 }
 

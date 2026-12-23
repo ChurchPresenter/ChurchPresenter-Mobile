@@ -45,13 +45,13 @@ import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
+import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.CircleControl
 import com.church.presenter.churchpresentermobile.ui.MediaArtwork
 import com.church.presenter.churchpresentermobile.ui.MediaSeekBar
 import com.church.presenter.churchpresentermobile.ui.MediaTransportRow
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
 import com.church.presenter.churchpresentermobile.ui.MediaVolume
-import com.church.presenter.churchpresentermobile.ui.TopToastHost
 import com.church.presenter.churchpresentermobile.ui.addToScheduleWithToast
 import com.church.presenter.churchpresentermobile.ui.formatTime
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
@@ -145,7 +145,7 @@ fun LocalMediaScreen(
             list()
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 

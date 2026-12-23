@@ -78,12 +78,12 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.viewmodel.PicturesViewModel
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val GRID_COLUMNS = 3
 
@@ -222,7 +222,7 @@ fun PicturesScreen(
         )
 
         // Non-dismissible upload overlay — shown until the upload completes
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = true)
 
         if (isUploading) {
             PicturesUploadOverlay(

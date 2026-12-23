@@ -61,7 +61,7 @@ import com.church.presenter.churchpresentermobile.strings.quick_text_label
 import com.church.presenter.churchpresentermobile.strings.quick_text_present
 import com.church.presenter.churchpresentermobile.strings.quick_text_save
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
-import com.church.presenter.churchpresentermobile.ui.TopToastHost
+import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.addToScheduleWithToast
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -165,7 +165,7 @@ fun LocalNoticesScreen(
                 }
             }
         }
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 

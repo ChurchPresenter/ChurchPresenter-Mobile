@@ -191,7 +191,7 @@ fun SongsTable(
             else -> listPane()
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = showDetail)
     }
 }
 

@@ -10,23 +10,23 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import kotlin.test.Test
 import kotlin.test.assertFalse
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 /**
  * Where a screen's confirmations appear. Every screen sends its toasts through
- * [TopToastHost], so a message that never reaches it, or lands outside it, is
+ * [BottomToastHost], so a message that never reaches it, or lands outside it, is
  * lost on every screen at once.
  */
 @OptIn(ExperimentalTestApi::class)
-class TopToastHostTest {
+class BottomToastHostTest {
 
     @Test
     fun nothingIsShownUntilAToastIsSent() = runComposeUiTest {
         val state = ToastHostState()
-        showScreen { Box(Modifier.fillMaxSize()) { TopToastHost(state) } }
+        showScreen { Box(Modifier.fillMaxSize()) { BottomToastHost(state) } }
 
         assertFalse(isShowing("Song is live"))
     }
@@ -37,7 +37,7 @@ class TopToastHostTest {
         lateinit var scope: CoroutineScope
         showScreen {
             scope = rememberCoroutineScope()
-            Box(Modifier.fillMaxSize()) { TopToastHost(state) }
+            Box(Modifier.fillMaxSize()) { BottomToastHost(state) }
         }
 
         scope.launch { state.show("Song is live") }
@@ -56,7 +56,7 @@ class TopToastHostTest {
         lateinit var scope: CoroutineScope
         showScreen {
             scope = rememberCoroutineScope()
-            Box(Modifier.fillMaxSize()) { TopToastHost(state) }
+            Box(Modifier.fillMaxSize()) { BottomToastHost(state) }
         }
 
         scope.launch { state.show("Song is live") }

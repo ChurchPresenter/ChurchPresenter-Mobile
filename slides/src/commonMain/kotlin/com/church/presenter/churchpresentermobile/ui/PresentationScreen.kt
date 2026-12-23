@@ -89,12 +89,12 @@ import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
 import com.church.presenter.churchpresentermobile.viewmodel.PresentationsViewModel
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private const val SLIDE_COLUMNS = 2
 
@@ -227,7 +227,7 @@ fun PresentationScreen(
             modifier = Modifier.align(Alignment.BottomEnd),
         )
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = true)
 
         // Non-dismissible upload overlay — shown until the upload completes
         if (isUploading) {

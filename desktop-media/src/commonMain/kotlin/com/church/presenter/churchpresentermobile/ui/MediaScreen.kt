@@ -197,7 +197,7 @@ fun MediaScreen(
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 
@@ -266,6 +266,6 @@ fun MediaTwoPane(
             }
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }

@@ -10,7 +10,7 @@ UI helpers that several screens share and that need the app's words or settings.
 |---|---|---|
 | `ScreenHeader` | Composable | the app's header, with back, menu and the settings gear |
 | `EmptyState` | Composable | a screen with nothing on it yet |
-| `TopToastHost` | Composable | where toasts appear |
+| `BottomToastHost` | Composable | where toasts appear |
 | `ContentActionButtons` | Composable | Go Live, schedule and select on a content screen |
 | `addToScheduleWithToast` | Composable | adds to the schedule on this phone, and says so in a toast |
 | `AppBackHandler` | Composable | the system back gesture |
@@ -29,7 +29,7 @@ UI helpers that several screens share and that need the app's words or settings.
 |---|---|
 | `ui/ScreenHeader.kt` | the app's header: the shared bar with the app's back and menu words, the settings gear and `LocalHeaderAccessory` (the live chip) |
 | `ui/EmptyState.kt` | a screen with nothing on it yet, and the action to take |
-| `ui/TopToastHost.kt` | where toasts appear: the top of the screen |
+| `ui/BottomToastHost.kt` | where toasts appear: the bottom of the screen, beside the floating buttons where there are any |
 | `ui/ContentActionButtons.kt`, `ui/FabStack.kt` | the Go Live, schedule and select buttons on every content screen |
 | `ui/AddToSchedule.kt` | adding to the schedule on this phone, with its toast |
 | `ui/ScrollingChips.kt` | a line of chips, fading out under an arrow where there are more |
