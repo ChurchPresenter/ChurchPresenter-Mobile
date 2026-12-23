@@ -112,6 +112,14 @@
     <string name="qa_admin_save">Save</string>
     <string name="qa_admin_cancel">Cancel</string>
     <string name="qa_admin_error_retry">Retry</string>
+    <!-- Shown when the desktop has its own Q&A password. -->
+    <string name="qa_password_title">Q&amp;A password needed</string>
+    <string name="qa_password_label">Admin password</string>
+    <string name="qa_password_hint">Enter the admin password from the Q&amp;A remote window on the computer. If none is set there, check the API key in Settings.</string>
+    <string name="qa_password_refused">The computer didn’t accept this password.</string>
+    <string name="qa_password_show">Show password</string>
+    <string name="qa_password_hide">Hide password</string>
+    <string name="qa_password_continue">Continue</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Bible — coming soon</string>
@@ -458,6 +466,7 @@
          other locales fall back to this until translated. -->
     <string name="service_order_move_up">Move up</string>
     <string name="service_order_move_down">Move down</string>
+    <string name="service_order_missing">No longer on this phone</string>
     <string name="cd_close">Close</string>
     <string name="cd_select">Select</string>
     <string name="cd_cast">Cast</string>
@@ -609,8 +618,8 @@
     <string name="standalone_backdrop_gradient">Gradient</string>
     <string name="standalone_backdrop_image">Image</string>
     <string name="standalone_backdrop_black">Black</string>
-    <string name="standalone_backdrop_motion">Motion</string>
-    <string name="standalone_backdrop_no_videos">No videos on this device yet. Add some in More → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">No videos on this device yet. Add some in the Media tab.</string>
     <string name="standalone_backdrop_videos_need_server">Turn on the Browser screen first — videos are served from it.</string>
     <string name="standalone_text_size">Text size</string>
     <string name="standalone_photo_dim">Photo darkening</string>

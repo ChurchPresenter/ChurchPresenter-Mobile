@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -103,6 +101,7 @@ import com.church.presenter.churchpresentermobile.ui.EmptyState
 import com.church.presenter.churchpresentermobile.ui.LibraryListPaneWidth
 import com.church.presenter.churchpresentermobile.ui.OverlineRow
 import com.church.presenter.churchpresentermobile.ui.ScreenHeader
+import com.church.presenter.churchpresentermobile.ui.ScrollingChips
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.BibleChoiceViewModel
@@ -247,12 +246,8 @@ private fun LibraryChips(
     settings: AppSettings,
     hasContent: Boolean,
 ) {
-    Row(
-        // Four chips overflow a narrow phone, and the Bible one carries
-        // a translation's full name.
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-    ) {
+    // Four chips overflow a narrow phone, and the Bible one carries a translation's full name.
+    ScrollingChips(gap = AppTheme.spacing.spacing08) {
         SyncChip(
             settings = settings,
             onClick = { overlays.showSync = true },

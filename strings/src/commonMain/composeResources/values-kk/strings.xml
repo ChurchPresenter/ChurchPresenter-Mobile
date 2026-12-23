@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Сақтау</string>
     <string name="qa_admin_cancel">Бас тарту</string>
     <string name="qa_admin_error_retry">Қайталау</string>
+    <string name="qa_password_title">Сұрақ-жауап құпиясөзі қажет</string>
+    <string name="qa_password_label">Әкімші құпиясөзі</string>
+    <string name="qa_password_hint">Компьютердегі сұрақ-жауапты қашықтан басқару терезесіндегі әкімші құпиясөзін енгізіңіз. Онда құпиясөз болмаса, Параметрлерден API кілтін тексеріңіз.</string>
+    <string name="qa_password_refused">Компьютер бұл құпиясөзді қабылдамады.</string>
+    <string name="qa_password_show">Құпиясөзді көрсету</string>
+    <string name="qa_password_hide">Құпиясөзді жасыру</string>
+    <string name="qa_password_continue">Жалғастыру</string>
     <string name="action_clear_display">Экранды тазалау</string>
     <string name="action_hold_display">Экранды ұстап тұру</string>
     <string name="action_multi_select">Бірнешеуін таңдау</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">САҚТАЛҒАН</string>
     <string name="announcements_add_new">+ Жаңа</string>
     <string name="announcements_no_saved">Әзірге сақталған хабарландырулар жоқ. Біреуін жазып «+ Жаңа» түймесін басыңыз.</string>
+    <string name="color_picker_invalid_hex">Түсті енгізіңіз, мысалы #1A2B3C</string>
+    <string name="cd_decrease">Азайту: %1$s</string>
+    <string name="cd_increase">Арттыру: %1$s</string>
     <string name="color_picker_title">Түс таңдаңыз</string>
     <string name="cd_custom_color">Реттелетін түс</string>
     <string name="announcements_preview_placeholder">Сіздің хабарландыруыңыз</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Әлі хабарландырулар жоқ. Кітапхана қойындысында жазыңыз.</string>
     <string name="service_order_move_up">Жоғары жылжыту</string>
     <string name="service_order_move_down">Төмен жылжыту</string>
+    <string name="service_order_missing">Енді бұл телефонда жоқ</string>
     <string name="tab_library">Кітапхана</string>
     <string name="standalone_title">Көрсету</string>
     <string name="standalone_source">Дереккөз</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Көрсету үшін кез келген мәтінді теріңіз</string>
     <string name="quick_text_present">Көрсету</string>
     <string name="quick_text_save">Кейінге сақтау</string>
-    <string name="standalone_backdrop_motion">Қозғалыс</string>
-    <string name="standalone_backdrop_no_videos">Бұл құрылғыда әлі бейнелер жоқ. Қосымша → Медиа бөлімінде қосыңыз.</string>
+    <string name="standalone_backdrop_motion">Бейне</string>
+    <string name="standalone_backdrop_no_videos">Бұл құрылғыда әлі бейнелер жоқ. Медиа қойындысында қосыңыз.</string>
     <string name="standalone_backdrop_videos_need_server">Алдымен Браузер экранын қосыңыз — бейнелер сол арқылы беріледі.</string>
     <string name="standalone_photo_dim">Суретті күңгірттеу</string>
     <string name="standalone_dim_none">Жоқ</string>

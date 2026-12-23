@@ -141,6 +141,10 @@ fun QAAdminScreen(
                     )
                 }
             }
+            is QAUiState.PasswordRequired -> QAPasswordForm(
+                refused = state.refused,
+                onSubmit = viewModel::submitPassword,
+            )
             is QAUiState.Admin -> QAAdminContent(
                 state = state,
                 onApprove = viewModel::approveQuestion,
@@ -156,7 +160,7 @@ fun QAAdminScreen(
             )
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = true)
     }
 }
 

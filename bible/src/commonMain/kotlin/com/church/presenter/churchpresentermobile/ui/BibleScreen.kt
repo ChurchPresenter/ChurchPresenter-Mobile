@@ -213,7 +213,7 @@ fun BibleScreen(
             twoPane, selectedBook, selectedChapter, isLoading, vm::refresh,
             errorBanner, booksPane, chaptersPane, versesPane, onMenu, onSettings,
         )
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = selectedChapter != null)
     }
 }
 

@@ -144,7 +144,7 @@ class LocalModesShellTest {
     @Test
     fun everyStandaloneToolBehindMoreOpensAndComesBack() = onPhone {
         showApp()
-        open(AppTab.MORE, UiTags.moreRow(MoreDestination.CONTACT))
+        open(AppTab.MORE, UiTags.moreRow(MoreDestination.REPORT))
         val offered = MoreDestination.entries.filter { exists(UiTags.moreRow(it)) }
         assertTrue(MoreDestination.REPORT in offered, "standalone has the CCLI report")
 

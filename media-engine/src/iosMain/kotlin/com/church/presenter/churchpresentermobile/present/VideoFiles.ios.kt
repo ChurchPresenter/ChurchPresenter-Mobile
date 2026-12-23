@@ -1,8 +1,12 @@
 package com.church.presenter.churchpresentermobile.present
 
+import com.church.presenter.churchpresentermobile.network.MediaPreview
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readBytes
 import kotlinx.cinterop.useContents
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.decodeToImageBitmap
 import platform.AVFoundation.AVAssetImageGenerator
 import platform.AVFoundation.AVAssetTrack
 import platform.AVFoundation.AVMediaTypeVideo
@@ -15,6 +19,7 @@ import platform.CoreGraphics.CGImageRelease
 import platform.CoreGraphics.CGSizeMake
 import platform.CoreMedia.CMTimeGetSeconds
 import platform.CoreMedia.CMTimeMakeWithSeconds
+import platform.Foundation.NSData
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileHandle
 import platform.Foundation.NSFileManager
@@ -36,6 +41,9 @@ private const val DIRECTORY = "videos"
 private const val THUMB_AT_SECONDS = 1.0
 private const val THUMB_TIMESCALE = 600
 private const val THUMB_WIDTH_PX = 480.0
+
+/** Enough for a player's picture across a phone. */
+private const val FRAME_WIDTH_PX = 960.0
 private const val THUMB_QUALITY = 0.8
 private const val MS_PER_SECOND = 1000.0
 
@@ -94,15 +102,34 @@ internal actual suspend fun probeVideoFile(path: String, thumbPath: String): Vid
 
 @OptIn(ExperimentalForeignApi::class)
 private fun writeThumbnail(asset: AVURLAsset, thumbPath: String) {
+    jpegAt(asset, THUMB_AT_SECONDS, THUMB_WIDTH_PX)?.writeToFile(thumbPath, atomically = true)
+}
+
+/** What plays the video at [path] on this phone, or null when it has no picture. */
+@OptIn(ExperimentalForeignApi::class)
+suspend fun videoPreviewOf(path: String): MediaPreview? = withContext(Dispatchers.Default) {
+    val url = NSURL.fileURLWithPath(path)
+    val asset = AVURLAsset(uRL = url, options = null)
+    val seconds = CMTimeGetSeconds(asset.duration)
+    val jpeg = jpegAt(asset, THUMB_AT_SECONDS, FRAME_WIDTH_PX)
+    val bytes = jpeg?.bytes?.readBytes(jpeg.length.toInt())
+    val still = runCatching { bytes?.decodeToImageBitmap() }.getOrNull()
+    val address = url.absoluteString
+    if (still == null || address == null) return@withContext null
+    MediaPreview(address, if (seconds.isNaN()) 0L else (seconds * MS_PER_SECOND).toLong(), still)
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private fun jpegAt(asset: AVURLAsset, seconds: Double, maxSizePx: Double): NSData? {
     val generator = AVAssetImageGenerator(asset = asset)
     generator.appliesPreferredTrackTransform = true
-    generator.maximumSize = CGSizeMake(THUMB_WIDTH_PX, THUMB_WIDTH_PX)
+    generator.maximumSize = CGSizeMake(maxSizePx, maxSizePx)
     val image = generator.copyCGImageAtTime(
-        CMTimeMakeWithSeconds(THUMB_AT_SECONDS, THUMB_TIMESCALE),
+        CMTimeMakeWithSeconds(seconds, THUMB_TIMESCALE),
         actualTime = null,
         error = null,
-    ) ?: return
+    ) ?: return null
     val jpeg = UIImageJPEGRepresentation(UIImage.imageWithCGImage(image), THUMB_QUALITY)
     CGImageRelease(image)
-    jpeg?.writeToFile(thumbPath, atomically = true)
+    return jpeg
 }

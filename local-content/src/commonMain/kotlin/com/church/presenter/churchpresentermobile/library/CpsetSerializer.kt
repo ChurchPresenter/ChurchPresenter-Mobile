@@ -95,7 +95,7 @@ object CpsetSerializer {
         name = name,
         songs = library.songs,
         announcements = library.announcements,
-        setlists = library.setlists,
+        setlists = library.setlists.map { it.withoutLocalFiles() },
     )
 
     /**
@@ -118,7 +118,7 @@ object CpsetSerializer {
             name = setlist.name,
             songs = library.songs.filter { it.id in referenced },
             announcements = library.announcements.filter { it.id in referenced },
-            setlists = listOf(setlist),
+            setlists = listOf(setlist.withoutLocalFiles()),
         )
     }
 
@@ -241,3 +241,10 @@ object CpsetSerializer {
     private fun LocalAnnouncement.importKey(): String =
         title.trim().lowercase().ifEmpty { body.trim().lowercase().take(IMPORT_KEY_BODY_CHARS) }
 }
+
+/**
+ * This set as another phone can read it: videos and photos stay on this phone, and an app
+ * from before they could be scheduled could not open a file that names one.
+ */
+private fun LocalSetlist.withoutLocalFiles(): LocalSetlist =
+    copy(entries = entries.filter { it.type.travels })

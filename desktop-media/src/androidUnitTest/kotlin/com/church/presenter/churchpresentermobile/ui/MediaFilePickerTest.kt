@@ -1,12 +1,18 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import io.ktor.utils.io.ByteChannel
 import io.ktor.utils.io.readRemaining
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
+import io.mockk.mockkConstructor
+import io.mockk.runs
+import io.mockk.unmockkConstructor
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.TestScope
@@ -183,5 +189,27 @@ class MediaFilePickerTest {
 
         assertFalse(photosLibraryIsSeparate)
         assertTrue(registry.launches.isEmpty() && picked.isEmpty() && errors.isEmpty())
+    }
+
+    @Test
+    fun `a picked video can be previewed from where it is`() = runTest {
+        mockkConstructor(MediaMetadataRetriever::class)
+        try {
+            val still = mockk<Bitmap>(relaxed = true)
+            val length = MediaMetadataRetriever.METADATA_KEY_DURATION
+            every { anyConstructed<MediaMetadataRetriever>().setDataSource(any<Context>(), any<Uri>()) } just runs
+            every { anyConstructed<MediaMetadataRetriever>().extractMetadata(length) } returns "42000"
+            every { anyConstructed<MediaMetadataRetriever>().getFrameAtTime(any(), any()) } returns still
+            every { anyConstructed<MediaMetadataRetriever>().release() } just runs
+            val uri = fakeUri()
+            pick(uri, FakeDocument(name = "Clip.mp4", size = 3))
+
+            val preview = assertNotNull(assertNotNull(picked.single()?.preview).invoke())
+
+            assertEquals(42_000L, preview.durationMs)
+            assertEquals(uri.toString(), preview.url)
+        } finally {
+            unmockkConstructor(MediaMetadataRetriever::class)
+        }
     }
 }

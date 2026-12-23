@@ -43,10 +43,12 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_close
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_down
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_up
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_music_note_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_play_circle_outline_outlined
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.strings.Res
@@ -54,12 +56,15 @@ import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.announcements_title
 import com.church.presenter.churchpresentermobile.strings.cd_close
 import com.church.presenter.churchpresentermobile.strings.cd_delete
+import com.church.presenter.churchpresentermobile.strings.more_photos_title
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_empty
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_item_count
 import com.church.presenter.churchpresentermobile.strings.schedule_drawer_title
+import com.church.presenter.churchpresentermobile.strings.service_order_missing
 import com.church.presenter.churchpresentermobile.strings.service_order_move_down
 import com.church.presenter.churchpresentermobile.strings.service_order_move_up
 import com.church.presenter.churchpresentermobile.strings.tab_bible
+import com.church.presenter.churchpresentermobile.strings.tab_media
 import com.church.presenter.churchpresentermobile.strings.tab_songs
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -80,12 +85,14 @@ import org.jetbrains.compose.resources.vectorResource
  * @param entries The running order, in order.
  * @param liveTitle The title of what is on the screens now, or null; its row is
  *   marked the way the remote drawer marks the desktop's active item.
+ * @param isMissing Whether what an entry points at is no longer on this phone; its row says so.
  * @param onItemClick Opens the entry on the tab that owns it.
  */
 @Composable
 fun ServiceOrderDrawerContent(
     entries: List<LocalSetlistEntry>,
     liveTitle: String? = null,
+    isMissing: (LocalSetlistEntry) -> Boolean = { false },
     onItemClick: (LocalSetlistEntry) -> Unit = {},
     onMove: (from: Int, to: Int) -> Unit = { _, _ -> },
     onRemove: (index: Int) -> Unit = {},
@@ -175,6 +182,7 @@ fun ServiceOrderDrawerContent(
                     isFirst = index == 0,
                     isLast = index == entries.lastIndex,
                     isLive = entries[index].title == liveTitle,
+                    missing = isMissing(entries[index]),
                     onClick = { onItemClick(entries[index]) },
                     onMoveUp = { onMove(index, index - 1) },
                     onMoveDown = { onMove(index, index + 1) },
@@ -192,6 +200,7 @@ private fun ServiceOrderRow(
     isFirst: Boolean,
     isLast: Boolean,
     isLive: Boolean,
+    missing: Boolean,
     onClick: () -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
@@ -205,7 +214,7 @@ private fun ServiceOrderRow(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.orderRow(index))
-            .background(if (isLive) colors.accentTint else colors.background)
+            .background(if (isLive) colors.accentTintStrong else colors.background)
             .drawBehind { drawRect(color = leftBorder, size = Size(3.dp.toPx(), size.height)) }
             .clickable(onClick = onClick)
             .padding(
@@ -241,10 +250,14 @@ private fun ServiceOrderRow(
                 color = colors.text,
             )
             Text(
-                text = stringResource(style.label),
+                text = stringResource(if (missing) Res.string.service_order_missing else style.label),
                 style = AppTheme.typography.caption,
-                maxLines = 1,
-                color = if (isLive) colors.accent else colors.muted,
+                maxLines = 2,
+                color = when {
+                    missing -> colors.danger
+                    isLive -> colors.accent
+                    else -> colors.muted
+                },
             )
         }
 
@@ -308,6 +321,20 @@ private fun styleFor(type: SetlistEntryType): EntryStyle {
                 colors.accent,
                 colors.accentTint,
                 Res.string.announcements_title,
+            )
+        SetlistEntryType.VIDEO ->
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_play_circle_outline_outlined),
+                colors.accent,
+                colors.accentTint,
+                Res.string.tab_media,
+            )
+        SetlistEntryType.PHOTO ->
+            EntryStyle(
+                vectorResource(IconsRes.drawable.ic_image_outlined),
+                colors.schedulePictureFg,
+                colors.schedulePictureBg,
+                Res.string.more_photos_title,
             )
     }
 }

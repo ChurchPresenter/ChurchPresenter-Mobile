@@ -3,11 +3,11 @@ package com.church.presenter.churchpresentermobile.shell
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.church.presenter.churchpresentermobile.library.addPhoto
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.network.BibleService
 import com.church.presenter.churchpresentermobile.ui.AnnouncementsScreen
-import com.church.presenter.churchpresentermobile.ui.ContactScreen
 import com.church.presenter.churchpresentermobile.ui.DictionaryScreen
 import com.church.presenter.churchpresentermobile.ui.MoreScreen
 import com.church.presenter.churchpresentermobile.ui.MoreTwoPane
@@ -15,7 +15,6 @@ import com.church.presenter.churchpresentermobile.ui.QAAdminScreen
 import com.church.presenter.churchpresentermobile.ui.WebScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.CcliReportScreen
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalPhotosScreen
-import com.church.presenter.churchpresentermobile.util.appVersion
 
 /** More: the launcher, and the tool opened from it in its place or, on a tablet, beside it. */
 @Composable
@@ -70,6 +69,9 @@ private fun MoreTool(destination: MoreDestination?, scope: ShellScope) {
         MoreDestination.PICTURES if scope.mode == AppMode.STANDALONE -> LocalPhotosScreen(
             library = app.presentation.photos,
             presenter = app.presentation.engine,
+            onAddToSchedule = { app.stores.serviceOrder.addPhoto(it.id, it.fileName) },
+            openPhotoId = pending.localPhotoId,
+            onPhotoOpened = { pending.localPhotoId = null },
             modifier = modifier,
         )
         MoreDestination.PICTURES -> scope.screens.pictures()
@@ -97,7 +99,6 @@ private fun MoreTool(destination: MoreDestination?, scope: ShellScope) {
         )
         // Standalone only: what this device itself has projected.
         MoreDestination.REPORT -> CcliReportScreen(repository = app.stores.playLog, modifier = modifier)
-        MoreDestination.CONTACT -> ContactScreen(appVersion, modifier = modifier)
         MoreDestination.WEB -> WebScreen(
             appSettings = app.settings,
             eventService = router,

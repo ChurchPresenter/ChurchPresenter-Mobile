@@ -199,7 +199,7 @@ fun DictionaryScreen(
             )
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 
     selectedEntry?.let { entry ->

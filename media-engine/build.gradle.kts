@@ -25,12 +25,12 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            api(libs.compose.ui)
             api(libs.ktor.client.core)
             api(project(":core-models"))
             api(project(":file-store"))
             implementation(libs.compose.components.resources)
             implementation(libs.compose.runtime)
-            implementation(libs.compose.ui)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization)
             implementation(project(":diagnostics"))

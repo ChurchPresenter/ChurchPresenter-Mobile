@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.church.presenter.churchpresentermobile.model.ApiException
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.Question
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 private const val TAG = "QAViewModel"
+private const val HTTP_UNAUTHORIZED = 401
 
 sealed class QAUiState {
     object Loading : QAUiState()
@@ -23,6 +25,9 @@ sealed class QAUiState {
         val votingEnabled: Boolean = false,
     ) : QAUiState()
     data class Error(val message: String) : QAUiState()
+
+    /** The desktop wants its Q&A password. [refused] when one was sent and not accepted. */
+    data class PasswordRequired(val refused: Boolean) : QAUiState()
 }
 
 class QAViewModel(
@@ -69,6 +74,34 @@ class QAViewModel(
         loadQuestions()
     }
 
+    /** Remembers the desktop's Q&A password and loads the board with it. */
+    fun submitPassword(password: String) {
+        appSettings.qaPassword = password.trim()
+        loadQuestions()
+    }
+
+    /**
+     * Fetches the questions, forgetting a saved Q&A password the desktop no longer accepts and
+     * asking once more without it: the password may have been removed, leaving the API key to do.
+     *
+     * @return the questions, and whether a saved password was refused on the way.
+     */
+    private suspend fun fetchQuestions(): Pair<Result<List<Question>>, Boolean> {
+        val sent = appSettings.qaPassword
+        val result = service.fetchQuestions()
+        if (sent.isBlank() || !result.exceptionOrNull().isUnauthorized()) return result to false
+        // A newer one may have been entered while this was being answered.
+        if (appSettings.qaPassword == sent) appSettings.qaPassword = ""
+        return service.fetchQuestions() to true
+    }
+
+    private fun Throwable?.isUnauthorized() = (this as? ApiException)?.httpStatus == HTTP_UNAUTHORIZED
+
+    /** The desktop's password changed under the board: the reload asks for the new one. */
+    private fun reloadIfUnauthorized(error: Throwable?) {
+        if (error.isUnauthorized()) loadQuestions(silent = true)
+    }
+
     fun loadQuestions(silent: Boolean = false) {
         // Standalone has no desktop to ask, and this screen is not reachable
         // there — loading would only time out against an absent computer.
@@ -77,7 +110,7 @@ class QAViewModel(
         if (!silent) _uiState.value = QAUiState.Loading
         viewModelScope.launch {
             val statusResult = service.fetchStatus()
-            val questionsResult = service.fetchQuestions()
+            val (questionsResult, passwordRefused) = fetchQuestions()
             val status = statusResult.getOrNull()
             val questions = questionsResult.getOrNull()
             if (status != null && questions != null) {
@@ -88,6 +121,10 @@ class QAViewModel(
                     displayedQuestionId = status.displayedQuestionId,
                     votingEnabled = status.votingEnabled,
                 )
+            } else if (questionsResult.exceptionOrNull().isUnauthorized()) {
+                // Shown on a silent reload too: the board on screen can no longer be acted on.
+                val alreadyRefused = (_uiState.value as? QAUiState.PasswordRequired)?.refused == true
+                _uiState.value = QAUiState.PasswordRequired(refused = passwordRefused || alreadyRefused)
             } else if (!silent) {
                 val err = questionsResult.exceptionOrNull() ?: statusResult.exceptionOrNull()
                 _uiState.value = QAUiState.Error(err?.message ?: "Failed to load questions")
@@ -130,6 +167,7 @@ class QAViewModel(
             val approveResult = service.approveQuestion(id)
             if (approveResult.isFailure) {
                 _actionError.value = approveResult.exceptionOrNull()?.message ?: "Failed to approve"
+                reloadIfUnauthorized(approveResult.exceptionOrNull())
                 return@launch
             }
             val displayResult = service.displayQuestion(id)
@@ -153,6 +191,7 @@ class QAViewModel(
                 onFailure = { e ->
                     Logger.e(TAG, "Admin action failed: ${e.message}", e)
                     _actionError.value = e.message ?: "Action failed"
+                    reloadIfUnauthorized(e)
                 },
             )
         }

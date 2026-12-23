@@ -223,6 +223,13 @@
     <string name="qa_admin_save">บันทึก</string>
     <string name="qa_admin_cancel">ยกเลิก</string>
     <string name="qa_admin_error_retry">ลองอีกครั้ง</string>
+    <string name="qa_password_title">ต้องใช้รหัสผ่านถาม-ตอบ</string>
+    <string name="qa_password_label">รหัสผ่านผู้ดูแล</string>
+    <string name="qa_password_hint">ป้อนรหัสผ่านผู้ดูแลจากหน้าต่างควบคุมถาม-ตอบระยะไกลบนคอมพิวเตอร์ หากไม่ได้ตั้งไว้ ให้ตรวจสอบคีย์ API ในการตั้งค่า</string>
+    <string name="qa_password_refused">คอมพิวเตอร์ไม่ยอมรับรหัสผ่านนี้</string>
+    <string name="qa_password_show">แสดงรหัสผ่าน</string>
+    <string name="qa_password_hide">ซ่อนรหัสผ่าน</string>
+    <string name="qa_password_continue">ต่อไป</string>
     <string name="action_clear_display">ล้างหน้าจอ</string>
     <string name="action_hold_display">ค้างหน้าจอ</string>
     <string name="action_multi_select">เลือกหลายรายการ</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ที่บันทึกไว้</string>
     <string name="announcements_add_new">+ ใหม่</string>
     <string name="announcements_no_saved">ยังไม่มีประกาศที่บันทึกไว้ เขียนสักรายการแล้วแตะ “+ ใหม่”</string>
+    <string name="color_picker_invalid_hex">ป้อนสี เช่น #1A2B3C</string>
+    <string name="cd_decrease">ลด %1$s</string>
+    <string name="cd_increase">เพิ่ม %1$s</string>
     <string name="color_picker_title">เลือกสี</string>
     <string name="cd_custom_color">สีกำหนดเอง</string>
     <string name="announcements_preview_placeholder">ประกาศของคุณ</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">ยังไม่มีประกาศ เขียนประกาศได้ในแท็บคลัง</string>
     <string name="service_order_move_up">เลื่อนขึ้น</string>
     <string name="service_order_move_down">เลื่อนลง</string>
+    <string name="service_order_missing">ไม่มีในโทรศัพท์นี้แล้ว</string>
     <string name="tab_library">คลัง</string>
     <string name="standalone_title">แสดง</string>
     <string name="standalone_source">แหล่งที่มา</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">พิมพ์อะไรก็ได้เพื่อแสดง</string>
     <string name="quick_text_present">แสดง</string>
     <string name="quick_text_save">บันทึกไว้ใช้ภายหลัง</string>
-    <string name="standalone_backdrop_motion">ภาพเคลื่อนไหว</string>
-    <string name="standalone_backdrop_no_videos">ยังไม่มีวิดีโอในอุปกรณ์นี้ เพิ่มได้ที่ เพิ่มเติม → สื่อ</string>
+    <string name="standalone_backdrop_motion">วิดีโอ</string>
+    <string name="standalone_backdrop_no_videos">ยังไม่มีวิดีโอในอุปกรณ์นี้ เพิ่มได้ที่แท็บสื่อ</string>
     <string name="standalone_backdrop_videos_need_server">เปิดหน้าจอเบราว์เซอร์ก่อน — วิดีโอให้บริการจากหน้าจอนั้น</string>
     <string name="standalone_photo_dim">การหรี่รูปภาพ</string>
     <string name="standalone_dim_none">ไม่มี</string>

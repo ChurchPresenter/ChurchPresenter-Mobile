@@ -45,6 +45,8 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
+import com.church.presenter.churchpresentermobile.openUrl
+import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.mode_switch_cancel
@@ -55,6 +57,7 @@ import com.church.presenter.churchpresentermobile.strings.mode_switch_to_calenda
 import com.church.presenter.churchpresentermobile.strings.mode_switch_to_calendar_title
 import com.church.presenter.churchpresentermobile.strings.mode_switch_to_remote_body
 import com.church.presenter.churchpresentermobile.strings.mode_switch_to_remote_title
+import com.church.presenter.churchpresentermobile.strings.settings_done
 import com.church.presenter.churchpresentermobile.strings.settings_host_empty
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_host
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_port
@@ -116,6 +119,8 @@ fun SettingsScreen(
     displayPage: @Composable () -> Unit = {},
     /** The theme picked on Appearance, applied at once rather than on Save. */
     onThemeChange: (ThemeMode) -> Unit = {},
+    /** The store page "Rate the app" opens; null, where there is no store, leaves the row out. */
+    rateUrl: String? = storeReviewUrl,
 ) {
     val viewModel: SettingsViewModel = providedViewModel
         ?: viewModel { SettingsViewModel(appSettings) }
@@ -222,6 +227,7 @@ fun SettingsScreen(
         initialSection = initialSection,
         onDismiss = dismiss,
         onSave = save,
+        links = menuLinks(onContact, onRate = rateUrl?.let { url -> { openUrl(url) } }),
         page = page,
     )
 }
@@ -268,6 +274,7 @@ private fun PendingModeSwitch(target: AppMode?, appSettings: AppSettings, onDone
  * back. Save acts on the whole draft, so it is on every page that edits it.
  *
  * @param status The desktop connection, or null in a mode that has no desktop.
+ * @param links The menu's rows that lead out of Settings, see [menuLinks].
  * @param page The page for one section, given the way to open the Server page.
  */
 @Composable
@@ -280,6 +287,7 @@ internal fun SettingsSheet(
     initialSection: SettingsSection?,
     onDismiss: () -> Unit,
     onSave: () -> Unit,
+    links: List<MenuLink> = emptyList(),
     page: @Composable (SettingsSection, () -> Unit) -> Unit,
 ) {
     val colors = LocalAppColors.current
@@ -316,6 +324,7 @@ internal fun SettingsSheet(
                         status = status,
                         address = address,
                         modifier = Modifier.width(SettingsSectionPaneWidth),
+                        links = links,
                     )
                     VerticalDivider(fullHeight = true)
                 }
@@ -323,20 +332,38 @@ internal fun SettingsSheet(
                     if (open != null) {
                         SettingsHeader(
                             title = stringResource(open.title),
-                            onSave = onSave,
+                            action = {
+                                HeaderAction(
+                                    stringResource(Res.string.settings_save),
+                                    onSave,
+                                    Modifier.testTag(UiTags.SETTINGS_SAVE),
+                                )
+                            },
                             onBack = if (!twoPane) ({ selected = null }) else null,
                             twoPane = twoPane,
                         )
                         page(open, openServer)
                     } else {
+                        SettingsHeader(
+                            title = stringResource(Res.string.settings_title),
+                            action = {
+                                HeaderAction(
+                                    stringResource(Res.string.settings_done),
+                                    onDismiss,
+                                    Modifier.testTag(UiTags.SETTINGS_CANCEL),
+                                )
+                            },
+                            onBack = null,
+                            twoPane = twoPane,
+                        )
                         SettingsMenu(
                             sections = sections,
                             appMode = appMode,
                             onSelect = { selected = it },
-                            onDone = onDismiss,
                             status = status,
                             address = address,
                             modifier = Modifier.fillMaxSize(),
+                            links = links,
                         )
                     }
                 }
@@ -345,28 +372,33 @@ internal fun SettingsSheet(
     }
 }
 
+/** Save or Done, looking like the Back link at the other end of the header and ending at the page's edge. */
+@Composable
+internal fun HeaderAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        color = LocalAppColors.current.accent,
+        style = AppTheme.typography.bodyLargeSemiBold,
+        maxLines = 1,
+        modifier = modifier
+            .clip(AppTheme.shapes.radius08)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = AppTheme.spacing.spacing06),
+    )
+}
+
 /**
- * A page's header: on a phone the way back to the menu, the page's name and
- * Save; on a tablet the name on the left and Save on the right.
+ * The top bar, fixed over what scrolls: on a phone the way back to the menu, the name and
+ * [action] (Save on a page, Done on the menu); on a tablet the name on the left and [action] on the right.
  */
 @Composable
 private fun SettingsHeader(
     title: String,
-    onSave: (() -> Unit)?,
+    action: @Composable () -> Unit,
     onBack: (() -> Unit)?,
     twoPane: Boolean,
 ) {
     val colors = LocalAppColors.current
-    val save: @Composable () -> Unit = {
-        if (onSave != null) {
-            StandardButton(
-                text = stringResource(Res.string.settings_save),
-                onClick = onSave,
-                modifier = Modifier.testTag(UiTags.SETTINGS_SAVE),
-                hierarchy = ButtonHierarchy.Primary,
-            )
-        }
-    }
     if (twoPane) {
         Column(modifier = Modifier.statusBarsPadding()) {
             Row(
@@ -379,7 +411,7 @@ private fun SettingsHeader(
                     style = AppTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f),
                 )
-                save()
+                action()
             }
             HorizontalDivider()
         }
@@ -390,7 +422,7 @@ private fun SettingsHeader(
             .fillMaxWidth()
             .statusBarsPadding()
             .height(52.dp)
-            .padding(horizontal = AppTheme.spacing.spacing16),
+            .padding(start = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(modifier = Modifier.width(96.dp)) {
@@ -424,7 +456,7 @@ private fun SettingsHeader(
             textAlign = TextAlign.Center,
             modifier = Modifier.weight(1f),
         )
-        Row(modifier = Modifier.width(96.dp), horizontalArrangement = Arrangement.End) { save() }
+        Row(modifier = Modifier.width(96.dp), horizontalArrangement = Arrangement.End) { action() }
     }
 }
 

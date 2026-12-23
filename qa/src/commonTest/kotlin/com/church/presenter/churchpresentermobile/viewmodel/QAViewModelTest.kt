@@ -7,6 +7,8 @@ import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStora
 import com.church.presenter.churchpresentermobile.testutil.mockClient
 import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import com.church.presenter.churchpresentermobile.testutil.tearDown
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.request.HttpResponseData
@@ -497,5 +499,105 @@ class QAViewModelTest {
         }
         val admin = assertIs<QAUiState.Admin>(vm.settled())
         assertEquals(listOf("q1"), admin.questions.map { it.id })
+    }
+
+    // ── The desktop's password ───────────────────────────────────────────
+
+    /** A desktop that takes [accepted], and answers 401 to anything else. */
+    private fun guardedVm(settings: AppSettings, accepted: () -> String) =
+        QAViewModel(settings, ServerEventService(settings)) {
+            QAService(
+                it,
+                HttpClient(
+                    MockEngine { request ->
+                        val path = request.url.encodedPath
+                        when {
+                            path.endsWith("/status") -> respond("""{"sessionActive":true}""")
+                            request.headers["X-QA-Password"].orEmpty() != accepted() ->
+                                respond("nope", HttpStatusCode.Unauthorized)
+                            path.endsWith("/questions") -> respond("[]")
+                            else -> respond("{}")
+                        }
+                    },
+                ),
+            )
+        }
+
+    @Test
+    fun aRefusalWithNothingSentAsksWithoutCallingItWrong() = runVmTestUnconfined {
+        val vm = guardedVm(AppSettings(InMemorySettingsStorage())) { "secret" }
+        try {
+            assertEquals(QAUiState.PasswordRequired(refused = false), vm.settled())
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun theRightPasswordOpensTheBoardAndIsKept() = runVmTestUnconfined {
+        val settings = AppSettings(InMemorySettingsStorage())
+        val vm = guardedVm(settings) { "secret" }
+        try {
+            vm.settled()
+
+            vm.submitPassword(" secret ")
+
+            assertIs<QAUiState.Admin>(vm.uiState.first { it is QAUiState.Admin })
+            assertEquals("secret", settings.qaPassword)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun aWrongPasswordIsForgottenAndCalledWrong() = runVmTestUnconfined {
+        val settings = AppSettings(InMemorySettingsStorage())
+        val vm = guardedVm(settings) { "secret" }
+        try {
+            vm.settled()
+
+            vm.submitPassword("guess")
+
+            assertEquals(QAUiState.PasswordRequired(refused = true), vm.settled())
+            assertEquals("", settings.qaPassword)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun aPasswordTheDesktopNoLongerHasGivesWayToTheApiKey() = runVmTestUnconfined {
+        val settings = AppSettings(InMemorySettingsStorage()).apply {
+            apiKey = "key"
+            qaPassword = "old"
+        }
+        val vm = guardedVm(settings) { "key" }
+        try {
+            assertIs<QAUiState.Admin>(vm.settled())
+            assertEquals("", settings.qaPassword)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun aPasswordChangedUnderTheBoardIsAskedForAtTheNextAction() = runVmTestUnconfined {
+        val settings = AppSettings(InMemorySettingsStorage()).apply { qaPassword = "secret" }
+        var accepted = "secret"
+        for (act in listOf<QAViewModel.() -> Unit>({ denyQuestion("q1") }, { approveAndDisplay("q1") })) {
+            settings.qaPassword = "secret"
+            accepted = "secret"
+            val vm = guardedVm(settings) { accepted }
+            try {
+                assertIs<QAUiState.Admin>(vm.settled())
+
+                accepted = "changed"
+                vm.act()
+
+                assertIs<QAUiState.PasswordRequired>(vm.uiState.first { it is QAUiState.PasswordRequired })
+            } finally {
+                tearDown(vm)
+            }
+        }
     }
 }

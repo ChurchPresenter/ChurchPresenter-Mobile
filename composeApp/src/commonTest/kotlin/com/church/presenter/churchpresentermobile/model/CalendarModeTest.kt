@@ -1,6 +1,5 @@
 package com.church.presenter.churchpresentermobile.model
 
-import com.church.presenter.churchpresentermobile.contactOpensOverlay
 import com.church.presenter.churchpresentermobile.settledMoreDestination
 import com.church.presenter.churchpresentermobile.settledTab
 import com.church.presenter.churchpresentermobile.showsTabBar
@@ -47,10 +46,8 @@ class CalendarModeTest {
     }
 
     @Test
-    fun `More keeps only what needs neither a desktop nor an output`() {
-        // Contact posts to a public endpoint, so it works with nothing else attached -- and this is
-        // the mode most likely to be used by someone who has never seen the church computer.
-        assertEquals(listOf(MoreDestination.CONTACT), MoreDestination.forMode(AppMode.CALENDAR))
+    fun `there is no More tab so nothing is listed for it`() {
+        assertEquals(emptyList(), MoreDestination.forMode(AppMode.CALENDAR))
     }
 
     @Test
@@ -80,7 +77,6 @@ class CalendarModeTest {
         assertEquals(null, settledMoreDestination(MoreDestination.PICTURES, AppMode.CALENDAR))
         // The calendar itself is a tab here, not a More entry, so it does not survive either.
         assertEquals(null, settledMoreDestination(MoreDestination.CALENDAR, AppMode.CALENDAR))
-        assertEquals(MoreDestination.CONTACT, settledMoreDestination(MoreDestination.CONTACT, AppMode.CALENDAR))
     }
 
     @Test
@@ -97,23 +93,11 @@ class CalendarModeTest {
     }
 
     @Test
-    fun `settings contact opens over the app where there is no More tab`() {
-        assertTrue(contactOpensOverlay(AppTab.forMode(AppMode.CALENDAR)))
-        assertFalse(contactOpensOverlay(AppTab.forMode(AppMode.REMOTE)))
-        assertFalse(contactOpensOverlay(AppTab.forMode(AppMode.STANDALONE)))
-    }
-
-    @Test
     fun `every mode still has a strip with no duplicates`() {
         AppMode.entries.forEach { mode ->
             val tabs = AppTab.forMode(mode)
             assertTrue(tabs.isNotEmpty(), "$mode has no tabs")
             assertEquals(tabs.distinct(), tabs, "$mode repeats a tab")
-            // Settings offers Contact us in every mode; it needs More, or the overlay, to land on.
-            assertTrue(
-                AppTab.MORE in tabs || contactOpensOverlay(tabs),
-                "$mode must keep a way into contact",
-            )
         }
     }
 

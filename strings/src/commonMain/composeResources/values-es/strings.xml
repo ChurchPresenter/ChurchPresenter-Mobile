@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Guardar</string>
     <string name="qa_admin_cancel">Cancelar</string>
     <string name="qa_admin_error_retry">Reintentar</string>
+    <string name="qa_password_title">Se necesita la contraseña de Preguntas</string>
+    <string name="qa_password_label">Contraseña de administrador</string>
+    <string name="qa_password_hint">Introduce la contraseña de administrador que aparece en la ventana de control remoto de Preguntas del ordenador. Si allí no hay ninguna, revisa la clave API en Ajustes.</string>
+    <string name="qa_password_refused">El ordenador no aceptó esta contraseña.</string>
+    <string name="qa_password_show">Mostrar contraseña</string>
+    <string name="qa_password_hide">Ocultar contraseña</string>
+    <string name="qa_password_continue">Continuar</string>
     <string name="action_clear_display">Limpiar pantalla</string>
     <string name="action_hold_display">Mantener pantalla</string>
     <string name="action_multi_select">Seleccionar varios</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">GUARDADOS</string>
     <string name="announcements_add_new">+ Nuevo</string>
     <string name="announcements_no_saved">Aún no hay anuncios guardados. Redacte uno y toque “+ Nuevo”.</string>
+    <string name="color_picker_invalid_hex">Introduce un color como #1A2B3C</string>
+    <string name="cd_decrease">Disminuir %1$s</string>
+    <string name="cd_increase">Aumentar %1$s</string>
     <string name="color_picker_title">Elija un color</string>
     <string name="cd_custom_color">Color personalizado</string>
     <string name="announcements_preview_placeholder">Su anuncio</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Todavía no hay anuncios. Escriba uno en la pestaña Biblioteca.</string>
     <string name="service_order_move_up">Subir</string>
     <string name="service_order_move_down">Bajar</string>
+    <string name="service_order_missing">Ya no está en este teléfono</string>
     <string name="tab_library">Biblioteca</string>
     <string name="standalone_title">Presentar</string>
     <string name="standalone_source">Fuente</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Escriba lo que quiera mostrar</string>
     <string name="quick_text_present">Presentar</string>
     <string name="quick_text_save">Guardar para después</string>
-    <string name="standalone_backdrop_motion">Movimiento</string>
-    <string name="standalone_backdrop_no_videos">Todavía no hay vídeos en este dispositivo. Añada algunos en Más → Multimedia.</string>
+    <string name="standalone_backdrop_motion">Vídeo</string>
+    <string name="standalone_backdrop_no_videos">Todavía no hay vídeos en este dispositivo. Añada algunos en la pestaña Multimedia.</string>
     <string name="standalone_backdrop_videos_need_server">Active primero la pantalla del navegador: los vídeos se sirven desde ella.</string>
     <string name="standalone_photo_dim">Oscurecer la foto</string>
     <string name="standalone_dim_none">Ninguno</string>

@@ -4,6 +4,7 @@ import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.model.LocalSetlist
 import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
 import com.church.presenter.churchpresentermobile.model.LocalSong
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.model.Song
 import com.church.presenter.churchpresentermobile.util.Logger
@@ -87,6 +88,11 @@ class ServiceOrder(private val repository: LibraryRepository) {
         LocalSetlistEntry(type = SetlistEntryType.BIBLE, reference = reference, title = title),
     )
 
+    /** Adds a video from the Media tab. */
+    fun add(video: LocalVideo) = append(
+        LocalSetlistEntry(type = SetlistEntryType.VIDEO, reference = video.id, title = video.title),
+    )
+
     /** Removes the entry at [index]; out-of-range indices are ignored. */
     fun removeAt(index: Int) {
         val entries = current
@@ -110,7 +116,7 @@ class ServiceOrder(private val repository: LibraryRepository) {
     /** Empties the running order, ready for the next service. */
     fun clear() = write(emptyList())
 
-    private fun append(entry: LocalSetlistEntry) {
+    internal fun append(entry: LocalSetlistEntry) {
         Logger.d(TAG, "add — ${entry.type} ${entry.title}")
         write(current + entry)
     }
@@ -121,3 +127,8 @@ class ServiceOrder(private val repository: LibraryRepository) {
         repository.upsertSetlist(existing.copy(entries = entries))
     }
 }
+
+/** Adds a photo from the Photos screen, by its id there. */
+fun ServiceOrder.addPhoto(id: String, title: String) = append(
+    LocalSetlistEntry(type = SetlistEntryType.PHOTO, reference = id, title = title),
+)

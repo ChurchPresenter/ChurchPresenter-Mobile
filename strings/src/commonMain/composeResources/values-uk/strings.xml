@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Зберегти</string>
     <string name="qa_admin_cancel">Скасувати</string>
     <string name="qa_admin_error_retry">Повторити</string>
+    <string name="qa_password_title">Потрібен пароль для запитань</string>
+    <string name="qa_password_label">Пароль адміністратора</string>
+    <string name="qa_password_hint">Введіть пароль адміністратора з вікна віддаленого керування запитаннями на комп’ютері. Якщо там його не встановлено, перевірте API-ключ у Налаштуваннях.</string>
+    <string name="qa_password_refused">Комп’ютер не прийняв цей пароль.</string>
+    <string name="qa_password_show">Показати пароль</string>
+    <string name="qa_password_hide">Сховати пароль</string>
+    <string name="qa_password_continue">Продовжити</string>
     <string name="action_clear_display">Очистити екран</string>
     <string name="action_hold_display">Утримати екран</string>
     <string name="action_multi_select">Вибрати кілька</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ЗБЕРЕЖЕНІ</string>
     <string name="announcements_add_new">+ Нове</string>
     <string name="announcements_no_saved">Ще немає збережених оголошень. Створіть одне та натисніть «+ Нове».</string>
+    <string name="color_picker_invalid_hex">Введіть колір, наприклад #1A2B3C</string>
+    <string name="cd_decrease">Зменшити: %1$s</string>
+    <string name="cd_increase">Збільшити: %1$s</string>
     <string name="color_picker_title">Виберіть колір</string>
     <string name="cd_custom_color">Власний колір</string>
     <string name="announcements_preview_placeholder">Ваше оголошення</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Ще немає оголошень. Напишіть оголошення на вкладці «Бібліотека».</string>
     <string name="service_order_move_up">Перемістити вгору</string>
     <string name="service_order_move_down">Перемістити вниз</string>
+    <string name="service_order_missing">Більше немає на цьому телефоні</string>
     <string name="tab_library">Бібліотека</string>
     <string name="standalone_title">Показ</string>
     <string name="standalone_source">Джерело</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Введіть будь-що для показу</string>
     <string name="quick_text_present">Показати</string>
     <string name="quick_text_save">Зберегти на потім</string>
-    <string name="standalone_backdrop_motion">Рух</string>
-    <string name="standalone_backdrop_no_videos">На цьому пристрої ще немає відео. Додайте їх у Ще → Медіа.</string>
+    <string name="standalone_backdrop_motion">Відео</string>
+    <string name="standalone_backdrop_no_videos">На цьому пристрої ще немає відео. Додайте їх на вкладці «Медіа».</string>
     <string name="standalone_backdrop_videos_need_server">Спочатку увімкніть екран «Браузер» — відео передаються через нього.</string>
     <string name="standalone_photo_dim">Затемнення фото</string>
     <string name="standalone_dim_none">Немає</string>

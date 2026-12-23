@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Kaydet</string>
     <string name="qa_admin_cancel">İptal</string>
     <string name="qa_admin_error_retry">Tekrar dene</string>
+    <string name="qa_password_title">Soru-Cevap parolası gerekli</string>
+    <string name="qa_password_label">Yönetici parolası</string>
+    <string name="qa_password_hint">Bilgisayardaki Soru-Cevap uzaktan kumanda penceresinde bulunan yönetici parolasını girin. Orada parola ayarlanmamışsa Ayarlar’daki API anahtarını kontrol edin.</string>
+    <string name="qa_password_refused">Bilgisayar bu parolayı kabul etmedi.</string>
+    <string name="qa_password_show">Parolayı göster</string>
+    <string name="qa_password_hide">Parolayı gizle</string>
+    <string name="qa_password_continue">Devam</string>
     <string name="action_clear_display">Ekranı temizle</string>
     <string name="action_hold_display">Ekranı dondur</string>
     <string name="action_multi_select">Birden fazla seç</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">KAYITLI</string>
     <string name="announcements_add_new">+ Yeni</string>
     <string name="announcements_no_saved">Henüz kayıtlı duyuru yok. Bir tane oluşturup “+ Yeni”ye dokunun.</string>
+    <string name="color_picker_invalid_hex">#1A2B3C gibi bir renk girin</string>
+    <string name="cd_decrease">Azalt: %1$s</string>
+    <string name="cd_increase">Artır: %1$s</string>
     <string name="color_picker_title">Bir renk seçin</string>
     <string name="cd_custom_color">Özel renk</string>
     <string name="announcements_preview_placeholder">Duyurunuz</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Henüz duyuru yok. Kitaplık sekmesinde bir tane yazın.</string>
     <string name="service_order_move_up">Yukarı taşı</string>
     <string name="service_order_move_down">Aşağı taşı</string>
+    <string name="service_order_missing">Artık bu telefonda değil</string>
     <string name="tab_library">Kitaplık</string>
     <string name="standalone_title">Sun</string>
     <string name="standalone_source">Kaynak</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Göstermek için bir şey yazın</string>
     <string name="quick_text_present">Sun</string>
     <string name="quick_text_save">Sonrası için kaydet</string>
-    <string name="standalone_backdrop_motion">Hareketli</string>
-    <string name="standalone_backdrop_no_videos">Bu cihazda henüz video yok. Daha fazla → Medya bölümünden ekleyin.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Bu cihazda henüz video yok. Medya sekmesinden ekleyin.</string>
     <string name="standalone_backdrop_videos_need_server">Önce Tarayıcı ekranını açın — videolar oradan sunulur.</string>
     <string name="standalone_photo_dim">Fotoğraf karartma</string>
     <string name="standalone_dim_none">Yok</string>

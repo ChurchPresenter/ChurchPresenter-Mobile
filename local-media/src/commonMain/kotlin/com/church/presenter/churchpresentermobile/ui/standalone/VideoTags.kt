@@ -28,6 +28,8 @@ object VideoTags {
     /** One stored video's row, by its id. */
     fun row(id: String) = "localMedia:video:$id"
 
+    fun schedule(id: String) = "localMedia:video:$id:schedule"
+
     fun delete(id: String) = "localMedia:video:$id:delete"
 
     /** One choice in an options-card dropdown, e.g. `option(SOUND, "HALL")`. */

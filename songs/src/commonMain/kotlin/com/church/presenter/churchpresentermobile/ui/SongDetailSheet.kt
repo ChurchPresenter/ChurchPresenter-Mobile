@@ -290,7 +290,7 @@ private fun VerseCard(
             .testTag(UiTags.verseCard(index))
             .selectable(selected = isSelected, enabled = isProjecting, onClick = onClick)
             .clip(shape)
-            .background(if (isSelected) colors.accentTint else colors.surface)
+            .background(if (isSelected) colors.accentTintStrong else colors.surface)
             .border(
                 width = if (isSelected) 1.5.dp else 1.dp,
                 color = if (isSelected) colors.accent else colors.borderSubtle,
@@ -307,7 +307,7 @@ private fun VerseCard(
         ) {
             Text(
                 text = label.uppercase(),
-                color = colors.muted,
+                color = if (isSelected) colors.secondary else colors.muted,
                 style = AppTheme.typography.overlineSpacing04,
             )
             if (cue != null) SectionCueChip(cue, Modifier.weight(1f, fill = false).testTag(UiTags.verseCue(index)))

@@ -700,4 +700,25 @@ class ScheduleDestinationTest {
 
         assertEquals(AppTab.ANNOUNCEMENTS, destination.tab)
     }
+
+    @Test
+    fun `a scheduled video opens the media tab on that video`() {
+        val destination = destinationFor(LocalSetlistEntry(SetlistEntryType.VIDEO, "v1", "Countdown"))
+
+        assertEquals(ScheduleDestination(tab = AppTab.MEDIA, localVideoId = "v1"), destination)
+    }
+
+    @Test
+    fun `a scheduled photo opens Photos on that photo`() {
+        val destination = destinationFor(LocalSetlistEntry(SetlistEntryType.PHOTO, "p1", "sunrise.jpg"))
+
+        assertEquals(
+            ScheduleDestination(
+                tab = AppTab.MORE,
+                moreDestination = MoreDestination.PICTURES,
+                localPhotoId = "p1",
+            ),
+            destination,
+        )
+    }
 }

@@ -34,6 +34,8 @@ import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.cueFor
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.ui.UiTags
+import com.church.presenter.churchpresentermobile.ui.awaitThat
+import com.church.presenter.churchpresentermobile.ui.showScreen
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
@@ -298,5 +300,84 @@ class LocalMediaScreenTest {
         assertEquals(VideoEndAction.LOOP, second.transport.state.value.endAction)
         assertEquals(SlideKind.VIDEO, second.engine.currentSlide.value.kind)
         assertTrue(first.engine.currentSlide.value.kind != SlideKind.VIDEO)
+    }
+
+    // ── The schedule ─────────────────────────────────────────────────────
+
+    @Test
+    fun addingToTheScheduleHandsOverThatVideo() = runComposeUiTest {
+        val h = Harness()
+        val added = mutableListOf<String>()
+        showScreen {
+            LocalMediaScreen(
+                h.library,
+                h.transport,
+                h.engine,
+                onAddToSchedule = { added += it.id },
+                providedViewModel = h.viewModel,
+            )
+        }
+
+        press(VideoTags.schedule("v1"))
+
+        assertEquals(listOf("v1"), added)
+        assertFalse(h.transport.state.value.isLoaded, "scheduling a video does not load it")
+    }
+
+    @Test
+    fun withNoScheduleThereIsNoButtonForIt() = runComposeUiTest {
+        show(Harness())
+
+        assertTrue(exists(VideoTags.delete("v1")))
+        assertFalse(exists(VideoTags.schedule("v1")))
+    }
+
+    @Test
+    fun aVideoOpenedFromTheScheduleIsLoadedOnce() = runComposeUiTest {
+        val h = Harness()
+        var opened = 0
+        var id by mutableStateOf<String?>("v1")
+        showScreen {
+            LocalMediaScreen(
+                h.library,
+                h.transport,
+                h.engine,
+                openVideoId = id,
+                onVideoOpened = {
+                    opened++
+                    id = null
+                },
+                providedViewModel = h.viewModel,
+            )
+        }
+
+        awaitThat { opened == 1 }
+        assertEquals("v1", h.transport.state.value.video?.id)
+        assertEquals(SlideKind.BLANK, h.engine.currentSlide.value.kind, "opening is not projecting")
+    }
+
+    @Test
+    fun aVideoDeletedSinceItWasScheduledLeavesThePlayerAlone() = runComposeUiTest {
+        val h = Harness()
+        show(h)
+        press(VideoTags.row("v1"))
+
+        h.viewModel.open("gone")
+
+        assertEquals("v1", h.transport.state.value.video?.id)
+    }
+
+    @Test
+    fun theScheduleButtonFollowsWhetherThereIsOne() = runComposeUiTest {
+        val h = Harness()
+        var add by mutableStateOf<((LocalVideo) -> Unit)?>(null)
+        showScreen {
+            LocalMediaScreen(h.library, h.transport, h.engine, onAddToSchedule = add, providedViewModel = h.viewModel)
+        }
+        assertFalse(exists(VideoTags.schedule("v2")))
+
+        add = {}
+
+        awaitThat { exists(VideoTags.schedule("v2")) }
     }
 }

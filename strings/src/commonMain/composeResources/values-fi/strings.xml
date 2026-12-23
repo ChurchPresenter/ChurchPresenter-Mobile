@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Tallenna</string>
     <string name="qa_admin_cancel">Peruuta</string>
     <string name="qa_admin_error_retry">Yritä uudelleen</string>
+    <string name="qa_password_title">Kysymykset vaatii salasanan</string>
+    <string name="qa_password_label">Ylläpitäjän salasana</string>
+    <string name="qa_password_hint">Anna ylläpitäjän salasana, joka näkyy tietokoneen kysymysten etäohjausikkunassa. Jos siellä ei ole salasanaa, tarkista API-avain asetuksista.</string>
+    <string name="qa_password_refused">Tietokone ei hyväksynyt tätä salasanaa.</string>
+    <string name="qa_password_show">Näytä salasana</string>
+    <string name="qa_password_hide">Piilota salasana</string>
+    <string name="qa_password_continue">Jatka</string>
     <string name="action_clear_display">Tyhjennä näyttö</string>
     <string name="action_hold_display">Pysäytä näyttö</string>
     <string name="action_multi_select">Valitse useita</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">TALLENNETUT</string>
     <string name="announcements_add_new">+ Uusi</string>
     <string name="announcements_no_saved">Ei tallennettuja tiedotteita vielä. Kirjoita yksi ja napauta ”+ Uusi”.</string>
+    <string name="color_picker_invalid_hex">Anna väri, esimerkiksi #1A2B3C</string>
+    <string name="cd_decrease">Vähennä: %1$s</string>
+    <string name="cd_increase">Lisää: %1$s</string>
     <string name="color_picker_title">Valitse väri</string>
     <string name="cd_custom_color">Oma väri</string>
     <string name="announcements_preview_placeholder">Tiedotteesi</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Ei vielä tiedotteita. Kirjoita sellainen Kirjasto-välilehdellä.</string>
     <string name="service_order_move_up">Siirrä ylös</string>
     <string name="service_order_move_down">Siirrä alas</string>
+    <string name="service_order_missing">Ei enää tässä puhelimessa</string>
     <string name="tab_library">Kirjasto</string>
     <string name="standalone_title">Esitä</string>
     <string name="standalone_source">Lähde</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Kirjoita mitä tahansa näytettäväksi</string>
     <string name="quick_text_present">Esitä</string>
     <string name="quick_text_save">Tallenna myöhemmäksi</string>
-    <string name="standalone_backdrop_motion">Liike</string>
-    <string name="standalone_backdrop_no_videos">Tässä laitteessa ei ole vielä videoita. Lisää niitä kohdassa Lisää → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Tässä laitteessa ei ole vielä videoita. Lisää niitä Media-välilehdellä.</string>
     <string name="standalone_backdrop_videos_need_server">Ota ensin selainnäyttö käyttöön — videot jaetaan sen kautta.</string>
     <string name="standalone_photo_dim">Kuvan tummennus</string>
     <string name="standalone_dim_none">Ei mitään</string>

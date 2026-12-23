@@ -84,7 +84,8 @@ class LocalMediaViewModel(
      * a flow collected on the main dispatcher can lag a tap behind, and Clear
      * pressed straight after Live must still know the video is up.
      */
-    private fun onScreenNow(): Boolean = showsLoadedVideo(engine.currentSlide.value, transport.state.value)
+    private val onScreenNow: Boolean
+        get() = showsLoadedVideo(engine.currentSlide.value, transport.state.value)
 
     val status: StateFlow<LocalVideoStatus> = combine(isOnScreen, transport.state) { onScreen, state ->
         when {
@@ -145,6 +146,11 @@ class LocalMediaViewModel(
         _positionMs.value = 0L
     }
 
+    /** Loads the video with [id], as [select] does; one deleted since it was scheduled leaves the player alone. */
+    fun open(id: String) {
+        videos.value.firstOrNull { it.id == id }?.let(::select)
+    }
+
     /** Everything the player's buttons and sliders do. */
     fun onAction(action: VideoAction) {
         when (action) {
@@ -172,7 +178,7 @@ class LocalMediaViewModel(
         val state = transport.state.value
         val url = state.url ?: return
         val video = state.video ?: return
-        if (onScreenNow() && !engine.isBlank.value) {
+        if (onScreenNow && !engine.isBlank.value) {
             engine.setLive(false)
             return
         }
@@ -218,7 +224,7 @@ class LocalMediaViewModel(
     /** Deletes [video]; if it is loaded, unloads it, and if it is up, clears the screen first. */
     fun delete(video: LocalVideo) {
         if (transport.state.value.video?.id == video.id) {
-            if (onScreenNow()) engine.clear()
+            if (onScreenNow) engine.clear()
             transport.unload()
         }
         library.remove(video.id)

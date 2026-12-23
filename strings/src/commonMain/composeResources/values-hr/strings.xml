@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Spremi</string>
     <string name="qa_admin_cancel">Odustani</string>
     <string name="qa_admin_error_retry">Pokušaj ponovno</string>
+    <string name="qa_password_title">Potrebna je lozinka za Pitanja</string>
+    <string name="qa_password_label">Administratorska lozinka</string>
+    <string name="qa_password_hint">Unesite administratorsku lozinku iz prozora za daljinsko upravljanje pitanjima na računalu. Ako ondje nije postavljena, provjerite API ključ u Postavkama.</string>
+    <string name="qa_password_refused">Računalo nije prihvatilo ovu lozinku.</string>
+    <string name="qa_password_show">Prikaži lozinku</string>
+    <string name="qa_password_hide">Sakrij lozinku</string>
+    <string name="qa_password_continue">Nastavi</string>
     <string name="action_clear_display">Očisti zaslon</string>
     <string name="action_hold_display">Zamrzni zaslon</string>
     <string name="action_multi_select">Odaberi više</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">SPREMLJENE</string>
     <string name="announcements_add_new">+ Nova</string>
     <string name="announcements_no_saved">Još nema spremljenih obavijesti. Sastavite jednu i dodirnite „+ Nova”.</string>
+    <string name="color_picker_invalid_hex">Unesite boju, na primjer #1A2B3C</string>
+    <string name="cd_decrease">Smanji: %1$s</string>
+    <string name="cd_increase">Povećaj: %1$s</string>
     <string name="color_picker_title">Odaberite boju</string>
     <string name="cd_custom_color">Prilagođena boja</string>
     <string name="announcements_preview_placeholder">Vaša obavijest</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Još nema obavijesti. Napišite jednu u kartici Knjižnica.</string>
     <string name="service_order_move_up">Pomakni gore</string>
     <string name="service_order_move_down">Pomakni dolje</string>
+    <string name="service_order_missing">Više nije na ovom telefonu</string>
     <string name="tab_library">Knjižnica</string>
     <string name="standalone_title">Prikaz</string>
     <string name="standalone_source">Izvor</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Upišite bilo što za prikaz</string>
     <string name="quick_text_present">Prikaži</string>
     <string name="quick_text_save">Spremi za kasnije</string>
-    <string name="standalone_backdrop_motion">Pokret</string>
-    <string name="standalone_backdrop_no_videos">Na ovom uređaju još nema videozapisa. Dodajte ih u Više → Mediji.</string>
+    <string name="standalone_backdrop_motion">Videozapis</string>
+    <string name="standalone_backdrop_no_videos">Na ovom uređaju još nema videozapisa. Dodajte ih na kartici Mediji.</string>
     <string name="standalone_backdrop_videos_need_server">Najprije uključite zaslon preglednika — videozapisi se poslužuju s njega.</string>
     <string name="standalone_photo_dim">Zatamnjenje fotografije</string>
     <string name="standalone_dim_none">Bez</string>

@@ -20,6 +20,7 @@ import com.church.presenter.churchpresentermobile.ui.SongsTable
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTabEmpty
 import com.church.presenter.churchpresentermobile.ui.bibles.BibleTranslationPicker
 import com.church.presenter.churchpresentermobile.ui.bibles.BiblesPage
+import com.church.presenter.churchpresentermobile.ui.standalone.OutputVideoView
 import com.church.presenter.churchpresentermobile.viewmodel.BibleViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
@@ -160,6 +161,9 @@ private fun mediaScreen(scope: DesktopScreenScope): @Composable (PaneActions) ->
             viewModel = viewModel,
             canUploadFiles = scope.status.canUploadFiles,
             maxUploadMb = scope.status.maxMediaUploadMb,
+            videoPlayer = { url, cue, muted, modifier ->
+                OutputVideoView(url, cue, modifier, muted = muted, soundOnDevice = true)
+            },
             twoPane = scope.twoPane,
             onMenu = pane.onMenu,
             onSettings = pane.onSettings,

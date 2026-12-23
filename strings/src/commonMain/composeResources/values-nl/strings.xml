@@ -71,6 +71,13 @@
     <string name="qa_admin_save">Opslaan</string>
     <string name="qa_admin_cancel">Annuleren</string>
     <string name="qa_admin_error_retry">Opnieuw proberen</string>
+    <string name="qa_password_title">Q&amp;A-wachtwoord nodig</string>
+    <string name="qa_password_label">Beheerderswachtwoord</string>
+    <string name="qa_password_hint">Voer het beheerderswachtwoord in uit het Q&amp;A-venster voor bediening op afstand op de computer. Is daar geen ingesteld, controleer dan de API-sleutel in Instellingen.</string>
+    <string name="qa_password_refused">De computer heeft dit wachtwoord niet geaccepteerd.</string>
+    <string name="qa_password_show">Wachtwoord tonen</string>
+    <string name="qa_password_hide">Wachtwoord verbergen</string>
+    <string name="qa_password_continue">Doorgaan</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Bijbel — binnenkort beschikbaar</string>
@@ -374,6 +381,9 @@
     <string name="announcements_saved_label">OPGESLAGEN</string>
     <string name="announcements_add_new">+ Nieuw</string>
     <string name="announcements_no_saved">Nog geen opgeslagen mededelingen. Stel er een op en tik op “+ Nieuw”.</string>
+    <string name="color_picker_invalid_hex">Voer een kleur in, zoals #1A2B3C</string>
+    <string name="cd_decrease">%1$s verlagen</string>
+    <string name="cd_increase">%1$s verhogen</string>
     <string name="color_picker_title">Kies een kleur</string>
     <string name="cd_custom_color">Aangepaste kleur</string>
     <string name="announcements_preview_placeholder">Je mededeling</string>
@@ -780,6 +790,7 @@
     <string name="notices_empty">Nog geen mededelingen. Schrijf er een op het tabblad Bibliotheek.</string>
     <string name="service_order_move_up">Omhoog</string>
     <string name="service_order_move_down">Omlaag</string>
+    <string name="service_order_missing">Niet meer op deze telefoon</string>
     <string name="tab_library">Bibliotheek</string>
     <string name="standalone_title">Presenteren</string>
     <string name="standalone_source">Bron</string>
@@ -1529,8 +1540,8 @@
     <string name="quick_text_label">Typ iets om te tonen</string>
     <string name="quick_text_present">Presenteren</string>
     <string name="quick_text_save">Bewaren voor later</string>
-    <string name="standalone_backdrop_motion">Beweging</string>
-    <string name="standalone_backdrop_no_videos">Nog geen video’s op dit apparaat. Voeg ze toe via Meer → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Nog geen video’s op dit apparaat. Voeg ze toe op het tabblad Media.</string>
     <string name="standalone_backdrop_videos_need_server">Zet eerst het browserscherm aan — de video’s worden daarvandaan geladen.</string>
     <string name="standalone_photo_dim">Foto verduisteren</string>
     <string name="standalone_dim_none">Geen</string>

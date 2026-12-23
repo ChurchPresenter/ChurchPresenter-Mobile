@@ -71,6 +71,13 @@
     <string name="qa_admin_save">Uložiť</string>
     <string name="qa_admin_cancel">Zrušiť</string>
     <string name="qa_admin_error_retry">Skúsiť znova</string>
+    <string name="qa_password_title">Je potrebné heslo pre Q&amp;A</string>
+    <string name="qa_password_label">Heslo správcu</string>
+    <string name="qa_password_hint">Zadajte heslo správcu z okna diaľkového ovládania Q&amp;A v počítači. Ak tam nie je nastavené, skontrolujte API kľúč v Nastaveniach.</string>
+    <string name="qa_password_refused">Počítač toto heslo neprijal.</string>
+    <string name="qa_password_show">Zobraziť heslo</string>
+    <string name="qa_password_hide">Skryť heslo</string>
+    <string name="qa_password_continue">Pokračovať</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Biblia — čoskoro</string>
@@ -374,6 +381,9 @@
     <string name="announcements_saved_label">ULOŽENÉ</string>
     <string name="announcements_add_new">+ Nový</string>
     <string name="announcements_no_saved">Zatiaľ žiadne uložené oznamy. Vytvorte jeden a ťuknite na „+ Nový“.</string>
+    <string name="color_picker_invalid_hex">Zadajte farbu, napríklad #1A2B3C</string>
+    <string name="cd_decrease">Znížiť: %1$s</string>
+    <string name="cd_increase">Zvýšiť: %1$s</string>
     <string name="color_picker_title">Vyberte farbu</string>
     <string name="cd_custom_color">Vlastná farba</string>
     <string name="announcements_preview_placeholder">Váš oznam</string>
@@ -780,6 +790,7 @@
     <string name="notices_empty">Zatiaľ žiadne oznamy. Napíšte ho na karte Knižnica.</string>
     <string name="service_order_move_up">Posunúť nahor</string>
     <string name="service_order_move_down">Posunúť nadol</string>
+    <string name="service_order_missing">Už nie je v tomto telefóne</string>
     <string name="tab_library">Knižnica</string>
     <string name="standalone_title">Premietať</string>
     <string name="standalone_source">Zdroj</string>
@@ -1529,8 +1540,8 @@
     <string name="quick_text_label">Napíšte čokoľvek na zobrazenie</string>
     <string name="quick_text_present">Premietať</string>
     <string name="quick_text_save">Uložiť na neskôr</string>
-    <string name="standalone_backdrop_motion">Pohyb</string>
-    <string name="standalone_backdrop_no_videos">V tomto zariadení zatiaľ nie sú videá. Pridajte ich v Viac → Médiá.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">V tomto zariadení zatiaľ nie sú videá. Pridajte ich na karte Médiá.</string>
     <string name="standalone_backdrop_videos_need_server">Najprv zapnite obrazovku v prehliadači — videá sa poskytujú cez ňu.</string>
     <string name="standalone_photo_dim">Stmavenie fotky</string>
     <string name="standalone_dim_none">Žiadne</string>

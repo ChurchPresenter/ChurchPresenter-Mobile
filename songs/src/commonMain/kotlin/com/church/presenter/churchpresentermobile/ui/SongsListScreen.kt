@@ -299,7 +299,7 @@ private fun SongCard(
             .testTag(UiTags.songCard(song.number, song.bookName))
             .selectable(selected = isSelected, onClick = onClick)
             .clip(shape)
-            .background(if (isSelected) colors.accentTint else colors.surface)
+            .background(if (isSelected) colors.accentTintStrong else colors.surface)
             .border(1.dp, if (isSelected) colors.accent else colors.borderSubtle, shape)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
         verticalAlignment = Alignment.CenterVertically,
@@ -332,7 +332,7 @@ private fun SongCard(
             song.bookName?.takeIf { it.isNotBlank() }?.let { bookName ->
                 Text(
                     text = bookName,
-                    color = colors.muted,
+                    color = if (isSelected) colors.secondary else colors.muted,
                     style = AppTheme.typography.caption,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

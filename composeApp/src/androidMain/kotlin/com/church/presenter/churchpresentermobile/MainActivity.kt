@@ -12,12 +12,16 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppSettings
@@ -104,12 +108,7 @@ class MainActivity : ComponentActivity() {
         // A TV is a screen, not a remote: it gets its own app, and the phone's
         // tabs, mode picker and connect flow never start there.
         setContent {
-            var asScreen by remember { mutableStateOf(false) }
-            when {
-                isTelevision() -> TvScreen()
-                asScreen -> TvScreen(onExit = { asScreen = false })
-                else -> CompositionLocalProvider(LocalUseAsScreen provides { asScreen = true }) { App() }
-            }
+            if (isTelevision()) TvScreen() else PhoneApp()
         }
 
         // Deep link from cold-start is picked up in onResume (see below).
@@ -250,6 +249,21 @@ internal fun shortcutTab(action: String?): AppTab? = when (action) {
 @Composable
 fun AppAndroidPreview() {
     App()
+}
+
+/**
+ * The phone's app, which can also be a screen. The screen lies over the app instead of replacing it,
+ * so Back returns to where the operator was, with the desktop still connected.
+ */
+@Composable
+private fun PhoneApp() {
+    var asScreen by remember { mutableStateOf(false) }
+    // Covered, the app is not there for a screen reader either.
+    val covered = if (asScreen) Modifier.clearAndSetSemantics { } else Modifier
+    Box(modifier = Modifier.fillMaxSize().then(covered)) {
+        CompositionLocalProvider(LocalUseAsScreen provides { asScreen = true }) { App() }
+    }
+    if (asScreen) TvScreen(onExit = { asScreen = false })
 }
 
 /** The TV's own app, drawing a phone's slides with the screen the phone previews them on. */

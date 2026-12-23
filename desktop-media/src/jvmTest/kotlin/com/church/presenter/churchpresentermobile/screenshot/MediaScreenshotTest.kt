@@ -1,6 +1,11 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
@@ -11,8 +16,10 @@ import com.church.presenter.churchpresentermobile.ui.MediaPlayerPane
 import com.church.presenter.churchpresentermobile.ui.MediaScreen
 import com.church.presenter.churchpresentermobile.ui.MediaSendPane
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
+import com.church.presenter.churchpresentermobile.ui.ShownVideo
 import com.church.presenter.churchpresentermobile.viewmodel.MediaSource
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.UploadedMedia
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.test.Test
 
@@ -137,4 +144,30 @@ class MediaScreenshotTest {
         positionMs = 42_000,
         mediaType = "video",
     )
+
+    @Test
+    fun uploadedVideo() = screenshot("media__preview") {
+        // Before it plays: the video's own first picture, under a play button.
+        Column(Modifier.padding(16.dp)) {
+            MediaPlayerPane(
+                playback = loaded.copy(isLive = false, positionMs = 0),
+                source = MediaSource.UPLOAD,
+                composedUrl = "",
+                uploaded = UploadedMedia("/media/welcome.mp4", "Welcome video", "local"),
+                progress = 0f,
+                scrubbing = false,
+                scrubValue = 0f,
+                onScrub = {},
+                onScrubFinished = {},
+                onStop = {},
+                onBack10 = {},
+                onPlayPause = {},
+                onForward10 = {},
+                onMute = {},
+                onVolume = {},
+                previewing = true,
+                video = ShownVideo(ImageBitmap(16, 9)) {},
+            )
+        }
+    }
 }

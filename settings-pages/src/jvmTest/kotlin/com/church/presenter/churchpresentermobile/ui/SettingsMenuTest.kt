@@ -1,7 +1,14 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.viewmodel.SettingsViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -244,4 +251,76 @@ class SettingsMenuTest {
 
         awaitThat { settings.host == "10.0.0.9" }
     }
+
+    // ── The rows that lead out of Settings ───────────────────────────────
+
+    @Test
+    fun contactUsOpensTheFormFromTheMenu() = runComposeUiTest {
+        for (tablet in listOf(false, true)) {
+            var contacted = 0
+            showSettingsAgain(twoPane = tablet, onContact = { contacted++ })
+
+            click(UiTags.SETTINGS_CONTACT_ROW)
+
+            assertEquals(1, contacted, "tablet=$tablet")
+        }
+    }
+
+    @Test
+    fun ratingIsOfferedOnlyWhereThereIsAStore() = runComposeUiTest {
+        showSettingsAgain(rateUrl = null)
+        assertFalse(exists(UiTags.SETTINGS_RATE))
+
+        showSettingsAgain(rateUrl = "https://store.example.org")
+        assertTrue(exists(UiTags.SETTINGS_RATE))
+    }
+
+    @Test
+    fun aMenuLinkSaysWhereItGoesAndGoesThere() {
+        val pressed = mutableListOf<String>()
+
+        val links = menuLinks(onContact = { pressed += "contact" }, onRate = { pressed += "rate" })
+        links.forEach { it.onOpen() }
+
+        assertEquals(listOf("contact", "rate"), pressed)
+        assertEquals(listOf(SettingsSection.ABOUT, null), links.map { it.above })
+        assertEquals(1, menuLinks(onContact = {}, onRate = null).size)
+    }
+
+    /** [showSettings], replacing the sheet this test already shows. */
+    private fun ComposeUiTest.showSettingsAgain(
+        twoPane: Boolean = false,
+        rateUrl: String? = null,
+        onContact: () -> Unit = {},
+    ) {
+        val next = MenuShown(twoPane, rateUrl, onContact)
+        if (shown == null) {
+            shown = next
+            showScreen {
+                shown?.let {
+                    key(it) {
+                        val settings = remember { storedSettings() }
+                        SettingsScreen(
+                            appSettings = settings,
+                            onDismiss = {},
+                            onSaved = {},
+                            onContact = it.onContact,
+                            appVersion = APP_VERSION,
+                            providedViewModel = remember { SettingsViewModel(settings) },
+                            providedStatusViewModel = remember { statusVm(settings) },
+                            twoPane = it.twoPane,
+                            rateUrl = it.rateUrl,
+                        )
+                    }
+                }
+            }
+        } else {
+            shown = next
+        }
+        waitForIdle()
+    }
+
+    private class MenuShown(val twoPane: Boolean, val rateUrl: String?, val onContact: () -> Unit)
+
+    private var shown by mutableStateOf<MenuShown?>(null)
 }

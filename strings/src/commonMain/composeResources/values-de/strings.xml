@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Speichern</string>
     <string name="qa_admin_cancel">Abbrechen</string>
     <string name="qa_admin_error_retry">Erneut versuchen</string>
+    <string name="qa_password_title">Q&amp;A-Passwort erforderlich</string>
+    <string name="qa_password_label">Admin-Passwort</string>
+    <string name="qa_password_hint">Geben Sie das Admin-Passwort aus dem Q&amp;A-Fernsteuerungsfenster am Computer ein. Ist dort keines festgelegt, prüfen Sie den API-Schlüssel in den Einstellungen.</string>
+    <string name="qa_password_refused">Der Computer hat dieses Passwort nicht akzeptiert.</string>
+    <string name="qa_password_show">Passwort anzeigen</string>
+    <string name="qa_password_hide">Passwort verbergen</string>
+    <string name="qa_password_continue">Weiter</string>
     <string name="action_clear_display">Anzeige leeren</string>
     <string name="action_hold_display">Anzeige halten</string>
     <string name="action_multi_select">Mehrere auswählen</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">GESPEICHERT</string>
     <string name="announcements_add_new">+ Neu</string>
     <string name="announcements_no_saved">Noch keine gespeicherten Ankündigungen. Erstellen Sie eine und tippen Sie auf „+ Neu“.</string>
+    <string name="color_picker_invalid_hex">Geben Sie eine Farbe wie #1A2B3C ein</string>
+    <string name="cd_decrease">%1$s verringern</string>
+    <string name="cd_increase">%1$s erhöhen</string>
     <string name="color_picker_title">Farbe wählen</string>
     <string name="cd_custom_color">Benutzerdefinierte Farbe</string>
     <string name="announcements_preview_placeholder">Ihre Ankündigung</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Noch keine Ankündigungen. Schreiben Sie eine im Tab Bibliothek.</string>
     <string name="service_order_move_up">Nach oben</string>
     <string name="service_order_move_down">Nach unten</string>
+    <string name="service_order_missing">Nicht mehr auf diesem Telefon</string>
     <string name="tab_library">Bibliothek</string>
     <string name="standalone_title">Präsentieren</string>
     <string name="standalone_source">Quelle</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Beliebigen Text zum Anzeigen eingeben</string>
     <string name="quick_text_present">Präsentieren</string>
     <string name="quick_text_save">Für später speichern</string>
-    <string name="standalone_backdrop_motion">Bewegt</string>
-    <string name="standalone_backdrop_no_videos">Noch keine Videos auf diesem Gerät. Fügen Sie welche unter Mehr → Medien hinzu.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Noch keine Videos auf diesem Gerät. Fügen Sie welche im Tab „Medien“ hinzu.</string>
     <string name="standalone_backdrop_videos_need_server">Schalten Sie zuerst den Browser-Bildschirm ein – die Videos werden von dort bereitgestellt.</string>
     <string name="standalone_photo_dim">Foto abdunkeln</string>
     <string name="standalone_dim_none">Keine</string>

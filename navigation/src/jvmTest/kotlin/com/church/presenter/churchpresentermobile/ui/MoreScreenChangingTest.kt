@@ -38,7 +38,6 @@ class MoreScreenChangingTest {
                     onSelect = { picked += it },
                     newBadges = badges,
                     onBadgesShown = { shown += it },
-                    rateUrl = null,
                 )
             }
         }

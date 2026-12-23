@@ -223,6 +223,13 @@
     <string name="qa_admin_save">حفظ</string>
     <string name="qa_admin_cancel">إلغاء</string>
     <string name="qa_admin_error_retry">إعادة المحاولة</string>
+    <string name="qa_password_title">مطلوب كلمة مرور الأسئلة والأجوبة</string>
+    <string name="qa_password_label">كلمة مرور المشرف</string>
+    <string name="qa_password_hint">أدخل كلمة مرور المشرف من نافذة التحكم عن بُعد بالأسئلة والأجوبة على الحاسوب. إذا لم تكن هناك كلمة مرور، فتحقق من مفتاح API في الإعدادات.</string>
+    <string name="qa_password_refused">لم يقبل الحاسوب كلمة المرور هذه.</string>
+    <string name="qa_password_show">إظهار كلمة المرور</string>
+    <string name="qa_password_hide">إخفاء كلمة المرور</string>
+    <string name="qa_password_continue">متابعة</string>
     <string name="action_clear_display">امسح الشاشة</string>
     <string name="action_hold_display">تثبيت الشاشة</string>
     <string name="action_multi_select">تحديد متعدد</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">المحفوظة</string>
     <string name="announcements_add_new">+ جديد</string>
     <string name="announcements_no_saved">لا توجد إعلانات محفوظة بعد. اكتب واحدًا ثم اضغط «+ جديد».</string>
+    <string name="color_picker_invalid_hex">أدخل لونًا مثل #1A2B3C</string>
+    <string name="cd_decrease">إنقاص %1$s</string>
+    <string name="cd_increase">زيادة %1$s</string>
     <string name="color_picker_title">اختر لونًا</string>
     <string name="cd_custom_color">لون مخصّص</string>
     <string name="announcements_preview_placeholder">إعلانك</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">لا توجد إعلانات بعد. اكتب إعلانًا في تبويب المكتبة.</string>
     <string name="service_order_move_up">نقل لأعلى</string>
     <string name="service_order_move_down">نقل لأسفل</string>
+    <string name="service_order_missing">لم يعد موجودًا على هذا الهاتف</string>
     <string name="tab_library">المكتبة</string>
     <string name="standalone_title">العرض</string>
     <string name="standalone_source">المصدر</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">اكتب أي شيء لعرضه</string>
     <string name="quick_text_present">اعرض</string>
     <string name="quick_text_save">حفظ لوقت لاحق</string>
-    <string name="standalone_backdrop_motion">متحركة</string>
-    <string name="standalone_backdrop_no_videos">لا توجد مقاطع فيديو على هذا الجهاز بعد. أضف بعضها من المزيد ← الوسائط.</string>
+    <string name="standalone_backdrop_motion">فيديو</string>
+    <string name="standalone_backdrop_no_videos">لا توجد مقاطع فيديو على هذا الجهاز بعد. أضف بعضها من علامة التبويب الوسائط.</string>
     <string name="standalone_backdrop_videos_need_server">شغّل شاشة المتصفح أولًا — فمقاطع الفيديو تُقدَّم منها.</string>
     <string name="standalone_photo_dim">تعتيم الصورة</string>
     <string name="standalone_dim_none">بلا</string>

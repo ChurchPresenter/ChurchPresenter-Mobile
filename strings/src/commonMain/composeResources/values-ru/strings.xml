@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Сохранить</string>
     <string name="qa_admin_cancel">Отмена</string>
     <string name="qa_admin_error_retry">Повторить</string>
+    <string name="qa_password_title">Нужен пароль для В&amp;О</string>
+    <string name="qa_password_label">Пароль администратора</string>
+    <string name="qa_password_hint">Введите пароль администратора из окна удалённого управления В&amp;О на компьютере. Если там он не задан, проверьте API-ключ в Настройках.</string>
+    <string name="qa_password_refused">Компьютер не принял этот пароль.</string>
+    <string name="qa_password_show">Показать пароль</string>
+    <string name="qa_password_hide">Скрыть пароль</string>
+    <string name="qa_password_continue">Продолжить</string>
     <string name="action_clear_display">Очистить экран</string>
     <string name="action_hold_display">Удержать экран</string>
     <string name="action_multi_select">Выбрать несколько</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">СОХРАНЁННЫЕ</string>
     <string name="announcements_add_new">+ Новое</string>
     <string name="announcements_no_saved">Пока нет сохранённых объявлений. Создайте одно и нажмите «+ Новое».</string>
+    <string name="color_picker_invalid_hex">Введите цвет, например #1A2B3C</string>
+    <string name="cd_decrease">Уменьшить: %1$s</string>
+    <string name="cd_increase">Увеличить: %1$s</string>
     <string name="color_picker_title">Выберите цвет</string>
     <string name="cd_custom_color">Свой цвет</string>
     <string name="announcements_preview_placeholder">Ваше объявление</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Объявлений пока нет. Напишите объявление на вкладке «Библиотека».</string>
     <string name="service_order_move_up">Переместить вверх</string>
     <string name="service_order_move_down">Переместить вниз</string>
+    <string name="service_order_missing">Больше нет на этом телефоне</string>
     <string name="tab_library">Библиотека</string>
     <string name="standalone_title">Показ</string>
     <string name="standalone_source">Источник</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Введите любой текст для показа</string>
     <string name="quick_text_present">Показать</string>
     <string name="quick_text_save">Сохранить на потом</string>
-    <string name="standalone_backdrop_motion">Движение</string>
-    <string name="standalone_backdrop_no_videos">На этом устройстве пока нет видео. Добавьте их в разделе Ещё → Медиа.</string>
+    <string name="standalone_backdrop_motion">Видео</string>
+    <string name="standalone_backdrop_no_videos">На этом устройстве пока нет видео. Добавьте их на вкладке «Медиа».</string>
     <string name="standalone_backdrop_videos_need_server">Сначала включите экран в браузере — видео раздаются через него.</string>
     <string name="standalone_photo_dim">Затемнение фото</string>
     <string name="standalone_dim_none">Нет</string>

@@ -61,7 +61,7 @@ internal class AppNavigation(tab: MutableState<AppTab>) {
         private set
     var biblesPage by mutableStateOf<BiblesPage?>(null)
 
-    /** The contact form over the app, for a mode with no More tab to hold it. */
+    /** The contact form over the app, opened from Settings. */
     var showsContact by mutableStateOf(false)
 
     /** What a tap in the schedule drawer asked each screen to open. */
@@ -107,6 +107,12 @@ internal class AppNavigation(tab: MutableState<AppTab>) {
     fun closeSettings() {
         showsSettings = false
         settingsSection = null
+    }
+
+    /** Back to Settings, the one place the form is opened from. */
+    fun closeContact() {
+        showsContact = false
+        openSettings()
     }
 
     /** Applies a tap in the schedule drawer. One with nowhere to go leaves the tab as it is. */
@@ -171,6 +177,8 @@ internal class PendingContent {
         private set
     var presentationId by mutableStateOf<String?>(null)
     var mediaUrl by mutableStateOf<String?>(null)
+    var localVideoId by mutableStateOf<String?>(null)
+    var localPhotoId by mutableStateOf<String?>(null)
     var webUrl by mutableStateOf<String?>(null)
     var announcement by mutableStateOf<ScheduleItem?>(null)
     var dictionaryQuery by mutableStateOf<String?>(null)
@@ -187,7 +195,10 @@ internal class PendingContent {
                 bibleVerses = destination.bibleVerses
             }
             AppTab.PRESENTATION -> presentationId = destination.presentationId
-            AppTab.MEDIA -> mediaUrl = destination.mediaUrl
+            AppTab.MEDIA -> {
+                mediaUrl = destination.mediaUrl
+                localVideoId = destination.localVideoId
+            }
             AppTab.MORE -> takeForTool(destination)
             else -> Unit
         }
@@ -198,6 +209,7 @@ internal class PendingContent {
             MoreDestination.PICTURES -> {
                 pictureFolderId = destination.pictureFolderId
                 pictureImageIndex = destination.pictureImageIndex
+                localPhotoId = destination.localPhotoId
             }
             MoreDestination.ANNOUNCEMENTS -> announcement = destination.announcement
             MoreDestination.WEB -> webUrl = destination.webUrl

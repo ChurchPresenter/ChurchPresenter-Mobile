@@ -271,6 +271,8 @@ object UiTags {
     const val QA_LOADING = "qa:loading"
     const val QA_ERROR = "qa:error"
     const val QA_RETRY = "qa:retry"
+    const val QA_PASSWORD = "qa:password"
+    const val QA_PASSWORD_SUBMIT = "qa:password-submit"
     const val QA_EMPTY_INCOMING = "qa:empty:incoming"
     const val QA_EMPTY_FINISHED = "qa:empty:finished"
     const val QA_ADD = "qa:add"
@@ -314,9 +316,6 @@ object UiTags {
      * an index nor the text can name a row reliably.
      */
     fun moreRow(destination: MoreDestination) = "more:row:${destination.name.lowercase()}"
-
-    /** The "Rate the app" tile, which opens the store rather than a destination. */
-    const val MORE_RATE = "more:row:rate"
 
     /** The Incoming / Answered tabs, by position. */
     fun qaTab(index: Int) = "qa:tab:$index"
@@ -364,6 +363,10 @@ object UiTags {
     // ── The settings sheet ───────────────────────────────────────────────
     const val SETTINGS_CANCEL = "settings:cancel"
     const val SETTINGS_BACK = "settings:back"
+
+    /** The menu's links: the contact form, and the store page to rate the app. */
+    const val SETTINGS_CONTACT_ROW = "settings:contact:row"
+    const val SETTINGS_RATE = "settings:rate"
     const val SETTINGS_CONNECTION = "settings:connection"
     const val SETTINGS_SAVE = "settings:save"
     const val SETTINGS_ACTIVE_URL = "settings:activeUrl"
@@ -435,6 +438,8 @@ object UiTags {
     const val MEDIA_WILL_SEND = "media:willSend"
     const val MEDIA_POSITION = "media:position"
     const val MEDIA_DURATION = "media:duration"
+    const val MEDIA_PICTURE = "media:picture"
+    const val MEDIA_PLAY_OVERLAY = "media:playOverlay"
     const val MEDIA_ON_SCREEN = "media:onScreen"
     const val MEDIA_SEEK = "media:seek"
 

@@ -222,7 +222,7 @@ fun PicturesScreen(
         )
 
         // Non-dismissible upload overlay — shown until the upload completes
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = true)
 
         if (isUploading) {
             PicturesUploadOverlay(

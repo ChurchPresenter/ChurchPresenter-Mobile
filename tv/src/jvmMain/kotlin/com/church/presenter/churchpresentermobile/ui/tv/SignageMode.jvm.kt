@@ -6,4 +6,4 @@ import androidx.compose.runtime.Composable
 actual val signageSupported: Boolean = false
 
 @Composable
-actual fun SignageMode(appVersion: String) = Unit
+actual fun SignageMode(appVersion: String, onFilled: (Boolean) -> Unit) = Unit

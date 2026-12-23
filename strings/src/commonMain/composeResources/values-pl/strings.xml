@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Zapisz</string>
     <string name="qa_admin_cancel">Anuluj</string>
     <string name="qa_admin_error_retry">Spróbuj ponownie</string>
+    <string name="qa_password_title">Wymagane hasło do pytań i odpowiedzi</string>
+    <string name="qa_password_label">Hasło administratora</string>
+    <string name="qa_password_hint">Wpisz hasło administratora z okna zdalnego sterowania pytaniami i odpowiedziami na komputerze. Jeśli nie jest tam ustawione, sprawdź klucz API w Ustawieniach.</string>
+    <string name="qa_password_refused">Komputer nie zaakceptował tego hasła.</string>
+    <string name="qa_password_show">Pokaż hasło</string>
+    <string name="qa_password_hide">Ukryj hasło</string>
+    <string name="qa_password_continue">Dalej</string>
     <string name="action_clear_display">Wyczyść ekran</string>
     <string name="action_hold_display">Wstrzymaj ekran</string>
     <string name="action_multi_select">Wybierz wiele</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ZAPISANE</string>
     <string name="announcements_add_new">+ Nowe</string>
     <string name="announcements_no_saved">Brak zapisanych ogłoszeń. Utwórz jedno i stuknij „+ Nowe”.</string>
+    <string name="color_picker_invalid_hex">Wpisz kolor, na przykład #1A2B3C</string>
+    <string name="cd_decrease">Zmniejsz: %1$s</string>
+    <string name="cd_increase">Zwiększ: %1$s</string>
     <string name="color_picker_title">Wybierz kolor</string>
     <string name="cd_custom_color">Kolor niestandardowy</string>
     <string name="announcements_preview_placeholder">Twoje ogłoszenie</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Brak ogłoszeń. Napisz je w karcie Biblioteka.</string>
     <string name="service_order_move_up">Przesuń w górę</string>
     <string name="service_order_move_down">Przesuń w dół</string>
+    <string name="service_order_missing">Nie ma go już na tym telefonie</string>
     <string name="tab_library">Biblioteka</string>
     <string name="standalone_title">Prezentuj</string>
     <string name="standalone_source">Źródło</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Wpisz cokolwiek, aby to wyświetlić</string>
     <string name="quick_text_present">Prezentuj</string>
     <string name="quick_text_save">Zapisz na później</string>
-    <string name="standalone_backdrop_motion">Ruch</string>
-    <string name="standalone_backdrop_no_videos">Na tym urządzeniu nie ma jeszcze filmów. Dodaj je w Więcej → Media.</string>
+    <string name="standalone_backdrop_motion">Film</string>
+    <string name="standalone_backdrop_no_videos">Na tym urządzeniu nie ma jeszcze filmów. Dodaj je na karcie Media.</string>
     <string name="standalone_backdrop_videos_need_server">Najpierw włącz ekran w przeglądarce — to on udostępnia filmy.</string>
     <string name="standalone_photo_dim">Przyciemnienie zdjęcia</string>
     <string name="standalone_dim_none">Brak</string>

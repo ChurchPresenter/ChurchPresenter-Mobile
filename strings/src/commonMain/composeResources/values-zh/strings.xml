@@ -223,6 +223,13 @@
     <string name="qa_admin_save">保存</string>
     <string name="qa_admin_cancel">取消</string>
     <string name="qa_admin_error_retry">重试</string>
+    <string name="qa_password_title">需要问答密码</string>
+    <string name="qa_password_label">管理员密码</string>
+    <string name="qa_password_hint">请输入电脑上问答遥控窗口中的管理员密码。如果那里没有设置密码，请检查设置中的 API 密钥。</string>
+    <string name="qa_password_refused">电脑未接受此密码。</string>
+    <string name="qa_password_show">显示密码</string>
+    <string name="qa_password_hide">隐藏密码</string>
+    <string name="qa_password_continue">继续</string>
     <string name="action_clear_display">清空屏幕</string>
     <string name="action_hold_display">冻结屏幕</string>
     <string name="action_multi_select">多选</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">已保存</string>
     <string name="announcements_add_new">+ 新建</string>
     <string name="announcements_no_saved">还没有保存的公告。撰写一条后点按“+ 新建”。</string>
+    <string name="color_picker_invalid_hex">请输入颜色，例如 #1A2B3C</string>
+    <string name="cd_decrease">减小%1$s</string>
+    <string name="cd_increase">增大%1$s</string>
     <string name="color_picker_title">选择颜色</string>
     <string name="cd_custom_color">自定义颜色</string>
     <string name="announcements_preview_placeholder">您的公告</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">还没有公告。请在“资料库”标签页中编写。</string>
     <string name="service_order_move_up">上移</string>
     <string name="service_order_move_down">下移</string>
+    <string name="service_order_missing">已不在此手机上</string>
     <string name="tab_library">资料库</string>
     <string name="standalone_title">投放</string>
     <string name="standalone_source">来源</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">输入任意要显示的内容</string>
     <string name="quick_text_present">投放</string>
     <string name="quick_text_save">保存以备后用</string>
-    <string name="standalone_backdrop_motion">动态</string>
-    <string name="standalone_backdrop_no_videos">此设备上还没有视频。请在“更多 → 媒体”中添加。</string>
+    <string name="standalone_backdrop_motion">视频</string>
+    <string name="standalone_backdrop_no_videos">此设备上还没有视频。请在“媒体”标签页中添加。</string>
     <string name="standalone_backdrop_videos_need_server">请先开启“浏览器”屏幕——视频由它提供。</string>
     <string name="standalone_photo_dim">照片变暗</string>
     <string name="standalone_dim_none">无</string>

@@ -76,5 +76,12 @@ object StandaloneTags {
 
     fun noticeProject(id: String) = "localNotices:row:$id:project"
 
+    fun noticeSchedule(id: String) = "localNotices:row:$id:schedule"
+
+    fun noticeDelete(id: String) = "localNotices:row:$id:delete"
+
+    const val NOTICE_DELETE_CONFIRM = "localNotices:deleteConfirm"
+    const val NOTICE_DELETE_CANCEL = "localNotices:deleteCancel"
+
     fun noticeClear(id: String) = "localNotices:row:$id:clear"
 }

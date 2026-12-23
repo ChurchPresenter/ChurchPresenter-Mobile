@@ -9,6 +9,7 @@ import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.PhotoLibrary
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.present.VIDEO_INDEX_FILE
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
@@ -65,10 +66,16 @@ internal fun photoLibraryWith(count: Int, baseUrl: String? = "http://192.168.1.5
 internal fun ComposeUiTest.showLocalPhotos(
     library: PhotoLibrary,
     engine: StandaloneEngine?,
+    onAddToSchedule: ((StoredPhoto) -> Unit)? = null,
+    openPhotoId: String? = null,
+    onPhotoOpened: () -> Unit = {},
 ) = showScreen {
     LocalPhotosScreen(
         library = library,
         presenter = engine,
+        onAddToSchedule = onAddToSchedule,
+        openPhotoId = openPhotoId,
+        onPhotoOpened = onPhotoOpened,
         providedViewModel = LocalPhotosViewModel(library, engine),
     )
 }

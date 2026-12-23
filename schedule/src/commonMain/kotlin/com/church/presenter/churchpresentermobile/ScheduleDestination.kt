@@ -32,6 +32,10 @@ data class ScheduleDestination(
     val pictureImageIndex: Int? = null,
     val presentationId: String? = null,
     val mediaUrl: String? = null,
+    /** A video kept on this phone, in standalone. */
+    val localVideoId: String? = null,
+    /** A photo picked on this phone, in standalone. */
+    val localPhotoId: String? = null,
     val webUrl: String? = null,
     val announcement: ScheduleItem? = null,
     val dictionaryQuery: String? = null,
@@ -102,13 +106,21 @@ fun destinationFor(item: ScheduleItem): ScheduleDestination =
  *
  * A song opens on its own page in Songs, where its verses go live with a tap. A
  * passage opens on its own verses in the Bible tab, or on the tab if its title
- * cannot be read. A notice opens Announcements, where it goes live.
+ * cannot be read. A notice opens Announcements, where it goes live. A video opens in the
+ * Media tab's player, where Live puts it on the screen. A photo is pointed out in Photos, where a tap
+ * projects it.
  */
 fun destinationFor(entry: LocalSetlistEntry): ScheduleDestination = when (entry.type) {
     SetlistEntryType.SONG -> ScheduleDestination(tab = AppTab.SONGS, songTitle = entry.title)
     SetlistEntryType.BIBLE -> bibleDestination(ScheduleItem(title = entry.title))
         .takeIf { it.navigates } ?: ScheduleDestination(tab = AppTab.BIBLE)
     SetlistEntryType.ANNOUNCEMENT -> ScheduleDestination(tab = AppTab.ANNOUNCEMENTS)
+    SetlistEntryType.VIDEO -> ScheduleDestination(tab = AppTab.MEDIA, localVideoId = entry.reference)
+    SetlistEntryType.PHOTO -> ScheduleDestination(
+        tab = AppTab.MORE,
+        moreDestination = MoreDestination.PICTURES,
+        localPhotoId = entry.reference,
+    )
 }
 
 /**

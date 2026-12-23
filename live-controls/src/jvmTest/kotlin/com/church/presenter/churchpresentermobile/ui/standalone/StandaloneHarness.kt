@@ -164,11 +164,13 @@ internal fun ComposeUiTest.showLocalNotices(
     repository: LibraryRepository,
     engine: StandaloneEngine?,
     hasOutput: Boolean = true,
+    onAddToSchedule: ((LocalAnnouncement) -> Unit)? = null,
 ) = showScreen {
     LocalNoticesScreen(
         repository = repository,
         presenter = engine,
         hasOutput = hasOutput,
+        onAddToSchedule = onAddToSchedule,
     )
 }
 

@@ -83,7 +83,6 @@ internal fun moreScreenName(destination: MoreDestination?): String? = when (dest
     MoreDestination.ANNOUNCEMENTS -> AnalyticsScreen.ANNOUNCEMENTS
     MoreDestination.WEB -> AnalyticsScreen.WEB
     MoreDestination.REPORT -> AnalyticsScreen.CCLI_REPORT
-    MoreDestination.CONTACT -> AnalyticsScreen.CONTACT
     null -> null
 }
 
@@ -212,9 +211,3 @@ private val TABS_WITH_PANE_HEADERS = setOf(
  * screen and offers nowhere to go.
  */
 internal fun showsTabBar(tabs: List<AppTab>): Boolean = tabs.size > 1
-
-/**
- * Where Settings' Contact us leads: More's Contact where there is a More tab, otherwise the
- * contact form over the app (true).
- */
-internal fun contactOpensOverlay(tabs: List<AppTab>): Boolean = AppTab.MORE !in tabs

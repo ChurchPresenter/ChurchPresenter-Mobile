@@ -21,6 +21,7 @@ internal val runningOrder = listOf(
 @OptIn(ExperimentalTestApi::class)
 internal fun ComposeUiTest.showServiceOrder(
     entries: List<LocalSetlistEntry> = runningOrder,
+    isMissing: (LocalSetlistEntry) -> Boolean = { false },
     onItemClick: (LocalSetlistEntry) -> Unit = {},
     onMove: (from: Int, to: Int) -> Unit = { _, _ -> },
     onRemove: (index: Int) -> Unit = {},
@@ -29,6 +30,7 @@ internal fun ComposeUiTest.showServiceOrder(
 ) = showScreen {
     ServiceOrderDrawerContent(
         entries = entries,
+        isMissing = isMissing,
         onItemClick = onItemClick,
         onMove = onMove,
         onRemove = onRemove,

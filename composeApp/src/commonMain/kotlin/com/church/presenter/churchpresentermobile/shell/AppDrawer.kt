@@ -9,6 +9,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import com.church.presenter.churchpresentermobile.ScheduleDestination
 import com.church.presenter.churchpresentermobile.destinationFor
 import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.model.LocalSetlistEntry
+import com.church.presenter.churchpresentermobile.model.LocalVideo
+import com.church.presenter.churchpresentermobile.model.SetlistEntryType
+import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.ServiceOrderDrawerContent
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import kotlinx.coroutines.launch
@@ -54,14 +59,30 @@ internal fun WithScheduleDrawer(scope: ShellScope, drawerState: DrawerState, con
 private fun RunningOrder(scope: ShellScope, onClose: () -> Unit, onOpen: (ScheduleDestination) -> Unit) {
     val serviceOrder = scope.dependencies.stores.serviceOrder
     val entries by serviceOrder.entries.collectAsState(initial = serviceOrder.current)
+    val videos by scope.dependencies.presentation.videos.videos.collectAsState()
+    val photos by scope.dependencies.presentation.photos.photos.collectAsState()
+    val library by scope.dependencies.stores.library.library.collectAsState()
     val liveDeck by scope.dependencies.presentation.engine.deck.collectAsState()
     ServiceOrderDrawerContent(
         entries = entries,
         liveTitle = liveDeck.title.takeUnless { liveDeck.isEmpty },
+        isMissing = { it.isMissing(videos, photos, library.announcements) },
         onMove = { from, to -> serviceOrder.move(from, to) },
         onRemove = { index -> serviceOrder.removeAt(index) },
         onClear = { serviceOrder.clear() },
         onClose = onClose,
         onItemClick = { entry -> onOpen(destinationFor(entry)) },
     )
+}
+
+/** Whether what this entry points at has been deleted since. A song is found by its title, a passage by its words. */
+internal fun LocalSetlistEntry.isMissing(
+    videos: List<LocalVideo>,
+    photos: List<StoredPhoto>,
+    announcements: List<LocalAnnouncement>,
+): Boolean = when (type) {
+    SetlistEntryType.VIDEO -> videos.none { it.id == reference }
+    SetlistEntryType.PHOTO -> photos.none { it.id == reference }
+    SetlistEntryType.ANNOUNCEMENT -> announcements.none { it.id == reference }
+    SetlistEntryType.SONG, SetlistEntryType.BIBLE -> false
 }

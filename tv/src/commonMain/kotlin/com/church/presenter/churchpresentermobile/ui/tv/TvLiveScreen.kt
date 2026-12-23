@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.input.key.KeyEventType
@@ -58,9 +57,15 @@ private const val INFO_SHOWN_MS = 8_000L
  * What a source is showing, full screen. A phone's slide is drawn by
  * [slideOutput], the same renderer as its preview, Cast and HDMI; a
  * desktop's output arrives as finished pictures, so the TV matches its projector.
+ *
+ * @param onFilled Told whether a slide or picture fills the screen, rather than a message.
  */
 @Composable
-internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> Unit) {
+internal fun TvLiveScreen(
+    source: TvSource,
+    slideOutput: @Composable (Slide) -> Unit,
+    onFilled: (Boolean) -> Unit = {},
+) {
     KeepScreenOn()
     val client = remember { createWebSocketClient() }
     DisposableEffect(client) { onDispose { client.close() } }
@@ -71,6 +76,8 @@ internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> 
         }
     }
     val state by states.collectAsState(initial = LiveState.Connecting)
+    val fills = state.fillsScreen()
+    LaunchedEffect(source, fills) { onFilled(fills) }
     var infoShown by remember { mutableStateOf(false) }
     val okKey = remember { HeldOkKey() }
     val focus = remember { FocusRequester() }
@@ -96,13 +103,20 @@ internal fun TvLiveScreen(source: TvSource, slideOutput: @Composable (Slide) -> 
     }
 }
 
+/** Whether a slide or picture is up, edge to edge, rather than a message. */
+internal fun LiveState.fillsScreen(): Boolean = when (this) {
+    is LiveState.Showing, is LiveState.Picture -> true
+    is LiveState.Lost -> lastSlide != null || lastPicture != null
+    LiveState.Connecting, LiveState.Ended, LiveState.TooNew -> false
+}
+
 /**
  * What the TV draws for [state]. Separate from the connection so it can be
  * tested and photographed without a phone.
  */
 @Composable
 internal fun TvLiveContent(state: LiveState, sourceName: String, slideOutput: @Composable (Slide) -> Unit) {
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black).testTag(TvTags.LIVE)) {
+    Box(modifier = Modifier.fillMaxSize().background(AppTheme.colors.background).testTag(TvTags.LIVE)) {
         when (state) {
             LiveState.Connecting -> TvMessage(stringResource(Res.string.tv_connecting, sourceName))
             is LiveState.Showing -> slideOutput(state.slide.withoutCamera())

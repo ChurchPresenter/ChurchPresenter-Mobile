@@ -40,12 +40,15 @@ internal fun AppColors.buttonRest(hierarchy: ButtonHierarchy, intent: ButtonInte
         ButtonHierarchy.Tertiary -> ControlColors(Color.Transparent, inkFor(intent), null)
     }
 
-/** A floating button's colors at rest, from the Icon and floating buttons board. */
+/**
+ * A floating button's colors at rest. It floats over the page with nothing around it, so its fill is
+ * at least 4.5:1 on the background in both themes.
+ */
 internal fun AppColors.floatingRest(intent: ButtonIntent): ControlColors = when (intent) {
     ButtonIntent.Default, ButtonIntent.Success -> ControlColors(accent, onAccent, null)
-    ButtonIntent.Warning -> ControlColors(amber, amberStroke, null)
+    ButtonIntent.Warning -> ControlColors(warning, background, null)
     ButtonIntent.Critical -> ControlColors(dangerFill, onDanger, null)
-    ButtonIntent.Neutral -> ControlColors(surface, accent, border)
+    ButtonIntent.Neutral -> ControlColors(text, background, null)
 }
 
 /** A secondary button's text: like a tertiary one's, but Neutral is text-primary on its card. */

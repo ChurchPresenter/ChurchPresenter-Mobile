@@ -405,4 +405,35 @@ class CpsetSerializerTest {
         assertEquals("their words", merged.songs.single().sections.single().text)
         assertEquals("their notice", merged.announcements.single().body)
     }
+
+    // ── What stays on this phone ─────────────────────────────────────────
+
+    private val withLocalFiles = LibraryData(
+        songs = listOf(song("s1")),
+        setlists = listOf(
+            LocalSetlist(
+                id = "set1",
+                name = "Sunday",
+                entries = listOf(
+                    LocalSetlistEntry(SetlistEntryType.VIDEO, "v1", "Countdown"),
+                    LocalSetlistEntry(SetlistEntryType.SONG, "s1", "Amazing Grace"),
+                    LocalSetlistEntry(SetlistEntryType.PHOTO, "p1", "sunrise.jpg"),
+                ),
+            ),
+        ),
+    )
+
+    @Test
+    fun `an exported setlist leaves out the videos and photos kept on this phone`() {
+        val document = CpsetSerializer.exportSetlist(withLocalFiles, "set1", exportedAt = 1L)
+
+        assertEquals(listOf("s1"), document?.setlists?.single()?.entries?.map { it.reference })
+    }
+
+    @Test
+    fun `an exported library leaves them out too`() {
+        val document = CpsetSerializer.exportLibrary(withLocalFiles, "Library", exportedAt = 1L)
+
+        assertEquals(listOf("s1"), document.setlists.single().entries.map { it.reference })
+    }
 }

@@ -14,7 +14,6 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.ui)
             implementation(project(":composables"))
-            implementation(project(":diagnostics"))
             implementation(project(":icons"))
             implementation(project(":shared-ui"))
             implementation(project(":strings"))

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import com.church.presenter.churchpresentermobile.present.StoredPhoto
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
@@ -464,5 +465,84 @@ class LocalPhotosScreenTest {
 
         awaitThat { !exists(LocalPhotosTags.SLIDESHOW_STOP) }
         assertTrue(f.engine.deck.value.isEmpty || !f.engine.currentSlide.value.isLive)
+    }
+
+    // ── The schedule ─────────────────────────────────────────────────────
+
+    @Test
+    fun addingToTheScheduleHandsOverThatPhoto() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val added = mutableListOf<String>()
+        showLocalPhotos(photoLibraryWith(2), f.engine, onAddToSchedule = { added += it.id })
+
+        click(LocalPhotosTags.photoSchedule("p1"))
+
+        assertEquals(listOf("p1"), added)
+        assertTrue(f.liveMedia.isNullOrEmpty(), "scheduling a photo does not project it")
+    }
+
+    @Test
+    fun withNoScheduleThereIsNoButtonForIt() = runComposeUiTest {
+        showLocalPhotos(photoLibraryWith(1), StandaloneFixture().engine)
+
+        assertTrue(exists(LocalPhotosTags.photoRemove("p0")))
+        assertFalse(exists(LocalPhotosTags.photoSchedule("p0")))
+    }
+
+    @Test
+    fun aPhotoOpenedFromTheScheduleIsScrolledToAndNotProjected() = runComposeUiTest {
+        val f = StandaloneFixture()
+        var opened = 0
+        showLocalPhotos(photoLibraryWith(60), f.engine, openPhotoId = "p59", onPhotoOpened = { opened++ })
+
+        awaitThat { opened == 1 && exists(LocalPhotosTags.photo("p59")) }
+        assertTrue(f.liveMedia.isNullOrEmpty())
+    }
+
+    @Test
+    fun aPhotoRemovedSinceItWasScheduledOpensNothing() = runComposeUiTest {
+        var opened = 0
+        showLocalPhotos(
+            photoLibraryWith(1),
+            StandaloneFixture().engine,
+            openPhotoId = "gone",
+            onPhotoOpened = { opened++ },
+        )
+
+        awaitThat { opened == 1 }
+        assertTrue(exists(LocalPhotosTags.photo("p0")))
+    }
+
+    @Test
+    fun thePhotoOpenedWhileTheScreenIsUpIsScrolledTo() = runComposeUiTest {
+        val f = StandaloneFixture()
+        val library = photoLibraryWith(60)
+        val model = LocalPhotosViewModel(library, f.engine)
+        val opened = mutableListOf<String?>()
+        var id by mutableStateOf<String?>(null)
+        var add by mutableStateOf<((StoredPhoto) -> Unit)?>(null)
+        setContent {
+            AppTheme(themeMode = ThemeMode.DARK) {
+                LocalPhotosScreen(
+                    library = library,
+                    presenter = f.engine,
+                    onAddToSchedule = add,
+                    openPhotoId = id,
+                    onPhotoOpened = {
+                        opened += id
+                        id = null
+                    },
+                    providedViewModel = model,
+                )
+            }
+        }
+        assertFalse(exists(LocalPhotosTags.photo("p59")))
+
+        id = "p59"
+        awaitThat { exists(LocalPhotosTags.photo("p59")) }
+        add = {}
+        awaitThat { exists(LocalPhotosTags.photoSchedule("p59")) }
+
+        assertEquals(listOf<String?>("p59"), opened)
     }
 }

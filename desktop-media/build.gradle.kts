@@ -24,6 +24,7 @@ kotlin {
             implementation(project(":http-client"))
             implementation(project(":icons"))
             implementation(project(":shared-ui"))
+            implementation(project(":standalone-engine"))
             implementation(project(":strings"))
             implementation(project(":telemetry"))
             implementation(project(":theme"))

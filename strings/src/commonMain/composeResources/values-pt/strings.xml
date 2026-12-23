@@ -71,6 +71,13 @@
     <string name="qa_admin_save">Salvar</string>
     <string name="qa_admin_cancel">Cancelar</string>
     <string name="qa_admin_error_retry">Tentar novamente</string>
+    <string name="qa_password_title">É necessária a senha de Perguntas e Respostas</string>
+    <string name="qa_password_label">Senha de administrador</string>
+    <string name="qa_password_hint">Digite a senha de administrador que aparece na janela de controle remoto de Perguntas e Respostas no computador. Se não houver nenhuma, verifique a chave de API em Configurações.</string>
+    <string name="qa_password_refused">O computador não aceitou esta senha.</string>
+    <string name="qa_password_show">Mostrar senha</string>
+    <string name="qa_password_hide">Ocultar senha</string>
+    <string name="qa_password_continue">Continuar</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Bíblia — em breve</string>
@@ -374,6 +381,9 @@
     <string name="announcements_saved_label">SALVOS</string>
     <string name="announcements_add_new">+ Novo</string>
     <string name="announcements_no_saved">Nenhum aviso salvo ainda. Componha um e toque em “+ Novo”.</string>
+    <string name="color_picker_invalid_hex">Digite uma cor como #1A2B3C</string>
+    <string name="cd_decrease">Diminuir %1$s</string>
+    <string name="cd_increase">Aumentar %1$s</string>
     <string name="color_picker_title">Escolha uma cor</string>
     <string name="cd_custom_color">Cor personalizada</string>
     <string name="announcements_preview_placeholder">Seu aviso</string>
@@ -780,6 +790,7 @@
     <string name="notices_empty">Ainda não há avisos. Escreva um na aba Biblioteca.</string>
     <string name="service_order_move_up">Mover para cima</string>
     <string name="service_order_move_down">Mover para baixo</string>
+    <string name="service_order_missing">Não está mais neste telefone</string>
     <string name="tab_library">Biblioteca</string>
     <string name="standalone_title">Apresentar</string>
     <string name="standalone_source">Origem</string>
@@ -1529,8 +1540,8 @@
     <string name="quick_text_label">Digite qualquer coisa para mostrar</string>
     <string name="quick_text_present">Apresentar</string>
     <string name="quick_text_save">Salvar para depois</string>
-    <string name="standalone_backdrop_motion">Movimento</string>
-    <string name="standalone_backdrop_no_videos">Ainda não há vídeos neste dispositivo. Adicione alguns em Mais → Mídia.</string>
+    <string name="standalone_backdrop_motion">Vídeo</string>
+    <string name="standalone_backdrop_no_videos">Ainda não há vídeos neste dispositivo. Adicione alguns na aba Mídia.</string>
     <string name="standalone_backdrop_videos_need_server">Ative primeiro a tela do navegador — os vídeos são servidos por ela.</string>
     <string name="standalone_photo_dim">Escurecimento da foto</string>
     <string name="standalone_dim_none">Nenhum</string>

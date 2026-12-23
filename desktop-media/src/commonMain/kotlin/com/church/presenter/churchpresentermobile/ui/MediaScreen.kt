@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -26,12 +27,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
+import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.normalizeUrl
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.media_title
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.MediaViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.isShowing
+import com.church.presenter.churchpresentermobile.viewmodel.previewsHere
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -50,8 +54,8 @@ fun formatTime(ms: Long): String {
 }
 
 /**
- * Media tab — a *control surface* for media playing on the desktop (no video is
- * rendered on the phone). Shows the live now-playing state and transport controls,
+ * Media tab — a *control surface* for media playing on the desktop, and a preview of a
+ * video uploaded from this phone. Shows the live now-playing state and transport controls,
  * and lets the user send a network URL / uploaded file live or to the schedule.
  */
 @Composable
@@ -66,12 +70,17 @@ fun MediaScreen(
     onMenu: (() -> Unit)? = null,
     /** Opens settings. Only used in [twoPane], which owns its header. */
     onSettings: (() -> Unit)? = null,
+    /** Plays a video on this phone, following a cue; muted or not. */
+    videoPlayer: @Composable (url: String, cue: VideoCue?, muted: Boolean, modifier: Modifier) -> Unit =
+        { _, _, _, _ -> },
 ) {
-    val colors = LocalAppColors.current
     val url by viewModel.url.collectAsState()
     val message by viewModel.message.collectAsState()
     val playback by viewModel.playback.collectAsState()
     val uploaded by viewModel.uploaded.collectAsState()
+    val previewMedia by viewModel.preview.media.collectAsState()
+    val previewPlayer by viewModel.preview.player.collectAsState()
+    val previewCue by viewModel.preview.cue.collectAsState()
     val uploading by viewModel.uploading.collectAsState()
     val uploadProgress by viewModel.uploadProgress.collectAsState()
     val source by viewModel.source.collectAsState()
@@ -79,8 +88,13 @@ fun MediaScreen(
 
     val isLive = playback?.isLive == true
     val isPlaying = playback?.isPlaying == true
-    val durationMs = playback?.durationMs ?: 0L
-    val positionMs = playback?.positionMs ?: 0L
+    val previewing = previewsHere(previewPlayer, playback, source)
+    // The video the player is about, and its controls drive: the one here, or the desktop's.
+    val shown = if (previewing) previewPlayer else playback
+    val durationMs = shown?.durationMs ?: 0L
+    val positionMs = shown?.positionMs ?: 0L
+    // Out of sight, a preview must not play on.
+    DisposableEffect(viewModel) { onDispose { viewModel.preview.pause() } }
 
     // Local scrub state so the seek bar doesn't jump while the user is dragging it.
     var scrubbing by remember { mutableStateOf(false) }
@@ -91,12 +105,7 @@ fun MediaScreen(
         else -> 0f
     }
 
-    LaunchedEffect(message) {
-        message?.let {
-            toastState.show(it)
-            viewModel.clearMessage()
-        }
-    }
+    MediaMessages(message, toastState, viewModel::clearMessage)
 
     // Read by both halves — the send actions name the URL the player composed,
     // so it cannot live inside either one.
@@ -107,7 +116,7 @@ fun MediaScreen(
     // the left and everything that loads or sends media on the right.
     val playerPane: @Composable ColumnScope.() -> Unit = {
         MediaPlayerPane(
-            playback = playback,
+            playback = shown,
             source = source,
             composedUrl = composedUrl,
             uploaded = uploaded,
@@ -128,6 +137,14 @@ fun MediaScreen(
             onForward10 = viewModel::seekForward,
             onMute = viewModel::muteToggle,
             onVolume = viewModel::setVolume,
+            previewing = previewing,
+            video = previewMedia
+                ?.takeIf { previewing || uploaded?.let { playback?.isShowing(it) } == true }
+                ?.let { media ->
+                    ShownVideo(media.still) { videoModifier ->
+                        videoPlayer(media.url, previewCue, !previewing || shown?.muted == true, videoModifier)
+                    }
+                },
         )
     }
     val sendPane: @Composable ColumnScope.() -> Unit = {
@@ -163,18 +180,40 @@ fun MediaScreen(
         return
     }
 
-    Box(modifier = modifier.fillMaxSize().background(colors.background)) {
+    MediaOnePane(player = playerPane, send = sendPane, toastState = toastState, modifier = modifier)
+}
+
+/** Shows each message once. */
+@Composable
+private fun MediaMessages(message: String?, toastState: ToastHostState, onShown: () -> Unit) {
+    LaunchedEffect(message) {
+        message?.let {
+            toastState.show(it)
+            onShown()
+        }
+    }
+}
+
+/** The phone's arrangement: the player, then everything that loads or sends media, in one scroll. */
+@Composable
+private fun MediaOnePane(
+    player: @Composable ColumnScope.() -> Unit,
+    send: @Composable ColumnScope.() -> Unit,
+    toastState: ToastHostState,
+    modifier: Modifier,
+) {
+    Box(modifier = modifier.fillMaxSize().background(AppTheme.colors.background)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing16),
         ) {
-            playerPane()
+            player()
             Spacer(Modifier.height(AppTheme.spacing.spacing20))
-            sendPane()
+            send()
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 
@@ -243,6 +282,6 @@ fun MediaTwoPane(
             }
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }

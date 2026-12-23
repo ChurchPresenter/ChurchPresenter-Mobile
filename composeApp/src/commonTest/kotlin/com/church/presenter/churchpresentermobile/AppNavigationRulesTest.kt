@@ -142,20 +142,6 @@ class AppNavigationRulesTest {
     }
 
     @Test
-    fun `contact stays open in either mode`() {
-        // It posts to a public endpoint, so it needs no desktop — and someone
-        // hitting a problem in standalone is exactly who wants it.
-        assertEquals(
-            MoreDestination.CONTACT,
-            settledMoreDestination(MoreDestination.CONTACT, AppMode.STANDALONE),
-        )
-        assertEquals(
-            MoreDestination.CONTACT,
-            settledMoreDestination(MoreDestination.CONTACT, AppMode.REMOTE),
-        )
-    }
-
-    @Test
     fun `every remote More screen survives staying in remote`() {
         MoreDestination.forMode(AppMode.REMOTE).forEach {
             assertEquals(it, settledMoreDestination(it, AppMode.REMOTE))
@@ -331,8 +317,7 @@ class AppNavigationRulesTest {
     }
 
     @Test
-    fun `the contact form and canvas report themselves`() {
-        assertEquals(AnalyticsScreen.CONTACT, moreScreenName(MoreDestination.CONTACT))
+    fun `the canvas reports itself`() {
         assertEquals(AnalyticsScreen.CANVAS, moreScreenName(MoreDestination.CANVAS))
     }
 

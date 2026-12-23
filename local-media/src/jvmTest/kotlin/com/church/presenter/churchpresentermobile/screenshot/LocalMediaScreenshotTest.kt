@@ -75,6 +75,7 @@ class LocalMediaScreenshotTest {
                 transport,
                 engine,
                 twoPane = twoPane,
+                onAddToSchedule = {},
                 phoneSoundAvailable = phoneSoundAvailable,
                 providedViewModel = viewModel,
             )

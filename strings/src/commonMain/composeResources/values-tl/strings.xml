@@ -223,6 +223,13 @@
     <string name="qa_admin_save">I-save</string>
     <string name="qa_admin_cancel">Kanselahin</string>
     <string name="qa_admin_error_retry">Subukan muli</string>
+    <string name="qa_password_title">Kailangan ang password ng Q&amp;A</string>
+    <string name="qa_password_label">Password ng admin</string>
+    <string name="qa_password_hint">Ilagay ang password ng admin mula sa Q&amp;A remote window sa kompyuter. Kung walang nakatakda roon, tingnan ang API key sa Mga setting.</string>
+    <string name="qa_password_refused">Hindi tinanggap ng kompyuter ang password na ito.</string>
+    <string name="qa_password_show">Ipakita ang password</string>
+    <string name="qa_password_hide">Itago ang password</string>
+    <string name="qa_password_continue">Magpatuloy</string>
     <string name="action_clear_display">I-clear ang screen</string>
     <string name="action_hold_display">I-freeze ang screen</string>
     <string name="action_multi_select">Pumili ng marami</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">NAKA-SAVE</string>
     <string name="announcements_add_new">+ Bago</string>
     <string name="announcements_no_saved">Wala pang naka-save na anunsyo. Gumawa ng isa at i-tap ang “+ Bago”.</string>
+    <string name="color_picker_invalid_hex">Maglagay ng kulay tulad ng #1A2B3C</string>
+    <string name="cd_decrease">Bawasan ang %1$s</string>
+    <string name="cd_increase">Dagdagan ang %1$s</string>
     <string name="color_picker_title">Pumili ng kulay</string>
     <string name="cd_custom_color">Custom na kulay</string>
     <string name="announcements_preview_placeholder">Ang anunsyo mo</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Wala pang anunsyo. Sumulat ng isa sa tab na Library.</string>
     <string name="service_order_move_up">Ilipat pataas</string>
     <string name="service_order_move_down">Ilipat pababa</string>
+    <string name="service_order_missing">Wala na sa teleponong ito</string>
     <string name="tab_library">Library</string>
     <string name="standalone_title">Ipakita</string>
     <string name="standalone_source">Pinagmulan</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Mag-type ng kahit ano para ipakita</string>
     <string name="quick_text_present">Ipakita</string>
     <string name="quick_text_save">I-save para mamaya</string>
-    <string name="standalone_backdrop_motion">Gumagalaw</string>
-    <string name="standalone_backdrop_no_videos">Wala pang video sa device na ito. Magdagdag sa Higit pa → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Wala pang video sa device na ito. Magdagdag sa tab na Media.</string>
     <string name="standalone_backdrop_videos_need_server">I-on muna ang Browser screen — doon nagmumula ang mga video.</string>
     <string name="standalone_photo_dim">Pagdilim ng larawan</string>
     <string name="standalone_dim_none">Wala</string>

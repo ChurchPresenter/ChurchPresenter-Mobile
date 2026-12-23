@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Захаваць</string>
     <string name="qa_admin_cancel">Скасаваць</string>
     <string name="qa_admin_error_retry">Паўтарыць</string>
+    <string name="qa_password_title">Патрэбен пароль для П&amp;А</string>
+    <string name="qa_password_label">Пароль адміністратара</string>
+    <string name="qa_password_hint">Увядзіце пароль адміністратара з акна аддаленага кіравання П&amp;А на камп’ютары. Калі там пароля няма, праверце API-ключ у Наладах.</string>
+    <string name="qa_password_refused">Камп’ютар не прыняў гэты пароль.</string>
+    <string name="qa_password_show">Паказаць пароль</string>
+    <string name="qa_password_hide">Схаваць пароль</string>
+    <string name="qa_password_continue">Працягнуць</string>
     <string name="action_clear_display">Ачысціць экран</string>
     <string name="action_hold_display">Утрымліваць экран</string>
     <string name="action_multi_select">Выбраць некалькі</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ЗАХАВАНА</string>
     <string name="announcements_add_new">+ Новая</string>
     <string name="announcements_no_saved">Пакуль няма захаваных аб'яў. Складзіце адну і націсніце «+ Новая».</string>
+    <string name="color_picker_invalid_hex">Увядзіце колер, напрыклад #1A2B3C</string>
+    <string name="cd_decrease">Паменшыць: %1$s</string>
+    <string name="cd_increase">Павялічыць: %1$s</string>
     <string name="color_picker_title">Выберыце колер</string>
     <string name="cd_custom_color">Уласны колер</string>
     <string name="announcements_preview_placeholder">Ваша аб'ява</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Аб'яў пакуль няма. Напішыце аб'яву на ўкладцы Бібліятэка.</string>
     <string name="service_order_move_up">Уверх</string>
     <string name="service_order_move_down">Уніз</string>
+    <string name="service_order_missing">Больш няма на гэтым тэлефоне</string>
     <string name="tab_library">Бібліятэка</string>
     <string name="standalone_title">Паказ</string>
     <string name="standalone_source">Крыніца</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Увядзіце любы тэкст для паказу</string>
     <string name="quick_text_present">Паказаць</string>
     <string name="quick_text_save">Захаваць на потым</string>
-    <string name="standalone_backdrop_motion">Рух</string>
-    <string name="standalone_backdrop_no_videos">На гэтай прыладзе пакуль няма відэа. Дадайце іх у Яшчэ → Медыя.</string>
+    <string name="standalone_backdrop_motion">Відэа</string>
+    <string name="standalone_backdrop_no_videos">На гэтай прыладзе пакуль няма відэа. Дадайце іх на ўкладцы «Медыя».</string>
     <string name="standalone_backdrop_videos_need_server">Спачатку ўключыце экран у браўзеры — відэа раздаюцца з яго.</string>
     <string name="standalone_photo_dim">Зацямненне фота</string>
     <string name="standalone_dim_none">Няма</string>

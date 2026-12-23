@@ -33,10 +33,9 @@ fun Modifier.verticalScrollbar(
     minThumbHeight: Dp = 32.dp,
 ): Modifier = composed {
     val thumbColor = AppTheme.colors.text.copy(alpha = 0.25f)
+    // Not "is an item off screen": a last row that is only cut off can be scrolled to as well.
     val needsScrollbar by remember(state) {
-        derivedStateOf {
-            state.layoutInfo.totalItemsCount > state.layoutInfo.visibleItemsInfo.size
-        }
+        derivedStateOf { state.canScrollForward || state.canScrollBackward }
     }
     drawWithContent {
         drawContent()
@@ -44,8 +43,14 @@ fun Modifier.verticalScrollbar(
         val info = state.layoutInfo
         val thumb = lazyListThumb(
             viewportHeight = info.viewportSize.height.toFloat(),
-            scroll = LazyScroll(info.totalItemsCount, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset),
-            visibleItemSizes = info.visibleItemsInfo.map { it.size },
+            scroll = LazyScroll(
+                totalItems = info.totalItemsCount,
+                firstIndex = state.firstVisibleItemIndex,
+                firstOffset = state.firstVisibleItemScrollOffset,
+                padding = info.beforeContentPadding + info.afterContentPadding - info.mainAxisItemSpacing,
+                atEnd = !state.canScrollForward,
+            ),
+            visibleItemSizes = info.visibleItemsInfo.map { it.size + info.mainAxisItemSpacing },
             minThumbHeight = minThumbHeight.toPx(),
         ) ?: return@drawWithContent
         // Trailing edge, not "the right": in a right-to-left locale the
@@ -65,10 +70,9 @@ fun Modifier.verticalScrollbar(
     minThumbHeight: Dp = 32.dp,
 ): Modifier = composed {
     val thumbColor = AppTheme.colors.text.copy(alpha = 0.25f)
+    // Not "is an item off screen": a last row that is only cut off can be scrolled to as well.
     val needsScrollbar by remember(state) {
-        derivedStateOf {
-            state.layoutInfo.totalItemsCount > state.layoutInfo.visibleItemsInfo.size
-        }
+        derivedStateOf { state.canScrollForward || state.canScrollBackward }
     }
     drawWithContent {
         drawContent()
@@ -76,9 +80,15 @@ fun Modifier.verticalScrollbar(
         val info = state.layoutInfo
         val thumb = lazyGridThumb(
             viewportHeight = info.viewportSize.height.toFloat(),
-            scroll = LazyScroll(info.totalItemsCount, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset),
+            scroll = LazyScroll(
+                totalItems = info.totalItemsCount,
+                firstIndex = state.firstVisibleItemIndex,
+                firstOffset = state.firstVisibleItemScrollOffset,
+                padding = info.beforeContentPadding + info.afterContentPadding - info.mainAxisItemSpacing,
+                atEnd = !state.canScrollForward,
+            ),
             visibleRows = info.visibleItemsInfo.map { it.row },
-            visibleHeights = info.visibleItemsInfo.map { it.size.height },
+            visibleHeights = info.visibleItemsInfo.map { it.size.height + info.mainAxisItemSpacing },
             minThumbHeight = minThumbHeight.toPx(),
         ) ?: return@drawWithContent
         drawThumb(thumb, width.toPx(), thumbColor)
@@ -154,16 +164,24 @@ internal fun scrollThumb(
 /**
  * Where a lazy list or grid is scrolled to: how many items it has, the first one
  * on screen, and how far that one has scrolled off the top, in pixels.
+ *
+ * [padding] is what the content is taller by than its items, and [atEnd] whether
+ * there is nothing further down.
  */
-internal data class LazyScroll(val totalItems: Int, val firstIndex: Int, val firstOffset: Int)
+internal data class LazyScroll(
+    val totalItems: Int,
+    val firstIndex: Int,
+    val firstOffset: Int,
+    val padding: Int = 0,
+    val atEnd: Boolean = false,
+)
 
 /**
  * The thumb for a lazy list, or `null` before it has a laid-out viewport or any
  * visible item.
  *
- * The thumb's share of the viewport is the visible items' share of all of them,
- * and its travel is how far the first visible item is through the items that can
- * scroll past, measured in average item heights.
+ * Only the visible items have a height, so the whole list is taken to be as tall
+ * as that many average ones. [visibleItemSizes] include the gap after each.
  */
 internal fun lazyListThumb(
     viewportHeight: Float,
@@ -172,15 +190,8 @@ internal fun lazyListThumb(
     minThumbHeight: Float,
 ): ScrollThumb? {
     if (viewportHeight == 0f || visibleItemSizes.isEmpty()) return null
-    val total = scroll.totalItems.toFloat()
-    val visibleCount = visibleItemSizes.size.toFloat()
-    val avgItemHeight = visibleItemSizes.average().toFloat().coerceAtLeast(1f)
-    val height = max(viewportHeight * (visibleCount / total).coerceIn(0f, 1f), minThumbHeight)
-    val progress = (
-        (scroll.firstIndex + scroll.firstOffset / avgItemHeight) /
-            (total - visibleCount).coerceAtLeast(1f)
-        ).coerceIn(0f, 1f)
-    return ScrollThumb(top = progress * (viewportHeight - height), height = height)
+    val itemHeight = visibleItemSizes.average().toFloat().coerceAtLeast(1f)
+    return estimatedThumb(viewportHeight, scroll, scroll.totalItems, scroll.firstIndex, itemHeight, minThumbHeight)
 }
 
 /**
@@ -189,7 +200,7 @@ internal fun lazyListThumb(
  *
  * Works in rows: the columns are the items sharing the first visible item's row,
  * and a row is as tall as that first item. [visibleRows] and [visibleHeights] are
- * the row and height of each visible item, in order.
+ * the row and height of each visible item, in order; a height includes the gap after it.
  */
 internal fun lazyGridThumb(
     viewportHeight: Float,
@@ -200,15 +211,31 @@ internal fun lazyGridThumb(
 ): ScrollThumb? {
     if (viewportHeight == 0f || visibleRows.isEmpty()) return null
     val firstRow = visibleRows.first()
-    val columns = visibleRows.count { it == firstRow }.toFloat().coerceAtLeast(1f)
+    val columns = visibleRows.count { it == firstRow }
     val rowHeight = visibleHeights.first().toFloat().coerceAtLeast(1f)
-    val totalRows = (scroll.totalItems / columns).coerceAtLeast(1f)
-    val visibleRowCount = (viewportHeight / rowHeight).coerceAtLeast(1f)
-    val height = max(viewportHeight * (visibleRowCount / totalRows).coerceIn(0f, 1f), minThumbHeight)
-    val progress = (
-        (scroll.firstIndex / columns + scroll.firstOffset / rowHeight) /
-            (totalRows - visibleRowCount).coerceAtLeast(1f)
-        ).coerceIn(0f, 1f)
+    val rows = (scroll.totalItems + columns - 1) / columns
+    return estimatedThumb(viewportHeight, scroll, rows, scroll.firstIndex / columns, rowHeight, minThumbHeight)
+}
+
+/** The thumb for [rows] rows of [rowHeight], scrolled to [firstRow]. */
+@Suppress("LongParameterList")
+private fun estimatedThumb(
+    viewportHeight: Float,
+    scroll: LazyScroll,
+    rows: Int,
+    firstRow: Int,
+    rowHeight: Float,
+    minThumbHeight: Float,
+): ScrollThumb {
+    val contentHeight = (rows * rowHeight + scroll.padding).coerceAtLeast(viewportHeight)
+    val height = max(viewportHeight * (viewportHeight / contentHeight), minThumbHeight).coerceAtMost(viewportHeight)
+    // An estimate drifts with uneven rows; the end of the list is known.
+    val progress = if (scroll.atEnd) {
+        1f
+    } else {
+        val scrolled = firstRow * rowHeight + scroll.firstOffset
+        (scrolled / (contentHeight - viewportHeight).coerceAtLeast(1f)).coerceIn(0f, 1f)
+    }
     return ScrollThumb(top = progress * (viewportHeight - height), height = height)
 }
 

@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Uložit</string>
     <string name="qa_admin_cancel">Zrušit</string>
     <string name="qa_admin_error_retry">Zkusit znovu</string>
+    <string name="qa_password_title">Je potřeba heslo pro otázky a odpovědi</string>
+    <string name="qa_password_label">Heslo správce</string>
+    <string name="qa_password_hint">Zadejte heslo správce z okna dálkového ovládání otázek a odpovědí v počítači. Pokud tam žádné není, zkontrolujte API klíč v Nastavení.</string>
+    <string name="qa_password_refused">Počítač toto heslo nepřijal.</string>
+    <string name="qa_password_show">Zobrazit heslo</string>
+    <string name="qa_password_hide">Skrýt heslo</string>
+    <string name="qa_password_continue">Pokračovat</string>
     <string name="action_clear_display">Vymazat obrazovku</string>
     <string name="action_hold_display">Podržet obrazovku</string>
     <string name="action_multi_select">Vybrat více</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ULOŽENÉ</string>
     <string name="announcements_add_new">+ Nové</string>
     <string name="announcements_no_saved">Zatím žádná uložená oznámení. Vytvořte jedno a klepněte na „+ Nové“.</string>
+    <string name="color_picker_invalid_hex">Zadejte barvu, například #1A2B3C</string>
+    <string name="cd_decrease">Snížit: %1$s</string>
+    <string name="cd_increase">Zvýšit: %1$s</string>
     <string name="color_picker_title">Vyberte barvu</string>
     <string name="cd_custom_color">Vlastní barva</string>
     <string name="announcements_preview_placeholder">Vaše oznámení</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Zatím žádná oznámení. Napište nějaké na kartě Knihovna.</string>
     <string name="service_order_move_up">Posunout nahoru</string>
     <string name="service_order_move_down">Posunout dolů</string>
+    <string name="service_order_missing">Už není v tomto telefonu</string>
     <string name="tab_library">Knihovna</string>
     <string name="standalone_title">Promítat</string>
     <string name="standalone_source">Zdroj</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Napište cokoli k zobrazení</string>
     <string name="quick_text_present">Promítnout</string>
     <string name="quick_text_save">Uložit na později</string>
-    <string name="standalone_backdrop_motion">Pohyb</string>
-    <string name="standalone_backdrop_no_videos">V tomto zařízení zatím nejsou žádná videa. Přidejte je v Více → Média.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">V tomto zařízení zatím nejsou žádná videa. Přidejte je na kartě Média.</string>
     <string name="standalone_backdrop_videos_need_server">Nejprve zapněte obrazovku v prohlížeči – videa se poskytují z ní.</string>
     <string name="standalone_photo_dim">Ztmavení fotky</string>
     <string name="standalone_dim_none">Žádné</string>

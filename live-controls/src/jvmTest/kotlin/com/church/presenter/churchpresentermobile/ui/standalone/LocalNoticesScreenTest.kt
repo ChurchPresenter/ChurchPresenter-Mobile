@@ -9,6 +9,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
+import com.church.presenter.churchpresentermobile.ui.UiTags
 import com.church.presenter.churchpresentermobile.ui.awaitThat
 import com.church.presenter.churchpresentermobile.ui.click
 import com.church.presenter.churchpresentermobile.ui.exists
@@ -459,7 +460,13 @@ class LocalNoticesScreenTest {
         val models = fixtures.map { LocalNoticesViewModel(library, it.engine) }
         var shown by mutableStateOf(0)
         showScreen {
-            LocalNoticesScreen(library, fixtures[shown].engine, hasOutput = true, Modifier.padding(1.dp), models[shown])
+            LocalNoticesScreen(
+                library,
+                fixtures[shown].engine,
+                hasOutput = true,
+                modifier = Modifier.padding(1.dp),
+                providedViewModel = models[shown],
+            )
         }
 
         shown = 1
@@ -469,5 +476,70 @@ class LocalNoticesScreenTest {
 
         assertEquals("Coffee in the hall", fixtures[1].liveText)
         assertTrue(fixtures[0].liveText.isNullOrEmpty(), "the presenter left behind shows nothing")
+    }
+
+    // ── Deleting ─────────────────────────────────────────────────────────
+
+    @Test
+    fun deletingAsksFirst() = runComposeUiTest {
+        val library = libraryWith(notice("n1"))
+        showLocalNotices(library, StandaloneFixture().engine)
+
+        click(StandaloneTags.noticeDelete("n1"))
+
+        awaitThat { exists(StandaloneTags.NOTICE_DELETE_CONFIRM) }
+        assertEquals(1, library.announcements.size)
+    }
+
+    @Test
+    fun confirmingDeletesTheNoticeThatWasPressed() = runComposeUiTest {
+        val library = libraryWith(notice("n1"), notice("n2", title = "Offering"))
+        showLocalNotices(library, StandaloneFixture().engine)
+
+        click(StandaloneTags.noticeDelete("n2"))
+        awaitThat { exists(StandaloneTags.NOTICE_DELETE_CONFIRM) }
+        click(StandaloneTags.NOTICE_DELETE_CONFIRM)
+
+        awaitThat { !exists(StandaloneTags.notice("n2")) }
+        assertEquals(listOf("n1"), library.announcements.map { it.id })
+        assertFalse(exists(StandaloneTags.NOTICE_DELETE_CONFIRM))
+    }
+
+    @Test
+    fun cancellingKeepsTheNotice() = runComposeUiTest {
+        val library = libraryWith(notice("n1"))
+        showLocalNotices(library, StandaloneFixture().engine)
+
+        click(StandaloneTags.noticeDelete("n1"))
+        awaitThat { exists(StandaloneTags.NOTICE_DELETE_CANCEL) }
+        click(StandaloneTags.NOTICE_DELETE_CANCEL)
+
+        awaitThat { !exists(StandaloneTags.NOTICE_DELETE_CONFIRM) }
+        assertEquals(1, library.announcements.size)
+    }
+
+    // ── The schedule ─────────────────────────────────────────────────────
+
+    @Test
+    fun addingToTheScheduleHandsOverThatNoticeAndSaysSo() = runComposeUiTest {
+        val added = mutableListOf<String>()
+        showLocalNotices(
+            libraryWith(notice("n1"), notice("n2", title = "Offering")),
+            StandaloneFixture().engine,
+            onAddToSchedule = { added += it.id },
+        )
+
+        click(StandaloneTags.noticeSchedule("n2"))
+
+        assertEquals(listOf("n2"), added)
+        awaitThat { exists(UiTags.TOAST_HOST) && isShowing("schedule") }
+    }
+
+    @Test
+    fun withNoScheduleThereIsNoButtonForIt() = runComposeUiTest {
+        showLocalNotices(libraryWith(notice("n1")), StandaloneFixture().engine)
+
+        assertTrue(exists(StandaloneTags.noticeDelete("n1")))
+        assertFalse(exists(StandaloneTags.noticeSchedule("n1")))
     }
 }

@@ -152,7 +152,7 @@ fun WebScreen(
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 

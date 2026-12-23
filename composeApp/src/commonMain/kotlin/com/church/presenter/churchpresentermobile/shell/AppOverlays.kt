@@ -3,10 +3,8 @@ package com.church.presenter.churchpresentermobile.shell
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.church.presenter.churchpresentermobile.contactOpensOverlay
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
-import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.ui.ContactOverlay
 import com.church.presenter.churchpresentermobile.ui.SettingsScreen
 import com.church.presenter.churchpresentermobile.ui.SetupState
@@ -38,7 +36,7 @@ internal fun AppOverlays(scope: ShellScope, setup: SetupState) {
             },
         )
     }
-    if (navigation.showsContact) ContactOverlay(appVersion, onClose = { navigation.showsContact = false })
+    if (navigation.showsContact) ContactOverlay(appVersion, onClose = navigation::closeContact)
 }
 
 /** Go Live needs somewhere to go: this device's own page, or the desktop. */
@@ -69,12 +67,9 @@ internal class SettingsActions(scope: ShellScope, setup: SetupState) {
     private val shell = scope.shell
 
     val contact: () -> Unit = {
+        // Settings is a dialog, which would cover the form. Closing the form brings it back.
         navigation.closeSettings()
-        if (contactOpensOverlay(scope.tabs)) {
-            navigation.showsContact = true
-        } else {
-            navigation.openTool(MoreDestination.CONTACT)
-        }
+        navigation.showsContact = true
     }
 
     val themePicked: (ThemeMode) -> Unit = { shell.themeMode = it }

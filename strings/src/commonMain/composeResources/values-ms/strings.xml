@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Simpan</string>
     <string name="qa_admin_cancel">Batal</string>
     <string name="qa_admin_error_retry">Cuba lagi</string>
+    <string name="qa_password_title">Kata laluan Soal Jawab diperlukan</string>
+    <string name="qa_password_label">Kata laluan pentadbir</string>
+    <string name="qa_password_hint">Masukkan kata laluan pentadbir daripada tetingkap kawalan jauh Soal Jawab pada komputer. Jika tiada, semak kunci API dalam Tetapan.</string>
+    <string name="qa_password_refused">Komputer tidak menerima kata laluan ini.</string>
+    <string name="qa_password_show">Tunjukkan kata laluan</string>
+    <string name="qa_password_hide">Sembunyikan kata laluan</string>
+    <string name="qa_password_continue">Teruskan</string>
     <string name="action_clear_display">Kosongkan skrin</string>
     <string name="action_hold_display">Bekukan skrin</string>
     <string name="action_multi_select">Pilih beberapa</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">DISIMPAN</string>
     <string name="announcements_add_new">+ Baharu</string>
     <string name="announcements_no_saved">Belum ada pengumuman disimpan. Karang satu dan ketik “+ Baharu”.</string>
+    <string name="color_picker_invalid_hex">Masukkan warna seperti #1A2B3C</string>
+    <string name="cd_decrease">Kurangkan %1$s</string>
+    <string name="cd_increase">Tambah %1$s</string>
     <string name="color_picker_title">Pilih warna</string>
     <string name="cd_custom_color">Warna tersuai</string>
     <string name="announcements_preview_placeholder">Pengumuman anda</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Belum ada pengumuman. Tulis satu dalam tab Pustaka.</string>
     <string name="service_order_move_up">Alih ke atas</string>
     <string name="service_order_move_down">Alih ke bawah</string>
+    <string name="service_order_missing">Tiada lagi pada telefon ini</string>
     <string name="tab_library">Pustaka</string>
     <string name="standalone_title">Paparkan</string>
     <string name="standalone_source">Sumber</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Taip apa sahaja untuk dipaparkan</string>
     <string name="quick_text_present">Paparkan</string>
     <string name="quick_text_save">Simpan untuk kemudian</string>
-    <string name="standalone_backdrop_motion">Gerakan</string>
-    <string name="standalone_backdrop_no_videos">Belum ada video pada peranti ini. Tambah beberapa di Lagi → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Belum ada video pada peranti ini. Tambah beberapa di tab Media.</string>
     <string name="standalone_backdrop_videos_need_server">Hidupkan skrin Pelayar dahulu — video disajikan daripadanya.</string>
     <string name="standalone_photo_dim">Penggelapan foto</string>
     <string name="standalone_dim_none">Tiada</string>

@@ -1,9 +1,7 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,6 +50,7 @@ import com.church.presenter.churchpresentermobile.strings.calendar_tab_ministry
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_presets
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_section
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_songs
+import com.church.presenter.churchpresentermobile.ui.ScrollingChips
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.ChapterPreview
@@ -228,10 +226,7 @@ private fun addLabel(tab: PickerTab, pending: PickedRow?): String = when {
 
 @Composable
 private fun PickerTabRow(tab: PickerTab, onTab: (PickerTab) -> Unit) {
-    Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
-    ) {
+    ScrollingChips {
         PickerTab.entries.forEach { entry ->
             val label = stringResource(
                 when (entry) {

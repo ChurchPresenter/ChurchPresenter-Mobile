@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Enregistrer</string>
     <string name="qa_admin_cancel">Annuler</string>
     <string name="qa_admin_error_retry">Réessayer</string>
+    <string name="qa_password_title">Mot de passe Q&amp;R requis</string>
+    <string name="qa_password_label">Mot de passe administrateur</string>
+    <string name="qa_password_hint">Saisissez le mot de passe administrateur indiqué dans la fenêtre de contrôle à distance Q&amp;R de l’ordinateur. S’il n’y en a pas, vérifiez la clé API dans les Paramètres.</string>
+    <string name="qa_password_refused">L’ordinateur n’a pas accepté ce mot de passe.</string>
+    <string name="qa_password_show">Afficher le mot de passe</string>
+    <string name="qa_password_hide">Masquer le mot de passe</string>
+    <string name="qa_password_continue">Continuer</string>
     <string name="action_clear_display">Effacer l'affichage</string>
     <string name="action_hold_display">Maintenir l'affichage</string>
     <string name="action_multi_select">Sélectionner plusieurs</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">ENREGISTRÉES</string>
     <string name="announcements_add_new">+ Nouvelle</string>
     <string name="announcements_no_saved">Aucune annonce enregistrée pour l'instant. Composez-en une et appuyez sur « + Nouvelle ».</string>
+    <string name="color_picker_invalid_hex">Saisissez une couleur comme #1A2B3C</string>
+    <string name="cd_decrease">Diminuer : %1$s</string>
+    <string name="cd_increase">Augmenter : %1$s</string>
     <string name="color_picker_title">Choisir une couleur</string>
     <string name="cd_custom_color">Couleur personnalisée</string>
     <string name="announcements_preview_placeholder">Votre annonce</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Aucune annonce pour l'instant. Rédigez-en une dans l'onglet Bibliothèque.</string>
     <string name="service_order_move_up">Monter</string>
     <string name="service_order_move_down">Descendre</string>
+    <string name="service_order_missing">N’est plus sur ce téléphone</string>
     <string name="tab_library">Bibliothèque</string>
     <string name="standalone_title">Présenter</string>
     <string name="standalone_source">Source</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Saisissez un texte à afficher</string>
     <string name="quick_text_present">Présenter</string>
     <string name="quick_text_save">Enregistrer pour plus tard</string>
-    <string name="standalone_backdrop_motion">Animé</string>
-    <string name="standalone_backdrop_no_videos">Aucune vidéo sur cet appareil pour l’instant. Ajoutez-en dans Plus → Média.</string>
+    <string name="standalone_backdrop_motion">Vidéo</string>
+    <string name="standalone_backdrop_no_videos">Aucune vidéo sur cet appareil pour l’instant. Ajoutez-en dans l’onglet Média.</string>
     <string name="standalone_backdrop_videos_need_server">Activez d’abord l’écran Navigateur — les vidéos sont servies par celui-ci.</string>
     <string name="standalone_photo_dim">Assombrissement de la photo</string>
     <string name="standalone_dim_none">Aucun</string>

@@ -71,6 +71,13 @@
     <string name="qa_admin_save">Salvesta</string>
     <string name="qa_admin_cancel">Tühista</string>
     <string name="qa_admin_error_retry">Proovi uuesti</string>
+    <string name="qa_password_title">Vaja on K&amp;V parooli</string>
+    <string name="qa_password_label">Administraatori parool</string>
+    <string name="qa_password_hint">Sisesta administraatori parool arvuti K&amp;V kaugjuhtimise aknast. Kui seal parooli pole, kontrolli API-võtit seadetes.</string>
+    <string name="qa_password_refused">Arvuti ei aktsepteerinud seda parooli.</string>
+    <string name="qa_password_show">Näita parooli</string>
+    <string name="qa_password_hide">Peida parool</string>
+    <string name="qa_password_continue">Jätka</string>
 
     <!-- Placeholder Screens -->
     <string name="bible_coming_soon">📖  Piibel — tulekul</string>
@@ -374,6 +381,9 @@
     <string name="announcements_saved_label">SALVESTATUD</string>
     <string name="announcements_add_new">+ Uus</string>
     <string name="announcements_no_saved">Salvestatud teateid veel pole. Koosta üks ja vajuta “+ Uus”.</string>
+    <string name="color_picker_invalid_hex">Sisesta värv, näiteks #1A2B3C</string>
+    <string name="cd_decrease">Vähenda: %1$s</string>
+    <string name="cd_increase">Suurenda: %1$s</string>
     <string name="color_picker_title">Vali värv</string>
     <string name="cd_custom_color">Kohandatud värv</string>
     <string name="announcements_preview_placeholder">Sinu teade</string>
@@ -780,6 +790,7 @@
     <string name="notices_empty">Teateid veel pole. Kirjuta üks vahekaardil Kogu.</string>
     <string name="service_order_move_up">Liiguta üles</string>
     <string name="service_order_move_down">Liiguta alla</string>
+    <string name="service_order_missing">Pole enam selles telefonis</string>
     <string name="tab_library">Kogu</string>
     <string name="standalone_title">Esitle</string>
     <string name="standalone_source">Allikas</string>
@@ -1529,8 +1540,8 @@
     <string name="quick_text_label">Kirjuta midagi kuvamiseks</string>
     <string name="quick_text_present">Esitle</string>
     <string name="quick_text_save">Salvesta hilisemaks</string>
-    <string name="standalone_backdrop_motion">Liikuv</string>
-    <string name="standalone_backdrop_no_videos">Selles seadmes pole veel videoid. Lisa neid menüüs Rohkem → Meedia.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Selles seadmes pole veel videoid. Lisa neid vahekaardil Meedia.</string>
     <string name="standalone_backdrop_videos_need_server">Lülita esmalt sisse brauseri ekraan — videoid jagatakse selle kaudu.</string>
     <string name="standalone_photo_dim">Foto tumendamine</string>
     <string name="standalone_dim_none">Puudub</string>

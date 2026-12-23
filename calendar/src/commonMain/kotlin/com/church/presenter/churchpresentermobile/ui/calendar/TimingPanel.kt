@@ -1,18 +1,15 @@
 package com.church.presenter.churchpresentermobile.ui.calendar
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.calendar.clockText
 import com.church.presenter.churchpresentermobile.calendar.formatDuration
 import com.church.presenter.churchpresentermobile.calendar.minutesOfDay
@@ -47,6 +44,7 @@ import com.church.presenter.churchpresentermobile.strings.calendar_sum_starts_cu
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_blank
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_hold
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_next
+import com.church.presenter.churchpresentermobile.ui.ScrollingChips
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource
@@ -255,12 +253,9 @@ private fun TimingRow(label: String, chips: @Composable () -> Unit) {
             text = label.uppercase(),
             color = colors.muted,
             style = AppTheme.typography.overline,
-            modifier = Modifier.width(56.dp),
+            modifier = Modifier.width(AppTheme.sizes.size64),
         )
-        Row(
-            modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
-        ) { chips() }
+        ScrollingChips(Modifier.weight(1f)) { chips() }
     }
 }
 

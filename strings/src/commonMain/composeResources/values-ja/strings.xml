@@ -223,6 +223,13 @@
     <string name="qa_admin_save">保存</string>
     <string name="qa_admin_cancel">キャンセル</string>
     <string name="qa_admin_error_retry">再試行</string>
+    <string name="qa_password_title">Q&amp;A のパスワードが必要です</string>
+    <string name="qa_password_label">管理者パスワード</string>
+    <string name="qa_password_hint">コンピューターの Q&amp;A リモート画面にある管理者パスワードを入力してください。設定されていない場合は、設定で API キーを確認してください。</string>
+    <string name="qa_password_refused">コンピューターがこのパスワードを受け入れませんでした。</string>
+    <string name="qa_password_show">パスワードを表示</string>
+    <string name="qa_password_hide">パスワードを隠す</string>
+    <string name="qa_password_continue">続ける</string>
     <string name="action_clear_display">画面をクリア</string>
     <string name="action_hold_display">画面を固定</string>
     <string name="action_multi_select">複数選択</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">保存済み</string>
     <string name="announcements_add_new">+ 新規</string>
     <string name="announcements_no_saved">保存されたお知らせはまだありません。作成して「+ 新規」をタップしてください。</string>
+    <string name="color_picker_invalid_hex">#1A2B3C のように色を入力してください</string>
+    <string name="cd_decrease">%1$sを減らす</string>
+    <string name="cd_increase">%1$sを増やす</string>
     <string name="color_picker_title">色を選択</string>
     <string name="cd_custom_color">カスタムカラー</string>
     <string name="announcements_preview_placeholder">お知らせの内容</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">お知らせはまだありません。ライブラリタブで作成してください。</string>
     <string name="service_order_move_up">上へ移動</string>
     <string name="service_order_move_down">下へ移動</string>
+    <string name="service_order_missing">この端末にはもうありません</string>
     <string name="tab_library">ライブラリ</string>
     <string name="standalone_title">表示</string>
     <string name="standalone_source">ソース</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">表示したい内容を入力</string>
     <string name="quick_text_present">表示</string>
     <string name="quick_text_save">後で使うために保存</string>
-    <string name="standalone_backdrop_motion">モーション</string>
-    <string name="standalone_backdrop_no_videos">この端末にはまだ動画がありません。その他 → メディア で追加してください。</string>
+    <string name="standalone_backdrop_motion">動画</string>
+    <string name="standalone_backdrop_no_videos">この端末にはまだ動画がありません。メディアタブで追加してください。</string>
     <string name="standalone_backdrop_videos_need_server">先にブラウザー画面をオンにしてください — 動画はそこから配信されます。</string>
     <string name="standalone_photo_dim">写真の暗さ</string>
     <string name="standalone_dim_none">なし</string>

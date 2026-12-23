@@ -223,6 +223,13 @@
     <string name="qa_admin_save">சேமி</string>
     <string name="qa_admin_cancel">ரத்து</string>
     <string name="qa_admin_error_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="qa_password_title">கேள்வி-பதில் கடவுச்சொல் தேவை</string>
+    <string name="qa_password_label">நிர்வாகி கடவுச்சொல்</string>
+    <string name="qa_password_hint">கணினியில் உள்ள கேள்வி-பதில் தொலைநிலைச் சாளரத்தில் இருக்கும் நிர்வாகி கடவுச்சொல்லை உள்ளிடவும். அங்கு எதுவும் அமைக்கப்படவில்லை என்றால், அமைப்புகளில் API சாவியைச் சரிபார்க்கவும்.</string>
+    <string name="qa_password_refused">கணினி இந்தக் கடவுச்சொல்லை ஏற்கவில்லை.</string>
+    <string name="qa_password_show">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="qa_password_hide">கடவுச்சொல்லை மறை</string>
+    <string name="qa_password_continue">தொடரவும்</string>
     <string name="action_clear_display">திரையை அழி</string>
     <string name="action_hold_display">திரையை நிறுத்து</string>
     <string name="action_multi_select">பலவற்றைத் தேர்ந்தெடு</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">சேமிக்கப்பட்டவை</string>
     <string name="announcements_add_new">+ புதிது</string>
     <string name="announcements_no_saved">இதுவரை சேமித்த அறிவிப்புகள் இல்லை. ஒன்றை உருவாக்கி “+ புதிது” தட்டவும்.</string>
+    <string name="color_picker_invalid_hex">#1A2B3C போன்ற நிறத்தை உள்ளிடவும்</string>
+    <string name="cd_decrease">%1$s குறை</string>
+    <string name="cd_increase">%1$s கூட்டு</string>
     <string name="color_picker_title">நிறத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="cd_custom_color">தனிப்பயன் நிறம்</string>
     <string name="announcements_preview_placeholder">உங்கள் அறிவிப்பு</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">இன்னும் அறிவிப்புகள் இல்லை. நூலகம் தாவலில் ஒன்றை எழுதவும்.</string>
     <string name="service_order_move_up">மேலே நகர்த்து</string>
     <string name="service_order_move_down">கீழே நகர்த்து</string>
+    <string name="service_order_missing">இந்தத் தொலைபேசியில் இப்போது இல்லை</string>
     <string name="tab_library">நூலகம்</string>
     <string name="standalone_title">காட்சி</string>
     <string name="standalone_source">மூலம்</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">காட்ட எதையாவது தட்டச்சு செய்யுங்கள்</string>
     <string name="quick_text_present">காட்சி</string>
     <string name="quick_text_save">பின்னர் பயன்படுத்தச் சேமி</string>
-    <string name="standalone_backdrop_motion">இயக்கம்</string>
-    <string name="standalone_backdrop_no_videos">இந்தச் சாதனத்தில் இன்னும் வீடியோக்கள் இல்லை. மேலும் → ஊடகம் என்பதில் சேர்க்கவும்.</string>
+    <string name="standalone_backdrop_motion">வீடியோ</string>
+    <string name="standalone_backdrop_no_videos">இந்தச் சாதனத்தில் இன்னும் வீடியோக்கள் இல்லை. ஊடகம் தாவலில் சேர்க்கவும்.</string>
     <string name="standalone_backdrop_videos_need_server">முதலில் உலாவித் திரையை இயக்கவும் — வீடியோக்கள் அதிலிருந்தே வழங்கப்படுகின்றன.</string>
     <string name="standalone_photo_dim">புகைப்படத்தை இருளாக்குதல்</string>
     <string name="standalone_dim_none">இல்லை</string>

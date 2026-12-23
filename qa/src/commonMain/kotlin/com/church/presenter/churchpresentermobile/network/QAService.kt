@@ -12,6 +12,7 @@ import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
@@ -34,10 +35,17 @@ class QAService(
         val key = settings.apiKey
         if (key.isNotBlank()) {
             header(ApiConstants.API_KEY_HEADER, key)
-            // The Q&A admin endpoints authenticate via X-QA-Password (checkQaAdmin),
-            // which the server sets equal to the API key when the key is enabled.
-            // Without this the admin routes return 401 "Invalid admin password".
-            header(ApiConstants.QA_ADMIN_PASSWORD_HEADER, key)
+        }
+        // The admin endpoints check the desktop's own Q&A password, or its API key when it has none.
+        // Without this they return 401 "Invalid admin password".
+        val password = settings.qaPassword.ifBlank { key }
+        if (password.isNotBlank()) {
+            if (password.all { it in ' '..'~' }) {
+                header(ApiConstants.QA_ADMIN_PASSWORD_HEADER, password)
+            } else {
+                // Headers are ASCII only; the desktop takes the password in the address too.
+                parameter(ApiConstants.QA_ADMIN_PASSWORD_PARAM, password)
+            }
         }
         identifyDevice(settings)
     }

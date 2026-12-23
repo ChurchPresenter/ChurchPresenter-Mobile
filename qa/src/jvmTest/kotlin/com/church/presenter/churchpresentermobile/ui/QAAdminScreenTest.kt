@@ -8,6 +8,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.network.QAService
@@ -28,9 +31,8 @@ import kotlin.test.assertTrue
  *
  * The board itself is covered in [QABoardTest] and [QAActionsTest], composed
  * directly. What only exists here is the wrapper — the spinner, the failure
- * message and the retry that has to actually ask again, because a Q&A tab stuck
- * on a stale 401 after the operator has just entered the API key is the failure
- * this screen was given a retry for.
+ * message, the retry that has to actually ask again, and the password form shown
+ * when the desktop guards its questions with one.
  */
 @OptIn(ExperimentalTestApi::class)
 class QAAdminScreenTest {
@@ -48,6 +50,8 @@ class QAAdminScreenTest {
         var status: HttpStatusCode = HttpStatusCode.OK,
         var statusBody: String,
         var questionsBody: String,
+        /** Its Q&A password, or null when it has none. */
+        val password: String? = null,
     ) {
         val requests = mutableListOf<String>()
 
@@ -57,6 +61,8 @@ class QAAdminScreenTest {
                 requests += path
                 if (status != HttpStatusCode.OK) {
                     respond("nope", status)
+                } else if (password != null && request.headers["X-QA-Password"] != password) {
+                    respond("nope", HttpStatusCode.Unauthorized)
                 } else if (path.endsWith("/status")) {
                     respond(statusBody)
                 } else {
@@ -68,7 +74,8 @@ class QAAdminScreenTest {
 
     private fun desktop(
         status: HttpStatusCode = HttpStatusCode.OK,
-    ) = FakeQaDesktop(status = status, statusBody = statusJson, questionsBody = questionsJson)
+        password: String? = null,
+    ) = FakeQaDesktop(status, statusBody = statusJson, questionsBody = questionsJson, password)
 
     private var settingsSaveToken by mutableIntStateOf(0)
 
@@ -146,21 +153,21 @@ class QAAdminScreenTest {
 
     @Test
     fun aRefusedLoadIsReported() = runComposeUiTest {
-        showQa(desktop(status = HttpStatusCode.Unauthorized))
+        showQa(desktop(status = HttpStatusCode.InternalServerError))
 
         awaitThat { exists(UiTags.QA_ERROR) }
     }
 
     @Test
     fun aRefusedLoadOffersARetry() = runComposeUiTest {
-        showQa(desktop(status = HttpStatusCode.Unauthorized))
+        showQa(desktop(status = HttpStatusCode.InternalServerError))
 
         awaitThat { exists(UiTags.QA_RETRY) }
     }
 
     @Test
     fun aRefusedLoadShowsNoBoard() = runComposeUiTest {
-        showQa(desktop(status = HttpStatusCode.Unauthorized))
+        showQa(desktop(status = HttpStatusCode.InternalServerError))
 
         awaitThat { exists(UiTags.QA_ERROR) }
         assertFalse(exists(UiTags.qaTab(0)))
@@ -178,7 +185,7 @@ class QAAdminScreenTest {
 
     @Test
     fun retryingAsksTheDesktopAgain() = runComposeUiTest {
-        val backend = desktop(status = HttpStatusCode.Unauthorized)
+        val backend = desktop(status = HttpStatusCode.InternalServerError)
         showQa(backend)
         awaitThat { exists(UiTags.QA_RETRY) }
         val before = backend.requests.size
@@ -190,9 +197,8 @@ class QAAdminScreenTest {
 
     @Test
     fun aRecoveredRetryShowsTheBoard() = runComposeUiTest {
-        // Exactly the API-key case: the key was wrong, the operator fixed it,
-        // and the tab must not stay on the old failure.
-        val backend = desktop(status = HttpStatusCode.Unauthorized)
+        // The desktop is back, and the tab must not stay on the old failure.
+        val backend = desktop(status = HttpStatusCode.InternalServerError)
         showQa(backend)
         awaitThat { exists(UiTags.QA_ERROR) }
 
@@ -204,7 +210,7 @@ class QAAdminScreenTest {
 
     @Test
     fun aRecoveredRetryClearsTheError() = runComposeUiTest {
-        val backend = desktop(status = HttpStatusCode.Unauthorized)
+        val backend = desktop(status = HttpStatusCode.InternalServerError)
         showQa(backend)
         awaitThat { exists(UiTags.QA_ERROR) }
 
@@ -212,6 +218,52 @@ class QAAdminScreenTest {
         click(UiTags.QA_RETRY)
 
         awaitThat { !exists(UiTags.QA_ERROR) }
+    }
+
+    // ── When the desktop wants its password ──────────────────────────────
+
+    @Test
+    fun aRefusedLoadAsksForThePassword() = runComposeUiTest {
+        showQa(desktop(status = HttpStatusCode.Unauthorized))
+
+        awaitThat { exists(UiTags.QA_PASSWORD) }
+        assertFalse(exists(UiTags.QA_ERROR))
+        assertFalse(exists(UiTags.qaTab(0)))
+    }
+
+    @Test
+    fun aBlankPasswordCannotBeSent() = runComposeUiTest {
+        showQa(desktop(status = HttpStatusCode.Unauthorized))
+        awaitThat { exists(UiTags.QA_PASSWORD) }
+
+        onNodeWithTag(UiTags.QA_PASSWORD_SUBMIT).assertIsNotEnabled()
+        type(UiTags.QA_PASSWORD, "secret")
+        onNodeWithTag(UiTags.QA_PASSWORD_SUBMIT).assertIsEnabled()
+    }
+
+    @Test
+    fun theRightPasswordOpensTheBoard() = runComposeUiTest {
+        val backend = desktop(password = "secret")
+        showQa(backend)
+        awaitThat { exists(UiTags.QA_PASSWORD) }
+
+        type(UiTags.QA_PASSWORD, "secret")
+        click(UiTags.QA_PASSWORD_SUBMIT)
+
+        awaitThat { exists(UiTags.qaCard("q1")) }
+        assertFalse(exists(UiTags.QA_PASSWORD))
+    }
+
+    @Test
+    fun aWrongPasswordSaysSoAndAsksAgain() = runComposeUiTest {
+        showQa(desktop(password = "secret"))
+        awaitThat { exists(UiTags.QA_PASSWORD) }
+
+        type(UiTags.QA_PASSWORD, "guess")
+        click(UiTags.QA_PASSWORD_SUBMIT)
+
+        awaitThat { isShowing("accept this password") }
+        assertTrue(exists(UiTags.QA_PASSWORD))
     }
 
     // ── After a settings save ────────────────────────────────────────────
@@ -239,7 +291,7 @@ class QAAdminScreenTest {
         // The key the operator just entered is why this reload exists.
         val backend = desktop(status = HttpStatusCode.Unauthorized)
         showQa(backend)
-        awaitThat { exists(UiTags.QA_ERROR) }
+        awaitThat { exists(UiTags.QA_PASSWORD) }
 
         backend.status = HttpStatusCode.OK
         settingsSaveToken++

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
+import com.church.presenter.churchpresentermobile.present.videoPreviewOf
 import io.ktor.utils.io.writeFully
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readBytes
@@ -142,7 +143,7 @@ internal fun fileSizeAt(path: String): Long =
  */
 @OptIn(ExperimentalForeignApi::class)
 internal fun streamingPickedFile(name: String, path: String, size: Long, deleteAfter: Boolean = false) =
-    PickedMediaFile(name, size) { channel, onProgress ->
+    PickedMediaFile(name, size, preview = { videoPreviewOf(path) }) { channel, onProgress ->
         val handle = NSFileHandle.fileHandleForReadingAtPath(path)
             ?: error("Could not open the selected file")
         try {

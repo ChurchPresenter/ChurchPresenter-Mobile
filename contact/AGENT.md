@@ -10,14 +10,14 @@ team.
 | Name | Kind | What it is for |
 |---|---|---|
 | `ContactScreen` | Composable | the form |
-| `ContactOverlay` | Composable | the form over the whole app, where there is no tab to put it in |
+| `ContactOverlay` | Composable | the form over the whole app |
 
 ## What's inside
 
 | Where | What it holds |
 |---|---|
 | `ui/ContactScreen.kt` | the form. Start here |
-| `ui/ContactOverlay.kt` | the form over the whole app, for a mode with no tab to put it in |
+| `ui/ContactOverlay.kt` | the form over the whole app, with a Back arrow |
 | `viewmodel/ContactViewModel.kt` | what was typed, when it may be sent, and what came back |
 | `network/ContactReporter.kt` | the POST to the website, and what each answer means |
 

@@ -22,7 +22,6 @@ import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.model.BibleBook
-import com.church.presenter.churchpresentermobile.model.MoreDestination
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.testutil.FakeOutputSink
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -290,7 +289,7 @@ class ShellHandedOverTest {
     }
 
     @Test
-    fun contactFromSettingsOpensWhereTheModeKeepsIt() = runComposeUiTest {
+    fun contactFromSettingsOpensInEveryMode() = runComposeUiTest {
         var mode by mutableStateOf(AppMode.REMOTE)
         val setups = both.map { SetupState(it.settings, offersModes = true, showSplash = false) }
         both.forEach { it.navigation.openSettings(SettingsSection.ABOUT) }
@@ -300,10 +299,8 @@ class ShellHandedOverTest {
         awaitThat { exists(UiTags.SETTINGS_CONTACT) }
         click(UiTags.SETTINGS_CONTACT)
         awaitThat { !both[0].navigation.showsSettings }
-        assertEquals(MoreDestination.CONTACT, both[0].navigation.moreDestination)
-        assertFalse(both[0].navigation.showsContact)
+        assertTrue(both[0].navigation.showsContact)
 
-        // Calendar has no More tab to hold it.
         mode = AppMode.CALENDAR
         handOver()
         awaitThat { exists(UiTags.SETTINGS_CONTACT) }

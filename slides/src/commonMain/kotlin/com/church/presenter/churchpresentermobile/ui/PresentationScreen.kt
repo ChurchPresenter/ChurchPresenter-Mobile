@@ -227,7 +227,7 @@ fun PresentationScreen(
             modifier = Modifier.align(Alignment.BottomEnd),
         )
 
-        TopToastHost(toastState)
+        BottomToastHost(toastState, besideButtons = true)
 
         // Non-dismissible upload overlay — shown until the upload completes
         if (isUploading) {

@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.ui.standalone
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -27,25 +29,40 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
+import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
+import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
+import com.church.presenter.churchpresentermobile.composables.model.IconButtonSize
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_campaign
+import com.church.presenter.churchpresentermobile.icons.ic_delete_outline_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_delete_outlined
+import com.church.presenter.churchpresentermobile.icons.ic_playlist_add
 import com.church.presenter.churchpresentermobile.icons.ic_wifi
 import com.church.presenter.churchpresentermobile.library.LibraryRepository
 import com.church.presenter.churchpresentermobile.model.LibraryValidation
+import com.church.presenter.churchpresentermobile.model.LocalAnnouncement
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_add_to_schedule
+import com.church.presenter.churchpresentermobile.strings.action_cancel
 import com.church.presenter.churchpresentermobile.strings.action_clear_display
 import com.church.presenter.churchpresentermobile.strings.action_go_live
+import com.church.presenter.churchpresentermobile.strings.cd_delete
+import com.church.presenter.churchpresentermobile.strings.library_delete
+import com.church.presenter.churchpresentermobile.strings.library_delete_confirm_body
+import com.church.presenter.churchpresentermobile.strings.library_delete_confirm_title
 import com.church.presenter.churchpresentermobile.strings.notices_empty
 import com.church.presenter.churchpresentermobile.strings.quick_text_label
 import com.church.presenter.churchpresentermobile.strings.quick_text_present
 import com.church.presenter.churchpresentermobile.strings.quick_text_save
 import com.church.presenter.churchpresentermobile.strings.standalone_no_output
+import com.church.presenter.churchpresentermobile.ui.BottomToastHost
+import com.church.presenter.churchpresentermobile.ui.addToScheduleWithToast
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalNoticesViewModel
@@ -67,6 +84,8 @@ fun LocalNoticesScreen(
     presenter: StandaloneEngine?,
     hasOutput: Boolean,
     modifier: Modifier = Modifier,
+    /** Adds a notice to the service's running order; null leaves the button out. */
+    onAddToSchedule: ((LocalAnnouncement) -> Unit)? = null,
     /** Supplied by tests only; the screen owns its own otherwise. */
     providedViewModel: LocalNoticesViewModel? = null,
 ) {
@@ -76,57 +95,108 @@ fun LocalNoticesScreen(
     val notices by vm.notices.collectAsState()
     val liveId by vm.liveId.collectAsState()
 
-    Column(
-        modifier = modifier.fillMaxSize().background(colors.background),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
-    ) {
-        if (!hasOutput) {
-            Text(
-                text = stringResource(Res.string.standalone_no_output),
-                color = colors.muted,
-                style = AppTheme.typography.caption,
-                modifier = Modifier
-                    .padding(start = AppTheme.spacing.spacing16, top = AppTheme.spacing.spacing16)
-                    .testTag(StandaloneTags.NO_OUTPUT),
-            )
-        }
-
-        QuickText(
-            onPresent = vm::presentNow,
-            onSave = vm::saveForLater,
-            onClear = vm::clear,
-            isLive = liveId == QUICK_TEXT_ID,
+    val toastState = remember { ToastHostState() }
+    val schedule = addToScheduleWithToast(toastState, onAddToSchedule, ::noticeTitle)
+    var pendingDelete by remember { mutableStateOf<LocalAnnouncement?>(null) }
+    pendingDelete?.let { notice ->
+        DeleteNoticeDialog(
+            name = noticeTitle(notice),
+            onConfirm = {
+                vm.delete(notice)
+                pendingDelete = null
+            },
+            onDismiss = { pendingDelete = null },
         )
+    }
 
-        if (notices.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.notices_empty),
-                color = colors.muted,
-                style = AppTheme.typography.caption,
-                modifier = Modifier.padding(AppTheme.spacing.spacing16).testTag(StandaloneTags.NOTICES_EMPTY),
-            )
-            return@Column
-        }
-
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(AppTheme.spacing.spacing16),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+    Box(modifier) {
+        Column(
+            modifier = Modifier.fillMaxSize().background(colors.background),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
         ) {
-            items(notices, key = { it.id }) { notice ->
-                NoticeRow(
-                    title = notice.title.ifBlank { notice.body.lineSequence().first() },
-                    subtitle = notice.body.lineSequence().firstOrNull().orEmpty(),
-                    isLive = notice.id == liveId,
-                    onProject = { vm.project(notice) },
-                    onClear = { vm.clear() },
-                    modifier = Modifier.testTag(StandaloneTags.notice(notice.id)),
-                    projectModifier = Modifier.testTag(StandaloneTags.noticeProject(notice.id)),
-                    clearModifier = Modifier.testTag(StandaloneTags.noticeClear(notice.id)),
+            if (!hasOutput) {
+                Text(
+                    text = stringResource(Res.string.standalone_no_output),
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
+                    modifier = Modifier
+                        .padding(start = AppTheme.spacing.spacing16, top = AppTheme.spacing.spacing16)
+                        .testTag(StandaloneTags.NO_OUTPUT),
                 )
             }
+
+            QuickText(
+                onPresent = vm::presentNow,
+                onSave = vm::saveForLater,
+                onClear = vm::clear,
+                isLive = liveId == QUICK_TEXT_ID,
+            )
+
+            if (notices.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.notices_empty),
+                    color = colors.muted,
+                    style = AppTheme.typography.caption,
+                    modifier = Modifier.padding(AppTheme.spacing.spacing16).testTag(StandaloneTags.NOTICES_EMPTY),
+                )
+                return@Column
+            }
+
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(AppTheme.spacing.spacing16),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+            ) {
+                items(notices, key = { it.id }) { notice ->
+                    NoticeRow(
+                        title = noticeTitle(notice),
+                        subtitle = notice.body.lineSequence().firstOrNull().orEmpty(),
+                        isLive = notice.id == liveId,
+                        onProject = { vm.project(notice) },
+                        onClear = { vm.clear() },
+                        onAddToSchedule = schedule?.let { add -> { add(notice) } },
+                        onDelete = { pendingDelete = notice },
+                        modifier = Modifier.testTag(StandaloneTags.notice(notice.id)),
+                        projectModifier = Modifier.testTag(StandaloneTags.noticeProject(notice.id)),
+                        clearModifier = Modifier.testTag(StandaloneTags.noticeClear(notice.id)),
+                        scheduleModifier = Modifier.testTag(StandaloneTags.noticeSchedule(notice.id)),
+                        deleteModifier = Modifier.testTag(StandaloneTags.noticeDelete(notice.id)),
+                    )
+                }
+            }
         }
+        BottomToastHost(toastState)
     }
+}
+
+private fun noticeTitle(notice: LocalAnnouncement): String =
+    notice.title.ifBlank { notice.body.lineSequence().first() }
+
+@Composable
+private fun DeleteNoticeDialog(name: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        title = stringResource(Res.string.library_delete_confirm_title),
+        onDismissRequest = onDismiss,
+        confirm = {
+            StandardButton(
+                text = stringResource(Res.string.library_delete),
+                onClick = onConfirm,
+                modifier = Modifier.testTag(StandaloneTags.NOTICE_DELETE_CONFIRM),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Critical,
+            )
+        },
+        text = "$name\n\n" + stringResource(Res.string.library_delete_confirm_body),
+        dismiss = {
+            StandardButton(
+                text = stringResource(Res.string.action_cancel),
+                onClick = onDismiss,
+                modifier = Modifier.testTag(StandaloneTags.NOTICE_DELETE_CANCEL),
+                hierarchy = ButtonHierarchy.Tertiary,
+                intent = ButtonIntent.Neutral,
+            )
+        },
+    )
 }
 
 /**
@@ -198,9 +268,13 @@ private fun NoticeRow(
     isLive: Boolean,
     onProject: () -> Unit,
     onClear: () -> Unit,
+    onAddToSchedule: (() -> Unit)?,
+    onDelete: () -> Unit,
     modifier: Modifier,
     projectModifier: Modifier,
     clearModifier: Modifier,
+    scheduleModifier: Modifier,
+    deleteModifier: Modifier,
 ) {
     val colors = LocalAppColors.current
     Column(
@@ -242,6 +316,24 @@ private fun NoticeRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
+            Row {
+                if (onAddToSchedule != null) {
+                    IconButton(
+                        icon = vectorResource(IconsRes.drawable.ic_playlist_add),
+                        contentDescription = stringResource(Res.string.action_add_to_schedule),
+                        onClick = onAddToSchedule,
+                        modifier = scheduleModifier,
+                        size = IconButtonSize.ExtraSmall,
+                    )
+                }
+                IconButton(
+                    icon = vectorResource(IconsRes.drawable.ic_delete_outline_outlined),
+                    contentDescription = stringResource(Res.string.cd_delete),
+                    onClick = onDelete,
+                    modifier = deleteModifier,
+                    size = IconButtonSize.ExtraSmall,
+                )
             }
         }
         Row(

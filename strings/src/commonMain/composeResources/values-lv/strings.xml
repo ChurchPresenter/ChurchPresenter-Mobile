@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Saglabāt</string>
     <string name="qa_admin_cancel">Atcelt</string>
     <string name="qa_admin_error_retry">Mēģināt vēlreiz</string>
+    <string name="qa_password_title">Nepieciešama jautājumu parole</string>
+    <string name="qa_password_label">Administratora parole</string>
+    <string name="qa_password_hint">Ievadiet administratora paroli no jautājumu attālās vadības loga datorā. Ja tur tā nav iestatīta, pārbaudiet API atslēgu iestatījumos.</string>
+    <string name="qa_password_refused">Dators nepieņēma šo paroli.</string>
+    <string name="qa_password_show">Rādīt paroli</string>
+    <string name="qa_password_hide">Slēpt paroli</string>
+    <string name="qa_password_continue">Turpināt</string>
     <string name="action_clear_display">Notīrīt ekrānu</string>
     <string name="action_hold_display">Iesaldēt ekrānu</string>
     <string name="action_multi_select">Atlasīt vairākus</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">SAGLABĀTIE</string>
     <string name="announcements_add_new">+ Jauns</string>
     <string name="announcements_no_saved">Vēl nav saglabātu paziņojumu. Izveidojiet vienu un pieskarieties “+ Jauns”.</string>
+    <string name="color_picker_invalid_hex">Ievadiet krāsu, piemēram, #1A2B3C</string>
+    <string name="cd_decrease">Samazināt: %1$s</string>
+    <string name="cd_increase">Palielināt: %1$s</string>
     <string name="color_picker_title">Izvēlieties krāsu</string>
     <string name="cd_custom_color">Pielāgota krāsa</string>
     <string name="announcements_preview_placeholder">Jūsu paziņojums</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Vēl nav paziņojumu. Uzrakstiet vienu cilnē Bibliotēka.</string>
     <string name="service_order_move_up">Pārvietot uz augšu</string>
     <string name="service_order_move_down">Pārvietot uz leju</string>
+    <string name="service_order_missing">Vairs nav šajā tālrunī</string>
     <string name="tab_library">Bibliotēka</string>
     <string name="standalone_title">Rādīt</string>
     <string name="standalone_source">Avots</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Ierakstiet jebko, ko rādīt</string>
     <string name="quick_text_present">Rādīt</string>
     <string name="quick_text_save">Saglabāt vēlākam</string>
-    <string name="standalone_backdrop_motion">Kustība</string>
-    <string name="standalone_backdrop_no_videos">Šajā ierīcē vēl nav video. Pievienojiet tos sadaļā Vairāk → Multivide.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Šajā ierīcē vēl nav video. Pievienojiet tos cilnē Multivide.</string>
     <string name="standalone_backdrop_videos_need_server">Vispirms ieslēdziet pārlūka ekrānu — video tiek pasniegti no tā.</string>
     <string name="standalone_photo_dim">Fotoattēla aptumšošana</string>
     <string name="standalone_dim_none">Nav</string>

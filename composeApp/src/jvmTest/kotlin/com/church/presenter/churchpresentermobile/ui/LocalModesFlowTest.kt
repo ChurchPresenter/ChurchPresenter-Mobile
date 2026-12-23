@@ -149,7 +149,7 @@ class LocalModesFlowTest {
         showApp()
         plan("Amazing Grace")
         click(UiTags.tab(AppTab.MORE))
-        awaitTag(UiTags.moreRow(MoreDestination.CONTACT))
+        awaitTag(UiTags.moreRow(MoreDestination.REPORT))
         click(UiTags.HEADER_MENU)
         awaitTag(UiTags.orderRow(0))
 
@@ -207,16 +207,15 @@ class LocalModesFlowTest {
     }
 
     @Test
-    fun contactUsInSettingsOpensTheFormBehindMore() = onPhone {
+    fun contactUsInSettingsOpensTheFormAndComesBackToSettings() = onPhone {
         showApp()
         openSettingsPage(SettingsSection.ABOUT)
 
         click(UiTags.SETTINGS_CONTACT)
 
         awaitTag(UiTags.CONTACT_MESSAGE)
-        assertFalse(exists(UiTags.CONTACT_OVERLAY), "More is there to hold it")
         click(UiTags.HEADER_BACK)
-        awaitTag(UiTags.moreRow(MoreDestination.CONTACT))
+        awaitTag(UiTags.SETTINGS_CONTACT_ROW)
     }
 
     @Test
@@ -229,7 +228,7 @@ class LocalModesFlowTest {
         click(UiTags.HEADER_BACK)
 
         awaitGone(UiTags.CONTACT_OVERLAY)
-        assertTrue(exists(UiTags.HEADER_SETTINGS))
+        awaitTag(UiTags.SETTINGS_CONTACT_ROW)
     }
 
     // ── The tablet's shell ───────────────────────────────────────────────────
@@ -344,5 +343,37 @@ class LocalModesFlowTest {
 
         /** `:statistics` likewise: the report on a device that has projected nothing. */
         const val REPORT_EMPTY = "report:empty"
+    }
+
+    @Test
+    fun aNoticeDeletedAfterItWasScheduledSaysSoOnTheRunningOrder() = onPhone {
+        showApp()
+        click(UiTags.tab(AppTab.ANNOUNCEMENTS))
+        awaitTag(StandaloneTags.QUICK_TEXT)
+        type(StandaloneTags.QUICK_TEXT, "Coffee in the hall")
+        click(StandaloneTags.QUICK_TEXT_SAVE)
+        pressNotice(":schedule")
+
+        click(UiTags.HEADER_MENU)
+        awaitTag(UiTags.orderRow(0))
+        assertFalse(isShowing("No longer on this phone"))
+        click(UiTags.orderRow(0))
+        awaitTag(StandaloneTags.QUICK_TEXT)
+
+        pressNotice(":delete")
+        awaitTag(StandaloneTags.NOTICE_DELETE_CONFIRM)
+        click(StandaloneTags.NOTICE_DELETE_CONFIRM)
+        awaitThat { isShowing("No longer on this phone") }
+    }
+
+    /** Presses the button ending in [action] on the only notice there is; its id was made up as it was saved. */
+    private fun ComposeUiTest.pressNotice(action: String) {
+        val button = SemanticsMatcher("a notice's $action") {
+            val tag = it.config.getOrNull(SemanticsProperties.TestTag).orEmpty()
+            tag.startsWith(StandaloneTags.notice("")) && tag.endsWith(action)
+        }
+        awaitThat { onAllNodes(button, useUnmergedTree = true).fetchSemanticsNodes().size == 1 }
+        onNode(button, useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
     }
 }

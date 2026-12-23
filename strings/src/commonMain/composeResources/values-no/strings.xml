@@ -223,6 +223,13 @@
     <string name="qa_admin_save">Lagre</string>
     <string name="qa_admin_cancel">Avbryt</string>
     <string name="qa_admin_error_retry">Prøv igjen</string>
+    <string name="qa_password_title">Passord for spørsmål kreves</string>
+    <string name="qa_password_label">Administratorpassord</string>
+    <string name="qa_password_hint">Skriv inn administratorpassordet fra fjernstyringsvinduet for spørsmål på datamaskinen. Hvis det ikke er satt noe der, sjekk API-nøkkelen i Innstillinger.</string>
+    <string name="qa_password_refused">Datamaskinen godtok ikke dette passordet.</string>
+    <string name="qa_password_show">Vis passord</string>
+    <string name="qa_password_hide">Skjul passord</string>
+    <string name="qa_password_continue">Fortsett</string>
     <string name="action_clear_display">Tøm skjermen</string>
     <string name="action_hold_display">Frys skjermen</string>
     <string name="action_multi_select">Velg flere</string>
@@ -357,6 +364,9 @@
     <string name="announcements_saved_label">LAGREDE</string>
     <string name="announcements_add_new">+ Ny</string>
     <string name="announcements_no_saved">Ingen lagrede kunngjøringer ennå. Lag en og trykk «+ Ny».</string>
+    <string name="color_picker_invalid_hex">Skriv inn en farge, for eksempel #1A2B3C</string>
+    <string name="cd_decrease">Reduser %1$s</string>
+    <string name="cd_increase">Øk %1$s</string>
     <string name="color_picker_title">Velg en farge</string>
     <string name="cd_custom_color">Egen farge</string>
     <string name="announcements_preview_placeholder">Kunngjøringen din</string>
@@ -749,6 +759,7 @@
     <string name="notices_empty">Ingen kunngjøringer ennå. Skriv en i Bibliotek-fanen.</string>
     <string name="service_order_move_up">Flytt opp</string>
     <string name="service_order_move_down">Flytt ned</string>
+    <string name="service_order_missing">Ikke lenger på denne telefonen</string>
     <string name="tab_library">Bibliotek</string>
     <string name="standalone_title">Vis</string>
     <string name="standalone_source">Kilde</string>
@@ -1498,8 +1509,8 @@
     <string name="quick_text_label">Skriv hva som helst for å vise det</string>
     <string name="quick_text_present">Vis</string>
     <string name="quick_text_save">Lagre til senere</string>
-    <string name="standalone_backdrop_motion">Bevegelse</string>
-    <string name="standalone_backdrop_no_videos">Ingen videoer på denne enheten ennå. Legg til noen under Mer → Media.</string>
+    <string name="standalone_backdrop_motion">Video</string>
+    <string name="standalone_backdrop_no_videos">Ingen videoer på denne enheten ennå. Legg til noen i Media-fanen.</string>
     <string name="standalone_backdrop_videos_need_server">Slå på nettleserskjermen først — videoene hentes derfra.</string>
     <string name="standalone_photo_dim">Bildedemping</string>
     <string name="standalone_dim_none">Ingen</string>

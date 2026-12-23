@@ -45,10 +45,14 @@ internal fun TabScreen(tab: AppTab, scope: ShellScope, pane: PaneActions) {
 private fun LocalMediaTab(scope: ShellScope, pane: PaneActions) {
     val presentation = scope.dependencies.presentation
     val outputs by presentation.outputs.statuses.collectAsState()
+    val pending = scope.navigation.pending
     LocalMediaScreen(
         library = presentation.videos,
         transport = presentation.videoTransport,
         engine = presentation.engine,
+        openVideoId = pending.localVideoId,
+        onVideoOpened = { pending.localVideoId = null },
+        onAddToSchedule = scope.dependencies.stores.serviceOrder::add,
         phoneSoundAvailable = !soundIsOnTheDisplay(getPlatform().os, outputs),
         twoPane = scope.window.twoPane,
         onMenu = pane.onMenu,
@@ -69,6 +73,7 @@ private fun NoticesTab(scope: ShellScope) {
         repository = scope.dependencies.stores.library,
         presenter = presentation.engine,
         hasOutput = outputs.any { it.isAttached },
+        onAddToSchedule = scope.dependencies.stores.serviceOrder::add,
         modifier = Modifier.fillMaxSize(),
     )
 }

@@ -45,25 +45,18 @@ import com.church.presenter.churchpresentermobile.icons.ic_chat_bubble_outline_o
 import com.church.presenter.churchpresentermobile.icons.ic_draw_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_image_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import com.church.presenter.churchpresentermobile.icons.ic_mail_outline_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_menu_book_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_public_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_star_outline_outlined
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.MoreDestination
-import com.church.presenter.churchpresentermobile.openUrl
-import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.announcements_title
-import com.church.presenter.churchpresentermobile.strings.contact_us_title
 import com.church.presenter.churchpresentermobile.strings.more_announcements_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_announcements_title
 import com.church.presenter.churchpresentermobile.strings.more_calendar_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_calendar_title
 import com.church.presenter.churchpresentermobile.strings.more_canvas_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_canvas_title
-import com.church.presenter.churchpresentermobile.strings.more_contact_subtitle
-import com.church.presenter.churchpresentermobile.strings.more_contact_title
 import com.church.presenter.churchpresentermobile.strings.more_dictionary_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_dictionary_title
 import com.church.presenter.churchpresentermobile.strings.more_new_badge
@@ -73,8 +66,6 @@ import com.church.presenter.churchpresentermobile.strings.more_photos_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_photos_title
 import com.church.presenter.churchpresentermobile.strings.more_qa_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_qa_title
-import com.church.presenter.churchpresentermobile.strings.more_rate_subtitle
-import com.church.presenter.churchpresentermobile.strings.more_rate_title
 import com.church.presenter.churchpresentermobile.strings.more_report_subtitle
 import com.church.presenter.churchpresentermobile.strings.more_report_title
 import com.church.presenter.churchpresentermobile.strings.more_screen_subtitle
@@ -99,7 +90,7 @@ private data class MoreEntry(
     val tag: String,
     /** A small tag after the title — `New` on a tool that has just arrived. */
     val badge: String? = null,
-    /** Run instead of opening a destination — the store link, which leaves the app. */
+    /** Run instead of opening a destination — the receiver, which takes over the device. */
     val action: (() -> Unit)? = null,
 )
 
@@ -124,9 +115,6 @@ private data class MoreEntry(
  *   to a single session.
  * @param onBadgesShown Told which of [newBadges] were on screen, so they can be
  *   left off next session.
- * @param rateUrl The store page the "Rate the app" tile opens; null hides the
- *   tile. A parameter so tests, whose targets have no store, can show it.
- * @param onRate Opens [rateUrl]. A parameter so a test can see the tap.
  */
 @Composable
 fun MoreScreen(
@@ -137,8 +125,6 @@ fun MoreScreen(
     tablet: Boolean = false,
     newBadges: Set<MoreDestination> = NewFeatures,
     onBadgesShown: (Set<MoreDestination>) -> Unit = {},
-    rateUrl: String? = storeReviewUrl,
-    onRate: (String) -> Unit = ::openUrl,
     onUseAsScreen: (() -> Unit)? = LocalUseAsScreen.current,
 ) {
     val available = MoreDestination.forMode(mode, tablet)
@@ -206,14 +192,7 @@ fun MoreScreen(
             vectorResource(IconsRes.drawable.ic_bar_chart_outlined),
             UiTags.moreRow(MoreDestination.REPORT),
         ),
-        MoreEntry(
-            MoreDestination.CONTACT,
-            stringResource(Res.string.more_contact_title),
-            stringResource(Res.string.more_contact_subtitle),
-            vectorResource(IconsRes.drawable.ic_mail_outline_outlined),
-            UiTags.moreRow(MoreDestination.CONTACT),
-        ),
-    ).filter { it.destination in available } + listOfNotNull(screenEntry(onUseAsScreen), rateEntry(rateUrl, onRate))
+    ).filter { it.destination in available } + listOfNotNull(screenEntry(onUseAsScreen))
     MoreGrid(entries = entries, selected = selected, onSelect = onSelect, modifier = modifier)
 }
 
@@ -239,26 +218,6 @@ private fun screenEntry(onOpen: (() -> Unit)?): MoreEntry? {
         tag = UiTags.MORE_SCREEN,
     )
 }
-
-/**
- * "Rate the app": opens the store's review page. Unlike the system prompt this
- * always works and is never rate-limited, so it is there for the operator who
- * wants to leave a rating whenever they like. Absent where there is no store.
- */
-@Composable
-private fun rateEntry(url: String?, onRate: (String) -> Unit): MoreEntry? {
-    if (url == null) return null
-    return MoreEntry(
-        destination = null,
-        title = stringResource(Res.string.more_rate_title),
-        subtitle = stringResource(Res.string.more_rate_subtitle),
-        icon = vectorResource(IconsRes.drawable.ic_star_outline_outlined),
-        action = rateAction(url, onRate),
-        tag = UiTags.MORE_RATE,
-    )
-}
-
-private fun rateAction(url: String, onRate: (String) -> Unit): () -> Unit = { onRate(url) }
 
 /** [entries] as tiles, as many to a row as fit. */
 @Composable
@@ -408,7 +367,6 @@ fun moreDestinationTitle(destination: MoreDestination?): String =
         MoreDestination.ANNOUNCEMENTS -> stringResource(Res.string.announcements_title)
         MoreDestination.WEB -> stringResource(Res.string.web_title)
         MoreDestination.REPORT -> stringResource(Res.string.more_report_title)
-        MoreDestination.CONTACT -> stringResource(Res.string.contact_us_title)
         null -> ""
     }
 

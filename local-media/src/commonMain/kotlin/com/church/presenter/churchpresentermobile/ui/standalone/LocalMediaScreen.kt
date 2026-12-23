@@ -33,6 +33,7 @@ import com.church.presenter.churchpresentermobile.composables.feedback.ToastHost
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.model.VideoSound
@@ -44,13 +45,14 @@ import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
+import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.CircleControl
 import com.church.presenter.churchpresentermobile.ui.MediaArtwork
 import com.church.presenter.churchpresentermobile.ui.MediaSeekBar
 import com.church.presenter.churchpresentermobile.ui.MediaTransportRow
 import com.church.presenter.churchpresentermobile.ui.MediaTwoPane
 import com.church.presenter.churchpresentermobile.ui.MediaVolume
-import com.church.presenter.churchpresentermobile.ui.TopToastHost
+import com.church.presenter.churchpresentermobile.ui.addToScheduleWithToast
 import com.church.presenter.churchpresentermobile.ui.formatTime
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
@@ -85,6 +87,11 @@ fun LocalMediaScreen(
     twoPane: Boolean = false,
     onMenu: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
+    /** Adds a video to the service's running order; null leaves the button out. */
+    onAddToSchedule: ((LocalVideo) -> Unit)? = null,
+    /** A video to load into the player, by id, until [onVideoOpened]: a tap in the schedule drawer. */
+    openVideoId: String? = null,
+    onVideoOpened: () -> Unit = {},
     /**
      * False while the device cannot keep sound to itself — an iPad or iPhone with
      * a TV on AirPlay or a cable, where iOS sends every sound the app makes to the
@@ -106,8 +113,16 @@ fun LocalMediaScreen(
         }
     }
 
+    LaunchedEffect(openVideoId) {
+        if (openVideoId != null) {
+            viewModel.open(openVideoId)
+            onVideoOpened()
+        }
+    }
+    val schedule = addToScheduleWithToast(toastState, onAddToSchedule) { it.title }
+
     val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable) }
-    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library) }
+    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }
 
     if (twoPane) {
         MediaTwoPane(
@@ -130,7 +145,7 @@ fun LocalMediaScreen(
             list()
             Spacer(Modifier.height(AppTheme.spacing.spacing24))
         }
-        TopToastHost(toastState)
+        BottomToastHost(toastState)
     }
 }
 
@@ -194,7 +209,6 @@ internal fun ColumnScope.LocalPlayerPane(
     }
 
     MediaArtwork(
-        loaded = loaded,
         isLive = onScreen && !blank,
         modifier = Modifier.testTag(VideoTags.PREVIEW),
     ) {
