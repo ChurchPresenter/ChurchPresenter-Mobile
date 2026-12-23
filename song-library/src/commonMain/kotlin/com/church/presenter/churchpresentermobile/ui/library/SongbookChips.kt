@@ -1,15 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui.library
 
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.library_all_songbooks
+import com.church.presenter.churchpresentermobile.ui.ScrollingChips
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
@@ -24,10 +21,7 @@ internal fun SongbookChips(
     onSelect: (String?) -> Unit,
 ) {
     if (songbooks.isEmpty()) return
-    Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-    ) {
+    ScrollingChips(gap = AppTheme.spacing.spacing08) {
         FilterChip(
             label = stringResource(Res.string.library_all_songbooks),
             selected = selected == null,

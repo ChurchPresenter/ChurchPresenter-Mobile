@@ -15,6 +15,7 @@ UI helpers that several screens share and that need the app's words or settings.
 | `AppBackHandler` | Composable | the system back gesture |
 | `TextDocumentPicker` | Composable | opening a file; the other pickers and the exporters are beside it |
 | `PhotoPickerLauncher` | Composable | the photo picker |
+| `ScrollingChips` | Composable | a line of chips that shows when there are more to scroll to |
 | `verticalScrollbar` | Function | a scrollbar for a column, list or grid |
 | `LocalQrScanner` | Value | the camera scanner, provided from outside |
 | `UiTags` | Object | the test tags |
@@ -29,6 +30,7 @@ UI helpers that several screens share and that need the app's words or settings.
 | `ui/EmptyState.kt` | a screen with nothing on it yet, and the action to take |
 | `ui/TopToastHost.kt` | where toasts appear: the top of the screen |
 | `ui/ContentActionButtons.kt`, `ui/FabStack.kt` | the Go Live, schedule and select buttons on every content screen |
+| `ui/ScrollingChips.kt` | a line of chips, fading out under an arrow where there are more |
 | `ui/ScrollbarModifier.kt` | `verticalScrollbar` for columns, lazy lists and grids |
 | `ui/AdaptiveLayout.kt` | the phone/tablet breakpoints and every pane width |
 | `ui/AppBackHandler.kt` + actuals | the system back gesture, where a platform has one |

@@ -44,6 +44,7 @@ import com.church.presenter.churchpresentermobile.strings.calendar_sum_starts_cu
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_blank
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_hold
 import com.church.presenter.churchpresentermobile.strings.calendar_sum_then_next
+import com.church.presenter.churchpresentermobile.ui.ScrollingChips
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import org.jetbrains.compose.resources.stringResource

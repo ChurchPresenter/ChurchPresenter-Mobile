@@ -1,4 +1,4 @@
-package com.church.presenter.churchpresentermobile.ui.calendar
+package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
@@ -39,9 +40,15 @@ private const val ARROW_SCROLL_FRACTION = 0.6f
 /**
  * Chips on one line. Where some are out of sight the line fades out under an arrow, which scrolls to
  * them, so that a hidden choice is not mistaken for a missing one.
+ *
+ * @param gap the space between two chips.
  */
 @Composable
-internal fun ScrollingChips(modifier: Modifier = Modifier, chips: @Composable RowScope.() -> Unit) {
+fun ScrollingChips(
+    modifier: Modifier = Modifier,
+    gap: Dp = AppTheme.spacing.spacing06,
+    chips: @Composable RowScope.() -> Unit,
+) {
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     fun move(direction: Int) {
@@ -50,7 +57,7 @@ internal fun ScrollingChips(modifier: Modifier = Modifier, chips: @Composable Ro
     Box(modifier) {
         Row(
             modifier = Modifier.fadeWhereScrollable(scroll).horizontalScroll(scroll),
-            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
+            horizontalArrangement = Arrangement.spacedBy(gap),
             content = chips,
         )
         if (scroll.canScrollBackward) {

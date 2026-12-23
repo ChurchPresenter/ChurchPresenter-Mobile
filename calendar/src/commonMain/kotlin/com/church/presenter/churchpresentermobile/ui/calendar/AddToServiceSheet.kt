@@ -50,6 +50,7 @@ import com.church.presenter.churchpresentermobile.strings.calendar_tab_ministry
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_presets
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_section
 import com.church.presenter.churchpresentermobile.strings.calendar_tab_songs
+import com.church.presenter.churchpresentermobile.ui.ScrollingChips
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.verticalScrollbar
 import com.church.presenter.churchpresentermobile.viewmodel.ChapterPreview
