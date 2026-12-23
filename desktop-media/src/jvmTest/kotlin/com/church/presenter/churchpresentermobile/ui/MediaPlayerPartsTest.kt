@@ -89,7 +89,7 @@ class MediaPlayerPartsTest {
     fun aPreviewIsShownInTheFrameLiveOrNot() = runComposeUiTest {
         var live by mutableStateOf(false)
         showScreen {
-            MediaArtwork(loaded = true, isLive = live, modifier = Modifier.testTag("frame")) { Text("Preview") }
+            MediaArtwork(isLive = live, modifier = Modifier.testTag("frame")) { Text("Preview") }
         }
         assertTrue(exists("frame") && isShowing("Preview"))
         assertFalse(exists(UiTags.MEDIA_ON_SCREEN))

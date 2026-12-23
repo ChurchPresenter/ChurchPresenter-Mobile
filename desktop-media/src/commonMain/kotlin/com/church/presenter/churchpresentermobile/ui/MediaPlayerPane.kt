@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,7 +24,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -36,7 +40,6 @@ import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_forward10
 import com.church.presenter.churchpresentermobile.icons.ic_pause
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
-import com.church.presenter.churchpresentermobile.icons.ic_play_circle
 import com.church.presenter.churchpresentermobile.icons.ic_replay10
 import com.church.presenter.churchpresentermobile.icons.ic_stop
 import com.church.presenter.churchpresentermobile.icons.ic_volume_off
@@ -67,12 +70,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
-/** The artwork box's shape. Metadata only — the video itself never comes here. */
+/** The artwork box's shape. */
 private const val ARTWORK_ASPECT = 16f / 9f
 
-/** How visible the play glyph is on the artwork, loaded and not. */
-private const val GLYPH_ALPHA_LOADED = 0.75f
-private const val GLYPH_ALPHA_IDLE = 0.4f
+/** How dark a paused picture gets, so the play button stands out on it. */
+private const val PAUSED_SCRIM_ALPHA = 0.35f
 
 /** A transport glyph, as a fraction of the button it sits in. */
 private const val GLYPH_TO_BUTTON = 0.42f
@@ -83,12 +85,16 @@ private const val ACTIVE_FILL_ALPHA = 0.14f
 private const val PERCENT_SCALE = 100f
 
 /**
- * Everything that acts on media the desktop has already loaded: the artwork,
- * what it is called, the seek bar, the transport row and the volume.
+ * Everything that acts on media the desktop has already loaded: its picture, what it
+ * is called, the seek bar, the transport row and the volume.
  *
  * Takes the [MediaPlaybackState] whole rather than a dozen unpacked flags. Every
  * value below comes off it, and passing it as one keeps "what the desktop says
  * is playing" a single thing that is either there or not.
+ *
+ * @param previewing [playback] is the preview on this phone, not the desktop.
+ * @param video The video this phone can show. Null for what it has no file of, and then there is no
+ *   box: it would only ever be black.
  */
 @Composable
 internal fun ColumnScope.MediaPlayerPane(
@@ -107,17 +113,26 @@ internal fun ColumnScope.MediaPlayerPane(
     onForward10: () -> Unit,
     onMute: () -> Unit,
     onVolume: (Float) -> Unit,
+    previewing: Boolean = false,
+    video: ShownVideo? = null,
 ) {
     val loaded = playback?.isLoaded == true
+    val isLive = playback?.isLive == true
 
-    MediaArtwork(loaded = loaded, isLive = playback?.isLive == true)
-
-    Spacer(Modifier.height(AppTheme.spacing.spacing16))
+    if (video != null) {
+        MediaArtwork(isLive = isLive, modifier = Modifier.testTag(UiTags.MEDIA_PICTURE)) {
+            VideoBox(video, playing = playback?.isPlaying == true, started = (playback?.positionMs ?: 0L) > 0L, onPlayPause)
+        }
+        Spacer(Modifier.height(AppTheme.spacing.spacing16))
+    }
     MediaNowPlaying(
         playback = playback,
         source = source,
         composedUrl = composedUrl,
         uploaded = uploaded,
+        // The picture carries it when there is one.
+        showsOnScreen = isLive && video == null,
+        previewing = previewing,
     )
 
     Spacer(Modifier.height(AppTheme.spacing.spacing12))
@@ -148,20 +163,44 @@ internal fun ColumnScope.MediaPlayerPane(
     MediaVolume(volume = playback?.volume ?: 1f, enabled = loaded, onVolume = onVolume)
 }
 
+/** A video this phone can show: [still] until it plays, then [player]. */
+internal class ShownVideo(val still: ImageBitmap, val player: @Composable (Modifier) -> Unit)
+
+/** The video itself, with a play button over it while it is not playing. */
+@Composable
+private fun BoxScope.VideoBox(video: ShownVideo, playing: Boolean, started: Boolean, onPlay: () -> Unit) {
+    if (playing || started) {
+        video.player(Modifier.fillMaxSize())
+    } else {
+        Image(
+            bitmap = video.still,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit,
+        )
+    }
+    if (playing) return
+    Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = PAUSED_SCRIM_ALPHA)))
+    FloatingActionButton(
+        icon = vectorResource(IconsRes.drawable.ic_play_arrow),
+        contentDescription = stringResource(Res.string.media_cd_play),
+        onClick = onPlay,
+        modifier = Modifier.align(Alignment.Center).testTag(UiTags.MEDIA_PLAY_OVERLAY),
+        circular = true,
+    )
+}
+
 /**
- * The 16:9 box at the top of the player.
+ * The 16:9 box at the top of a player that has a picture to show, which is [content].
  *
- * Remote mode has no picture to show — the desktop plays the video — so it gets
- * the play glyph. Standalone passes [content]: the phone's own preview of the clip.
  * The frame turns red with [isLive], matching the ON SCREEN pill, so the one thing
  * the room can see is unmistakable at a glance.
  */
 @Composable
 fun MediaArtwork(
-    loaded: Boolean,
     isLive: Boolean,
     modifier: Modifier = Modifier,
-    content: (@Composable BoxScope.() -> Unit)? = null,
+    content: @Composable BoxScope.() -> Unit,
 ) {
     val colors = LocalAppColors.current
     val shape = AppTheme.shapes.radius16
@@ -172,35 +211,25 @@ fun MediaArtwork(
             .clip(shape)
             .background(Color.Black)
             .border(
-                width = if (isLive && content != null) 2.dp else 1.dp,
-                color = if (isLive && content != null) colors.danger else colors.border,
+                width = if (isLive) 2.dp else 1.dp,
+                color = if (isLive) colors.danger else colors.border,
                 shape = shape,
             ),
         contentAlignment = Alignment.Center,
     ) {
-        if (content != null) {
-            content()
-        } else {
-            Icon(
-                vectorResource(IconsRes.drawable.ic_play_circle),
-                contentDescription = null,
-                tint = colors.accent.copy(
-                    alpha = if (loaded) GLYPH_ALPHA_LOADED else GLYPH_ALPHA_IDLE,
-                ),
-                modifier = Modifier.size(60.dp),
-            )
-        }
-        if (isLive) {
-            Tag(
-                text = stringResource(Res.string.media_on_screen),
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(AppTheme.spacing.spacing12)
-                    .testTag(UiTags.MEDIA_ON_SCREEN),
-                intent = TagIntent.Danger,
-            )
-        }
+        content()
+        if (isLive) OnScreenTag(Modifier.align(Alignment.TopStart).padding(AppTheme.spacing.spacing12))
     }
+}
+
+/** Says the room can see this now. */
+@Composable
+private fun OnScreenTag(modifier: Modifier = Modifier) {
+    Tag(
+        text = stringResource(Res.string.media_on_screen),
+        modifier = modifier.testTag(UiTags.MEDIA_ON_SCREEN),
+        intent = TagIntent.Danger,
+    )
 }
 
 /**
@@ -216,6 +245,8 @@ private fun MediaNowPlaying(
     source: MediaSource,
     composedUrl: String,
     uploaded: UploadedMedia?,
+    showsOnScreen: Boolean,
+    previewing: Boolean,
 ) {
     val colors = LocalAppColors.current
     val loaded = playback?.isLoaded == true
@@ -230,6 +261,7 @@ private fun MediaNowPlaying(
         else -> stringResource(Res.string.media_no_media_loaded)
     }
     val subtitle = when {
+        previewing -> stringResource(Res.string.media_local_ready)
         loaded -> stringResource(Res.string.media_playing_on_desktop)
         hasUpload -> stringResource(Res.string.media_local_ready)
         source == MediaSource.UPLOAD -> stringResource(Res.string.media_pick_to_upload)
@@ -237,14 +269,21 @@ private fun MediaNowPlaying(
         else -> stringResource(Res.string.media_subtitle_empty)
     }
 
-    Text(
-        title,
-        color = colors.text,
-        style = AppTheme.typography.bodyLargeSemiBold,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.testTag(UiTags.MEDIA_TITLE),
-    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            title,
+            color = colors.text,
+            style = AppTheme.typography.bodyLargeSemiBold,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).testTag(UiTags.MEDIA_TITLE),
+        )
+        if (showsOnScreen) OnScreenTag()
+    }
     Spacer(Modifier.height(AppTheme.spacing.spacing06))
     Text(
         subtitle,

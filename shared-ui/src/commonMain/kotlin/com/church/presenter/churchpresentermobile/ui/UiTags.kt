@@ -437,6 +437,8 @@ object UiTags {
     const val MEDIA_WILL_SEND = "media:willSend"
     const val MEDIA_POSITION = "media:position"
     const val MEDIA_DURATION = "media:duration"
+    const val MEDIA_PICTURE = "media:picture"
+    const val MEDIA_PLAY_OVERLAY = "media:playOverlay"
     const val MEDIA_ON_SCREEN = "media:onScreen"
     const val MEDIA_SEEK = "media:seek"
 

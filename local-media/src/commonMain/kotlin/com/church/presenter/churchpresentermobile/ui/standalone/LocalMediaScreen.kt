@@ -194,7 +194,6 @@ internal fun ColumnScope.LocalPlayerPane(
     }
 
     MediaArtwork(
-        loaded = loaded,
         isLive = onScreen && !blank,
         modifier = Modifier.testTag(VideoTags.PREVIEW),
     ) {

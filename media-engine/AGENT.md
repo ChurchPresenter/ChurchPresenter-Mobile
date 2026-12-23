@@ -16,7 +16,8 @@ reading them back for a screen. No UI.
 | `LocalVideoFiles` | Object | from a served address back to the file |
 | `createPhotoFiles` | Function | storage for photos on this platform; `createVideoFiles`, `createMusicFiles` and `createAudioOutput` beside it |
 | `downscaleImage` | Function | a camera photo shrunk to the largest screen |
-| `PickedMediaFile` | Class | a picked file that streams its bytes when read |
+| `PickedMediaFile` | Class | a picked file that streams its bytes when read, and what plays it here (`MediaPreview`) |
+| `videoPreviewOf` | Function | Android and iOS: what a player on this phone needs for a picked video |
 
 ## What's inside
 

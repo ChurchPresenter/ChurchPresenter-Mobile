@@ -8,19 +8,34 @@ import com.church.presenter.churchpresentermobile.model.MediaPlaybackState
 import com.church.presenter.churchpresentermobile.model.domainOf
 import com.church.presenter.churchpresentermobile.model.normalizeUrl
 import com.church.presenter.churchpresentermobile.network.MediaCastService
+import com.church.presenter.churchpresentermobile.network.MediaPreview
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.network.ServerEventService
 import com.church.presenter.churchpresentermobile.network.WsSender
 import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlin.time.TimeSource
 
 private const val TAG = "MediaViewModel"
 
 /** A file uploaded from this device and saved on the desktop, ready to project. */
 data class UploadedMedia(val path: String, val title: String, val mediaType: String)
+
+/** How often the preview's clock moves while it plays. */
+private const val PREVIEW_TICK_MS = 250L
+
+private fun monotonicClock(): () -> Long {
+    val start = TimeSource.Monotonic.markNow()
+    return { start.elapsedNow().inWholeMilliseconds }
+}
 
 /** Which source the Go Live / Add-to-Schedule actions will send. */
 enum class MediaSource { URL, UPLOAD }
@@ -69,6 +84,7 @@ class MediaViewModel(
      * checking without a desktop on the other end.
      */
     serviceFactory: (AppSettings, WsSender) -> MediaCastService = { s, w -> MediaCastService(s, w) },
+    previewClock: () -> Long = monotonicClock(),
 ) : ViewModel() {
 
     private val service = serviceFactory(appSettings, sender)
@@ -83,6 +99,10 @@ class MediaViewModel(
     /** A file uploaded from this device, ready to send as a local media item (null = none). */
     private val _uploaded = MutableStateFlow<UploadedMedia?>(null)
     val uploaded = _uploaded.asStateFlow()
+
+    /** The uploaded video, to be played on this phone. */
+    val preview = UploadPreview(previewClock)
+    private var previewJob: Job? = null
 
     /** True while an upload is in flight. */
     private val _uploading = MutableStateFlow(false)
@@ -116,13 +136,16 @@ class MediaViewModel(
         viewModelScope.launch {
             _uploading.value = true
             _uploadProgress.value = 0f
+            val media = picked.preview?.invoke()
             service.uploadMedia(picked) { p -> _uploadProgress.value = p }.fold(
                 onSuccess = { resp ->
-                    _uploaded.value = UploadedMedia(
+                    val upload = UploadedMedia(
                         path = resp.path,
                         title = resp.name.ifBlank { mediaTitleFrom(picked.fileName) },
                         mediaType = resp.mediaType,
                     )
+                    _uploaded.value = upload
+                    openPreview(upload, media)
                     _source.value = MediaSource.UPLOAD
                     _message.value = "Uploaded — ready to go live"
                 },
@@ -132,6 +155,22 @@ class MediaViewModel(
                 },
             )
             _uploading.value = false
+        }
+    }
+
+    /** Puts the uploaded video in the preview, and keeps it with the desktop once that has it. */
+    private fun openPreview(upload: UploadedMedia, media: MediaPreview?) {
+        previewJob?.cancel()
+        preview.load(upload, media)
+        if (media == null) return
+        previewJob = viewModelScope.launch {
+            launch { playback.collect(preview::follow) }
+            preview.player.map { it?.isPlaying == true }.distinctUntilChanged().collectLatest { playing ->
+                while (playing) {
+                    delay(PREVIEW_TICK_MS)
+                    preview.tick()
+                }
+            }
         }
     }
 
@@ -167,7 +206,10 @@ class MediaViewModel(
         return null
     }
 
-    fun goLive() = send(service::goLive, sent = "Live", failed = "Failed to go live") { _liveUrl.value = it.mediaUrl }
+    fun goLive() = send(service::goLive, sent = "Live", failed = "Failed to go live") {
+        _liveUrl.value = it.mediaUrl
+        preview.pause()
+    }
 
     fun addToSchedule() = send(service::addToSchedule, sent = "Added to schedule", failed = "Failed to add to schedule")
 
@@ -208,21 +250,22 @@ class MediaViewModel(
         }
     }
 
-    // ── Transport controls — the desktop echoes updated state back via [playback] ──
+    // ── Transport controls: they drive the video being shown. The preview's own player answers at
+    // once; the desktop echoes updated state back via [playback]. ──
 
-    fun playPause() = command(service::playPause)
-    fun stopPlayback() = command(service::stop)
-    fun seekForward() = command(service::seekForward)
-    fun seekBackward() = command(service::seekBackward)
-    fun seekTo(positionMs: Long) = command(positionMs, service::seekTo)
-    fun setVolume(volume: Float) = command(volume, service::setVolume)
-    fun muteToggle() = command(service::muteToggle)
+    fun playPause() = drive(preview::togglePlay, service::playPause)
+    fun stopPlayback() = drive(preview::stop, service::stop)
+    fun seekForward() = drive(preview::forward, service::seekForward)
+    fun seekBackward() = drive(preview::back, service::seekBackward)
+    fun seekTo(positionMs: Long) = drive({ preview.seekTo(positionMs) }, { service.seekTo(positionMs) })
+    fun setVolume(volume: Float) = drive({ preview.setVolume(volume) }, { service.setVolume(volume) })
+    fun muteToggle() = drive(preview::toggleMute, service::muteToggle)
+
+    private fun drive(here: () -> Unit, onDesktop: suspend () -> Result<Unit>) {
+        if (previewsHere(preview.player.value, playback.value, _source.value)) here() else command(onDesktop)
+    }
 
     private fun command(send: suspend () -> Result<Unit>) {
         viewModelScope.launch { send() }
-    }
-
-    private fun <T> command(value: T, send: suspend (T) -> Result<Unit>) {
-        viewModelScope.launch { send(value) }
     }
 }

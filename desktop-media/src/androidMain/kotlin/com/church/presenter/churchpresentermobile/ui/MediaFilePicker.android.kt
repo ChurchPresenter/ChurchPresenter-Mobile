@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
+import com.church.presenter.churchpresentermobile.present.videoPreviewOf
 import io.ktor.utils.io.writeFully
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -76,7 +77,11 @@ actual fun MediaFilePicker(
                 return@launch
             }
 
-            val picked = PickedMediaFile(fileName, sizeBytes.coerceAtLeast(0L)) { channel, onProgress ->
+            val picked = PickedMediaFile(
+                fileName = fileName,
+                sizeBytes = sizeBytes.coerceAtLeast(0L),
+                preview = { videoPreviewOf(appContext, uri) },
+            ) { channel, onProgress ->
                 withContext(Dispatchers.IO) {
                     appContext.contentResolver.openInputStream(uri)?.use { input ->
                         val buffer = ByteArray(256 * 1024)
