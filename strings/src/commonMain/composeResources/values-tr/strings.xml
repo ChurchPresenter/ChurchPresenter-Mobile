@@ -368,8 +368,10 @@
     <string name="cd_decrease">Azalt: %1$s</string>
     <string name="cd_increase">Artır: %1$s</string>
     <string name="color_picker_title">Bir renk seçin</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Özel renk</string>
     <string name="announcements_preview_placeholder">Duyurunuz</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">YER İMLERİ</string>
     <string name="web_add_bookmark">+ Ekle</string>
     <string name="web_no_bookmarks">Henüz yer imi yok. Bir URL girin ve “+ Ekle”ye dokunun.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Kırmızı</string>
     <string name="color_green">Yeşil</string>
     <string name="color_blue">Mavi</string>
-    <string name="standalone_look">Görünüm</string>
     <string name="standalone_gradient_top">Degrade üstü</string>
     <string name="standalone_gradient_bottom">Degrade altı</string>
     <string name="standalone_text_colour">Metin rengi</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Akorları göster</string>
     <string name="standalone_show_chords_hint">Bu telefonda ve tüm ekranlarda.</string>
     <string name="standalone_themes">Temalar</string>
-    <string name="standalone_themes_saved">Kayıtlı görünümleriniz</string>
     <string name="standalone_theme_name">Bu görünüme ad verin</string>
     <string name="standalone_theme_save_action">Kaydet</string>
     <string name="standalone_theme_delete">Sil</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Bilgisayarınızdaki ilahileri ve Kutsal Kitapları kopyalayın ya da kendinizinkini yazın. Her iki durumda da bilgisayar ve internet olmadan çalışırlar.</string>
     <string name="sync_title">İlahileri bilgisayarınızdan alın</string>
     <string name="sync_action">Bilgisayardan eşitle</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Hiç eşitlenmedi</string>
     <string name="sync_just_now">Az önce eşitlendi</string>
     <string name="sync_minutes_ago">%1$s dk önce eşitlendi</string>

@@ -79,6 +79,8 @@ internal val MonthPaneWidth = 320.dp
  *
  * @param scanButton The app's camera button, which the sync sheet offers for the QR the computer shows.
  * @param onBack What the month view's back arrow does; null hides it.
+ * @param tablet Whether the window is a tablet's, either way up: an open service's rows then carry move and
+ *   remove buttons, even where there is no room for two panes.
  */
 @Composable
 fun CalendarScreen(
@@ -92,6 +94,7 @@ fun CalendarScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
+    tablet: Boolean = twoPane,
 ) {
     val viewModel: CalendarViewModel = viewModel(key = "calendar") {
         calendarViewModel(repository, songCatalog, bibleCatalog, catalogStore, settings)
@@ -152,6 +155,7 @@ fun CalendarScreen(
                 runActions(openService),
                 modifier = modifier,
                 onBack = viewModel::closeService,
+                inline = tablet,
                 sync = syncView,
                 onSync = { syncSheet = true },
             )

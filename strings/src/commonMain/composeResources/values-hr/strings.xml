@@ -368,8 +368,10 @@
     <string name="cd_decrease">Smanji: %1$s</string>
     <string name="cd_increase">Povećaj: %1$s</string>
     <string name="color_picker_title">Odaberite boju</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Prilagođena boja</string>
     <string name="announcements_preview_placeholder">Vaša obavijest</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">OZNAKE</string>
     <string name="web_add_bookmark">+ Dodaj</string>
     <string name="web_no_bookmarks">Još nema oznaka. Unesite URL i dodirnite „+ Dodaj”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Crvena</string>
     <string name="color_green">Zelena</string>
     <string name="color_blue">Plava</string>
-    <string name="standalone_look">Izgled</string>
     <string name="standalone_gradient_top">Prijelaz – vrh</string>
     <string name="standalone_gradient_bottom">Prijelaz – dno</string>
     <string name="standalone_text_colour">Boja teksta</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Prikaži akorde</string>
     <string name="standalone_show_chords_hint">Na ovom telefonu i na svim zaslonima.</string>
     <string name="standalone_themes">Teme</string>
-    <string name="standalone_themes_saved">Vaši spremljeni izgledi</string>
     <string name="standalone_theme_name">Imenujte ovaj izgled</string>
     <string name="standalone_theme_save_action">Spremi</string>
     <string name="standalone_theme_delete">Izbriši</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Kopirajte pjesme i Biblije s računala ili napišite vlastite. U oba slučaja rade bez računala i bez interneta.</string>
     <string name="sync_title">Preuzmite pjesme s računala</string>
     <string name="sync_action">Sinkroniziraj s računala</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nikad sinkronizirano</string>
     <string name="sync_just_now">Upravo sinkronizirano</string>
     <string name="sync_minutes_ago">Sinkronizirano prije %1$s min</string>

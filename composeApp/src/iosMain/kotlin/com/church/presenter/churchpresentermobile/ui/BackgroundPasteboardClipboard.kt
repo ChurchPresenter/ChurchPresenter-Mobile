@@ -22,21 +22,25 @@ import platform.UIKit.UIPasteboard
 @OptIn(ExperimentalComposeUiApi::class)
 internal class BackgroundPasteboardClipboard : Clipboard {
 
-    override val nativeClipboard: NativeClipboard
+    private val pasteboard: UIPasteboard
         get() = UIPasteboard.generalPasteboard
+
+    @Deprecated("Deprecated in Compose's Clipboard, which still requires it.")
+    override val nativeClipboard: NativeClipboard
+        get() = pasteboard
 
     override suspend fun getClipEntry(): ClipEntry? {
         // hasStrings does not trigger the paste prompt; string does.
-        if (!nativeClipboard.hasStrings) return null
-        val text = withContext(Dispatchers.Default) { nativeClipboard.string } ?: return null
+        if (!pasteboard.hasStrings) return null
+        val text = withContext(Dispatchers.Default) { pasteboard.string } ?: return null
         return ClipEntry.withPlainText(text)
     }
 
     override suspend fun setClipEntry(clipEntry: ClipEntry?) {
         if (clipEntry == null) {
-            nativeClipboard.items = emptyList<Map<String, Any>>()
+            pasteboard.items = emptyList<Map<String, Any>>()
         } else {
-            nativeClipboard.string = clipEntry.getPlainText()
+            pasteboard.string = clipEntry.getPlainText()
         }
     }
 }

@@ -3,12 +3,19 @@ package com.church.presenter.churchpresentermobile.ui
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.testutil.FakeWsSender
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
@@ -51,6 +58,20 @@ class WebTabTest {
 
         awaitThat { isShowing("https://example.org/notes") }
         assertFalse(isShowing("https://example.org/giving"))
+    }
+
+    @Test
+    fun theAddressIsClearedFromInsideTheFieldAndTheScreenIsLeftAlone() = runComposeUiTest {
+        val clear = hasContentDescription(runBlocking { getString(Res.string.action_clear) })
+        showTab()
+        onNode(clear).assertDoesNotExist()
+        type(UiTags.WEB_URL, "grace.org/giving")
+
+        onNode(clear).performSemanticsAction(SemanticsActions.OnClick)
+
+        awaitThat { !isShowing("grace.org/giving") }
+        onNode(clear).assertDoesNotExist()
+        assertTrue(sender.calls.isEmpty(), "the desktop is told nothing")
     }
 
     @Test

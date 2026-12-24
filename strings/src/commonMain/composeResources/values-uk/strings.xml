@@ -368,8 +368,10 @@
     <string name="cd_decrease">Зменшити: %1$s</string>
     <string name="cd_increase">Збільшити: %1$s</string>
     <string name="color_picker_title">Виберіть колір</string>
+    <string name="color_picker_hex">HEX</string>
     <string name="cd_custom_color">Власний колір</string>
     <string name="announcements_preview_placeholder">Ваше оголошення</string>
+    <string name="announcements_type_sample">Аа</string>
     <string name="web_bookmarks_label">ЗАКЛАДКИ</string>
     <string name="web_add_bookmark">+ Додати</string>
     <string name="web_no_bookmarks">Ще немає закладок. Введіть URL-адресу та натисніть «+ Додати».</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Червоний</string>
     <string name="color_green">Зелений</string>
     <string name="color_blue">Синій</string>
-    <string name="standalone_look">Вигляд</string>
     <string name="standalone_gradient_top">Градієнт угорі</string>
     <string name="standalone_gradient_bottom">Градієнт унизу</string>
     <string name="standalone_text_colour">Колір тексту</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Показувати акорди</string>
     <string name="standalone_show_chords_hint">На цьому телефоні та на всіх екранах.</string>
     <string name="standalone_themes">Теми</string>
-    <string name="standalone_themes_saved">Ваші збережені вигляди</string>
     <string name="standalone_theme_name">Назвіть цей вигляд</string>
     <string name="standalone_theme_save_action">Зберегти</string>
     <string name="standalone_theme_delete">Видалити</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Скопіюйте пісні й Біблії з комп'ютера або напишіть власні. У будь-якому разі вони працюватимуть без комп'ютера та без інтернету.</string>
     <string name="sync_title">Отримати пісні з комп'ютера</string>
     <string name="sync_action">Синхронізувати з комп'ютером</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Ще не синхронізовано</string>
     <string name="sync_just_now">Синхронізовано щойно</string>
     <string name="sync_minutes_ago">Синхронізовано %1$s хв тому</string>

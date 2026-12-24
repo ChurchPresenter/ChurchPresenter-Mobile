@@ -368,8 +368,10 @@
     <string name="cd_decrease">Уменьшить: %1$s</string>
     <string name="cd_increase">Увеличить: %1$s</string>
     <string name="color_picker_title">Выберите цвет</string>
+    <string name="color_picker_hex">HEX</string>
     <string name="cd_custom_color">Свой цвет</string>
     <string name="announcements_preview_placeholder">Ваше объявление</string>
+    <string name="announcements_type_sample">Аа</string>
     <string name="web_bookmarks_label">ЗАКЛАДКИ</string>
     <string name="web_add_bookmark">+ Добавить</string>
     <string name="web_no_bookmarks">Пока нет закладок. Введите URL и нажмите «+ Добавить».</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Красный</string>
     <string name="color_green">Зелёный</string>
     <string name="color_blue">Синий</string>
-    <string name="standalone_look">Оформление</string>
     <string name="standalone_gradient_top">Градиент сверху</string>
     <string name="standalone_gradient_bottom">Градиент снизу</string>
     <string name="standalone_text_colour">Цвет текста</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Показывать аккорды</string>
     <string name="standalone_show_chords_hint">На этом телефоне и на всех экранах.</string>
     <string name="standalone_themes">Темы</string>
-    <string name="standalone_themes_saved">Сохранённые оформления</string>
     <string name="standalone_theme_name">Название оформления</string>
     <string name="standalone_theme_save_action">Сохранить</string>
     <string name="standalone_theme_delete">Удалить</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Скопируйте песни и Библии с компьютера или напишите свои. В любом случае они работают без компьютера и без интернета.</string>
     <string name="sync_title">Получить песни с компьютера</string>
     <string name="sync_action">Синхронизировать с компьютером</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Ещё не синхронизировано</string>
     <string name="sync_just_now">Синхронизировано только что</string>
     <string name="sync_minutes_ago">Синхронизировано %1$s мин назад</string>

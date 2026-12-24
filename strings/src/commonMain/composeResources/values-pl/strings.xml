@@ -368,8 +368,10 @@
     <string name="cd_decrease">Zmniejsz: %1$s</string>
     <string name="cd_increase">Zwiększ: %1$s</string>
     <string name="color_picker_title">Wybierz kolor</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Kolor niestandardowy</string>
     <string name="announcements_preview_placeholder">Twoje ogłoszenie</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">ZAKŁADKI</string>
     <string name="web_add_bookmark">+ Dodaj</string>
     <string name="web_no_bookmarks">Brak zakładek. Wprowadź URL i stuknij „+ Dodaj”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Czerwony</string>
     <string name="color_green">Zielony</string>
     <string name="color_blue">Niebieski</string>
-    <string name="standalone_look">Wygląd</string>
     <string name="standalone_gradient_top">Gradient u góry</string>
     <string name="standalone_gradient_bottom">Gradient u dołu</string>
     <string name="standalone_text_colour">Kolor tekstu</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Pokaż akordy</string>
     <string name="standalone_show_chords_hint">Na tym telefonie i na każdym ekranie.</string>
     <string name="standalone_themes">Motywy</string>
-    <string name="standalone_themes_saved">Zapisane wyglądy</string>
     <string name="standalone_theme_name">Nazwij ten wygląd</string>
     <string name="standalone_theme_save_action">Zapisz</string>
     <string name="standalone_theme_delete">Usuń</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Skopiuj pieśni i Biblie z komputera albo napisz własne. W obu przypadkach działają bez komputera i bez internetu.</string>
     <string name="sync_title">Pobierz pieśni z komputera</string>
     <string name="sync_action">Synchronizuj z komputerem</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nigdy nie synchronizowano</string>
     <string name="sync_just_now">Zsynchronizowano przed chwilą</string>
     <string name="sync_minutes_ago">Zsynchronizowano %1$s min temu</string>

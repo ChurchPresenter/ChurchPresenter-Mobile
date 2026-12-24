@@ -368,8 +368,10 @@
     <string name="cd_decrease">减小%1$s</string>
     <string name="cd_increase">增大%1$s</string>
     <string name="color_picker_title">选择颜色</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">自定义颜色</string>
     <string name="announcements_preview_placeholder">您的公告</string>
+    <string name="announcements_type_sample">字</string>
     <string name="web_bookmarks_label">书签</string>
     <string name="web_add_bookmark">+ 添加</string>
     <string name="web_no_bookmarks">还没有书签。输入 URL 后点按“+ 添加”。</string>
@@ -851,7 +853,6 @@
     <string name="color_red">红</string>
     <string name="color_green">绿</string>
     <string name="color_blue">蓝</string>
-    <string name="standalone_look">外观</string>
     <string name="standalone_gradient_top">渐变顶部</string>
     <string name="standalone_gradient_bottom">渐变底部</string>
     <string name="standalone_text_colour">文字颜色</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">显示和弦</string>
     <string name="standalone_show_chords_hint">在这台手机和所有屏幕上。</string>
     <string name="standalone_themes">主题</string>
-    <string name="standalone_themes_saved">已保存的外观</string>
     <string name="standalone_theme_name">为此外观命名</string>
     <string name="standalone_theme_save_action">保存</string>
     <string name="standalone_theme_delete">删除</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">从电脑复制诗歌和圣经，或者自己编写。无论哪种方式，都无需电脑、无需网络即可使用。</string>
     <string name="sync_title">从电脑获取诗歌</string>
     <string name="sync_action">从电脑同步</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">从未同步</string>
     <string name="sync_just_now">刚刚同步</string>
     <string name="sync_minutes_ago">%1$s 分钟前同步</string>

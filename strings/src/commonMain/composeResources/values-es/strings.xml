@@ -368,8 +368,10 @@
     <string name="cd_decrease">Disminuir %1$s</string>
     <string name="cd_increase">Aumentar %1$s</string>
     <string name="color_picker_title">Elija un color</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Color personalizado</string>
     <string name="announcements_preview_placeholder">Su anuncio</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">MARCADORES</string>
     <string name="web_add_bookmark">+ Añadir</string>
     <string name="web_no_bookmarks">Aún no hay marcadores. Ingrese una URL y toque “+ Añadir”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Rojo</string>
     <string name="color_green">Verde</string>
     <string name="color_blue">Azul</string>
-    <string name="standalone_look">Aspecto</string>
     <string name="standalone_gradient_top">Degradado superior</string>
     <string name="standalone_gradient_bottom">Degradado inferior</string>
     <string name="standalone_text_colour">Color del texto</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Mostrar acordes</string>
     <string name="standalone_show_chords_hint">En este teléfono y en todas las pantallas.</string>
     <string name="standalone_themes">Temas</string>
-    <string name="standalone_themes_saved">Sus aspectos guardados</string>
     <string name="standalone_theme_name">Ponga nombre a este aspecto</string>
     <string name="standalone_theme_save_action">Guardar</string>
     <string name="standalone_theme_delete">Eliminar</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Copie las canciones y Biblias de su computadora o escriba las suyas propias. En ambos casos funcionan sin computadora y sin internet.</string>
     <string name="sync_title">Obtener canciones de su computadora</string>
     <string name="sync_action">Sincronizar desde la computadora</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nunca sincronizado</string>
     <string name="sync_just_now">Sincronizado hace un momento</string>
     <string name="sync_minutes_ago">Sincronizado hace %1$s min</string>

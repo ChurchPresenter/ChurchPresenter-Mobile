@@ -385,8 +385,10 @@
     <string name="cd_decrease">%1$s verlagen</string>
     <string name="cd_increase">%1$s verhogen</string>
     <string name="color_picker_title">Kies een kleur</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Aangepaste kleur</string>
     <string name="announcements_preview_placeholder">Je mededeling</string>
+    <string name="announcements_type_sample">Aa</string>
 
     <!-- Web Screen -->
     <string name="web_bookmarks_label">BLADWIJZERS</string>
@@ -882,7 +884,6 @@
     <string name="color_red">Rood</string>
     <string name="color_green">Groen</string>
     <string name="color_blue">Blauw</string>
-    <string name="standalone_look">Weergave</string>
     <string name="standalone_gradient_top">Verloop boven</string>
     <string name="standalone_gradient_bottom">Verloop onder</string>
     <string name="standalone_text_colour">Tekstkleur</string>
@@ -909,7 +910,6 @@
     <string name="standalone_show_chords">Akkoorden tonen</string>
     <string name="standalone_show_chords_hint">Op deze telefoon en op elk scherm.</string>
     <string name="standalone_themes">Thema's</string>
-    <string name="standalone_themes_saved">Je opgeslagen weergaven</string>
     <string name="standalone_theme_name">Geef deze weergave een naam</string>
     <string name="standalone_theme_save_action">Opslaan</string>
     <string name="standalone_theme_delete">Verwijderen</string>
@@ -958,6 +958,7 @@
     <string name="library_empty_body_standalone">Kopieer de liederen en Bijbels van je computer, of schrijf je eigen liederen. Hoe dan ook werken ze zonder computer en zonder internet.</string>
     <string name="sync_title">Liederen van je computer halen</string>
     <string name="sync_action">Synchroniseren met computer</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nooit gesynchroniseerd</string>
     <string name="sync_just_now">Zojuist gesynchroniseerd</string>
     <string name="sync_minutes_ago">%1$s min geleden gesynchroniseerd</string>

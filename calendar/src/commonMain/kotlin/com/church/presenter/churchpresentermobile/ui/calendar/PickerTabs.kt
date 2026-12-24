@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
@@ -221,6 +222,8 @@ private fun NumberGrid(count: Int, from: Int?, to: Int?, tagFor: (Int) -> String
                 )
             }
         }
+        // Empty cells finish a short last row, so its numbers keep the width of those above.
+        repeat((VERSE_COLUMNS - count % VERSE_COLUMNS) % VERSE_COLUMNS) { Spacer(Modifier.weight(1f)) }
     }
 }
 

@@ -368,8 +368,10 @@
     <string name="cd_decrease">إنقاص %1$s</string>
     <string name="cd_increase">زيادة %1$s</string>
     <string name="color_picker_title">اختر لونًا</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">لون مخصّص</string>
     <string name="announcements_preview_placeholder">إعلانك</string>
+    <string name="announcements_type_sample">أب</string>
     <string name="web_bookmarks_label">الإشارات المرجعية</string>
     <string name="web_add_bookmark">+ إضافة</string>
     <string name="web_no_bookmarks">لا توجد إشارات مرجعية بعد. أدخل رابطًا ثم اضغط «+ إضافة».</string>
@@ -851,7 +853,6 @@
     <string name="color_red">أحمر</string>
     <string name="color_green">أخضر</string>
     <string name="color_blue">أزرق</string>
-    <string name="standalone_look">المظهر</string>
     <string name="standalone_gradient_top">أعلى التدرّج</string>
     <string name="standalone_gradient_bottom">أسفل التدرّج</string>
     <string name="standalone_text_colour">لون النص</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">إظهار الكوردات</string>
     <string name="standalone_show_chords_hint">على هذا الهاتف وعلى كل الشاشات.</string>
     <string name="standalone_themes">السمات</string>
-    <string name="standalone_themes_saved">مظاهرك المحفوظة</string>
     <string name="standalone_theme_name">سمِّ هذا المظهر</string>
     <string name="standalone_theme_save_action">حفظ</string>
     <string name="standalone_theme_delete">حذف</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">انسخ ترانيم حاسوبك وأناجيله، أو اكتب ما يخصّك. في الحالتين تعمل بلا حاسوب وبلا إنترنت.</string>
     <string name="sync_title">احصل على الترانيم من حاسوبك</string>
     <string name="sync_action">مزامنة من الحاسوب</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">لم تتم المزامنة قط</string>
     <string name="sync_just_now">تمت المزامنة للتو</string>
     <string name="sync_minutes_ago">تمت المزامنة قبل %1$s دقيقة</string>

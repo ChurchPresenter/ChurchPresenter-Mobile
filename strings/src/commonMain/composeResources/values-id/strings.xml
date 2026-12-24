@@ -368,8 +368,10 @@
     <string name="cd_decrease">Kurangi %1$s</string>
     <string name="cd_increase">Tambah %1$s</string>
     <string name="color_picker_title">Pilih warna</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Warna khusus</string>
     <string name="announcements_preview_placeholder">Pengumuman Anda</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">MARKAH</string>
     <string name="web_add_bookmark">+ Tambah</string>
     <string name="web_no_bookmarks">Belum ada markah. Masukkan URL lalu ketuk “+ Tambah”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Merah</string>
     <string name="color_green">Hijau</string>
     <string name="color_blue">Biru</string>
-    <string name="standalone_look">Tampilan</string>
     <string name="standalone_gradient_top">Gradien atas</string>
     <string name="standalone_gradient_bottom">Gradien bawah</string>
     <string name="standalone_text_colour">Warna teks</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Tampilkan akor</string>
     <string name="standalone_show_chords_hint">Di ponsel ini dan di setiap layar.</string>
     <string name="standalone_themes">Tema</string>
-    <string name="standalone_themes_saved">Tampilan tersimpan Anda</string>
     <string name="standalone_theme_name">Beri nama tampilan ini</string>
     <string name="standalone_theme_save_action">Simpan</string>
     <string name="standalone_theme_delete">Hapus</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Salin lagu dan Alkitab dari komputer Anda, atau tulis sendiri. Keduanya bisa dipakai tanpa komputer dan tanpa internet.</string>
     <string name="sync_title">Ambil lagu dari komputer Anda</string>
     <string name="sync_action">Sinkronkan dari komputer</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Belum pernah disinkronkan</string>
     <string name="sync_just_now">Baru saja disinkronkan</string>
     <string name="sync_minutes_ago">Disinkronkan %1$s mnt lalu</string>

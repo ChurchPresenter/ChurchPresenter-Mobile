@@ -64,9 +64,15 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
     Row(
         modifier = modifier.fillMaxWidth()
             .clickable(onClick = actions.onOpen)
-            .padding(vertical = AppTheme.spacing.spacing08, horizontal = AppTheme.spacing.spacing04),
+            // The sides match ItemRow's, so the handles and the buttons of both line up in columns.
+            .padding(
+                start = AppTheme.spacing.spacing08,
+                end = AppTheme.spacing.spacing12,
+                top = AppTheme.spacing.spacing08,
+                bottom = AppTheme.spacing.spacing08,
+            ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_drag_indicator),
@@ -79,7 +85,7 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
             text = row.title.uppercase(),
             color = tint,
             style = AppTheme.typography.overline,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).padding(start = AppTheme.spacing.spacing04),
         )
         InlineRowActions(row.id, actions)
     }
@@ -114,18 +120,19 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
             modifier = Modifier.size(18.dp).then(actions.handle),
         )
         Spacer(Modifier.width(AppTheme.spacing.spacing06))
+        Text(
+            text = clocked.startMinutes?.let { clockText(timeFromMinutes(it)) }.orEmpty(),
+            color = if (isCue) colors.accent else colors.muted,
+            style = AppTheme.typography.caption,
+            modifier = Modifier.width(56.dp),
+            maxLines = 1,
+        )
+        Spacer(Modifier.width(AppTheme.spacing.spacing08))
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
             ) {
-                Text(
-                    text = clocked.startMinutes?.let { clockText(timeFromMinutes(it)) }.orEmpty(),
-                    color = if (isCue) colors.accent else colors.muted,
-                    style = AppTheme.typography.caption,
-                    modifier = Modifier.width(56.dp),
-                    maxLines = 1,
-                )
                 KindBadge(row.kindKey, size = 26.dp)
                 Text(
                     text = row.title,
@@ -135,24 +142,9 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                if (isCue) {
-                    Text(
-                        text = row.subtitle.ifEmpty { row.title }.uppercase(),
-                        color = colors.accent,
-                        style = AppTheme.typography.overline,
-                    )
-                } else {
-                    clocked.seconds?.let { seconds ->
-                        Text(
-                            text = formatDuration(seconds),
-                            color = colors.text,
-                            style = AppTheme.typography.labelSmall,
-                        )
-                    }
-                }
             }
             Row(
-                modifier = Modifier.padding(start = AppTheme.spacing.spacing64, top = AppTheme.spacing.spacing04),
+                modifier = Modifier.padding(top = AppTheme.spacing.spacing04),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
             ) {
@@ -160,7 +152,33 @@ internal fun ItemRow(clocked: ClockedRow, serviceStart: String, actions: RowActi
                 timingBadges(clocked.timing, serviceStart).forEach { Tag(it, allCaps = false) }
             }
         }
+        RowLength(clocked, isCue)
         InlineRowActions(row.id, actions)
+    }
+}
+
+/** How long the row runs or, for a cue, what it does. */
+@Composable
+private fun RowLength(clocked: ClockedRow, isCue: Boolean) {
+    val colors = LocalAppColors.current
+    val row = clocked.row
+    val modifier = Modifier.padding(start = AppTheme.spacing.spacing08)
+    if (isCue) {
+        Text(
+            text = rowSubtitle(row).ifEmpty { row.title }.uppercase(),
+            color = colors.accent,
+            style = AppTheme.typography.overline,
+            modifier = modifier,
+        )
+    } else {
+        clocked.seconds?.let { seconds ->
+            Text(
+                text = formatDuration(seconds),
+                color = colors.text,
+                style = AppTheme.typography.labelSmall,
+                modifier = modifier,
+            )
+        }
     }
 }
 

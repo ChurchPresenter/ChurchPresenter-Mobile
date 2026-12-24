@@ -694,6 +694,8 @@ kotlin {
             export(project(":live-output"))
             // Likewise IosAnalyticsBridge, set from iOSApp.swift.
             export(project(":telemetry"))
+            // CalendarSyncTrigger, raised by the silent push handler in iOSApp.swift.
+            export(project(":calendar-core"))
             freeCompilerArgs += listOf("-Xbinary=bundleId=com.church.presenter.churchpresentermobile")
         }
     }
@@ -777,6 +779,7 @@ kotlin {
             implementation(libs.cryptography.provider.cryptokit)
         }
         commonMain.dependencies {
+            api(project(":calendar-core"))
             api(project(":diagnostics"))
             api(project(":live-output"))
             api(project(":settings"))
@@ -802,7 +805,6 @@ kotlin {
             implementation(project(":bible-formats"))
             implementation(project(":bible-library"))
             implementation(project(":calendar"))
-            implementation(project(":calendar-core"))
             implementation(project(":canvas"))
             implementation(project(":composables"))
             implementation(project(":contact"))

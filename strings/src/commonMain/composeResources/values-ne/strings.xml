@@ -368,8 +368,10 @@
     <string name="cd_decrease">%1$s घटाउनुहोस्</string>
     <string name="cd_increase">%1$s बढाउनुहोस्</string>
     <string name="color_picker_title">रङ छान्नुहोस्</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">आफ्नै रङ</string>
     <string name="announcements_preview_placeholder">तपाईंको सूचना</string>
+    <string name="announcements_type_sample">अआ</string>
     <string name="web_bookmarks_label">बुकमार्क</string>
     <string name="web_add_bookmark">+ थप्नुहोस्</string>
     <string name="web_no_bookmarks">अझै कुनै बुकमार्क छैन। URL लेख्नुहोस् र “+ थप्नुहोस्” थिच्नुहोस्।</string>
@@ -851,7 +853,6 @@
     <string name="color_red">रातो</string>
     <string name="color_green">हरियो</string>
     <string name="color_blue">निलो</string>
-    <string name="standalone_look">रूप</string>
     <string name="standalone_gradient_top">ग्रेडियन्टको माथि</string>
     <string name="standalone_gradient_bottom">ग्रेडियन्टको तल</string>
     <string name="standalone_text_colour">पाठको रङ</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">कर्डहरू देखाउनुहोस्</string>
     <string name="standalone_show_chords_hint">यो फोनमा र हरेक पर्दामा।</string>
     <string name="standalone_themes">थिमहरू</string>
-    <string name="standalone_themes_saved">तपाईंले सुरक्षित गरेका रूपहरू</string>
     <string name="standalone_theme_name">यो रूपको नाम राख्नुहोस्</string>
     <string name="standalone_theme_save_action">सुरक्षित गर्नुहोस्</string>
     <string name="standalone_theme_delete">मेटाउनुहोस्</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">आफ्नो कम्प्युटरका भजन र बाइबलहरू प्रतिलिपि गर्नुहोस्, वा आफैँ लेख्नुहोस्। जुनसुकै तरिकाले पनि ती कम्प्युटर र इन्टरनेटविना चल्छन्।</string>
     <string name="sync_title">आफ्नो कम्प्युटरबाट भजनहरू ल्याउनुहोस्</string>
     <string name="sync_action">कम्प्युटरबाट सिंक गर्नुहोस्</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">कहिल्यै सिंक भएको छैन</string>
     <string name="sync_just_now">भर्खरै सिंक भयो</string>
     <string name="sync_minutes_ago">%1$s मिनेट अघि सिंक भयो</string>

@@ -94,6 +94,7 @@ internal fun PlanningCalendar(scope: ShellScope, onBack: (() -> Unit)?, onSettin
         bibleCatalog = app.bibleCatalog,
         settings = app.settings,
         twoPane = scope.window.twoPane,
+        tablet = scope.window.tablet,
         scanButton = { onScanned, modifier -> QrScanButton(onScanned, modifier) },
         onBack = onBack,
         onSettings = onSettings,

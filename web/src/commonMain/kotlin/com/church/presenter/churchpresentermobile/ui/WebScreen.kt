@@ -38,6 +38,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.composables.button.IconButton
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.field.FieldIconButton
 import com.church.presenter.churchpresentermobile.composables.field.TextField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
@@ -124,6 +125,7 @@ fun WebScreen(
                 modifier = Modifier.testTag(UiTags.WEB_URL),
                 placeholder = stringResource(Res.string.web_url_placeholder),
                 leadingIcon = vectorResource(IconsRes.drawable.ic_lock_outlined),
+                trailing = if (url.isNotEmpty()) ({ ClearUrlButton { viewModel.setUrl("") } }) else null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { viewModel.projectPage() }),
             )
@@ -154,6 +156,16 @@ fun WebScreen(
 
         BottomToastHost(toastState)
     }
+}
+
+/** Empties the address bar. What is on the desktop's screen stays there. */
+@Composable
+private fun ClearUrlButton(onClick: () -> Unit) {
+    FieldIconButton(
+        icon = vectorResource(IconsRes.drawable.ic_close),
+        contentDescription = stringResource(Res.string.action_clear),
+        onClick = onClick,
+    )
 }
 
 /** The saved pages, and the button that saves the address in the bar. */

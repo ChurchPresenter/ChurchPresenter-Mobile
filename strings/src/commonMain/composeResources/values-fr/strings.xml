@@ -368,8 +368,10 @@
     <string name="cd_decrease">Diminuer : %1$s</string>
     <string name="cd_increase">Augmenter : %1$s</string>
     <string name="color_picker_title">Choisir une couleur</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Couleur personnalisée</string>
     <string name="announcements_preview_placeholder">Votre annonce</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">FAVORIS</string>
     <string name="web_add_bookmark">+ Ajouter</string>
     <string name="web_no_bookmarks">Aucun favori pour l'instant. Saisissez une URL et appuyez sur « + Ajouter ».</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Rouge</string>
     <string name="color_green">Vert</string>
     <string name="color_blue">Bleu</string>
-    <string name="standalone_look">Apparence</string>
     <string name="standalone_gradient_top">Haut du dégradé</string>
     <string name="standalone_gradient_bottom">Bas du dégradé</string>
     <string name="standalone_text_colour">Couleur du texte</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Afficher les accords</string>
     <string name="standalone_show_chords_hint">Sur ce téléphone et sur tous les écrans.</string>
     <string name="standalone_themes">Thèmes</string>
-    <string name="standalone_themes_saved">Vos apparences enregistrées</string>
     <string name="standalone_theme_name">Nommer cette apparence</string>
     <string name="standalone_theme_save_action">Enregistrer</string>
     <string name="standalone_theme_delete">Supprimer</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Copiez les chants et les Bibles de votre ordinateur, ou écrivez les vôtres. Dans les deux cas, ils fonctionnent sans ordinateur ni internet.</string>
     <string name="sync_title">Récupérer les chants de votre ordinateur</string>
     <string name="sync_action">Synchroniser depuis l'ordinateur</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Jamais synchronisé</string>
     <string name="sync_just_now">Synchronisé à l'instant</string>
     <string name="sync_minutes_ago">Synchronisé il y a %1$s min</string>

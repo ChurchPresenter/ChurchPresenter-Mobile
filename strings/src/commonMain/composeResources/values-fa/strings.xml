@@ -368,8 +368,10 @@
     <string name="cd_decrease">کاهش %1$s</string>
     <string name="cd_increase">افزایش %1$s</string>
     <string name="color_picker_title">یک رنگ انتخاب کنید</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">رنگ سفارشی</string>
     <string name="announcements_preview_placeholder">اعلان شما</string>
+    <string name="announcements_type_sample">اب</string>
     <string name="web_bookmarks_label">نشانک‌ها</string>
     <string name="web_add_bookmark">+ افزودن</string>
     <string name="web_no_bookmarks">هنوز نشانکی نیست. نشانی را وارد کنید و «+ افزودن» را بزنید.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">قرمز</string>
     <string name="color_green">سبز</string>
     <string name="color_blue">آبی</string>
-    <string name="standalone_look">ظاهر</string>
     <string name="standalone_gradient_top">بالای گرادیان</string>
     <string name="standalone_gradient_bottom">پایین گرادیان</string>
     <string name="standalone_text_colour">رنگ متن</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">نمایش آکوردها</string>
     <string name="standalone_show_chords_hint">روی این گوشی و روی همهٔ صفحه‌ها.</string>
     <string name="standalone_themes">پوسته‌ها</string>
-    <string name="standalone_themes_saved">ظاهرهای ذخیره‌شدهٔ شما</string>
     <string name="standalone_theme_name">برای این ظاهر نام بگذارید</string>
     <string name="standalone_theme_save_action">ذخیره</string>
     <string name="standalone_theme_delete">حذف</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">سرودها و کتاب‌مقدس‌های رایانه‌تان را کپی کنید یا خودتان بنویسید. در هر دو حالت بدون رایانه و بدون اینترنت کار می‌کنند.</string>
     <string name="sync_title">دریافت سرودها از رایانه</string>
     <string name="sync_action">همگام‌سازی از رایانه</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">هرگز همگام‌سازی نشده</string>
     <string name="sync_just_now">همین حالا همگام‌سازی شد</string>
     <string name="sync_minutes_ago">%1$s دقیقه پیش همگام‌سازی شد</string>

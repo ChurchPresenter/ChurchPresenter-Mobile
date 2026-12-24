@@ -368,8 +368,10 @@
     <string name="cd_decrease">%1$s घटाएँ</string>
     <string name="cd_increase">%1$s बढ़ाएँ</string>
     <string name="color_picker_title">रंग चुनें</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">कस्टम रंग</string>
     <string name="announcements_preview_placeholder">आपकी घोषणा</string>
+    <string name="announcements_type_sample">अआ</string>
     <string name="web_bookmarks_label">बुकमार्क</string>
     <string name="web_add_bookmark">+ जोड़ें</string>
     <string name="web_no_bookmarks">अभी कोई बुकमार्क नहीं। URL दर्ज करें और “+ जोड़ें” पर टैप करें।</string>
@@ -851,7 +853,6 @@
     <string name="color_red">लाल</string>
     <string name="color_green">हरा</string>
     <string name="color_blue">नीला</string>
-    <string name="standalone_look">रूप</string>
     <string name="standalone_gradient_top">ग्रेडिएंट ऊपर</string>
     <string name="standalone_gradient_bottom">ग्रेडिएंट नीचे</string>
     <string name="standalone_text_colour">टेक्स्ट का रंग</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">कॉर्ड दिखाएँ</string>
     <string name="standalone_show_chords_hint">इस फ़ोन पर और हर स्क्रीन पर।</string>
     <string name="standalone_themes">थीम</string>
-    <string name="standalone_themes_saved">आपके सहेजे गए रूप</string>
     <string name="standalone_theme_name">इस रूप को नाम दें</string>
     <string name="standalone_theme_save_action">सहेजें</string>
     <string name="standalone_theme_delete">हटाएँ</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">अपने कंप्यूटर के भजन और बाइबल यहाँ कॉपी करें, या अपने खुद के लिखें। दोनों ही तरह वे बिना कंप्यूटर और बिना इंटरनेट के काम करते हैं।</string>
     <string name="sync_title">अपने कंप्यूटर से भजन लाएँ</string>
     <string name="sync_action">कंप्यूटर से सिंक करें</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">कभी सिंक नहीं हुआ</string>
     <string name="sync_just_now">अभी-अभी सिंक हुआ</string>
     <string name="sync_minutes_ago">%1$s मिनट पहले सिंक हुआ</string>

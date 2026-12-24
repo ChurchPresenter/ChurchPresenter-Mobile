@@ -368,8 +368,10 @@
     <string name="cd_decrease">ຫຼຸດ %1$s</string>
     <string name="cd_increase">ເພີ່ມ %1$s</string>
     <string name="color_picker_title">ເລືອກສີ</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">ສີກຳນົດເອງ</string>
     <string name="announcements_preview_placeholder">ປະກາດຂອງທ່ານ</string>
+    <string name="announcements_type_sample">ກຂ</string>
     <string name="web_bookmarks_label">ບຸກມາກ</string>
     <string name="web_add_bookmark">+ ເພີ່ມ</string>
     <string name="web_no_bookmarks">ຍັງບໍ່ມີບຸກມາກ. ໃສ່ URL ແລ້ວແຕະ “+ ເພີ່ມ”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">ແດງ</string>
     <string name="color_green">ຂຽວ</string>
     <string name="color_blue">ຟ້າ</string>
-    <string name="standalone_look">ຮູບແບບ</string>
     <string name="standalone_gradient_top">ໄລ່ສີດ້ານເທິງ</string>
     <string name="standalone_gradient_bottom">ໄລ່ສີດ້ານລຸ່ມ</string>
     <string name="standalone_text_colour">ສີຂໍ້ຄວາມ</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">ສະແດງຄອດ</string>
     <string name="standalone_show_chords_hint">ໃນໂທລະສັບນີ້ ແລະ ທຸກຈໍ.</string>
     <string name="standalone_themes">ທີມ</string>
-    <string name="standalone_themes_saved">ຮູບແບບທີ່ທ່ານບັນທຶກໄວ້</string>
     <string name="standalone_theme_name">ຕັ້ງຊື່ຮູບແບບນີ້</string>
     <string name="standalone_theme_save_action">ບັນທຶກ</string>
     <string name="standalone_theme_delete">ລຶບ</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">ສຳເນົາເພງ ແລະ ພຣະຄຳພີຈາກຄອມພິວເຕີຂອງທ່ານ ຫຼື ຂຽນເອງ. ທັງສອງແບບໃຊ້ໄດ້ໂດຍບໍ່ຕ້ອງມີຄອມພິວເຕີ ແລະ ອິນເຕີເນັດ.</string>
     <string name="sync_title">ເອົາເພງຈາກຄອມພິວເຕີຂອງທ່ານ</string>
     <string name="sync_action">ຊິງຄ໌ຈາກຄອມພິວເຕີ</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">ບໍ່ເຄີຍຊິງຄ໌</string>
     <string name="sync_just_now">ຊິງຄ໌ເມື່ອຄູ່ນີ້</string>
     <string name="sync_minutes_ago">ຊິງຄ໌ %1$s ນາທີກ່ອນ</string>
