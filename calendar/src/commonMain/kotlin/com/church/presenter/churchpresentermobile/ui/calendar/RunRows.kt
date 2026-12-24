@@ -64,9 +64,15 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
     Row(
         modifier = modifier.fillMaxWidth()
             .clickable(onClick = actions.onOpen)
-            .padding(vertical = AppTheme.spacing.spacing08, horizontal = AppTheme.spacing.spacing04),
+            // The sides match ItemRow's, so the handles and the buttons of both line up in columns.
+            .padding(
+                start = AppTheme.spacing.spacing08,
+                end = AppTheme.spacing.spacing12,
+                top = AppTheme.spacing.spacing08,
+                bottom = AppTheme.spacing.spacing08,
+            ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing10),
+        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing06),
     ) {
         Icon(
             vectorResource(IconsRes.drawable.ic_drag_indicator),
@@ -79,7 +85,7 @@ internal fun SectionRow(row: PlanRow.Section, actions: RowActions, modifier: Mod
             text = row.title.uppercase(),
             color = tint,
             style = AppTheme.typography.overline,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).padding(start = AppTheme.spacing.spacing04),
         )
         InlineRowActions(row.id, actions)
     }
