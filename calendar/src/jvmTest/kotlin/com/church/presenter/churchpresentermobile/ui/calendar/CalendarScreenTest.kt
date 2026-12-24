@@ -7,6 +7,7 @@ import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
 import com.church.presenter.churchpresentermobile.calendar.storedDate
 import com.church.presenter.churchpresentermobile.calendar.today
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.PlanRow
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStorage
@@ -15,6 +16,8 @@ import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.showScreen
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -32,7 +35,11 @@ class CalendarScreenTest {
     private var settingsOpened = 0
     private var backs = 0
 
-    private fun ComposeUiTest.show(twoPane: Boolean = false, withSettings: Boolean = false) = showScreen {
+    private fun ComposeUiTest.show(
+        twoPane: Boolean = false,
+        withSettings: Boolean = false,
+        tablet: Boolean = twoPane,
+    ) = showScreen {
         CalendarScreen(
             repository = repository,
             songCatalog = null,
@@ -42,6 +49,7 @@ class CalendarScreenTest {
             scanButton = { _, _ -> },
             onBack = { backs++ },
             onSettings = if (withSettings) ({ settingsOpened++ }) else null,
+            tablet = tablet,
         )
     }
 
@@ -97,6 +105,52 @@ class CalendarScreenTest {
         waitForIdle()
 
         assertTrue(exists(CalendarTags.MONTH_NEXT), "back on the month")
+    }
+
+    /** Opens a service of two songs on the one-pane layout, as an upright tablet or a phone shows it. */
+    private fun ComposeUiTest.openTwoSongs(tablet: Boolean) {
+        repository.saveService(
+            PlannedService(
+                id = "s1",
+                date = todayStored,
+                name = "Sunday Morning",
+                startTime = "10:00",
+                rows = listOf(
+                    PlanRow.Song(id = "r1", title = "Amazing Grace", songbook = "Hymnal", number = "42"),
+                    PlanRow.Song(id = "r2", title = "How Great Thou Art", songbook = "Hymnal", number = "108"),
+                ),
+            ),
+        )
+        show(tablet = tablet)
+        click(CalendarTags.day(todayStored))
+        waitForIdle()
+        click(CalendarTags.serviceCard("s1"))
+        waitForIdle()
+    }
+
+    private fun savedRowIds() = repository.document.value.serviceById("s1")?.rows?.map { it.id }
+
+    @Test
+    fun anUprightTabletMovesAndRemovesRowsInPlace() = runComposeUiTest {
+        openTwoSongs(tablet = true)
+
+        click(CalendarTags.rowMoveDown("r1"))
+        waitForIdle()
+        assertEquals(listOf("r2", "r1"), savedRowIds())
+
+        click(CalendarTags.rowRemove("r2"))
+        waitForIdle()
+        assertEquals(listOf("r1"), savedRowIds())
+    }
+
+    @Test
+    fun aPhoneLeavesMovingAndRemovingToTheRowEditor() = runComposeUiTest {
+        openTwoSongs(tablet = false)
+
+        assertTrue(exists(CalendarTags.row("r1")), "the service is open")
+        assertFalse(exists(CalendarTags.rowMoveUp("r1")))
+        assertFalse(exists(CalendarTags.rowMoveDown("r1")))
+        assertFalse(exists(CalendarTags.rowRemove("r1")))
     }
 
     @Test

@@ -368,8 +368,10 @@
     <string name="cd_decrease">Vähennä: %1$s</string>
     <string name="cd_increase">Lisää: %1$s</string>
     <string name="color_picker_title">Valitse väri</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Oma väri</string>
     <string name="announcements_preview_placeholder">Tiedotteesi</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">KIRJANMERKIT</string>
     <string name="web_add_bookmark">+ Lisää</string>
     <string name="web_no_bookmarks">Ei kirjanmerkkejä vielä. Syötä URL ja napauta ”+ Lisää”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Punainen</string>
     <string name="color_green">Vihreä</string>
     <string name="color_blue">Sininen</string>
-    <string name="standalone_look">Ulkoasu</string>
     <string name="standalone_gradient_top">Liukuvärin yläosa</string>
     <string name="standalone_gradient_bottom">Liukuvärin alaosa</string>
     <string name="standalone_text_colour">Tekstin väri</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Näytä soinnut</string>
     <string name="standalone_show_chords_hint">Tässä puhelimessa ja kaikilla näytöillä.</string>
     <string name="standalone_themes">Teemat</string>
-    <string name="standalone_themes_saved">Tallentamasi ulkoasut</string>
     <string name="standalone_theme_name">Nimeä tämä ulkoasu</string>
     <string name="standalone_theme_save_action">Tallenna</string>
     <string name="standalone_theme_delete">Poista</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Kopioi tietokoneen laulut ja Raamatut tänne tai kirjoita omasi. Kummin tahansa ne toimivat ilman tietokonetta ja internetiä.</string>
     <string name="sync_title">Hae laulut tietokoneelta</string>
     <string name="sync_action">Synkronoi tietokoneelta</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Ei koskaan synkronoitu</string>
     <string name="sync_just_now">Synkronoitu juuri nyt</string>
     <string name="sync_minutes_ago">Synkronoitu %1$s min sitten</string>

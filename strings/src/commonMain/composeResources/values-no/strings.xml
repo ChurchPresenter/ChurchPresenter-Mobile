@@ -368,8 +368,10 @@
     <string name="cd_decrease">Reduser %1$s</string>
     <string name="cd_increase">Øk %1$s</string>
     <string name="color_picker_title">Velg en farge</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Egen farge</string>
     <string name="announcements_preview_placeholder">Kunngjøringen din</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">BOKMERKER</string>
     <string name="web_add_bookmark">+ Legg til</string>
     <string name="web_no_bookmarks">Ingen bokmerker ennå. Skriv inn en URL og trykk «+ Legg til».</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Rød</string>
     <string name="color_green">Grønn</string>
     <string name="color_blue">Blå</string>
-    <string name="standalone_look">Utseende</string>
     <string name="standalone_gradient_top">Overgang øverst</string>
     <string name="standalone_gradient_bottom">Overgang nederst</string>
     <string name="standalone_text_colour">Tekstfarge</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Vis akkorder</string>
     <string name="standalone_show_chords_hint">På denne telefonen og på alle skjermer.</string>
     <string name="standalone_themes">Temaer</string>
-    <string name="standalone_themes_saved">Dine lagrede utseender</string>
     <string name="standalone_theme_name">Gi utseendet et navn</string>
     <string name="standalone_theme_save_action">Lagre</string>
     <string name="standalone_theme_delete">Slett</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Kopier over sangene og biblene fra datamaskinen, eller skriv dine egne. Uansett virker de uten datamaskin og uten internett.</string>
     <string name="sync_title">Hent sanger fra datamaskinen</string>
     <string name="sync_action">Synkroniser fra datamaskinen</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Aldri synkronisert</string>
     <string name="sync_just_now">Synkronisert akkurat nå</string>
     <string name="sync_minutes_ago">Synkronisert for %1$s min siden</string>

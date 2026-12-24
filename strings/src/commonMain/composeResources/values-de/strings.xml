@@ -368,8 +368,10 @@
     <string name="cd_decrease">%1$s verringern</string>
     <string name="cd_increase">%1$s erhöhen</string>
     <string name="color_picker_title">Farbe wählen</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Benutzerdefinierte Farbe</string>
     <string name="announcements_preview_placeholder">Ihre Ankündigung</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">LESEZEICHEN</string>
     <string name="web_add_bookmark">+ Hinzufügen</string>
     <string name="web_no_bookmarks">Noch keine Lesezeichen. Geben Sie eine URL ein und tippen Sie auf „+ Hinzufügen“.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Rot</string>
     <string name="color_green">Grün</string>
     <string name="color_blue">Blau</string>
-    <string name="standalone_look">Aussehen</string>
     <string name="standalone_gradient_top">Verlauf oben</string>
     <string name="standalone_gradient_bottom">Verlauf unten</string>
     <string name="standalone_text_colour">Textfarbe</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Akkorde anzeigen</string>
     <string name="standalone_show_chords_hint">Auf diesem Telefon und auf jedem Bildschirm.</string>
     <string name="standalone_themes">Designs</string>
-    <string name="standalone_themes_saved">Ihre gespeicherten Designs</string>
     <string name="standalone_theme_name">Diesem Design einen Namen geben</string>
     <string name="standalone_theme_save_action">Speichern</string>
     <string name="standalone_theme_delete">Löschen</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Kopieren Sie die Lieder und Bibeln Ihres Computers herüber oder schreiben Sie eigene. So oder so funktionieren sie ohne Computer und ohne Internet.</string>
     <string name="sync_title">Lieder vom Computer holen</string>
     <string name="sync_action">Vom Computer synchronisieren</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nie synchronisiert</string>
     <string name="sync_just_now">Gerade synchronisiert</string>
     <string name="sync_minutes_ago">Vor %1$s Min. synchronisiert</string>

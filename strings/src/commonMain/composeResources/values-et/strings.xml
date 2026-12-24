@@ -385,8 +385,10 @@
     <string name="cd_decrease">Vähenda: %1$s</string>
     <string name="cd_increase">Suurenda: %1$s</string>
     <string name="color_picker_title">Vali värv</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Kohandatud värv</string>
     <string name="announcements_preview_placeholder">Sinu teade</string>
+    <string name="announcements_type_sample">Aa</string>
 
     <!-- Web Screen -->
     <string name="web_bookmarks_label">JÄRJEHOIDJAD</string>
@@ -882,7 +884,6 @@
     <string name="color_red">Punane</string>
     <string name="color_green">Roheline</string>
     <string name="color_blue">Sinine</string>
-    <string name="standalone_look">Välimus</string>
     <string name="standalone_gradient_top">Ülemineku ülaosa</string>
     <string name="standalone_gradient_bottom">Ülemineku alaosa</string>
     <string name="standalone_text_colour">Teksti värv</string>
@@ -909,7 +910,6 @@
     <string name="standalone_show_chords">Näita akorde</string>
     <string name="standalone_show_chords_hint">Selles telefonis ja igal ekraanil.</string>
     <string name="standalone_themes">Teemad</string>
-    <string name="standalone_themes_saved">Sinu salvestatud välimused</string>
     <string name="standalone_theme_name">Anna välimusele nimi</string>
     <string name="standalone_theme_save_action">Salvesta</string>
     <string name="standalone_theme_delete">Kustuta</string>
@@ -958,6 +958,7 @@
     <string name="library_empty_body_standalone">Kopeeri arvuti laulud ja Piiblid siia või kirjuta oma. Mõlemal juhul töötavad need ilma arvuti ja internetita.</string>
     <string name="sync_title">Too laulud arvutist</string>
     <string name="sync_action">Sünkrooni arvutist</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Pole kunagi sünkroonitud</string>
     <string name="sync_just_now">Sünkroonitud just praegu</string>
     <string name="sync_minutes_ago">Sünkroonitud %1$s min tagasi</string>

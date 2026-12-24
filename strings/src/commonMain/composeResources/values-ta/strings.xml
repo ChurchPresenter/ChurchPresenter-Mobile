@@ -368,8 +368,10 @@
     <string name="cd_decrease">%1$s குறை</string>
     <string name="cd_increase">%1$s கூட்டு</string>
     <string name="color_picker_title">நிறத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">தனிப்பயன் நிறம்</string>
     <string name="announcements_preview_placeholder">உங்கள் அறிவிப்பு</string>
+    <string name="announcements_type_sample">அஆ</string>
     <string name="web_bookmarks_label">புக்மார்க்குகள்</string>
     <string name="web_add_bookmark">+ சேர்</string>
     <string name="web_no_bookmarks">இதுவரை புக்மார்க்குகள் இல்லை. URL உள்ளிட்டு “+ சேர்” தட்டவும்.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">சிவப்பு</string>
     <string name="color_green">பச்சை</string>
     <string name="color_blue">நீலம்</string>
-    <string name="standalone_look">தோற்றம்</string>
     <string name="standalone_gradient_top">சாய்வு நிறம் மேல்</string>
     <string name="standalone_gradient_bottom">சாய்வு நிறம் கீழ்</string>
     <string name="standalone_text_colour">எழுத்து நிறம்</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">கார்டுகளைக் காட்டு</string>
     <string name="standalone_show_chords_hint">இந்தத் தொலைபேசியிலும் ஒவ்வொரு திரையிலும்.</string>
     <string name="standalone_themes">தீம்கள்</string>
-    <string name="standalone_themes_saved">நீங்கள் சேமித்த தோற்றங்கள்</string>
     <string name="standalone_theme_name">இந்தத் தோற்றத்திற்குப் பெயரிடவும்</string>
     <string name="standalone_theme_save_action">சேமி</string>
     <string name="standalone_theme_delete">நீக்கு</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">உங்கள் கணினியின் பாடல்களையும் பைபிள்களையும் நகலெடுக்கவும், அல்லது நீங்களே எழுதவும். எப்படியிருந்தாலும் அவை கணினியும் இணையமும் இல்லாமல் இயங்கும்.</string>
     <string name="sync_title">உங்கள் கணினியிலிருந்து பாடல்களைப் பெறவும்</string>
     <string name="sync_action">கணினியிலிருந்து ஒத்திசை</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">ஒருபோதும் ஒத்திசைக்கப்படவில்லை</string>
     <string name="sync_just_now">இப்போதுதான் ஒத்திசைக்கப்பட்டது</string>
     <string name="sync_minutes_ago">%1$s நிமி. முன்பு ஒத்திசைக்கப்பட்டது</string>

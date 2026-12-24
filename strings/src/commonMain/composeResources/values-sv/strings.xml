@@ -368,8 +368,10 @@
     <string name="cd_decrease">Minska %1$s</string>
     <string name="cd_increase">Öka %1$s</string>
     <string name="color_picker_title">Välj en färg</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Egen färg</string>
     <string name="announcements_preview_placeholder">Ditt meddelande</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">BOKMÄRKEN</string>
     <string name="web_add_bookmark">+ Lägg till</string>
     <string name="web_no_bookmarks">Inga bokmärken än. Ange en URL och tryck på ”+ Lägg till”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Röd</string>
     <string name="color_green">Grön</string>
     <string name="color_blue">Blå</string>
-    <string name="standalone_look">Utseende</string>
     <string name="standalone_gradient_top">Toning överst</string>
     <string name="standalone_gradient_bottom">Toning nederst</string>
     <string name="standalone_text_colour">Textfärg</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Visa ackord</string>
     <string name="standalone_show_chords_hint">På den här telefonen och på alla skärmar.</string>
     <string name="standalone_themes">Teman</string>
-    <string name="standalone_themes_saved">Dina sparade utseenden</string>
     <string name="standalone_theme_name">Namnge utseendet</string>
     <string name="standalone_theme_save_action">Spara</string>
     <string name="standalone_theme_delete">Ta bort</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Kopiera över datorns sånger och biblar, eller skriv egna. Hur som helst fungerar de utan dator och utan internet.</string>
     <string name="sync_title">Hämta sånger från datorn</string>
     <string name="sync_action">Synka från datorn</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Aldrig synkad</string>
     <string name="sync_just_now">Synkad nyss</string>
     <string name="sync_minutes_ago">Synkad för %1$s min sedan</string>

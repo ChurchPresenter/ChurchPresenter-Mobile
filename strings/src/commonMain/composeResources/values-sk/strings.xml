@@ -385,8 +385,10 @@
     <string name="cd_decrease">Znížiť: %1$s</string>
     <string name="cd_increase">Zvýšiť: %1$s</string>
     <string name="color_picker_title">Vyberte farbu</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Vlastná farba</string>
     <string name="announcements_preview_placeholder">Váš oznam</string>
+    <string name="announcements_type_sample">Aa</string>
 
     <!-- Web Screen -->
     <string name="web_bookmarks_label">ZÁLOŽKY</string>
@@ -882,7 +884,6 @@
     <string name="color_red">Červená</string>
     <string name="color_green">Zelená</string>
     <string name="color_blue">Modrá</string>
-    <string name="standalone_look">Vzhľad</string>
     <string name="standalone_gradient_top">Prechod hore</string>
     <string name="standalone_gradient_bottom">Prechod dole</string>
     <string name="standalone_text_colour">Farba textu</string>
@@ -909,7 +910,6 @@
     <string name="standalone_show_chords">Zobraziť akordy</string>
     <string name="standalone_show_chords_hint">V tomto telefóne aj na každej obrazovke.</string>
     <string name="standalone_themes">Témy</string>
-    <string name="standalone_themes_saved">Vaše uložené vzhľady</string>
     <string name="standalone_theme_name">Pomenujte tento vzhľad</string>
     <string name="standalone_theme_save_action">Uložiť</string>
     <string name="standalone_theme_delete">Odstrániť</string>
@@ -958,6 +958,7 @@
     <string name="library_empty_body_standalone">Skopírujte piesne a Biblie z počítača alebo si napíšte vlastné. V oboch prípadoch fungujú bez počítača a bez internetu.</string>
     <string name="sync_title">Získať piesne z počítača</string>
     <string name="sync_action">Synchronizovať z počítača</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nikdy nesynchronizované</string>
     <string name="sync_just_now">Synchronizované práve teraz</string>
     <string name="sync_minutes_ago">Synchronizované pred %1$s min</string>

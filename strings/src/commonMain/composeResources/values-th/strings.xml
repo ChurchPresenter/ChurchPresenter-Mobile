@@ -368,8 +368,10 @@
     <string name="cd_decrease">ลด %1$s</string>
     <string name="cd_increase">เพิ่ม %1$s</string>
     <string name="color_picker_title">เลือกสี</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">สีกำหนดเอง</string>
     <string name="announcements_preview_placeholder">ประกาศของคุณ</string>
+    <string name="announcements_type_sample">กข</string>
     <string name="web_bookmarks_label">บุ๊กมาร์ก</string>
     <string name="web_add_bookmark">+ เพิ่ม</string>
     <string name="web_no_bookmarks">ยังไม่มีบุ๊กมาร์ก ป้อน URL แล้วแตะ “+ เพิ่ม”</string>
@@ -851,7 +853,6 @@
     <string name="color_red">แดง</string>
     <string name="color_green">เขียว</string>
     <string name="color_blue">น้ำเงิน</string>
-    <string name="standalone_look">รูปแบบ</string>
     <string name="standalone_gradient_top">ไล่สีด้านบน</string>
     <string name="standalone_gradient_bottom">ไล่สีด้านล่าง</string>
     <string name="standalone_text_colour">สีตัวอักษร</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">แสดงคอร์ด</string>
     <string name="standalone_show_chords_hint">บนโทรศัพท์นี้และบนทุกหน้าจอ</string>
     <string name="standalone_themes">ธีม</string>
-    <string name="standalone_themes_saved">รูปแบบที่คุณบันทึกไว้</string>
     <string name="standalone_theme_name">ตั้งชื่อรูปแบบนี้</string>
     <string name="standalone_theme_save_action">บันทึก</string>
     <string name="standalone_theme_delete">ลบ</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">คัดลอกเพลงและพระคัมภีร์จากคอมพิวเตอร์ หรือเขียนเอง ไม่ว่าแบบไหนก็ใช้งานได้โดยไม่ต้องมีคอมพิวเตอร์หรืออินเทอร์เน็ต</string>
     <string name="sync_title">รับเพลงจากคอมพิวเตอร์</string>
     <string name="sync_action">ซิงก์จากคอมพิวเตอร์</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">ยังไม่เคยซิงก์</string>
     <string name="sync_just_now">ซิงก์เมื่อสักครู่</string>
     <string name="sync_minutes_ago">ซิงก์เมื่อ %1$s นาทีที่แล้ว</string>

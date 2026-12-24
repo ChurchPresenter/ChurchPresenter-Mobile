@@ -385,8 +385,10 @@
     <string name="cd_decrease">Micșorează: %1$s</string>
     <string name="cd_increase">Mărește: %1$s</string>
     <string name="color_picker_title">Alege o culoare</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Culoare personalizată</string>
     <string name="announcements_preview_placeholder">Anunțul tău</string>
+    <string name="announcements_type_sample">Aa</string>
 
     <!-- Web Screen -->
     <string name="web_bookmarks_label">MARCAJE</string>
@@ -882,7 +884,6 @@
     <string name="color_red">Roșu</string>
     <string name="color_green">Verde</string>
     <string name="color_blue">Albastru</string>
-    <string name="standalone_look">Aspect</string>
     <string name="standalone_gradient_top">Degrade sus</string>
     <string name="standalone_gradient_bottom">Degrade jos</string>
     <string name="standalone_text_colour">Culoarea textului</string>
@@ -909,7 +910,6 @@
     <string name="standalone_show_chords">Arată acordurile</string>
     <string name="standalone_show_chords_hint">Pe acest telefon și pe fiecare ecran.</string>
     <string name="standalone_themes">Teme</string>
-    <string name="standalone_themes_saved">Aspectele tale salvate</string>
     <string name="standalone_theme_name">Denumește acest aspect</string>
     <string name="standalone_theme_save_action">Salvează</string>
     <string name="standalone_theme_delete">Șterge</string>
@@ -958,6 +958,7 @@
     <string name="library_empty_body_standalone">Copiază cântecele și Bibliile de pe computer sau scrie-le pe ale tale. Oricum ar fi, funcționează fără computer și fără internet.</string>
     <string name="sync_title">Ia cântece de pe computer</string>
     <string name="sync_action">Sincronizează de pe computer</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nesincronizat niciodată</string>
     <string name="sync_just_now">Sincronizat chiar acum</string>
     <string name="sync_minutes_ago">Sincronizat acum %1$s min</string>

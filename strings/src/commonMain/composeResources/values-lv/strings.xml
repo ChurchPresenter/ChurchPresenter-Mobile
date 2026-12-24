@@ -368,8 +368,10 @@
     <string name="cd_decrease">Samazināt: %1$s</string>
     <string name="cd_increase">Palielināt: %1$s</string>
     <string name="color_picker_title">Izvēlieties krāsu</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Pielāgota krāsa</string>
     <string name="announcements_preview_placeholder">Jūsu paziņojums</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">GRĀMATZĪMES</string>
     <string name="web_add_bookmark">+ Pievienot</string>
     <string name="web_no_bookmarks">Vēl nav grāmatzīmju. Ievadiet URL un pieskarieties “+ Pievienot”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Sarkana</string>
     <string name="color_green">Zaļa</string>
     <string name="color_blue">Zila</string>
-    <string name="standalone_look">Izskats</string>
     <string name="standalone_gradient_top">Pārejas augša</string>
     <string name="standalone_gradient_bottom">Pārejas apakša</string>
     <string name="standalone_text_colour">Teksta krāsa</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Rādīt akordus</string>
     <string name="standalone_show_chords_hint">Šajā tālrunī un visos ekrānos.</string>
     <string name="standalone_themes">Motīvi</string>
-    <string name="standalone_themes_saved">Jūsu saglabātie izskati</string>
     <string name="standalone_theme_name">Nosauciet šo izskatu</string>
     <string name="standalone_theme_save_action">Saglabāt</string>
     <string name="standalone_theme_delete">Dzēst</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Nokopējiet dziesmas un Bībeles no datora vai uzrakstiet savas. Jebkurā gadījumā tās darbojas bez datora un bez interneta.</string>
     <string name="sync_title">Iegūt dziesmas no datora</string>
     <string name="sync_action">Sinhronizēt no datora</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nekad nav sinhronizēts</string>
     <string name="sync_just_now">Sinhronizēts tikko</string>
     <string name="sync_minutes_ago">Sinhronizēts pirms %1$s min</string>

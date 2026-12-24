@@ -368,8 +368,10 @@
     <string name="cd_decrease">Punguza %1$s</string>
     <string name="cd_increase">Ongeza %1$s</string>
     <string name="color_picker_title">Chagua rangi</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Rangi maalum</string>
     <string name="announcements_preview_placeholder">Tangazo lako</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">ALAMISHO</string>
     <string name="web_add_bookmark">+ Ongeza</string>
     <string name="web_no_bookmarks">Bado hakuna alamisho. Weka URL kisha gusa “+ Ongeza”.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Nyekundu</string>
     <string name="color_green">Kijani</string>
     <string name="color_blue">Bluu</string>
-    <string name="standalone_look">Mwonekano</string>
     <string name="standalone_gradient_top">Juu ya upinde rangi</string>
     <string name="standalone_gradient_bottom">Chini ya upinde rangi</string>
     <string name="standalone_text_colour">Rangi ya maandishi</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Onyesha kodi</string>
     <string name="standalone_show_chords_hint">Kwenye simu hii na kwenye kila skrini.</string>
     <string name="standalone_themes">Mandhari</string>
-    <string name="standalone_themes_saved">Mionekano uliyohifadhi</string>
     <string name="standalone_theme_name">Ipe mwonekano huu jina</string>
     <string name="standalone_theme_save_action">Hifadhi</string>
     <string name="standalone_theme_delete">Futa</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Nakili nyimbo na Biblia za kompyuta yako, au andika zako mwenyewe. Kwa njia yoyote zinafanya kazi bila kompyuta na bila intaneti.</string>
     <string name="sync_title">Pata nyimbo kutoka kwenye kompyuta yako</string>
     <string name="sync_action">Sawazisha kutoka kompyuta</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Haijawahi kusawazishwa</string>
     <string name="sync_just_now">Imesawazishwa sasa hivi</string>
     <string name="sync_minutes_ago">Imesawazishwa dakika %1$s zilizopita</string>

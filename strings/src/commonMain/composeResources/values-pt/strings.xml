@@ -385,8 +385,10 @@
     <string name="cd_decrease">Diminuir %1$s</string>
     <string name="cd_increase">Aumentar %1$s</string>
     <string name="color_picker_title">Escolha uma cor</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Cor personalizada</string>
     <string name="announcements_preview_placeholder">Seu aviso</string>
+    <string name="announcements_type_sample">Aa</string>
 
     <!-- Web Screen -->
     <string name="web_bookmarks_label">FAVORITOS</string>
@@ -882,7 +884,6 @@
     <string name="color_red">Vermelho</string>
     <string name="color_green">Verde</string>
     <string name="color_blue">Azul</string>
-    <string name="standalone_look">Aparência</string>
     <string name="standalone_gradient_top">Degradê superior</string>
     <string name="standalone_gradient_bottom">Degradê inferior</string>
     <string name="standalone_text_colour">Cor do texto</string>
@@ -909,7 +910,6 @@
     <string name="standalone_show_chords">Mostrar acordes</string>
     <string name="standalone_show_chords_hint">Neste celular e em todas as telas.</string>
     <string name="standalone_themes">Temas</string>
-    <string name="standalone_themes_saved">Suas aparências salvas</string>
     <string name="standalone_theme_name">Dê um nome a esta aparência</string>
     <string name="standalone_theme_save_action">Salvar</string>
     <string name="standalone_theme_delete">Excluir</string>
@@ -958,6 +958,7 @@
     <string name="library_empty_body_standalone">Copie as músicas e Bíblias do seu computador ou escreva as suas próprias. De qualquer forma, elas funcionam sem computador e sem internet.</string>
     <string name="sync_title">Obter músicas do seu computador</string>
     <string name="sync_action">Sincronizar com o computador</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nunca sincronizado</string>
     <string name="sync_just_now">Sincronizado agora mesmo</string>
     <string name="sync_minutes_ago">Sincronizado há %1$s min</string>

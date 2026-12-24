@@ -368,8 +368,10 @@
     <string name="cd_decrease">Азайту: %1$s</string>
     <string name="cd_increase">Арттыру: %1$s</string>
     <string name="color_picker_title">Түс таңдаңыз</string>
+    <string name="color_picker_hex">HEX</string>
     <string name="cd_custom_color">Реттелетін түс</string>
     <string name="announcements_preview_placeholder">Сіздің хабарландыруыңыз</string>
+    <string name="announcements_type_sample">Аа</string>
     <string name="web_bookmarks_label">БЕТБЕЛГІЛЕР</string>
     <string name="web_add_bookmark">+ Қосу</string>
     <string name="web_no_bookmarks">Әзірге бетбелгілер жоқ. URL енгізіп «+ Қосу» түймесін басыңыз.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Қызыл</string>
     <string name="color_green">Жасыл</string>
     <string name="color_blue">Көк</string>
-    <string name="standalone_look">Көрініс</string>
     <string name="standalone_gradient_top">Градиенттің жоғарғы түсі</string>
     <string name="standalone_gradient_bottom">Градиенттің төменгі түсі</string>
     <string name="standalone_text_colour">Мәтін түсі</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Аккордтарды көрсету</string>
     <string name="standalone_show_chords_hint">Осы телефонда және барлық экрандарда.</string>
     <string name="standalone_themes">Тақырыптар</string>
-    <string name="standalone_themes_saved">Сақталған көріністер</string>
     <string name="standalone_theme_name">Бұл көрініске ат беріңіз</string>
     <string name="standalone_theme_save_action">Сақтау</string>
     <string name="standalone_theme_delete">Жою</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Компьютердегі әндер мен Інжілді көшіріңіз немесе өзіңіз жазыңыз. Екі жағдайда да олар компьютерсіз және интернетсіз жұмыс істейді.</string>
     <string name="sync_title">Компьютерден әндерді алу</string>
     <string name="sync_action">Компьютерден синхрондау</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Ешқашан синхрондалмаған</string>
     <string name="sync_just_now">Жаңа ғана синхрондалды</string>
     <string name="sync_minutes_ago">%1$s мин бұрын синхрондалды</string>

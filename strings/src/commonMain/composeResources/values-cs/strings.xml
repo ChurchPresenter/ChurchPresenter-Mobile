@@ -368,8 +368,10 @@
     <string name="cd_decrease">Snížit: %1$s</string>
     <string name="cd_increase">Zvýšit: %1$s</string>
     <string name="color_picker_title">Vyberte barvu</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">Vlastní barva</string>
     <string name="announcements_preview_placeholder">Vaše oznámení</string>
+    <string name="announcements_type_sample">Aa</string>
     <string name="web_bookmarks_label">ZÁLOŽKY</string>
     <string name="web_add_bookmark">+ Přidat</string>
     <string name="web_no_bookmarks">Zatím žádné záložky. Zadejte URL a klepněte na „+ Přidat“.</string>
@@ -851,7 +853,6 @@
     <string name="color_red">Červená</string>
     <string name="color_green">Zelená</string>
     <string name="color_blue">Modrá</string>
-    <string name="standalone_look">Vzhled</string>
     <string name="standalone_gradient_top">Přechod nahoře</string>
     <string name="standalone_gradient_bottom">Přechod dole</string>
     <string name="standalone_text_colour">Barva textu</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">Zobrazit akordy</string>
     <string name="standalone_show_chords_hint">Na tomto telefonu i na všech obrazovkách.</string>
     <string name="standalone_themes">Motivy</string>
-    <string name="standalone_themes_saved">Vaše uložené vzhledy</string>
     <string name="standalone_theme_name">Pojmenujte tento vzhled</string>
     <string name="standalone_theme_save_action">Uložit</string>
     <string name="standalone_theme_delete">Smazat</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">Zkopírujte písně a Bible z počítače, nebo si napište vlastní. V obou případech fungují bez počítače i bez internetu.</string>
     <string name="sync_title">Získat písně z počítače</string>
     <string name="sync_action">Synchronizovat z počítače</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">Nikdy nesynchronizováno</string>
     <string name="sync_just_now">Synchronizováno právě teď</string>
     <string name="sync_minutes_ago">Synchronizováno před %1$s min</string>

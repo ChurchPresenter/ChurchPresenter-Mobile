@@ -368,8 +368,10 @@
     <string name="cd_decrease">%1$sを減らす</string>
     <string name="cd_increase">%1$sを増やす</string>
     <string name="color_picker_title">色を選択</string>
+    <string name="color_picker_hex">Hex</string>
     <string name="cd_custom_color">カスタムカラー</string>
     <string name="announcements_preview_placeholder">お知らせの内容</string>
+    <string name="announcements_type_sample">あア</string>
     <string name="web_bookmarks_label">ブックマーク</string>
     <string name="web_add_bookmark">+ 追加</string>
     <string name="web_no_bookmarks">ブックマークはまだありません。URL を入力して「+ 追加」をタップしてください。</string>
@@ -851,7 +853,6 @@
     <string name="color_red">赤</string>
     <string name="color_green">緑</string>
     <string name="color_blue">青</string>
-    <string name="standalone_look">外観</string>
     <string name="standalone_gradient_top">グラデーション（上）</string>
     <string name="standalone_gradient_bottom">グラデーション（下）</string>
     <string name="standalone_text_colour">文字の色</string>
@@ -878,7 +879,6 @@
     <string name="standalone_show_chords">コードを表示</string>
     <string name="standalone_show_chords_hint">この端末とすべての画面に表示されます。</string>
     <string name="standalone_themes">テーマ</string>
-    <string name="standalone_themes_saved">保存した外観</string>
     <string name="standalone_theme_name">この外観に名前を付ける</string>
     <string name="standalone_theme_save_action">保存</string>
     <string name="standalone_theme_delete">削除</string>
@@ -927,6 +927,7 @@
     <string name="library_empty_body_standalone">パソコンの賛美歌や聖書をコピーするか、自分で作成してください。どちらの場合も、パソコンやインターネットがなくても使えます。</string>
     <string name="sync_title">パソコンから賛美歌を取得</string>
     <string name="sync_action">パソコンから同期</string>
+    <string name="library_sync_chip">%1$s · %2$s</string>
     <string name="sync_never">未同期</string>
     <string name="sync_just_now">たった今同期しました</string>
     <string name="sync_minutes_ago">%1$s 分前に同期</string>
