@@ -67,7 +67,7 @@ private enum class OpenSheet { NONE, ADD, COPY, EDIT_SERVICE }
  * runs, and the bar that adds, copies and loads. A tapped row opens its editor.
  *
  * @param onBack Drawn as a back arrow on a phone; null beside a month pane, where there is nowhere to go back to.
- * @param inline True when the rows sit beside the calendar and can be moved with buttons rather than a sheet.
+ * @param inline True on a tablet, either way up: each row has room for its own move and remove buttons.
  * @param sync Shown above the Armed switch on a phone; null beside a month pane, whose header already says it.
  * @param onSync Opens the sync sheet when the sync line is tapped.
  */
