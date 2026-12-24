@@ -13,6 +13,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.ImageLoader
+import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.LocalPlatformContext
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
@@ -131,6 +132,7 @@ internal fun rememberDesktopStatus(settings: AppSettings, settingsSaveToken: Int
 }
 
 /** Loads the desktop's pictures through the client that accepts its certificate. */
+@OptIn(ExperimentalCoilApi::class)
 @Composable
 internal fun rememberDesktopImageLoader(): ImageLoader {
     val platformContext = LocalPlatformContext.current
