@@ -96,3 +96,34 @@ fun blogPage(posts: List<BlogPost>, category: String?, count: Int): Pair<List<Bl
     val matching = if (category == null) posts else posts.filter { category in it.tags }
     return matching.take(count) to (matching.size > count)
 }
+
+/**
+ * The tutorials [query] finds, still in their groups; a group with none is left out.
+ *
+ * Every word has to be somewhere in the video's title, its description or its group's title, in any
+ * order, so naming a group lists all of it.
+ */
+fun searchTutorials(categories: List<TutorialCategory>, query: String): List<TutorialCategory> {
+    val words = searchWords(query)
+    if (words.isEmpty()) return categories
+    return categories
+        .map { group ->
+            group.copy(videos = group.videos.filter { words.allIn(it.title, it.description, group.title) })
+        }
+        .filter { it.videos.isNotEmpty() }
+}
+
+/** The posts [query] finds, by the same rule as [searchTutorials]: title, description and tag names. */
+fun searchPosts(blog: BlogIndex, query: String): List<BlogPost> {
+    val words = searchWords(query)
+    if (words.isEmpty()) return blog.posts
+    val labels = blog.categories.associate { it.key to it.label }
+    return blog.posts.filter { post ->
+        words.allIn(post.title, post.description, *post.tags.mapNotNull(labels::get).toTypedArray())
+    }
+}
+
+private fun searchWords(query: String): List<String> = query.split(' ', '\n', '\t').filter { it.isNotBlank() }
+
+private fun List<String>.allIn(vararg texts: String): Boolean =
+    all { word -> texts.any { it.contains(word, ignoreCase = true) } }

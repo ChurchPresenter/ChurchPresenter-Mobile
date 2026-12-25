@@ -34,6 +34,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.FilterChip
+import com.church.presenter.churchpresentermobile.composables.field.SearchField
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
 import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
@@ -52,11 +53,14 @@ import com.church.presenter.churchpresentermobile.model.TutorialVideo
 import com.church.presenter.churchpresentermobile.model.blogPage
 import com.church.presenter.churchpresentermobile.model.blogPageUrl
 import com.church.presenter.churchpresentermobile.model.dayLabel
+import com.church.presenter.churchpresentermobile.model.searchPosts
+import com.church.presenter.churchpresentermobile.model.searchTutorials
 import com.church.presenter.churchpresentermobile.model.siteLanguage
 import com.church.presenter.churchpresentermobile.network.ApiConstants
 import com.church.presenter.churchpresentermobile.network.LearnService
 import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.learn_all_posts
 import com.church.presenter.churchpresentermobile.strings.learn_all_videos
 import com.church.presenter.churchpresentermobile.strings.learn_blog_all
@@ -64,9 +68,11 @@ import com.church.presenter.churchpresentermobile.strings.learn_load_failed
 import com.church.presenter.churchpresentermobile.strings.learn_load_more
 import com.church.presenter.churchpresentermobile.strings.learn_note
 import com.church.presenter.churchpresentermobile.strings.learn_retry
+import com.church.presenter.churchpresentermobile.strings.learn_search_placeholder
 import com.church.presenter.churchpresentermobile.strings.learn_site_language
 import com.church.presenter.churchpresentermobile.strings.learn_tab_blog
 import com.church.presenter.churchpresentermobile.strings.learn_tab_tutorials
+import com.church.presenter.churchpresentermobile.strings.library_no_results
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LearnViewModel
@@ -98,6 +104,7 @@ internal fun LearnSection(
     val isLoading by vm.isLoading.collectAsState()
     val failed by vm.failed.collectAsState()
     var showsBlog by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
     var blogCategory by rememberSaveable { mutableStateOf<String?>(null) }
     var blogShown by rememberSaveable { mutableIntStateOf(BLOG_PAGE_SIZE) }
 
@@ -105,11 +112,16 @@ internal fun LearnSection(
         showsBlog = showsBlog,
         tutorials = tutorials,
         blog = blog,
+        query = query,
         blogCategory = blogCategory,
         blogShown = blogShown,
         isLoading = isLoading,
         failed = failed,
         onShowBlog = { showsBlog = it },
+        onQuery = {
+            query = it
+            blogShown = BLOG_PAGE_SIZE
+        },
         onBlogCategory = {
             blogCategory = it
             blogShown = BLOG_PAGE_SIZE
@@ -128,6 +140,8 @@ internal fun LearnContent(
     showsBlog: Boolean,
     tutorials: List<TutorialCategory>,
     blog: BlogIndex,
+    /** What is searched for, in whichever half is showing; the other half keeps it. */
+    query: String,
     /** The tag the blog is filtered to, or null for every post. */
     blogCategory: String?,
     /** How many of the matching posts are listed; Load more adds a page. */
@@ -135,6 +149,7 @@ internal fun LearnContent(
     isLoading: Boolean,
     failed: Boolean,
     onShowBlog: (Boolean) -> Unit,
+    onQuery: (String) -> Unit,
     onBlogCategory: (String?) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
@@ -167,6 +182,15 @@ internal fun LearnContent(
                 modifier = Modifier.testTag(UiTags.LEARN_TAB_BLOG),
             )
         }
+        if (tutorials.isNotEmpty() || blog.posts.isNotEmpty()) {
+            SearchField(
+                query = query,
+                onQueryChange = onQuery,
+                placeholder = stringResource(Res.string.learn_search_placeholder),
+                clearContentDescription = stringResource(Res.string.action_clear),
+                modifier = Modifier.testTag(UiTags.LEARN_SEARCH),
+            )
+        }
         val shownEmpty = if (showsBlog) blog.posts.isEmpty() else tutorials.isEmpty()
         if (isLoading && shownEmpty) {
             ProgressSpinner(
@@ -176,7 +200,7 @@ internal fun LearnContent(
         }
         if (failed && !isLoading) LoadFailed(onRetry)
         if (!showsBlog) {
-            tutorials.forEach { category -> TutorialGroup(category, onOpen) }
+            TutorialList(tutorials, query, onOpen)
             StandardButton(
                 text = stringResource(Res.string.learn_all_videos),
                 onClick = { onOpen(ApiConstants.YOUTUBE_CHANNEL_URL) },
@@ -186,7 +210,7 @@ internal fun LearnContent(
                 icon = vectorResource(IconsRes.drawable.ic_open_in_new_outlined),
             )
         } else {
-            BlogList(blog, blogCategory, blogShown, onBlogCategory, onLoadMore, onOpen)
+            BlogList(blog, query, blogCategory, blogShown, onBlogCategory, onLoadMore, onOpen)
             StandardButton(
                 text = stringResource(Res.string.learn_all_posts),
                 onClick = { onOpen(blogUrl) },
@@ -222,6 +246,23 @@ private fun LoadFailed(onRetry: () -> Unit) {
             icon = vectorResource(IconsRes.drawable.ic_refresh_outlined),
         )
     }
+}
+
+@Composable
+private fun NoResults() {
+    Text(
+        text = stringResource(Res.string.library_no_results),
+        color = LocalAppColors.current.muted,
+        style = AppTheme.typography.caption,
+        modifier = Modifier.testTag(UiTags.LEARN_NO_RESULTS),
+    )
+}
+
+@Composable
+private fun TutorialList(tutorials: List<TutorialCategory>, query: String, onOpen: (String) -> Unit) {
+    val found = remember(tutorials, query) { searchTutorials(tutorials, query) }
+    if (found.isEmpty() && tutorials.isNotEmpty()) NoResults()
+    found.forEach { category -> TutorialGroup(category, onOpen) }
 }
 
 @Composable
@@ -281,6 +322,7 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
 @Composable
 private fun BlogList(
     blog: BlogIndex,
+    query: String,
     category: String?,
     shown: Int,
     onCategory: (String?) -> Unit,
@@ -289,13 +331,18 @@ private fun BlogList(
 ) {
     if (blog.posts.isEmpty()) return
     val labels = remember(blog.categories) { blog.categories.associate { it.key to it.label } }
-    val (page, hasMore) = blogPage(blog.posts, category, shown)
+    val found = remember(blog, query) { searchPosts(blog, query) }
+    val (page, hasMore) = blogPage(found, category, shown)
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
         if (blog.categories.isNotEmpty()) CategoryChips(blog.categories, category, onCategory)
-        LookCard {
-            page.forEachIndexed { i, post ->
-                if (i > 0) HorizontalDivider()
-                PostRow(post, post.tags.mapNotNull(labels::get), onOpen)
+        if (page.isEmpty()) {
+            NoResults()
+        } else {
+            LookCard {
+                page.forEachIndexed { i, post ->
+                    if (i > 0) HorizontalDivider()
+                    PostRow(post, post.tags.mapNotNull(labels::get), onOpen)
+                }
             }
         }
         if (hasMore) {
