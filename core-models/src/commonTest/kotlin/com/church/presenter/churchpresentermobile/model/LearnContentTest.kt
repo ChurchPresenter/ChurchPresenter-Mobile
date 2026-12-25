@@ -94,4 +94,64 @@ class LearnContentTest {
         assertTrue(page.isEmpty())
         assertFalse(more)
     }
+
+    // ── Search ───────────────────────────────────────────────────────────
+
+    private val tutorials = listOf(
+        TutorialCategory(
+            "start",
+            "Getting started",
+            listOf(
+                TutorialVideo("install", "1", "Install", "Download the app"),
+                TutorialVideo("first", "2", "First service"),
+            ),
+        ),
+        TutorialCategory("mobile", "Mobile", listOf(TutorialVideo("connect", "3", "Connect your phone"))),
+    )
+
+    private val searchable = BlogIndex(
+        posts = listOf(
+            BlogPost("videos", "Play videos from your phone", "No computer needed", url = "u", tags = listOf("guide")),
+            BlogPost("fonts", "Best fonts", "Readable from the back row", url = "u", tags = listOf("tips", "gone")),
+        ),
+        categories = listOf(BlogCategory("guide", "Guide"), BlogCategory("tips", "Handy hints")),
+    )
+
+    private fun videosFor(query: String) = searchTutorials(tutorials, query).flatMap { it.videos }.map { it.key }
+
+    private fun postsFor(query: String) = searchPosts(searchable, query).map { it.slug }
+
+    @Test
+    fun aBlankSearchKeepsEverything() {
+        assertEquals(tutorials, searchTutorials(tutorials, "  "))
+        assertEquals(searchable.posts, searchPosts(searchable, ""))
+    }
+
+    @Test
+    fun aSearchReadsTitlesAndDescriptionsInAnyCase() {
+        assertEquals(listOf("install"), videosFor("INSTALL"))
+        assertEquals(listOf("install"), videosFor("download"))
+        assertEquals(listOf("fonts"), postsFor("back ROW"))
+    }
+
+    @Test
+    fun everyWordHasToMatchInAnyOrder() {
+        assertEquals(listOf("videos"), postsFor("  phone   videos "))
+        assertEquals(emptyList(), postsFor("phone fonts"))
+        assertEquals(listOf("connect"), videosFor("phone connect"))
+    }
+
+    @Test
+    fun aGroupsNameFindsAllOfItAndEmptyGroupsAreLeftOut() {
+        assertEquals(listOf("install", "first"), videosFor("getting started"))
+        assertEquals(listOf("start"), searchTutorials(tutorials, "started").map { it.key })
+        assertEquals(emptyList(), searchTutorials(tutorials, "zzz"))
+    }
+
+    @Test
+    fun aPostIsFoundByItsTagsNameNotItsKey() {
+        assertEquals(listOf("fonts"), postsFor("hints"))
+        assertEquals(emptyList(), postsFor("tips"))
+        assertEquals(emptyList(), postsFor("gone"))
+    }
 }

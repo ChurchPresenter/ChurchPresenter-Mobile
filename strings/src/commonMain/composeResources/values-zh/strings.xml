@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">在网站上查看全部文章</string>
     <string name="learn_load_failed">无法加载列表。请检查网络连接。</string>
     <string name="learn_retry">重试</string>
+    <string name="learn_search_placeholder">搜索教程和文章</string>
     <string name="learn_blog_all">全部</string>
     <string name="learn_load_more">加载更多</string>
     <string name="learn_note">这些教程和文章既涵盖电脑版 Church Presenter，也涵盖本移动应用。</string>

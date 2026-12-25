@@ -67,6 +67,7 @@ class LearnScreenshotTest {
         showsBlog: Boolean = false,
         tutorials: List<TutorialCategory> = this.tutorials,
         blog: BlogIndex = this.blog,
+        query: String = "",
         blogCategory: String? = null,
         blogShown: Int = BLOG_PAGE_SIZE,
         isLoading: Boolean = false,
@@ -77,11 +78,13 @@ class LearnScreenshotTest {
                 showsBlog = showsBlog,
                 tutorials = tutorials,
                 blog = blog,
+                query = query,
                 blogCategory = blogCategory,
                 blogShown = blogShown,
                 isLoading = isLoading,
                 failed = failed,
                 onShowBlog = {},
+                onQuery = {},
                 onBlogCategory = {},
                 onLoadMore = {},
                 onRetry = {},
@@ -113,4 +116,16 @@ class LearnScreenshotTest {
     fun failed() = screenshot("learn__failed") {
         Learn(tutorials = emptyList(), blog = BlogIndex(), failed = true)
     }
+
+    @Test
+    fun tutorialsSearching() = screenshot("learn__tutorials-searching") { Learn(query = "phone") }
+
+    @Test
+    fun blogSearching() = screenshot("learn__blog-searching") { Learn(showsBlog = true, query = "bible") }
+
+    @Test
+    fun tutorialsNoMatches() = screenshot("learn__tutorials-no-matches") { Learn(query = "zzz") }
+
+    @Test
+    fun blogNoMatches() = screenshot("learn__blog-no-matches") { Learn(showsBlog = true, query = "zzz") }
 }

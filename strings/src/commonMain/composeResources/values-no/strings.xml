@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Alle innlegg på nettstedet</string>
     <string name="learn_load_failed">Kunne ikke laste inn listen. Sjekk internettforbindelsen.</string>
     <string name="learn_retry">Prøv igjen</string>
+    <string name="learn_search_placeholder">Søk i veiledninger og innlegg</string>
     <string name="learn_blog_all">Alle</string>
     <string name="learn_load_more">Last inn flere</string>
     <string name="learn_note">Disse veiledningene og innleggene dekker både Church Presenter for datamaskin og denne mobilappen.</string>

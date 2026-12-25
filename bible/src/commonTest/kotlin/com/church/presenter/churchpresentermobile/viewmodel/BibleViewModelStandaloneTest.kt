@@ -8,6 +8,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
+import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.network.BibleCatalog
 import com.church.presenter.churchpresentermobile.network.BibleReader
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
@@ -255,6 +256,149 @@ class BibleViewModelStandaloneTest {
 
             assertEquals("Genesis 1:2", engine.currentSlide.value.reference)
             assertEquals(0, vm.projectedHalf.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    // ── A screen changed from outside this tab ───────────────────────────────
+
+    private fun liveOnVerseTwo(test: (BibleViewModel, StandaloneEngine, () -> Unit) -> Unit) = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            vm.toggleVerseSelection(1)
+            vm.toggleProjecting()
+            advanceUntilIdle()
+            test(vm, engine) { advanceUntilIdle() }
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun aVerseTappedAfterTheLiveViewClearedGoesUp() = liveOnVerseTwo { vm, engine, settle ->
+        engine.clear()
+
+        vm.selectVerseHalf(0, 1)
+        settle()
+
+        assertEquals("Genesis 1:1 (2/2)", engine.currentSlide.value.reference)
+        assertFalse(engine.deck.value.isEmpty, "the live bar is drawn only while a deck is loaded")
+    }
+
+    @Test
+    fun aVerseTappedAfterAnotherTabPresentedReplacesIt() = liveOnVerseTwo { vm, engine, settle ->
+        engine.setDeck(SlideDeckBuilder.fromAnnouncement(text = "Welcome", title = null, id = "a"))
+        engine.setLive(false)
+
+        vm.toggleVerseSelection(1)
+        settle()
+
+        assertEquals("Genesis 1:2", engine.currentSlide.value.reference)
+        assertFalse(engine.currentSlide.value.isHidden)
+    }
+
+    @Test
+    fun goLiveShowsTheVerseOnAnOutputTakenOffAir() = liveOnVerseTwo { vm, engine, settle ->
+        engine.setLive(false)
+
+        vm.toggleProjecting()
+        settle()
+
+        assertFalse(engine.currentSlide.value.isHidden)
+    }
+
+    @Test
+    fun aVerseTappedWhileHeldOffAirStaysHeld() = liveOnVerseTwo { vm, engine, settle ->
+        engine.setLive(false)
+
+        vm.selectVerseHalf(0, 0)
+        settle()
+
+        assertEquals("Genesis 1:1 (1/2)", engine.currentSlide.value.reference)
+        assertTrue(engine.currentSlide.value.isHidden)
+    }
+
+    @Test
+    fun pickingAVerseAfterClearingLoadsTheChapterWithoutShowingIt() = liveOnVerseTwo { vm, engine, settle ->
+        vm.clearDisplay()
+        engine.clear()
+        settle()
+
+        vm.selectVerseHalf(0, 0)
+        settle()
+
+        assertFalse(engine.deck.value.isEmpty)
+        assertEquals("", engine.currentSlide.value.body)
+    }
+
+    @Test
+    fun steppingWithTheLiveBarMovesTheMarkedVerse() = liveOnVerseTwo { vm, engine, settle ->
+        engine.previous()
+        settle()
+
+        assertEquals(0, vm.projectedVerseIndex.value)
+        assertEquals(1, vm.projectedHalf.value)
+        assertEquals(setOf(0), vm.selectedVerseIndices.value)
+        assertEquals(0 to 1, vm.chosenHalf.value)
+    }
+
+    @Test
+    fun steppingWhilePickingSeveralKeepsWhatWasPicked() = liveOnVerseTwo { vm, engine, settle ->
+        vm.toggleMultiSelectMode()
+        val picked = vm.selectedVerseIndices.value
+
+        engine.previous()
+        settle()
+
+        assertEquals(0, vm.projectedVerseIndex.value)
+        assertEquals(picked, vm.selectedVerseIndices.value)
+    }
+
+    @Test
+    fun steppingBetweenTheHalvesOfAVerseKeepsItMarked() = liveOnVerseTwo { vm, engine, settle ->
+        engine.previous()
+        settle()
+
+        engine.previous()
+        settle()
+
+        assertEquals("Genesis 1:1 (1/2)", engine.currentSlide.value.reference)
+        assertEquals(0, vm.projectedVerseIndex.value)
+        assertEquals(0, vm.projectedHalf.value)
+    }
+
+    @Test
+    fun anotherTabsSlidesDoNotMoveTheMark() = liveOnVerseTwo { vm, engine, settle ->
+        engine.setDeck(SlideDeckBuilder.fromAnnouncement(text = "Welcome", title = null, id = "a"))
+        settle()
+
+        assertEquals(setOf(1), vm.selectedVerseIndices.value)
+    }
+
+    @Test
+    fun steppingAChapterThatIsNotLiveMarksNothing() = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            engine.showSlide(2)
+            advanceUntilIdle()
+
+            assertNull(vm.projectedVerseIndex.value)
+            assertEquals(emptySet(), vm.selectedVerseIndices.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
+    fun whilePickingSeveralEitherHalfTakesTheVerseOut() = runVmTest {
+        val (vm, _) = splitChapter()
+        try {
+            vm.toggleMultiSelectMode()
+            vm.selectVerseHalf(0, 0)
+            vm.selectVerseHalf(0, 1)
+
+            assertEquals(emptySet(), vm.selectedVerseIndices.value)
         } finally {
             tearDown(vm)
         }

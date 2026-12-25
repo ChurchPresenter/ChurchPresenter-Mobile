@@ -458,6 +458,8 @@ object UiTags {
     fun learnPost(slug: String) = "learn:post:$slug"
     const val LEARN_LOAD_MORE = "learn:load-more"
     const val LEARN_NOTE = "learn:note"
+    const val LEARN_SEARCH = "learn:search"
+    const val LEARN_NO_RESULTS = "learn:no-results"
 
     /** A blog category chip; null is All. */
     fun learnCategory(key: String?) = "learn:category:${key ?: "all"}"

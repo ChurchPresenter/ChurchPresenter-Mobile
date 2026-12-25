@@ -500,8 +500,7 @@ class SongsViewModel(
             Logger.d(TAG, "projectLocally — nothing loaded yet, ignoring")
             return
         }
-        presenter.setDeck(deck)
-        _selectedVerseIndex.value?.let(presenter::showSlide)
+        presenter.present(deck, _selectedVerseIndex.value ?: 0)
         _isProjecting.value = true
         Analytics.logEvent(AnalyticsEvent.SONG_PROJECTED)
         ReviewPrompt.recordProjection(appSettings)
@@ -611,7 +610,7 @@ class SongsViewModel(
     fun selectVerse(index: Int) {
         if (!_isProjecting.value) return
         _selectedVerseIndex.value = index
-        presenter?.showSlide(index)
+        loadedDeck?.let { presenter?.showSlideOf(it, index) }
         Analytics.logEvent(
             AnalyticsEvent.SONG_VERSE_SELECTED,
             mapOf(AnalyticsParam.VERSE_INDEX to index.toString()),

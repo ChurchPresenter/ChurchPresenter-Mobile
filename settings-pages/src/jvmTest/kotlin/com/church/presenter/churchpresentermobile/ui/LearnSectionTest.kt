@@ -114,4 +114,35 @@ class LearnSectionTest {
         waitForIdle()
         assertTrue(exists(UiTags.learnPost("p1")))
     }
+
+    @Test
+    fun aSearchReachesPastTheFirstPageAndStaysWhenTheTabChanges() = runComposeUiTest {
+        showPage(mutableListOf())
+        waitFor(UiTags.learnVideo("install"))
+        click(UiTags.LEARN_TAB_BLOG)
+        waitFor(UiTags.learnPost("p1"))
+        assertFalse(exists(UiTags.learnPost("p25")))
+
+        type(UiTags.LEARN_SEARCH, "post 25")
+        waitFor(UiTags.learnPost("p25"))
+        assertFalse(exists(UiTags.learnPost("p1")))
+
+        click(UiTags.LEARN_TAB_TUTORIALS)
+        waitFor(UiTags.LEARN_NO_RESULTS)
+        assertFalse(exists(UiTags.learnVideo("install")))
+    }
+
+    @Test
+    fun aNewSearchStartsAgainFromTheFirstPage() = runComposeUiTest {
+        showPage(mutableListOf())
+        waitFor(UiTags.learnVideo("install"))
+        click(UiTags.LEARN_TAB_BLOG)
+        waitFor(UiTags.learnPost("p1"))
+        click(UiTags.LEARN_LOAD_MORE)
+        waitFor(UiTags.learnPost("p25"))
+
+        type(UiTags.LEARN_SEARCH, "post")
+        waitFor(UiTags.LEARN_LOAD_MORE)
+        assertFalse(exists(UiTags.learnPost("p25")))
+    }
 }

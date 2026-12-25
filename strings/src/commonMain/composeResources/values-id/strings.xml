@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Semua artikel di situs web</string>
     <string name="learn_load_failed">Daftar tidak dapat dimuat. Periksa koneksi internet Anda.</string>
     <string name="learn_retry">Coba lagi</string>
+    <string name="learn_search_placeholder">Cari tutorial dan artikel</string>
     <string name="learn_blog_all">Semua</string>
     <string name="learn_load_more">Muat lebih banyak</string>
     <string name="learn_note">Tutorial dan artikel ini membahas Church Presenter untuk komputer sekaligus aplikasi seluler ini.</string>

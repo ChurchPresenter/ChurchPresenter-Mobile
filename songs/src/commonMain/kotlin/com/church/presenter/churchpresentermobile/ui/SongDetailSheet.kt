@@ -288,8 +288,8 @@ private fun VerseCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.verseCard(index))
-            .selectable(selected = isSelected, enabled = isProjecting, onClick = onClick)
             .clip(shape)
+            .selectable(selected = isSelected, enabled = isProjecting, onClick = onClick)
             .background(if (isSelected) colors.accentTintStrong else colors.surface)
             .border(
                 width = if (isSelected) 1.5.dp else 1.dp,

@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Semua catatan di laman web</string>
     <string name="learn_load_failed">Senarai tidak dapat dimuatkan. Semak sambungan internet anda.</string>
     <string name="learn_retry">Cuba lagi</string>
+    <string name="learn_search_placeholder">Cari tutorial dan catatan</string>
     <string name="learn_blog_all">Semua</string>
     <string name="learn_load_more">Muatkan lagi</string>
     <string name="learn_note">Tutorial dan catatan ini merangkumi Church Presenter untuk komputer dan juga aplikasi mudah alih ini.</string>

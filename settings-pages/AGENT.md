@@ -22,7 +22,7 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
 | `ui/SettingsForm.kt` | `SettingsPage`, which draws one section, and the small pages |
 | `ui/SettingsServerSection.kt`, `ui/ServerVerdict.kt` | the Server page, and what it says about the connection |
 | `ui/SettingsAppearance.kt` | the Device and Appearance pages |
-| `ui/LearnSection.kt`, `viewmodel/LearnViewModel.kt`, `network/LearnService.kt` | Tutorials & blog, read from the website |
+| `ui/LearnSection.kt`, `ui/LearnBlog.kt`, `viewmodel/LearnViewModel.kt`, `network/LearnService.kt` | Tutorials & blog, read from the website and searched on the device |
 | `viewmodel/SettingsViewModel.kt` | the draft, its validation and saving it |
 
 ## Rules

@@ -140,6 +140,27 @@ class StandaloneEngine(
         emit()
     }
 
+    /**
+     * Puts slide [index] of [deck] on the screen, whatever was there before: another tab's deck, nothing
+     * after a clear, a blank, or an output taken off-air.
+     */
+    fun present(deck: SlideDeck, index: Int) {
+        if (!isActive) return
+        if (_deck.value != deck) loadDeck(deck)
+        _index.value = deck.clampIndex(index)
+        goLive()
+    }
+
+    /**
+     * Moves to slide [index] of [deck], for a tap while that deck is being presented.
+     *
+     * A deck cleared or replaced since is presented again, since [showSlide] alone would step through
+     * whatever is loaded now. While it is still loaded, an output held off-air stays held.
+     */
+    fun showSlideOf(deck: SlideDeck, index: Int) {
+        if (_deck.value == deck) showSlide(index) else present(deck, index)
+    }
+
     /** Projects the slide at [index], clamped into the deck's range. Clears blank. */
     fun showSlide(index: Int) {
         if (!isActive) return

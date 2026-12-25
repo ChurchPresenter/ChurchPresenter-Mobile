@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">ບົດຄວາມທັງໝົດໃນເວັບໄຊ</string>
     <string name="learn_load_failed">ໂຫຼດລາຍການບໍ່ໄດ້. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດ.</string>
     <string name="learn_retry">ລອງໃໝ່</string>
+    <string name="learn_search_placeholder">ຄົ້ນຫາບົດສອນ ແລະ ບົດຄວາມ</string>
     <string name="learn_blog_all">ທັງໝົດ</string>
     <string name="learn_load_more">ໂຫຼດເພີ່ມ</string>
     <string name="learn_note">ບົດສອນ ແລະ ບົດຄວາມເຫຼົ່ານີ້ ກ່ຽວກັບທັງ Church Presenter ສຳລັບຄອມພິວເຕີ ແລະ ແອັບມືຖືນີ້.</string>
