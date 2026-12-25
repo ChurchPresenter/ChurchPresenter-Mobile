@@ -30,6 +30,9 @@ class BibleLongVersesTest {
         splits: Boolean = true,
         projected: Int? = null,
         half: Int? = null,
+        selected: Set<Int> = setOfNotNull(projected),
+        chosen: Pair<Int, Int>? = null,
+        picksSeveral: Boolean = false,
         isLoading: Boolean = false,
         onToggle: (Int) -> Unit = {},
         onHalf: (Int, Int) -> Unit = { _, _ -> },
@@ -39,7 +42,7 @@ class BibleLongVersesTest {
             selectedChapter = 1,
             verses = verses,
             isProjecting = projected != null,
-            selectedVerseIndices = setOfNotNull(projected),
+            selectedVerseIndices = selected,
             projectedVerseIndex = projected,
             onChapterSelect = {},
             onVerseToggleSelection = onToggle,
@@ -48,6 +51,8 @@ class BibleLongVersesTest {
             isLoading = isLoading,
             splitsLongVerses = splits,
             projectedHalf = half,
+            chosenHalf = chosen,
+            isMultiSelectMode = picksSeveral,
             onVerseHalfTap = onHalf,
         )
     }
@@ -89,6 +94,22 @@ class BibleLongVersesTest {
 
         tagged(UiTags.bibleVerseHalf(0, 1)).assertIsSelected()
         tagged(UiTags.bibleVerseHalf(0, 0)).assertIsNotSelected()
+    }
+
+    @Test
+    fun theHalfChosenToGoUpNextIsMarked() = runComposeUiTest {
+        showVerses(selected = setOf(0), chosen = 0 to 1)
+
+        tagged(UiTags.bibleVerseHalf(0, 1)).assertIsSelected()
+        tagged(UiTags.bibleVerseHalf(0, 0)).assertIsNotSelected()
+    }
+
+    @Test
+    fun aLongVerseAmongSeveralIsPickedWhole() = runComposeUiTest {
+        showVerses(selected = setOf(0, 1), chosen = 0 to 1, picksSeveral = true)
+
+        tagged(UiTags.bibleVerse(0)).assertIsSelected()
+        tagged(UiTags.bibleVerseHalf(0, 1)).assertIsNotSelected()
     }
 
     @Test

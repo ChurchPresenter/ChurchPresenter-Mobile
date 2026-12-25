@@ -127,6 +127,7 @@ fun BibleScreen(
     val projectedVerseIndex by vm.projectedVerseIndex.collectAsState()
     val splitsLongVerses by vm.splitsLongVerses.collectAsState()
     val projectedHalf by vm.projectedHalf.collectAsState()
+    val chosenHalf by vm.chosenHalf.collectAsState()
     val isMultiSelectMode by vm.isMultiSelectMode.collectAsState()
     val hasNoLocalBibles by vm.hasNoLocalBibles.collectAsState()
     val scheduleAdded by vm.scheduleAdded.collectAsState()
@@ -203,6 +204,7 @@ fun BibleScreen(
             onClearDisplay = vm::clearDisplay,
             splitsLongVerses = splitsLongVerses,
             projectedHalf = projectedHalf,
+            chosenHalf = chosenHalf,
             onVerseHalfTap = vm::selectVerseHalf,
         )
     }

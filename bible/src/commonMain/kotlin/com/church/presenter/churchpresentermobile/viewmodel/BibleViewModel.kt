@@ -172,9 +172,10 @@ class BibleViewModel(
         ).stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** The half the operator last tapped, as (verse index, half), so Go Live shows that half. */
-    private var chosenHalf: Pair<Int, Int>? = null
+    private val _chosenHalf = MutableStateFlow<Pair<Int, Int>?>(null)
+    val chosenHalf: StateFlow<Pair<Int, Int>?> = _chosenHalf.asStateFlow()
 
-    private fun halfFor(index: Int): Int = chosenHalf?.takeIf { it.first == index }?.second ?: 0
+    private fun halfFor(index: Int): Int = _chosenHalf.value?.takeIf { it.first == index }?.second ?: 0
 
     private val _scheduleAdded = MutableStateFlow(false)
     val scheduleAdded = _scheduleAdded.asStateFlow()
@@ -229,6 +230,12 @@ class BibleViewModel(
 
     init {
         loadBooks()
+        presenter?.let { engine ->
+            viewModelScope.launch {
+                combine(engine.deck, engine.index) { deck, slide -> deck to slide }
+                    .collect { (deck, slide) -> followScreen(deck, slide) }
+            }
+        }
         // Where the books come from can change under this tab, and nothing else
         // re-ran the load. Two things move it:
         //
@@ -420,7 +427,7 @@ class BibleViewModel(
         _isMultiSelectMode.value = false
         _selectedVerseIndices.value = emptySet()
         _projectedVerseIndex.value = null
-        chosenHalf = null
+        _chosenHalf.value = null
         _scheduleAdded.value = false
         Analytics.logEvent(AnalyticsEvent.BIBLE_CHAPTER_SELECTED)
 
@@ -547,7 +554,9 @@ class BibleViewModel(
         // The local audience screen, if this device is the presenter. Opening the chapter only
         // loaded it; this is the press that puts the verse in front of anyone.
         val firstSelected = _selectedVerseIndices.value.minOrNull() ?: 0
-        presenter?.showSlide(loadedDeck?.slideOfVerse(firstVerse.number, halfFor(firstSelected)) ?: firstSelected)
+        loadedDeck?.let { deck ->
+            presenter?.present(deck, deck.slideOfVerse(firstVerse.number, halfFor(firstSelected)) ?: firstSelected)
+        }
         if (isDemoMode) {
             Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success")
             _isProjecting.value = true
@@ -604,9 +613,8 @@ class BibleViewModel(
             Logger.d(TAG, "projectLocally — no chapter loaded yet, ignoring")
             return
         }
-        presenter.setDeck(deck)
         val number = _verses.value.getOrNull(firstSelected)?.number
-        presenter.showSlide(number?.let { deck.slideOfVerse(it, halfFor(firstSelected)) } ?: firstSelected)
+        presenter.present(deck, number?.let { deck.slideOfVerse(it, halfFor(firstSelected)) } ?: firstSelected)
         _isProjecting.value = true
         _projectedVerseIndex.value = firstSelected
         _toastEvent.value = ToastEvent.BibleLive
@@ -675,7 +683,26 @@ class BibleViewModel(
                 if (current == setOf(index)) emptySet() else setOf(index)
         }
         // If projecting, immediately project the tapped verse
-        if (_isProjecting.value) projectVerseAtIndex(index)
+        if (_isProjecting.value) projectVerseAtIndex(index) else reloadClearedDeck()
+    }
+
+    /** Clearing the screen unloads the chapter, and the live bar with it; picking a verse brings both back. */
+    private fun reloadClearedDeck() {
+        val engine = presenter ?: return
+        if (engine.deck.value.isEmpty) loadedDeck?.let(engine::loadDeck)
+    }
+
+    /** Moves the mark in the verse list when the live bar steps to another slide of this chapter. */
+    private fun followScreen(deck: SlideDeck, slide: Int) {
+        if (!_isProjecting.value || deck != loadedDeck) return
+        val number = deck.slides.getOrNull(slide)?.verseCredit?.verse ?: return
+        val index = _verses.value.indexOfFirst { it.number == number }
+        if (index < 0 || index == _projectedVerseIndex.value) return
+        _projectedVerseIndex.value = index
+        if (!_isMultiSelectMode.value) {
+            _selectedVerseIndices.value = setOf(index)
+            _chosenHalf.value = index to (deck.verseHalfAt(slide) ?: 0)
+        }
     }
 
     /**
@@ -685,14 +712,14 @@ class BibleViewModel(
      * which of its two slides goes up. Tapping the other half of a verse that is
      * already selected moves to that half rather than deselecting it — only a tap
      * on the half already chosen toggles the verse off, as a tap on a whole verse does.
+     * While picking several, either half toggles the verse, unless it is the one on screen.
      */
     fun selectVerseHalf(index: Int, half: Int) {
-        val current = when {
-            _isProjecting.value && _projectedVerseIndex.value == index -> projectedHalf.value ?: halfFor(index)
-            else -> halfFor(index)
-        }
-        val switching = index in _selectedVerseIndices.value && half != current
-        chosenHalf = index to half
+        val isOnScreen = _isProjecting.value && _projectedVerseIndex.value == index
+        val current = (if (isOnScreen) projectedHalf.value else null) ?: halfFor(index)
+        val canSwitch = isOnScreen || !_isMultiSelectMode.value
+        val switching = canSwitch && index in _selectedVerseIndices.value && half != current
+        _chosenHalf.value = index to half
         if (!switching) {
             toggleVerseSelection(index)
         } else if (_isProjecting.value) {
@@ -732,7 +759,9 @@ class BibleViewModel(
         // The audience screen this device drives, moved before the desktop is told anything:
         // in standalone there is no desktop, and without this the deck sits on whichever verse
         // loadChapter left it at while the operator taps their way down the chapter.
-        presenter?.showSlide(loadedDeck?.slideOfVerse(verse.number, halfFor(index)) ?: index)
+        loadedDeck?.let { deck ->
+            presenter?.showSlideOf(deck, deck.slideOfVerse(verse.number, halfFor(index)) ?: index)
+        }
         if (isDemoMode) {
             Logger.d(TAG, "projectVerseAtIndex — DEMO MODE, skipping API call")
             return

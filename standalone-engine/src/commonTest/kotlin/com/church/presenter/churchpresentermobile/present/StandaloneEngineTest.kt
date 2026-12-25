@@ -157,6 +157,42 @@ class StandaloneEngineTest {
         assertFalse(f.engine.currentSlide.value.isBlank)
     }
 
+    @Test
+    fun `present shows a slide after a clear and off-air`() {
+        val f = Fixture()
+        f.engine.setLive(false)
+        f.engine.clear()
+
+        f.engine.present(deckOf(3), 1)
+
+        assertEquals("slide 1", f.engine.currentSlide.value.body)
+        assertFalse(f.engine.currentSlide.value.isHidden)
+    }
+
+    @Test
+    fun `showSlideOf reloads a deck that was cleared`() {
+        val f = Fixture()
+        f.engine.setDeck(deckOf(3))
+        f.engine.clear()
+
+        f.engine.showSlideOf(deckOf(3), 2)
+
+        assertEquals("slide 2", f.engine.currentSlide.value.body)
+        assertEquals(3, f.engine.deck.value.slides.size)
+    }
+
+    @Test
+    fun `showSlideOf keeps a loaded deck held off-air`() {
+        val f = Fixture()
+        f.engine.setDeck(deckOf(3))
+        f.engine.setLive(false)
+
+        f.engine.showSlideOf(deckOf(3), 2)
+
+        assertEquals("slide 2", f.engine.currentSlide.value.body)
+        assertFalse(f.engine.isLive.value)
+    }
+
     // ── Blank / live ─────────────────────────────────────────────────────
 
     @Test

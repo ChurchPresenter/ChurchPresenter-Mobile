@@ -372,6 +372,22 @@ class SongsViewModelStandaloneTest {
     }
 
     @Test
+    fun aSectionTappedAfterTheLiveViewClearedGoesUp() = runVmTest {
+        val p = Projecting(library(localSong("a", "42", "Amazing Grace")))
+        advanceUntilIdle()
+        p.vm.openSongDetail(p.vm.songs.value.single())
+        advanceUntilIdle()
+        p.vm.toggleProjecting()
+        p.engine.clear()
+
+        p.vm.selectVerse(0)
+        advanceUntilIdle()
+
+        assertEquals("words", p.lastBody)
+        assertFalse(p.engine.deck.value.isEmpty)
+    }
+
+    @Test
     fun castingIsNeverAToggleThatClearsTheScreen() = runVmTest {
         // _isProjecting survives a tab switch, so a cast press could land on
         // "stop" and blank the screen the operator had just asked to fill.

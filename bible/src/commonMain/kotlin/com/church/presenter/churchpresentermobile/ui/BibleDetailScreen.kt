@@ -143,6 +143,8 @@ fun BibleVersesPane(
     splitsLongVerses: Boolean = false,
     /** The half of the projected verse on screen, when it is a long one. */
     projectedHalf: Int? = null,
+    /** The half that goes up next, as (verse index, half), when the operator tapped one. */
+    chosenHalf: Pair<Int, Int>? = null,
     onVerseHalfTap: (index: Int, half: Int) -> Unit = { index, _ -> onVerseToggleSelection(index) },
 ) {
     val colors = LocalAppColors.current
@@ -191,6 +193,7 @@ fun BibleVersesPane(
                         modifier = Modifier.fillMaxSize(),
                         splitsLongVerses = splitsLongVerses,
                         projectedHalf = projectedHalf,
+                        chosenHalf = chosenHalf,
                         onVerseHalfTap = onVerseHalfTap,
                     )
                 } else {
@@ -211,7 +214,6 @@ fun BibleVersesPane(
                 onToggleProjecting = onToggleProjecting,
                 onAddToSchedule = onAddToSchedule,
                 modifier = Modifier.align(Alignment.BottomEnd),
-                castBadgeCount = selectedVerseIndices.size,
                 isHolding = isHolding,
                 onToggleHold = onToggleHold,
                 onClearDisplay = onClearDisplay,
@@ -298,6 +300,8 @@ private fun VersesList(
     modifier: Modifier = Modifier,
     splitsLongVerses: Boolean = false,
     projectedHalf: Int? = null,
+    /** The half that goes up next, as (verse index, half), when the operator tapped one. */
+    chosenHalf: Pair<Int, Int>? = null,
     onVerseHalfTap: (index: Int, half: Int) -> Unit = { index, _ -> onVerseToggle(index) },
 ) {
     val colors = LocalAppColors.current
@@ -337,13 +341,19 @@ private fun VersesList(
         ) {
             itemsIndexed(verses) { index, verse ->
                 val isProjected = isProjecting && projectedVerseIndex == index
+                val isSelected = index in selectedVerseIndices
+                val nextHalf = chosenHalf?.takeIf { it.first == index }?.second ?: 0
                 VerseRow(
                     index = index,
                     verse = verse,
-                    isSelected = index in selectedVerseIndices,
+                    isSelected = isSelected,
                     isProjected = isProjected,
                     splits = splitsLongVerses,
-                    liveHalf = if (isProjected) projectedHalf ?: 0 else null,
+                    markedHalf = when {
+                        isProjected -> projectedHalf ?: 0
+                        isSelected && !isMultiSelectMode -> nextHalf
+                        else -> null
+                    },
                     onToggle = { onVerseToggle(index) },
                     onHalfTap = { half -> onVerseHalfTap(index, half) },
                 )
@@ -362,7 +372,8 @@ private fun VersesList(
  * range and schedule. Only where [splits] — standalone, where this device makes
  * the slides; the desktop shows a verse whole.
  *
- * @param liveHalf The half on screen when this verse is projected, else null.
+ * @param markedHalf The half on screen, or the one that goes up next when the verse is only selected.
+ *   Null when the verse is neither, or is one of several picked, where it counts as a whole.
  */
 @Composable
 private fun VerseRow(
@@ -371,7 +382,7 @@ private fun VerseRow(
     isSelected: Boolean,
     isProjected: Boolean,
     splits: Boolean,
-    liveHalf: Int?,
+    markedHalf: Int?,
     onToggle: () -> Unit,
     onHalfTap: (Int) -> Unit,
 ) {
@@ -381,9 +392,9 @@ private fun VerseRow(
     }
     val isSplit = halves.size > 1
     val highlighted = isProjected || isSelected
-    // A split verse on screen tints only the half the room is seeing. The strong tint, because the plain
-    // one is as light as the page itself in the light theme.
-    val rowTinted = highlighted && !(isSplit && isProjected)
+    // A split verse tints only its marked half: the one the room is seeing, or is about to.
+    // The strong tint, because the plain one is as light as the page itself in the light theme.
+    val rowTinted = highlighted && !(isSplit && markedHalf != null)
     val leftBorderColor = if (highlighted) colors.accent else Color.Transparent
     val textColor = if (highlighted) colors.text else colors.secondary
     Row(
@@ -409,13 +420,13 @@ private fun VerseRow(
             Column(modifier = Modifier.weight(1f)) {
                 halves.forEachIndexed { half, text ->
                     if (half > 0) HorizontalDivider()
-                    val live = liveHalf == half
+                    val marked = markedHalf == half
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag(UiTags.bibleVerseHalf(index, half))
-                            .selectable(selected = live, onClick = { onHalfTap(half) })
-                            .background(if (live) colors.accentTintStrong else Color.Transparent)
+                            .selectable(selected = marked, onClick = { onHalfTap(half) })
+                            .background(if (marked) colors.accentTintStrong else Color.Transparent)
                             .padding(vertical = AppTheme.spacing.spacing04),
                     ) {
                         VerseText(text, textColor)
