@@ -1512,6 +1512,7 @@
     <string name="learn_all_posts">Všetky príspevky na webe</string>
     <string name="learn_load_failed">Zoznam sa nepodarilo načítať. Skontrolujte pripojenie na internet.</string>
     <string name="learn_retry">Skúsiť znova</string>
+    <string name="learn_search_placeholder">Hľadať návody a články</string>
     <string name="learn_blog_all">Všetko</string>
     <string name="learn_load_more">Načítať ďalšie</string>
     <string name="learn_note">Tieto návody a články sa týkajú Church Presenter pre počítač aj tejto mobilnej aplikácie.</string>

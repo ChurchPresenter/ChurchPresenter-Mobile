@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Todas las entradas en el sitio web</string>
     <string name="learn_load_failed">No se pudo cargar la lista. Comprueba tu conexión a internet.</string>
     <string name="learn_retry">Reintentar</string>
+    <string name="learn_search_placeholder">Buscar tutoriales y artículos</string>
     <string name="learn_blog_all">Todo</string>
     <string name="learn_load_more">Cargar más</string>
     <string name="learn_note">Estos tutoriales y artículos tratan tanto Church Presenter para ordenador como esta aplicación móvil.</string>

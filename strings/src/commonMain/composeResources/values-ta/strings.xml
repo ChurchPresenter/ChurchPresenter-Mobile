@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">இணையதளத்தில் எல்லா பதிவுகளும்</string>
     <string name="learn_load_failed">பட்டியலை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.</string>
     <string name="learn_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="learn_search_placeholder">பயிற்சிகளையும் பதிவுகளையும் தேடுங்கள்</string>
     <string name="learn_blog_all">அனைத்தும்</string>
     <string name="learn_load_more">மேலும் ஏற்று</string>
     <string name="learn_note">இந்தப் பயிற்சிகளும் பதிவுகளும் கணினிக்கான Church Presenter, இந்த மொபைல் செயலி ஆகிய இரண்டையும் உள்ளடக்குகின்றன.</string>

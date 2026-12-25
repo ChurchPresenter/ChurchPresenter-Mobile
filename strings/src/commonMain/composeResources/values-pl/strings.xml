@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Wszystkie wpisy na stronie</string>
     <string name="learn_load_failed">Nie udało się wczytać listy. Sprawdź połączenie z internetem.</string>
     <string name="learn_retry">Spróbuj ponownie</string>
+    <string name="learn_search_placeholder">Szukaj poradników i wpisów</string>
     <string name="learn_blog_all">Wszystko</string>
     <string name="learn_load_more">Wczytaj więcej</string>
     <string name="learn_note">Te poradniki i wpisy dotyczą zarówno Church Presenter na komputer, jak i tej aplikacji mobilnej.</string>

@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">همهٔ نوشته‌ها در وب‌سایت</string>
     <string name="learn_load_failed">فهرست بارگیری نشد. اتصال اینترنت خود را بررسی کنید.</string>
     <string name="learn_retry">تلاش دوباره</string>
+    <string name="learn_search_placeholder">جست‌وجوی آموزش‌ها و نوشته‌ها</string>
     <string name="learn_blog_all">همه</string>
     <string name="learn_load_more">بارگیری بیشتر</string>
     <string name="learn_note">این آموزش‌ها و نوشته‌ها هم Church Presenter رایانه و هم همین برنامهٔ موبایل را پوشش می‌دهند.</string>

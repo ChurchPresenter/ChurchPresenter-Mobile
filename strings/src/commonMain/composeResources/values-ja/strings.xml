@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">ウェブサイトですべての記事を見る</string>
     <string name="learn_load_failed">一覧を読み込めませんでした。インターネット接続を確認してください。</string>
     <string name="learn_retry">再試行</string>
+    <string name="learn_search_placeholder">チュートリアルと記事を検索</string>
     <string name="learn_blog_all">すべて</string>
     <string name="learn_load_more">さらに読み込む</string>
     <string name="learn_note">これらのチュートリアルと記事は、パソコン版 Church Presenter とこのモバイルアプリの両方を扱っています。</string>

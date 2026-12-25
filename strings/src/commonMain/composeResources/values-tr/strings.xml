@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Web sitesindeki tüm yazılar</string>
     <string name="learn_load_failed">Liste yüklenemedi. İnternet bağlantınızı kontrol edin.</string>
     <string name="learn_retry">Tekrar dene</string>
+    <string name="learn_search_placeholder">Eğitimlerde ve yazılarda ara</string>
     <string name="learn_blog_all">Tümü</string>
     <string name="learn_load_more">Daha fazla yükle</string>
     <string name="learn_note">Bu eğitimler ve yazılar hem bilgisayar için Church Presenter’ı hem de bu mobil uygulamayı kapsar.</string>

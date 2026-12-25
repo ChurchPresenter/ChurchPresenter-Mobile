@@ -1512,6 +1512,7 @@
     <string name="learn_all_posts">Kõik postitused veebilehel</string>
     <string name="learn_load_failed">Loendit ei õnnestunud laadida. Kontrolli internetiühendust.</string>
     <string name="learn_retry">Proovi uuesti</string>
+    <string name="learn_search_placeholder">Otsi õpetusi ja postitusi</string>
     <string name="learn_blog_all">Kõik</string>
     <string name="learn_load_more">Laadi veel</string>
     <string name="learn_note">Need õpetused ja postitused käsitlevad nii arvutile mõeldud Church Presenterit kui ka seda mobiilirakendust.</string>

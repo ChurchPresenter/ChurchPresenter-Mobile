@@ -1512,6 +1512,7 @@
     <string name="learn_all_posts">Alle berichten op de website</string>
     <string name="learn_load_failed">De lijst kon niet worden geladen. Controleer je internetverbinding.</string>
     <string name="learn_retry">Opnieuw proberen</string>
+    <string name="learn_search_placeholder">Zoek tutorials en berichten</string>
     <string name="learn_blog_all">Alles</string>
     <string name="learn_load_more">Meer laden</string>
     <string name="learn_note">Deze tutorials en berichten gaan over Church Presenter voor de computer én over deze mobiele app.</string>

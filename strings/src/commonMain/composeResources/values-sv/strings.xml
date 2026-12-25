@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Alla inlägg på webbplatsen</string>
     <string name="learn_load_failed">Det gick inte att läsa in listan. Kontrollera internetanslutningen.</string>
     <string name="learn_retry">Försök igen</string>
+    <string name="learn_search_placeholder">Sök guider och inlägg</string>
     <string name="learn_blog_all">Alla</string>
     <string name="learn_load_more">Läs in fler</string>
     <string name="learn_note">De här guiderna och inläggen handlar både om Church Presenter för datorn och om den här mobilappen.</string>

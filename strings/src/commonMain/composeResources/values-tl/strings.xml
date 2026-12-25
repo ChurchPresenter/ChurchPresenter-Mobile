@@ -1481,6 +1481,7 @@
     <string name="learn_all_posts">Lahat ng post sa website</string>
     <string name="learn_load_failed">Hindi ma-load ang listahan. Tingnan ang iyong koneksyon sa internet.</string>
     <string name="learn_retry">Subukan muli</string>
+    <string name="learn_search_placeholder">Maghanap ng tutorial at post</string>
     <string name="learn_blog_all">Lahat</string>
     <string name="learn_load_more">Mag-load pa</string>
     <string name="learn_note">Saklaw ng mga tutorial at post na ito ang Church Presenter para sa computer at ang mobile app na ito.</string>
