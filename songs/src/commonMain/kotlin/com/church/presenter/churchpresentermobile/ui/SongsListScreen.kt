@@ -297,8 +297,8 @@ private fun SongCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(UiTags.songCard(song.number, song.bookName))
-            .selectable(selected = isSelected, onClick = onClick)
             .clip(shape)
+            .selectable(selected = isSelected, onClick = onClick)
             .background(if (isSelected) colors.accentTintStrong else colors.surface)
             .border(1.dp, if (isSelected) colors.accent else colors.borderSubtle, shape)
             .padding(horizontal = AppTheme.spacing.spacing16, vertical = AppTheme.spacing.spacing12),
