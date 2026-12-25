@@ -116,4 +116,16 @@ class LearnScreenshotTest {
     fun failed() = screenshot("learn__failed") {
         Learn(tutorials = emptyList(), blog = BlogIndex(), failed = true)
     }
+
+    @Test
+    fun tutorialsSearching() = screenshot("learn__tutorials-searching") { Learn(query = "phone") }
+
+    @Test
+    fun blogSearching() = screenshot("learn__blog-searching") { Learn(showsBlog = true, query = "bible") }
+
+    @Test
+    fun tutorialsNoMatches() = screenshot("learn__tutorials-no-matches") { Learn(query = "zzz") }
+
+    @Test
+    fun blogNoMatches() = screenshot("learn__blog-no-matches") { Learn(showsBlog = true, query = "zzz") }
 }

@@ -108,7 +108,7 @@ fun searchTutorials(categories: List<TutorialCategory>, query: String): List<Tut
     if (words.isEmpty()) return categories
     return categories
         .map { group ->
-            group.copy(videos = group.videos.filter { words.allIn(it.title, it.description, group.title) })
+            group.copy(videos = group.videos.filter { words.allIn(listOf(it.title, it.description, group.title)) })
         }
         .filter { it.videos.isNotEmpty() }
 }
@@ -119,11 +119,11 @@ fun searchPosts(blog: BlogIndex, query: String): List<BlogPost> {
     if (words.isEmpty()) return blog.posts
     val labels = blog.categories.associate { it.key to it.label }
     return blog.posts.filter { post ->
-        words.allIn(post.title, post.description, *post.tags.mapNotNull(labels::get).toTypedArray())
+        words.allIn(listOf(post.title, post.description) + post.tags.mapNotNull(labels::get))
     }
 }
 
 private fun searchWords(query: String): List<String> = query.split(' ', '\n', '\t').filter { it.isNotBlank() }
 
-private fun List<String>.allIn(vararg texts: String): Boolean =
+private fun List<String>.allIn(texts: List<String>): Boolean =
     all { word -> texts.any { it.contains(word, ignoreCase = true) } }

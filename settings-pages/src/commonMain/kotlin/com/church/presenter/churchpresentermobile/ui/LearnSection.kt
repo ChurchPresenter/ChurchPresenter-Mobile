@@ -1,7 +1,6 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -41,19 +39,13 @@ import com.church.presenter.churchpresentermobile.composables.model.SpinnerSize
 import com.church.presenter.churchpresentermobile.composables.progress.ProgressSpinner
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_open_in_new_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_refresh_outlined
 import com.church.presenter.churchpresentermobile.model.BLOG_PAGE_SIZE
-import com.church.presenter.churchpresentermobile.model.BlogCategory
 import com.church.presenter.churchpresentermobile.model.BlogIndex
-import com.church.presenter.churchpresentermobile.model.BlogPost
 import com.church.presenter.churchpresentermobile.model.TutorialCategory
 import com.church.presenter.churchpresentermobile.model.TutorialVideo
-import com.church.presenter.churchpresentermobile.model.blogPage
 import com.church.presenter.churchpresentermobile.model.blogPageUrl
-import com.church.presenter.churchpresentermobile.model.dayLabel
-import com.church.presenter.churchpresentermobile.model.searchPosts
 import com.church.presenter.churchpresentermobile.model.searchTutorials
 import com.church.presenter.churchpresentermobile.model.siteLanguage
 import com.church.presenter.churchpresentermobile.network.ApiConstants
@@ -63,9 +55,7 @@ import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.action_clear
 import com.church.presenter.churchpresentermobile.strings.learn_all_posts
 import com.church.presenter.churchpresentermobile.strings.learn_all_videos
-import com.church.presenter.churchpresentermobile.strings.learn_blog_all
 import com.church.presenter.churchpresentermobile.strings.learn_load_failed
-import com.church.presenter.churchpresentermobile.strings.learn_load_more
 import com.church.presenter.churchpresentermobile.strings.learn_note
 import com.church.presenter.churchpresentermobile.strings.learn_retry
 import com.church.presenter.churchpresentermobile.strings.learn_search_placeholder
@@ -248,8 +238,9 @@ private fun LoadFailed(onRetry: () -> Unit) {
     }
 }
 
+/** Under a search that found nothing in the half that is showing. */
 @Composable
-private fun NoResults() {
+internal fun NoResults() {
     Text(
         text = stringResource(Res.string.library_no_results),
         color = LocalAppColors.current.muted,
@@ -318,120 +309,8 @@ private fun VideoRow(video: TutorialVideo, onOpen: (String) -> Unit) {
     }
 }
 
-/** The blog's category filter, its posts a page at a time, and Load more while any remain. */
-@Composable
-private fun BlogList(
-    blog: BlogIndex,
-    query: String,
-    category: String?,
-    shown: Int,
-    onCategory: (String?) -> Unit,
-    onLoadMore: () -> Unit,
-    onOpen: (String) -> Unit,
-) {
-    if (blog.posts.isEmpty()) return
-    val labels = remember(blog.categories) { blog.categories.associate { it.key to it.label } }
-    val found = remember(blog, query) { searchPosts(blog, query) }
-    val (page, hasMore) = blogPage(found, category, shown)
-    Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16)) {
-        if (blog.categories.isNotEmpty()) CategoryChips(blog.categories, category, onCategory)
-        if (page.isEmpty()) {
-            NoResults()
-        } else {
-            LookCard {
-                page.forEachIndexed { i, post ->
-                    if (i > 0) HorizontalDivider()
-                    PostRow(post, post.tags.mapNotNull(labels::get), onOpen)
-                }
-            }
-        }
-        if (hasMore) {
-            StandardButton(
-                text = stringResource(Res.string.learn_load_more),
-                onClick = onLoadMore,
-                modifier = Modifier.align(Alignment.CenterHorizontally).testTag(UiTags.LEARN_LOAD_MORE),
-                hierarchy = ButtonHierarchy.Secondary,
-                intent = ButtonIntent.Neutral,
-                icon = vectorResource(IconsRes.drawable.ic_expand_more_outlined),
-            )
-        }
-    }
-}
-
-@Composable
-private fun CategoryChips(categories: List<BlogCategory>, selected: String?, onSelect: (String?) -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing08),
-    ) {
-        FilterChip(
-            label = stringResource(Res.string.learn_blog_all),
-            selected = selected == null,
-            onSelectedChange = { onSelect(null) },
-            modifier = Modifier.testTag(UiTags.learnCategory(null)),
-        )
-        categories.forEach { category ->
-            FilterChip(
-                label = category.label,
-                selected = selected == category.key,
-                onSelectedChange = { onSelect(category.key) },
-                modifier = Modifier.testTag(UiTags.learnCategory(category.key)),
-            )
-        }
-    }
-}
-
-@Composable
-private fun PostRow(post: BlogPost, categories: List<String>, onOpen: (String) -> Unit) {
-    val colors = LocalAppColors.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag(UiTags.learnPost(post.slug))
-            .clickable { onOpen(post.url) }
-            .padding(vertical = AppTheme.spacing.spacing12),
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing16),
-    ) {
-        post.image?.let { image ->
-            AsyncImage(
-                model = image,
-                imageLoader = learnImageLoader(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.width(112.dp).aspectRatio(THUMBNAIL_ASPECT).clip(AppTheme.shapes.radius08),
-            )
-        }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
-            Text(
-                text = (listOf(post.dayLabel()) + categories).joinToString(" · "),
-                color = colors.muted,
-                style = AppTheme.typography.caption,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = post.title,
-                color = colors.text,
-                style = AppTheme.typography.labelLarge,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (post.description.isNotBlank()) {
-                Text(
-                    text = post.description,
-                    color = colors.muted,
-                    style = AppTheme.typography.caption,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
 /** Blog pictures and YouTube's medium thumbnails are both 16:9. */
-private const val THUMBNAIL_ASPECT = 16f / 9f
+internal const val THUMBNAIL_ASPECT = 16f / 9f
 
 /**
  * The loader the page's pictures come through: Coil's shared one, unless a test supplies
@@ -441,5 +320,5 @@ private const val THUMBNAIL_ASPECT = 16f / 9f
 internal val LocalLearnImageLoader = staticCompositionLocalOf<ImageLoader?> { null }
 
 @Composable
-private fun learnImageLoader(): ImageLoader =
+internal fun learnImageLoader(): ImageLoader =
     LocalLearnImageLoader.current ?: SingletonImageLoader.get(LocalPlatformContext.current)

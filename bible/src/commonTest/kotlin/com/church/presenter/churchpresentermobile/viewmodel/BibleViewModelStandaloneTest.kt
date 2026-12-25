@@ -344,6 +344,53 @@ class BibleViewModelStandaloneTest {
     }
 
     @Test
+    fun steppingWhilePickingSeveralKeepsWhatWasPicked() = liveOnVerseTwo { vm, engine, settle ->
+        vm.toggleMultiSelectMode()
+        val picked = vm.selectedVerseIndices.value
+
+        engine.previous()
+        settle()
+
+        assertEquals(0, vm.projectedVerseIndex.value)
+        assertEquals(picked, vm.selectedVerseIndices.value)
+    }
+
+    @Test
+    fun steppingBetweenTheHalvesOfAVerseKeepsItMarked() = liveOnVerseTwo { vm, engine, settle ->
+        engine.previous()
+        settle()
+
+        engine.previous()
+        settle()
+
+        assertEquals("Genesis 1:1 (1/2)", engine.currentSlide.value.reference)
+        assertEquals(0, vm.projectedVerseIndex.value)
+        assertEquals(0, vm.projectedHalf.value)
+    }
+
+    @Test
+    fun anotherTabsSlidesDoNotMoveTheMark() = liveOnVerseTwo { vm, engine, settle ->
+        engine.setDeck(SlideDeckBuilder.fromAnnouncement(text = "Welcome", title = null, id = "a"))
+        settle()
+
+        assertEquals(setOf(1), vm.selectedVerseIndices.value)
+    }
+
+    @Test
+    fun steppingAChapterThatIsNotLiveMarksNothing() = runVmTest {
+        val (vm, engine) = splitChapter()
+        try {
+            engine.showSlide(2)
+            advanceUntilIdle()
+
+            assertNull(vm.projectedVerseIndex.value)
+            assertEquals(emptySet(), vm.selectedVerseIndices.value)
+        } finally {
+            tearDown(vm)
+        }
+    }
+
+    @Test
     fun whilePickingSeveralEitherHalfTakesTheVerseOut() = runVmTest {
         val (vm, _) = splitChapter()
         try {

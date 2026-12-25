@@ -12,8 +12,8 @@ import kotlin.test.assertTrue
 /**
  * How many verses are lined up, and how that reaches the operator.
  *
- * The cast badge is the only place they see the size of what they are about to
- * project.
+ * The bar over the verses says it while several are being picked; the cast button
+ * carries no number.
  */
 @OptIn(ExperimentalTestApi::class)
 class BibleSelectionCountTest {
@@ -45,21 +45,9 @@ class BibleSelectionCountTest {
     }
 
     @Test
-    fun theCastButtonCarriesHowManyVersesAreSelected() = runComposeUiTest {
-        // The badge is the only place the operator sees the size of what they
-        // are about to project.
+    fun theCastButtonCarriesNoCount() = runComposeUiTest {
         showBibleDetail(selectedVerseIndices = setOf(0, 1, 2))
-
-        // The count is the cast button's own badge, read with the button.
-        onNodeWithTag(UiTags.FAB_CAST).assert(hasText("3"))
-    }
-
-    @Test
-    fun noBadgeWhenNothingIsSelected() = runComposeUiTest {
-        showBibleDetail(selectedVerseIndices = emptySet())
 
         onNodeWithTag(UiTags.FAB_CAST).assert(!hasText("", substring = true))
     }
-
-    // ── The action buttons ───────────────────────────────────────────────
 }

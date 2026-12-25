@@ -5,6 +5,7 @@ import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.ui.BibleBooksScreen
 import com.church.presenter.churchpresentermobile.ui.BibleDetailScreen
+import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
 import com.church.presenter.churchpresentermobile.ui.book
 import com.church.presenter.churchpresentermobile.ui.chapterOne
 import com.church.presenter.churchpresentermobile.ui.genesis
@@ -149,5 +150,51 @@ class BibleScreenshotTest {
         "bible-detail__tablet",
         width = TABLET_WIDTH,
         content = detail(selectedVerseIndices = setOf(0)),
+    )
+
+    // ── A verse long enough to be two slides ─────────────────────────────
+
+    /** The second verse is over the length that splits it. */
+    private val withALongVerse = chapterOne.mapIndexed { i, verse ->
+        if (i == 1) verse.copy(text = List(6) { verse.text }.joinToString(" ")) else verse
+    }
+
+    private fun longVersePane(
+        selected: Set<Int> = emptySet(),
+        projected: Int? = null,
+        projectedHalf: Int? = null,
+        chosenHalf: Pair<Int, Int>? = null,
+    ): @Composable () -> Unit = {
+        BibleVersesPane(
+            book = genesis,
+            selectedChapter = 1,
+            verses = withALongVerse,
+            isProjecting = projected != null,
+            selectedVerseIndices = selected,
+            projectedVerseIndex = projected,
+            onChapterSelect = {},
+            onVerseToggleSelection = {},
+            onToggleProjecting = {},
+            onAddToSchedule = {},
+            splitsLongVerses = true,
+            projectedHalf = projectedHalf,
+            chosenHalf = chosenHalf,
+        )
+    }
+
+    @Test
+    fun longVerse() = screenshot("bible-detail__long-verse", content = longVersePane())
+
+    @Test
+    fun longVerseSecondHalfChosen() = screenshot(
+        // Not live yet: only the half that goes up next is marked.
+        "bible-detail__long-verse-half-chosen",
+        content = longVersePane(selected = setOf(1), chosenHalf = 1 to 1),
+    )
+
+    @Test
+    fun longVerseSecondHalfLive() = screenshot(
+        "bible-detail__long-verse-half-live",
+        content = longVersePane(selected = setOf(1), projected = 1, projectedHalf = 1),
     )
 }

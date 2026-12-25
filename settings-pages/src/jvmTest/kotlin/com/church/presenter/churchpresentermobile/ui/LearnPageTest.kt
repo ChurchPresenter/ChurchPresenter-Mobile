@@ -45,6 +45,7 @@ class LearnPageTest {
     private class Taps {
         var showBlog: Boolean? = null
         var category: String? = "unset"
+        var query: String? = null
         var loadMore = 0
         var retry = 0
         val opened = mutableListOf<String>()
@@ -72,7 +73,7 @@ class LearnPageTest {
                 isLoading = isLoading,
                 failed = failed,
                 onShowBlog = { taps.showBlog = it },
-                onQuery = {},
+                onQuery = { taps.query = it },
                 onBlogCategory = { taps.category = it },
                 onLoadMore = { taps.loadMore++ },
                 onRetry = { taps.retry++ },
@@ -216,5 +217,59 @@ class LearnPageTest {
     fun loadingWithListsAlreadyOnScreenKeepsThem() = runComposeUiTest {
         showLearn(Taps(), isLoading = true)
         assertTrue(exists(UiTags.learnVideo("install")))
+    }
+
+    @Test
+    fun typingInTheSearchReportsIt() = runComposeUiTest {
+        val taps = Taps()
+        showLearn(taps)
+
+        type(UiTags.LEARN_SEARCH, "phone")
+
+        assertEquals("phone", taps.query)
+    }
+
+    @Test
+    fun aSearchLeavesOnlyTheTutorialsItFinds() = runComposeUiTest {
+        showLearn(Taps(), query = "connect")
+
+        assertTrue(exists(UiTags.learnVideo("connect")))
+        assertFalse(exists(UiTags.learnVideo("install")))
+        assertFalse(exists(UiTags.LEARN_NO_RESULTS))
+    }
+
+    @Test
+    fun aSearchWorksInsideTheChosenCategory() = runComposeUiTest {
+        showLearn(Taps(), showsBlog = true, query = "about", blogCategory = "guide")
+
+        // b matches the words but not the category, a the category but not the words.
+        assertTrue(exists(UiTags.learnPost("c")))
+        assertFalse(exists(UiTags.learnPost("a")))
+        assertFalse(exists(UiTags.learnPost("b")))
+    }
+
+    @Test
+    fun aSearchThatFindsNoTutorialSaysSo() = runComposeUiTest {
+        showLearn(Taps(), query = "zzz")
+
+        assertTrue(exists(UiTags.LEARN_NO_RESULTS))
+        assertTrue(exists(UiTags.LEARN_ALL_VIDEOS))
+    }
+
+    @Test
+    fun aSearchThatFindsNoPostSaysSoAndKeepsTheCategories() = runComposeUiTest {
+        showLearn(Taps(), showsBlog = true, query = "zzz")
+
+        assertTrue(exists(UiTags.LEARN_NO_RESULTS))
+        assertTrue(exists(UiTags.learnCategory("mobile")))
+        assertFalse(exists(UiTags.LEARN_LOAD_MORE))
+    }
+
+    @Test
+    fun withNothingLoadedThereIsNothingToSearch() = runComposeUiTest {
+        showLearn(Taps(), tutorials = emptyList(), blog = BlogIndex(), failed = true)
+
+        assertFalse(exists(UiTags.LEARN_SEARCH))
+        assertFalse(exists(UiTags.LEARN_NO_RESULTS))
     }
 }
