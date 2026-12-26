@@ -15,6 +15,13 @@ name: Store Release
 # a rejected build on the other); the version still advances for both, so
 # the two stay in step — a build number is never reused with different code.
 #
+# Public beta (PUBLIC_BETA.md): the `public_beta` checkbox sends the build to
+# everyone who joined at churchpresenter.org/beta — Play's open testing track
+# and the public TestFlight group. Every Tuesday it runs by itself, once the
+# repository variable WEEKLY_BETA is `true`, if the app changed since the last
+# one. The schedule has to live in this file: a workflow calling this one would
+# hand it its own run number, and the build number with it.
+#
 # Required secrets — Android (see GITHUB_SECRETS_SETUP.md, PLAY_STORE.md):
 #   ANDROID_KEYSTORE_BASE64, ANDROID_STORE_PASSWORD, ANDROID_KEY_ALIAS,
 #   ANDROID_KEY_PASSWORD, GOOGLE_SERVICES_JSON_BASE64,
@@ -30,8 +37,14 @@ name: Store Release
 # Optional: SENTRY_AUTH_TOKEN (iOS dSYM upload; skipped when unset).
 
 on:
+  schedule:
+    - cron: "17 9 * * 2"   # Tuesday, so Apple's review is usually done before Sunday
   workflow_dispatch:
     inputs:
+      public_beta:
+        description: "Public beta: open testing on Play (whatever the track below says) and the public TestFlight group"
+        type: boolean
+        default: false
       android:
         description: Upload to Google Play
         type: boolean
@@ -71,15 +84,57 @@ jobs:
   # ── The one version both platforms get ────────────────────────────────
   version:
     name: Version
+    if: ${{ github.event_name != 'schedule' || vars.WEEKLY_BETA == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
       build: ${{ steps.compute.outputs.build }}
       name: ${{ steps.compute.outputs.name }}
+      # What this run does. A scheduled run has no inputs, so the jobs below read these instead.
+      android: ${{ steps.plan.outputs.android }}
+      ios: ${{ steps.plan.outputs.ios }}
+      track: ${{ steps.plan.outputs.track }}
+      public_beta: ${{ steps.plan.outputs.public_beta }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # the history and tags since the last public beta
+
+      - name: Write the beta notes
+        id: notes
+        run: python3 .github/ci/beta_notes.py "$RUNNER_TEMP/beta-notes"
+
+      - name: Decide what to release
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANGED: ${{ steps.notes.outputs.changed }}
+          ANDROID: ${{ inputs.android }}
+          IOS: ${{ inputs.ios }}
+          TRACK: ${{ inputs.track }}
+          PUBLIC_BETA: ${{ inputs.public_beta }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            ANDROID=$CHANGED; IOS=$CHANGED; PUBLIC_BETA=$CHANGED
+            [ "$CHANGED" = "true" ] || echo "Nothing in the app changed since the last public beta, so there is none this week." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ "$PUBLIC_BETA" = "true" ] && TRACK=beta
+          {
+            echo "android=$ANDROID"
+            echo "ios=$IOS"
+            echo "track=$TRACK"
+            echo "public_beta=$PUBLIC_BETA"
+          } | tee -a "$GITHUB_OUTPUT"
+
+      - name: Keep the beta notes for the jobs below
+        if: ${{ steps.plan.outputs.public_beta == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: beta-notes
+          path: ${{ runner.temp }}/beta-notes
+          retention-days: 30
 
       - name: Compute the build number and version name
         id: compute
@@ -122,7 +177,7 @@ jobs:
   android:
     name: Build AAB & Upload to Play Store
     needs: version
-    if: ${{ inputs.android }}
+    if: ${{ needs.version.outputs.android == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -220,17 +275,25 @@ jobs:
             echo "❌ Service account key is empty" >&2; exit 1
           }
 
+      - name: Fetch the beta notes
+        if: ${{ needs.version.outputs.public_beta == 'true' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: beta-notes
+          path: ${{ runner.temp }}/beta-notes
+
       - name: Upload AAB to Play Store
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson:       /tmp/play-service-account.json
           packageName:              com.church.presenter.churchpresentermobile
           releaseFiles:             composeApp/build/outputs/bundle/release/*.aab
-          track:                    ${{ inputs.track }}
-          status:                   ${{ (inputs.track == 'production' && inputs.rollout_percentage != '100') && 'inProgress' || 'completed' }}
-          userFraction:             ${{ inputs.track == 'production' && inputs.rollout_percentage != '100' && format('0.{0}', inputs.rollout_percentage) || '' }}
+          track:                    ${{ needs.version.outputs.track }}
+          status:                   ${{ (needs.version.outputs.track == 'production' && inputs.rollout_percentage != '100') && 'inProgress' || 'completed' }}
+          userFraction:             ${{ needs.version.outputs.track == 'production' && inputs.rollout_percentage != '100' && format('0.{0}', inputs.rollout_percentage) || '' }}
           inAppUpdatePriority:      2
           releaseName:              ${{ needs.version.outputs.name }}
+          whatsNewDirectory:        ${{ needs.version.outputs.public_beta == 'true' && format('{0}/beta-notes/play', runner.temp) || '' }}
 
       - name: Also upload AAB as artifact (for manual backup)
         uses: actions/upload-artifact@v7
@@ -245,16 +308,16 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Field | Value |" >> $GITHUB_STEP_SUMMARY
           echo "|-------|-------|" >> $GITHUB_STEP_SUMMARY
-          echo "| Track | \`${{ inputs.track }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Track | \`${{ needs.version.outputs.track }}\` |" >> $GITHUB_STEP_SUMMARY
           echo "| Package | \`com.church.presenter.churchpresentermobile\` |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Next step:** Go to [Play Console](https://play.google.com/console) → Release → ${{ inputs.track }} to review and promote the release." >> $GITHUB_STEP_SUMMARY
+          echo "**Next step:** Go to [Play Console](https://play.google.com/console) → Release → ${{ needs.version.outputs.track }} to review and promote the release." >> $GITHUB_STEP_SUMMARY
 
   # ── TestFlight ────────────────────────────────────────────────────────
   ios:
     name: Build IPA & Upload to TestFlight
     needs: version
-    if: ${{ inputs.ios }}
+    if: ${{ needs.version.outputs.ios == 'true' }}
     runs-on: xcode-27
     permissions:
       contents: read
@@ -505,6 +568,52 @@ jobs:
         if: always()
         run: security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db" || true
 
+  # ── Public TestFlight group ───────────────────────────────────────────
+  # Only talks to App Store Connect, so it needs no Mac. Waits for Apple to process the upload.
+  testflight-beta:
+    name: Release to the public TestFlight group
+    needs: [version, ios]
+    if: ${{ needs.version.outputs.public_beta == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Fetch the beta notes
+        uses: actions/download-artifact@v8
+        with:
+          name: beta-notes
+          path: ${{ runner.temp }}/beta-notes
+
+      - name: Install fastlane
+        run: sudo gem install fastlane -v 2.241.0 --no-document
+
+      - name: Write App Store Connect API key
+        env:
+          KEY_ID:      ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID:   ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          jq -n --arg k "$KEY_ID" --arg i "$ISSUER_ID" --arg p "$PRIVATE_KEY" \
+            '{key_id: $k, issuer_id: $i, key: $p, in_house: false}' > "$RUNNER_TEMP/asc_api_key.json"
+
+      - name: Add the build to the group and submit it for beta review
+        env:
+          BUILD: ${{ needs.version.outputs.build }}
+          NAME: ${{ needs.version.outputs.name }}
+          GROUP: ${{ vars.TESTFLIGHT_BETA_GROUP || 'Public Beta' }}
+        run: |
+          fastlane ios public_beta \
+            api_key_path:"$RUNNER_TEMP/asc_api_key.json" \
+            notes:"$RUNNER_TEMP/beta-notes/testflight.txt" \
+            group:"$GROUP" version:"$NAME" build:"$BUILD"
+
+      - name: Summary
+        run: echo "## ✅ Public TestFlight group — testers get the build once Apple's beta review passes" >> "$GITHUB_STEP_SUMMARY"
+
   # ── Tag the commit the stores were given ──────────────────────────────
   # Every store build gets a git tag named after its version (e.g. 1.0.42)
   # on the exact commit it was built from, so "which code is in build 42?"
@@ -517,7 +626,7 @@ jobs:
   # rewritten with the updated platform list.
   tag:
     name: Tag release commit
-    needs: [version, android, ios]
+    needs: [version, android, ios, testflight-beta]
     if: ${{ always() && needs.version.result == 'success' && (needs.android.result == 'success' || needs.ios.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
@@ -532,7 +641,8 @@ jobs:
           BUILD: ${{ needs.version.outputs.build }}
           ANDROID_RESULT: ${{ needs.android.result }}
           IOS_RESULT: ${{ needs.ios.result }}
-          TRACK: ${{ inputs.track }}
+          TESTFLIGHT_BETA_RESULT: ${{ needs.testflight-beta.result }}
+          TRACK: ${{ needs.version.outputs.track }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           PLATFORMS=()
@@ -544,6 +654,10 @@ jobs:
             echo ""
             for p in "${PLATFORMS[@]}"; do echo "- ${p}"; done
             echo ""
+            # beta_notes.py looks for this line. Both stores or nothing: without it the next weekly run tries again.
+            if [ "$ANDROID_RESULT" = "success" ] && [ "$TESTFLIGHT_BETA_RESULT" = "success" ]; then
+              echo "Public beta: yes"
+            fi
             echo "Commit: ${GITHUB_SHA}"
             echo "Branch: ${GITHUB_REF_NAME}"
             echo "Run:    ${RUN_URL}"
