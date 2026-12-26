@@ -16,25 +16,18 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import platform.Foundation.NSData
-import platform.Foundation.NSString
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSURL
-import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.create
-import platform.Foundation.dataWithContentsOfURL
-import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.writeToFile
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
-import platform.UIKit.UIDocumentPickerDelegateProtocol
 import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIViewController
 import platform.UIKit.popoverPresentationController
-import platform.darwin.NSObject
 import platform.posix.fclose
 import platform.posix.fopen
 import platform.posix.fputs
-import platform.posix.memcpy
 
 private const val TAG = "DocumentIO"
 
@@ -51,9 +44,9 @@ actual fun TextDocumentPicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = remember { PickerDelegate() }
-    delegate.onPicked = onPicked
-    delegate.onError = onError
+    val delegate = rememberPickerDelegate(::readText) { files, chosen ->
+        reportSingle(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(
@@ -66,44 +59,6 @@ actual fun TextDocumentPicker(
     }
 }
 
-@OptIn(ExperimentalForeignApi::class)
-private class PickerDelegate : NSObject(), UIDocumentPickerDelegateProtocol {
-    var onPicked: ((PickedTextFile?) -> Unit)? = null
-    var onError: ((String) -> Unit)? = null
-
-    override fun documentPicker(
-        controller: UIDocumentPickerViewController,
-        didPickDocumentsAtURLs: List<*>,
-    ) {
-        val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL
-        if (url == null) {
-            onPicked?.invoke(null)
-            return
-        }
-
-        // A picked file lives outside the app sandbox until access is claimed.
-        val claimed = url.startAccessingSecurityScopedResource()
-        try {
-            val path: String? = url.path
-            val text: String? = path?.let { filePath ->
-                NSString.stringWithContentsOfFile(filePath, encoding = NSUTF8StringEncoding, error = null)
-            }
-            if (text == null) {
-                onError?.invoke("Could not read that file")
-                onPicked?.invoke(null)
-            } else {
-                onPicked?.invoke(PickedTextFile(text = text, fileName = url.lastPathComponent ?: "import"))
-            }
-        } finally {
-            if (claimed) url.stopAccessingSecurityScopedResource()
-        }
-    }
-
-    override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) {
-        onPicked?.invoke(null)
-    }
-}
-
 /** Same picker as [TextDocumentPicker]; the file comes back as bytes rather than as UTF-8 text. */
 @Composable
 actual fun BinaryDocumentPicker(
@@ -111,9 +66,9 @@ actual fun BinaryDocumentPicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = remember { BinaryPickerDelegate() }
-    delegate.onPicked = onPicked
-    delegate.onError = onError
+    val delegate = rememberPickerDelegate({ readBinary(it, "import.xml") }) { files, chosen ->
+        reportSingle(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(
@@ -126,44 +81,6 @@ actual fun BinaryDocumentPicker(
     }
 }
 
-@OptIn(ExperimentalForeignApi::class)
-private class BinaryPickerDelegate : NSObject(), UIDocumentPickerDelegateProtocol {
-    var onPicked: ((PickedBinaryFile?) -> Unit)? = null
-    var onError: ((String) -> Unit)? = null
-
-    override fun documentPicker(
-        controller: UIDocumentPickerViewController,
-        didPickDocumentsAtURLs: List<*>,
-    ) {
-        val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL
-        if (url == null) {
-            onPicked?.invoke(null)
-            return
-        }
-
-        val claimed = url.startAccessingSecurityScopedResource()
-        try {
-            val data = NSData.dataWithContentsOfURL(url)
-            if (data == null) {
-                onError?.invoke("Could not read that file")
-                onPicked?.invoke(null)
-            } else {
-                val bytes = ByteArray(data.length.toInt())
-                if (bytes.isNotEmpty()) {
-                    bytes.usePinned { pinned -> memcpy(pinned.addressOf(0), data.bytes, data.length) }
-                }
-                onPicked?.invoke(PickedBinaryFile(bytes = bytes, fileName = url.lastPathComponent ?: "import.xml"))
-            }
-        } finally {
-            if (claimed) url.stopAccessingSecurityScopedResource()
-        }
-    }
-
-    override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) {
-        onPicked?.invoke(null)
-    }
-}
-
 /** The picker as [BinaryDocumentPicker], with several files allowed; every file chosen comes back. */
 @Composable
 actual fun MultiDocumentPicker(
@@ -171,9 +88,9 @@ actual fun MultiDocumentPicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = remember { MultiPickerDelegate() }
-    delegate.onPicked = onPicked
-    delegate.onError = onError
+    val delegate = rememberPickerDelegate({ readBinary(it, "hymn") }) { files, chosen ->
+        reportSeveral(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(
@@ -187,38 +104,6 @@ actual fun MultiDocumentPicker(
     }
 }
 
-@OptIn(ExperimentalForeignApi::class)
-private class MultiPickerDelegate : NSObject(), UIDocumentPickerDelegateProtocol {
-    var onPicked: ((List<PickedBinaryFile>) -> Unit)? = null
-    var onError: ((String) -> Unit)? = null
-
-    override fun documentPicker(
-        controller: UIDocumentPickerViewController,
-        didPickDocumentsAtURLs: List<*>,
-    ) {
-        val files = didPickDocumentsAtURLs.filterIsInstance<NSURL>().mapNotNull { url ->
-            val claimed = url.startAccessingSecurityScopedResource()
-            try {
-                NSData.dataWithContentsOfURL(url)?.let { data ->
-                    val bytes = ByteArray(data.length.toInt())
-                    if (bytes.isNotEmpty()) {
-                        bytes.usePinned { pinned -> memcpy(pinned.addressOf(0), data.bytes, data.length) }
-                    }
-                    PickedBinaryFile(bytes = bytes, fileName = url.lastPathComponent ?: "hymn")
-                }
-            } finally {
-                if (claimed) url.stopAccessingSecurityScopedResource()
-            }
-        }
-        if (files.size < didPickDocumentsAtURLs.size) onError?.invoke("Some files could not be read and were skipped")
-        onPicked?.invoke(files)
-    }
-
-    override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) {
-        onPicked?.invoke(emptyList())
-    }
-}
-
 /** Same picker as [BinaryDocumentPicker], showing only pictures. */
 @Composable
 actual fun ImageFilePicker(
@@ -226,9 +111,9 @@ actual fun ImageFilePicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = remember { BinaryPickerDelegate() }
-    delegate.onPicked = onPicked
-    delegate.onError = onError
+    val delegate = rememberPickerDelegate({ readBinary(it, "import.xml") }) { files, chosen ->
+        reportSingle(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(
