@@ -17,8 +17,8 @@ name: Store Release
 #
 # Public beta (PUBLIC_BETA.md): the `public_beta` checkbox sends the build to
 # everyone who joined at churchpresenter.org/beta — Play's open testing track
-# and the public TestFlight group. Every Tuesday it runs by itself, once the
-# repository variable WEEKLY_BETA is `true`, if the app changed since the last
+# and the public TestFlight group. Every Sunday, Tuesday and Thursday it runs by itself, once
+# the repository variable SCHEDULED_BETA is `true`, if the app changed since the last
 # one. The schedule has to live in this file: a workflow calling this one would
 # hand it its own run number, and the build number with it.
 #
@@ -38,7 +38,7 @@ name: Store Release
 
 on:
   schedule:
-    - cron: "17 9 * * 2"   # Tuesday, so Apple's review is usually done before Sunday
+    - cron: "17 23 * * 0,2,4"   # Sunday, Tuesday and Thursday evening: none starts right before a weekend's services
   workflow_dispatch:
     inputs:
       public_beta:
@@ -84,7 +84,7 @@ jobs:
   # ── The one version both platforms get ────────────────────────────────
   version:
     name: Version
-    if: ${{ github.event_name != 'schedule' || vars.WEEKLY_BETA == 'true' }}
+    if: ${{ github.event_name != 'schedule' || vars.SCHEDULED_BETA == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -118,7 +118,7 @@ jobs:
         run: |
           if [ "$EVENT" = "schedule" ]; then
             ANDROID=$CHANGED; IOS=$CHANGED; PUBLIC_BETA=$CHANGED
-            [ "$CHANGED" = "true" ] || echo "Nothing in the app changed since the last public beta, so there is none this week." >> "$GITHUB_STEP_SUMMARY"
+            [ "$CHANGED" = "true" ] || echo "Nothing in the app changed since the last public beta, so this run releases nothing." >> "$GITHUB_STEP_SUMMARY"
           fi
           [ "$PUBLIC_BETA" = "true" ] && TRACK=beta
           {
@@ -654,7 +654,7 @@ jobs:
             echo ""
             for p in "${PLATFORMS[@]}"; do echo "- ${p}"; done
             echo ""
-            # beta_notes.py looks for this line. Both stores or nothing: without it the next weekly run tries again.
+            # beta_notes.py looks for this line. Both stores or nothing: without it the next scheduled run tries again.
             if [ "$ANDROID_RESULT" = "success" ] && [ "$TESTFLIGHT_BETA_RESULT" = "success" ]; then
               echo "Public beta: yes"
             fi
