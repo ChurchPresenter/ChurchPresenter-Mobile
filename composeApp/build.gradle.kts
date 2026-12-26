@@ -1025,6 +1025,11 @@ dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     // Firebase BOM — constrains all firebase-* library versions for the Android target
     add("androidMainImplementation", platform(libs.firebase.bom))
+    constraints {
+        add("androidMainImplementation", libs.androidx.fragment) {
+            because("Play services compile against Fragment 1.1.0, and release lint wants 1.3.0 for activity results")
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
