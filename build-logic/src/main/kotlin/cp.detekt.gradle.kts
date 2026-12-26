@@ -36,7 +36,8 @@ tasks.withType<Detekt>().configureEach {
     jvmTarget = "11"
     reports {
         html.required.set(true)
-        xml.required.set(false)
+        // Read by .github/ci/test_table.py, which lists the findings on the pull request.
+        xml.required.set(true)
         sarif.required.set(false)
         txt.required.set(false)
         md.required.set(false)

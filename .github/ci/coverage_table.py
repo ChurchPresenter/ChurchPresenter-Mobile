@@ -1,80 +1,89 @@
 """The coverage comment on a pull request: every module's six JaCoCo counters against its floor.
 
-Usage: coverage_table.py <floors.csv>, where the CSV is `./gradlew coverageFloors` --
-FLOOR,<module>,<counter>,<minimum> -- so the floor shown is the floor the verification task enforces.
-Reads every `*/build/reports/jacoco/*/*.xml` this run produced. Never gates: the
-`jacocoTestCoverageVerification` tasks do. The same table as the desktop app's.
+    ./gradlew coverageFloors -q > floors.csv
+    python3 .github/ci/coverage_table.py floors.csv > coverage.md
+
+The CSV's lines are `FLOOR,<module>,<counter>,<minimum>`, so the floor shown is the floor the
+verification task enforces. The modules below a floor are shown; the whole table is folded away.
+Never gates: the `jacocoTestCoverageVerification` tasks do.
 """
 import glob
+import math
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 
+from test_table import count, folded, in_order, label
+
+REPORTS = "*/build/reports/jacoco/*/*.xml"
 COUNTERS = ["INSTRUCTION", "BRANCH", "LINE", "COMPLEXITY", "METHOD", "CLASS"]
+HEADER = ["| Module | " + " | ".join(c.title() for c in COUNTERS) + " |", "|---|" + "---:|" * len(COUNTERS)]
 
 
 def read_floors(path):
     floors = {}
     if path and os.path.exists(path):
-        for line in open(path):
-            parts = line.strip().split(",")
-            if len(parts) == 4 and parts[0] == "FLOOR":
-                floors.setdefault(parts[1], {})[parts[2]] = float(parts[3]) * 100
+        with open(path) as lines:
+            for text in lines:
+                parts = text.strip().split(",")
+                if len(parts) == 4 and parts[0] == "FLOOR":
+                    floors.setdefault(parts[1], {})[parts[2]] = float(parts[3]) * 100
     return floors
 
 
-def read_reports(pattern="*/build/reports/jacoco/*/*.xml"):
+def read_reports(pattern=REPORTS):
+    """Per module directory, the percentage covered of each counter, from the report's own totals."""
     found = {}
     for path in glob.glob(pattern):
-        module = os.path.basename(path.split("/build/reports/jacoco/")[0])
         try:
             root = ET.parse(path).getroot()
         except ET.ParseError:
             continue
         ratios = {}
-        for c in root.findall("counter"):
-            missed, covered = int(c.get("missed")), int(c.get("covered"))
+        for counter in root.findall("counter"):
+            missed, covered = int(counter.get("missed")), int(counter.get("covered"))
             if missed + covered:
-                ratios[c.get("type")] = 100 * covered / (missed + covered)
+                ratios[counter.get("type")] = 100 * covered / (missed + covered)
         if ratios:
-            found[module] = ratios
+            found[re.split(r"[/\\]", path)[0]] = ratios
     return found
 
 
-def table(floors, found):
-    def under(module, counter):
-        floor = floors.get(module, {}).get(counter)
-        actual = found.get(module, {}).get(counter)
-        if floor is None or actual is None:
-            return None
-        gap = floor - actual
-        return gap if gap > 0 else None
+def is_under(actual, floor):
+    return actual is not None and floor is not None and actual < floor
 
-    breached = {m: [c for c in COUNTERS if under(m, c) is not None] for m in found}
-    total = sum(len(v) for v in breached.values())
-    out = ["<!-- coverage-table -->", "## Coverage"]
+
+def cell(actual, floor):
+    """Rounded down, so a counter just under its floor never reads as having reached it."""
+    if actual is None:
+        return "–"
+    if is_under(actual, floor):
+        return f"**{math.floor(actual * 100) / 100:.2f}% (floor {floor:.0f}%)**"
+    return f"{math.floor(actual)}%"
+
+
+def table(floors, found):
+    out = ["<!-- coverage-table -->", "## Coverage", ""]
     if not found:
-        out += ["", "No JaCoCo reports were produced in this run."]
-        return "\n".join(out) + "\n"
-    if total:
-        modules = ", ".join(f"`{m}`" for m in sorted(breached) if breached[m])
-        out += ["", f":warning: **{total} counter(s) below floor** in {modules}."]
-    for module in sorted(found, key=lambda m: (m != "composeApp", m)):
-        out += ["", f"### {module}" + (" :warning:" if breached.get(module) else ""), ""]
-        out += ["| Counter | Floor | Actual |", "|---|---|---|"]
-        for counter in COUNTERS:
-            if counter not in found[module]:
-                continue
-            floor = floors.get(module, {}).get(counter)
-            cap = "" if floor is None else f"{floor:.0f}%"
-            gap = under(module, counter)
-            mark = "" if gap is None else f" :warning: -{gap:.2f}pt"
-            out.append(f"| {counter.title()} | {cap} | {found[module][counter]:.2f}%{mark} |")
-    out += [
-        "",
-        "Modules whose tests did not run in this build are not listed. The floors are",
-        "enforced by the `jacocoTestCoverageVerification` tasks, not by this table.",
-    ]
+        return "\n".join(out + ["No JaCoCo reports were produced in this run."]) + "\n"
+    lines, under = {}, []
+    for module in in_order(found):
+        actual, floor = found[module], floors.get(module, {})
+        if any(is_under(actual.get(c), floor.get(c)) for c in COUNTERS):
+            under.append(module)
+        mark = " :warning:" if module in under else ""
+        lines[module] = f"| {label(module)}{mark} | " + " | ".join(cell(actual.get(c), floor.get(c)) for c in COUNTERS) + " |"
+    if under:
+        out += [f":warning: **{count(len(under), 'module')} below a coverage floor**", "", *HEADER]
+        out += [lines[module] for module in under]
+    elif not floors:
+        out.append(f"The floors could not be read, so {count(len(found), 'module')} went unchecked here.")
+    else:
+        out.append(f":white_check_mark: No counter is below its floor in {count(len(found), 'module')}")
+    out += folded([*HEADER, *lines.values(), "",
+                   "Modules whose tests did not run in this build are not listed. The floors are enforced by the",
+                   "`jacocoTestCoverageVerification` tasks, not by this table."])
     return "\n".join(out) + "\n"
 
 
