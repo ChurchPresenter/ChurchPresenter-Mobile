@@ -16,6 +16,9 @@ object RemoteConfigKeys {
     /** Offers Signage on a TV. Turn on once a desktop release knows an Android TV player. */
     const val FEATURE_TV_SIGNAGE = "feature_tv_signage"
 
+    /** Offers "Join the beta" in Settings. Turn on, per platform, once that store's join link works. */
+    const val FEATURE_BETA_LINK = "feature_beta_link"
+
     /** When true the app displays pre-built demo content without making any API calls. */
     const val IS_DEMO_MODE = "is_demo_mode"
 
@@ -36,6 +39,7 @@ object RemoteConfigDefaults {
     const val FEATURE_PICTURES_ENABLED = true
     const val FEATURE_PRESENTATION_ENABLED = true
     const val FEATURE_TV_SIGNAGE = false
+    const val FEATURE_BETA_LINK = false
 
     /** Demo mode is off by default. */
     const val IS_DEMO_MODE = false

@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">ส่งคำขอ แจ้งปัญหา หรือทักทาย</string>
     <string name="more_rate_title">ให้คะแนนแอป</string>
     <string name="more_rate_subtitle">ชอบไหม? คะแนนของคุณช่วยให้คริสตจักรอื่นค้นพบแอปนี้</string>
+    <string name="more_beta_title">เข้าร่วมเบต้า</string>
+    <string name="more_beta_subtitle">รับเวอร์ชันใหม่ก่อนใครและบอกเราว่าควรแก้ไขอะไร</string>
     <string name="standalone_backdrop_pick">เลือกรูปภาพสำหรับพื้นหลัง</string>
     <string name="standalone_backdrop_no_photos">ยังไม่มีรูปภาพในอุปกรณ์นี้ เพิ่มได้ที่ เพิ่มเติม → รูปภาพ</string>
     <string name="standalone_backdrop_needs_server">เปิดหน้าจอเบราว์เซอร์ก่อน — รูปภาพให้บริการจากหน้าจอนั้น</string>

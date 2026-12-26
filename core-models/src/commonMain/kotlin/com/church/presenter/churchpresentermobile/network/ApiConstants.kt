@@ -60,6 +60,9 @@ object ApiConstants {
     // ── The website: Settings → Tutorials & blog ─────────────────────────
     const val WEBSITE_URL = "https://www.churchpresenter.org"
 
+    /** Where people join the mobile beta. `?platform=ios` or `?platform=android` shows only that device's steps. */
+    const val BETA_URL = "$WEBSITE_URL/beta"
+
     /** One JSON file per language: `<this>/<lang>.json`. */
     const val TUTORIALS_FEED_URL = "$WEBSITE_URL/api/tutorials"
 

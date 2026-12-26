@@ -53,7 +53,7 @@ internal fun SettingsShot(
         appMode = mode,
         twoPane = twoPane,
         initialSection = page,
-        links = menuLinks(onContact = {}, onRate = {}),
+        links = menuLinks(onContact = {}, onRate = {}, onBeta = {}),
         onDismiss = {},
         onSave = {},
         page = { section, openServer ->

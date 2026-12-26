@@ -165,6 +165,7 @@ class UiTagsTest {
         UiTags.SETTINGS_BACK,
         UiTags.SETTINGS_CONTACT_ROW,
         UiTags.SETTINGS_RATE,
+        UiTags.SETTINGS_BETA,
         UiTags.SETTINGS_CONNECTION,
         UiTags.SETTINGS_SAVE,
         UiTags.SETTINGS_ACTIVE_URL,

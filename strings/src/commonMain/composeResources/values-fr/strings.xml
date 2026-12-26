@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">Envoyer une demande, signaler un problème ou dire bonjour</string>
     <string name="more_rate_title">Noter l'application</string>
     <string name="more_rate_subtitle">Vous l'appréciez ? Une note aide d'autres Églises à la trouver</string>
+    <string name="more_beta_title">Rejoindre la bêta</string>
+    <string name="more_beta_subtitle">Recevez les nouvelles versions en avance et dites-nous quoi corriger</string>
     <string name="standalone_backdrop_pick">Choisir une photo d'arrière-plan</string>
     <string name="standalone_backdrop_no_photos">Aucune photo sur cet appareil pour l'instant. Ajoutez-en dans Plus → Photos.</string>
     <string name="standalone_backdrop_needs_server">Activez d'abord l'écran Navigateur — les photos sont servies par celui-ci.</string>

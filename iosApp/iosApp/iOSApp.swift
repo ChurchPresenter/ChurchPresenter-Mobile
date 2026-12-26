@@ -118,6 +118,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
             "feature_songs_enabled"       : "true",
             "feature_pictures_enabled"    : "true",
             "feature_presentation_enabled": "true",
+            "feature_beta_link"           : "false",
             "feature_tv_signage"          : "false",
             "is_demo_mode"                : "false",
             // Where the calendar relay's client key is fetched; without it no phone can sync.

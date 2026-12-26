@@ -12,6 +12,7 @@ import com.church.presenter.churchpresentermobile.viewmodel.SettingsViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -276,24 +277,48 @@ class SettingsMenuTest {
     }
 
     @Test
+    fun theBetaIsOfferedOnAPhoneAndATabletWhereThereIsOne() = runComposeUiTest {
+        showSettingsAgain(betaUrl = null)
+        assertFalse(exists(UiTags.SETTINGS_BETA))
+
+        listOf(false, true).forEach { tablet ->
+            showSettingsAgain(twoPane = tablet, betaUrl = "https://beta.example.org")
+            assertTrue(exists(UiTags.SETTINGS_BETA), "tablet=$tablet")
+        }
+    }
+
+    @Test
+    fun theBetaPageIsTheOneForThisDevice() {
+        assertEquals("https://www.churchpresenter.org/beta?platform=ios", betaPageUrl("ios", enabled = true))
+        assertEquals("https://www.churchpresenter.org/beta?platform=android", betaPageUrl("android", enabled = true))
+        assertNull(betaPageUrl("web", enabled = true))
+        assertNull(betaPageUrl("ios"), "off until Remote Config turns it on")
+    }
+
+    @Test
     fun aMenuLinkSaysWhereItGoesAndGoesThere() {
         val pressed = mutableListOf<String>()
 
-        val links = menuLinks(onContact = { pressed += "contact" }, onRate = { pressed += "rate" })
+        val links = menuLinks(
+            onContact = { pressed += "contact" },
+            onRate = { pressed += "rate" },
+            onBeta = { pressed += "beta" },
+        )
         links.forEach { it.onOpen() }
 
-        assertEquals(listOf("contact", "rate"), pressed)
-        assertEquals(listOf(SettingsSection.ABOUT, null), links.map { it.above })
-        assertEquals(1, menuLinks(onContact = {}, onRate = null).size)
+        assertEquals(listOf("contact", "rate", "beta"), pressed)
+        assertEquals(listOf(SettingsSection.ABOUT, null, null), links.map { it.above })
+        assertEquals(1, menuLinks(onContact = {}, onRate = null, onBeta = null).size)
     }
 
     /** [showSettings], replacing the sheet this test already shows. */
     private fun ComposeUiTest.showSettingsAgain(
         twoPane: Boolean = false,
         rateUrl: String? = null,
+        betaUrl: String? = null,
         onContact: () -> Unit = {},
     ) {
-        val next = MenuShown(twoPane, rateUrl, onContact)
+        val next = MenuShown(twoPane, rateUrl, betaUrl, onContact)
         if (shown == null) {
             shown = next
             showScreen {
@@ -310,6 +335,7 @@ class SettingsMenuTest {
                             providedStatusViewModel = remember { statusVm(settings) },
                             twoPane = it.twoPane,
                             rateUrl = it.rateUrl,
+                            betaUrl = it.betaUrl,
                         )
                     }
                 }
@@ -320,7 +346,12 @@ class SettingsMenuTest {
         waitForIdle()
     }
 
-    private class MenuShown(val twoPane: Boolean, val rateUrl: String?, val onContact: () -> Unit)
+    private class MenuShown(
+        val twoPane: Boolean,
+        val rateUrl: String?,
+        val betaUrl: String?,
+        val onContact: () -> Unit,
+    )
 
     private var shown by mutableStateOf<MenuShown?>(null)
 }

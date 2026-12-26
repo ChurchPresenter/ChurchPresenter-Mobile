@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">Eine Anfrage senden, ein Problem melden oder einfach Hallo sagen</string>
     <string name="more_rate_title">App bewerten</string>
     <string name="more_rate_subtitle">Gefällt sie Ihnen? Eine Bewertung hilft anderen Gemeinden, sie zu finden</string>
+    <string name="more_beta_title">Bei der Beta mitmachen</string>
+    <string name="more_beta_subtitle">Neue Versionen früher erhalten und uns sagen, was wir verbessern sollen</string>
     <string name="standalone_backdrop_pick">Foto für den Hintergrund wählen</string>
     <string name="standalone_backdrop_no_photos">Noch keine Fotos auf diesem Gerät. Fügen Sie welche unter Mehr → Fotos hinzu.</string>
     <string name="standalone_backdrop_needs_server">Schalten Sie zuerst den Browser-Bildschirm ein – die Fotos werden von dort bereitgestellt.</string>

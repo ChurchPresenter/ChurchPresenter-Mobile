@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">Hantar permintaan, laporkan masalah atau sekadar bertanya khabar</string>
     <string name="more_rate_title">Nilaikan aplikasi</string>
     <string name="more_rate_subtitle">Suka? Penilaian membantu gereja lain menemuinya</string>
+    <string name="more_beta_title">Sertai program beta</string>
+    <string name="more_beta_subtitle">Dapatkan versi baharu lebih awal dan beritahu kami apa yang perlu dibaiki</string>
     <string name="standalone_backdrop_pick">Pilih foto untuk latar belakang</string>
     <string name="standalone_backdrop_no_photos">Belum ada foto pada peranti ini. Tambah beberapa di Lagi → Foto.</string>
     <string name="standalone_backdrop_needs_server">Hidupkan skrin Pelayar dahulu — foto disajikan daripadanya.</string>

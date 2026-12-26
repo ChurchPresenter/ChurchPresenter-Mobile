@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">Сұраныс жіберіңіз, мәселе туралы хабарлаңыз немесе сәлем айтыңыз</string>
     <string name="more_rate_title">Қолданбаны бағалаңыз</string>
     <string name="more_rate_subtitle">Ұнады ма? Бағаңыз басқа шіркеулерге оны табуға көмектеседі</string>
+    <string name="more_beta_title">Бета тестілеуге қосылыңыз</string>
+    <string name="more_beta_subtitle">Жаңа нұсқаларды ертерек алып, нені түзету керегін айтыңыз</string>
     <string name="standalone_backdrop_pick">Фонға сурет таңдаңыз</string>
     <string name="standalone_backdrop_no_photos">Бұл құрылғыда әлі суреттер жоқ. Қосымша → Суреттер бөлімінде қосыңыз.</string>
     <string name="standalone_backdrop_needs_server">Алдымен Браузер экранын қосыңыз — суреттер сол арқылы беріледі.</string>

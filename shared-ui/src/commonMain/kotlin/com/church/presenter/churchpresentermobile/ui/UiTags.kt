@@ -364,9 +364,10 @@ object UiTags {
     const val SETTINGS_CANCEL = "settings:cancel"
     const val SETTINGS_BACK = "settings:back"
 
-    /** The menu's links: the contact form, and the store page to rate the app. */
+    /** The menu's links: the contact form, the store page to rate the app, and the beta's page. */
     const val SETTINGS_CONTACT_ROW = "settings:contact:row"
     const val SETTINGS_RATE = "settings:rate"
+    const val SETTINGS_BETA = "settings:beta"
     const val SETTINGS_CONNECTION = "settings:connection"
     const val SETTINGS_SAVE = "settings:save"
     const val SETTINGS_ACTIVE_URL = "settings:activeUrl"
