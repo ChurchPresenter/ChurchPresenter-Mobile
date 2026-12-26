@@ -68,7 +68,11 @@ internal fun QAPasswordForm(
             )
             StandardButton(
                 text = stringResource(Res.string.qa_password_continue),
-                onClick = { onSubmit(password) },
+                onClick = {
+                    onSubmit(password)
+                    // An empty field is what lets the refusal show: this form may still be here when it comes.
+                    password = ""
+                },
                 modifier = Modifier.testTag(UiTags.QA_PASSWORD_SUBMIT),
                 enabled = password.isNotBlank(),
                 fullWidth = true,

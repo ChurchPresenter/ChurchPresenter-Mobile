@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -264,6 +265,18 @@ class QAAdminScreenTest {
 
         awaitThat { isShowing("accept this password") }
         assertTrue(exists(UiTags.QA_PASSWORD))
+    }
+
+    /** The desktop can answer before the form is ever replaced by the spinner, so the form must cope alone. */
+    @Test
+    fun aRefusalThatNeverShowedTheSpinnerStillSaysSo() = runComposeUiTest {
+        var refused by mutableStateOf(false)
+        showScreen { QAPasswordForm(refused = refused, onSubmit = { refused = true }) }
+
+        type(UiTags.QA_PASSWORD, "guess")
+        click(UiTags.QA_PASSWORD_SUBMIT)
+
+        awaitThat { isShowing("accept this password") }
     }
 
     // ── After a settings save ────────────────────────────────────────────
