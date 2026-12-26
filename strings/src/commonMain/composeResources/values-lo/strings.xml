@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">ສົ່ງຄຳຂໍ, ລາຍງານບັນຫາ ຫຼື ທັກທາຍ</string>
     <string name="more_rate_title">ໃຫ້ຄະແນນແອັບ</string>
     <string name="more_rate_subtitle">ມັກບໍ? ຄະແນນຂອງທ່ານຊ່ວຍໃຫ້ໂບດອື່ນຊອກຫາມັນພົບ</string>
+    <string name="more_beta_title">ເຂົ້າຮ່ວມເບຕ້າ</string>
+    <string name="more_beta_subtitle">ຮັບເວີຊັນໃໝ່ກ່ອນໃຜ ແລະ ບອກພວກເຮົາວ່າຄວນແກ້ໄຂຫຍັງ</string>
     <string name="standalone_backdrop_pick">ເລືອກຮູບສຳລັບພື້ນຫຼັງ</string>
     <string name="standalone_backdrop_no_photos">ຍັງບໍ່ມີຮູບໃນອຸປະກອນນີ້. ເພີ່ມໄດ້ທີ່ ເພີ່ມເຕີມ → ຮູບພາບ.</string>
     <string name="standalone_backdrop_needs_server">ເປີດຈໍ Browser ກ່ອນ — ຮູບພາບຖືກສົ່ງມາຈາກມັນ.</string>

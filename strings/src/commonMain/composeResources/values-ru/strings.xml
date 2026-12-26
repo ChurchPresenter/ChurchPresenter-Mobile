@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">Отправьте запрос, сообщите о проблеме или просто поздоровайтесь</string>
     <string name="more_rate_title">Оцените приложение</string>
     <string name="more_rate_subtitle">Нравится? Оценка поможет другим церквям найти его</string>
+    <string name="more_beta_title">Присоединяйтесь к бета-тестированию</string>
+    <string name="more_beta_subtitle">Получайте новые версии раньше и сообщайте нам, что исправить</string>
     <string name="standalone_backdrop_pick">Выберите фото для фона</string>
     <string name="standalone_backdrop_no_photos">На этом устройстве пока нет фото. Добавьте их в разделе Ещё → Фото.</string>
     <string name="standalone_backdrop_needs_server">Сначала включите экран в браузере — фото раздаются через него.</string>

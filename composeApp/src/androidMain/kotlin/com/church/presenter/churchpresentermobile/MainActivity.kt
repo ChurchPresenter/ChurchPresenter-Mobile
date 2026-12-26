@@ -88,6 +88,7 @@ class MainActivity : ComponentActivity() {
                 RemoteConfigKeys.FEATURE_SONGS_ENABLED to RemoteConfigDefaults.FEATURE_SONGS_ENABLED,
                 RemoteConfigKeys.FEATURE_PICTURES_ENABLED to RemoteConfigDefaults.FEATURE_PICTURES_ENABLED,
                 RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED to RemoteConfigDefaults.FEATURE_PRESENTATION_ENABLED,
+                RemoteConfigKeys.FEATURE_BETA_LINK to RemoteConfigDefaults.FEATURE_BETA_LINK,
                 RemoteConfigKeys.IS_DEMO_MODE to RemoteConfigDefaults.IS_DEMO_MODE,
                 RemoteConfigKeys.RELAY_CONFIG_URL to RemoteConfigDefaults.RELAY_CONFIG_URL,
             ),

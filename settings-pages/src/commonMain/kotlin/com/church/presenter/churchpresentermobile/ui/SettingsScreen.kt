@@ -45,7 +45,6 @@ import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
-import com.church.presenter.churchpresentermobile.openUrl
 import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.cd_back
@@ -121,6 +120,8 @@ fun SettingsScreen(
     onThemeChange: (ThemeMode) -> Unit = {},
     /** The store page "Rate the app" opens; null, where there is no store, leaves the row out. */
     rateUrl: String? = storeReviewUrl,
+    /** The page "Join the beta" opens; null, where it is not offered, leaves the row out. */
+    betaUrl: String? = betaPageUrl(),
 ) {
     val viewModel: SettingsViewModel = providedViewModel
         ?: viewModel { SettingsViewModel(appSettings) }
@@ -227,7 +228,7 @@ fun SettingsScreen(
         initialSection = initialSection,
         onDismiss = dismiss,
         onSave = save,
-        links = menuLinks(onContact, onRate = rateUrl?.let { url -> { openUrl(url) } }),
+        links = menuLinksTo(onContact, rateUrl, betaUrl),
         page = page,
     )
 }

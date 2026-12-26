@@ -28,15 +28,9 @@ import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_right
-import com.church.presenter.churchpresentermobile.icons.ic_mail_outline_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_star_outline_outlined
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.mode_section_title
-import com.church.presenter.churchpresentermobile.strings.more_contact_subtitle
-import com.church.presenter.churchpresentermobile.strings.more_contact_title
-import com.church.presenter.churchpresentermobile.strings.more_rate_subtitle
-import com.church.presenter.churchpresentermobile.strings.more_rate_title
 import com.church.presenter.churchpresentermobile.strings.settings_connection_tap_to_fix
 import com.church.presenter.churchpresentermobile.strings.settings_done
 import com.church.presenter.churchpresentermobile.strings.settings_title
@@ -52,45 +46,6 @@ import org.jetbrains.compose.resources.vectorResource
 internal class MenuRowLabels(val title: StringResource, val subtitle: StringResource, val icon: DrawableResource)
 
 internal fun SettingsSection.rowLabels() = MenuRowLabels(title, subtitle, icon)
-
-/** A row of the menu with no page behind it: it leaves Settings. */
-internal class MenuLink(
-    val labels: MenuRowLabels,
-    val tag: String,
-    /** The page it is listed above, or null for a place of its own under them all. */
-    val above: SettingsSection?,
-    val onOpen: () -> Unit,
-)
-
-/** The menu's links, in every mode. [onRate] is null where there is no store to rate the app in. */
-internal fun menuLinks(onContact: () -> Unit, onRate: (() -> Unit)?): List<MenuLink> = listOfNotNull(
-    MenuLink(
-        MenuRowLabels(
-            Res.string.more_contact_title,
-            Res.string.more_contact_subtitle,
-            IconsRes.drawable.ic_mail_outline_outlined,
-        ),
-        UiTags.SETTINGS_CONTACT_ROW,
-        SettingsSection.ABOUT,
-        onContact,
-    ),
-    onRate?.let {
-        MenuLink(
-            MenuRowLabels(
-                Res.string.more_rate_title,
-                Res.string.more_rate_subtitle,
-                IconsRes.drawable.ic_star_outline_outlined,
-            ),
-            UiTags.SETTINGS_RATE,
-            above = null,
-            it,
-        )
-    },
-)
-
-@Composable
-private fun LinkRow(link: MenuLink, tint: Color) =
-    MenuRow(link.labels, tint, onClick = link.onOpen, modifier = Modifier.testTag(link.tag))
 
 @Composable
 internal fun SettingsMenu(
@@ -143,11 +98,7 @@ internal fun SettingsMenu(
                 }
             }
         }
-        links.filter { it.above == null }.forEach { link ->
-            Box(Modifier.padding(top = AppTheme.spacing.spacing24)) {
-                LookCard(padding = PaddingValues(0.dp)) { LinkRow(link, colors.amber) }
-            }
-        }
+        LinksCard(links.filter { it.above == null })
     }
 }
 
@@ -243,7 +194,7 @@ private fun ModeRow(appMode: AppMode, selected: Boolean, onClick: () -> Unit, mo
 }
 
 @Composable
-private fun MenuRow(labels: MenuRowLabels, tint: Color, onClick: () -> Unit, modifier: Modifier) {
+internal fun MenuRow(labels: MenuRowLabels, tint: Color, onClick: () -> Unit, modifier: Modifier) {
     val colors = LocalAppColors.current
     Row(
         modifier = modifier

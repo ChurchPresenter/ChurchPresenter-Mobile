@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">Pošaljite zahtjev, prijavite problem ili se samo javite</string>
     <string name="more_rate_title">Ocijenite aplikaciju</string>
     <string name="more_rate_subtitle">Sviđa vam se? Ocjena pomaže drugim crkvama da je pronađu</string>
+    <string name="more_beta_title">Pridružite se beta testiranju</string>
+    <string name="more_beta_subtitle">Primajte nove verzije ranije i recite nam što treba popraviti</string>
     <string name="standalone_backdrop_pick">Odaberite fotografiju za pozadinu</string>
     <string name="standalone_backdrop_no_photos">Na ovom uređaju još nema fotografija. Dodajte ih u Više → Fotografije.</string>
     <string name="standalone_backdrop_needs_server">Najprije uključite zaslon preglednika — fotografije se poslužuju s njega.</string>

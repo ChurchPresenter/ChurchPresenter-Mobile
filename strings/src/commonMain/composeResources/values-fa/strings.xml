@@ -738,6 +738,8 @@
     <string name="more_contact_subtitle">درخواست بفرستید، مشکلی را گزارش دهید یا سلام کنید</string>
     <string name="more_rate_title">به برنامه امتیاز دهید</string>
     <string name="more_rate_subtitle">از آن راضی هستید؟ امتیاز شما به کلیساهای دیگر کمک می‌کند آن را پیدا کنند</string>
+    <string name="more_beta_title">به آزمایش بتا بپیوندید</string>
+    <string name="more_beta_subtitle">نسخه‌های جدید را زودتر بگیرید و به ما بگویید چه چیزی را اصلاح کنیم</string>
     <string name="standalone_backdrop_pick">یک عکس برای پس‌زمینه انتخاب کنید</string>
     <string name="standalone_backdrop_no_photos">هنوز عکسی روی این دستگاه نیست. از بیشتر ← عکس‌ها اضافه کنید.</string>
     <string name="standalone_backdrop_needs_server">ابتدا صفحهٔ مرورگر را روشن کنید — عکس‌ها از طریق آن ارائه می‌شوند.</string>
