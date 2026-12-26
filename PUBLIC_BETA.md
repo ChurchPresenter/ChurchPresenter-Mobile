@@ -12,7 +12,7 @@ handle the rest: there is no list of testers to keep.
 
 ## What happens by itself
 
-Every Tuesday **Store Release** (`.github/workflows/store-release.yml`):
+Every Sunday, Tuesday and Thursday at 23:17 UTC, **Store Release** (`.github/workflows/store-release.yml`):
 
 1. looks for changes in the app since the last public beta, and stops if there are none;
 2. writes the "what to test" notes from the pull request titles (`.github/ci/beta_notes.py`);
@@ -41,19 +41,19 @@ Do these in order. Nothing is scheduled until step 5.
    `src/data/mobileBeta.ts`. Play's is
    `https://play.google.com/apps/testing/com.church.presenter.churchpresentermobile`; open it first to check
    that it works.
-5. Turn on the weekly run:
+5. Turn on the scheduled runs:
 
    ```bash
-   gh variable set WEEKLY_BETA --repo ChurchPresenter/ChurchPresenter-Mobile --body true
+   gh variable set SCHEDULED_BETA --repo ChurchPresenter/ChurchPresenter-Mobile --body true
    ```
 
 ## Running it
 
 - **A beta right now**: Store Release with **Public beta** ticked.
-- **Pause the weekly one**: set `WEEKLY_BETA` to `false`.
+- **Pause the scheduled ones**: set `SCHEDULED_BETA` to `false`.
 - **Stop new people joining**: turn off the public link in TestFlight, pause open testing in Play Console, and
   empty both links in the website's `mobileBeta.ts`.
-- **A TestFlight build stops working after 90 days.** The weekly run keeps ahead of that unless it is paused or
+- **A TestFlight build stops working after 90 days.** The scheduled runs keep ahead of that unless they are paused or
   nothing changes for that long.
 - **Which build a report is about**: Contact us and Sentry both carry the app's version, and
   `git show 1.0.42` says whether that build was a public beta.
