@@ -44,7 +44,9 @@ actual fun TextDocumentPicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = rememberSinglePickerDelegate(::readText, onPicked, onError)
+    val delegate = rememberPickerDelegate(::readText) { files, chosen ->
+        reportSingle(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(
@@ -64,7 +66,9 @@ actual fun BinaryDocumentPicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = rememberSinglePickerDelegate({ readBinary(it, "import.xml") }, onPicked, onError)
+    val delegate = rememberPickerDelegate({ readBinary(it, "import.xml") }) { files, chosen ->
+        reportSingle(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(
@@ -85,8 +89,7 @@ actual fun MultiDocumentPicker(
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
     val delegate = rememberPickerDelegate({ readBinary(it, "hymn") }) { files, chosen ->
-        if (files.size < chosen) onError("Some files could not be read and were skipped")
-        onPicked(files)
+        reportSeveral(files, chosen, onPicked, onError)
     }
 
     content {
@@ -108,7 +111,9 @@ actual fun ImageFilePicker(
     onError: (String) -> Unit,
     content: @Composable (launch: () -> Unit) -> Unit,
 ) {
-    val delegate = rememberSinglePickerDelegate({ readBinary(it, "import.xml") }, onPicked, onError)
+    val delegate = rememberPickerDelegate({ readBinary(it, "import.xml") }) { files, chosen ->
+        reportSingle(files, chosen, onPicked, onError)
+    }
 
     content {
         val controller = UIDocumentPickerViewController(

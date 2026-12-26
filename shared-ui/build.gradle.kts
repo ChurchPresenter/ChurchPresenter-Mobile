@@ -28,19 +28,20 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
         // The tests that compose need a Skia surface, which the desktop JVM has and the js Karma
         // runtime does not, so they live here (as in :theme and :composables).
         jvmTest.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.ui.test)
-            implementation(libs.kotlinx.coroutines.test)
         }
         jvmTest {
             languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
         }
         // MockK for what no seam reaches: the stub android.jar's ContentResolver, Cursor and Uri.
         androidUnitTest.dependencies {
-            implementation(libs.kotlinx.coroutines.test)
             implementation(libs.mockk)
         }
     }

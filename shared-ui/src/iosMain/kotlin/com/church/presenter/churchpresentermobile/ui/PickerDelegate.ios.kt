@@ -6,11 +6,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import platform.Foundation.NSData
 import platform.Foundation.NSString
 import platform.Foundation.NSURL
@@ -22,31 +19,16 @@ import platform.UIKit.UIDocumentPickerViewController
 import platform.darwin.NSObject
 import platform.posix.memcpy
 
-/**
- * The picker's delegate for files read as [T]. The reading is done off the main thread, since a large
- * file or a batch of them would freeze the screen; the callbacks run back on it.
- */
+/** The picker's delegate, handing what was chosen to [reader]. */
 internal class PickerDelegate<T : Any>(
-    private val scope: CoroutineScope,
-    private val read: (NSURL) -> T?,
+    val reader: PickedFileReader<Any?, T>,
 ) : NSObject(), UIDocumentPickerDelegateProtocol {
-    /** The files that could be read, and how many were chosen. */
-    var onRead: ((files: List<T>, chosen: Int) -> Unit)? = null
-
     override fun documentPicker(
         controller: UIDocumentPickerViewController,
         didPickDocumentsAtURLs: List<*>,
-    ) {
-        val urls = didPickDocumentsAtURLs.filterIsInstance<NSURL>()
-        scope.launch {
-            val files = withContext(Dispatchers.IO) { urls.mapNotNull { it.readClaimed(read) } }
-            onRead?.invoke(files, didPickDocumentsAtURLs.size)
-        }
-    }
+    ) = reader.picked(didPickDocumentsAtURLs)
 
-    override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) {
-        onRead?.invoke(emptyList(), 0)
-    }
+    override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) = reader.cancelled()
 }
 
 /** A picked file lives outside the app sandbox until access is claimed. */
@@ -65,20 +47,11 @@ internal fun <T : Any> rememberPickerDelegate(
     onRead: (files: List<T>, chosen: Int) -> Unit,
 ): PickerDelegate<T> {
     val scope = rememberCoroutineScope()
-    val delegate = remember { PickerDelegate(scope, read) }
-    delegate.onRead = onRead
+    val delegate = remember {
+        PickerDelegate(PickedFileReader(scope, Dispatchers.IO) { url: Any? -> (url as? NSURL)?.readClaimed(read) })
+    }
+    delegate.reader.onRead = onRead
     return delegate
-}
-
-/** [rememberPickerDelegate] for a picker of one file: null when none was chosen or it could not be read. */
-@Composable
-internal fun <T : Any> rememberSinglePickerDelegate(
-    read: (NSURL) -> T?,
-    onPicked: (T?) -> Unit,
-    onError: (String) -> Unit,
-): PickerDelegate<T> = rememberPickerDelegate(read) { files, chosen ->
-    if (files.isEmpty() && chosen > 0) onError("Could not read that file")
-    onPicked(files.firstOrNull())
 }
 
 @OptIn(ExperimentalForeignApi::class)

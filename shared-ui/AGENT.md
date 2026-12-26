@@ -37,6 +37,7 @@ UI helpers that several screens share and that need the app's words or settings.
 | `ui/AdaptiveLayout.kt` | the phone/tablet breakpoints and every pane width |
 | `ui/AppBackHandler.kt` + actuals | the system back gesture, where a platform has one |
 | `ui/DocumentIO.kt` + actuals | open and save documents: text, binary, images |
+| `ui/PickedFileReader.kt` | reading what the iOS pickers hand back, off the main thread; shared code so its tests run in CI |
 | `ui/PhotoPickerLauncher.kt`, `PickedPhoto.kt` + actuals | the platform photo picker |
 | `ui/NewBadges.kt` | which "new" badges to show, once per feature |
 | `ui/library/SyncAge.kt` | how long ago the last sync was, for the library chip and the calendar |
@@ -55,7 +56,7 @@ UI helpers that several screens share and that need the app's words or settings.
 
 | Source set | What it covers |
 |---|---|
-| `commonTest` | which "new" badges show, and that each shows once; the breakpoints and pane widths; the scrollbar thumb; that no two test tags collide |
+| `commonTest` | which "new" badges show, and that each shows once; the breakpoints and pane widths; the scrollbar thumb; that no two test tags collide; reading picked files off the main thread, and what is said when one cannot be read |
 | `jvmTest` | the header, the action buttons, the empty state and the toast host |
 | `androidUnitTest` | the Android pickers, exporters, photo picker and back handler: their reads, size limits and error messages |
 
