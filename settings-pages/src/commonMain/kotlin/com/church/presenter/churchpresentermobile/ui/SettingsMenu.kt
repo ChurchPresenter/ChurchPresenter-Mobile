@@ -37,15 +37,8 @@ import com.church.presenter.churchpresentermobile.strings.settings_title
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
-import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
-
-/** What a menu row says: a page's name, or a link's. */
-internal class MenuRowLabels(val title: StringResource, val subtitle: StringResource, val icon: DrawableResource)
-
-internal fun SettingsSection.rowLabels() = MenuRowLabels(title, subtitle, icon)
 
 @Composable
 internal fun SettingsMenu(

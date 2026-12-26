@@ -28,6 +28,13 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.util.RemoteConfig
 import com.church.presenter.churchpresentermobile.util.RemoteConfigDefaults
 import com.church.presenter.churchpresentermobile.util.RemoteConfigKeys
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
+
+/** What a menu row says: a page's name, or a link's. */
+internal class MenuRowLabels(val title: StringResource, val subtitle: StringResource, val icon: DrawableResource)
+
+internal fun SettingsSection.rowLabels() = MenuRowLabels(title, subtitle, icon)
 
 /** A row of the menu with no page behind it: it leaves Settings. */
 internal class MenuLink(

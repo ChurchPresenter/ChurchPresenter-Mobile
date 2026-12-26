@@ -18,7 +18,7 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
 | `ui/SettingsScreen.kt` | the sheet the app opens, its header and the mode-switch question. Start here |
 | `ui/SettingsSection.kt`, `ui/SettingsGroup.kt` | which pages exist in which mode, and how the menu groups them |
 | `ui/SettingsMenu.kt` | the menu: a phone's first page, and what both menus share |
-| `ui/SettingsLinks.kt` | the menu's links that lead out of Settings |
+| `ui/SettingsMenuRows.kt` | what a menu row says, and the links that lead out of Settings |
 | `ui/SettingsSectionList.kt` | the same menu as a tablet's left column |
 | `ui/SettingsForm.kt` | `SettingsPage`, which draws one section, and the small pages |
 | `ui/SettingsServerSection.kt`, `ui/ServerVerdict.kt` | the Server page, and what it says about the connection |
