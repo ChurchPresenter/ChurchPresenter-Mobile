@@ -15,7 +15,8 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
 
 | Where | What it holds |
 |---|---|
-| `ui/SettingsScreen.kt` | the sheet the app opens, its header and the mode-switch question. Start here |
+| `ui/SettingsScreen.kt` | the sheet the app opens and the mode-switch question. Start here |
+| `ui/SettingsHeader.kt` | the bar over each page: the way back, its name, and Save or Done |
 | `ui/SettingsSection.kt`, `ui/SettingsGroup.kt` | which pages exist in which mode, and how the menu groups them |
 | `ui/SettingsMenu.kt` | the menu: a phone's first page, and what both menus share |
 | `ui/SettingsMenuRows.kt` | what a menu row says, and the links that lead out of Settings |
@@ -37,6 +38,7 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
   iOS and Android, or until Remote Config's `feature_beta_link` turns it on.
 - **The status shown belongs to the address it was checked against.** Save rechecks, and Check
   status asks the address typed in the fields, not the saved one.
+- **The header's buttons stay on one line**, in every language and text size (`PhoneHeader`). The title gives way first.
 - **The theme and telemetry apply at once**; everything else waits for Save.
 
 ## Tests
@@ -45,7 +47,7 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
 |---|---|
 | `commonTest` | the view models, which sections each mode has, the verdict on a connection |
 | `jvmTest` | the sheet and its pages. `SettingsHarness` opens the sheet with a desktop that answers, refuses or is not there |
-| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `learn`, `settings`, `settings-tablet` |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `learn`, `settings`, `settings-header`, `settings-tablet` |
 
 - `SettingsHarness` opens the sheet with a desktop that answers, refuses or is not there.
 - **Every composable here gets its screenshot tests in this module, one for each state it can be

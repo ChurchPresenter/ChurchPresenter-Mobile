@@ -1,21 +1,12 @@
 package com.church.presenter.churchpresentermobile.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -23,13 +14,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.church.presenter.churchpresentermobile.DeepLinkHandler
 import com.church.presenter.churchpresentermobile.composables.button.StandardButton
@@ -37,17 +23,13 @@ import com.church.presenter.churchpresentermobile.composables.dialog.AlertDialog
 import com.church.presenter.churchpresentermobile.composables.dialog.FullScreenDialog
 import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.composables.model.ButtonIntent
-import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.composables.surface.VerticalDivider
-import com.church.presenter.churchpresentermobile.icons.IconsRes
-import com.church.presenter.churchpresentermobile.icons.ic_keyboard_arrow_left
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppModeHolder
 import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.supportsStandalone
 import com.church.presenter.churchpresentermobile.storeReviewUrl
 import com.church.presenter.churchpresentermobile.strings.Res
-import com.church.presenter.churchpresentermobile.strings.cd_back
 import com.church.presenter.churchpresentermobile.strings.mode_switch_cancel
 import com.church.presenter.churchpresentermobile.strings.mode_switch_confirm_action
 import com.church.presenter.churchpresentermobile.strings.mode_switch_confirm_body
@@ -62,7 +44,6 @@ import com.church.presenter.churchpresentermobile.strings.settings_invalid_host
 import com.church.presenter.churchpresentermobile.strings.settings_invalid_port
 import com.church.presenter.churchpresentermobile.strings.settings_save
 import com.church.presenter.churchpresentermobile.strings.settings_title
-import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.util.Analytics
@@ -71,7 +52,6 @@ import com.church.presenter.churchpresentermobile.viewmodel.SettingsViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.StatusUiState
 import com.church.presenter.churchpresentermobile.viewmodel.StatusViewModel
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Settings screen
@@ -370,94 +350,6 @@ internal fun SettingsSheet(
                 }
             }
         }
-    }
-}
-
-/** Save or Done, looking like the Back link at the other end of the header and ending at the page's edge. */
-@Composable
-internal fun HeaderAction(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        color = LocalAppColors.current.accent,
-        style = AppTheme.typography.bodyLargeSemiBold,
-        maxLines = 1,
-        modifier = modifier
-            .clip(AppTheme.shapes.radius08)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(vertical = AppTheme.spacing.spacing06),
-    )
-}
-
-/**
- * The top bar, fixed over what scrolls: on a phone the way back to the menu, the name and
- * [action] (Save on a page, Done on the menu); on a tablet the name on the left and [action] on the right.
- */
-@Composable
-private fun SettingsHeader(
-    title: String,
-    action: @Composable () -> Unit,
-    onBack: (() -> Unit)?,
-    twoPane: Boolean,
-) {
-    val colors = LocalAppColors.current
-    if (twoPane) {
-        Column(modifier = Modifier.statusBarsPadding()) {
-            Row(
-                modifier = Modifier.fillMaxWidth().height(68.dp).padding(horizontal = AppTheme.spacing.spacing40),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    title,
-                    color = colors.text,
-                    style = AppTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                action()
-            }
-            HorizontalDivider()
-        }
-        return
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .statusBarsPadding()
-            .height(52.dp)
-            .padding(start = AppTheme.spacing.spacing16, end = AppTheme.spacing.spacing20),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(modifier = Modifier.width(96.dp)) {
-            if (onBack != null) {
-                Row(
-                    modifier = Modifier
-                        .clip(AppTheme.shapes.radius08)
-                        .testTag(UiTags.SETTINGS_BACK)
-                        .clickable(role = Role.Button, onClick = onBack)
-                        .padding(vertical = AppTheme.spacing.spacing06),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = vectorResource(IconsRes.drawable.ic_keyboard_arrow_left),
-                        contentDescription = stringResource(Res.string.cd_back),
-                        tint = colors.accent,
-                        modifier = Modifier.size(24.dp),
-                    )
-                    Text(
-                        stringResource(Res.string.settings_title),
-                        color = colors.accent,
-                        style = AppTheme.typography.bodyLargeSemiBold,
-                    )
-                }
-            }
-        }
-        Text(
-            text = title,
-            color = colors.text,
-            style = AppTheme.typography.titleSmall,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f),
-        )
-        Row(modifier = Modifier.width(96.dp), horizontalArrangement = Arrangement.End) { action() }
     }
 }
 
