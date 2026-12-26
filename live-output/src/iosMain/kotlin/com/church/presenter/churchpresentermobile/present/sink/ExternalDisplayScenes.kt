@@ -22,6 +22,24 @@ object ExternalDisplayScenes {
     /** The connected external scene, or null when no screen is attached. */
     internal val scene: StateFlow<UIWindowScene?> = _scene.asStateFlow()
 
+    private var wanted = false
+    private var onWanted: ((Boolean) -> Unit)? = null
+
+    /**
+     * Called from Swift, which since iOS 27 has to ask for the external screen: [observer] is told
+     * now, and on every change, whether an output wants one.
+     */
+    fun observeWanted(observer: (Boolean) -> Unit) {
+        onWanted = observer
+        observer(wanted)
+    }
+
+    /** Says whether an output wants the external screen; main thread only. */
+    internal fun setWanted(value: Boolean) {
+        wanted = value
+        onWanted?.invoke(value)
+    }
+
     /** Called from Swift when iOS connects an external-display scene. */
     fun connect(scene: UIWindowScene) {
         _scene.value = scene
