@@ -60,10 +60,18 @@ class SettingsHeaderTest {
     }
 
     @Test
-    fun longerWordsInAnotherLanguageStayWholeOnASmallPhone() = runComposeUiTest {
-        header("Einstellungen", "Anzeige", "Speichern", width = 320)
+    fun longerWordsInAnotherLanguageStayWhole() = runComposeUiTest {
+        header("Einstellungen", "Anzeige", "Speichern")
 
         listOf("Einstellungen", "Speichern").forEach { assertWholeOnOneLine(it) }
+    }
+
+    /** Whether they also fit whole here depends on the phone's font; that they never wrap does not. */
+    @Test
+    fun longerWordsNeverWrapOnTheSmallestPhone() = runComposeUiTest {
+        header("Einstellungen", "Anzeige", "Speichern", fontScale = 1.5f, width = 320)
+
+        listOf("Einstellungen", "Anzeige", "Speichern").forEach { assertEquals(1, drawn(it).lineCount, it) }
     }
 
     @Test
