@@ -319,6 +319,8 @@ Church Presenter is a Wi-Fi remote control app for the ChurchPresenter desktop a
 
 ## Step 11 — TestFlight & review
 
+The public TestFlight group and its weekly builds are in [PUBLIC_BETA.md](PUBLIC_BETA.md).
+
 1. Once the build appears in TestFlight, add yourself as an **Internal Tester**
 2. Test on a real device — verify song projection, Bible navigation, settings
 3. When ready, go to **App Store → [version] → Submit for Review**

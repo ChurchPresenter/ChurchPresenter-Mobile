@@ -1,0 +1,36 @@
+# Lanes that .github/workflows/store-release.yml runs.
+
+skip_docs
+default_platform(:ios)
+
+platform :ios do
+  desc "Give a build already on TestFlight to the public beta group, and send it to beta review"
+  lane :public_beta do |options|
+    api_key_path = options.fetch(:api_key_path)
+    group_name = options.fetch(:group)
+    bundle_id = "com.church.presenter.churchpresentermobile"
+
+    # upload_to_testflight reports success when no group has this name, and nobody gets the build.
+    Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from_json_file(api_key_path)
+    app = Spaceship::ConnectAPI::App.find(bundle_id)
+    UI.user_error!("No app #{bundle_id} for this API key") if app.nil?
+    group = app.get_beta_groups.find { |candidate| candidate.name == group_name && !candidate.is_internal_group }
+    UI.user_error!("TestFlight has no external group named '#{group_name}'. See PUBLIC_BETA.md") if group.nil?
+    UI.important("The group '#{group_name}' has no public link yet, so nobody new can join") unless group.public_link_enabled
+
+    upload_to_testflight(
+      api_key_path: api_key_path,
+      app_identifier: bundle_id,
+      app_platform: "ios",
+      distribute_only: true,
+      app_version: options.fetch(:version),
+      build_number: options.fetch(:build),
+      groups: [group_name],
+      distribute_external: true,
+      notify_external_testers: true,
+      changelog: File.read(options.fetch(:notes)),
+      wait_processing_interval: 60,
+      wait_processing_timeout_duration: 3600
+    )
+  end
+end

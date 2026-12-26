@@ -251,7 +251,8 @@ Internal testing  →  Closed testing (Alpha)  →  Open testing (Beta)  →  Pr
 
 1. Upload AAB to **Internal testing** — add yourself and a few team members
 2. Test thoroughly on real devices
-3. Promote to **Beta** — share the opt-in link with church members for broader testing
+3. Promote to **Beta** — share the opt-in link with church members for broader testing.
+   The weekly public beta does this by itself: see [PUBLIC_BETA.md](PUBLIC_BETA.md)
 4. Promote to **Production** — choose rollout percentage (start at 20%, increase over days)
 
 **To promote a release:**

@@ -3,6 +3,8 @@
 This guide explains how to trigger a signed build from GitHub Actions and get
 it onto a tester's device — for both **Android** and **iOS**.
 
+This is for testers you know. Anyone can join the public beta by themselves: see [PUBLIC_BETA.md](PUBLIC_BETA.md).
+
 ---
 
 ## Android
