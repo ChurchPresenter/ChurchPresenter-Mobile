@@ -823,7 +823,7 @@
     <string name="outputs_title">Ecrane</string>
     <string name="outputs_empty">Nicio ieșire disponibilă pe acest dispozitiv.</string>
     <string name="outputs_hint">Conectează un adaptor HDMI sau pornește oglindirea ecranului — aplicația va afișa diapozitivul pe televizor, iar comenzile rămân pe telefon.</string>
-    <string name="outputs_hint_airplay">Deschide Centrul de control, atinge Oglindire ecran, apoi alege Apple TV-ul. Diapozitivul trece pe televizor, iar comenzile rămân pe telefon. Merge și un adaptor USB-C sau Lightning.</string>
+    <string name="outputs_hint_airplay">Deschide Centrul de control, atinge Oglindire ecran, apoi alege Apple TV-ul sau un televizor cu AirPlay (multe modele Samsung, LG, Sony și Vizio). Telefonul și televizorul trebuie să fie în aceeași rețea Wi‑Fi. Diapozitivul trece pe televizor, iar comenzile rămân pe telefon. Dacă televizorul nu apare în listă, folosește un adaptor USB-C sau Lightning.</string>
     <string name="outputs_hint_cast">Glisează în jos din partea de sus a ecranului, atinge Proiectează (sau Proiectarea ecranului), apoi alege Chromecast-ul. Diapozitivul trece pe televizor, iar comenzile rămân pe telefon. Merge și un adaptor HDMI sau USB-C.</string>
     <string name="outputs_open_cast_settings">Deschide setările de proiectare</string>
     <string name="outputs_state_attached">Conectat</string>
@@ -1385,7 +1385,7 @@
     <string name="live_state_blank">GOL</string>
     <string name="live_state_off">OPRIT</string>
     <string name="tv_picker_title">Televizoare</string>
-    <string name="tv_picker_hint">Deschideți ChurchPresenter pe televizor. Apare aici singur.</string>
+    <string name="tv_picker_hint">Doar pentru Android TV și Google TV. Deschideți ChurchPresenter pe televizor. Apare aici singur. Pentru alte televizoare, vedeți „Ecrane”.</string>
     <string name="tv_picker_needs_source">Începeți prezentarea pentru a trimite la un televizor.</string>
     <string name="tv_picker_showing">Se afișează pe acest televizor</string>
     <string name="tv_picker_failed">Televizorul nu a putut fi contactat</string>

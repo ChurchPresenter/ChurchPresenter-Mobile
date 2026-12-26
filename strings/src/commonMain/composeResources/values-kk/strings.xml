@@ -792,7 +792,7 @@
     <string name="outputs_title">Экрандар</string>
     <string name="outputs_empty">Бұл құрылғыда қолжетімді шығыс жоқ.</string>
     <string name="outputs_hint">HDMI адаптерін қосыңыз немесе экранды қайталауды бастаңыз — қолданба слайдты теледидарда көрсетіп, басқару тақтасын телефонда қалдырады.</string>
-    <string name="outputs_hint_airplay">Басқару орталығын ашып, «Экранды қайталау» түймесін басып, Apple TV таңдаңыз. Слайд теледидарға ауысады, ал басқару тақтасы телефонда қалады. USB-C немесе Lightning адаптері де жарайды.</string>
+    <string name="outputs_hint_airplay">Басқару орталығын ашып, «Экранды қайталау» түймесін басып, Apple TV немесе AirPlay бар теледидарды (Samsung, LG, Sony және Vizio үлгілерінің көбінде бар) таңдаңыз. Телефон мен теледидар бір Wi‑Fi желісінде болуы керек. Слайд теледидарға ауысады, ал басқару тақтасы телефонда қалады. Теледидарыңыз тізімде болмаса, USB-C немесе Lightning адаптерін қолданыңыз.</string>
     <string name="outputs_hint_cast">Экранның жоғарғы жағынан төмен сырғытып, «Трансляция» (немесе «Экранды тарату») түймесін басып, Chromecast таңдаңыз. Слайд теледидарға ауысады, ал басқару тақтасы телефонда қалады. HDMI немесе USB-C адаптері де жарайды.</string>
     <string name="outputs_open_cast_settings">Трансляция параметрлерін ашу</string>
     <string name="outputs_state_attached">Қосылған</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">БОС</string>
     <string name="live_state_off">ӨШІК</string>
     <string name="tv_picker_title">Теледидарлар</string>
-    <string name="tv_picker_hint">Теледидарда ChurchPresenter-ді ашыңыз. Ол осында өздігінен пайда болады.</string>
+    <string name="tv_picker_hint">Тек Android TV және Google TV үшін. Теледидарда ChurchPresenter-ді ашыңыз. Ол осында өздігінен пайда болады. Басқа теледидарлар үшін «Экрандар» бөлімін қараңыз.</string>
     <string name="tv_picker_needs_source">Теледидарға жіберу үшін көрсетуді бастаңыз.</string>
     <string name="tv_picker_showing">Осы теледидарда көрсетілуде</string>
     <string name="tv_picker_failed">Бұл теледидарға жету мүмкін болмады</string>

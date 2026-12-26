@@ -792,7 +792,7 @@
     <string name="outputs_title">Экраны</string>
     <string name="outputs_empty">На гэтай прыладзе няма даступнага вываду.</string>
     <string name="outputs_hint">Падключыце HDMI-адаптар або ўключыце паўтор экрана — праграма пакажа слайд на тэлевізары, а кіраванне застанецца на вашым тэлефоне.</string>
-    <string name="outputs_hint_airplay">Адкрыйце Пункт кіравання, націсніце Паўтор экрана і выберыце свой Apple TV. Слайд перамесціцца на тэлевізар, а кіраванне застанецца на тэлефоне. Таксама падыдзе адаптар USB-C або Lightning.</string>
+    <string name="outputs_hint_airplay">Адкрыйце Пункт кіравання, націсніце Паўтор экрана і выберыце свой Apple TV або тэлевізар з AirPlay (ён ёсць у многіх Samsung, LG, Sony і Vizio). Тэлефон і тэлевізар павінны быць у адной сетцы Wi‑Fi. Слайд перамесціцца на тэлевізар, а кіраванне застанецца на тэлефоне. Калі тэлевізара няма ў спісе, падключыце адаптар USB-C або Lightning.</string>
     <string name="outputs_hint_cast">Правядзіце ўніз ад верхняга краю экрана, націсніце Трансляцыя (або Трансляцыя экрана) і выберыце свой Chromecast. Слайд перамесціцца на тэлевізар, а кіраванне застанецца на тэлефоне. Таксама падыдзе адаптар HDMI або USB-C.</string>
     <string name="outputs_open_cast_settings">Адкрыць налады трансляцыі</string>
     <string name="outputs_state_attached">Падключаны</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">ПУСТА</string>
     <string name="live_state_off">ВЫКЛ.</string>
     <string name="tv_picker_title">Тэлевізары</string>
-    <string name="tv_picker_hint">Адкрыйце ChurchPresenter на тэлевізары. Ён з’явіцца тут сам.</string>
+    <string name="tv_picker_hint">Толькі для Android TV і Google TV. Адкрыйце ChurchPresenter на тэлевізары. Ён з’явіцца тут сам. Для іншых тэлевізараў глядзіце «Экраны».</string>
     <string name="tv_picker_needs_source">Пачніце паказ, каб адправіць яго на тэлевізар.</string>
     <string name="tv_picker_showing">Паказваецца на гэтым тэлевізары</string>
     <string name="tv_picker_failed">Не ўдалося звязацца з гэтым тэлевізарам</string>

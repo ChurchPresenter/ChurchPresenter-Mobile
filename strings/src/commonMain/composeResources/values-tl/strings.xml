@@ -792,7 +792,7 @@
     <string name="outputs_title">Mga screen</string>
     <string name="outputs_empty">Walang available na output sa device na ito.</string>
     <string name="outputs_hint">Magkabit ng HDMI adapter o simulan ang screen mirroring — ipapakita ng app na ito ang slide sa TV at mananatili ang controller sa telepono mo.</string>
-    <string name="outputs_hint_airplay">Buksan ang Control Centre, i-tap ang Screen Mirroring, pagkatapos ay piliin ang Apple TV mo. Lilipat ang slide sa TV at mananatili ang controller sa telepono mo. Gumagana rin ang USB-C o Lightning adapter.</string>
+    <string name="outputs_hint_airplay">Buksan ang Control Centre, i-tap ang Screen Mirroring, pagkatapos ay piliin ang Apple TV mo o isang TV na may AirPlay (maraming modelo ng Samsung, LG, Sony at Vizio). Dapat nasa iisang Wi‑Fi ang telepono at TV. Lilipat ang slide sa TV at mananatili ang controller sa telepono mo. Kung wala sa listahan ang TV mo, gumamit ng USB-C o Lightning adapter.</string>
     <string name="outputs_hint_cast">Mag-swipe pababa mula sa itaas ng screen, i-tap ang Cast (o Screen cast), pagkatapos ay piliin ang Chromecast mo. Lilipat ang slide sa TV at mananatili ang controller sa telepono mo. Gumagana rin ang HDMI o USB-C adapter.</string>
     <string name="outputs_open_cast_settings">Buksan ang mga setting ng cast</string>
     <string name="outputs_state_attached">Nakakonekta</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">BLANKO</string>
     <string name="live_state_off">OFF</string>
     <string name="tv_picker_title">Mga TV</string>
-    <string name="tv_picker_hint">Buksan ang ChurchPresenter sa TV. Kusa itong lilitaw dito.</string>
+    <string name="tv_picker_hint">Para lang sa Android TV at Google TV. Buksan ang ChurchPresenter sa TV. Kusa itong lilitaw dito. Para sa ibang TV, tingnan ang “Mga screen”.</string>
     <string name="tv_picker_needs_source">Magsimulang mag-present para magpadala sa TV.</string>
     <string name="tv_picker_showing">Ipinapakita sa TV na ito</string>
     <string name="tv_picker_failed">Hindi maabot ang TV na ito</string>

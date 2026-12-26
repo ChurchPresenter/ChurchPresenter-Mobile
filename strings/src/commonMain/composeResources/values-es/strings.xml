@@ -792,7 +792,7 @@
     <string name="outputs_title">Pantallas</string>
     <string name="outputs_empty">No hay salida disponible en este dispositivo.</string>
     <string name="outputs_hint">Conecte un adaptador HDMI o inicie la duplicación de pantalla: esta app mostrará la diapositiva en el televisor y mantendrá el control en su teléfono.</string>
-    <string name="outputs_hint_airplay">Abra el Centro de control, toque Duplicar pantalla y elija su Apple TV. La diapositiva pasa al televisor y el control se queda en su teléfono. También funciona un adaptador USB-C o Lightning.</string>
+    <string name="outputs_hint_airplay">Abra el Centro de control, toque Duplicar pantalla y elija su Apple TV o un televisor con AirPlay (muchos de Samsung, LG, Sony y Vizio). El teléfono y el televisor deben estar en la misma red Wi‑Fi. La diapositiva pasa al televisor y el control se queda en su teléfono. Si su televisor no aparece, use un adaptador USB-C o Lightning.</string>
     <string name="outputs_hint_cast">Deslice hacia abajo desde la parte superior de la pantalla, toque Enviar (o Enviar pantalla) y elija su Chromecast. La diapositiva pasa al televisor y el control se queda en su teléfono. También funciona un adaptador HDMI o USB-C.</string>
     <string name="outputs_open_cast_settings">Abrir ajustes de envío</string>
     <string name="outputs_state_attached">Conectada</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">NEGRO</string>
     <string name="live_state_off">APAGADO</string>
     <string name="tv_picker_title">Televisores</string>
-    <string name="tv_picker_hint">Abre ChurchPresenter en el televisor. Aparecerá aquí solo.</string>
+    <string name="tv_picker_hint">Solo para Android TV y Google TV. Abre ChurchPresenter en el televisor. Aparecerá aquí solo. Para cualquier otro televisor, consulta «Pantallas».</string>
     <string name="tv_picker_needs_source">Empieza a presentar para enviar a un televisor.</string>
     <string name="tv_picker_showing">Mostrándose en este televisor</string>
     <string name="tv_picker_failed">No se pudo contactar con este televisor</string>

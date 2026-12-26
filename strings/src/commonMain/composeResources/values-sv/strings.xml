@@ -792,7 +792,7 @@
     <string name="outputs_title">Skärmar</string>
     <string name="outputs_empty">Ingen utgång tillgänglig på den här enheten.</string>
     <string name="outputs_hint">Anslut en HDMI-adapter eller starta skärmspegling – appen visar bilden på tv:n och behåller kontrollerna på telefonen.</string>
-    <string name="outputs_hint_airplay">Öppna Kontrollcenter, tryck på Skärmspegling och välj din Apple TV. Bilden flyttas till tv:n och kontrollerna stannar på telefonen. En USB-C- eller Lightning-adapter fungerar också.</string>
+    <string name="outputs_hint_airplay">Öppna Kontrollcenter, tryck på Skärmspegling och välj din Apple TV eller en tv med AirPlay (många modeller från Samsung, LG, Sony och Vizio). Telefonen och tv:n måste vara på samma Wi‑Fi. Bilden flyttas till tv:n och kontrollerna stannar på telefonen. Om din tv inte finns i listan använder du en USB-C- eller Lightning-adapter.</string>
     <string name="outputs_hint_cast">Svep nedåt från skärmens överkant, tryck på Casta (eller Skärmcast) och välj din Chromecast. Bilden flyttas till tv:n och kontrollerna stannar på telefonen. En HDMI- eller USB-C-adapter fungerar också.</string>
     <string name="outputs_open_cast_settings">Öppna cast-inställningar</string>
     <string name="outputs_state_attached">Ansluten</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">TOM</string>
     <string name="live_state_off">AV</string>
     <string name="tv_picker_title">TV-apparater</string>
-    <string name="tv_picker_hint">Öppna ChurchPresenter på TV:n. Den dyker upp här av sig själv.</string>
+    <string name="tv_picker_hint">Endast för Android TV och Google TV. Öppna ChurchPresenter på TV:n. Den dyker upp här av sig själv. För andra tv-apparater, se ”Skärmar”.</string>
     <string name="tv_picker_needs_source">Börja presentera för att skicka till en TV.</string>
     <string name="tv_picker_showing">Visas på den här TV:n</string>
     <string name="tv_picker_failed">Kunde inte nå den här TV:n</string>

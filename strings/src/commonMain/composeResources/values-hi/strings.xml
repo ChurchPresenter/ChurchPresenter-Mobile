@@ -792,7 +792,7 @@
     <string name="outputs_title">स्क्रीन</string>
     <string name="outputs_empty">इस डिवाइस पर कोई आउटपुट उपलब्ध नहीं है।</string>
     <string name="outputs_hint">HDMI अडैप्टर जोड़ें या स्क्रीन मिररिंग शुरू करें — यह ऐप स्लाइड टीवी पर दिखाएगा और नियंत्रण आपके फ़ोन पर रहेंगे।</string>
-    <string name="outputs_hint_airplay">कंट्रोल सेंटर खोलें, स्क्रीन मिररिंग पर टैप करें, फिर अपना Apple TV चुनें। स्लाइड टीवी पर चली जाती है और नियंत्रण आपके फ़ोन पर रहते हैं। USB-C या Lightning अडैप्टर भी काम करता है।</string>
+    <string name="outputs_hint_airplay">कंट्रोल सेंटर खोलें, स्क्रीन मिररिंग पर टैप करें, फिर अपना Apple TV या AirPlay वाला टीवी (Samsung, LG, Sony और Vizio के कई मॉडल) चुनें। फ़ोन और टीवी एक ही Wi‑Fi पर होने चाहिए। स्लाइड टीवी पर चली जाती है और नियंत्रण आपके फ़ोन पर रहते हैं। अगर आपका टीवी सूची में नहीं है, तो USB-C या Lightning अडैप्टर इस्तेमाल करें।</string>
     <string name="outputs_hint_cast">स्क्रीन के ऊपर से नीचे स्वाइप करें, Cast (या स्क्रीन कास्ट) पर टैप करें, फिर अपना Chromecast चुनें। स्लाइड टीवी पर चली जाती है और नियंत्रण आपके फ़ोन पर रहते हैं। HDMI या USB-C अडैप्टर भी काम करता है।</string>
     <string name="outputs_open_cast_settings">कास्ट सेटिंग खोलें</string>
     <string name="outputs_state_attached">जुड़ा हुआ</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">खाली</string>
     <string name="live_state_off">बंद</string>
     <string name="tv_picker_title">टीवी</string>
-    <string name="tv_picker_hint">टीवी पर ChurchPresenter खोलें। वह अपने आप यहाँ दिखेगा।</string>
+    <string name="tv_picker_hint">केवल Android TV और Google TV के लिए। टीवी पर ChurchPresenter खोलें। वह अपने आप यहाँ दिखेगा। किसी और टीवी के लिए “स्क्रीन” देखें।</string>
     <string name="tv_picker_needs_source">टीवी पर भेजने के लिए प्रस्तुति शुरू करें।</string>
     <string name="tv_picker_showing">इस टीवी पर दिख रहा है</string>
     <string name="tv_picker_failed">इस टीवी तक नहीं पहुँचा जा सका</string>

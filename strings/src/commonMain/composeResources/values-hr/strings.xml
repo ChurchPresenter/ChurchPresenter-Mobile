@@ -792,7 +792,7 @@
     <string name="outputs_title">Zasloni</string>
     <string name="outputs_empty">Na ovom uređaju nema dostupnog izlaza.</string>
     <string name="outputs_hint">Priključite HDMI adapter ili pokrenite zrcaljenje zaslona — aplikacija će prikazati slajd na TV-u, a upravljanje ostaje na vašem telefonu.</string>
-    <string name="outputs_hint_airplay">Otvorite Kontrolni centar, dodirnite Zrcaljenje zaslona, zatim odaberite svoj Apple TV. Slajd se prebacuje na TV, a upravljanje ostaje na telefonu. Radi i USB-C ili Lightning adapter.</string>
+    <string name="outputs_hint_airplay">Otvorite Kontrolni centar, dodirnite Zrcaljenje zaslona, zatim odaberite svoj Apple TV ili televizor s AirPlayem (mnogi modeli Samsung, LG, Sony i Vizio). Telefon i televizor moraju biti na istoj Wi‑Fi mreži. Slajd se prebacuje na TV, a upravljanje ostaje na telefonu. Ako vašeg televizora nema na popisu, upotrijebite USB-C ili Lightning adapter.</string>
     <string name="outputs_hint_cast">Povucite prema dolje s vrha zaslona, dodirnite Emitiranje (ili Emitiranje zaslona), zatim odaberite svoj Chromecast. Slajd se prebacuje na TV, a upravljanje ostaje na telefonu. Radi i HDMI ili USB-C adapter.</string>
     <string name="outputs_open_cast_settings">Otvori postavke emitiranja</string>
     <string name="outputs_state_attached">Povezano</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">PRAZNO</string>
     <string name="live_state_off">ISKLJ.</string>
     <string name="tv_picker_title">Televizori</string>
-    <string name="tv_picker_hint">Otvorite ChurchPresenter na televizoru. Sam će se pojaviti ovdje.</string>
+    <string name="tv_picker_hint">Samo za Android TV i Google TV. Otvorite ChurchPresenter na televizoru. Sam će se pojaviti ovdje. Za druge televizore pogledajte „Zasloni”.</string>
     <string name="tv_picker_needs_source">Započnite prezentaciju da biste slali na televizor.</string>
     <string name="tv_picker_showing">Prikazuje se na ovom televizoru</string>
     <string name="tv_picker_failed">Ovaj televizor nije dostupan</string>

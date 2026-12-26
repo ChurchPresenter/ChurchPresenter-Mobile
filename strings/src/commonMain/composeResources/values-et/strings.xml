@@ -823,7 +823,7 @@
     <string name="outputs_title">Ekraanid</string>
     <string name="outputs_empty">Selles seadmes pole väljundit saadaval.</string>
     <string name="outputs_hint">Ühenda HDMI-adapter või alusta ekraani peegeldamist — rakendus näitab slaidi teleris ja juhtpult jääb telefoni.</string>
-    <string name="outputs_hint_airplay">Ava juhtimiskeskus, vajuta Ekraani peegeldamine ja vali oma Apple TV. Slaid liigub telerisse ja juhtpult jääb telefoni. Töötab ka USB-C või Lightning-adapter.</string>
+    <string name="outputs_hint_airplay">Ava juhtimiskeskus, vajuta Ekraani peegeldamine ja vali oma Apple TV või AirPlayga teler (paljud Samsung, LG, Sony ja Vizio telerid). Telefon ja teler peavad olema samas Wi‑Fi võrgus. Slaid liigub telerisse ja juhtpult jääb telefoni. Kui telerit loendis pole, kasuta USB-C või Lightning-adapterit.</string>
     <string name="outputs_hint_cast">Libista ekraani ülaservast alla, vajuta Cast (või Ekraanivalamine) ja vali oma Chromecast. Slaid liigub telerisse ja juhtpult jääb telefoni. Töötab ka HDMI- või USB-C-adapter.</string>
     <string name="outputs_open_cast_settings">Ava ülekande seaded</string>
     <string name="outputs_state_attached">Ühendatud</string>
@@ -1385,7 +1385,7 @@
     <string name="live_state_blank">MUST</string>
     <string name="live_state_off">VÄLJAS</string>
     <string name="tv_picker_title">Telerid</string>
-    <string name="tv_picker_hint">Ava teleris ChurchPresenter. See ilmub siia ise.</string>
+    <string name="tv_picker_hint">Ainult Android TV ja Google TV jaoks. Ava teleris ChurchPresenter. See ilmub siia ise. Muude telerite kohta vaata „Ekraanid“.</string>
     <string name="tv_picker_needs_source">Telerisse saatmiseks alusta esitlemist.</string>
     <string name="tv_picker_showing">Näidatakse selles teleris</string>
     <string name="tv_picker_failed">Selle teleriga ei saadud ühendust</string>

@@ -792,7 +792,7 @@
     <string name="outputs_title">屏幕</string>
     <string name="outputs_empty">此设备上没有可用的输出。</string>
     <string name="outputs_hint">连接 HDMI 转接器或开启屏幕镜像——本应用会在电视上显示幻灯片，而控制界面保留在手机上。</string>
-    <string name="outputs_hint_airplay">打开控制中心，点按“屏幕镜像”，然后选择您的 Apple TV。幻灯片会显示在电视上，控制界面保留在手机上。也可以使用 USB-C 或 Lightning 转接器。</string>
+    <string name="outputs_hint_airplay">打开控制中心，点按“屏幕镜像”，然后选择您的 Apple TV 或支持 AirPlay 的电视（Samsung、LG、Sony、Vizio 的许多型号）。手机和电视需要连接同一个 Wi‑Fi。幻灯片会显示在电视上，控制界面保留在手机上。如果列表中没有您的电视，请使用 USB-C 或 Lightning 转接器。</string>
     <string name="outputs_hint_cast">从屏幕顶部向下滑动，点按“投屏”（或“屏幕投射”），然后选择您的 Chromecast。幻灯片会显示在电视上，控制界面保留在手机上。也可以使用 HDMI 或 USB-C 转接器。</string>
     <string name="outputs_open_cast_settings">打开投屏设置</string>
     <string name="outputs_state_attached">已连接</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">黑屏</string>
     <string name="live_state_off">关闭</string>
     <string name="tv_picker_title">电视</string>
-    <string name="tv_picker_hint">在电视上打开 ChurchPresenter，它会自动出现在这里。</string>
+    <string name="tv_picker_hint">仅适用于 Android TV 和 Google TV。在电视上打开 ChurchPresenter，它会自动出现在这里。其他电视请参阅“屏幕”。</string>
     <string name="tv_picker_needs_source">开始投放后即可发送到电视。</string>
     <string name="tv_picker_showing">正在此电视上显示</string>
     <string name="tv_picker_failed">无法连接此电视</string>

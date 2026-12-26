@@ -792,7 +792,7 @@
     <string name="outputs_title">पर्दाहरू</string>
     <string name="outputs_empty">यो यन्त्रमा कुनै आउटपुट उपलब्ध छैन।</string>
     <string name="outputs_hint">HDMI एडाप्टर जोड्नुहोस् वा स्क्रिन मिररिङ सुरु गर्नुहोस् — यो एपले स्लाइड टिभीमा देखाउँछ र नियन्त्रण तपाईंको फोनमै राख्छ।</string>
-    <string name="outputs_hint_airplay">कन्ट्रोल सेन्टर खोल्नुहोस्, स्क्रिन मिररिङ थिच्नुहोस्, अनि आफ्नो Apple TV छान्नुहोस्। स्लाइड टिभीमा जान्छ र नियन्त्रण फोनमै रहन्छ। USB-C वा Lightning एडाप्टरले पनि काम गर्छ।</string>
+    <string name="outputs_hint_airplay">कन्ट्रोल सेन्टर खोल्नुहोस्, स्क्रिन मिररिङ थिच्नुहोस्, अनि आफ्नो Apple TV वा AirPlay भएको टिभी (Samsung, LG, Sony र Vizio का धेरै मोडेल) छान्नुहोस्। फोन र टिभी एउटै Wi‑Fi मा हुनुपर्छ। स्लाइड टिभीमा जान्छ र नियन्त्रण फोनमै रहन्छ। तपाईंको टिभी सूचीमा छैन भने USB-C वा Lightning एडाप्टर प्रयोग गर्नुहोस्।</string>
     <string name="outputs_hint_cast">पर्दाको माथिबाट तल स्वाइप गर्नुहोस्, Cast (वा Screen cast) थिच्नुहोस्, अनि आफ्नो Chromecast छान्नुहोस्। स्लाइड टिभीमा जान्छ र नियन्त्रण फोनमै रहन्छ। HDMI वा USB-C एडाप्टरले पनि काम गर्छ।</string>
     <string name="outputs_open_cast_settings">कास्ट सेटिङ खोल्नुहोस्</string>
     <string name="outputs_state_attached">जोडिएको</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">खाली</string>
     <string name="live_state_off">बन्द</string>
     <string name="tv_picker_title">टिभी</string>
-    <string name="tv_picker_hint">टिभीमा ChurchPresenter खोल्नुहोस्। यो आफैँ यहाँ देखिन्छ।</string>
+    <string name="tv_picker_hint">Android TV र Google TV का लागि मात्र। टिभीमा ChurchPresenter खोल्नुहोस्। यो आफैँ यहाँ देखिन्छ। अरू टिभीका लागि “पर्दाहरू” हेर्नुहोस्।</string>
     <string name="tv_picker_needs_source">टिभीमा पठाउन प्रस्तुति सुरु गर्नुहोस्।</string>
     <string name="tv_picker_showing">यो टिभीमा देखाइँदै</string>
     <string name="tv_picker_failed">यो टिभीसम्म पुग्न सकिएन</string>

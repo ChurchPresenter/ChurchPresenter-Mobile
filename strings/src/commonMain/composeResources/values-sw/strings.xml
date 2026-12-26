@@ -792,7 +792,7 @@
     <string name="outputs_title">Skrini</string>
     <string name="outputs_empty">Hakuna skrini ya kutoa inayopatikana kwenye kifaa hiki.</string>
     <string name="outputs_hint">Unganisha adapta ya HDMI au anzisha uakisi wa skrini — programu hii itaonyesha slaidi kwenye TV na kuacha kidhibiti kwenye simu yako.</string>
-    <string name="outputs_hint_airplay">Fungua Kituo cha Udhibiti, gusa Uakisi wa Skrini, kisha chagua Apple TV yako. Slaidi huhamia kwenye TV na kidhibiti hubaki kwenye simu yako. Adapta ya USB-C au Lightning pia inafanya kazi.</string>
+    <string name="outputs_hint_airplay">Fungua Kituo cha Udhibiti, gusa Uakisi wa Skrini, kisha chagua Apple TV yako au TV yenye AirPlay (modeli nyingi za Samsung, LG, Sony na Vizio). Simu na TV lazima ziwe kwenye Wi‑Fi moja. Slaidi huhamia kwenye TV na kidhibiti hubaki kwenye simu yako. Kama TV yako haipo kwenye orodha, tumia adapta ya USB-C au Lightning.</string>
     <string name="outputs_hint_cast">Telezesha chini kutoka juu ya skrini, gusa Tuma (au Tuma skrini), kisha chagua Chromecast yako. Slaidi huhamia kwenye TV na kidhibiti hubaki kwenye simu yako. Adapta ya HDMI au USB-C pia inafanya kazi.</string>
     <string name="outputs_open_cast_settings">Fungua mipangilio ya kutuma</string>
     <string name="outputs_state_attached">Imeunganishwa</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">TUPU</string>
     <string name="live_state_off">IMEZIMWA</string>
     <string name="tv_picker_title">Televisheni</string>
-    <string name="tv_picker_hint">Fungua ChurchPresenter kwenye televisheni. Itaonekana hapa yenyewe.</string>
+    <string name="tv_picker_hint">Kwa Android TV na Google TV pekee. Fungua ChurchPresenter kwenye televisheni. Itaonekana hapa yenyewe. Kwa TV nyingine, angalia “Skrini”.</string>
     <string name="tv_picker_needs_source">Anza kuwasilisha ili kutuma kwenye televisheni.</string>
     <string name="tv_picker_showing">Inaonyeshwa kwenye televisheni hii</string>
     <string name="tv_picker_failed">Haikuweza kufikia televisheni hii</string>

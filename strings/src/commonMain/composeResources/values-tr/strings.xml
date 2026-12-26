@@ -792,7 +792,7 @@
     <string name="outputs_title">Ekranlar</string>
     <string name="outputs_empty">Bu cihazda kullanılabilir çıkış yok.</string>
     <string name="outputs_hint">Bir HDMI adaptörü bağlayın ya da ekran yansıtmayı başlatın — bu uygulama slaytı TV'de gösterir, kumandayı telefonunuzda tutar.</string>
-    <string name="outputs_hint_airplay">Denetim Merkezi'ni açın, Ekran Yansıtma'ya dokunun ve Apple TV'nizi seçin. Slayt TV'ye geçer, kumanda telefonunuzda kalır. USB-C ya da Lightning adaptörü de işe yarar.</string>
+    <string name="outputs_hint_airplay">Denetim Merkezi'ni açın, Ekran Yansıtma'ya dokunun ve Apple TV'nizi ya da AirPlay destekli bir TV'yi (birçok Samsung, LG, Sony ve Vizio modeli) seçin. Telefon ve TV aynı Wi‑Fi ağında olmalıdır. Slayt TV'ye geçer, kumanda telefonunuzda kalır. TV'niz listede yoksa USB-C ya da Lightning adaptörü kullanın.</string>
     <string name="outputs_hint_cast">Ekranın üstünden aşağı kaydırın, Yayınla'ya (ya da Ekran yayını) dokunun ve Chromecast'inizi seçin. Slayt TV'ye geçer, kumanda telefonunuzda kalır. HDMI ya da USB-C adaptörü de işe yarar.</string>
     <string name="outputs_open_cast_settings">Yayın ayarlarını aç</string>
     <string name="outputs_state_attached">Bağlı</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">KARART</string>
     <string name="live_state_off">KAPALI</string>
     <string name="tv_picker_title">Televizyonlar</string>
-    <string name="tv_picker_hint">Televizyonda ChurchPresenter’ı açın. Burada kendiliğinden görünür.</string>
+    <string name="tv_picker_hint">Yalnızca Android TV ve Google TV için. Televizyonda ChurchPresenter’ı açın. Burada kendiliğinden görünür. Diğer televizyonlar için “Ekranlar” bölümüne bakın.</string>
     <string name="tv_picker_needs_source">Bir televizyona göndermek için sunuma başlayın.</string>
     <string name="tv_picker_showing">Bu televizyonda gösteriliyor</string>
     <string name="tv_picker_failed">Bu televizyona ulaşılamadı</string>

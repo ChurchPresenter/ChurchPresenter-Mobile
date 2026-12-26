@@ -792,7 +792,7 @@
     <string name="outputs_title">Obrazovky</string>
     <string name="outputs_empty">Na tomto zařízení není k dispozici žádný výstup.</string>
     <string name="outputs_hint">Připojte HDMI adaptér nebo spusťte zrcadlení obrazovky – aplikace zobrazí snímek na televizi a ovládání ponechá na telefonu.</string>
-    <string name="outputs_hint_airplay">Otevřete Ovládací centrum, klepněte na Zrcadlení obrazovky a vyberte svou Apple TV. Snímek se přesune na televizi a ovládání zůstane na telefonu. Funguje i adaptér USB-C nebo Lightning.</string>
+    <string name="outputs_hint_airplay">Otevřete Ovládací centrum, klepněte na Zrcadlení obrazovky a vyberte svou Apple TV nebo televizi s AirPlay (má ho mnoho modelů Samsung, LG, Sony a Vizio). Telefon a televize musí být na stejné Wi‑Fi. Snímek se přesune na televizi a ovládání zůstane na telefonu. Pokud televize v seznamu není, použijte adaptér USB-C nebo Lightning.</string>
     <string name="outputs_hint_cast">Přejeďte prstem dolů z horního okraje obrazovky, klepněte na Odeslat (nebo Odeslat obrazovku) a vyberte svůj Chromecast. Snímek se přesune na televizi a ovládání zůstane na telefonu. Funguje i adaptér HDMI nebo USB-C.</string>
     <string name="outputs_open_cast_settings">Otevřít nastavení odesílání</string>
     <string name="outputs_state_attached">Připojeno</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">PRÁZDNÉ</string>
     <string name="live_state_off">VYP.</string>
     <string name="tv_picker_title">Televize</string>
-    <string name="tv_picker_hint">Otevřete ChurchPresenter na televizi. Objeví se tu sám.</string>
+    <string name="tv_picker_hint">Pouze pro Android TV a Google TV. Otevřete ChurchPresenter na televizi. Objeví se tu sám. Pro jiné televize viz „Obrazovky“.</string>
     <string name="tv_picker_needs_source">Začněte promítat, abyste mohli posílat na televizi.</string>
     <string name="tv_picker_showing">Zobrazuje se na této televizi</string>
     <string name="tv_picker_failed">Nelze se spojit s touto televizí</string>
