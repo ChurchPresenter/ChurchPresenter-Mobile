@@ -823,7 +823,7 @@
     <string name="outputs_title">Schermen</string>
     <string name="outputs_empty">Geen uitvoer beschikbaar op dit apparaat.</string>
     <string name="outputs_hint">Sluit een HDMI-adapter aan of start schermdeling — de app toont de dia op de tv en houdt de bediening op je telefoon.</string>
-    <string name="outputs_hint_airplay">Open het Bedieningspaneel, tik op Synchrone weergave en kies je Apple TV. De dia gaat naar de tv en de bediening blijft op je telefoon. Een USB-C- of Lightning-adapter werkt ook.</string>
+    <string name="outputs_hint_airplay">Open het Bedieningspaneel, tik op Synchrone weergave en kies je Apple TV of een tv met AirPlay (veel modellen van Samsung, LG, Sony en Vizio). De telefoon en de tv moeten op hetzelfde wifi-netwerk zitten. De dia gaat naar de tv en de bediening blijft op je telefoon. Staat je tv er niet bij, gebruik dan een USB-C- of Lightning-adapter.</string>
     <string name="outputs_hint_cast">Veeg omlaag vanaf de bovenkant van het scherm, tik op Casten (of Scherm casten) en kies je Chromecast. De dia gaat naar de tv en de bediening blijft op je telefoon. Een HDMI- of USB-C-adapter werkt ook.</string>
     <string name="outputs_open_cast_settings">Cast-instellingen openen</string>
     <string name="outputs_state_attached">Verbonden</string>
@@ -1385,7 +1385,7 @@
     <string name="live_state_blank">LEEG</string>
     <string name="live_state_off">UIT</string>
     <string name="tv_picker_title">Tv’s</string>
-    <string name="tv_picker_hint">Open ChurchPresenter op de tv. Die verschijnt hier vanzelf.</string>
+    <string name="tv_picker_hint">Alleen voor Android TV en Google TV. Open ChurchPresenter op de tv. Die verschijnt hier vanzelf. Zie ‘Schermen’ voor andere tv’s.</string>
     <string name="tv_picker_needs_source">Begin met presenteren om naar een tv te sturen.</string>
     <string name="tv_picker_showing">Wordt getoond op deze tv</string>
     <string name="tv_picker_failed">Kan deze tv niet bereiken</string>

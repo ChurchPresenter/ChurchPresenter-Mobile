@@ -792,7 +792,7 @@
     <string name="outputs_title">画面</string>
     <string name="outputs_empty">この端末で使用できる出力がありません。</string>
     <string name="outputs_hint">HDMI アダプターを接続するか画面ミラーリングを開始してください — スライドはテレビに表示され、操作は端末に残ります。</string>
-    <string name="outputs_hint_airplay">コントロールセンターを開き、「画面ミラーリング」をタップして Apple TV を選択してください。スライドはテレビに表示され、操作は端末に残ります。USB-C または Lightning アダプターも使えます。</string>
+    <string name="outputs_hint_airplay">コントロールセンターを開き、「画面ミラーリング」をタップして Apple TV または AirPlay 対応テレビ（Samsung、LG、Sony、Vizio の多くの機種）を選択してください。端末とテレビを同じ Wi‑Fi に接続してください。スライドはテレビに表示され、操作は端末に残ります。テレビが一覧に出ない場合は、USB-C または Lightning アダプターを使ってください。</string>
     <string name="outputs_hint_cast">画面上部から下にスワイプし、「キャスト」（または「画面のキャスト」）をタップして Chromecast を選択してください。スライドはテレビに表示され、操作は端末に残ります。HDMI または USB-C アダプターも使えます。</string>
     <string name="outputs_open_cast_settings">キャスト設定を開く</string>
     <string name="outputs_state_attached">接続済み</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">ブランク</string>
     <string name="live_state_off">オフ</string>
     <string name="tv_picker_title">テレビ</string>
-    <string name="tv_picker_hint">テレビで ChurchPresenter を開いてください。自動的にここに表示されます。</string>
+    <string name="tv_picker_hint">Android TV と Google TV 専用です。テレビで ChurchPresenter を開いてください。自動的にここに表示されます。その他のテレビは「画面」をご覧ください。</string>
     <string name="tv_picker_needs_source">テレビに送るには、まず投影を始めてください。</string>
     <string name="tv_picker_showing">このテレビに表示中</string>
     <string name="tv_picker_failed">このテレビに接続できませんでした</string>

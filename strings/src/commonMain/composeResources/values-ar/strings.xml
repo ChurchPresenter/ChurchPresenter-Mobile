@@ -792,7 +792,7 @@
     <string name="outputs_title">الشاشات</string>
     <string name="outputs_empty">لا يوجد مخرج متاح على هذا الجهاز.</string>
     <string name="outputs_hint">صِل محوّل HDMI أو ابدأ النسخ المطابق للشاشة — سيعرض التطبيق الشريحة على التلفاز ويُبقي التحكم على هاتفك.</string>
-    <string name="outputs_hint_airplay">افتح مركز التحكم، واضغط على النسخ المطابق للشاشة، ثم اختر Apple TV. تنتقل الشريحة إلى التلفاز ويبقى التحكم على هاتفك. يعمل أيضًا محوّل USB-C أو Lightning.</string>
+    <string name="outputs_hint_airplay">افتح مركز التحكم، واضغط على النسخ المطابق للشاشة، ثم اختر Apple TV أو تلفازًا يدعم AirPlay (كثير من أجهزة Samsung، LG، Sony وVizio). يجب أن يكون الهاتف والتلفاز على شبكة Wi‑Fi نفسها. تنتقل الشريحة إلى التلفاز ويبقى التحكم على هاتفك. إذا لم يظهر تلفازك، فاستخدم محوّل USB-C أو Lightning.</string>
     <string name="outputs_hint_cast">اسحب لأسفل من أعلى الشاشة، واضغط على البث (أو بث الشاشة)، ثم اختر Chromecast. تنتقل الشريحة إلى التلفاز ويبقى التحكم على هاتفك. يعمل أيضًا محوّل HDMI أو USB-C.</string>
     <string name="outputs_open_cast_settings">فتح إعدادات البث</string>
     <string name="outputs_state_attached">متصلة</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">فارغ</string>
     <string name="live_state_off">متوقف</string>
     <string name="tv_picker_title">أجهزة التلفاز</string>
-    <string name="tv_picker_hint">افتح ChurchPresenter على التلفاز. سيظهر هنا تلقائيًا.</string>
+    <string name="tv_picker_hint">لأجهزة Android TV وGoogle TV فقط. افتح ChurchPresenter على التلفاز. سيظهر هنا تلقائيًا. لأي تلفاز آخر، انظر «الشاشات».</string>
     <string name="tv_picker_needs_source">ابدأ العرض لإرساله إلى تلفاز.</string>
     <string name="tv_picker_showing">يُعرض على هذا التلفاز</string>
     <string name="tv_picker_failed">تعذّر الوصول إلى هذا التلفاز</string>

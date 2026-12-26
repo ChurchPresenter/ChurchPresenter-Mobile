@@ -792,7 +792,7 @@
     <string name="outputs_title">Экраны</string>
     <string name="outputs_empty">На этом устройстве нет доступного выхода.</string>
     <string name="outputs_hint">Подключите HDMI-адаптер или включите повтор экрана — приложение покажет слайд на телевизоре, а управление останется на телефоне.</string>
-    <string name="outputs_hint_airplay">Откройте Пункт управления, нажмите «Повтор экрана» и выберите Apple TV. Слайд перейдёт на телевизор, а управление останется на телефоне. Подойдёт и адаптер USB-C или Lightning.</string>
+    <string name="outputs_hint_airplay">Откройте Пункт управления, нажмите «Повтор экрана» и выберите Apple TV или телевизор с AirPlay (он есть у многих Samsung, LG, Sony и Vizio). Телефон и телевизор должны быть в одной сети Wi‑Fi. Слайд перейдёт на телевизор, а управление останется на телефоне. Если телевизора нет в списке, подключите адаптер USB-C или Lightning.</string>
     <string name="outputs_hint_cast">Проведите вниз от верхнего края экрана, нажмите «Трансляция» (или «Трансляция экрана») и выберите Chromecast. Слайд перейдёт на телевизор, а управление останется на телефоне. Подойдёт и адаптер HDMI или USB-C.</string>
     <string name="outputs_open_cast_settings">Открыть настройки трансляции</string>
     <string name="outputs_state_attached">Подключён</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">ПУСТО</string>
     <string name="live_state_off">ВЫКЛ</string>
     <string name="tv_picker_title">Телевизоры</string>
-    <string name="tv_picker_hint">Откройте ChurchPresenter на телевизоре. Он появится здесь сам.</string>
+    <string name="tv_picker_hint">Только для Android TV и Google TV. Откройте ChurchPresenter на телевизоре. Он появится здесь сам. Для других телевизоров смотрите «Экраны».</string>
     <string name="tv_picker_needs_source">Начните показ, чтобы отправить его на телевизор.</string>
     <string name="tv_picker_showing">Показывается на этом телевизоре</string>
     <string name="tv_picker_failed">Не удалось связаться с этим телевизором</string>

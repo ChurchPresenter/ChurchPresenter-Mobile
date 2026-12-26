@@ -792,7 +792,7 @@
     <string name="outputs_title">Екрани</string>
     <string name="outputs_empty">На цьому пристрої немає доступного виходу.</string>
     <string name="outputs_hint">Підключіть HDMI-адаптер або увімкніть дублювання екрана — застосунок покаже слайд на телевізорі, а керування залишиться на телефоні.</string>
-    <string name="outputs_hint_airplay">Відкрийте Пункт керування, натисніть «Дублювання екрана» й виберіть свій Apple TV. Слайд перейде на телевізор, а керування залишиться на телефоні. Також підійде адаптер USB-C або Lightning.</string>
+    <string name="outputs_hint_airplay">Відкрийте Пункт керування, натисніть «Дублювання екрана» й виберіть свій Apple TV або телевізор з AirPlay (його мають багато моделей Samsung, LG, Sony і Vizio). Телефон і телевізор мають бути в одній мережі Wi‑Fi. Слайд перейде на телевізор, а керування залишиться на телефоні. Якщо телевізора немає у списку, підключіть адаптер USB-C або Lightning.</string>
     <string name="outputs_hint_cast">Проведіть униз від верхнього краю екрана, натисніть «Трансляція» (або «Трансляція екрана») й виберіть свій Chromecast. Слайд перейде на телевізор, а керування залишиться на телефоні. Також підійде адаптер HDMI або USB-C.</string>
     <string name="outputs_open_cast_settings">Відкрити налаштування трансляції</string>
     <string name="outputs_state_attached">Підключено</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">ПОРОЖНЬО</string>
     <string name="live_state_off">ВИМК.</string>
     <string name="tv_picker_title">Телевізори</string>
-    <string name="tv_picker_hint">Відкрийте ChurchPresenter на телевізорі. Він з’явиться тут сам.</string>
+    <string name="tv_picker_hint">Лише для Android TV і Google TV. Відкрийте ChurchPresenter на телевізорі. Він з’явиться тут сам. Для інших телевізорів дивіться «Екрани».</string>
     <string name="tv_picker_needs_source">Почніть показ, щоб надіслати на телевізор.</string>
     <string name="tv_picker_showing">Показується на цьому телевізорі</string>
     <string name="tv_picker_failed">Не вдалося зв’язатися з цим телевізором</string>

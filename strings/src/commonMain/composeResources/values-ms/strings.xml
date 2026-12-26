@@ -792,7 +792,7 @@
     <string name="outputs_title">Skrin</string>
     <string name="outputs_empty">Tiada output tersedia pada peranti ini.</string>
     <string name="outputs_hint">Sambungkan penyesuai HDMI atau mulakan pencerminan skrin — aplikasi ini akan memaparkan slaid pada TV dan mengekalkan kawalan pada telefon anda.</string>
-    <string name="outputs_hint_airplay">Buka Pusat Kawalan, ketik Pencerminan Skrin, kemudian pilih Apple TV anda. Slaid berpindah ke TV dan kawalan kekal pada telefon anda. Penyesuai USB-C atau Lightning juga boleh digunakan.</string>
+    <string name="outputs_hint_airplay">Buka Pusat Kawalan, ketik Pencerminan Skrin, kemudian pilih Apple TV anda atau TV dengan AirPlay (banyak model Samsung, LG, Sony dan Vizio). Telefon dan TV mesti berada pada Wi‑Fi yang sama. Slaid berpindah ke TV dan kawalan kekal pada telefon anda. Jika TV anda tidak tersenarai, gunakan penyesuai USB-C atau Lightning.</string>
     <string name="outputs_hint_cast">Leret ke bawah dari bahagian atas skrin, ketik Cast (atau Hantar skrin), kemudian pilih Chromecast anda. Slaid berpindah ke TV dan kawalan kekal pada telefon anda. Penyesuai HDMI atau USB-C juga boleh digunakan.</string>
     <string name="outputs_open_cast_settings">Buka tetapan cast</string>
     <string name="outputs_state_attached">Disambungkan</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">KOSONG</string>
     <string name="live_state_off">MATI</string>
     <string name="tv_picker_title">TV</string>
-    <string name="tv_picker_hint">Buka ChurchPresenter pada TV. Ia akan muncul di sini dengan sendirinya.</string>
+    <string name="tv_picker_hint">Hanya untuk Android TV dan Google TV. Buka ChurchPresenter pada TV. Ia akan muncul di sini dengan sendirinya. Untuk TV lain, lihat “Skrin”.</string>
     <string name="tv_picker_needs_source">Mula membentang untuk menghantar ke TV.</string>
     <string name="tv_picker_showing">Dipaparkan pada TV ini</string>
     <string name="tv_picker_failed">Tidak dapat mencapai TV ini</string>

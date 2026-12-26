@@ -792,7 +792,7 @@
     <string name="outputs_title">Ekrany</string>
     <string name="outputs_empty">Brak dostępnego wyjścia na tym urządzeniu.</string>
     <string name="outputs_hint">Podłącz przejściówkę HDMI lub włącz dublowanie ekranu — aplikacja pokaże slajd na telewizorze, a sterowanie zostanie na telefonie.</string>
-    <string name="outputs_hint_airplay">Otwórz Centrum sterowania, dotknij Synchronizacja ekranu i wybierz Apple TV. Slajd przejdzie na telewizor, a sterowanie zostanie na telefonie. Działa też przejściówka USB-C lub Lightning.</string>
+    <string name="outputs_hint_airplay">Otwórz Centrum sterowania, dotknij Synchronizacja ekranu i wybierz Apple TV lub telewizor z AirPlay (ma je wiele modeli Samsung, LG, Sony i Vizio). Telefon i telewizor muszą być w tej samej sieci Wi‑Fi. Slajd przejdzie na telewizor, a sterowanie zostanie na telefonie. Jeśli telewizora nie ma na liście, użyj przejściówki USB-C lub Lightning.</string>
     <string name="outputs_hint_cast">Przesuń palcem w dół od góry ekranu, dotknij Przesyłaj (lub Przesyłanie ekranu) i wybierz Chromecast. Slajd przejdzie na telewizor, a sterowanie zostanie na telefonie. Działa też przejściówka HDMI lub USB-C.</string>
     <string name="outputs_open_cast_settings">Otwórz ustawienia przesyłania</string>
     <string name="outputs_state_attached">Połączono</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">WYGASZONY</string>
     <string name="live_state_off">WYŁĄCZONY</string>
     <string name="tv_picker_title">Telewizory</string>
-    <string name="tv_picker_hint">Otwórz ChurchPresenter na telewizorze. Pojawi się tutaj sam.</string>
+    <string name="tv_picker_hint">Tylko dla Android TV i Google TV. Otwórz ChurchPresenter na telewizorze. Pojawi się tutaj sam. Inne telewizory: zobacz „Ekrany”.</string>
     <string name="tv_picker_needs_source">Rozpocznij prezentację, aby wysłać obraz na telewizor.</string>
     <string name="tv_picker_showing">Wyświetlane na tym telewizorze</string>
     <string name="tv_picker_failed">Nie można połączyć się z tym telewizorem</string>

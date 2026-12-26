@@ -792,7 +792,7 @@
     <string name="outputs_title">صفحه‌ها</string>
     <string name="outputs_empty">هیچ خروجی‌ای روی این دستگاه در دسترس نیست.</string>
     <string name="outputs_hint">یک آداپتور HDMI وصل کنید یا بازتاب صفحه را شروع کنید — این برنامه اسلاید را روی تلویزیون نشان می‌دهد و کنترل‌ها روی گوشی‌تان می‌مانند.</string>
-    <string name="outputs_hint_airplay">مرکز کنترل را باز کنید، روی «بازتاب صفحه» بزنید و Apple TV خود را انتخاب کنید. اسلاید به تلویزیون می‌رود و کنترل‌ها روی گوشی‌تان می‌مانند. آداپتور USB-C یا Lightning هم کار می‌کند.</string>
+    <string name="outputs_hint_airplay">مرکز کنترل را باز کنید، روی «بازتاب صفحه» بزنید و Apple TV خود یا تلویزیونی با AirPlay (بسیاری از مدل‌های Samsung، LG، Sony و Vizio) را انتخاب کنید. گوشی و تلویزیون باید به یک شبکهٔ Wi‑Fi وصل باشند. اسلاید به تلویزیون می‌رود و کنترل‌ها روی گوشی‌تان می‌مانند. اگر تلویزیون شما در فهرست نیست، از آداپتور USB-C یا Lightning استفاده کنید.</string>
     <string name="outputs_hint_cast">از بالای صفحه به پایین بکشید، روی Cast (یا ارسال صفحه) بزنید و Chromecast خود را انتخاب کنید. اسلاید به تلویزیون می‌رود و کنترل‌ها روی گوشی‌تان می‌مانند. آداپتور HDMI یا USB-C هم کار می‌کند.</string>
     <string name="outputs_open_cast_settings">باز کردن تنظیمات ارسال</string>
     <string name="outputs_state_attached">وصل است</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">سیاه</string>
     <string name="live_state_off">خاموش</string>
     <string name="tv_picker_title">تلویزیون‌ها</string>
-    <string name="tv_picker_hint">ChurchPresenter را روی تلویزیون باز کنید. خودش اینجا ظاهر می‌شود.</string>
+    <string name="tv_picker_hint">فقط برای Android TV و Google TV. ChurchPresenter را روی تلویزیون باز کنید. خودش اینجا ظاهر می‌شود. برای تلویزیون‌های دیگر، «صفحه‌ها» را ببینید.</string>
     <string name="tv_picker_needs_source">برای ارسال به تلویزیون، ارائه را شروع کنید.</string>
     <string name="tv_picker_showing">در حال نمایش روی این تلویزیون</string>
     <string name="tv_picker_failed">دسترسی به این تلویزیون ممکن نشد</string>

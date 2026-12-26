@@ -792,7 +792,7 @@
     <string name="outputs_title">Ekrāni</string>
     <string name="outputs_empty">Šajā ierīcē nav pieejamas izvades.</string>
     <string name="outputs_hint">Pievienojiet HDMI adapteri vai sāciet ekrāna spoguļošanu — lietotne rādīs slaidu televizorā, bet vadība paliks jūsu tālrunī.</string>
-    <string name="outputs_hint_airplay">Atveriet Vadības centru, pieskarieties Ekrāna spoguļošana un izvēlieties savu Apple TV. Slaids pāriet uz televizoru, bet vadība paliek tālrunī. Der arī USB-C vai Lightning adapteris.</string>
+    <string name="outputs_hint_airplay">Atveriet Vadības centru, pieskarieties Ekrāna spoguļošana un izvēlieties savu Apple TV vai televizoru ar AirPlay (daudzi Samsung, LG, Sony un Vizio modeļi). Tālrunim un televizoram jābūt vienā Wi‑Fi tīklā. Slaids pāriet uz televizoru, bet vadība paliek tālrunī. Ja televizora nav sarakstā, izmantojiet USB-C vai Lightning adapteri.</string>
     <string name="outputs_hint_cast">Pavelciet uz leju no ekrāna augšmalas, pieskarieties Apraide (vai Ekrāna apraide) un izvēlieties savu Chromecast. Slaids pāriet uz televizoru, bet vadība paliek tālrunī. Der arī HDMI vai USB-C adapteris.</string>
     <string name="outputs_open_cast_settings">Atvērt apraides iestatījumus</string>
     <string name="outputs_state_attached">Pievienots</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">TUKŠS</string>
     <string name="live_state_off">IZSLĒGTS</string>
     <string name="tv_picker_title">Televizori</string>
-    <string name="tv_picker_hint">Atveriet ChurchPresenter televizorā. Tas parādīsies šeit pats.</string>
+    <string name="tv_picker_hint">Tikai Android TV un Google TV. Atveriet ChurchPresenter televizorā. Tas parādīsies šeit pats. Citiem televizoriem skatiet “Ekrāni”.</string>
     <string name="tv_picker_needs_source">Sāciet prezentēt, lai sūtītu uz televizoru.</string>
     <string name="tv_picker_showing">Tiek rādīts šajā televizorā</string>
     <string name="tv_picker_failed">Neizdevās sasniegt šo televizoru</string>

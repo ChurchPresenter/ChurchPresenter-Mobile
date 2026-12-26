@@ -792,7 +792,7 @@
     <string name="outputs_title">ຈໍ</string>
     <string name="outputs_empty">ບໍ່ມີຜົນອອກໃຫ້ໃຊ້ໃນອຸປະກອນນີ້.</string>
     <string name="outputs_hint">ຕໍ່ອະແດັບເຕີ HDMI ຫຼື ເລີ່ມການສະທ້ອນໜ້າຈໍ — ແອັບນີ້ຈະສະແດງສະໄລ້ເທິງ TV ແລະ ຕົວຄວບຄຸມຈະຢູ່ໃນໂທລະສັບຂອງທ່ານ.</string>
-    <string name="outputs_hint_airplay">ເປີດສູນຄວບຄຸມ, ແຕະ ການສະທ້ອນໜ້າຈໍ, ແລ້ວເລືອກ Apple TV ຂອງທ່ານ. ສະໄລ້ຈະຍ້າຍໄປ TV ແລະ ຕົວຄວບຄຸມຈະຢູ່ໃນໂທລະສັບຂອງທ່ານ. ອະແດັບເຕີ USB-C ຫຼື Lightning ກໍໃຊ້ໄດ້.</string>
+    <string name="outputs_hint_airplay">ເປີດສູນຄວບຄຸມ, ແຕະ ການສະທ້ອນໜ້າຈໍ, ແລ້ວເລືອກ Apple TV ຂອງທ່ານ ຫຼື TV ທີ່ມີ AirPlay (ຫຼາຍລຸ້ນຂອງ Samsung, LG, Sony ແລະ Vizio). ໂທລະສັບ ແລະ TV ຕ້ອງຢູ່ໃນ Wi‑Fi ດຽວກັນ. ສະໄລ້ຈະຍ້າຍໄປ TV ແລະ ຕົວຄວບຄຸມຈະຢູ່ໃນໂທລະສັບຂອງທ່ານ. ຖ້າ TV ຂອງທ່ານບໍ່ຢູ່ໃນລາຍການ, ໃຫ້ໃຊ້ອະແດັບເຕີ USB-C ຫຼື Lightning.</string>
     <string name="outputs_hint_cast">ປັດລົງຈາກເທິງສຸດຂອງໜ້າຈໍ, ແຕະ Cast (ຫຼື Screen cast), ແລ້ວເລືອກ Chromecast ຂອງທ່ານ. ສະໄລ້ຈະຍ້າຍໄປ TV ແລະ ຕົວຄວບຄຸມຈະຢູ່ໃນໂທລະສັບຂອງທ່ານ. ອະແດັບເຕີ HDMI ຫຼື USB-C ກໍໃຊ້ໄດ້.</string>
     <string name="outputs_open_cast_settings">ເປີດການຕັ້ງຄ່າ Cast</string>
     <string name="outputs_state_attached">ເຊື່ອມຕໍ່ແລ້ວ</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">ຈໍວ່າງ</string>
     <string name="live_state_off">ປິດ</string>
     <string name="tv_picker_title">ໂທລະພາບ</string>
-    <string name="tv_picker_hint">ເປີດ ChurchPresenter ເທິງໂທລະພາບ. ມັນຈະປາກົດຢູ່ນີ້ເອງ.</string>
+    <string name="tv_picker_hint">ສຳລັບ Android TV ແລະ Google TV ເທົ່ານັ້ນ. ເປີດ ChurchPresenter ເທິງໂທລະພາບ. ມັນຈະປາກົດຢູ່ນີ້ເອງ. ສຳລັບໂທລະພາບອື່ນ, ເບິ່ງ “ຈໍ”.</string>
     <string name="tv_picker_needs_source">ເລີ່ມນຳສະເໜີເພື່ອສົ່ງໄປຫາໂທລະພາບ.</string>
     <string name="tv_picker_showing">ກຳລັງສະແດງເທິງໂທລະພາບນີ້</string>
     <string name="tv_picker_failed">ຕິດຕໍ່ໂທລະພາບນີ້ບໍ່ໄດ້</string>

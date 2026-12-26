@@ -823,7 +823,7 @@
     <string name="outputs_title">Telas</string>
     <string name="outputs_empty">Nenhuma saída disponível neste dispositivo.</string>
     <string name="outputs_hint">Conecte um adaptador HDMI ou inicie o espelhamento de tela — o app mostrará o slide na TV e manterá os controles no seu celular.</string>
-    <string name="outputs_hint_airplay">Abra a Central de Controle, toque em Espelhar Tela e escolha a sua Apple TV. O slide vai para a TV e os controles ficam no seu celular. Um adaptador USB-C ou Lightning também funciona.</string>
+    <string name="outputs_hint_airplay">Abra a Central de Controle, toque em Espelhar Tela e escolha a sua Apple TV ou uma TV com AirPlay (muitos modelos Samsung, LG, Sony e Vizio). O celular e a TV precisam estar na mesma rede Wi‑Fi. O slide vai para a TV e os controles ficam no seu celular. Se a sua TV não aparecer, use um adaptador USB-C ou Lightning.</string>
     <string name="outputs_hint_cast">Deslize para baixo a partir do topo da tela, toque em Transmitir (ou Transmissão de tela) e escolha o seu Chromecast. O slide vai para a TV e os controles ficam no seu celular. Um adaptador HDMI ou USB-C também funciona.</string>
     <string name="outputs_open_cast_settings">Abrir configurações de transmissão</string>
     <string name="outputs_state_attached">Conectada</string>
@@ -1385,7 +1385,7 @@
     <string name="live_state_blank">EM BRANCO</string>
     <string name="live_state_off">DESLIGADO</string>
     <string name="tv_picker_title">TVs</string>
-    <string name="tv_picker_hint">Abra o ChurchPresenter na TV. Ela aparece aqui sozinha.</string>
+    <string name="tv_picker_hint">Somente para Android TV e Google TV. Abra o ChurchPresenter na TV. Ela aparece aqui sozinha. Para qualquer outra TV, veja “Telas”.</string>
     <string name="tv_picker_needs_source">Comece a apresentar para enviar a uma TV.</string>
     <string name="tv_picker_showing">Exibindo nesta TV</string>
     <string name="tv_picker_failed">Não foi possível alcançar esta TV</string>

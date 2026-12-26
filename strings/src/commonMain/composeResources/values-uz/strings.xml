@@ -792,7 +792,7 @@
     <string name="outputs_title">Ekranlar</string>
     <string name="outputs_empty">Bu qurilmada mavjud chiqish yo'q.</string>
     <string name="outputs_hint">HDMI adapterini ulang yoki ekranni translyatsiya qilishni boshlang — ilova slaydni televizorda ko'rsatadi, boshqaruv esa telefoningizda qoladi.</string>
-    <string name="outputs_hint_airplay">Boshqaruv markazini oching, Ekranni takrorlash tugmasini bosing va Apple TV qurilmangizni tanlang. Slayd televizorga o'tadi, boshqaruv esa telefoningizda qoladi. USB-C yoki Lightning adapteri ham ishlaydi.</string>
+    <string name="outputs_hint_airplay">Boshqaruv markazini oching, Ekranni takrorlash tugmasini bosing va Apple TV qurilmangizni yoki AirPlay bor televizorni (koʻp Samsung, LG, Sony va Vizio modellari) tanlang. Telefon va televizor bitta Wi‑Fi tarmogʻida boʻlishi kerak. Slayd televizorga o'tadi, boshqaruv esa telefoningizda qoladi. Televizoringiz roʻyxatda boʻlmasa, USB-C yoki Lightning adapteridan foydalaning.</string>
     <string name="outputs_hint_cast">Ekranning yuqorisidan pastga suring, Translyatsiya (yoki Ekran translyatsiyasi) tugmasini bosing va Chromecast qurilmangizni tanlang. Slayd televizorga o'tadi, boshqaruv esa telefoningizda qoladi. HDMI yoki USB-C adapteri ham ishlaydi.</string>
     <string name="outputs_open_cast_settings">Translyatsiya sozlamalarini ochish</string>
     <string name="outputs_state_attached">Ulangan</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">BOʻSH</string>
     <string name="live_state_off">OʻCHIQ</string>
     <string name="tv_picker_title">Televizorlar</string>
-    <string name="tv_picker_hint">Televizorda ChurchPresenter’ni oching. U bu yerda oʻzi paydo boʻladi.</string>
+    <string name="tv_picker_hint">Faqat Android TV va Google TV uchun. Televizorda ChurchPresenter’ni oching. U bu yerda oʻzi paydo boʻladi. Boshqa televizorlar uchun “Ekranlar” boʻlimiga qarang.</string>
     <string name="tv_picker_needs_source">Televizorga yuborish uchun namoyishni boshlang.</string>
     <string name="tv_picker_showing">Shu televizorda koʻrsatilmoqda</string>
     <string name="tv_picker_failed">Bu televizorga ulanib boʻlmadi</string>

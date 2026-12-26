@@ -792,7 +792,7 @@
     <string name="outputs_title">หน้าจอ</string>
     <string name="outputs_empty">ไม่มีเอาต์พุตในอุปกรณ์นี้</string>
     <string name="outputs_hint">ต่ออะแดปเตอร์ HDMI หรือเริ่มการสะท้อนหน้าจอ — แอปนี้จะแสดงสไลด์บนทีวีและเก็บตัวควบคุมไว้บนโทรศัพท์ของคุณ</string>
-    <string name="outputs_hint_airplay">เปิดศูนย์ควบคุม แตะ การสะท้อนหน้าจอ แล้วเลือก Apple TV ของคุณ สไลด์จะย้ายไปที่ทีวีและตัวควบคุมยังอยู่บนโทรศัพท์ อะแดปเตอร์ USB-C หรือ Lightning ก็ใช้ได้เช่นกัน</string>
+    <string name="outputs_hint_airplay">เปิดศูนย์ควบคุม แตะ การสะท้อนหน้าจอ แล้วเลือก Apple TV ของคุณหรือทีวีที่มี AirPlay (หลายรุ่นของ Samsung, LG, Sony และ Vizio) โทรศัพท์และทีวีต้องอยู่ใน Wi‑Fi เดียวกัน สไลด์จะย้ายไปที่ทีวีและตัวควบคุมยังอยู่บนโทรศัพท์ หากไม่พบทีวีของคุณในรายการ ให้ใช้อะแดปเตอร์ USB-C หรือ Lightning</string>
     <string name="outputs_hint_cast">ปัดลงจากด้านบนของหน้าจอ แตะ แคสต์ (หรือ แคสต์หน้าจอ) แล้วเลือก Chromecast ของคุณ สไลด์จะย้ายไปที่ทีวีและตัวควบคุมยังอยู่บนโทรศัพท์ อะแดปเตอร์ HDMI หรือ USB-C ก็ใช้ได้เช่นกัน</string>
     <string name="outputs_open_cast_settings">เปิดการตั้งค่าแคสต์</string>
     <string name="outputs_state_attached">เชื่อมต่อแล้ว</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">ว่าง</string>
     <string name="live_state_off">ปิด</string>
     <string name="tv_picker_title">ทีวี</string>
-    <string name="tv_picker_hint">เปิด ChurchPresenter บนทีวี แล้วทีวีจะปรากฏที่นี่เอง</string>
+    <string name="tv_picker_hint">สำหรับ Android TV และ Google TV เท่านั้น เปิด ChurchPresenter บนทีวี แล้วทีวีจะปรากฏที่นี่เอง สำหรับทีวีอื่น โปรดดู “หน้าจอ”</string>
     <string name="tv_picker_needs_source">เริ่มนำเสนอเพื่อส่งไปยังทีวี</string>
     <string name="tv_picker_showing">กำลังแสดงบนทีวีเครื่องนี้</string>
     <string name="tv_picker_failed">เชื่อมต่อทีวีเครื่องนี้ไม่ได้</string>

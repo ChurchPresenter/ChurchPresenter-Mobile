@@ -792,7 +792,7 @@
     <string name="outputs_title">Skjermer</string>
     <string name="outputs_empty">Ingen utgang tilgjengelig på denne enheten.</string>
     <string name="outputs_hint">Koble til en HDMI-adapter eller start skjermspeiling — appen viser lysbildet på TV-en og beholder kontrollene på telefonen din.</string>
-    <string name="outputs_hint_airplay">Åpne Kontrollsenter, trykk på Skjermspeiling og velg Apple TV-en din. Lysbildet flyttes til TV-en, og kontrollene blir værende på telefonen. En USB-C- eller Lightning-adapter fungerer også.</string>
+    <string name="outputs_hint_airplay">Åpne Kontrollsenter, trykk på Skjermspeiling og velg Apple TV-en din eller en TV med AirPlay (mange modeller fra Samsung, LG, Sony og Vizio). Telefonen og TV-en må være på samme Wi‑Fi. Lysbildet flyttes til TV-en, og kontrollene blir værende på telefonen. Hvis TV-en ikke står i listen, bruk en USB-C- eller Lightning-adapter.</string>
     <string name="outputs_hint_cast">Sveip ned fra toppen av skjermen, trykk på Cast (eller Skjermcasting) og velg Chromecasten din. Lysbildet flyttes til TV-en, og kontrollene blir værende på telefonen. En HDMI- eller USB-C-adapter fungerer også.</string>
     <string name="outputs_open_cast_settings">Åpne cast-innstillinger</string>
     <string name="outputs_state_attached">Tilkoblet</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">BLANK</string>
     <string name="live_state_off">AV</string>
     <string name="tv_picker_title">TV-er</string>
-    <string name="tv_picker_hint">Åpne ChurchPresenter på TV-en. Den dukker opp her av seg selv.</string>
+    <string name="tv_picker_hint">Bare for Android TV og Google TV. Åpne ChurchPresenter på TV-en. Den dukker opp her av seg selv. For andre TV-er, se «Skjermer».</string>
     <string name="tv_picker_needs_source">Start presentasjonen for å sende til en TV.</string>
     <string name="tv_picker_showing">Vises på denne TV-en</string>
     <string name="tv_picker_failed">Fikk ikke kontakt med denne TV-en</string>

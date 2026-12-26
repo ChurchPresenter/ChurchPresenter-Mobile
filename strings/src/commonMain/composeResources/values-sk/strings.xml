@@ -823,7 +823,7 @@
     <string name="outputs_title">Obrazovky</string>
     <string name="outputs_empty">V tomto zariadení nie je dostupný žiadny výstup.</string>
     <string name="outputs_hint">Pripojte HDMI adaptér alebo spustite zrkadlenie obrazovky — aplikácia zobrazí snímku na televízore a ovládanie zostane v telefóne.</string>
-    <string name="outputs_hint_airplay">Otvorte Ovládacie centrum, ťuknite na Zrkadlenie obrazovky a vyberte svoju Apple TV. Snímka sa presunie na televízor a ovládanie zostane v telefóne. Funguje aj adaptér USB-C alebo Lightning.</string>
+    <string name="outputs_hint_airplay">Otvorte Ovládacie centrum, ťuknite na Zrkadlenie obrazovky a vyberte svoju Apple TV alebo televízor s AirPlay (má ho veľa modelov Samsung, LG, Sony a Vizio). Telefón a televízor musia byť na rovnakej Wi‑Fi. Snímka sa presunie na televízor a ovládanie zostane v telefóne. Ak televízor v zozname nie je, použite adaptér USB-C alebo Lightning.</string>
     <string name="outputs_hint_cast">Potiahnite prstom nadol z hornej časti obrazovky, ťuknite na Prenášať (alebo Prenos obrazovky) a vyberte svoj Chromecast. Snímka sa presunie na televízor a ovládanie zostane v telefóne. Funguje aj adaptér HDMI alebo USB-C.</string>
     <string name="outputs_open_cast_settings">Otvoriť nastavenia prenosu</string>
     <string name="outputs_state_attached">Pripojené</string>
@@ -1385,7 +1385,7 @@
     <string name="live_state_blank">PRÁZDNE</string>
     <string name="live_state_off">VYP.</string>
     <string name="tv_picker_title">Televízory</string>
-    <string name="tv_picker_hint">Otvorte ChurchPresenter na televízore. Zobrazí sa tu sám.</string>
+    <string name="tv_picker_hint">Iba pre Android TV a Google TV. Otvorte ChurchPresenter na televízore. Zobrazí sa tu sám. Pre iné televízory pozrite „Obrazovky“.</string>
     <string name="tv_picker_needs_source">Ak chcete posielať na televízor, začnite premietať.</string>
     <string name="tv_picker_showing">Zobrazuje sa na tomto televízore</string>
     <string name="tv_picker_failed">Tento televízor sa nepodarilo zastihnúť</string>

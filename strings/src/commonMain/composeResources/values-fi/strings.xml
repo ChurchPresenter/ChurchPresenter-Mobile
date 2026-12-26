@@ -792,7 +792,7 @@
     <string name="outputs_title">Näytöt</string>
     <string name="outputs_empty">Tässä laitteessa ei ole käytettävissä ulostuloa.</string>
     <string name="outputs_hint">Liitä HDMI-sovitin tai aloita näytön peilaus — sovellus näyttää dian televisiossa ja ohjaimet pysyvät puhelimessasi.</string>
-    <string name="outputs_hint_airplay">Avaa Ohjauskeskus, napauta Näytön peilaus ja valitse Apple TV. Dia siirtyy televisioon ja ohjaimet pysyvät puhelimessasi. Myös USB-C- tai Lightning-sovitin toimii.</string>
+    <string name="outputs_hint_airplay">Avaa Ohjauskeskus, napauta Näytön peilaus ja valitse Apple TV tai televisio, jossa on AirPlay (monet Samsung, LG, Sony ja Vizio -mallit). Puhelimen ja television on oltava samassa Wi‑Fi-verkossa. Dia siirtyy televisioon ja ohjaimet pysyvät puhelimessasi. Jos televisiotasi ei näy luettelossa, käytä USB-C- tai Lightning-sovitinta.</string>
     <string name="outputs_hint_cast">Pyyhkäise näytön yläreunasta alas, napauta Cast (tai Näytön jakaminen) ja valitse Chromecast. Dia siirtyy televisioon ja ohjaimet pysyvät puhelimessasi. Myös HDMI- tai USB-C-sovitin toimii.</string>
     <string name="outputs_open_cast_settings">Avaa suoratoistoasetukset</string>
     <string name="outputs_state_attached">Yhdistetty</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">MUSTA</string>
     <string name="live_state_off">POIS</string>
     <string name="tv_picker_title">Televisiot</string>
-    <string name="tv_picker_hint">Avaa ChurchPresenter televisiossa. Se ilmestyy tähän itsestään.</string>
+    <string name="tv_picker_hint">Vain Android TV:lle ja Google TV:lle. Avaa ChurchPresenter televisiossa. Se ilmestyy tähän itsestään. Muut televisiot: katso ”Näytöt”.</string>
     <string name="tv_picker_needs_source">Aloita esitys lähettääksesi televisioon.</string>
     <string name="tv_picker_showing">Näytetään tässä televisiossa</string>
     <string name="tv_picker_failed">Tätä televisiota ei tavoitettu</string>

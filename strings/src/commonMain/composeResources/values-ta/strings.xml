@@ -792,7 +792,7 @@
     <string name="outputs_title">திரைகள்</string>
     <string name="outputs_empty">இந்தச் சாதனத்தில் வெளியீடு எதுவும் கிடைக்கவில்லை.</string>
     <string name="outputs_hint">HDMI அடாப்டரை இணைக்கவும் அல்லது திரைப் பிரதிபலிப்பைத் தொடங்கவும் — இந்தச் செயலி படவில்லையை TV-யில் காட்டி, கட்டுப்பாட்டை உங்கள் தொலைபேசியிலேயே வைத்திருக்கும்.</string>
-    <string name="outputs_hint_airplay">கட்டுப்பாட்டு மையத்தைத் திறந்து, Screen Mirroring என்பதைத் தட்டி, உங்கள் Apple TV-ஐத் தேர்ந்தெடுக்கவும். படவில்லை TV-க்குச் செல்லும், கட்டுப்பாடு உங்கள் தொலைபேசியிலேயே இருக்கும். USB-C அல்லது Lightning அடாப்டரும் வேலை செய்யும்.</string>
+    <string name="outputs_hint_airplay">கட்டுப்பாட்டு மையத்தைத் திறந்து, Screen Mirroring என்பதைத் தட்டி, உங்கள் Apple TV அல்லது AirPlay உள்ள TV-ஐத் (Samsung, LG, Sony மற்றும் Vizio மாடல்கள் பலவற்றில் உள்ளது) தேர்ந்தெடுக்கவும். தொலைபேசியும் TV-யும் ஒரே Wi‑Fi-இல் இருக்க வேண்டும். படவில்லை TV-க்குச் செல்லும், கட்டுப்பாடு உங்கள் தொலைபேசியிலேயே இருக்கும். உங்கள் TV பட்டியலில் இல்லையெனில், USB-C அல்லது Lightning அடாப்டரைப் பயன்படுத்தவும்.</string>
     <string name="outputs_hint_cast">திரையின் மேலிருந்து கீழே இழுத்து, Cast (அல்லது Screen cast) என்பதைத் தட்டி, உங்கள் Chromecast-ஐத் தேர்ந்தெடுக்கவும். படவில்லை TV-க்குச் செல்லும், கட்டுப்பாடு உங்கள் தொலைபேசியிலேயே இருக்கும். HDMI அல்லது USB-C அடாப்டரும் வேலை செய்யும்.</string>
     <string name="outputs_open_cast_settings">Cast அமைப்புகளைத் திறக்கவும்</string>
     <string name="outputs_state_attached">இணைக்கப்பட்டது</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">வெறுமை</string>
     <string name="live_state_off">அணைப்பு</string>
     <string name="tv_picker_title">தொலைக்காட்சிகள்</string>
-    <string name="tv_picker_hint">தொலைக்காட்சியில் ChurchPresenter-ஐத் திறக்கவும். அது தானாக இங்கே தோன்றும்.</string>
+    <string name="tv_picker_hint">Android TV மற்றும் Google TV-க்கு மட்டும். தொலைக்காட்சியில் ChurchPresenter-ஐத் திறக்கவும். அது தானாக இங்கே தோன்றும். பிற TV-களுக்கு “திரைகள்” பகுதியைப் பார்க்கவும்.</string>
     <string name="tv_picker_needs_source">தொலைக்காட்சிக்கு அனுப்ப காட்சிப்படுத்தலைத் தொடங்குங்கள்.</string>
     <string name="tv_picker_showing">இந்தத் தொலைக்காட்சியில் காட்டப்படுகிறது</string>
     <string name="tv_picker_failed">இந்தத் தொலைக்காட்சியை அடைய முடியவில்லை</string>

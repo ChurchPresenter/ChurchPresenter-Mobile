@@ -792,7 +792,7 @@
     <string name="outputs_title">Écrans</string>
     <string name="outputs_empty">Aucune sortie disponible sur cet appareil.</string>
     <string name="outputs_hint">Branchez un adaptateur HDMI ou lancez la recopie d'écran — l'application affichera la diapositive sur la télévision et gardera les commandes sur votre téléphone.</string>
-    <string name="outputs_hint_airplay">Ouvrez le Centre de contrôle, touchez Recopie de l'écran, puis choisissez votre Apple TV. La diapositive passe sur la télévision et les commandes restent sur votre téléphone. Un adaptateur USB-C ou Lightning fonctionne aussi.</string>
+    <string name="outputs_hint_airplay">Ouvrez le Centre de contrôle, touchez Recopie de l'écran, puis choisissez votre Apple TV ou un téléviseur avec AirPlay (de nombreux modèles Samsung, LG, Sony et Vizio). Le téléphone et le téléviseur doivent être sur le même réseau Wi‑Fi. La diapositive passe sur la télévision et les commandes restent sur votre téléphone. Si votre téléviseur n'apparaît pas, utilisez un adaptateur USB-C ou Lightning.</string>
     <string name="outputs_hint_cast">Balayez vers le bas depuis le haut de l'écran, appuyez sur Caster (ou Diffuser l'écran), puis choisissez votre Chromecast. La diapositive passe sur la télévision et les commandes restent sur votre téléphone. Un adaptateur HDMI ou USB-C fonctionne aussi.</string>
     <string name="outputs_open_cast_settings">Ouvrir les paramètres de diffusion</string>
     <string name="outputs_state_attached">Connecté</string>
@@ -1354,7 +1354,7 @@
     <string name="live_state_blank">NOIR</string>
     <string name="live_state_off">ARRÊT</string>
     <string name="tv_picker_title">Téléviseurs</string>
-    <string name="tv_picker_hint">Ouvrez ChurchPresenter sur le téléviseur. Il apparaît ici tout seul.</string>
+    <string name="tv_picker_hint">Uniquement pour Android TV et Google TV. Ouvrez ChurchPresenter sur le téléviseur. Il apparaît ici tout seul. Pour tout autre téléviseur, voir « Écrans ».</string>
     <string name="tv_picker_needs_source">Lancez la présentation pour l’envoyer à un téléviseur.</string>
     <string name="tv_picker_showing">Affiché sur ce téléviseur</string>
     <string name="tv_picker_failed">Impossible de joindre ce téléviseur</string>

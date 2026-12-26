@@ -37,7 +37,7 @@ expect val isForegroundOnlyServer: Boolean
  * from inside the app. So the Screens sheet has to name the right one.
  */
 enum class MirroringRoute {
-    /** Control Centre → Screen Mirroring → Apple TV. */
+    /** Control Centre → Screen Mirroring → an Apple TV, or a TV with AirPlay built in. */
     AIRPLAY,
 
     /** Quick settings → Cast / Screen cast → Chromecast. */
