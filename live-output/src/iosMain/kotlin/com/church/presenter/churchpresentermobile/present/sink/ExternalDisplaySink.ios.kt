@@ -67,6 +67,7 @@ private class IosExternalDisplaySink : OutputSink {
         // Follows connects and disconnects while attached, so reconnecting
         // mid-service just works.
         sceneWatcher = scope.launch {
+            ExternalDisplayScenes.setWanted(true)
             ExternalDisplayScenes.scene.collect { showOn(it) }
         }
     }
@@ -75,6 +76,7 @@ private class IosExternalDisplaySink : OutputSink {
         sceneWatcher?.cancel()
         sceneWatcher = null
         withContext(Dispatchers.Main) {
+            ExternalDisplayScenes.setWanted(false)
             dismissWindow()
             _status.value = SinkStatus(id = EXTERNAL_DISPLAY_SINK_ID, displayName = DEFAULT_NAME)
         }
