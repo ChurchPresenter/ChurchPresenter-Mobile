@@ -14,6 +14,8 @@ import kotlin.math.min
  *
  * @property thumbName The still shown in the list and the preview, or null when
  *   the platform could not grab one.
+ * @property turned Whether the file holds the picture turned, with a note to turn it back, which some
+ *   TVs ignore. Null for a video added before this was read.
  */
 @Serializable
 data class LocalVideo(
@@ -26,6 +28,7 @@ data class LocalVideo(
     val height: Int = 0,
     val thumbName: String? = null,
     val addedAt: Long = 0L,
+    val turned: Boolean? = null,
 ) {
     /** "MP4", "MOV" — the container, from the extension. */
     val format: String get() = fileName.substringAfterLast('.', "").uppercase()

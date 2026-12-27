@@ -56,6 +56,7 @@ internal actual suspend fun probeVideoFile(path: String, thumbPath: String): Vid
                 durationMs = duration,
                 width = if (sideways) rawHeight else rawWidth,
                 height = if (sideways) rawWidth else rawHeight,
+                turned = rotation != 0,
             )
         } finally {
             retriever.release()

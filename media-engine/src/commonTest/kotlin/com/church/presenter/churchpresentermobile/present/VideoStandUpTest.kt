@@ -153,14 +153,57 @@ class VideoStandUpTest {
     }
 
     @Test
-    fun `only an upright video needs it and only where it can be done`() {
+    fun `only an upright or turned video needs it and only where it can be done`() {
         val upright = LocalVideo("a", "A", "a.mp4", width = 1080, height = 1920)
         val wide = upright.copy(width = 1920, height = 1080)
 
         assertTrue(library().canStandUp(upright))
         assertFalse(library().canStandUp(wide))
+        assertTrue(library().canStandUp(wide.copy(turned = true)), "filmed upside down")
+        assertFalse(library().canStandUp(wide.copy(turned = false)))
         assertFalse(library(stored).canStandUp(upright), "a platform with no converter")
         assertFalse(library(backing = null).canStandUp(upright))
+    }
+
+    private fun turning(turned: Boolean?) = object : VideoFiles by files {
+        override suspend fun probe(name: String, thumbName: String) =
+            turned?.let { VideoProbe(9_000L, 1920, 1080, turned = it) }
+    }
+
+    @Test
+    fun `an upside down video is known from the start and is put right once converted`() = runTest {
+        val lib = library(turning(true))
+        assertEquals(true, lib.withVideo().turned)
+
+        val straight = library(turning(false)).also { it.load() }
+        assertEquals(false, straight.standUp("v1").getOrThrow().turned)
+    }
+
+    @Test
+    fun `videos added before turns were read are looked at once`() = runTest {
+        library(turning(null)).withVideo()
+
+        val reopened = library(turning(true)).also { it.load() }
+        assertFalse(reopened.canStandUp(reopened.videos.value.single()))
+        reopened.learnTurns()
+        assertTrue(reopened.canStandUp(reopened.videos.value.single()))
+
+        // Kept, so the next start does not look again.
+        val again = library(turning(false)).also { it.load() }
+        again.learnTurns()
+        assertEquals(true, again.videos.value.single().turned)
+    }
+
+    @Test
+    fun `turns that cannot be read or put right are left unknown`() = runTest {
+        val lib = library(turning(null))
+        lib.withVideo()
+        lib.learnTurns()
+        assertNull(lib.videos.value.single().turned)
+
+        val noConverter = library(stored).also { it.load() }
+        noConverter.learnTurns()
+        assertNull(noConverter.videos.value.single().turned)
     }
 
     @Test

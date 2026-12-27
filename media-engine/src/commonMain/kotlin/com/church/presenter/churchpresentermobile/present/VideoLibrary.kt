@@ -24,8 +24,8 @@ val VIDEO_IMPORT_EXTENSIONS: Set<String> = setOf("mp4", "m4v", "mov", "webm")
 /** Largest video the operator may copy in. A long service video at 1080p, not a film. */
 const val MAX_VIDEO_IMPORT_BYTES: Long = 4L * 1024 * 1024 * 1024
 
-/** What a platform could read out of a video file. */
-data class VideoProbe(val durationMs: Long, val width: Int, val height: Int)
+/** What a platform could read out of a video file. [turned] as in [LocalVideo.turned]. */
+data class VideoProbe(val durationMs: Long, val width: Int, val height: Int, val turned: Boolean = false)
 
 /**
  * The bytes behind [LocalVideo]s: the platform's file system, cut down to what the
@@ -93,8 +93,9 @@ fun interface VideoSource {
     }
 }
 
-/** Whether [video] is one some TVs play lying down, and this device can do something about it. */
-fun VideoLibrary.canStandUp(video: LocalVideo): Boolean = standsVideosUp && video.height > video.width
+/** Whether [video] is one some TVs play lying down or upside down, and this device can do something about it. */
+fun VideoLibrary.canStandUp(video: LocalVideo): Boolean =
+    standsVideosUp && (video.turned == true || video.height > video.width)
 
 /**
  * The videos the operator has copied onto this device.
@@ -146,6 +147,20 @@ class VideoLibrary(
         if (present.size != decoded.size) save()
     }
 
+    /** Looks at the videos added before the app read which way they are turned. */
+    suspend fun learnTurns() {
+        val target = files?.takeIf { it.canStandUp } ?: return
+        val unknown = _videos.value.filter { it.turned == null }
+        for (video in unknown) {
+            val probe = target.probe(video.fileName, video.thumbName ?: "${video.id}.jpg") ?: continue
+            // A file replaced meanwhile has already been looked at.
+            _videos.value = _videos.value.map {
+                if (it.id == video.id && it.turned == null) it.copy(turned = probe.turned) else it
+            }
+        }
+        if (unknown.isNotEmpty()) save()
+    }
+
     /** Tells the library where the server is reachable, or null when it stops. */
     fun serveFrom(baseUrl: String?) {
         _baseUrl.value = baseUrl?.trimEnd('/')
@@ -181,6 +196,7 @@ class VideoLibrary(
                 height = probe?.height ?: 0,
                 thumbName = thumbName.takeIf { target.size(it) > 0L },
                 addedAt = now(),
+                turned = probe?.turned,
             )
             _videos.value = listOf(video) + _videos.value
             save()
@@ -196,8 +212,8 @@ class VideoLibrary(
     /**
      * Replaces [id]'s file with one every TV plays the right way up.
      *
-     * A phone held upright records the picture lying down with a note to turn it, and some Cast TVs
-     * ignore the note. The new file is wide, with the picture already upright, so there is nothing
+     * A phone held upright, or upside down, records the picture turned with a note to turn it back,
+     * and some Cast TVs ignore the note. The new file is wide, with the picture already upright, so there is nothing
      * to ignore. The old one goes only once the new one is listed; it was this app's own copy, and
      * the operator's original is wherever they picked it from.
      */
@@ -220,6 +236,7 @@ class VideoLibrary(
             durationMs = probe.durationMs,
             width = probe.width,
             height = probe.height,
+            turned = probe.turned,
             thumbName = thumbName.takeIf { target.size(it) > 0L },
         )
         _videos.value = _videos.value.map { if (it.id == id) wide.copy(title = it.title) else it }

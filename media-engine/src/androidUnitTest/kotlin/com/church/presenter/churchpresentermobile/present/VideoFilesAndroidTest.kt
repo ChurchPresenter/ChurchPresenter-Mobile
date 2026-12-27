@@ -80,16 +80,16 @@ class VideoFilesAndroidTest {
         // Stored as landscape pixels plus a quarter turn.
         retrieverReturns("30000", "1920", "1080", "90", frame = null)
 
-        assertEquals(VideoProbe(30_000L, 1080, 1920), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
+        assertEquals(VideoProbe(30_000L, 1080, 1920, turned = true), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
     }
 
     @Test
     fun `a clip shot upside down keeps its shape and one shot upright the other way does not`() = runBlocking {
         retrieverReturns("30000", "1920", "1080", "180", frame = null)
-        assertEquals(VideoProbe(30_000L, 1920, 1080), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
+        assertEquals(VideoProbe(30_000L, 1920, 1080, turned = true), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
 
         retrieverReturns("30000", "1920", "1080", "270", frame = null)
-        assertEquals(VideoProbe(30_000L, 1080, 1920), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
+        assertEquals(VideoProbe(30_000L, 1080, 1920, turned = true), probeVideoFile("/v.mp4", File(dir, "v.jpg").path))
     }
 
     @Test
