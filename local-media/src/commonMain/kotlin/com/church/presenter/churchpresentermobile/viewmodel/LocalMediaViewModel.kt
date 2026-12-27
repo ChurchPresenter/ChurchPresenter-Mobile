@@ -119,6 +119,11 @@ class LocalMediaViewModel(
     /** 0..1 while a video is being copied in, null otherwise. */
     val importProgress: StateFlow<Float?> = _importProgress.asStateFlow()
 
+    private val _standUpProgress = MutableStateFlow<Float?>(null)
+
+    /** 0..1 while an upright video is being made ready for a TV, null otherwise. */
+    val standUpProgress: StateFlow<Float?> = _standUpProgress.asStateFlow()
+
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
 
@@ -162,7 +167,6 @@ class LocalMediaViewModel(
             VideoAction.Back10 -> transport.skip(-VIDEO_SKIP_MS)
             VideoAction.Forward10 -> transport.skip(VIDEO_SKIP_MS)
             VideoAction.ToggleLoop -> transport.toggleLoop()
-            VideoAction.TurnOnCastTv -> transport.turnOnCastTv()
             is VideoAction.SeekTo -> transport.seekTo(action.positionMs)
             is VideoAction.SetEndAction -> transport.setEndAction(action.endAction)
             is VideoAction.SetVolume -> transport.setVolume(action.volume)
@@ -222,6 +226,28 @@ class LocalMediaViewModel(
         }
     }
 
+    /** Whether [video] could play sideways on a TV and can be fixed here. */
+    fun canStandUp(video: LocalVideo): Boolean = library.canStandUp(video)
+
+    /** Makes the loaded video one that every TV plays upright, and puts the new one in the player. */
+    fun standUp() {
+        val video = transport.state.value.video ?: return
+        if (_standUpProgress.value != null) return
+        _standUpProgress.value = 0f
+        viewModelScope.launch {
+            library.standUp(video.id) { _standUpProgress.value = it }
+                .onSuccess { wide ->
+                    // The operator may have opened another video meanwhile; that one stays.
+                    if (transport.state.value.video?.id == video.id) {
+                        if (onScreenNow) engine.clear()
+                        select(wide)
+                    }
+                }
+                .onFailure { _message.value = "Could not fix the video: ${it.message}" }
+            _standUpProgress.value = null
+        }
+    }
+
     /** Deletes [video]; if it is loaded, unloads it, and if it is up, clears the screen first. */
     fun delete(video: LocalVideo) {
         if (transport.state.value.video?.id == video.id) {
@@ -253,7 +279,6 @@ sealed interface VideoAction {
     data object Back10 : VideoAction
     data object Forward10 : VideoAction
     data object ToggleLoop : VideoAction
-    data object TurnOnCastTv : VideoAction
     data class SeekTo(val positionMs: Long) : VideoAction
     data class SetEndAction(val endAction: VideoEndAction) : VideoAction
     data class SetVolume(val volume: Float) : VideoAction

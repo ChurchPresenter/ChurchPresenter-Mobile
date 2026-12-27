@@ -13,8 +13,6 @@ import kotlinx.coroutines.flow.asStateFlow
 /** How far the ±10 buttons jump. */
 const val VIDEO_SKIP_MS = 10_000L
 
-private const val QUARTER_TURNS = 4
-
 /**
  * The transport as the operator last set it.
  *
@@ -31,7 +29,6 @@ data class VideoTransportState(
     val endAction: VideoEndAction = VideoEndAction.BLACK,
     val volume: Float = 1f,
     val sound: VideoSound = VideoSound.HALL,
-    val castTurns: Int = 0,
     val seq: Long = 0L,
 ) {
     val isLoaded: Boolean get() = video != null && url != null
@@ -66,7 +63,6 @@ class VideoTransport(private val clock: () -> Long) {
             playing = false,
             anchorPositionMs = 0L,
             anchorAt = clock(),
-            castTurns = 0,
             seq = current.seq + 1,
         )
         onChange()
@@ -110,9 +106,6 @@ class VideoTransport(private val clock: () -> Long) {
     fun setVolume(volume: Float) = update { it.copy(volume = volume.coerceIn(0f, 1f)) }
 
     fun setSound(sound: VideoSound) = update { it.copy(sound = sound) }
-
-    /** Turns the picture another quarter clockwise on a Cast TV; see [VideoCue.castTurns]. */
-    fun turnOnCastTv() = update { it.copy(castTurns = (it.castTurns + 1) % QUARTER_TURNS) }
 
     /**
      * Notices the video running out. Called on a timer by [runVideoClock];
@@ -158,7 +151,6 @@ fun VideoTransport.cue(): VideoCue {
         endAction = s.endAction,
         volume = s.volume,
         muted = s.sound != VideoSound.HALL,
-        castTurns = s.castTurns,
     )
 }
 

@@ -133,3 +133,8 @@ private fun jpegAt(asset: AVURLAsset, seconds: Double, maxSizePx: Double): NSDat
     CGImageRelease(image)
     return jpeg
 }
+
+internal actual val canStandVideosUp: Boolean = false
+
+internal actual suspend fun standVideoUp(from: String, to: String, onProgress: (Float) -> Unit): Unit =
+    throw UnsupportedOperationException("Videos cannot be converted here")

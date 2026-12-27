@@ -70,9 +70,6 @@ enum class VideoSound {
  *
  * @property seq Bumped on every transport change, so a renderer can tell a new
  *   instruction from the same envelope replayed.
- * @property castTurns Quarter turns clockwise for a Cast TV to add. A phone held upright records the
- *   picture lying down with a note to turn it, and some of those TVs ignore the note. Every other
- *   output follows it, so only the Cast page reads this.
  */
 @Serializable
 data class VideoCue(
@@ -83,7 +80,6 @@ data class VideoCue(
     val endAction: VideoEndAction = VideoEndAction.BLACK,
     val volume: Float = 1f,
     val muted: Boolean = false,
-    val castTurns: Int = 0,
 ) {
     /** Whether the video has run out and the screen should be black, not on its last frame. */
     val endedToBlack: Boolean

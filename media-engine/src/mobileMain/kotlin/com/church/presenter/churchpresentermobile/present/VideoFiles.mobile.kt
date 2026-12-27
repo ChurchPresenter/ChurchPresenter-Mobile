@@ -80,6 +80,18 @@ internal class MobileVideoFiles(private val root: String) : VideoFiles {
             .onFailure { Logger.e(TAG, "probe '$name' failed: ${it.message}") }
             .getOrNull()
 
+    override val canStandUp: Boolean get() = canStandVideosUp
+
+    override suspend fun standUp(name: String, target: String, onProgress: (Float) -> Unit) {
+        val partial = Path(root, "$target.part")
+        try {
+            standVideoUp(pathOf(name), partial.toString(), onProgress)
+            SystemFileSystem.atomicMove(partial, path(target))
+        } finally {
+            SystemFileSystem.delete(partial, mustExist = false)
+        }
+    }
+
     override fun pathOf(name: String): String = path(name).toString()
 
     override fun size(name: String): Long =

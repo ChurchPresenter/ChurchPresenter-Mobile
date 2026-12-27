@@ -35,6 +35,11 @@ kotlin {
             implementation(libs.kotlinx.serialization)
             implementation(project(":diagnostics"))
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.media3.common)
+            implementation(libs.androidx.media3.effect)
+            implementation(libs.androidx.media3.transformer)
+        }
         androidUnitTest.dependencies {
             implementation(libs.mockk)
         }

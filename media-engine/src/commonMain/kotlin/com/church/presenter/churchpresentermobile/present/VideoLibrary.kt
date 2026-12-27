@@ -44,6 +44,16 @@ interface VideoFiles {
     /** Reads the duration and size, and writes a still to [thumbName]. Null when unreadable. */
     suspend fun probe(name: String, thumbName: String): VideoProbe?
 
+    /** Whether [standUp] works on this platform. */
+    val canStandUp: Boolean get() = false
+
+    /**
+     * Writes [name] to [target] as an ordinary wide video with the picture upright in the middle,
+     * reporting 0..1. Throws, leaving nothing behind, when it cannot.
+     */
+    suspend fun standUp(name: String, target: String, onProgress: (Float) -> Unit): Unit =
+        throw UnsupportedOperationException("Videos cannot be converted here")
+
     /** The file's absolute path, for a player on this device. */
     fun pathOf(name: String): String
 
@@ -176,6 +186,45 @@ class VideoLibrary(
             Logger.e(TAG, "import failed: ${it.message}", it)
         }
     }
+
+    /** Whether [video] is one some TVs play lying down, and this device can do something about it. */
+    fun canStandUp(video: LocalVideo): Boolean = files?.canStandUp == true && video.height > video.width
+
+    /**
+     * Replaces [id]'s file with one every TV plays the right way up.
+     *
+     * A phone held upright records the picture lying down with a note to turn it, and some Cast TVs
+     * ignore the note. The new file is wide, with the picture already upright, so there is nothing
+     * to ignore. The old one goes only once the new one is listed; it was this app's own copy, and
+     * the operator's original is wherever they picked it from.
+     */
+    suspend fun standUp(id: String, onProgress: (Float) -> Unit = {}): Result<LocalVideo> = runCatching {
+        val target = checkNotNull(files) { "Videos are not supported here" }
+        val video = checkNotNull(_videos.value.firstOrNull { it.id == id }) { "The video is gone" }
+        val fileName = "$id-wide.mp4"
+        val thumbName = "$id-wide.jpg"
+        target.standUp(video.fileName, fileName, onProgress)
+        val probe = target.probe(fileName, thumbName)
+        val listed = _videos.value.any { it.id == id }
+        if (probe == null || !listed) {
+            target.delete(fileName)
+            target.delete(thumbName)
+            error("The converted video could not be used")
+        }
+        val wide = video.copy(
+            fileName = fileName,
+            sizeBytes = target.size(fileName),
+            durationMs = probe.durationMs,
+            width = probe.width,
+            height = probe.height,
+            thumbName = thumbName.takeIf { target.size(it) > 0L },
+        )
+        _videos.value = _videos.value.map { if (it.id == id) wide.copy(title = it.title) else it }
+        save()
+        target.delete(video.fileName)
+        video.thumbName?.let(target::delete)
+        wide
+    }.onFailure { Logger.e(TAG, "could not stand '$id' up: ${it.message}", it) }
 
     /** Renames [id]. Blank titles are ignored. */
     fun rename(id: String, title: String) {

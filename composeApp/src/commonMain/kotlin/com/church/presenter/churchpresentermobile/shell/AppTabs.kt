@@ -55,7 +55,7 @@ private fun LocalMediaTab(scope: ShellScope, pane: PaneActions) {
         onVideoOpened = { pending.localVideoId = null },
         onAddToSchedule = scope.dependencies.stores.serviceOrder::add,
         phoneSoundAvailable = !soundIsOnTheDisplay(getPlatform().os, outputs),
-        casting = outputs.any { it.id == CAST_SINK_ID && it.isAttached },
+        canCast = outputs.any { it.id == CAST_SINK_ID },
         twoPane = scope.window.twoPane,
         onMenu = pane.onMenu,
         onSettings = pane.onSettings,

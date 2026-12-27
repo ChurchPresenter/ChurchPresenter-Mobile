@@ -47,7 +47,8 @@ import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
-import com.church.presenter.churchpresentermobile.strings.local_media_turn_on_tv
+import com.church.presenter.churchpresentermobile.strings.local_media_fix_sideways
+import com.church.presenter.churchpresentermobile.strings.local_media_fixing_sideways
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
 import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.CircleControl
@@ -65,6 +66,8 @@ import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+
+private const val PERCENT = 100
 
 /** How strongly the paused preview is dimmed under its play button. */
 private const val PAUSED_SCRIM_ALPHA = 0.25f
@@ -102,8 +105,8 @@ fun LocalMediaScreen(
      * TV. "This phone" is not offered then.
      */
     phoneSoundAvailable: Boolean = true,
-    /** Whether a Cast TV is showing the slides: it may play an upright video lying down, so it can be turned. */
-    casting: Boolean = false,
+    /** Whether this build can cast: some Cast TVs play an upright video lying down, so it can be fixed. */
+    canCast: Boolean = false,
     /** Supplied by tests only; the screen owns its own otherwise. */
     providedViewModel: LocalMediaViewModel? = null,
 ) {
@@ -127,7 +130,7 @@ fun LocalMediaScreen(
     }
     val schedule = addToScheduleWithToast(toastState, onAddToSchedule) { it.title }
 
-    val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable, casting) }
+    val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable, canCast) }
     val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }
 
     if (twoPane) {
@@ -161,7 +164,7 @@ private fun ColumnScope.LocalPlayer(
     viewModel: LocalMediaViewModel,
     library: VideoLibrary,
     phoneSoundAvailable: Boolean,
-    casting: Boolean,
+    canCast: Boolean,
 ) {
     val state by viewModel.transportState.collectAsState()
     val status by viewModel.status.collectAsState()
@@ -180,7 +183,28 @@ private fun ColumnScope.LocalPlayer(
         onAction = viewModel::onAction,
         cueNow = viewModel::currentCue,
         phoneSoundAvailable = phoneSoundAvailable,
-        casting = casting,
+    )
+    if (canCast && state.video?.let(viewModel::canStandUp) == true) {
+        val progress by viewModel.standUpProgress.collectAsState()
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
+        FixSidewaysButton(progress, onFix = viewModel::standUp)
+    }
+}
+
+/** Makes an upright video play upright on every TV; counts up while it works. */
+@Composable
+internal fun FixSidewaysButton(progress: Float?, onFix: () -> Unit) {
+    StandardButton(
+        text = if (progress == null) {
+            stringResource(Res.string.local_media_fix_sideways)
+        } else {
+            stringResource(Res.string.local_media_fixing_sideways, (progress * PERCENT).toInt())
+        },
+        onClick = onFix,
+        modifier = Modifier.testTag(VideoTags.FIX_SIDEWAYS),
+        enabled = progress == null,
+        hierarchy = ButtonHierarchy.Tertiary,
+        icon = vectorResource(IconsRes.drawable.ic_rotate_right),
     )
 }
 
@@ -200,7 +224,6 @@ internal fun ColumnScope.LocalPlayerPane(
     onAction: (VideoAction) -> Unit,
     cueNow: () -> VideoCue? = { previewCue },
     phoneSoundAvailable: Boolean = true,
-    casting: Boolean = false,
 ) {
     // Losing the option while it is chosen — a TV just connected over AirPlay —
     // falls back to the hall screen, which is where iOS sends the sound anyway.
@@ -273,17 +296,6 @@ internal fun ColumnScope.LocalPlayerPane(
     )
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoScreenActions(loaded = loaded, onScreen = onScreen, blank = blank, onAction = onAction)
-    if (casting) {
-        Spacer(Modifier.height(AppTheme.spacing.spacing08))
-        StandardButton(
-            text = stringResource(Res.string.local_media_turn_on_tv),
-            onClick = { onAction(VideoAction.TurnOnCastTv) },
-            modifier = Modifier.testTag(VideoTags.TURN_ON_TV),
-            enabled = loaded,
-            hierarchy = ButtonHierarchy.Tertiary,
-            icon = vectorResource(IconsRes.drawable.ic_rotate_right),
-        )
-    }
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoOptionsCard(
         endAction = state.endAction,
