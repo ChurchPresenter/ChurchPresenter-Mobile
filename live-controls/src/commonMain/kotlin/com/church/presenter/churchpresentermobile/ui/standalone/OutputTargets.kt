@@ -28,8 +28,13 @@ import com.church.presenter.churchpresentermobile.model.mirroringRoute
 import com.church.presenter.churchpresentermobile.model.openMirroringSettings
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
+import com.church.presenter.churchpresentermobile.present.sink.CAST_SINK_ID
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
+import com.church.presenter.churchpresentermobile.present.sink.chooseCastTv
+import com.church.presenter.churchpresentermobile.present.sink.stopCasting
 import com.church.presenter.churchpresentermobile.strings.Res
+import com.church.presenter.churchpresentermobile.strings.outputs_cast_choose
+import com.church.presenter.churchpresentermobile.strings.outputs_cast_stop
 import com.church.presenter.churchpresentermobile.strings.outputs_empty
 import com.church.presenter.churchpresentermobile.strings.outputs_hint
 import com.church.presenter.churchpresentermobile.strings.outputs_hint_airplay
@@ -114,10 +119,22 @@ internal fun OutputTargetsContent(
                     if (status.needsMirroringGuidance(route)) {
                         MirroringGuidanceCard(Modifier.testTag(StandaloneTags.OUTPUTS_GUIDANCE), route)
                     }
+                    if (status.id == CAST_SINK_ID) CastButton(status.isAttached)
                 }
             }
         }
     }
+}
+
+/** Picks the TV to cast to, or stops once one is connected. */
+@Composable
+private fun CastButton(casting: Boolean) {
+    StandardButton(
+        text = stringResource(if (casting) Res.string.outputs_cast_stop else Res.string.outputs_cast_choose),
+        onClick = { if (casting) stopCasting() else chooseCastTv() },
+        hierarchy = ButtonHierarchy.Tertiary,
+        icon = vectorResource(IconsRes.drawable.ic_cast),
+    )
 }
 
 /**

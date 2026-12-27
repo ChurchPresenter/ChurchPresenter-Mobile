@@ -68,6 +68,14 @@
                 android:name="google_analytics_automatic_screen_reporting_enabled"
                 android:value="false"/>
 
+        <!-- Google Cast. The prefix keeps an ID that is all digits from being read as a number. -->
+        <meta-data
+                android:name="com.church.presenter.churchpresentermobile.CAST_APP_ID"
+                android:value="cast:${castAppId}"/>
+        <meta-data
+                android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+                android:value="com.church.presenter.churchpresentermobile.present.sink.CastOptionsProvider"/>
+
         <!--
             Rotation and window-size changes are handled in place rather than by
             recreating the Activity: the composition reads the window size itself

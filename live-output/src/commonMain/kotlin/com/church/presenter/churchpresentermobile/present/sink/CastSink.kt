@@ -1,0 +1,21 @@
+package com.church.presenter.churchpresentermobile.present.sink
+
+import com.church.presenter.churchpresentermobile.present.OutputSink
+
+/** Stable id of the Google Cast sink within a registry. */
+const val CAST_SINK_ID = "google_cast"
+
+/**
+ * Creates the Google Cast sink, or `null` where there is none.
+ *
+ * Android only for now, and only in a build that was given a Cast app ID (`cast.app.id` in
+ * local.properties): a TV opens the page registered under that ID, so without one there is
+ * nothing to open.
+ */
+expect fun createCastSink(): OutputSink?
+
+/** Opens the system's list of Cast TVs. The operator's tap asks for it; the sink never does. */
+expect fun chooseCastTv()
+
+/** Ends the Cast session and closes the page on the TV. */
+expect fun stopCasting()

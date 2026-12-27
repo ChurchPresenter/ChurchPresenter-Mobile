@@ -658,6 +658,8 @@
     <string name="outputs_hint">Connect an HDMI adapter or start screen mirroring — this app will show the slide on the TV and keep the controller on your phone.</string>
     <string name="outputs_hint_airplay">Open Control Centre, tap Screen Mirroring, then pick your Apple TV or a TV with AirPlay (many Samsung, LG, Sony and Vizio models have it). The phone and TV must be on the same Wi‑Fi. The slide moves to the TV and the controller stays on your phone. If your TV isn't listed, use a USB-C or Lightning adapter.</string>
     <string name="outputs_hint_cast">Swipe down from the top of the screen, tap Cast (or Screen cast), then pick your Chromecast. The slide moves to the TV and the controller stays on your phone. An HDMI or USB-C adapter works too.</string>
+    <string name="outputs_cast_choose">Choose a TV</string>
+    <string name="outputs_cast_stop">Stop casting</string>
     <string name="outputs_open_cast_settings">Open cast settings</string>
     <string name="outputs_state_attached">Connected</string>
     <string name="outputs_state_waiting">Waiting for a screen</string>
