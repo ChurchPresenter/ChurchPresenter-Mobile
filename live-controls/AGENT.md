@@ -48,7 +48,7 @@ go to, and the announcements put up from this phone.
 |---|---|
 | `commonTest` | the two view models, the saved looks, section labels |
 | `jvmTest` | the controls |
-| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `display-settings`, `live-bar`, `live-chip`, `local-notices`, `look-sheet`, `output-targets`, `qr-code` |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `display-settings`, `live-bar`, `live-chip`, `local-notices`, `look-sheet`, `other-ways`, `output-targets`, `qr-code` |
 
 - `StandaloneHarness.kt` is the full copy of the standalone test harness; the others are cut down
   from it.

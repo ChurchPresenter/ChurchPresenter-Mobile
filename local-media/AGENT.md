@@ -43,7 +43,7 @@ device, and for putting them on the wall.
 | `commonTest` | the three view models, over fakes of the files and the player |
 | `jvmTest` | the screens |
 | `androidUnitTest` | the music picker |
-| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `local-media`, `local-media-tablet`, `local-photos` |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `add-video`, `fix-sideways`, `local-media`, `local-media-tablet`, `local-photos` |
 
 - **Every composable here gets its screenshot tests in this module, one for each state it can be
   in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.

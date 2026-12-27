@@ -9,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** An upright phone video replaced by a wide one that every TV plays the right way up. */
@@ -17,6 +18,8 @@ class VideoStandUpTest {
     private val stored = FakeVideoFiles()
     private var failConversion = false
     private var readsTheNewFile = true
+    private var hasStills = true
+    private var ids = 0
     private var whileConverting: () -> Unit = {}
 
     /** Files that can be converted: anything is upright until it has been. */
@@ -33,7 +36,7 @@ class VideoStandUpTest {
         override suspend fun probe(name: String, thumbName: String): VideoProbe? {
             val wide = "-wide" in name
             if (wide && !readsTheNewFile) return null
-            stored.files[thumbName] = byteArrayOf(1)
+            if (hasStills) stored.files[thumbName] = byteArrayOf(1)
             return if (wide) VideoProbe(9_000L, 1920, 1080) else VideoProbe(9_000L, 1080, 1920)
         }
     }
@@ -107,6 +110,29 @@ class VideoStandUpTest {
 
         assertTrue(lib.videos.value.isEmpty())
         assertTrue(stored.files.isEmpty())
+    }
+
+    @Test
+    fun `a video with no still is converted without one`() = runTest {
+        hasStills = false
+        val lib = library()
+        lib.withVideo()
+
+        val wide = lib.standUp("v1").getOrThrow()
+
+        assertNull(wide.thumbName)
+        assertEquals(setOf("v1-wide.mp4"), stored.files.keys)
+    }
+
+    @Test
+    fun `another video in the list is left alone`() = runTest {
+        val lib = VideoLibrary(files, store, newId = { "v${++ids}" }, now = { 1L })
+        val first = lib.withVideo()
+        lib.withVideo()
+
+        lib.standUp("v2")
+
+        assertEquals(listOf("v2-wide.mp4", first.fileName), lib.videos.value.map { it.fileName })
     }
 
     @Test

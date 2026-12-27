@@ -12,6 +12,7 @@ gets there, an external display or the web page this phone serves.
 | `StandaloneOutputScreen` | Composable | the slide, filling whatever it is given |
 | `WebPageSink` | Class | the web page as an output |
 | `createExternalDisplaySink` | Function | a TV on a cable, Cast or AirPlay as an output; null where there is none |
+| `createCastSink` | Function | Android: a TV with Google Cast that opens the web page itself; null in a build with no Cast app ID. `chooseCastTv` and `stopCasting` beside it |
 | `OutputVideoView` | Composable | a video as the hall sees it |
 | `rememberCameraAccess` | Composable | asking for the camera; `cameraFeedSupported` says whether there is one to show |
 | `ExternalDisplayScenes` | Object | iOS: where Swift hands over each external screen |
@@ -28,6 +29,7 @@ gets there, an external display or the web page this phone serves.
 | `present/WebAssets.kt` | the page's files, read from `composeResources/files/present/` |
 | `present/RangeRequest.kt`, `PortAllocator.kt`, `NetworkInfo.kt` | byte ranges, choosing a port, this phone's address |
 | `present/sink/ExternalDisplaySink.kt` + actuals | a TV on a cable, Cast or AirPlay |
+| `present/sink/CastSink.kt` + actuals | a TV with Google Cast, sent each slide as a message; the page it opens is in `cast-receiver/` |
 | `ExternalDisplayScenes` (iOS) | where `iOSApp.swift` hands over each external screen |
 
 ## Rules
