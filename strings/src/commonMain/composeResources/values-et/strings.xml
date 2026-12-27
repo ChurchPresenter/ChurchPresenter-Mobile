@@ -324,7 +324,7 @@
     <string name="media_target_url">Võrgu-URL</string>
     <string name="media_target_none">Vali allpool allikas, et meediat saata</string>
     <string name="media_load_label">LAADI MEEDIA</string>
-    <string name="media_uploading_percent">Üleslaadimine… %1$d%%</string>
+    <string name="media_uploading_percent">Üleslaadimine… %1$d%</string>
     <string name="media_choose_file">Vali video- või helifail</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Üleslaadimine on töölaual välja lülitatud</string>
@@ -826,6 +826,21 @@
     <string name="outputs_hint_airplay">Ava juhtimiskeskus, vajuta Ekraani peegeldamine ja vali oma Apple TV või AirPlayga teler (paljud Samsung, LG, Sony ja Vizio telerid). Telefon ja teler peavad olema samas Wi‑Fi võrgus. Slaid liigub telerisse ja juhtpult jääb telefoni. Kui telerit loendis pole, kasuta USB-C või Lightning-adapterit.</string>
     <string name="outputs_hint_cast">Libista ekraani ülaservast alla, vajuta Cast (või Ekraanivalamine) ja vali oma Chromecast. Slaid liigub telerisse ja juhtpult jääb telefoni. Töötab ka HDMI- või USB-C-adapter.</string>
     <string name="outputs_open_cast_settings">Ava ülekande seaded</string>
+    <string name="outputs_cast_choose">Vali teler</string>
+    <string name="outputs_cast_stop">Lõpeta ülekanne</string>
+    <string name="outputs_cast_tv">Teler</string>
+    <string name="outputs_cast_hint">Chromecast või Google Castiga teler</string>
+    <string name="outputs_cast_connecting">Ühendamine…</string>
+    <string name="outputs_cast_failed">Ühendamine ebaõnnestus. Kontrolli, et teler oleks sees ja samas Wi‑Fi-võrgus.</string>
+    <string name="outputs_other_ways">Muud ühendusviisid</string>
+    <string name="outputs_cable">Kaabel</string>
+    <string name="outputs_cable_hint">Ühenda HDMI- või USB-C-adapter</string>
+    <string name="outputs_browser">Veebibrauser</string>
+    <string name="outputs_browser_hint">Ava arvutis või teises teleris</string>
+    <string name="outputs_tv_app">ChurchPresenter teleris</string>
+    <string name="outputs_tv_app_hint">Ainult Android TV ja Google TV jaoks</string>
+    <string name="outputs_not_listed">Telerit pole loendis?</string>
+    <string name="outputs_not_listed_hint">Peegelda selle asemel telefoni ekraani</string>
     <string name="outputs_state_attached">Ühendatud</string>
     <string name="outputs_state_waiting">Ootan ekraani</string>
     <string name="outputs_state_off">Väljas</string>
@@ -1583,7 +1598,7 @@
     <string name="local_media_add_video">Lisa video</string>
     <string name="local_media_from_photos">Fotodest</string>
     <string name="local_media_from_files">Failidest</string>
-    <string name="local_media_importing">Video lisamine… %1$d%%</string>
+    <string name="local_media_importing">Video lisamine… %1$d%</string>
     <string name="local_media_empty_title">Videoid pole veel</string>
     <string name="local_media_empty_body">Lisa sellest telefonist MP4-, MOV- või M4V-faile. Need kopeeritakse rakendusse, nii et need mängivad ka ilma võrguta.</string>
     <string name="local_media_unsupported">Selles seadmes ei saa videoid salvestada.</string>
@@ -1592,5 +1607,7 @@
     <string name="local_media_delete_title">Kas kustutada video?</string>
     <string name="local_media_delete_body">“%1$s” eemaldatakse sellest telefonist.</string>
     <string name="local_media_cd_loop">Kordus</string>
+    <string name="local_media_fix_sideways">Paranda külili video</string>
+    <string name="local_media_fixing_sideways">Parandamine… %1$d%</string>
     <string name="local_media_cd_delete">Kustuta video</string>
 </resources>

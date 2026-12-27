@@ -314,7 +314,7 @@
     <string name="media_target_url">Tīkla URL</string>
     <string name="media_target_none">Izvēlieties avotu zemāk, lai nosūtītu multividi</string>
     <string name="media_load_label">IELĀDĒT MULTIVIDI</string>
-    <string name="media_uploading_percent">Augšupielādē… %1$d%%</string>
+    <string name="media_uploading_percent">Augšupielādē… %1$d%</string>
     <string name="media_choose_file">Izvēlieties video vai audio failu</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Augšupielādes datorā ir izslēgtas</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Atveriet Vadības centru, pieskarieties Ekrāna spoguļošana un izvēlieties savu Apple TV vai televizoru ar AirPlay (daudzi Samsung, LG, Sony un Vizio modeļi). Tālrunim un televizoram jābūt vienā Wi‑Fi tīklā. Slaids pāriet uz televizoru, bet vadība paliek tālrunī. Ja televizora nav sarakstā, izmantojiet USB-C vai Lightning adapteri.</string>
     <string name="outputs_hint_cast">Pavelciet uz leju no ekrāna augšmalas, pieskarieties Apraide (vai Ekrāna apraide) un izvēlieties savu Chromecast. Slaids pāriet uz televizoru, bet vadība paliek tālrunī. Der arī HDMI vai USB-C adapteris.</string>
     <string name="outputs_open_cast_settings">Atvērt apraides iestatījumus</string>
+    <string name="outputs_cast_choose">Izvēlēties televizoru</string>
+    <string name="outputs_cast_stop">Pārtraukt apraidi</string>
+    <string name="outputs_cast_tv">Televizors</string>
+    <string name="outputs_cast_hint">Chromecast vai televizors ar Google Cast</string>
+    <string name="outputs_cast_connecting">Notiek savienošana…</string>
+    <string name="outputs_cast_failed">Neizdevās izveidot savienojumu. Pārbaudiet, vai televizors ir ieslēgts un tajā pašā Wi‑Fi tīklā.</string>
+    <string name="outputs_other_ways">Citi savienojuma veidi</string>
+    <string name="outputs_cable">Kabelis</string>
+    <string name="outputs_cable_hint">Pievienojiet HDMI vai USB-C adapteri</string>
+    <string name="outputs_browser">Tīmekļa pārlūks</string>
+    <string name="outputs_browser_hint">Atveriet datorā vai citā televizorā</string>
+    <string name="outputs_tv_app">ChurchPresenter televizorā</string>
+    <string name="outputs_tv_app_hint">Tikai Android TV un Google TV</string>
+    <string name="outputs_not_listed">Televizora nav sarakstā?</string>
+    <string name="outputs_not_listed_hint">Tā vietā spoguļojiet šī tālruņa ekrānu</string>
     <string name="outputs_state_attached">Pievienots</string>
     <string name="outputs_state_waiting">Gaida ekrānu</string>
     <string name="outputs_state_off">Izslēgts</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Pievienot video</string>
     <string name="local_media_from_photos">No Fotoattēliem</string>
     <string name="local_media_from_files">No Failiem</string>
-    <string name="local_media_importing">Pievieno video… %1$d%%</string>
+    <string name="local_media_importing">Pievieno video… %1$d%</string>
     <string name="local_media_empty_title">Vēl nav video</string>
     <string name="local_media_empty_body">Pievienojiet MP4, MOV vai M4V failus no šī tālruņa. Tie tiek nokopēti lietotnē, tāpēc atskaņojas bez tīkla.</string>
     <string name="local_media_unsupported">Šajā ierīcē nevar saglabāt video.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Dzēst video?</string>
     <string name="local_media_delete_body">“%1$s” tiks noņemts no šī tālruņa.</string>
     <string name="local_media_cd_loop">Atkārtot</string>
+    <string name="local_media_fix_sideways">Izlabot uz sāniem pagrieztu video</string>
+    <string name="local_media_fixing_sideways">Notiek labošana… %1$d%</string>
     <string name="local_media_cd_delete">Dzēst video</string>
 </resources>

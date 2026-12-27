@@ -28,6 +28,7 @@ import com.church.presenter.churchpresentermobile.model.SlideKind
 import com.church.presenter.churchpresentermobile.present.AudioOutput
 import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.VideoFiles
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.present.cueFor
@@ -43,6 +44,7 @@ import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.tagged
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
+import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.MusicState
 import com.church.presenter.churchpresentermobile.viewmodel.MusicViewModel
@@ -310,5 +312,107 @@ class LocalMediaChangingTest {
 
         assertEquals(loaded, transport.state.value.seq, "the video was loaded again")
         assertTrue(exists(LocalPhotosTags.photo("p0")))
+    }
+
+    @Composable
+    private fun Halves(
+        videos: LocalMediaViewModel,
+        library: VideoLibrary,
+        schedule: (LocalVideo) -> Unit,
+        music: MusicViewModel,
+    ) {
+        Column {
+            LocalVideoList(videos, library, schedule, canCast = true)
+            MusicControls(music)
+        }
+    }
+
+    @Test
+    fun theVideosAndTheMusicStayAsTheyAreWhileTheRestOfTheScreenChanges() = runComposeUiTest {
+        val library = videoLibraryWith("Welcome", "Countdown")
+        val transport = VideoTransport(clock = { 0L })
+        val videos = LocalMediaViewModel(library, transport, StandaloneFixture().engine)
+        val music = MusicViewModel(musicLibrary(), FakeAudioOutput(), presenter = null)
+        var elsewhere by mutableStateOf("before")
+        val scheduled = mutableListOf<String>()
+        val schedule: (LocalVideo) -> Unit = { scheduled += it.id }
+        showThemed {
+            Column {
+                Text(elsewhere)
+                Halves(videos, library, schedule, music)
+            }
+        }
+        runOnIdle { music.addFiles(listOf(pickedSong("one.mp3"))) }
+        awaitThat { exists(LocalPhotosTags.track("t0.mp3")) }
+        click(VideoTags.row("v0"))
+        awaitThat { transport.state.value.video?.id == "v0" }
+        runOnIdle { videos.onAction(VideoAction.ToggleLoop) }
+        awaitThat { isShowing("∞") }
+
+        elsewhere = "after"
+        awaitThat { isShowing("after") }
+        click(VideoTags.schedule("v1"))
+        click(LocalPhotosTags.MUSIC_PLAY)
+        awaitThat { exists(LocalPhotosTags.MUSIC_STOP) }
+
+        assertEquals(listOf("v1"), scheduled)
+        assertEquals("v0", transport.state.value.video?.id)
+    }
+
+    @Test
+    fun whereTheFilePickerListsTheCameraRollAddVideoOpensItStraightAway() = runComposeUiTest {
+        var progress by mutableStateOf<Float?>(null)
+        var fixing by mutableStateOf<Float?>(null)
+        var asks by mutableStateOf(false)
+        showThemed {
+            Column {
+                AddVideoButton(progress, onPicked = {}, onPickError = {}, asksWhere = asks, fixProgress = fixing)
+            }
+        }
+        click(VideoTags.ADD)
+        waitForIdle()
+        assertFalse(exists(VideoTags.ADD_FROM_PHOTOS))
+
+        progress = 1f
+        awaitThat { isShowing("100") }
+        fixing = 0.4f
+        awaitThat { isShowing("40") }
+        tagged(VideoTags.ADD).assertIsNotEnabled()
+
+        progress = null
+        fixing = null
+        asks = true
+        waitForIdle()
+        click(VideoTags.ADD)
+        awaitThat { exists(VideoTags.ADD_FROM_PHOTOS) }
+    }
+
+    @Test
+    fun closingThePickerWithNothingChosenAddsNothing() {
+        val added = mutableListOf<String>()
+        val answer = onlyWhenPicked { added += it.fileName }
+
+        answer(null)
+        answer(pickedSong("clip.mp4"))
+
+        assertEquals(listOf("clip.mp4"), added)
+    }
+
+    @Test
+    fun whatTheScheduleOpensIsShownEvenWhenNobodyAsksToBeTold() = runComposeUiTest {
+        val library = videoLibraryWith("Welcome", "Countdown")
+        val transport = VideoTransport(clock = { 0L })
+        val engine = StandaloneFixture().engine
+        val photos = photoLibraryWith(2)
+        showThemed {
+            Column(Modifier.size(600.dp, 1600.dp)) {
+                Box(Modifier.weight(1f)) { LocalMediaScreen(library, transport, engine, openVideoId = "v1") }
+                Box(Modifier.weight(1f)) { LocalPhotosScreen(photos, engine, openPhotoId = "p1") }
+            }
+        }
+
+        awaitThat { transport.state.value.video?.id == "v1" }
+        assertTrue(exists(LocalPhotosTags.photo("p1")))
+        assertEquals(SlideKind.BLANK, engine.currentSlide.value.kind, "opening is not projecting")
     }
 }

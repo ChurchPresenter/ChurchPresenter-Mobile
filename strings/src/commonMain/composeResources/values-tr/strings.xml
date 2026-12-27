@@ -314,7 +314,7 @@
     <string name="media_target_url">Ağ URL'si</string>
     <string name="media_target_none">Medya göndermek için aşağıdan bir kaynak seçin</string>
     <string name="media_load_label">MEDYA YÜKLE</string>
-    <string name="media_uploading_percent">Yükleniyor… %%%1$d</string>
+    <string name="media_uploading_percent">Yükleniyor… %%1$d</string>
     <string name="media_choose_file">Bir video veya ses dosyası seçin</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Yüklemeler bilgisayarda kapalı</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Denetim Merkezi'ni açın, Ekran Yansıtma'ya dokunun ve Apple TV'nizi ya da AirPlay destekli bir TV'yi (birçok Samsung, LG, Sony ve Vizio modeli) seçin. Telefon ve TV aynı Wi‑Fi ağında olmalıdır. Slayt TV'ye geçer, kumanda telefonunuzda kalır. TV'niz listede yoksa USB-C ya da Lightning adaptörü kullanın.</string>
     <string name="outputs_hint_cast">Ekranın üstünden aşağı kaydırın, Yayınla'ya (ya da Ekran yayını) dokunun ve Chromecast'inizi seçin. Slayt TV'ye geçer, kumanda telefonunuzda kalır. HDMI ya da USB-C adaptörü de işe yarar.</string>
     <string name="outputs_open_cast_settings">Yayın ayarlarını aç</string>
+    <string name="outputs_cast_choose">TV seç</string>
+    <string name="outputs_cast_stop">Yayını durdur</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast ya da Google Cast özellikli bir TV</string>
+    <string name="outputs_cast_connecting">Bağlanıyor…</string>
+    <string name="outputs_cast_failed">Bağlanılamadı. TV’nin açık ve aynı Wi‑Fi ağında olduğunu kontrol edin.</string>
+    <string name="outputs_other_ways">Diğer bağlantı yolları</string>
+    <string name="outputs_cable">Kablo</string>
+    <string name="outputs_cable_hint">HDMI ya da USB-C adaptörü bağlayın</string>
+    <string name="outputs_browser">Web tarayıcısı</string>
+    <string name="outputs_browser_hint">Bilgisayarda ya da başka bir TV’de açın</string>
+    <string name="outputs_tv_app">TV’de ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">Yalnızca Android TV ve Google TV için</string>
+    <string name="outputs_not_listed">TV listede yok mu?</string>
+    <string name="outputs_not_listed_hint">Bunun yerine bu telefonun ekranını yansıtın</string>
     <string name="outputs_state_attached">Bağlı</string>
     <string name="outputs_state_waiting">Ekran bekleniyor</string>
     <string name="outputs_state_off">Kapalı</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Video ekle</string>
     <string name="local_media_from_photos">Fotoğraflar’dan</string>
     <string name="local_media_from_files">Dosyalar’dan</string>
-    <string name="local_media_importing">Video ekleniyor… %1$d%%</string>
+    <string name="local_media_importing">Video ekleniyor… %1$d%</string>
     <string name="local_media_empty_title">Henüz video yok</string>
     <string name="local_media_empty_body">Bu telefondan MP4, MOV veya M4V dosyaları ekleyin. Uygulamaya kopyalanırlar, bu yüzden ağ olmadan oynatılırlar.</string>
     <string name="local_media_unsupported">Videolar bu cihazda saklanamıyor.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Video silinsin mi?</string>
     <string name="local_media_delete_body">“%1$s” bu telefondan kaldırılacak.</string>
     <string name="local_media_cd_loop">Döngü</string>
+    <string name="local_media_fix_sideways">Yan duran videoyu düzelt</string>
+    <string name="local_media_fixing_sideways">Düzeltiliyor… %1$d%</string>
     <string name="local_media_cd_delete">Videoyu sil</string>
 </resources>

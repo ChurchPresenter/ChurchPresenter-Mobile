@@ -314,7 +314,7 @@
     <string name="media_target_url">Сеткавы URL</string>
     <string name="media_target_none">Выберыце крыніцу ніжэй, каб адправіць медыя</string>
     <string name="media_load_label">ЗАГРУЗІЦЬ МЕДЫЯ</string>
-    <string name="media_uploading_percent">Загрузка… %1$d%%</string>
+    <string name="media_uploading_percent">Загрузка… %1$d%</string>
     <string name="media_choose_file">Выберыце відэа- ці аўдыяфайл</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Загрузка адключана на камп'ютары</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Адкрыйце Пункт кіравання, націсніце Паўтор экрана і выберыце свой Apple TV або тэлевізар з AirPlay (ён ёсць у многіх Samsung, LG, Sony і Vizio). Тэлефон і тэлевізар павінны быць у адной сетцы Wi‑Fi. Слайд перамесціцца на тэлевізар, а кіраванне застанецца на тэлефоне. Калі тэлевізара няма ў спісе, падключыце адаптар USB-C або Lightning.</string>
     <string name="outputs_hint_cast">Правядзіце ўніз ад верхняга краю экрана, націсніце Трансляцыя (або Трансляцыя экрана) і выберыце свой Chromecast. Слайд перамесціцца на тэлевізар, а кіраванне застанецца на тэлефоне. Таксама падыдзе адаптар HDMI або USB-C.</string>
     <string name="outputs_open_cast_settings">Адкрыць налады трансляцыі</string>
+    <string name="outputs_cast_choose">Выбраць тэлевізар</string>
+    <string name="outputs_cast_stop">Спыніць трансляцыю</string>
+    <string name="outputs_cast_tv">Тэлевізар</string>
+    <string name="outputs_cast_hint">Chromecast або тэлевізар з Google Cast</string>
+    <string name="outputs_cast_connecting">Падключэнне…</string>
+    <string name="outputs_cast_failed">Не ўдалося падключыцца. Праверце, ці ўключаны тэлевізар і ці ў той жа ён сетцы Wi‑Fi.</string>
+    <string name="outputs_other_ways">Іншыя спосабы падключэння</string>
+    <string name="outputs_cable">Кабель</string>
+    <string name="outputs_cable_hint">Падключыце адаптар HDMI або USB-C</string>
+    <string name="outputs_browser">Вэб-браўзер</string>
+    <string name="outputs_browser_hint">Адкрыйце на камп’ютары або іншым тэлевізары</string>
+    <string name="outputs_tv_app">ChurchPresenter на тэлевізары</string>
+    <string name="outputs_tv_app_hint">Толькі для Android TV і Google TV</string>
+    <string name="outputs_not_listed">Тэлевізара няма ў спісе?</string>
+    <string name="outputs_not_listed_hint">Паказаць замест гэтага экран тэлефона</string>
     <string name="outputs_state_attached">Падключаны</string>
     <string name="outputs_state_waiting">Чаканне экрана</string>
     <string name="outputs_state_off">Выключаны</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Дадаць відэа</string>
     <string name="local_media_from_photos">З Фота</string>
     <string name="local_media_from_files">З Файлаў</string>
-    <string name="local_media_importing">Даданне відэа… %1$d%%</string>
+    <string name="local_media_importing">Даданне відэа… %1$d%</string>
     <string name="local_media_empty_title">Пакуль няма відэа</string>
     <string name="local_media_empty_body">Дадайце файлы MP4, MOV або M4V з гэтага тэлефона. Яны капіруюцца ў праграму, таму прайграюцца без сеткі.</string>
     <string name="local_media_unsupported">На гэтай прыладзе нельга захоўваць відэа.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Выдаліць відэа?</string>
     <string name="local_media_delete_body">«%1$s» будзе выдалена з гэтага тэлефона.</string>
     <string name="local_media_cd_loop">Цыклам</string>
+    <string name="local_media_fix_sideways">Выправіць відэа, павернутае набок</string>
+    <string name="local_media_fixing_sideways">Выпраўленне… %1$d%</string>
     <string name="local_media_cd_delete">Выдаліць відэа</string>
 </resources>

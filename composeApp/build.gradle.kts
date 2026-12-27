@@ -949,6 +949,12 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 21
         versionName = "1.0.21"
+        // Which page a Cast TV opens: `cast.app.id` in local.properties, or the CAST_APP_ID secret in a
+        // store build. Without either, Google Cast is left out of the app.
+        val castAppId = rootProject.file("local.properties").takeIf { it.exists() }
+            ?.let { file -> Properties().apply { file.inputStream().use(::load) }.getProperty("cast.app.id") }
+            ?: providers.environmentVariable("CAST_APP_ID").orNull
+        manifestPlaceholders["castAppId"] = castAppId.orEmpty().trim()
     }
     testOptions {
         // Let commonTest run on the Android unit-test JVM (used by the best-effort
@@ -994,6 +1000,11 @@ android {
     }
 
     buildTypes {
+        // -PsideBySide installs a test build next to the store app instead of over it, which Android refuses
+        // to do without deleting the store app and everything saved in it.
+        if (providers.gradleProperty("sideBySide").isPresent) {
+            getByName("debug") { applicationIdSuffix = ".trial" }
+        }
         getByName("debug") {
             // Makes AGP run the unit tests under the JaCoCo agent, which is what
             // writes the .exec file jacocoTestReport reads.

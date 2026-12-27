@@ -34,12 +34,20 @@
 			exceptions = (
 				F8BF9EACF8A2B98174F00E62 /* Exceptions for "iosApp" folder in "iosApp" target */,
 			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
 			path = iosApp;
 			sourceTree = "<group>";
 		};
 		FD642F26635AEDE948A3882F /* Configuration */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = Configuration;
 			sourceTree = "<group>";
@@ -108,6 +116,7 @@
 				0512CE472E30CE1B6C82B974 /* Frameworks */,
 				E79D9947FB2792877CA48B68 /* Resources */,
 				D3D7BE9F10E1E79798E7E9DE /* [CP] Embed Pods Frameworks */,
+				63CB4867EE6135D994FF18CC /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -188,6 +197,23 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		63CB4867EE6135D994FF18CC /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		76DBC44F11A793C1B4615EA3 /* Compile Kotlin Framework */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -205,7 +231,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-				shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n# Clear code-sign identity so Kotlin/Native skips codesigning the framework.\n# xcodebuild re-signs all embedded frameworks during the archive step anyway.\nexport EXPANDED_CODE_SIGN_IDENTITY=\"\"\nexport EXPANDED_CODE_SIGN_IDENTITY_NAME=\"\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode --stacktrace\n";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n# Clear code-sign identity so Kotlin/Native skips codesigning the framework.\n# xcodebuild re-signs all embedded frameworks during the archive step anyway.\nexport EXPANDED_CODE_SIGN_IDENTITY=\"\"\nexport EXPANDED_CODE_SIGN_IDENTITY_NAME=\"\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode --stacktrace\n";
 		};
 		D3D7BE9F10E1E79798E7E9DE /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;

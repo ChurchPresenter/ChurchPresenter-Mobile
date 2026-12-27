@@ -9,6 +9,7 @@ import com.church.presenter.churchpresentermobile.getPlatform
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
 import com.church.presenter.churchpresentermobile.present.SinkStatus
+import com.church.presenter.churchpresentermobile.present.sink.CAST_SINK_ID
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
 import com.church.presenter.churchpresentermobile.ui.DesktopAddressFields
 import com.church.presenter.churchpresentermobile.ui.QrScanButton
@@ -54,6 +55,7 @@ private fun LocalMediaTab(scope: ShellScope, pane: PaneActions) {
         onVideoOpened = { pending.localVideoId = null },
         onAddToSchedule = scope.dependencies.stores.serviceOrder::add,
         phoneSoundAvailable = !soundIsOnTheDisplay(getPlatform().os, outputs),
+        canCast = outputs.any { it.id == CAST_SINK_ID },
         twoPane = scope.window.twoPane,
         onMenu = pane.onMenu,
         onSettings = pane.onSettings,

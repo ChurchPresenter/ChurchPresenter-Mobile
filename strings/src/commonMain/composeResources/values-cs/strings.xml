@@ -314,7 +314,7 @@
     <string name="media_target_url">Síťová URL</string>
     <string name="media_target_none">Vyberte níže zdroj pro odeslání médií</string>
     <string name="media_load_label">NAČÍST MÉDIA</string>
-    <string name="media_uploading_percent">Nahrávání… %1$d%%</string>
+    <string name="media_uploading_percent">Nahrávání… %1$d%</string>
     <string name="media_choose_file">Vyberte video nebo zvukový soubor</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Nahrávání je na počítači vypnuto</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Otevřete Ovládací centrum, klepněte na Zrcadlení obrazovky a vyberte svou Apple TV nebo televizi s AirPlay (má ho mnoho modelů Samsung, LG, Sony a Vizio). Telefon a televize musí být na stejné Wi‑Fi. Snímek se přesune na televizi a ovládání zůstane na telefonu. Pokud televize v seznamu není, použijte adaptér USB-C nebo Lightning.</string>
     <string name="outputs_hint_cast">Přejeďte prstem dolů z horního okraje obrazovky, klepněte na Odeslat (nebo Odeslat obrazovku) a vyberte svůj Chromecast. Snímek se přesune na televizi a ovládání zůstane na telefonu. Funguje i adaptér HDMI nebo USB-C.</string>
     <string name="outputs_open_cast_settings">Otevřít nastavení odesílání</string>
+    <string name="outputs_cast_choose">Vybrat televizi</string>
+    <string name="outputs_cast_stop">Ukončit odesílání</string>
+    <string name="outputs_cast_tv">Televize</string>
+    <string name="outputs_cast_hint">Chromecast nebo televize s Google Cast</string>
+    <string name="outputs_cast_connecting">Připojování…</string>
+    <string name="outputs_cast_failed">Připojení se nezdařilo. Zkontrolujte, zda je televize zapnutá a ve stejné síti Wi‑Fi.</string>
+    <string name="outputs_other_ways">Další způsoby připojení</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Připojte adaptér HDMI nebo USB-C</string>
+    <string name="outputs_browser">Webový prohlížeč</string>
+    <string name="outputs_browser_hint">Otevřete na počítači nebo jiné televizi</string>
+    <string name="outputs_tv_app">ChurchPresenter na televizi</string>
+    <string name="outputs_tv_app_hint">Pouze pro Android TV a Google TV</string>
+    <string name="outputs_not_listed">Televize není v seznamu?</string>
+    <string name="outputs_not_listed_hint">Místo toho zrcadlete obrazovku telefonu</string>
     <string name="outputs_state_attached">Připojeno</string>
     <string name="outputs_state_waiting">Čeká se na obrazovku</string>
     <string name="outputs_state_off">Vypnuto</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Přidat video</string>
     <string name="local_media_from_photos">Z Fotek</string>
     <string name="local_media_from_files">Ze Souborů</string>
-    <string name="local_media_importing">Přidávání videa… %1$d%%</string>
+    <string name="local_media_importing">Přidávání videa… %1$d%</string>
     <string name="local_media_empty_title">Zatím žádná videa</string>
     <string name="local_media_empty_body">Přidejte soubory MP4, MOV nebo M4V z tohoto telefonu. Zkopírují se do aplikace, takže se přehrají i bez sítě.</string>
     <string name="local_media_unsupported">Videa nelze v tomto zařízení ukládat.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Smazat video?</string>
     <string name="local_media_delete_body">„%1$s“ bude z tohoto telefonu odstraněno.</string>
     <string name="local_media_cd_loop">Ve smyčce</string>
+    <string name="local_media_fix_sideways">Opravit video otočené na bok</string>
+    <string name="local_media_fixing_sideways">Opravuje se… %1$d%</string>
     <string name="local_media_cd_delete">Smazat video</string>
 </resources>

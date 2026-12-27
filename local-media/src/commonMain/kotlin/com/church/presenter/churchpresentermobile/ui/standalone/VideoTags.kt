@@ -12,6 +12,7 @@ object VideoTags {
     const val TITLE = "localMedia:title"
     const val STATUS = "localMedia:status"
     const val LOOP = "localMedia:loop"
+    const val FIX_SIDEWAYS = "localMedia:fixSideways"
     const val BLANK = "localMedia:blank"
     const val CLEAR = "localMedia:clear"
     const val LIVE = "localMedia:live"

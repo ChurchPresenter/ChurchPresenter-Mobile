@@ -314,7 +314,7 @@
     <string name="media_target_url">ネットワーク URL</string>
     <string name="media_target_none">メディアを送るには下からソースを選んでください</string>
     <string name="media_load_label">メディアを読み込む</string>
-    <string name="media_uploading_percent">アップロード中… %1$d%%</string>
+    <string name="media_uploading_percent">アップロード中… %1$d%</string>
     <string name="media_choose_file">動画または音声ファイルを選択</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">パソコン側でアップロードが無効です</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">コントロールセンターを開き、「画面ミラーリング」をタップして Apple TV または AirPlay 対応テレビ（Samsung、LG、Sony、Vizio の多くの機種）を選択してください。端末とテレビを同じ Wi‑Fi に接続してください。スライドはテレビに表示され、操作は端末に残ります。テレビが一覧に出ない場合は、USB-C または Lightning アダプターを使ってください。</string>
     <string name="outputs_hint_cast">画面上部から下にスワイプし、「キャスト」（または「画面のキャスト」）をタップして Chromecast を選択してください。スライドはテレビに表示され、操作は端末に残ります。HDMI または USB-C アダプターも使えます。</string>
     <string name="outputs_open_cast_settings">キャスト設定を開く</string>
+    <string name="outputs_cast_choose">テレビを選択</string>
+    <string name="outputs_cast_stop">キャストを停止</string>
+    <string name="outputs_cast_tv">テレビ</string>
+    <string name="outputs_cast_hint">Chromecast、または Google Cast 対応テレビ</string>
+    <string name="outputs_cast_connecting">接続中…</string>
+    <string name="outputs_cast_failed">接続できませんでした。テレビの電源が入っていて、同じ Wi‑Fi に接続されているか確認してください。</string>
+    <string name="outputs_other_ways">その他の接続方法</string>
+    <string name="outputs_cable">ケーブル</string>
+    <string name="outputs_cable_hint">HDMI または USB-C アダプターを接続</string>
+    <string name="outputs_browser">ウェブブラウザ</string>
+    <string name="outputs_browser_hint">パソコンや別のテレビで開く</string>
+    <string name="outputs_tv_app">テレビの ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">Android TV と Google TV 専用</string>
+    <string name="outputs_not_listed">テレビが表示されない場合</string>
+    <string name="outputs_not_listed_hint">代わりにこの端末の画面をミラーリング</string>
     <string name="outputs_state_attached">接続済み</string>
     <string name="outputs_state_waiting">画面を待機中</string>
     <string name="outputs_state_off">オフ</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">動画を追加</string>
     <string name="local_media_from_photos">写真から</string>
     <string name="local_media_from_files">ファイルから</string>
-    <string name="local_media_importing">動画を追加中… %1$d%%</string>
+    <string name="local_media_importing">動画を追加中… %1$d%</string>
     <string name="local_media_empty_title">まだ動画がありません</string>
     <string name="local_media_empty_body">このスマートフォンから MP4、MOV、M4V ファイルを追加します。アプリ内にコピーされるため、ネットワークなしで再生できます。</string>
     <string name="local_media_unsupported">この端末には動画を保存できません。</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">動画を削除しますか？</string>
     <string name="local_media_delete_body">「%1$s」はこのスマートフォンから削除されます。</string>
     <string name="local_media_cd_loop">ループ</string>
+    <string name="local_media_fix_sideways">横向きの動画を直す</string>
+    <string name="local_media_fixing_sideways">修正中… %1$d%</string>
     <string name="local_media_cd_delete">動画を削除</string>
 </resources>

@@ -17,7 +17,7 @@ private const val TAG = "VideoFiles"
 /** Bytes moved per read while copying a picked video in. */
 private const val COPY_CHUNK_BYTES = 256 * 1024
 
-actual fun createVideoFiles(): VideoFiles? = videoStorageDirectory()?.let(::MobileVideoFiles)
+actual fun createVideoFiles(): VideoFiles? = videoStorageDirectory()?.let { MobileVideoFiles(it) }
 
 /**
  * Videos as files in the app's private storage, shared by Android and iOS.
@@ -30,7 +30,11 @@ actual fun createVideoFiles(): VideoFiles? = videoStorageDirectory()?.let(::Mobi
  * `internal` rather than private so its copy, range and cleanup paths can be
  * tested against a real temporary folder.
  */
-internal class MobileVideoFiles(private val root: String) : VideoFiles {
+internal class MobileVideoFiles(
+    private val root: String,
+    /** The platform's converter; replaced by tests, which have no encoder. */
+    private val convert: suspend (from: String, to: String, onProgress: (Float) -> Unit) -> Unit = ::standVideoUp,
+) : VideoFiles {
 
     private fun path(name: String) = Path(root, name)
 
@@ -79,6 +83,18 @@ internal class MobileVideoFiles(private val root: String) : VideoFiles {
         runCatching { probeVideoFile(pathOf(name), pathOf(thumbName)) }
             .onFailure { Logger.e(TAG, "probe '$name' failed: ${it.message}") }
             .getOrNull()
+
+    override val canStandUp: Boolean get() = canStandVideosUp
+
+    override suspend fun standUp(name: String, target: String, onProgress: (Float) -> Unit) {
+        val partial = Path(root, "$target.part")
+        try {
+            convert(pathOf(name), partial.toString(), onProgress)
+            SystemFileSystem.atomicMove(partial, path(target))
+        } finally {
+            SystemFileSystem.delete(partial, mustExist = false)
+        }
+    }
 
     override fun pathOf(name: String): String = path(name).toString()
 

@@ -141,8 +141,11 @@ fun DisplaySettingsPage(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing12)) {
-        OutputTargetsContent(sinks, Modifier.testTag(StandaloneTags.DISPLAY_OUTPUTS))
-        TvPicker(source = phoneSource(sinks, settings.reportedDeviceName))
+        OutputTargetsContent(
+            sinks = sinks,
+            modifier = Modifier.testTag(StandaloneTags.DISPLAY_OUTPUTS),
+            tvApp = { TvPicker(source = phoneSource(sinks, settings.reportedDeviceName)) },
+        )
         LookHeader(onOpenAdvanced = { showLook = true })
         LookPresets(
             presets = viewModel.presets,

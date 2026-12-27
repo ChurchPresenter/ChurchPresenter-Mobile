@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
 import com.church.presenter.churchpresentermobile.ui.standalone.CuePlayer
 import com.church.presenter.churchpresentermobile.ui.standalone.phoneOutput
+import io.mockk.clearMocks
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -238,6 +239,21 @@ class CuePlayerTest {
 
         verify { player.setPreferredDevice(headphones) }
         assertEquals(headphones, phoneOutput(outputs))
+    }
+
+    @Test
+    fun `a silent preview is not kept on the phone's speaker`() {
+        val p = cuePlayer()
+        p.open(VideoCue(playing = true), muted = true, soundOnDevice = true)
+        verify(exactly = 0) { player.setPreferredDevice(speaker) }
+
+        p.update(view, URL, VideoCue(playing = true), false, true)
+        verify(exactly = 1) { player.setPreferredDevice(speaker) }
+
+        clearMocks(player, answers = false)
+        p.update(view, URL, VideoCue(playing = true), true, true)
+        verify { player.setPreferredDevice(null) }
+        verify(exactly = 0) { player.setPreferredDevice(speaker) }
     }
 
     @Test

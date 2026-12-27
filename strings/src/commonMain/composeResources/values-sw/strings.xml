@@ -314,7 +314,7 @@
     <string name="media_target_url">URL ya mtandao</string>
     <string name="media_target_none">Chagua chanzo hapa chini ili kutuma media</string>
     <string name="media_load_label">PAKIA MEDIA</string>
-    <string name="media_uploading_percent">Inapakia… %1$d%%</string>
+    <string name="media_uploading_percent">Inapakia… %1$d%</string>
     <string name="media_choose_file">Chagua faili ya video au sauti</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Upakiaji umezimwa kwenye kompyuta</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Fungua Kituo cha Udhibiti, gusa Uakisi wa Skrini, kisha chagua Apple TV yako au TV yenye AirPlay (modeli nyingi za Samsung, LG, Sony na Vizio). Simu na TV lazima ziwe kwenye Wi‑Fi moja. Slaidi huhamia kwenye TV na kidhibiti hubaki kwenye simu yako. Kama TV yako haipo kwenye orodha, tumia adapta ya USB-C au Lightning.</string>
     <string name="outputs_hint_cast">Telezesha chini kutoka juu ya skrini, gusa Tuma (au Tuma skrini), kisha chagua Chromecast yako. Slaidi huhamia kwenye TV na kidhibiti hubaki kwenye simu yako. Adapta ya HDMI au USB-C pia inafanya kazi.</string>
     <string name="outputs_open_cast_settings">Fungua mipangilio ya kutuma</string>
+    <string name="outputs_cast_choose">Chagua TV</string>
+    <string name="outputs_cast_stop">Acha kutuma</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast, au TV yenye Google Cast</string>
+    <string name="outputs_cast_connecting">Inaunganisha…</string>
+    <string name="outputs_cast_failed">Imeshindwa kuunganisha. Hakikisha TV imewashwa na iko kwenye Wi‑Fi ileile.</string>
+    <string name="outputs_other_ways">Njia nyingine za kuunganisha</string>
+    <string name="outputs_cable">Kebo</string>
+    <string name="outputs_cable_hint">Unganisha adapta ya HDMI au USB-C</string>
+    <string name="outputs_browser">Kivinjari cha wavuti</string>
+    <string name="outputs_browser_hint">Fungua kwenye kompyuta au TV nyingine</string>
+    <string name="outputs_tv_app">ChurchPresenter kwenye TV</string>
+    <string name="outputs_tv_app_hint">Kwa Android TV na Google TV pekee</string>
+    <string name="outputs_not_listed">TV haipo kwenye orodha?</string>
+    <string name="outputs_not_listed_hint">Badala yake, onyesha skrini ya simu hii</string>
     <string name="outputs_state_attached">Imeunganishwa</string>
     <string name="outputs_state_waiting">Inasubiri skrini</string>
     <string name="outputs_state_off">Imezimwa</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Ongeza video</string>
     <string name="local_media_from_photos">Kutoka Picha</string>
     <string name="local_media_from_files">Kutoka Faili</string>
-    <string name="local_media_importing">Inaongeza video… %1$d%%</string>
+    <string name="local_media_importing">Inaongeza video… %1$d%</string>
     <string name="local_media_empty_title">Bado hakuna video</string>
     <string name="local_media_empty_body">Ongeza faili za MP4, MOV au M4V kutoka simu hii. Zinanakiliwa ndani ya programu, kwa hiyo zinacheza bila mtandao.</string>
     <string name="local_media_unsupported">Video haziwezi kuhifadhiwa kwenye kifaa hiki.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Futa video?</string>
     <string name="local_media_delete_body">“%1$s” itaondolewa kwenye simu hii.</string>
     <string name="local_media_cd_loop">Rudia</string>
+    <string name="local_media_fix_sideways">Rekebisha video iliyolala upande</string>
+    <string name="local_media_fixing_sideways">Inarekebisha… %1$d%</string>
     <string name="local_media_cd_delete">Futa video</string>
 </resources>

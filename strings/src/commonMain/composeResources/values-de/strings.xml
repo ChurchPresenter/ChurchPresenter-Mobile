@@ -314,7 +314,7 @@
     <string name="media_target_url">Netzwerk-URL</string>
     <string name="media_target_none">Wählen Sie unten eine Quelle, um Medien zu senden</string>
     <string name="media_load_label">MEDIEN LADEN</string>
-    <string name="media_uploading_percent">Wird hochgeladen… %1$d%%</string>
+    <string name="media_uploading_percent">Wird hochgeladen… %1$d%</string>
     <string name="media_choose_file">Video- oder Audiodatei auswählen</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Uploads sind auf dem Desktop deaktiviert</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Öffnen Sie das Kontrollzentrum, tippen Sie auf Bildschirmsynchronisierung und wählen Sie Ihr Apple TV oder einen Fernseher mit AirPlay (viele Modelle von Samsung, LG, Sony und Vizio). Telefon und Fernseher müssen im selben WLAN sein. Die Folie erscheint auf dem Fernseher, die Steuerung bleibt auf Ihrem Telefon. Wenn Ihr Fernseher nicht in der Liste steht, verwenden Sie einen USB-C- oder Lightning-Adapter.</string>
     <string name="outputs_hint_cast">Wischen Sie vom oberen Bildschirmrand nach unten, tippen Sie auf Streamen (oder Bildschirm übertragen) und wählen Sie Ihren Chromecast. Die Folie erscheint auf dem Fernseher, die Steuerung bleibt auf Ihrem Telefon. Ein HDMI- oder USB-C-Adapter funktioniert auch.</string>
     <string name="outputs_open_cast_settings">Streaming-Einstellungen öffnen</string>
+    <string name="outputs_cast_choose">Fernseher auswählen</string>
+    <string name="outputs_cast_stop">Streamen beenden</string>
+    <string name="outputs_cast_tv">Fernseher</string>
+    <string name="outputs_cast_hint">Chromecast oder ein Fernseher mit Google Cast</string>
+    <string name="outputs_cast_connecting">Verbindung wird hergestellt…</string>
+    <string name="outputs_cast_failed">Verbindung fehlgeschlagen. Prüfen Sie, ob der Fernseher eingeschaltet und im selben WLAN ist.</string>
+    <string name="outputs_other_ways">Weitere Verbindungsmöglichkeiten</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">HDMI- oder USB-C-Adapter anschließen</string>
+    <string name="outputs_browser">Webbrowser</string>
+    <string name="outputs_browser_hint">Auf einem Computer oder anderen Fernseher öffnen</string>
+    <string name="outputs_tv_app">ChurchPresenter auf dem Fernseher</string>
+    <string name="outputs_tv_app_hint">Nur für Android TV und Google TV</string>
+    <string name="outputs_not_listed">Fernseher nicht aufgeführt?</string>
+    <string name="outputs_not_listed_hint">Stattdessen den Telefonbildschirm spiegeln</string>
     <string name="outputs_state_attached">Verbunden</string>
     <string name="outputs_state_waiting">Warte auf einen Bildschirm</string>
     <string name="outputs_state_off">Aus</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Video hinzufügen</string>
     <string name="local_media_from_photos">Aus Fotos</string>
     <string name="local_media_from_files">Aus Dateien</string>
-    <string name="local_media_importing">Video wird hinzugefügt… %1$d%%</string>
+    <string name="local_media_importing">Video wird hinzugefügt… %1$d%</string>
     <string name="local_media_empty_title">Noch keine Videos</string>
     <string name="local_media_empty_body">Fügen Sie MP4-, MOV- oder M4V-Dateien von diesem Telefon hinzu. Sie werden in die App kopiert und laufen daher ohne Netzwerk.</string>
     <string name="local_media_unsupported">Videos können auf diesem Gerät nicht gespeichert werden.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Video löschen?</string>
     <string name="local_media_delete_body">„%1$s“ wird von diesem Telefon entfernt.</string>
     <string name="local_media_cd_loop">Schleife</string>
+    <string name="local_media_fix_sideways">Seitlich gedrehtes Video korrigieren</string>
+    <string name="local_media_fixing_sideways">Wird korrigiert… %1$d%</string>
     <string name="local_media_cd_delete">Video löschen</string>
 </resources>

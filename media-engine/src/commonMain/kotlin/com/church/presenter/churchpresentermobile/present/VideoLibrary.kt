@@ -4,6 +4,7 @@ import com.church.presenter.churchpresentermobile.library.FileStore
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.util.Logger
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,8 +25,8 @@ val VIDEO_IMPORT_EXTENSIONS: Set<String> = setOf("mp4", "m4v", "mov", "webm")
 /** Largest video the operator may copy in. A long service video at 1080p, not a film. */
 const val MAX_VIDEO_IMPORT_BYTES: Long = 4L * 1024 * 1024 * 1024
 
-/** What a platform could read out of a video file. */
-data class VideoProbe(val durationMs: Long, val width: Int, val height: Int)
+/** What a platform could read out of a video file. [turned] as in [LocalVideo.turned]. */
+data class VideoProbe(val durationMs: Long, val width: Int, val height: Int, val turned: Boolean = false)
 
 /**
  * The bytes behind [LocalVideo]s: the platform's file system, cut down to what the
@@ -43,6 +44,16 @@ interface VideoFiles {
 
     /** Reads the duration and size, and writes a still to [thumbName]. Null when unreadable. */
     suspend fun probe(name: String, thumbName: String): VideoProbe?
+
+    /** Whether [standUp] works on this platform. */
+    val canStandUp: Boolean get() = false
+
+    /**
+     * Writes [name] to [target] as an ordinary wide video with the picture upright in the middle,
+     * reporting 0..1. Throws, leaving nothing behind, when it cannot.
+     */
+    suspend fun standUp(name: String, target: String, onProgress: (Float) -> Unit): Unit =
+        throw UnsupportedOperationException("Videos cannot be converted here")
 
     /** The file's absolute path, for a player on this device. */
     fun pathOf(name: String): String
@@ -83,6 +94,10 @@ fun interface VideoSource {
     }
 }
 
+/** Whether [video] is one some TVs play lying down or upside down, and this device can do something about it. */
+fun VideoLibrary.canStandUp(video: LocalVideo): Boolean =
+    standsVideosUp && (video.turned == true || video.height > video.width)
+
 /**
  * The videos the operator has copied onto this device.
  *
@@ -108,6 +123,16 @@ class VideoLibrary(
 
     private val _videos = MutableStateFlow<List<LocalVideo>>(emptyList())
 
+    /** The same list; setting it also writes it down. */
+    private var saved: List<LocalVideo>
+        get() = _videos.value
+        set(value) {
+            _videos.value = value
+            runCatching {
+                store.write(VIDEO_INDEX_FILE, json.encodeToString(ListSerializer(LocalVideo.serializer()), value))
+            }.onFailure { Logger.e(TAG, "could not save the video list: ${it.message}") }
+        }
+
     /** Every imported video, newest first. */
     val videos: StateFlow<List<LocalVideo>> = _videos.asStateFlow()
 
@@ -119,6 +144,9 @@ class VideoLibrary(
     /** False where the platform has nowhere to keep a video. */
     val isSupported: Boolean get() = files != null
 
+    /** Whether [standUp] works on this device. */
+    internal val standsVideosUp: Boolean get() = files?.canStandUp == true
+
     /** Reads the stored list, dropping entries whose file has gone missing. */
     fun load() {
         val stored = store.read(VIDEO_INDEX_FILE) ?: return
@@ -126,8 +154,17 @@ class VideoLibrary(
             .onFailure { Logger.e(TAG, "could not read the video list: ${it.message}") }
             .getOrDefault(emptyList())
         val present = decoded.filter { (files?.size(it.fileName) ?: 0L) > 0L }
-        _videos.value = present
-        if (present.size != decoded.size) save()
+        if (present.size == decoded.size) _videos.value = present else saved = present
+    }
+
+    /** Looks at the videos added before the app read which way they are turned. */
+    suspend fun learnTurns() {
+        val target = files?.takeIf { it.canStandUp } ?: return
+        for (video in _videos.value.filter { it.turned == null }) {
+            val probe = target.probe(video.fileName, video.thumbName ?: "${video.id}.jpg") ?: continue
+            // A file replaced meanwhile has already been looked at.
+            saved = saved.map { if (it.id == video.id && it.turned == null) it.copy(turned = probe.turned) else it }
+        }
     }
 
     /** Tells the library where the server is reachable, or null when it stops. */
@@ -165,9 +202,9 @@ class VideoLibrary(
                 height = probe?.height ?: 0,
                 thumbName = thumbName.takeIf { target.size(it) > 0L },
                 addedAt = now(),
+                turned = probe?.turned,
             )
-            _videos.value = listOf(video) + _videos.value
-            save()
+            saved = listOf(video) + saved
             Logger.d(TAG, "import — ${video.title} ($written bytes, ${video.durationMs} ms)")
             video
         }.onFailure {
@@ -177,12 +214,60 @@ class VideoLibrary(
         }
     }
 
+    /**
+     * Replaces [id]'s file with one every TV plays the right way up.
+     *
+     * A phone held upright, or upside down, records the picture turned with a note to turn it back,
+     * and some Cast TVs ignore the note. The new file is wide, with the picture already upright, so there is nothing
+     * to ignore. The old one goes only once the new one is listed; it was this app's own copy, and
+     * the operator's original is wherever they picked it from.
+     *
+     * @param beforeSwap waited for once the new file is made, before the old one goes.
+     */
+    suspend fun standUp(
+        id: String,
+        beforeSwap: suspend () -> Unit = {},
+        onProgress: (Float) -> Unit = {},
+    ): Result<LocalVideo> = runCatching {
+        val target = checkNotNull(files) { "Videos are not supported here" }
+        val video = checkNotNull(_videos.value.firstOrNull { it.id == id }) { "The video is gone" }
+        val fileName = "$id-wide.mp4"
+        val thumbName = "$id-wide.jpg"
+        target.standUp(video.fileName, fileName, onProgress)
+        val probe = target.probe(fileName, thumbName)
+        try {
+            beforeSwap()
+        } catch (e: CancellationException) {
+            target.delete(fileName)
+            target.delete(thumbName)
+            throw e
+        }
+        val listed = _videos.value.any { it.id == id }
+        if (probe == null || !listed) {
+            target.delete(fileName)
+            target.delete(thumbName)
+            error("The converted video could not be used")
+        }
+        val wide = video.copy(
+            fileName = fileName,
+            sizeBytes = target.size(fileName),
+            durationMs = probe.durationMs,
+            width = probe.width,
+            height = probe.height,
+            turned = probe.turned,
+            thumbName = thumbName.takeIf { target.size(it) > 0L },
+        )
+        saved = saved.map { if (it.id == id) wide.copy(title = it.title) else it }
+        target.delete(video.fileName)
+        video.thumbName?.let(target::delete)
+        wide
+    }.onFailure { Logger.e(TAG, "could not stand '$id' up: ${it.message}", it) }
+
     /** Renames [id]. Blank titles are ignored. */
     fun rename(id: String, title: String) {
         val trimmed = title.trim()
         if (trimmed.isBlank()) return
-        _videos.value = _videos.value.map { if (it.id == id) it.copy(title = trimmed) else it }
-        save()
+        saved = saved.map { if (it.id == id) it.copy(title = trimmed) else it }
     }
 
     /** Deletes [id] and its files. */
@@ -190,8 +275,7 @@ class VideoLibrary(
         val video = _videos.value.firstOrNull { it.id == id } ?: return
         files?.delete(video.fileName)
         video.thumbName?.let { files?.delete(it) }
-        _videos.value = _videos.value.filterNot { it.id == id }
-        save()
+        saved = saved.filterNot { it.id == id }
     }
 
     /** Total bytes on disk, for the list's header. */
@@ -232,12 +316,6 @@ class VideoLibrary(
         ServedVideo(size = size, contentType = contentTypeFor(name)) { offset, length ->
             backing.read(name, offset, length)
         }
-    }
-
-    private fun save() {
-        runCatching {
-            store.write(VIDEO_INDEX_FILE, json.encodeToString(ListSerializer(LocalVideo.serializer()), _videos.value))
-        }.onFailure { Logger.e(TAG, "could not save the video list: ${it.message}") }
     }
 
     internal companion object {

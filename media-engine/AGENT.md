@@ -25,6 +25,7 @@ reading them back for a screen. No UI.
 |---|---|
 | `present/PhotoLibrary.kt` | the photos picked, and where an output loads one from |
 | `present/VideoLibrary.kt` | the videos copied in, their list, and the `VideoFiles` they are stored through |
+| `present/StandVideoUp.android.kt` | Android: an upright video rewritten as a wide one, which every TV plays the right way up |
 | `present/MusicLibrary.kt` | the slideshow's playlist |
 | `present/PhotoFiles.kt`, `VideoPlatform.kt`, `MusicPlatform.kt` + actuals | storage, video details and audio playing, by platform |
 | `present/ImageDownscale.kt` + actuals | shrinking a camera photo to the largest screen |
@@ -35,7 +36,8 @@ reading them back for a screen. No UI.
 
 - **Never hold a video in memory.** It is copied in chunks and read a range at a time: one is larger
   than an Android heap, and a TV asks for the part it needs.
-- **A failed import leaves nothing behind**: no listed video, no partial file.
+- **A failed import leaves nothing behind**: no listed video, no partial file. A failed conversion
+  (`standUp`) leaves the video as it was.
 - **A picture that cannot be shrunk is used as it came.** Slow beats a blank slide.
 - **A platform with nowhere to keep media returns null** from `createVideoFiles()` and the rest, and
   the screens say so. Only Android and iOS have storage, and only Android plays music.

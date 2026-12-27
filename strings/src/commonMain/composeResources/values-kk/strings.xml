@@ -314,7 +314,7 @@
     <string name="media_target_url">Желілік URL</string>
     <string name="media_target_none">Медианы жіберу үшін төменде көз таңдаңыз</string>
     <string name="media_load_label">МЕДИА ЖҮКТЕУ</string>
-    <string name="media_uploading_percent">Жүктелуде… %1$d%%</string>
+    <string name="media_uploading_percent">Жүктелуде… %1$d%</string>
     <string name="media_choose_file">Бейне немесе аудио файл таңдаңыз</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Компьютерде жүктеу өшірілген</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Басқару орталығын ашып, «Экранды қайталау» түймесін басып, Apple TV немесе AirPlay бар теледидарды (Samsung, LG, Sony және Vizio үлгілерінің көбінде бар) таңдаңыз. Телефон мен теледидар бір Wi‑Fi желісінде болуы керек. Слайд теледидарға ауысады, ал басқару тақтасы телефонда қалады. Теледидарыңыз тізімде болмаса, USB-C немесе Lightning адаптерін қолданыңыз.</string>
     <string name="outputs_hint_cast">Экранның жоғарғы жағынан төмен сырғытып, «Трансляция» (немесе «Экранды тарату») түймесін басып, Chromecast таңдаңыз. Слайд теледидарға ауысады, ал басқару тақтасы телефонда қалады. HDMI немесе USB-C адаптері де жарайды.</string>
     <string name="outputs_open_cast_settings">Трансляция параметрлерін ашу</string>
+    <string name="outputs_cast_choose">Теледидарды таңдау</string>
+    <string name="outputs_cast_stop">Трансляцияны тоқтату</string>
+    <string name="outputs_cast_tv">Теледидар</string>
+    <string name="outputs_cast_hint">Chromecast немесе Google Cast бар теледидар</string>
+    <string name="outputs_cast_connecting">Қосылуда…</string>
+    <string name="outputs_cast_failed">Қосылу мүмкін болмады. Теледидар қосулы және сол Wi‑Fi желісінде екенін тексеріңіз.</string>
+    <string name="outputs_other_ways">Қосылудың басқа жолдары</string>
+    <string name="outputs_cable">Кабель</string>
+    <string name="outputs_cable_hint">HDMI немесе USB-C адаптерін қосыңыз</string>
+    <string name="outputs_browser">Веб-браузер</string>
+    <string name="outputs_browser_hint">Компьютерде немесе басқа теледидарда ашыңыз</string>
+    <string name="outputs_tv_app">Теледидардағы ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">Тек Android TV және Google TV үшін</string>
+    <string name="outputs_not_listed">Теледидар тізімде жоқ па?</string>
+    <string name="outputs_not_listed_hint">Оның орнына осы телефон экранын көрсетіңіз</string>
     <string name="outputs_state_attached">Қосылған</string>
     <string name="outputs_state_waiting">Экран күтілуде</string>
     <string name="outputs_state_off">Өшірулі</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Бейне қосу</string>
     <string name="local_media_from_photos">Фотосуреттерден</string>
     <string name="local_media_from_files">Файлдардан</string>
-    <string name="local_media_importing">Бейне қосылуда… %1$d%%</string>
+    <string name="local_media_importing">Бейне қосылуда… %1$d%</string>
     <string name="local_media_empty_title">Әлі бейнелер жоқ</string>
     <string name="local_media_empty_body">Осы телефоннан MP4, MOV немесе M4V файлдарын қосыңыз. Олар қолданбаға көшіріледі, сондықтан желісіз ойнатылады.</string>
     <string name="local_media_unsupported">Бұл құрылғыда бейнелерді сақтау мүмкін емес.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Бейнені жою керек пе?</string>
     <string name="local_media_delete_body">«%1$s» осы телефоннан жойылады.</string>
     <string name="local_media_cd_loop">Қайталау</string>
+    <string name="local_media_fix_sideways">Қырынан тұрған бейнені түзету</string>
+    <string name="local_media_fixing_sideways">Түзетілуде… %1$d%</string>
     <string name="local_media_cd_delete">Бейнені жою</string>
 </resources>

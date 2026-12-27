@@ -314,7 +314,7 @@
     <string name="media_target_url">सञ्जाल URL</string>
     <string name="media_target_none">मिडिया पठाउन तल स्रोत छान्नुहोस्</string>
     <string name="media_load_label">मिडिया लोड गर्नुहोस्</string>
-    <string name="media_uploading_percent">अपलोड हुँदै… %1$d%%</string>
+    <string name="media_uploading_percent">अपलोड हुँदै… %1$d%</string>
     <string name="media_choose_file">भिडियो वा अडियो फाइल छान्नुहोस्</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">कम्प्युटरमा अपलोड बन्द छ</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">कन्ट्रोल सेन्टर खोल्नुहोस्, स्क्रिन मिररिङ थिच्नुहोस्, अनि आफ्नो Apple TV वा AirPlay भएको टिभी (Samsung, LG, Sony र Vizio का धेरै मोडेल) छान्नुहोस्। फोन र टिभी एउटै Wi‑Fi मा हुनुपर्छ। स्लाइड टिभीमा जान्छ र नियन्त्रण फोनमै रहन्छ। तपाईंको टिभी सूचीमा छैन भने USB-C वा Lightning एडाप्टर प्रयोग गर्नुहोस्।</string>
     <string name="outputs_hint_cast">पर्दाको माथिबाट तल स्वाइप गर्नुहोस्, Cast (वा Screen cast) थिच्नुहोस्, अनि आफ्नो Chromecast छान्नुहोस्। स्लाइड टिभीमा जान्छ र नियन्त्रण फोनमै रहन्छ। HDMI वा USB-C एडाप्टरले पनि काम गर्छ।</string>
     <string name="outputs_open_cast_settings">कास्ट सेटिङ खोल्नुहोस्</string>
+    <string name="outputs_cast_choose">टिभी छान्नुहोस्</string>
+    <string name="outputs_cast_stop">कास्ट रोक्नुहोस्</string>
+    <string name="outputs_cast_tv">टिभी</string>
+    <string name="outputs_cast_hint">Chromecast वा Google Cast भएको टिभी</string>
+    <string name="outputs_cast_connecting">जोडिँदै…</string>
+    <string name="outputs_cast_failed">जोड्न सकिएन। टिभी खुला छ र उही Wi‑Fi मा छ कि छैन जाँच्नुहोस्।</string>
+    <string name="outputs_other_ways">जोड्ने अन्य तरिकाहरू</string>
+    <string name="outputs_cable">केबल</string>
+    <string name="outputs_cable_hint">HDMI वा USB-C एडाप्टर जोड्नुहोस्</string>
+    <string name="outputs_browser">वेब ब्राउजर</string>
+    <string name="outputs_browser_hint">कम्प्युटर वा अर्को टिभीमा खोल्नुहोस्</string>
+    <string name="outputs_tv_app">टिभीमा ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">Android TV र Google TV का लागि मात्र</string>
+    <string name="outputs_not_listed">टिभी सूचीमा छैन?</string>
+    <string name="outputs_not_listed_hint">बरु यो फोनको पर्दा मिरर गर्नुहोस्</string>
     <string name="outputs_state_attached">जोडिएको</string>
     <string name="outputs_state_waiting">पर्दाको प्रतीक्षामा</string>
     <string name="outputs_state_off">बन्द</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">भिडियो थप्नुहोस्</string>
     <string name="local_media_from_photos">तस्बिरहरूबाट</string>
     <string name="local_media_from_files">फाइलहरूबाट</string>
-    <string name="local_media_importing">भिडियो थपिँदै… %1$d%%</string>
+    <string name="local_media_importing">भिडियो थपिँदै… %1$d%</string>
     <string name="local_media_empty_title">अझै कुनै भिडियो छैन</string>
     <string name="local_media_empty_body">यस फोनबाट MP4, MOV वा M4V फाइलहरू थप्नुहोस्। तिनीहरू एपभित्र प्रतिलिपि हुन्छन्, त्यसैले नेटवर्कबिना बज्छन्।</string>
     <string name="local_media_unsupported">यस यन्त्रमा भिडियो भण्डारण गर्न सकिँदैन।</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">भिडियो मेटाउने?</string>
     <string name="local_media_delete_body">“%1$s” यस फोनबाट हटाइनेछ।</string>
     <string name="local_media_cd_loop">दोहोर्‍याउनुहोस्</string>
+    <string name="local_media_fix_sideways">तेर्सो भएको भिडियो मिलाउनुहोस्</string>
+    <string name="local_media_fixing_sideways">मिलाइँदै… %1$d%</string>
     <string name="local_media_cd_delete">भिडियो मेटाउनुहोस्</string>
 </resources>

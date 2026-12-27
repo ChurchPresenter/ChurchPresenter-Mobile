@@ -314,7 +314,7 @@
     <string name="media_target_url">Nätverks-URL</string>
     <string name="media_target_none">Välj en källa nedan för att skicka media</string>
     <string name="media_load_label">LÄS IN MEDIA</string>
-    <string name="media_uploading_percent">Laddar upp… %1$d%%</string>
+    <string name="media_uploading_percent">Laddar upp… %1$d%</string>
     <string name="media_choose_file">Välj en video- eller ljudfil</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Uppladdningar är avstängda på datorn</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Öppna Kontrollcenter, tryck på Skärmspegling och välj din Apple TV eller en tv med AirPlay (många modeller från Samsung, LG, Sony och Vizio). Telefonen och tv:n måste vara på samma Wi‑Fi. Bilden flyttas till tv:n och kontrollerna stannar på telefonen. Om din tv inte finns i listan använder du en USB-C- eller Lightning-adapter.</string>
     <string name="outputs_hint_cast">Svep nedåt från skärmens överkant, tryck på Casta (eller Skärmcast) och välj din Chromecast. Bilden flyttas till tv:n och kontrollerna stannar på telefonen. En HDMI- eller USB-C-adapter fungerar också.</string>
     <string name="outputs_open_cast_settings">Öppna cast-inställningar</string>
+    <string name="outputs_cast_choose">Välj en tv</string>
+    <string name="outputs_cast_stop">Sluta casta</string>
+    <string name="outputs_cast_tv">Tv</string>
+    <string name="outputs_cast_hint">Chromecast, eller en tv med Google Cast</string>
+    <string name="outputs_cast_connecting">Ansluter …</string>
+    <string name="outputs_cast_failed">Det gick inte att ansluta. Kontrollera att tv:n är på och på samma Wi‑Fi.</string>
+    <string name="outputs_other_ways">Andra sätt att ansluta</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Anslut en HDMI- eller USB-C-adapter</string>
+    <string name="outputs_browser">Webbläsare</string>
+    <string name="outputs_browser_hint">Öppna på en dator eller en annan tv</string>
+    <string name="outputs_tv_app">ChurchPresenter på tv:n</string>
+    <string name="outputs_tv_app_hint">Endast för Android TV och Google TV</string>
+    <string name="outputs_not_listed">Finns tv:n inte i listan?</string>
+    <string name="outputs_not_listed_hint">Spegla telefonens skärm i stället</string>
     <string name="outputs_state_attached">Ansluten</string>
     <string name="outputs_state_waiting">Väntar på en skärm</string>
     <string name="outputs_state_off">Av</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Lägg till video</string>
     <string name="local_media_from_photos">Från Bilder</string>
     <string name="local_media_from_files">Från Filer</string>
-    <string name="local_media_importing">Lägger till video … %1$d%%</string>
+    <string name="local_media_importing">Lägger till video … %1$d%</string>
     <string name="local_media_empty_title">Inga videor än</string>
     <string name="local_media_empty_body">Lägg till MP4-, MOV- eller M4V-filer från den här telefonen. De kopieras in i appen, så de spelas upp utan nätverk.</string>
     <string name="local_media_unsupported">Videor kan inte lagras på den här enheten.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Radera video?</string>
     <string name="local_media_delete_body">”%1$s” tas bort från den här telefonen.</string>
     <string name="local_media_cd_loop">Upprepa</string>
+    <string name="local_media_fix_sideways">Rätta till video på sidan</string>
+    <string name="local_media_fixing_sideways">Rättar till … %1$d%</string>
     <string name="local_media_cd_delete">Radera video</string>
 </resources>

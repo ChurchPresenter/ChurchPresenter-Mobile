@@ -27,6 +27,7 @@ import com.church.presenter.churchpresentermobile.present.cueFor
 import com.church.presenter.churchpresentermobile.present.reportNowShowing
 import com.church.presenter.churchpresentermobile.present.runVideoClock
 import com.church.presenter.churchpresentermobile.present.sink.WebPageSink
+import com.church.presenter.churchpresentermobile.present.sink.createCastSink
 import com.church.presenter.churchpresentermobile.present.sink.createExternalDisplaySink
 import com.church.presenter.churchpresentermobile.tv.PhoneAdvert
 import kotlinx.coroutines.Dispatchers
@@ -112,9 +113,11 @@ internal class Presentation(
      */
     fun registerOutputs(
         externalDisplay: OutputSink? = createExternalDisplaySink(),
+        cast: OutputSink? = createCastSink(),
         servesWebPage: Boolean = supportsEmbeddedServer,
     ) {
         externalDisplay?.let(outputs::register)
+        cast?.let(outputs::register)
         if (servesWebPage) outputs.register(webPage())
     }
 

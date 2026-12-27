@@ -71,6 +71,8 @@ on:
 env:
   # Built into the app (telemetry/build.gradle.kts, generateRelayConfig): where calendar sync fetches the relay's client key.
   CALENDAR_RELAY_CONFIG_URL: ${{ secrets.CALENDAR_RELAY_CONFIG_URL }}
+  # The page a Cast TV opens. Without it the Android app is built with no Google Cast.
+  CAST_APP_ID: ${{ secrets.CAST_APP_ID }}
   # Opt into Node.js 24 now — Node.js 20 actions are deprecated (forced June 2026).
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   # Added to this workflow's run number to make the build number. A new
@@ -444,6 +446,7 @@ jobs:
           PROVISIONING_PROFILE_SPECIFIER = ${IOS_PROVISIONING_PROFILE_NAME}
           PRODUCT_BUNDLE_IDENTIFIER = com.church.presenter.churchpresentermobile
           APS_ENVIRONMENT = production
+          CAST_APP_ID = ${CAST_APP_ID}
           XCEOF
 
       - name: Decode GoogleService-Info.plist

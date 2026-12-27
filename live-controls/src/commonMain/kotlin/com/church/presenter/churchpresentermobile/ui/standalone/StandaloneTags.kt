@@ -58,6 +58,9 @@ object StandaloneTags {
     const val OUTPUTS_EMPTY = "outputs:empty"
     const val OUTPUTS_GUIDANCE = "outputs:guidance"
     const val OUTPUTS_FOREGROUND = "outputs:foreground"
+    const val OUTPUTS_TV_APP = "outputs:tvApp"
+    const val OUTPUTS_NOT_LISTED = "outputs:notListed"
+    const val CAST_BUTTON = "outputs:cast"
 
     /** One screen the phone can project onto. */
     fun sink(id: String) = "outputs:sink:$id"

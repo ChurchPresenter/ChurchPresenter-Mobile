@@ -314,7 +314,7 @@
     <string name="media_target_url">网络 URL</string>
     <string name="media_target_none">请在下方选择来源以发送媒体</string>
     <string name="media_load_label">加载媒体</string>
-    <string name="media_uploading_percent">上传中… %1$d%%</string>
+    <string name="media_uploading_percent">上传中… %1$d%</string>
     <string name="media_choose_file">选择视频或音频文件</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">电脑端已关闭上传</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">打开控制中心，点按“屏幕镜像”，然后选择您的 Apple TV 或支持 AirPlay 的电视（Samsung、LG、Sony、Vizio 的许多型号）。手机和电视需要连接同一个 Wi‑Fi。幻灯片会显示在电视上，控制界面保留在手机上。如果列表中没有您的电视，请使用 USB-C 或 Lightning 转接器。</string>
     <string name="outputs_hint_cast">从屏幕顶部向下滑动，点按“投屏”（或“屏幕投射”），然后选择您的 Chromecast。幻灯片会显示在电视上，控制界面保留在手机上。也可以使用 HDMI 或 USB-C 转接器。</string>
     <string name="outputs_open_cast_settings">打开投屏设置</string>
+    <string name="outputs_cast_choose">选择电视</string>
+    <string name="outputs_cast_stop">停止投屏</string>
+    <string name="outputs_cast_tv">电视</string>
+    <string name="outputs_cast_hint">Chromecast 或支持 Google Cast 的电视</string>
+    <string name="outputs_cast_connecting">正在连接…</string>
+    <string name="outputs_cast_failed">无法连接。请确认电视已开机并连接到同一 Wi‑Fi。</string>
+    <string name="outputs_other_ways">其他连接方式</string>
+    <string name="outputs_cable">线缆</string>
+    <string name="outputs_cable_hint">连接 HDMI 或 USB-C 转接器</string>
+    <string name="outputs_browser">网页浏览器</string>
+    <string name="outputs_browser_hint">在电脑或其他电视上打开</string>
+    <string name="outputs_tv_app">电视上的 ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">仅适用于 Android TV 和 Google TV</string>
+    <string name="outputs_not_listed">电视不在列表中？</string>
+    <string name="outputs_not_listed_hint">改为镜像此手机的屏幕</string>
     <string name="outputs_state_attached">已连接</string>
     <string name="outputs_state_waiting">正在等待屏幕</string>
     <string name="outputs_state_off">关闭</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">添加视频</string>
     <string name="local_media_from_photos">从“照片”</string>
     <string name="local_media_from_files">从“文件”</string>
-    <string name="local_media_importing">正在添加视频… %1$d%%</string>
+    <string name="local_media_importing">正在添加视频… %1$d%</string>
     <string name="local_media_empty_title">还没有视频</string>
     <string name="local_media_empty_body">从此手机添加 MP4、MOV 或 M4V 文件。它们会被复制到应用中，因此无需网络即可播放。</string>
     <string name="local_media_unsupported">无法在此设备上存储视频。</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">删除视频？</string>
     <string name="local_media_delete_body">“%1$s”将从此手机中移除。</string>
     <string name="local_media_cd_loop">循环</string>
+    <string name="local_media_fix_sideways">修正横倒的视频</string>
+    <string name="local_media_fixing_sideways">正在修正… %1$d%</string>
     <string name="local_media_cd_delete">删除视频</string>
 </resources>

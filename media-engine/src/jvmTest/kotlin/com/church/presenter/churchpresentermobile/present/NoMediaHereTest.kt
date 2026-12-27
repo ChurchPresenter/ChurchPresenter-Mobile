@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.present
 
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
@@ -19,6 +20,8 @@ class NoMediaHereTest {
         assertNull(videoStorageDirectory())
         assertNull(readFileRange("/v.mp4", 0L, 1))
         assertNull(probeVideoFile("/v.mp4", "/v.jpg"))
+        assertFalse(canStandVideosUp)
+        assertFailsWith<UnsupportedOperationException> { standVideoUp("/v.mp4", "/w.mp4") {} }
     }
 
     @Test

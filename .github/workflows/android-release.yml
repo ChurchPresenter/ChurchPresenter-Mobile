@@ -22,6 +22,8 @@ on:
 env:
   # Built into the app (telemetry/build.gradle.kts, generateRelayConfig): where calendar sync fetches the relay's client key.
   CALENDAR_RELAY_CONFIG_URL: ${{ secrets.CALENDAR_RELAY_CONFIG_URL }}
+  # The page a Cast TV opens. Without it the app is built with no Google Cast.
+  CAST_APP_ID: ${{ secrets.CAST_APP_ID }}
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:

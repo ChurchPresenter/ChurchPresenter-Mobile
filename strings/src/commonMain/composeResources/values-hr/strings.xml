@@ -314,7 +314,7 @@
     <string name="media_target_url">Mrežni URL</string>
     <string name="media_target_none">Odaberite izvor ispod za slanje medija</string>
     <string name="media_load_label">UČITAJ MEDIJ</string>
-    <string name="media_uploading_percent">Prijenos… %1$d%%</string>
+    <string name="media_uploading_percent">Prijenos… %1$d%</string>
     <string name="media_choose_file">Odaberite video ili audio datoteku</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Prijenosi su isključeni na računalu</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Otvorite Kontrolni centar, dodirnite Zrcaljenje zaslona, zatim odaberite svoj Apple TV ili televizor s AirPlayem (mnogi modeli Samsung, LG, Sony i Vizio). Telefon i televizor moraju biti na istoj Wi‑Fi mreži. Slajd se prebacuje na TV, a upravljanje ostaje na telefonu. Ako vašeg televizora nema na popisu, upotrijebite USB-C ili Lightning adapter.</string>
     <string name="outputs_hint_cast">Povucite prema dolje s vrha zaslona, dodirnite Emitiranje (ili Emitiranje zaslona), zatim odaberite svoj Chromecast. Slajd se prebacuje na TV, a upravljanje ostaje na telefonu. Radi i HDMI ili USB-C adapter.</string>
     <string name="outputs_open_cast_settings">Otvori postavke emitiranja</string>
+    <string name="outputs_cast_choose">Odaberi televizor</string>
+    <string name="outputs_cast_stop">Zaustavi emitiranje</string>
+    <string name="outputs_cast_tv">Televizor</string>
+    <string name="outputs_cast_hint">Chromecast ili televizor s Google Castom</string>
+    <string name="outputs_cast_connecting">Povezivanje…</string>
+    <string name="outputs_cast_failed">Povezivanje nije uspjelo. Provjerite je li televizor uključen i na istoj Wi‑Fi mreži.</string>
+    <string name="outputs_other_ways">Drugi načini povezivanja</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Priključite HDMI ili USB-C adapter</string>
+    <string name="outputs_browser">Web-preglednik</string>
+    <string name="outputs_browser_hint">Otvorite na računalu ili drugom televizoru</string>
+    <string name="outputs_tv_app">ChurchPresenter na televizoru</string>
+    <string name="outputs_tv_app_hint">Samo za Android TV i Google TV</string>
+    <string name="outputs_not_listed">Televizor nije na popisu?</string>
+    <string name="outputs_not_listed_hint">Umjesto toga zrcalite zaslon telefona</string>
     <string name="outputs_state_attached">Povezano</string>
     <string name="outputs_state_waiting">Čeka se zaslon</string>
     <string name="outputs_state_off">Isključeno</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Dodaj videozapis</string>
     <string name="local_media_from_photos">Iz aplikacije Foto</string>
     <string name="local_media_from_files">Iz aplikacije Datoteke</string>
-    <string name="local_media_importing">Dodavanje videozapisa… %1$d%%</string>
+    <string name="local_media_importing">Dodavanje videozapisa… %1$d%</string>
     <string name="local_media_empty_title">Još nema videozapisa</string>
     <string name="local_media_empty_body">Dodajte MP4, MOV ili M4V datoteke s ovog telefona. Kopiraju se u aplikaciju pa se reproduciraju bez mreže.</string>
     <string name="local_media_unsupported">Videozapisi se ne mogu pohraniti na ovom uređaju.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Izbrisati videozapis?</string>
     <string name="local_media_delete_body">„%1$s” bit će uklonjen s ovog telefona.</string>
     <string name="local_media_cd_loop">Ponavljaj</string>
+    <string name="local_media_fix_sideways">Ispravi videozapis okrenut na bok</string>
+    <string name="local_media_fixing_sideways">Ispravljanje… %1$d%</string>
     <string name="local_media_cd_delete">Izbriši videozapis</string>
 </resources>

@@ -314,7 +314,7 @@
     <string name="media_target_url">URL เครือข่าย</string>
     <string name="media_target_none">เลือกแหล่งที่มาด้านล่างเพื่อส่งสื่อ</string>
     <string name="media_load_label">โหลดสื่อ</string>
-    <string name="media_uploading_percent">กำลังอัปโหลด… %1$d%%</string>
+    <string name="media_uploading_percent">กำลังอัปโหลด… %1$d%</string>
     <string name="media_choose_file">เลือกไฟล์วิดีโอหรือเสียง</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">การอัปโหลดถูกปิดบนคอมพิวเตอร์</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">เปิดศูนย์ควบคุม แตะ การสะท้อนหน้าจอ แล้วเลือก Apple TV ของคุณหรือทีวีที่มี AirPlay (หลายรุ่นของ Samsung, LG, Sony และ Vizio) โทรศัพท์และทีวีต้องอยู่ใน Wi‑Fi เดียวกัน สไลด์จะย้ายไปที่ทีวีและตัวควบคุมยังอยู่บนโทรศัพท์ หากไม่พบทีวีของคุณในรายการ ให้ใช้อะแดปเตอร์ USB-C หรือ Lightning</string>
     <string name="outputs_hint_cast">ปัดลงจากด้านบนของหน้าจอ แตะ แคสต์ (หรือ แคสต์หน้าจอ) แล้วเลือก Chromecast ของคุณ สไลด์จะย้ายไปที่ทีวีและตัวควบคุมยังอยู่บนโทรศัพท์ อะแดปเตอร์ HDMI หรือ USB-C ก็ใช้ได้เช่นกัน</string>
     <string name="outputs_open_cast_settings">เปิดการตั้งค่าแคสต์</string>
+    <string name="outputs_cast_choose">เลือกทีวี</string>
+    <string name="outputs_cast_stop">หยุดแคสต์</string>
+    <string name="outputs_cast_tv">ทีวี</string>
+    <string name="outputs_cast_hint">Chromecast หรือทีวีที่มี Google Cast</string>
+    <string name="outputs_cast_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="outputs_cast_failed">เชื่อมต่อไม่ได้ ตรวจสอบว่าทีวีเปิดอยู่และใช้ Wi‑Fi เดียวกัน</string>
+    <string name="outputs_other_ways">วิธีเชื่อมต่ออื่นๆ</string>
+    <string name="outputs_cable">สายเคเบิล</string>
+    <string name="outputs_cable_hint">เสียบอะแดปเตอร์ HDMI หรือ USB-C</string>
+    <string name="outputs_browser">เว็บเบราว์เซอร์</string>
+    <string name="outputs_browser_hint">เปิดบนคอมพิวเตอร์หรือทีวีเครื่องอื่น</string>
+    <string name="outputs_tv_app">ChurchPresenter บนทีวี</string>
+    <string name="outputs_tv_app_hint">สำหรับ Android TV และ Google TV เท่านั้น</string>
+    <string name="outputs_not_listed">ไม่พบทีวีในรายการใช่ไหม</string>
+    <string name="outputs_not_listed_hint">สะท้อนหน้าจอโทรศัพท์นี้แทน</string>
     <string name="outputs_state_attached">เชื่อมต่อแล้ว</string>
     <string name="outputs_state_waiting">กำลังรอหน้าจอ</string>
     <string name="outputs_state_off">ปิด</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">เพิ่มวิดีโอ</string>
     <string name="local_media_from_photos">จากรูปภาพ</string>
     <string name="local_media_from_files">จากไฟล์</string>
-    <string name="local_media_importing">กำลังเพิ่มวิดีโอ… %1$d%%</string>
+    <string name="local_media_importing">กำลังเพิ่มวิดีโอ… %1$d%</string>
     <string name="local_media_empty_title">ยังไม่มีวิดีโอ</string>
     <string name="local_media_empty_body">เพิ่มไฟล์ MP4, MOV หรือ M4V จากโทรศัพท์นี้ ไฟล์จะถูกคัดลอกเข้าแอป จึงเล่นได้โดยไม่ต้องใช้เครือข่าย</string>
     <string name="local_media_unsupported">ไม่สามารถจัดเก็บวิดีโอในอุปกรณ์นี้ได้</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">ลบวิดีโอ?</string>
     <string name="local_media_delete_body">“%1$s” จะถูกลบออกจากโทรศัพท์นี้</string>
     <string name="local_media_cd_loop">เล่นวน</string>
+    <string name="local_media_fix_sideways">แก้วิดีโอที่ตะแคง</string>
+    <string name="local_media_fixing_sideways">กำลังแก้ไข… %1$d%</string>
     <string name="local_media_cd_delete">ลบวิดีโอ</string>
 </resources>

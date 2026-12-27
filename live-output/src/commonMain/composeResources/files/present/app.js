@@ -13,6 +13,9 @@
   'use strict';
 
   var PROTOCOL_VERSION = 1;
+  // Set by a page that did not come from the phone (cast-receiver/) and brings its own way of
+  // receiving slides. Null here, where the phone that served this page is also the one to ask.
+  var hosted = window.ChurchPresenterHost || null;
   var RECONNECT_MIN_MS = 500;
   var RECONNECT_MAX_MS = 5000;
 
@@ -68,6 +71,7 @@
   // which is by definition reachable: it is how you are reading this.
   function ownPhoto(url) {
     if (typeof url !== 'string') { return null; }
+    if (hosted) { return url; }
     try {
       var parsed = new URL(url, window.location.href); // offline-ok: parsing, not fetching
       if (parsed.pathname.indexOf('/photo/') === 0 || parsed.pathname.indexOf('/video/') === 0) {
@@ -167,6 +171,7 @@
   // that reached this page by another address still finds it.
   function ownVideo(url) {
     if (typeof url !== 'string') { return null; }
+    if (hosted) { return url; }
     try {
       var parsed = new URL(url, window.location.href); // offline-ok: parsing, not fetching
       if (parsed.pathname.indexOf('/video/') === 0) { return parsed.pathname; }
@@ -456,15 +461,13 @@
   }
 
   /**
-   * Whether the slide is inside the screen.
+   * Whether the words are inside their zone, the space left above the reference and footer.
    *
-   * Measured against #screen, which is the element that actually has the
-   * viewport's height. .content is a flex child that sizes to its own words, so
-   * its scrollHeight and clientHeight are always equal and comparing those two —
-   * as this first did — reports "it fits" for a verse hanging off the bottom.
+   * .content always has the screen's height, so measuring it instead reports "it fits" for a verse
+   * running over its own reference.
    */
   function fits() {
-    return el.content.getBoundingClientRect().height <= el.screen.clientHeight &&
+    return el.body.scrollHeight <= el.body.parentElement.clientHeight &&
       el.body.scrollWidth <= el.body.clientWidth;
   }
 
@@ -642,5 +645,13 @@
 
   tick();
   window.setInterval(tick, 10000);
-  connect();
+  if (hosted) {
+    hosted.start({
+      show: handleEnvelope,
+      // A phone that has just connected counts its slides from its own start.
+      restart: function () { lastRevision = -1; }
+    });
+  } else {
+    connect();
+  }
 })();

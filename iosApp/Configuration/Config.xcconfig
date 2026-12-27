@@ -13,6 +13,11 @@ APS_ENVIRONMENT = development
 // every device build failed with "requires a development team".
 TEAM_ID=
 
+// The page a Cast TV opens. Empty leaves Google Cast out of the app. Cast.xcconfig is gitignored: a developer
+// writes `CAST_APP_ID=XXXXXXXX` in it, and store builds put the secret in Signing.xcconfig.
+CAST_APP_ID=
+#include? "Cast.xcconfig"
+
 // Signing.xcconfig is gitignored — it is a symlink created by scripts/setup_signing.sh
 // pointing to the signing repo's ios/signing.xcconfig.
 // The '?' makes this include optional so simulator/debug builds work without it.

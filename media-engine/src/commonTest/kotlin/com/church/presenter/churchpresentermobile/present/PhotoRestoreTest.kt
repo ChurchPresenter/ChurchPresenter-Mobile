@@ -70,6 +70,20 @@ class PhotoRestoreTest {
     }
 
     @Test
+    fun aPictureThatWasRemovedIsNoLongerServed() {
+        val library = library(FakeFiles())
+        library.serveFrom("http://10.0.0.2:8766")
+        val photo = library.add("one.png", byteArrayOf(1))
+        assertEquals("http://10.0.0.2:8766", library.baseUrl.value)
+        assertEquals("image/png", library.source.photo(photo.id)?.contentType)
+
+        library.remove(photo.id)
+
+        assertNull(library.source.photo(photo.id))
+        assertNull(library.urlFor(photo.id))
+    }
+
+    @Test
     fun withNowhereToSaveNothingIsRestored() = runTest {
         val library = library(null)
         library.restore(EmptyCoroutineContext)

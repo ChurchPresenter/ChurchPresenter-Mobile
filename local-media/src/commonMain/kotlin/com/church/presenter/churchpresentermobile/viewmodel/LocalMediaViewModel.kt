@@ -122,6 +122,11 @@ class LocalMediaViewModel(
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
 
+    private val fixer = SidewaysFixer(library, transport, engine, onFailure = ::showMessage)
+
+    /** 0..1 while an upright video is being made ready for a TV, null otherwise. */
+    val fixProgress: StateFlow<Float?> = fixer.progress
+
     init {
         viewModelScope.launch {
             while (true) {
@@ -146,11 +151,6 @@ class LocalMediaViewModel(
         _positionMs.value = 0L
     }
 
-    /** Loads the video with [id], as [select] does; one deleted since it was scheduled leaves the player alone. */
-    fun open(id: String) {
-        videos.value.firstOrNull { it.id == id }?.let(::select)
-    }
-
     /** Everything the player's buttons and sliders do. */
     fun onAction(action: VideoAction) {
         when (action) {
@@ -162,6 +162,7 @@ class LocalMediaViewModel(
             VideoAction.Back10 -> transport.skip(-VIDEO_SKIP_MS)
             VideoAction.Forward10 -> transport.skip(VIDEO_SKIP_MS)
             VideoAction.ToggleLoop -> transport.toggleLoop()
+            VideoAction.FixSideways -> viewModelScope.launch { fixer.fixLoaded(::select) }
             is VideoAction.SeekTo -> transport.seekTo(action.positionMs)
             is VideoAction.SetEndAction -> transport.setEndAction(action.endAction)
             is VideoAction.SetVolume -> transport.setVolume(action.volume)
@@ -204,8 +205,11 @@ class LocalMediaViewModel(
         if (holdsVideo) engine.clear()
     }
 
-    /** Copies a picked file in, and loads it into the player once it is there. */
-    fun import(file: PickedMediaFile) {
+    /**
+     * Copies a picked file in, and loads it into the player once it is there. With [readyForTv], an
+     * upright video is made one that every TV plays upright first; if that fails it is added as it came.
+     */
+    fun import(file: PickedMediaFile, readyForTv: Boolean = false) {
         if (_importProgress.value != null) return
         _importProgress.value = 0f
         viewModelScope.launch {
@@ -213,12 +217,18 @@ class LocalMediaViewModel(
             library.import(file) { written ->
                 if (total > 0L) _importProgress.value = (written.toFloat() / total).coerceIn(0f, 1f)
             }.onSuccess { video ->
-                select(video)
+                select(if (readyForTv) fixer.fixed(video) else video)
             }.onFailure {
                 _message.value = "Could not add the video: ${it.message}"
             }
             _importProgress.value = null
         }
+    }
+
+    /** Fixes the videos some TVs would show turned, in the background, for as long as the caller waits. */
+    suspend fun keepReadyForTv() {
+        library.learnTurns()
+        fixer.fixAll(::select)
     }
 
     /** Deletes [video]; if it is loaded, unloads it, and if it is up, clears the screen first. */
@@ -239,7 +249,12 @@ class LocalMediaViewModel(
     }
 }
 
-private fun showsLoadedVideo(slide: Slide, state: VideoTransportState): Boolean =
+/** Loads the video with [id], as selecting it does; one deleted since it was scheduled leaves the player alone. */
+fun LocalMediaViewModel.open(id: String) {
+    videos.value.firstOrNull { it.id == id }?.let(::select)
+}
+
+internal fun showsLoadedVideo(slide: Slide, state: VideoTransportState): Boolean =
     state.isLoaded && slide.kind == SlideKind.VIDEO && slide.mediaUrl == state.url && slide.isLive
 
 /** What the standalone player's controls ask for. One entry point keeps the ViewModel's surface small. */
@@ -252,6 +267,9 @@ sealed interface VideoAction {
     data object Back10 : VideoAction
     data object Forward10 : VideoAction
     data object ToggleLoop : VideoAction
+
+    /** Makes the loaded video one that every TV plays upright. */
+    data object FixSideways : VideoAction
     data class SeekTo(val positionMs: Long) : VideoAction
     data class SetEndAction(val endAction: VideoEndAction) : VideoAction
     data class SetVolume(val volume: Float) : VideoAction

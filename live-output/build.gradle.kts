@@ -51,9 +51,12 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.appcompat)
             implementation(libs.androidx.camera.camera2)
             implementation(libs.androidx.camera.lifecycle)
             implementation(libs.androidx.camera.view)
+            implementation(libs.androidx.mediarouter)
+            implementation(libs.play.cast.framework)
         }
         androidUnitTest.dependencies {
             implementation(libs.ktor.client.okhttp)

@@ -314,7 +314,7 @@
     <string name="media_target_url">Network URL</string>
     <string name="media_target_none">Pumili ng pinagmulan sa ibaba para magpadala ng media</string>
     <string name="media_load_label">MAG-LOAD NG MEDIA</string>
-    <string name="media_uploading_percent">Ina-upload… %1$d%%</string>
+    <string name="media_uploading_percent">Ina-upload… %1$d%</string>
     <string name="media_choose_file">Pumili ng video o audio file</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Naka-off ang mga upload sa computer</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Buksan ang Control Centre, i-tap ang Screen Mirroring, pagkatapos ay piliin ang Apple TV mo o isang TV na may AirPlay (maraming modelo ng Samsung, LG, Sony at Vizio). Dapat nasa iisang Wi‑Fi ang telepono at TV. Lilipat ang slide sa TV at mananatili ang controller sa telepono mo. Kung wala sa listahan ang TV mo, gumamit ng USB-C o Lightning adapter.</string>
     <string name="outputs_hint_cast">Mag-swipe pababa mula sa itaas ng screen, i-tap ang Cast (o Screen cast), pagkatapos ay piliin ang Chromecast mo. Lilipat ang slide sa TV at mananatili ang controller sa telepono mo. Gumagana rin ang HDMI o USB-C adapter.</string>
     <string name="outputs_open_cast_settings">Buksan ang mga setting ng cast</string>
+    <string name="outputs_cast_choose">Pumili ng TV</string>
+    <string name="outputs_cast_stop">Ihinto ang pag-cast</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast, o TV na may Google Cast</string>
+    <string name="outputs_cast_connecting">Kumokonekta…</string>
+    <string name="outputs_cast_failed">Hindi makakonekta. Tiyaking bukas ang TV at nasa parehong Wi‑Fi.</string>
+    <string name="outputs_other_ways">Iba pang paraan para kumonekta</string>
+    <string name="outputs_cable">Cable</string>
+    <string name="outputs_cable_hint">Magkonekta ng HDMI o USB-C adapter</string>
+    <string name="outputs_browser">Web browser</string>
+    <string name="outputs_browser_hint">Buksan sa computer o ibang TV</string>
+    <string name="outputs_tv_app">ChurchPresenter sa TV</string>
+    <string name="outputs_tv_app_hint">Para lang sa Android TV at Google TV</string>
+    <string name="outputs_not_listed">Wala sa listahan ang TV?</string>
+    <string name="outputs_not_listed_hint">I-mirror na lang ang screen ng teleponong ito</string>
     <string name="outputs_state_attached">Nakakonekta</string>
     <string name="outputs_state_waiting">Naghihintay ng screen</string>
     <string name="outputs_state_off">Naka-off</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Magdagdag ng video</string>
     <string name="local_media_from_photos">Mula sa Photos</string>
     <string name="local_media_from_files">Mula sa Files</string>
-    <string name="local_media_importing">Idinadagdag ang video… %1$d%%</string>
+    <string name="local_media_importing">Idinadagdag ang video… %1$d%</string>
     <string name="local_media_empty_title">Wala pang video</string>
     <string name="local_media_empty_body">Magdagdag ng MP4, MOV o M4V na file mula sa teleponong ito. Kinokopya ang mga ito sa app, kaya nagpe-play kahit walang network.</string>
     <string name="local_media_unsupported">Hindi maiimbak ang mga video sa device na ito.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Burahin ang video?</string>
     <string name="local_media_delete_body">Aalisin ang “%1$s” sa teleponong ito.</string>
     <string name="local_media_cd_loop">Ulitin</string>
+    <string name="local_media_fix_sideways">Ayusin ang nakatagilid na video</string>
+    <string name="local_media_fixing_sideways">Inaayos… %1$d%</string>
     <string name="local_media_cd_delete">Burahin ang video</string>
 </resources>

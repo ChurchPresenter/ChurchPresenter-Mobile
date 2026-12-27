@@ -84,6 +84,20 @@ class LocalMediaViewModelBranchesTest {
     }
 
     @Test
+    fun `live puts the video back after a notice was opened`() = runVmTest {
+        withHarness { h ->
+            h.viewModel.import(picked("a.mp4"))
+            runCurrent()
+            h.engine.loadDeck(SlideDeckBuilder.fromAnnouncement("Coffee after the service", null, "n"))
+
+            h.viewModel.onAction(VideoAction.ToggleLive)
+            runCurrent()
+
+            assertEquals(h.transport.state.value.url, h.published.last().slide?.mediaUrl)
+        }
+    }
+
+    @Test
     fun `clear unloads a video that was loaded but never put up`() = runVmTest {
         withHarness { h ->
             h.viewModel.import(picked("a.mp4"))

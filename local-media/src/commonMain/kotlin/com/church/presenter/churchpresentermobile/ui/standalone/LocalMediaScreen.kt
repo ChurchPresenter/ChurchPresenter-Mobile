@@ -28,11 +28,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
+import com.church.presenter.churchpresentermobile.icons.ic_rotate_right
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
@@ -42,8 +45,11 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
+import com.church.presenter.churchpresentermobile.present.canStandUp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
+import com.church.presenter.churchpresentermobile.strings.local_media_fix_sideways
+import com.church.presenter.churchpresentermobile.strings.local_media_fixing_sideways
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
 import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.CircleControl
@@ -59,8 +65,11 @@ import com.church.presenter.churchpresentermobile.ui.theme.LocalAppColors
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
+import com.church.presenter.churchpresentermobile.viewmodel.open
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+
+private const val PERCENT = 100
 
 /** How strongly the paused preview is dimmed under its play button. */
 private const val PAUSED_SCRIM_ALPHA = 0.25f
@@ -98,6 +107,8 @@ fun LocalMediaScreen(
      * TV. "This phone" is not offered then.
      */
     phoneSoundAvailable: Boolean = true,
+    /** Whether this build can cast: some Cast TVs play an upright video lying down, so it can be fixed. */
+    canCast: Boolean = false,
     /** Supplied by tests only; the screen owns its own otherwise. */
     providedViewModel: LocalMediaViewModel? = null,
 ) {
@@ -113,6 +124,9 @@ fun LocalMediaScreen(
         }
     }
 
+    LaunchedEffect(canCast) {
+        if (canCast) viewModel.keepReadyForTv()
+    }
     LaunchedEffect(openVideoId) {
         if (openVideoId != null) {
             viewModel.open(openVideoId)
@@ -121,8 +135,8 @@ fun LocalMediaScreen(
     }
     val schedule = addToScheduleWithToast(toastState, onAddToSchedule) { it.title }
 
-    val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable) }
-    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }
+    val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable, canCast) }
+    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule, canCast) }
 
     if (twoPane) {
         MediaTwoPane(
@@ -155,6 +169,7 @@ private fun ColumnScope.LocalPlayer(
     viewModel: LocalMediaViewModel,
     library: VideoLibrary,
     phoneSoundAvailable: Boolean,
+    canCast: Boolean,
 ) {
     val state by viewModel.transportState.collectAsState()
     val status by viewModel.status.collectAsState()
@@ -173,6 +188,28 @@ private fun ColumnScope.LocalPlayer(
         onAction = viewModel::onAction,
         cueNow = viewModel::currentCue,
         phoneSoundAvailable = phoneSoundAvailable,
+    )
+    if (canCast && state.video?.let(library::canStandUp) == true) {
+        val progress by viewModel.fixProgress.collectAsState()
+        Spacer(Modifier.height(AppTheme.spacing.spacing12))
+        FixSidewaysButton(progress, onFix = { viewModel.onAction(VideoAction.FixSideways) })
+    }
+}
+
+/** Makes an upright video play upright on every TV; counts up while it works. */
+@Composable
+internal fun FixSidewaysButton(progress: Float?, onFix: () -> Unit) {
+    StandardButton(
+        text = if (progress == null) {
+            stringResource(Res.string.local_media_fix_sideways)
+        } else {
+            stringResource(Res.string.local_media_fixing_sideways, (progress * PERCENT).toInt())
+        },
+        onClick = onFix,
+        modifier = Modifier.testTag(VideoTags.FIX_SIDEWAYS),
+        enabled = progress == null,
+        hierarchy = ButtonHierarchy.Tertiary,
+        icon = vectorResource(IconsRes.drawable.ic_rotate_right),
     )
 }
 

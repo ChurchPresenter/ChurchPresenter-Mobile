@@ -314,7 +314,7 @@
     <string name="media_target_url">Sieciowy URL</string>
     <string name="media_target_none">Wybierz poniżej źródło, aby wysłać media</string>
     <string name="media_load_label">ZAŁADUJ MEDIA</string>
-    <string name="media_uploading_percent">Przesyłanie… %1$d%%</string>
+    <string name="media_uploading_percent">Przesyłanie… %1$d%</string>
     <string name="media_choose_file">Wybierz plik wideo lub audio</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Przesyłanie jest wyłączone na komputerze</string>
@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Otwórz Centrum sterowania, dotknij Synchronizacja ekranu i wybierz Apple TV lub telewizor z AirPlay (ma je wiele modeli Samsung, LG, Sony i Vizio). Telefon i telewizor muszą być w tej samej sieci Wi‑Fi. Slajd przejdzie na telewizor, a sterowanie zostanie na telefonie. Jeśli telewizora nie ma na liście, użyj przejściówki USB-C lub Lightning.</string>
     <string name="outputs_hint_cast">Przesuń palcem w dół od góry ekranu, dotknij Przesyłaj (lub Przesyłanie ekranu) i wybierz Chromecast. Slajd przejdzie na telewizor, a sterowanie zostanie na telefonie. Działa też przejściówka HDMI lub USB-C.</string>
     <string name="outputs_open_cast_settings">Otwórz ustawienia przesyłania</string>
+    <string name="outputs_cast_choose">Wybierz telewizor</string>
+    <string name="outputs_cast_stop">Zatrzymaj przesyłanie</string>
+    <string name="outputs_cast_tv">Telewizor</string>
+    <string name="outputs_cast_hint">Chromecast lub telewizor z Google Cast</string>
+    <string name="outputs_cast_connecting">Łączenie…</string>
+    <string name="outputs_cast_failed">Nie udało się połączyć. Sprawdź, czy telewizor jest włączony i w tej samej sieci Wi‑Fi.</string>
+    <string name="outputs_other_ways">Inne sposoby połączenia</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Podłącz przejściówkę HDMI lub USB-C</string>
+    <string name="outputs_browser">Przeglądarka internetowa</string>
+    <string name="outputs_browser_hint">Otwórz na komputerze lub innym telewizorze</string>
+    <string name="outputs_tv_app">ChurchPresenter na telewizorze</string>
+    <string name="outputs_tv_app_hint">Tylko dla Android TV i Google TV</string>
+    <string name="outputs_not_listed">Nie ma telewizora na liście?</string>
+    <string name="outputs_not_listed_hint">Zamiast tego powiel ekran telefonu</string>
     <string name="outputs_state_attached">Połączono</string>
     <string name="outputs_state_waiting">Oczekiwanie na ekran</string>
     <string name="outputs_state_off">Wyłączony</string>
@@ -1552,7 +1567,7 @@
     <string name="local_media_add_video">Dodaj film</string>
     <string name="local_media_from_photos">Ze Zdjęć</string>
     <string name="local_media_from_files">Z Plików</string>
-    <string name="local_media_importing">Dodawanie filmu… %1$d%%</string>
+    <string name="local_media_importing">Dodawanie filmu… %1$d%</string>
     <string name="local_media_empty_title">Brak filmów</string>
     <string name="local_media_empty_body">Dodaj pliki MP4, MOV lub M4V z tego telefonu. Są kopiowane do aplikacji, więc odtwarzają się bez sieci.</string>
     <string name="local_media_unsupported">Na tym urządzeniu nie można przechowywać filmów.</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Usunąć film?</string>
     <string name="local_media_delete_body">„%1$s” zostanie usunięty z tego telefonu.</string>
     <string name="local_media_cd_loop">Zapętl</string>
+    <string name="local_media_fix_sideways">Popraw film obrócony na bok</string>
+    <string name="local_media_fixing_sideways">Poprawianie… %1$d%</string>
     <string name="local_media_cd_delete">Usuń film</string>
 </resources>

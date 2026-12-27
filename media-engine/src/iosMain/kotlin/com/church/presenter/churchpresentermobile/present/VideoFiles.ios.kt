@@ -79,16 +79,23 @@ internal actual fun readFileRange(path: String, offset: Long, length: Int): Byte
 }
 
 @OptIn(ExperimentalForeignApi::class)
-internal actual suspend fun probeVideoFile(path: String, thumbPath: String): VideoProbe? {
+internal actual suspend fun probeVideoFile(path: String, thumbPath: String): VideoProbe? =
+    withContext(Dispatchers.Default) { probe(path, thumbPath) }
+
+@OptIn(ExperimentalForeignApi::class)
+private fun probe(path: String, thumbPath: String): VideoProbe {
     val asset = AVURLAsset(uRL = NSURL.fileURLWithPath(path), options = null)
     val seconds = CMTimeGetSeconds(asset.duration)
     val track = asset.tracksWithMediaType(AVMediaTypeVideo).firstOrNull() as? AVAssetTrack
     var width = 0
     var height = 0
+    var turned = false
     track?.let {
         val natural = it.naturalSize.useContents { this.width to this.height }
         // A clip shot upright stores landscape pixels plus a quarter-turn transform.
         val sideways = it.preferredTransform.useContents { abs(this.b) == 1.0 && abs(this.c) == 1.0 }
+        // Only a picture stored the right way up keeps its left on the left.
+        turned = it.preferredTransform.useContents { this.a <= 0.0 }
         width = (if (sideways) natural.second else natural.first).roundToInt()
         height = (if (sideways) natural.first else natural.second).roundToInt()
     }
@@ -97,6 +104,7 @@ internal actual suspend fun probeVideoFile(path: String, thumbPath: String): Vid
         durationMs = if (seconds.isNaN()) 0L else (seconds * MS_PER_SECOND).toLong(),
         width = width,
         height = height,
+        turned = turned,
     )
 }
 

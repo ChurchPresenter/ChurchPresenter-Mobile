@@ -20,6 +20,7 @@ device, and for putting them on the wall.
 | `ui/standalone/LocalPhotosScreen.kt`, `SlideshowControls.kt` | photos picked for the service, and their slideshow |
 | `ui/standalone/MusicSection.kt`, `AudioPicker.kt` + actuals | the playlist under the photos (Android plays it) |
 | `viewmodel/LocalMediaViewModel`, `LocalPhotosViewModel`, `MusicViewModel` | turn taps into calls on the engine, the libraries and the transport |
+| `viewmodel/SidewaysFixer.kt` | an upright or upside down video made one that every TV plays the right way up: as it is added, in the background, or with the button |
 | `ui/standalone/VideoTags.kt`, `LocalPhotosTags.kt` | test tags |
 
 ## Rules
@@ -42,7 +43,7 @@ device, and for putting them on the wall.
 | `commonTest` | the three view models, over fakes of the files and the player |
 | `jvmTest` | the screens |
 | `androidUnitTest` | the music picker |
-| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `local-media`, `local-media-tablet`, `local-photos` |
+| `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: `add-video`, `fix-sideways`, `local-media`, `local-media-tablet`, `local-photos` |
 
 - **Every composable here gets its screenshot tests in this module, one for each state it can be
   in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.

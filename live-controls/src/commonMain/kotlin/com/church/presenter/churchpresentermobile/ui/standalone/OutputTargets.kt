@@ -28,7 +28,10 @@ import com.church.presenter.churchpresentermobile.model.mirroringRoute
 import com.church.presenter.churchpresentermobile.model.openMirroringSettings
 import com.church.presenter.churchpresentermobile.present.SinkState
 import com.church.presenter.churchpresentermobile.present.SinkStatus
+import com.church.presenter.churchpresentermobile.present.sink.CAST_SINK_ID
 import com.church.presenter.churchpresentermobile.present.sink.EXTERNAL_DISPLAY_SINK_ID
+import com.church.presenter.churchpresentermobile.present.sink.chooseCastTv
+import com.church.presenter.churchpresentermobile.present.sink.stopCasting
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.outputs_empty
 import com.church.presenter.churchpresentermobile.strings.outputs_hint
@@ -67,6 +70,11 @@ import org.jetbrains.compose.resources.vectorResource
  * is the shortcut back here. It does not scroll on its own — the settings page
  * around it does.
  *
+ * Where the phone can cast, that comes first with the only button on the list, and every other way
+ * is a line under it ([OtherWays]).
+ *
+ * @param tvApp the TVs running this app; a line among the other ways, or on its own where there is no Cast.
+ *
  * `internal`, with the platform's answers as parameters, so what an iPhone is told can be tested here.
  */
 @Composable
@@ -75,8 +83,10 @@ internal fun OutputTargetsContent(
     modifier: Modifier = Modifier,
     route: MirroringRoute = mirroringRoute,
     foregroundOnly: Boolean = isForegroundOnlyServer,
+    tvApp: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalAppColors.current
+    val cast = sinks.firstOrNull { it.id == CAST_SINK_ID }
     run {
         Column(
             modifier = modifier.fillMaxWidth(),
@@ -100,8 +110,12 @@ internal fun OutputTargetsContent(
                     color = colors.muted,
                     style = AppTheme.typography.caption,
                 )
+            } else if (cast != null) {
+                CastTvCard(cast, onChoose = ::chooseCastTv, onStop = ::stopCasting)
+                OtherWays(sinks, route, foregroundOnly, tvApp)
             } else {
-                sinks.forEach { status ->
+                // With no Cast here, mirroring is the way to a TV, so its row and its steps come first.
+                sinks.sortedByDescending { it.id == EXTERNAL_DISPLAY_SINK_ID }.forEach { status ->
                     SinkRow(status, Modifier.testTag(StandaloneTags.sink(status.id)))
                     // Only the browser sink has an address worth showing; the
                     // external display has nothing for the user to type.
@@ -116,6 +130,7 @@ internal fun OutputTargetsContent(
                     }
                 }
             }
+            if (cast == null) tvApp?.invoke()
         }
     }
 }
@@ -171,7 +186,6 @@ internal fun MirroringGuidanceCard(
                 text = stringResource(Res.string.outputs_open_cast_settings),
                 onClick = onOpenSettings,
                 hierarchy = ButtonHierarchy.Tertiary,
-                icon = vectorResource(IconsRes.drawable.ic_cast),
             )
         }
     }
@@ -182,7 +196,7 @@ internal fun MirroringGuidanceCard(
  * across a room and with a QR for anyone holding a phone.
  */
 @Composable
-private fun DisplayUrlCard(url: String, foregroundOnly: Boolean, modifier: Modifier) {
+internal fun DisplayUrlCard(url: String, foregroundOnly: Boolean, modifier: Modifier) {
     val colors = LocalAppColors.current
     Column(
         modifier = modifier
@@ -221,7 +235,7 @@ private fun DisplayUrlCard(url: String, foregroundOnly: Boolean, modifier: Modif
 }
 
 /** The sink's detail line is a URL only when it is attached and actually serving one. */
-private fun SinkStatus.webUrl(): String? =
+internal fun SinkStatus.webUrl(): String? =
     detail?.takeIf { isAttached && it.startsWith("http://") }
 
 @Composable
