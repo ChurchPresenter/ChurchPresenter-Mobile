@@ -314,7 +314,7 @@
     <string name="media_target_url">网络 URL</string>
     <string name="media_target_none">请在下方选择来源以发送媒体</string>
     <string name="media_load_label">加载媒体</string>
-    <string name="media_uploading_percent">上传中… %1$d%%</string>
+    <string name="media_uploading_percent">上传中… %1$d%</string>
     <string name="media_choose_file">选择视频或音频文件</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">电脑端已关闭上传</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">添加视频</string>
     <string name="local_media_from_photos">从“照片”</string>
     <string name="local_media_from_files">从“文件”</string>
-    <string name="local_media_importing">正在添加视频… %1$d%%</string>
+    <string name="local_media_importing">正在添加视频… %1$d%</string>
     <string name="local_media_empty_title">还没有视频</string>
     <string name="local_media_empty_body">从此手机添加 MP4、MOV 或 M4V 文件。它们会被复制到应用中，因此无需网络即可播放。</string>
     <string name="local_media_unsupported">无法在此设备上存储视频。</string>

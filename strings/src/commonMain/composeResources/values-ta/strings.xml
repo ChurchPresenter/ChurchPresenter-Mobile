@@ -314,7 +314,7 @@
     <string name="media_target_url">வலையமைப்பு URL</string>
     <string name="media_target_none">ஊடகத்தை அனுப்ப கீழே ஒரு மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="media_load_label">ஊடகத்தை ஏற்று</string>
-    <string name="media_uploading_percent">பதிவேற்றுகிறது… %1$d%%</string>
+    <string name="media_uploading_percent">பதிவேற்றுகிறது… %1$d%</string>
     <string name="media_choose_file">வீடியோ அல்லது ஆடியோ கோப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">கணினியில் பதிவேற்றங்கள் முடக்கப்பட்டுள்ளன</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">வீடியோவைச் சேர்</string>
     <string name="local_media_from_photos">புகைப்படங்களிலிருந்து</string>
     <string name="local_media_from_files">கோப்புகளிலிருந்து</string>
-    <string name="local_media_importing">வீடியோ சேர்க்கப்படுகிறது… %1$d%%</string>
+    <string name="local_media_importing">வீடியோ சேர்க்கப்படுகிறது… %1$d%</string>
     <string name="local_media_empty_title">இன்னும் வீடியோக்கள் இல்லை</string>
     <string name="local_media_empty_body">இந்த தொலைபேசியிலிருந்து MP4, MOV அல்லது M4V கோப்புகளைச் சேர்க்கவும். அவை பயன்பாட்டுக்குள் நகலெடுக்கப்படுவதால், இணையம் இல்லாமலே இயங்கும்.</string>
     <string name="local_media_unsupported">இந்தச் சாதனத்தில் வீடியோக்களைச் சேமிக்க முடியாது.</string>

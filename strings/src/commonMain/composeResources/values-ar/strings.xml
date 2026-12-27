@@ -314,7 +314,7 @@
     <string name="media_target_url">رابط شبكة</string>
     <string name="media_target_none">اختر مصدرًا أدناه لإرسال الوسائط</string>
     <string name="media_load_label">تحميل الوسائط</string>
-    <string name="media_uploading_percent">جارٍ الرفع… %1$d%%</string>
+    <string name="media_uploading_percent">جارٍ الرفع… %1$d%</string>
     <string name="media_choose_file">اختر ملف فيديو أو صوت</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">الرفع معطّل على الحاسوب</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">إضافة فيديو</string>
     <string name="local_media_from_photos">من الصور</string>
     <string name="local_media_from_files">من الملفات</string>
-    <string name="local_media_importing">جارٍ إضافة الفيديو… %1$d%%</string>
+    <string name="local_media_importing">جارٍ إضافة الفيديو… %1$d%</string>
     <string name="local_media_empty_title">لا توجد مقاطع فيديو بعد</string>
     <string name="local_media_empty_body">أضف ملفات MP4 أو MOV أو M4V من هذا الهاتف. تُنسخ إلى التطبيق، لذا تُشغَّل دون اتصال بالشبكة.</string>
     <string name="local_media_unsupported">لا يمكن تخزين مقاطع الفيديو على هذا الجهاز.</string>

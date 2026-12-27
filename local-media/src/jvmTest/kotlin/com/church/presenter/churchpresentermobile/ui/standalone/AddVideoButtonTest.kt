@@ -22,7 +22,7 @@ class AddVideoButtonTest {
 
     @Test
     fun whereTheCameraRollIsSeparateAddVideoAsksWhichAndClosesOnAnAnswer() = runComposeUiTest {
-        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}, asksWhere = true) }
+        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}, fixProgress = null, asksWhere = true) }
         assertFalse(exists(VideoTags.ADD_FROM_PHOTOS))
 
         click(VideoTags.ADD)
@@ -34,7 +34,7 @@ class AddVideoButtonTest {
 
     @Test
     fun choosingFilesClosesTheQuestionToo() = runComposeUiTest {
-        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}, asksWhere = true) }
+        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}, fixProgress = null, asksWhere = true) }
         click(VideoTags.ADD)
         awaitThat { exists(VideoTags.ADD_FROM_FILES) }
 
@@ -46,7 +46,7 @@ class AddVideoButtonTest {
     @Test
     fun addVideoGoesStraightToTheFilesWhereThereIsNothingToAsk() = runComposeUiTest {
         var progress by mutableStateOf<Float?>(null)
-        showScreen { AddVideoButton(progress, {}, {}) }
+        showScreen { AddVideoButton(progress, {}, {}, fixProgress = null) }
         tagged(VideoTags.ADD).assertIsEnabled()
         assertFalse(exists(VideoTags.ADD_FROM_PHOTOS))
 
@@ -58,7 +58,7 @@ class AddVideoButtonTest {
 
     @Test
     fun whereThereIsNothingToAskNoQuestionOpens() = runComposeUiTest {
-        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}) }
+        showScreen { AddVideoButton(null, onPicked = {}, onPickError = {}, fixProgress = null) }
 
         click(VideoTags.ADD)
         waitForIdle()
@@ -74,7 +74,7 @@ class AddVideoButtonTest {
         var onError by mutableStateOf<(String) -> Unit>({})
         showScreen {
             Text(elsewhere)
-            AddVideoButton(progress, onPicked = {}, onPickError = onError, asksWhere = asks)
+            AddVideoButton(progress, onPicked = {}, onPickError = onError, fixProgress = null, asksWhere = asks)
         }
         click(VideoTags.ADD)
         waitForIdle()

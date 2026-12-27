@@ -212,10 +212,10 @@ internal fun AddVideoButton(
     importProgress: Float?,
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
+    fixProgress: Float?,
     asksWhere: Boolean = photosLibraryIsSeparate,
-    fixProgress: Float? = null,
 ) {
-    val onFile: (PickedMediaFile?) -> Unit = { file -> if (file != null) onPicked(file) }
+    val onFile = onlyWhenPicked(onPicked)
     MediaFilePicker(
         onFilePicked = onFile,
         onError = onPickError,
@@ -263,6 +263,9 @@ internal fun AddVideoButton(
         )
     }
 }
+
+/** A picker's answer, passed on unless nothing was chosen. `internal` for a test: no picker runs there. */
+internal fun onlyWhenPicked(onPicked: (PickedMediaFile) -> Unit): (PickedMediaFile?) -> Unit = { it?.let(onPicked) }
 
 @Composable
 private fun AddVideoRow(importProgress: Float?, fixProgress: Float?, onClick: () -> Unit) {

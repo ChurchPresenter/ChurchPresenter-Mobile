@@ -314,7 +314,7 @@
     <string name="media_target_url">Желілік URL</string>
     <string name="media_target_none">Медианы жіберу үшін төменде көз таңдаңыз</string>
     <string name="media_load_label">МЕДИА ЖҮКТЕУ</string>
-    <string name="media_uploading_percent">Жүктелуде… %1$d%%</string>
+    <string name="media_uploading_percent">Жүктелуде… %1$d%</string>
     <string name="media_choose_file">Бейне немесе аудио файл таңдаңыз</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Компьютерде жүктеу өшірілген</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Бейне қосу</string>
     <string name="local_media_from_photos">Фотосуреттерден</string>
     <string name="local_media_from_files">Файлдардан</string>
-    <string name="local_media_importing">Бейне қосылуда… %1$d%%</string>
+    <string name="local_media_importing">Бейне қосылуда… %1$d%</string>
     <string name="local_media_empty_title">Әлі бейнелер жоқ</string>
     <string name="local_media_empty_body">Осы телефоннан MP4, MOV немесе M4V файлдарын қосыңыз. Олар қолданбаға көшіріледі, сондықтан желісіз ойнатылады.</string>
     <string name="local_media_unsupported">Бұл құрылғыда бейнелерді сақтау мүмкін емес.</string>

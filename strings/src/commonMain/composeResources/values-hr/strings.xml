@@ -314,7 +314,7 @@
     <string name="media_target_url">Mrežni URL</string>
     <string name="media_target_none">Odaberite izvor ispod za slanje medija</string>
     <string name="media_load_label">UČITAJ MEDIJ</string>
-    <string name="media_uploading_percent">Prijenos… %1$d%%</string>
+    <string name="media_uploading_percent">Prijenos… %1$d%</string>
     <string name="media_choose_file">Odaberite video ili audio datoteku</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Prijenosi su isključeni na računalu</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Dodaj videozapis</string>
     <string name="local_media_from_photos">Iz aplikacije Foto</string>
     <string name="local_media_from_files">Iz aplikacije Datoteke</string>
-    <string name="local_media_importing">Dodavanje videozapisa… %1$d%%</string>
+    <string name="local_media_importing">Dodavanje videozapisa… %1$d%</string>
     <string name="local_media_empty_title">Još nema videozapisa</string>
     <string name="local_media_empty_body">Dodajte MP4, MOV ili M4V datoteke s ovog telefona. Kopiraju se u aplikaciju pa se reproduciraju bez mreže.</string>
     <string name="local_media_unsupported">Videozapisi se ne mogu pohraniti na ovom uređaju.</string>

@@ -314,7 +314,7 @@
     <string name="media_target_url">Verkko-URL</string>
     <string name="media_target_none">Valitse alta lähde lähettääksesi mediaa</string>
     <string name="media_load_label">LATAA MEDIAA</string>
-    <string name="media_uploading_percent">Lähetetään… %1$d%%</string>
+    <string name="media_uploading_percent">Lähetetään… %1$d%</string>
     <string name="media_choose_file">Valitse video- tai äänitiedosto</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Lähetykset on poistettu käytöstä tietokoneella</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Lisää video</string>
     <string name="local_media_from_photos">Kuvista</string>
     <string name="local_media_from_files">Tiedostoista</string>
-    <string name="local_media_importing">Lisätään videota… %1$d%%</string>
+    <string name="local_media_importing">Lisätään videota… %1$d%</string>
     <string name="local_media_empty_title">Ei vielä videoita</string>
     <string name="local_media_empty_body">Lisää MP4-, MOV- tai M4V-tiedostoja tästä puhelimesta. Ne kopioidaan sovellukseen, joten ne toistuvat ilman verkkoa.</string>
     <string name="local_media_unsupported">Videoita ei voi tallentaa tähän laitteeseen.</string>

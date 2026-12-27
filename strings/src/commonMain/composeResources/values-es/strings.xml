@@ -314,7 +314,7 @@
     <string name="media_target_url">URL de red</string>
     <string name="media_target_none">Elija una fuente abajo para enviar multimedia</string>
     <string name="media_load_label">CARGAR MULTIMEDIA</string>
-    <string name="media_uploading_percent">Subiendo… %1$d%%</string>
+    <string name="media_uploading_percent">Subiendo… %1$d%</string>
     <string name="media_choose_file">Elija un archivo de video o audio</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Las cargas están desactivadas en el escritorio</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Añadir vídeo</string>
     <string name="local_media_from_photos">Desde Fotos</string>
     <string name="local_media_from_files">Desde Archivos</string>
-    <string name="local_media_importing">Añadiendo vídeo… %1$d%%</string>
+    <string name="local_media_importing">Añadiendo vídeo… %1$d%</string>
     <string name="local_media_empty_title">Todavía no hay vídeos</string>
     <string name="local_media_empty_body">Añada archivos MP4, MOV o M4V desde este teléfono. Se copian en la app, así que se reproducen sin red.</string>
     <string name="local_media_unsupported">No se pueden guardar vídeos en este dispositivo.</string>

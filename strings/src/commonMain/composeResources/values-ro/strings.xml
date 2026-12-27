@@ -324,7 +324,7 @@
     <string name="media_target_url">URL de rețea</string>
     <string name="media_target_none">Alege o sursă mai jos pentru a trimite media</string>
     <string name="media_load_label">ÎNCARCĂ MEDIA</string>
-    <string name="media_uploading_percent">Se încarcă… %1$d%%</string>
+    <string name="media_uploading_percent">Se încarcă… %1$d%</string>
     <string name="media_choose_file">Alege un fișier video sau audio</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Încărcările sunt dezactivate pe desktop</string>
@@ -1598,7 +1598,7 @@
     <string name="local_media_add_video">Adaugă videoclip</string>
     <string name="local_media_from_photos">Din Poze</string>
     <string name="local_media_from_files">Din Fișiere</string>
-    <string name="local_media_importing">Se adaugă videoclipul… %1$d%%</string>
+    <string name="local_media_importing">Se adaugă videoclipul… %1$d%</string>
     <string name="local_media_empty_title">Încă nu există videoclipuri</string>
     <string name="local_media_empty_body">Adaugă fișiere MP4, MOV sau M4V de pe acest telefon. Sunt copiate în aplicație, deci rulează fără rețea.</string>
     <string name="local_media_unsupported">Videoclipurile nu pot fi stocate pe acest dispozitiv.</string>

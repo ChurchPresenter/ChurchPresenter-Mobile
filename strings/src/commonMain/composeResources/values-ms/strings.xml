@@ -314,7 +314,7 @@
     <string name="media_target_url">URL rangkaian</string>
     <string name="media_target_none">Pilih sumber di bawah untuk menghantar media</string>
     <string name="media_load_label">MUATKAN MEDIA</string>
-    <string name="media_uploading_percent">Memuat naik… %1$d%%</string>
+    <string name="media_uploading_percent">Memuat naik… %1$d%</string>
     <string name="media_choose_file">Pilih fail video atau audio</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Muat naik dimatikan pada komputer</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Tambah video</string>
     <string name="local_media_from_photos">Daripada Foto</string>
     <string name="local_media_from_files">Daripada Fail</string>
-    <string name="local_media_importing">Menambah video… %1$d%%</string>
+    <string name="local_media_importing">Menambah video… %1$d%</string>
     <string name="local_media_empty_title">Belum ada video</string>
     <string name="local_media_empty_body">Tambah fail MP4, MOV atau M4V daripada telefon ini. Fail disalin ke dalam aplikasi, jadi ia boleh dimainkan tanpa rangkaian.</string>
     <string name="local_media_unsupported">Video tidak boleh disimpan pada peranti ini.</string>

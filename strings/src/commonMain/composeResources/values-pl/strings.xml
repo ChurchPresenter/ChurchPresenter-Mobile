@@ -314,7 +314,7 @@
     <string name="media_target_url">Sieciowy URL</string>
     <string name="media_target_none">Wybierz poniżej źródło, aby wysłać media</string>
     <string name="media_load_label">ZAŁADUJ MEDIA</string>
-    <string name="media_uploading_percent">Przesyłanie… %1$d%%</string>
+    <string name="media_uploading_percent">Przesyłanie… %1$d%</string>
     <string name="media_choose_file">Wybierz plik wideo lub audio</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Przesyłanie jest wyłączone na komputerze</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Dodaj film</string>
     <string name="local_media_from_photos">Ze Zdjęć</string>
     <string name="local_media_from_files">Z Plików</string>
-    <string name="local_media_importing">Dodawanie filmu… %1$d%%</string>
+    <string name="local_media_importing">Dodawanie filmu… %1$d%</string>
     <string name="local_media_empty_title">Brak filmów</string>
     <string name="local_media_empty_body">Dodaj pliki MP4, MOV lub M4V z tego telefonu. Są kopiowane do aplikacji, więc odtwarzają się bez sieci.</string>
     <string name="local_media_unsupported">Na tym urządzeniu nie można przechowywać filmów.</string>

@@ -314,7 +314,7 @@
     <string name="media_target_url">नेटवर्क URL</string>
     <string name="media_target_none">मीडिया भेजने के लिए नीचे स्रोत चुनें</string>
     <string name="media_load_label">मीडिया लोड करें</string>
-    <string name="media_uploading_percent">अपलोड हो रहा है… %1$d%%</string>
+    <string name="media_uploading_percent">अपलोड हो रहा है… %1$d%</string>
     <string name="media_choose_file">वीडियो या ऑडियो फ़ाइल चुनें</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">कंप्यूटर पर अपलोड बंद हैं</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">वीडियो जोड़ें</string>
     <string name="local_media_from_photos">फ़ोटो ऐप से</string>
     <string name="local_media_from_files">फ़ाइलें ऐप से</string>
-    <string name="local_media_importing">वीडियो जोड़ा जा रहा है… %1$d%%</string>
+    <string name="local_media_importing">वीडियो जोड़ा जा रहा है… %1$d%</string>
     <string name="local_media_empty_title">अभी कोई वीडियो नहीं</string>
     <string name="local_media_empty_body">इस फ़ोन से MP4, MOV या M4V फ़ाइलें जोड़ें। वे ऐप में कॉपी हो जाती हैं, इसलिए नेटवर्क के बिना चलती हैं।</string>
     <string name="local_media_unsupported">इस डिवाइस पर वीडियो सहेजे नहीं जा सकते।</string>

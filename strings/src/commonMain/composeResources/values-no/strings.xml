@@ -314,7 +314,7 @@
     <string name="media_target_url">Nettverks-URL</string>
     <string name="media_target_none">Velg en kilde nedenfor for å sende media</string>
     <string name="media_load_label">LAST INN MEDIA</string>
-    <string name="media_uploading_percent">Laster opp… %1$d%%</string>
+    <string name="media_uploading_percent">Laster opp… %1$d%</string>
     <string name="media_choose_file">Velg en video- eller lydfil</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Opplasting er slått av på datamaskinen</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Legg til video</string>
     <string name="local_media_from_photos">Fra Bilder</string>
     <string name="local_media_from_files">Fra Filer</string>
-    <string name="local_media_importing">Legger til video … %1$d%%</string>
+    <string name="local_media_importing">Legger til video … %1$d%</string>
     <string name="local_media_empty_title">Ingen videoer ennå</string>
     <string name="local_media_empty_body">Legg til MP4-, MOV- eller M4V-filer fra denne telefonen. De kopieres inn i appen, så de spilles av uten nettverk.</string>
     <string name="local_media_unsupported">Videoer kan ikke lagres på denne enheten.</string>

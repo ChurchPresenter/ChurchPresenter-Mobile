@@ -314,7 +314,7 @@
     <string name="media_target_url">Сетевой URL</string>
     <string name="media_target_none">Выберите источник ниже, чтобы отправить медиа</string>
     <string name="media_load_label">ЗАГРУЗИТЬ МЕДИА</string>
-    <string name="media_uploading_percent">Загрузка… %1$d%%</string>
+    <string name="media_uploading_percent">Загрузка… %1$d%</string>
     <string name="media_choose_file">Выберите видео- или аудиофайл</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Загрузка отключена на компьютере</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Добавить видео</string>
     <string name="local_media_from_photos">Из Фото</string>
     <string name="local_media_from_files">Из Файлов</string>
-    <string name="local_media_importing">Добавление видео… %1$d%%</string>
+    <string name="local_media_importing">Добавление видео… %1$d%</string>
     <string name="local_media_empty_title">Видео пока нет</string>
     <string name="local_media_empty_body">Добавьте файлы MP4, MOV или M4V с этого телефона. Они копируются в приложение и воспроизводятся без сети.</string>
     <string name="local_media_unsupported">На этом устройстве нельзя хранить видео.</string>

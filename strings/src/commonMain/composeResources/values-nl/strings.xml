@@ -324,7 +324,7 @@
     <string name="media_target_url">Netwerk-URL</string>
     <string name="media_target_none">Kies hieronder een bron om media te verzenden</string>
     <string name="media_load_label">MEDIA LADEN</string>
-    <string name="media_uploading_percent">Uploaden… %1$d%%</string>
+    <string name="media_uploading_percent">Uploaden… %1$d%</string>
     <string name="media_choose_file">Kies een video- of audiobestand</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Uploads zijn uitgeschakeld op de desktop</string>
@@ -1598,7 +1598,7 @@
     <string name="local_media_add_video">Video toevoegen</string>
     <string name="local_media_from_photos">Uit Foto’s</string>
     <string name="local_media_from_files">Uit Bestanden</string>
-    <string name="local_media_importing">Video toevoegen… %1$d%%</string>
+    <string name="local_media_importing">Video toevoegen… %1$d%</string>
     <string name="local_media_empty_title">Nog geen video’s</string>
     <string name="local_media_empty_body">Voeg MP4-, MOV- of M4V-bestanden van deze telefoon toe. Ze worden naar de app gekopieerd, zodat ze zonder netwerk afspelen.</string>
     <string name="local_media_unsupported">Video’s kunnen niet op dit apparaat worden opgeslagen.</string>

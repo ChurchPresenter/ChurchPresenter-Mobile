@@ -143,6 +143,18 @@ class LocalMediaScreenshotTest {
     }
 
     @Test
+    fun upsideDownVideo() {
+        val f = Fixture(listOf(Clip("Choir.mov", VideoProbe(50_000L, 1920, 1080, turned = true), 86L * MB)))
+        f.viewModel.select(f.library.videos.value.first())
+        screenshot("local-media__upside-down", content = f.content(canCast = true))
+    }
+
+    @Test
+    fun addingAVideo() = screenshot("add-video__importing") {
+        Column { AddVideoButton(0.25f, onPicked = {}, onPickError = {}, fixProgress = null) }
+    }
+
+    @Test
     fun fixingAnUprightVideo() = screenshot("fix-sideways__working") { FixSidewaysButton(progress = 0.4f, onFix = {}) }
 
     @Test

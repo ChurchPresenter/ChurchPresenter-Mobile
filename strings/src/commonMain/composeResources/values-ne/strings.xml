@@ -314,7 +314,7 @@
     <string name="media_target_url">सञ्जाल URL</string>
     <string name="media_target_none">मिडिया पठाउन तल स्रोत छान्नुहोस्</string>
     <string name="media_load_label">मिडिया लोड गर्नुहोस्</string>
-    <string name="media_uploading_percent">अपलोड हुँदै… %1$d%%</string>
+    <string name="media_uploading_percent">अपलोड हुँदै… %1$d%</string>
     <string name="media_choose_file">भिडियो वा अडियो फाइल छान्नुहोस्</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">कम्प्युटरमा अपलोड बन्द छ</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">भिडियो थप्नुहोस्</string>
     <string name="local_media_from_photos">तस्बिरहरूबाट</string>
     <string name="local_media_from_files">फाइलहरूबाट</string>
-    <string name="local_media_importing">भिडियो थपिँदै… %1$d%%</string>
+    <string name="local_media_importing">भिडियो थपिँदै… %1$d%</string>
     <string name="local_media_empty_title">अझै कुनै भिडियो छैन</string>
     <string name="local_media_empty_body">यस फोनबाट MP4, MOV वा M4V फाइलहरू थप्नुहोस्। तिनीहरू एपभित्र प्रतिलिपि हुन्छन्, त्यसैले नेटवर्कबिना बज्छन्।</string>
     <string name="local_media_unsupported">यस यन्त्रमा भिडियो भण्डारण गर्न सकिँदैन।</string>

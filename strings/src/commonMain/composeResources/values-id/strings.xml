@@ -314,7 +314,7 @@
     <string name="media_target_url">URL jaringan</string>
     <string name="media_target_none">Pilih sumber di bawah untuk mengirim media</string>
     <string name="media_load_label">MUAT MEDIA</string>
-    <string name="media_uploading_percent">Mengunggah… %1$d%%</string>
+    <string name="media_uploading_percent">Mengunggah… %1$d%</string>
     <string name="media_choose_file">Pilih berkas video atau audio</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Unggahan dimatikan di komputer</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Tambah video</string>
     <string name="local_media_from_photos">Dari Foto</string>
     <string name="local_media_from_files">Dari File</string>
-    <string name="local_media_importing">Menambahkan video… %1$d%%</string>
+    <string name="local_media_importing">Menambahkan video… %1$d%</string>
     <string name="local_media_empty_title">Belum ada video</string>
     <string name="local_media_empty_body">Tambahkan file MP4, MOV, atau M4V dari ponsel ini. File disalin ke dalam aplikasi, sehingga dapat diputar tanpa jaringan.</string>
     <string name="local_media_unsupported">Video tidak dapat disimpan di perangkat ini.</string>

@@ -324,7 +324,7 @@
     <string name="media_target_url">Võrgu-URL</string>
     <string name="media_target_none">Vali allpool allikas, et meediat saata</string>
     <string name="media_load_label">LAADI MEEDIA</string>
-    <string name="media_uploading_percent">Üleslaadimine… %1$d%%</string>
+    <string name="media_uploading_percent">Üleslaadimine… %1$d%</string>
     <string name="media_choose_file">Vali video- või helifail</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Üleslaadimine on töölaual välja lülitatud</string>
@@ -1598,7 +1598,7 @@
     <string name="local_media_add_video">Lisa video</string>
     <string name="local_media_from_photos">Fotodest</string>
     <string name="local_media_from_files">Failidest</string>
-    <string name="local_media_importing">Video lisamine… %1$d%%</string>
+    <string name="local_media_importing">Video lisamine… %1$d%</string>
     <string name="local_media_empty_title">Videoid pole veel</string>
     <string name="local_media_empty_body">Lisa sellest telefonist MP4-, MOV- või M4V-faile. Need kopeeritakse rakendusse, nii et need mängivad ka ilma võrguta.</string>
     <string name="local_media_unsupported">Selles seadmes ei saa videoid salvestada.</string>

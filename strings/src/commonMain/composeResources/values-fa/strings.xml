@@ -314,7 +314,7 @@
     <string name="media_target_url">نشانی شبکه</string>
     <string name="media_target_none">برای ارسال رسانه، منبعی را از پایین انتخاب کنید</string>
     <string name="media_load_label">بارگذاری رسانه</string>
-    <string name="media_uploading_percent">در حال بارگذاری… %1$d%%</string>
+    <string name="media_uploading_percent">در حال بارگذاری… %1$d%</string>
     <string name="media_choose_file">پروندهٔ ویدیو یا صوت انتخاب کنید</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">بارگذاری روی رایانه خاموش است</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">افزودن ویدیو</string>
     <string name="local_media_from_photos">از عکس‌ها</string>
     <string name="local_media_from_files">از فایل‌ها</string>
-    <string name="local_media_importing">در حال افزودن ویدیو… %1$d%%</string>
+    <string name="local_media_importing">در حال افزودن ویدیو… %1$d%</string>
     <string name="local_media_empty_title">هنوز ویدیویی نیست</string>
     <string name="local_media_empty_body">فایل‌های MP4، MOV یا M4V را از این تلفن اضافه کنید. آن‌ها در برنامه کپی می‌شوند، پس بدون شبکه پخش می‌شوند.</string>
     <string name="local_media_unsupported">ویدیوها را نمی‌توان روی این دستگاه ذخیره کرد.</string>

@@ -314,7 +314,7 @@
     <string name="media_target_url">Ağ URL'si</string>
     <string name="media_target_none">Medya göndermek için aşağıdan bir kaynak seçin</string>
     <string name="media_load_label">MEDYA YÜKLE</string>
-    <string name="media_uploading_percent">Yükleniyor… %%%1$d</string>
+    <string name="media_uploading_percent">Yükleniyor… %%1$d</string>
     <string name="media_choose_file">Bir video veya ses dosyası seçin</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Yüklemeler bilgisayarda kapalı</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Video ekle</string>
     <string name="local_media_from_photos">Fotoğraflar’dan</string>
     <string name="local_media_from_files">Dosyalar’dan</string>
-    <string name="local_media_importing">Video ekleniyor… %1$d%%</string>
+    <string name="local_media_importing">Video ekleniyor… %1$d%</string>
     <string name="local_media_empty_title">Henüz video yok</string>
     <string name="local_media_empty_body">Bu telefondan MP4, MOV veya M4V dosyaları ekleyin. Uygulamaya kopyalanırlar, bu yüzden ağ olmadan oynatılırlar.</string>
     <string name="local_media_unsupported">Videolar bu cihazda saklanamıyor.</string>

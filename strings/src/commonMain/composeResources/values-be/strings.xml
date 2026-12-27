@@ -314,7 +314,7 @@
     <string name="media_target_url">Сеткавы URL</string>
     <string name="media_target_none">Выберыце крыніцу ніжэй, каб адправіць медыя</string>
     <string name="media_load_label">ЗАГРУЗІЦЬ МЕДЫЯ</string>
-    <string name="media_uploading_percent">Загрузка… %1$d%%</string>
+    <string name="media_uploading_percent">Загрузка… %1$d%</string>
     <string name="media_choose_file">Выберыце відэа- ці аўдыяфайл</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Загрузка адключана на камп'ютары</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Дадаць відэа</string>
     <string name="local_media_from_photos">З Фота</string>
     <string name="local_media_from_files">З Файлаў</string>
-    <string name="local_media_importing">Даданне відэа… %1$d%%</string>
+    <string name="local_media_importing">Даданне відэа… %1$d%</string>
     <string name="local_media_empty_title">Пакуль няма відэа</string>
     <string name="local_media_empty_body">Дадайце файлы MP4, MOV або M4V з гэтага тэлефона. Яны капіруюцца ў праграму, таму прайграюцца без сеткі.</string>
     <string name="local_media_unsupported">На гэтай прыладзе нельга захоўваць відэа.</string>

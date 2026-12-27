@@ -314,7 +314,7 @@
     <string name="media_target_url">URL ເຄືອຂ່າຍ</string>
     <string name="media_target_none">ເລືອກແຫຼ່ງຂ້າງລຸ່ມເພື່ອສົ່ງສື່</string>
     <string name="media_load_label">ໂຫຼດສື່</string>
-    <string name="media_uploading_percent">ກຳລັງອັບໂຫຼດ… %1$d%%</string>
+    <string name="media_uploading_percent">ກຳລັງອັບໂຫຼດ… %1$d%</string>
     <string name="media_choose_file">ເລືອກໄຟລ໌ວິດີໂອ ຫຼື ສຽງ</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">ການອັບໂຫຼດຖືກປິດໃນຄອມພິວເຕີ</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">ເພີ່ມວິດີໂອ</string>
     <string name="local_media_from_photos">ຈາກຮູບພາບ</string>
     <string name="local_media_from_files">ຈາກໄຟລ໌</string>
-    <string name="local_media_importing">ກຳລັງເພີ່ມວິດີໂອ… %1$d%%</string>
+    <string name="local_media_importing">ກຳລັງເພີ່ມວິດີໂອ… %1$d%</string>
     <string name="local_media_empty_title">ຍັງບໍ່ມີວິດີໂອ</string>
     <string name="local_media_empty_body">ເພີ່ມໄຟລ໌ MP4, MOV ຫຼື M4V ຈາກໂທລະສັບນີ້. ໄຟລ໌ຈະຖືກສຳເນົາເຂົ້າແອັບ ຈຶ່ງຫຼິ້ນໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ເຄືອຂ່າຍ.</string>
     <string name="local_media_unsupported">ບໍ່ສາມາດເກັບວິດີໂອໃນອຸປະກອນນີ້ໄດ້.</string>

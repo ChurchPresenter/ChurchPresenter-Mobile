@@ -314,7 +314,7 @@
     <string name="media_target_url">Nätverks-URL</string>
     <string name="media_target_none">Välj en källa nedan för att skicka media</string>
     <string name="media_load_label">LÄS IN MEDIA</string>
-    <string name="media_uploading_percent">Laddar upp… %1$d%%</string>
+    <string name="media_uploading_percent">Laddar upp… %1$d%</string>
     <string name="media_choose_file">Välj en video- eller ljudfil</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Uppladdningar är avstängda på datorn</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Lägg till video</string>
     <string name="local_media_from_photos">Från Bilder</string>
     <string name="local_media_from_files">Från Filer</string>
-    <string name="local_media_importing">Lägger till video … %1$d%%</string>
+    <string name="local_media_importing">Lägger till video … %1$d%</string>
     <string name="local_media_empty_title">Inga videor än</string>
     <string name="local_media_empty_body">Lägg till MP4-, MOV- eller M4V-filer från den här telefonen. De kopieras in i appen, så de spelas upp utan nätverk.</string>
     <string name="local_media_unsupported">Videor kan inte lagras på den här enheten.</string>

@@ -314,7 +314,7 @@
     <string name="media_target_url">Tarmoq URL manzili</string>
     <string name="media_target_none">Media yuborish uchun quyidan manba tanlang</string>
     <string name="media_load_label">MEDIA YUKLASH</string>
-    <string name="media_uploading_percent">Yuklanmoqda… %1$d%%</string>
+    <string name="media_uploading_percent">Yuklanmoqda… %1$d%</string>
     <string name="media_choose_file">Video yoki audio fayl tanlang</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Kompyuterda yuklash o'chirilgan</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Video qo‘shish</string>
     <string name="local_media_from_photos">Suratlardan</string>
     <string name="local_media_from_files">Fayllardan</string>
-    <string name="local_media_importing">Video qo‘shilmoqda… %1$d%%</string>
+    <string name="local_media_importing">Video qo‘shilmoqda… %1$d%</string>
     <string name="local_media_empty_title">Hali videolar yo‘q</string>
     <string name="local_media_empty_body">Bu telefondan MP4, MOV yoki M4V fayllarini qo‘shing. Ular ilovaga nusxalanadi, shuning uchun tarmoqsiz ijro etiladi.</string>
     <string name="local_media_unsupported">Bu qurilmada videolarni saqlab bo‘lmaydi.</string>

@@ -115,6 +115,24 @@ class StandaloneOutputScreenshotTest {
     )
 
     @Test
+    fun longBibleSlide() = screenshot(
+        // Shrunk to fit above its reference; the web page has to look the same.
+        "output__bible-long",
+        content = {
+            StandaloneOutputScreen(
+                slide = slide(
+                    SlideKind.BIBLE,
+                    "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in " +
+                        "him should not perish, but have everlasting life. For God sent not his Son into the world " +
+                        "to condemn the world; but that the world through him might be saved.",
+                    reference = "John 3:16-17",
+                    textSize = SlideTextSize.LARGE,
+                ).copy(theme = theme.copy(autoFitText = true)),
+            )
+        },
+    )
+
+    @Test
     fun announcementSlide() = screenshot(
         "output__announcement",
         content = {

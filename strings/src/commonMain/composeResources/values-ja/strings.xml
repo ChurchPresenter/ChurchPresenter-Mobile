@@ -314,7 +314,7 @@
     <string name="media_target_url">ネットワーク URL</string>
     <string name="media_target_none">メディアを送るには下からソースを選んでください</string>
     <string name="media_load_label">メディアを読み込む</string>
-    <string name="media_uploading_percent">アップロード中… %1$d%%</string>
+    <string name="media_uploading_percent">アップロード中… %1$d%</string>
     <string name="media_choose_file">動画または音声ファイルを選択</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">パソコン側でアップロードが無効です</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">動画を追加</string>
     <string name="local_media_from_photos">写真から</string>
     <string name="local_media_from_files">ファイルから</string>
-    <string name="local_media_importing">動画を追加中… %1$d%%</string>
+    <string name="local_media_importing">動画を追加中… %1$d%</string>
     <string name="local_media_empty_title">まだ動画がありません</string>
     <string name="local_media_empty_body">このスマートフォンから MP4、MOV、M4V ファイルを追加します。アプリ内にコピーされるため、ネットワークなしで再生できます。</string>
     <string name="local_media_unsupported">この端末には動画を保存できません。</string>

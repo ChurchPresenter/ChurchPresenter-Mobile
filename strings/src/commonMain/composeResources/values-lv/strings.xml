@@ -314,7 +314,7 @@
     <string name="media_target_url">Tīkla URL</string>
     <string name="media_target_none">Izvēlieties avotu zemāk, lai nosūtītu multividi</string>
     <string name="media_load_label">IELĀDĒT MULTIVIDI</string>
-    <string name="media_uploading_percent">Augšupielādē… %1$d%%</string>
+    <string name="media_uploading_percent">Augšupielādē… %1$d%</string>
     <string name="media_choose_file">Izvēlieties video vai audio failu</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Augšupielādes datorā ir izslēgtas</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Pievienot video</string>
     <string name="local_media_from_photos">No Fotoattēliem</string>
     <string name="local_media_from_files">No Failiem</string>
-    <string name="local_media_importing">Pievieno video… %1$d%%</string>
+    <string name="local_media_importing">Pievieno video… %1$d%</string>
     <string name="local_media_empty_title">Vēl nav video</string>
     <string name="local_media_empty_body">Pievienojiet MP4, MOV vai M4V failus no šī tālruņa. Tie tiek nokopēti lietotnē, tāpēc atskaņojas bez tīkla.</string>
     <string name="local_media_unsupported">Šajā ierīcē nevar saglabāt video.</string>

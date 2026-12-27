@@ -314,7 +314,7 @@
     <string name="media_target_url">URL ya mtandao</string>
     <string name="media_target_none">Chagua chanzo hapa chini ili kutuma media</string>
     <string name="media_load_label">PAKIA MEDIA</string>
-    <string name="media_uploading_percent">Inapakia… %1$d%%</string>
+    <string name="media_uploading_percent">Inapakia… %1$d%</string>
     <string name="media_choose_file">Chagua faili ya video au sauti</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Upakiaji umezimwa kwenye kompyuta</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Ongeza video</string>
     <string name="local_media_from_photos">Kutoka Picha</string>
     <string name="local_media_from_files">Kutoka Faili</string>
-    <string name="local_media_importing">Inaongeza video… %1$d%%</string>
+    <string name="local_media_importing">Inaongeza video… %1$d%</string>
     <string name="local_media_empty_title">Bado hakuna video</string>
     <string name="local_media_empty_body">Ongeza faili za MP4, MOV au M4V kutoka simu hii. Zinanakiliwa ndani ya programu, kwa hiyo zinacheza bila mtandao.</string>
     <string name="local_media_unsupported">Video haziwezi kuhifadhiwa kwenye kifaa hiki.</string>

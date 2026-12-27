@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.viewmodel
 
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.SlideEnvelope
+import com.church.presenter.churchpresentermobile.model.VideoSound
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
 import com.church.presenter.churchpresentermobile.present.SinkRegistry
@@ -320,5 +321,78 @@ class SidewaysVideoTest {
 
         assertFalse(h.viewModel.isOnScreen.value)
         assertNull(h.loadedFile)
+    }
+
+    @Test
+    fun `a video is fixed with nothing in the player and stays out of it`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.viewModel.import(picked("b.mp4"))
+        runCurrent()
+        h.viewModel.delete(h.library.videos.value.first())
+
+        keepFixing(h)
+
+        assertEquals(listOf("v1-wide.mp4"), h.fileNames)
+        assertNull(h.loadedFile)
+    }
+
+    @Test
+    fun `pressing the button for one while another is fixed starts nothing`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.viewModel.import(picked("b.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred()
+        keepFixing(h)
+        h.viewModel.open("v1")
+
+        h.viewModel.onAction(VideoAction.FixSideways)
+        runCurrent()
+
+        assertEquals(1, h.conversions)
+        assertEquals("v1.mp4", h.loadedFile)
+    }
+
+    @Test
+    fun `the sound goes where it is sent`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+
+        h.viewModel.onAction(VideoAction.SetSound(VideoSound.OFF))
+
+        assertEquals(VideoSound.OFF, h.transport.state.value.sound)
+    }
+
+    @Test
+    fun `a video deleted while the button fixes it leaves the player empty`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred()
+        h.viewModel.onAction(VideoAction.FixSideways)
+        runCurrent()
+
+        h.viewModel.delete(h.library.videos.value.single())
+        h.gate.complete(Unit)
+        runCurrent()
+
+        assertNull(h.loadedFile)
+        assertTrue(h.stored.files.keys.none { it.endsWith(".mp4") })
+    }
+
+    @Test
+    fun `a video deleted while it is fixed unasked does not come back`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred()
+        keepFixing(h)
+
+        h.viewModel.delete(h.library.videos.value.single())
+        h.gate.complete(Unit)
+        runCurrent()
+
+        assertTrue(h.fileNames.isEmpty())
+        assertNull(h.loadedFile)
+        assertNull(h.viewModel.fixProgress.value)
     }
 }

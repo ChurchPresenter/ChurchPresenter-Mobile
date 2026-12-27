@@ -314,7 +314,7 @@
     <string name="media_target_url">Síťová URL</string>
     <string name="media_target_none">Vyberte níže zdroj pro odeslání médií</string>
     <string name="media_load_label">NAČÍST MÉDIA</string>
-    <string name="media_uploading_percent">Nahrávání… %1$d%%</string>
+    <string name="media_uploading_percent">Nahrávání… %1$d%</string>
     <string name="media_choose_file">Vyberte video nebo zvukový soubor</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Nahrávání je na počítači vypnuto</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Přidat video</string>
     <string name="local_media_from_photos">Z Fotek</string>
     <string name="local_media_from_files">Ze Souborů</string>
-    <string name="local_media_importing">Přidávání videa… %1$d%%</string>
+    <string name="local_media_importing">Přidávání videa… %1$d%</string>
     <string name="local_media_empty_title">Zatím žádná videa</string>
     <string name="local_media_empty_body">Přidejte soubory MP4, MOV nebo M4V z tohoto telefonu. Zkopírují se do aplikace, takže se přehrají i bez sítě.</string>
     <string name="local_media_unsupported">Videa nelze v tomto zařízení ukládat.</string>

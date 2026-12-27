@@ -314,7 +314,7 @@
     <string name="media_target_url">Network URL</string>
     <string name="media_target_none">Pumili ng pinagmulan sa ibaba para magpadala ng media</string>
     <string name="media_load_label">MAG-LOAD NG MEDIA</string>
-    <string name="media_uploading_percent">Ina-upload… %1$d%%</string>
+    <string name="media_uploading_percent">Ina-upload… %1$d%</string>
     <string name="media_choose_file">Pumili ng video o audio file</string>
     <string name="media_url_placeholder">https://stream.church.local/…</string>
     <string name="media_uploads_disabled">Naka-off ang mga upload sa computer</string>
@@ -1567,7 +1567,7 @@
     <string name="local_media_add_video">Magdagdag ng video</string>
     <string name="local_media_from_photos">Mula sa Photos</string>
     <string name="local_media_from_files">Mula sa Files</string>
-    <string name="local_media_importing">Idinadagdag ang video… %1$d%%</string>
+    <string name="local_media_importing">Idinadagdag ang video… %1$d%</string>
     <string name="local_media_empty_title">Wala pang video</string>
     <string name="local_media_empty_body">Magdagdag ng MP4, MOV o M4V na file mula sa teleponong ito. Kinokopya ang mga ito sa app, kaya nagpe-play kahit walang network.</string>
     <string name="local_media_unsupported">Hindi maiimbak ang mga video sa device na ito.</string>
