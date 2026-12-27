@@ -13,8 +13,7 @@ name: Tests
 #                   otherwise -- see build-logic/cp.coverage-floors), but only the modules a change
 #                   can affect: a file in the module changed, or in a module it depends on
 #   changed-tests   every test class the change added or edited passes three runs in a row
-#   screenshots     Roborazzi golden images; a difference from the committed goldens is posted on the pull
-#                   request and does not fail it
+#   screenshots     Roborazzi golden images; a visual change not in the committed goldens fails it
 #   test            the one check main requires: posts the test results and the coverage table on
 #                   the pull request, lists every job's result, and fails unless every job passed
 #
@@ -324,9 +323,8 @@ jobs:
             done
           done < changed-tests.txt
 
-  # Golden-image tests, on a Mac because the committed goldens are recorded on one. A difference is
-  # advice, not a failure (`-Pcompare`): it goes in the pull request's comment, and someone looks at it.
-  # What fails the job is a screen that cannot be drawn.
+  # Golden-image tests, on a Mac because the committed goldens are recorded on one: text does not
+  # rasterise identically across operating systems.
   screenshots:
     needs: prepare
     runs-on: macos-26
@@ -342,12 +340,13 @@ jobs:
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - name: Compare screenshots with the goldens
-        run: ./gradlew screenshotTest -Pcompare --continue
+      # The gate. No -Precord, so Roborazzi compares against the committed goldens.
+      - name: Verify screenshots
+        run: ./gradlew screenshotTest --continue
 
-      # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per difference.
+      # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
-        if: ${{ !cancelled() }}
+        if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshot-diffs
@@ -379,7 +378,7 @@ jobs:
       # The same pictures where the pull request's comment can show them: a comment cannot embed an
       # artifact, so they go to the `screenshot-diffs` branch, which nothing else uses.
       - name: Publish what changed
-        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        if: ${{ failure() && github.event_name == 'pull_request' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

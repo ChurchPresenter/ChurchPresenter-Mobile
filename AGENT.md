@@ -620,10 +620,9 @@ its `screenshots/` folder, committed. The commands below are the app's; another 
   then look at `git status`: only the screens you changed should differ.
 - 🔤 **Text is drawn in pinned fonts.** Every harness puts its content in `PinnedFonts` (`:screenshot-fonts`):
   the DejaVu fonts in place of the system's, which Apple revises with macOS releases.
-- 👀 **CI compares and does not block.** The `screenshots` job in `.github/workflows/tests.yml` draws every
-  screen on a Mac with `-Pcompare`. What differs from the goldens is shown in the pull request's comment and in
-  the `screenshot-diffs` artifact; only a screen that cannot be drawn fails the job. So **verify locally
-  before you push**, and never leave a difference in the comment unexplained: record it or fix it.
+- 🚦 **CI gates on them, so a branch with an unrecorded visual change cannot merge.** The `screenshots` job in
+  `.github/workflows/tests.yml` runs the verify on a Mac. What differs is shown in the pull request's comment and
+  in the `screenshot-diffs` artifact. Record it if it is meant, fix it if it is not.
 - 🌓 **A screen that applies its own `AppTheme` ignores the harness's theme.**
   `App()` reads `appSettings.themeMode`, and a fresh install is `SYSTEM`, which
   is whatever the recording machine happens to be — so `app__*` came out light
