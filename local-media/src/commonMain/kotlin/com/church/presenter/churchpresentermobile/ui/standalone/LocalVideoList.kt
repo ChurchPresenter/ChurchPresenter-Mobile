@@ -64,6 +64,7 @@ import com.church.presenter.churchpresentermobile.strings.local_media_delete_bod
 import com.church.presenter.churchpresentermobile.strings.local_media_delete_title
 import com.church.presenter.churchpresentermobile.strings.local_media_empty_body
 import com.church.presenter.churchpresentermobile.strings.local_media_empty_title
+import com.church.presenter.churchpresentermobile.strings.local_media_fixing_sideways
 import com.church.presenter.churchpresentermobile.strings.local_media_from_files
 import com.church.presenter.churchpresentermobile.strings.local_media_from_photos
 import com.church.presenter.churchpresentermobile.strings.local_media_importing
@@ -93,20 +94,23 @@ internal fun ColumnScope.LocalVideoList(
     viewModel: LocalMediaViewModel,
     library: VideoLibrary,
     onAddToSchedule: ((LocalVideo) -> Unit)? = null,
+    canCast: Boolean = false,
 ) {
     val videos by viewModel.videos.collectAsState()
     val state by viewModel.transportState.collectAsState()
     val importProgress by viewModel.importProgress.collectAsState()
+    val fixProgress by viewModel.standUpProgress.collectAsState()
     LocalVideoListPane(
         videos = videos,
         loadedId = state.video?.id,
         loopingId = state.video?.id?.takeIf { state.endAction == VideoEndAction.LOOP },
         supported = viewModel.isSupported,
         importProgress = importProgress,
+        fixProgress = fixProgress,
         thumbnailPath = library::thumbnailPath,
         onSelect = viewModel::select,
         onDelete = viewModel::delete,
-        onPicked = viewModel::import,
+        onPicked = { viewModel.import(it, readyForTv = canCast) },
         onPickError = viewModel::showMessage,
         onAddToSchedule = onAddToSchedule,
     )
@@ -132,6 +136,7 @@ internal fun ColumnScope.LocalVideoListPane(
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
     onAddToSchedule: ((LocalVideo) -> Unit)? = null,
+    fixProgress: Float? = null,
 ) {
     val colors = LocalAppColors.current
     var pendingDelete by remember { mutableStateOf<LocalVideo?>(null) }
@@ -174,7 +179,7 @@ internal fun ColumnScope.LocalVideoListPane(
         )
         return
     }
-    AddVideoButton(importProgress, onPicked, onPickError)
+    AddVideoButton(importProgress, onPicked, onPickError, fixProgress = fixProgress)
     Spacer(Modifier.height(AppTheme.spacing.spacing12))
     if (videos.isEmpty()) {
         EmptyVideos()
@@ -208,6 +213,7 @@ internal fun AddVideoButton(
     onPicked: (PickedMediaFile) -> Unit,
     onPickError: (String) -> Unit,
     asksWhere: Boolean = photosLibraryIsSeparate,
+    fixProgress: Float? = null,
 ) {
     val onFile: (PickedMediaFile?) -> Unit = { file -> if (file != null) onPicked(file) }
     MediaFilePicker(
@@ -223,7 +229,7 @@ internal fun AddVideoButton(
         ) { openPhotos ->
             var choosing by remember { mutableStateOf(false) }
             Box {
-                AddVideoRow(importProgress) {
+                AddVideoRow(importProgress, fixProgress) {
                     if (asksWhere) choosing = true else openFiles()
                 }
                 Menu(expanded = choosing, onDismiss = { choosing = false }) {
@@ -252,19 +258,19 @@ internal fun AddVideoButton(
     if (importProgress != null) {
         Spacer(Modifier.height(AppTheme.spacing.spacing08))
         LinearProgress(
-            progress = importProgress,
+            progress = fixProgress ?: importProgress,
             status = ProgressStatus.Running,
         )
     }
 }
 
 @Composable
-private fun AddVideoRow(importProgress: Float?, onClick: () -> Unit) {
+private fun AddVideoRow(importProgress: Float?, fixProgress: Float?, onClick: () -> Unit) {
     StandardButton(
-        text = if (importProgress != null) {
-            stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
-        } else {
-            stringResource(Res.string.local_media_add_video)
+        text = when {
+            importProgress == null -> stringResource(Res.string.local_media_add_video)
+            fixProgress != null -> stringResource(Res.string.local_media_fixing_sideways, (fixProgress * PERCENT).toInt())
+            else -> stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
         },
         onClick = onClick,
         modifier = Modifier.testTag(VideoTags.ADD),

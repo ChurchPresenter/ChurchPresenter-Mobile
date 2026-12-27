@@ -209,8 +209,11 @@ class LocalMediaViewModel(
         if (holdsVideo) engine.clear()
     }
 
-    /** Copies a picked file in, and loads it into the player once it is there. */
-    fun import(file: PickedMediaFile) {
+    /**
+     * Copies a picked file in, and loads it into the player once it is there. With [readyForTv], an
+     * upright video is made one that every TV plays upright first; if that fails it is added as it came.
+     */
+    fun import(file: PickedMediaFile, readyForTv: Boolean = false) {
         if (_importProgress.value != null) return
         _importProgress.value = 0f
         viewModelScope.launch {
@@ -218,7 +221,8 @@ class LocalMediaViewModel(
             library.import(file) { written ->
                 if (total > 0L) _importProgress.value = (written.toFloat() / total).coerceIn(0f, 1f)
             }.onSuccess { video ->
-                select(video)
+                val fix = readyForTv && canStandUp(video) && _standUpProgress.value == null
+                select(if (fix) madeUpright(video) ?: video else video)
             }.onFailure {
                 _message.value = "Could not add the video: ${it.message}"
             }
@@ -233,19 +237,23 @@ class LocalMediaViewModel(
     fun standUp() {
         val video = transport.state.value.video ?: return
         if (_standUpProgress.value != null) return
-        _standUpProgress.value = 0f
         viewModelScope.launch {
-            library.standUp(video.id) { _standUpProgress.value = it }
-                .onSuccess { wide ->
-                    // The operator may have opened another video meanwhile; that one stays.
-                    if (transport.state.value.video?.id == video.id) {
-                        if (onScreenNow) engine.clear()
-                        select(wide)
-                    }
-                }
-                .onFailure { _message.value = "Could not fix the video: ${it.message}" }
-            _standUpProgress.value = null
+            val wide = madeUpright(video) ?: return@launch
+            // The operator may have opened another video meanwhile; that one stays.
+            if (transport.state.value.video?.id == video.id) {
+                if (onScreenNow) engine.clear()
+                select(wide)
+            }
         }
+    }
+
+    /** The upright version of [video], or null, having said why, when it could not be made. */
+    private suspend fun madeUpright(video: LocalVideo): LocalVideo? {
+        _standUpProgress.value = 0f
+        return library.standUp(video.id) { _standUpProgress.value = it }
+            .onFailure { _message.value = "Could not fix the video: ${it.message}" }
+            .getOrNull()
+            .also { _standUpProgress.value = null }
     }
 
     /** Deletes [video]; if it is loaded, unloads it, and if it is up, clears the screen first. */

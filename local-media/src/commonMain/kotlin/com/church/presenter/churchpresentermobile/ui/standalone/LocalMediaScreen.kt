@@ -131,7 +131,7 @@ fun LocalMediaScreen(
     val schedule = addToScheduleWithToast(toastState, onAddToSchedule) { it.title }
 
     val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable, canCast) }
-    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }
+    val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule, canCast) }
 
     if (twoPane) {
         MediaTwoPane(
