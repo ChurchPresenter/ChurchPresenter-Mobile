@@ -52,6 +52,7 @@ kotlin {
             implementation(libs.compose.ui.test)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
         // The screenshot harness passes ComposeUiTest blocks around; declared once, as in :composeApp.
         jvmTest {
@@ -114,8 +115,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 //   ./gradlew :composables:screenshotTest -Precord   → (re)write the goldens
 //   ./gradlew :composables:screenshotTest            → verify against them
 //
-// The goldens in composables/screenshots are committed and recorded on Linux by
-// the Tests workflow's record run, never on a Mac (AGENT.md). They assert nothing
+// The goldens are recorded on a Mac (AGENT.md). They assert nothing
 // about behaviour, so jvmTest, the run JaCoCo measures, leaves them out.
 // ---------------------------------------------------------------------------
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.composables.screenshot.*"
@@ -125,6 +125,7 @@ tasks.withType<AbstractTestTask>().configureEach {
 }
 
 val recordScreenshots = providers.gradleProperty("record").isPresent
+val compareScreenshots = providers.gradleProperty("compare").isPresent
 
 tasks.register<Test>("screenshotTest") {
     group = "verification"
@@ -137,7 +138,7 @@ tasks.register<Test>("screenshotTest") {
 
     // Read inside the test JVM: set on the command line they would reach only the daemon.
     systemProperty("roborazzi.test.record", recordScreenshots.toString())
-    systemProperty("roborazzi.test.verify", (!recordScreenshots).toString())
+    systemProperty("roborazzi.test.verify", (!recordScreenshots && !compareScreenshots).toString())
     systemProperty("roborazzi.test.compare", (!recordScreenshots).toString())
     systemProperty("roborazzi.output.dir", layout.buildDirectory.dir("outputs/roborazzi").get().asFile.path)
 

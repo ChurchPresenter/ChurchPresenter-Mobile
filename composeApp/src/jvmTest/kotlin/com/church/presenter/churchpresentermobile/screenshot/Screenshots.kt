@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.AppTab
+import com.church.presenter.churchpresentermobile.screenshot.fonts.PinnedFonts
 import com.church.presenter.churchpresentermobile.ui.BottomTabBar
 import com.church.presenter.churchpresentermobile.ui.GearButton
 import com.church.presenter.churchpresentermobile.ui.NavRail
@@ -226,16 +227,18 @@ internal fun screenshot(
         // by exactly the same theme and background as a phone-width one.
         val capture: ComposeUiTest.() -> Unit = {
             setContent {
-                CompositionLocalProvider(
-                    LocalLayoutDirection provides layoutDirection,
-                    LocalFixedClock provides FIXED_CLOCK,
-                ) {
-                    AppTheme(themeMode = theme) {
-                        // An explicit surface, because the capture takes the root
-                        // node's bounds and a transparent background would leave
-                        // the PNG's alpha channel deciding what the reviewer sees.
-                        Surface(color = MaterialTheme.colorScheme.background) {
-                            Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                PinnedFonts {
+                    CompositionLocalProvider(
+                        LocalLayoutDirection provides layoutDirection,
+                        LocalFixedClock provides FIXED_CLOCK,
+                    ) {
+                        AppTheme(themeMode = theme) {
+                            // An explicit surface, because the capture takes the root
+                            // node's bounds and a transparent background would leave
+                            // the PNG's alpha channel deciding what the reviewer sees.
+                            Surface(color = MaterialTheme.colorScheme.background) {
+                                Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                            }
                         }
                     }
                 }

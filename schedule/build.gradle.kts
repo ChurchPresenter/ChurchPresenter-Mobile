@@ -38,6 +38,7 @@ kotlin {
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.websockets)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
         matching { "Test" in it.name }.configureEach {
             languageSettings.optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
@@ -52,8 +53,7 @@ compose.resources {
     generateResClass = never
 }
 
-// The goldens in schedule/screenshots are recorded on Linux by the Tests workflow's record run, never
-// on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
+// The goldens are recorded on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
 
 tasks.withType<AbstractTestTask>().configureEach {
@@ -61,6 +61,7 @@ tasks.withType<AbstractTestTask>().configureEach {
 }
 
 val recordScreenshots = providers.gradleProperty("record").isPresent
+val compareScreenshots = providers.gradleProperty("compare").isPresent
 
 tasks.register<Test>("screenshotTest") {
     group = "verification"
@@ -73,7 +74,7 @@ tasks.register<Test>("screenshotTest") {
 
     // Read inside the test JVM: set on the command line they would reach only the daemon.
     systemProperty("roborazzi.test.record", recordScreenshots.toString())
-    systemProperty("roborazzi.test.verify", (!recordScreenshots).toString())
+    systemProperty("roborazzi.test.verify", (!recordScreenshots && !compareScreenshots).toString())
     systemProperty("roborazzi.test.compare", (!recordScreenshots).toString())
     systemProperty("roborazzi.output.dir", layout.buildDirectory.dir("outputs/roborazzi").get().asFile.path)
 

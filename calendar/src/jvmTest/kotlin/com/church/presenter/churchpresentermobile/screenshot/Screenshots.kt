@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.screenshot.fonts.PinnedFonts
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import io.github.takahirom.roborazzi.captureRoboImage
@@ -28,7 +29,7 @@ internal object Screenshots {
  * Change both together.
  *
  * ```
- * ./gradlew :calendar:screenshotTest -Precord   # (re)write the goldens (on CI: AGENT.md)
+ * ./gradlew :calendar:screenshotTest -Precord   # (re)write the goldens
  * ./gradlew :calendar:screenshotTest            # verify against them
  * ```
  *
@@ -39,10 +40,12 @@ internal fun screenshot(name: String, width: Dp = Screenshots.PHONE_WIDTH, conte
     listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { theme ->
         runComposeUiTest {
             setContent {
-                AppTheme(themeMode = theme) {
-                    // An explicit surface: a transparent background would leave the PNG's alpha deciding.
-                    Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(Modifier.width(width)) { content() }
+                PinnedFonts {
+                    AppTheme(themeMode = theme) {
+                        // An explicit surface: a transparent background would leave the PNG's alpha deciding.
+                        Surface(color = MaterialTheme.colorScheme.background) {
+                            Box(Modifier.width(width)) { content() }
+                        }
                     }
                 }
             }

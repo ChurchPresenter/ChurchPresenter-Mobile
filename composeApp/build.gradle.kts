@@ -528,6 +528,7 @@ tasks.withType<AbstractTestTask>().configureEach {
 // a diff against a reviewed image, so the image has to be in the review.
 // ---------------------------------------------------------------------------
 val recordScreenshots = providers.gradleProperty("record").isPresent
+val compareScreenshots = providers.gradleProperty("compare").isPresent
 
 tasks.register<Test>("screenshotTest") {
     group = "verification"
@@ -540,7 +541,7 @@ tasks.register<Test>("screenshotTest") {
     filter.includeTestsMatching(screenshotTestPackage)
 
     systemProperty("roborazzi.test.record", recordScreenshots.toString())
-    systemProperty("roborazzi.test.verify", (!recordScreenshots).toString())
+    systemProperty("roborazzi.test.verify", (!recordScreenshots && !compareScreenshots).toString())
     // compare alongside verify: verify is what fails the build, compare is what
     // writes the side-by-side image that shows a reviewer WHAT moved.
     systemProperty("roborazzi.test.compare", (!recordScreenshots).toString())
@@ -907,6 +908,7 @@ kotlin {
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.websockets)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
     }
 }

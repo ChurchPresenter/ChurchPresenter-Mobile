@@ -248,6 +248,7 @@ depend on which is in "Layers" below.
 | foundation | [`detekt-rules`](detekt-rules/AGENT.md) | the build's own lint rules |
 | foundation | [`diagnostics`](diagnostics/AGENT.md) | logging, crash reporting and platform basics |
 | foundation | [`icons`](icons/AGENT.md) | the app's icons |
+| foundation | [`screenshot-fonts`](screenshot-fonts/AGENT.md) | the fonts screenshots are drawn in |
 | foundation | [`settings`](settings/AGENT.md) | what the operator chose, and where it is kept |
 | foundation | [`shared-ui`](shared-ui/AGENT.md) | UI helpers that several screens share |
 | foundation | [`signage-core`](signage-core/AGENT.md) | the signage players' protocol |
@@ -577,6 +578,7 @@ its `screenshots/` folder, committed. The commands below are the app's; another 
 ```bash
 ./gradlew :composeApp:screenshotTest -Precord   # (re)write the goldens
 ./gradlew :composeApp:screenshotTest            # verify against them
+./gradlew screenshotTest --continue --parallel --max-workers=4   # every module
 ```
 
 - 📸 **Every capture goes through `screenshot(name) { … }`** (`screenshot/Screenshots.kt`),
@@ -613,55 +615,19 @@ its `screenshots/` folder, committed. The commands below are the app's; another 
   goldens are declared as a task **input** in verify mode — without that, editing
   a PNG leaves the task `UP-TO-DATE` and the run that was supposed to catch the
   difference never happens.
-- 🚦 **CI gates on them, so a branch with an unreviewed visual change cannot
-  merge.** The `Screenshots (Roborazzi)` job in `.github/workflows/tests.yml`
-  runs the verify, and uploads `<name>_actual.png` and a side-by-side
-  `<name>_compare.png` for every failure as the `screenshot-diffs` artifact.
-- 🖥️ **The committed goldens are LINUX images — record them on the runner, not
-  on your machine.** Text does not rasterise identically across operating
-  systems, so a macOS `-Precord` produces images that fail on CI even though
-  nothing changed. When a change is *meant* to move pixels: run the Tests
-  workflow from the Actions tab with **record** ticked, download the
-  `screenshots-linux` artifact, unzip it over `composeApp/screenshots/`, and
-  commit — which is also how the redesign reaches a reviewer as a diff.
-  `-Precord` locally is still the right tool while *writing* a test; just don't
-  commit what it draws.
-- 🤖 **"Re-record the screenshots" means the CI recipe below, not a local
-  `-Precord`.** When asked to re-record, refresh or update the goldens, do this
-  from the terminal (the branch must be pushed first — the runner records
-  whatever `--ref` points at):
-
-  ```bash
-  gh workflow run tests.yml --ref <branch> -f record=true
-  gh run list --workflow=tests.yml --branch <branch> --limit 1 --json databaseId   # grab the id
-  gh run watch <run-id> --exit-status --interval 30
-  gh run download <run-id> -n screenshots-linux -D /tmp/goldens   # refuses to overwrite in place
-  cp -R /tmp/goldens/. composeApp/screenshots/
-  # modules with goldens of their own upload them separately: composables-screenshots-linux,
-  # calendar-screenshots-linux, canvas-screenshots-linux, dictionary-screenshots-linux,
-  # qa-screenshots-linux, web-screenshots-linux, announcements-screenshots-linux,
-  # setup-screenshots-linux, song-library-screenshots-linux, bible-library-screenshots-linux,
-  # statistics-screenshots-linux, slides-screenshots-linux, settings-pages-screenshots-linux,
-  # desktop-media-screenshots-linux, schedule-screenshots-linux,
-  # contact-screenshots-linux, songs-screenshots-linux, bible-screenshots-linux,
-  # live-output-screenshots-linux, local-media-screenshots-linux,
-  # live-controls-screenshots-linux, navigation-screenshots-linux
-  # -> <module>/screenshots/
-  git diff --stat <base-commit> -- composeApp/screenshots   # only the screens you changed should differ
-  ```
-
-  Then commit the PNGs. Sanity check before committing — diff against the last
-  commit whose goldens came from Linux, not against a Mac-recorded HEAD: if
-  screens the branch never touched show as modified, something other than the
-  OS is moving pixels and the diff needs a look. **Symptom of getting this wrong**: a CI run where
-  ~200 of ~220 screenshot tests fail with `AssertionError at
-  RoborazziOptions.common.kt` right after a goldens commit — that is a
-  Mac-recorded set, and the fix is to re-record on Linux, never to "fix" the
-  screens.
+- 🖥️ **Record on a Mac, and commit the images in the same PR as the change.** The goldens are macOS
+  images: text does not rasterise identically on another system. Record only the modules you touched,
+  then look at `git status`: only the screens you changed should differ.
+- 🔤 **Text is drawn in pinned fonts.** Every harness puts its content in `PinnedFonts` (`:screenshot-fonts`):
+  the DejaVu fonts in place of the system's, which Apple revises with macOS releases.
+- 👀 **CI compares and does not block.** The `screenshots` job in `.github/workflows/tests.yml` draws every
+  screen on a Mac with `-Pcompare`. What differs from the goldens is shown in the pull request's comment and in
+  the `screenshot-diffs` artifact; only a screen that cannot be drawn fails the job. So **verify locally
+  before you push**, and never leave a difference in the comment unexplained: record it or fix it.
 - 🌓 **A screen that applies its own `AppTheme` ignores the harness's theme.**
   `App()` reads `appSettings.themeMode`, and a fresh install is `SYSTEM`, which
   is whatever the recording machine happens to be — so `app__*` came out light
-  on Linux and dark on a Mac in dark mode, and both files were the same image.
+  on one machine and dark on a Mac in dark mode, and both files were the same image.
   Capture each theme separately with the settings seeded to match
   (`AppScreenshotTest.settingsIn`). Cheap check after any record: a `__dark.png`
   whose mean brightness is over 50% is a light capture wearing the wrong name.

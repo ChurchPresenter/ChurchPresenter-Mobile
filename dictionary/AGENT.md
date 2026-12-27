@@ -35,5 +35,5 @@ the screen or in the schedule. The data is on the desktop; every search is a req
 
 - **Every composable here gets its screenshot tests in this module, one for each state it can be
   in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
-- Screenshots: `./gradlew :dictionary:screenshotTest` checks them. The committed images are recorded
-  on CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.
+- Screenshots: `./gradlew :dictionary:screenshotTest` checks them, and `-Precord`
+  rewrites them; "Screenshot tests" in the root `AGENT.md` has the rules.

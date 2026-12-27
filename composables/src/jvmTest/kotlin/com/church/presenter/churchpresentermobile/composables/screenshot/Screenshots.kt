@@ -34,6 +34,7 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.screenshot.fonts.PinnedFonts
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import io.github.takahirom.roborazzi.captureRoboImage
@@ -102,14 +103,16 @@ internal fun screenshot(
     listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { theme ->
         val capture: ComposeUiTest.() -> Unit = {
             setContent {
-                AppTheme(theme) {
-                    Box(
-                        Modifier
-                            .testTag(SUBJECT)
-                            .background(AppTheme.colors.background)
-                            .padding(AppTheme.spacing.spacing16),
-                    ) {
-                        Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                PinnedFonts {
+                    AppTheme(theme) {
+                        Box(
+                            Modifier
+                                .testTag(SUBJECT)
+                                .background(AppTheme.colors.background)
+                                .padding(AppTheme.spacing.spacing16),
+                        ) {
+                            Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                        }
                     }
                 }
             }

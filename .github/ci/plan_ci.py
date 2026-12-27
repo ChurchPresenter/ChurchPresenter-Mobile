@@ -51,6 +51,7 @@ MODULES = [
     ("qa", "Q&A", 1.0, [":qa:jacocoTestCoverageVerification"]),
     ("qr-scanner", "QR scanner", 0.5, [":qr-scanner:jacocoTestCoverageVerification"]),
     ("schedule", "Schedule", 1.0, [":schedule:jacocoTestCoverageVerification"]),
+    ("screenshot-fonts", "Screenshot fonts", 0.3, [":screenshot-fonts:jacocoTestCoverageVerification"]),
     ("settings", "Settings", 0.5, [":settings:jacocoTestCoverageVerification"]),
     ("settings-pages", "Settings pages", 1.5, [":settings-pages:jacocoTestCoverageVerification"]),
     ("setup", "Setup", 1.5, [":setup:jacocoTestCoverageVerification"]),

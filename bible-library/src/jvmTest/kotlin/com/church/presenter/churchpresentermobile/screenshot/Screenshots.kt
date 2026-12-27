@@ -16,6 +16,7 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import com.church.presenter.churchpresentermobile.screenshot.fonts.PinnedFonts
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import io.github.takahirom.roborazzi.captureRoboImage
@@ -36,7 +37,7 @@ private const val CONTENT_TIMEOUT_MS = 5_000L
  * Change both together.
  *
  * ```
- * ./gradlew :bible-library:screenshotTest -Precord   # (re)write the goldens (on CI: AGENT.md)
+ * ./gradlew :bible-library:screenshotTest -Precord   # (re)write the goldens
  * ./gradlew :bible-library:screenshotTest            # verify against them
  * ```
  *
@@ -58,10 +59,12 @@ internal fun screenshot(
     listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { theme ->
         val capture: ComposeUiTest.() -> Unit = {
             setContent {
-                AppTheme(themeMode = theme) {
-                    // An explicit surface: a transparent background would leave the PNG's alpha deciding.
-                    Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                PinnedFonts {
+                    AppTheme(themeMode = theme) {
+                        // An explicit surface: a transparent background would leave the PNG's alpha deciding.
+                        Surface(color = MaterialTheme.colorScheme.background) {
+                            Box(if (width != null) Modifier.width(width) else Modifier) { content() }
+                        }
                     }
                 }
             }
