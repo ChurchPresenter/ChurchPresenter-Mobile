@@ -1623,6 +1623,7 @@
     <string name="local_media_delete_title">Delete video?</string>
     <string name="local_media_delete_body">“%1$s” will be removed from this phone.</string>
     <string name="local_media_cd_loop">Loop</string>
+    <string name="local_media_turn_on_tv">Turn picture on TV</string>
     <string name="local_media_cd_delete">Delete video</string>
     <string name="settings_learn_section">Tutorials &amp; blog</string>
     <string name="settings_section_learn_subtitle">Videos and articles on using Church Presenter</string>

@@ -28,11 +28,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.church.presenter.churchpresentermobile.composables.button.FloatingActionButton
+import com.church.presenter.churchpresentermobile.composables.button.StandardButton
 import com.church.presenter.churchpresentermobile.composables.chip.Tag
 import com.church.presenter.churchpresentermobile.composables.feedback.ToastHostState
+import com.church.presenter.churchpresentermobile.composables.model.ButtonHierarchy
 import com.church.presenter.churchpresentermobile.icons.IconsRes
 import com.church.presenter.churchpresentermobile.icons.ic_play_arrow
 import com.church.presenter.churchpresentermobile.icons.ic_repeat
+import com.church.presenter.churchpresentermobile.icons.ic_rotate_right
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.VideoCue
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
@@ -44,6 +47,7 @@ import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
+import com.church.presenter.churchpresentermobile.strings.local_media_turn_on_tv
 import com.church.presenter.churchpresentermobile.strings.media_cd_play
 import com.church.presenter.churchpresentermobile.ui.BottomToastHost
 import com.church.presenter.churchpresentermobile.ui.CircleControl
@@ -98,6 +102,8 @@ fun LocalMediaScreen(
      * TV. "This phone" is not offered then.
      */
     phoneSoundAvailable: Boolean = true,
+    /** Whether a Cast TV is showing the slides: it may play an upright video lying down, so it can be turned. */
+    casting: Boolean = false,
     /** Supplied by tests only; the screen owns its own otherwise. */
     providedViewModel: LocalMediaViewModel? = null,
 ) {
@@ -121,7 +127,7 @@ fun LocalMediaScreen(
     }
     val schedule = addToScheduleWithToast(toastState, onAddToSchedule) { it.title }
 
-    val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable) }
+    val player: @Composable ColumnScope.() -> Unit = { LocalPlayer(viewModel, library, phoneSoundAvailable, casting) }
     val list: @Composable ColumnScope.() -> Unit = { LocalVideoList(viewModel, library, schedule) }
 
     if (twoPane) {
@@ -155,6 +161,7 @@ private fun ColumnScope.LocalPlayer(
     viewModel: LocalMediaViewModel,
     library: VideoLibrary,
     phoneSoundAvailable: Boolean,
+    casting: Boolean,
 ) {
     val state by viewModel.transportState.collectAsState()
     val status by viewModel.status.collectAsState()
@@ -173,6 +180,7 @@ private fun ColumnScope.LocalPlayer(
         onAction = viewModel::onAction,
         cueNow = viewModel::currentCue,
         phoneSoundAvailable = phoneSoundAvailable,
+        casting = casting,
     )
 }
 
@@ -192,6 +200,7 @@ internal fun ColumnScope.LocalPlayerPane(
     onAction: (VideoAction) -> Unit,
     cueNow: () -> VideoCue? = { previewCue },
     phoneSoundAvailable: Boolean = true,
+    casting: Boolean = false,
 ) {
     // Losing the option while it is chosen — a TV just connected over AirPlay —
     // falls back to the hall screen, which is where iOS sends the sound anyway.
@@ -264,6 +273,17 @@ internal fun ColumnScope.LocalPlayerPane(
     )
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoScreenActions(loaded = loaded, onScreen = onScreen, blank = blank, onAction = onAction)
+    if (casting) {
+        Spacer(Modifier.height(AppTheme.spacing.spacing08))
+        StandardButton(
+            text = stringResource(Res.string.local_media_turn_on_tv),
+            onClick = { onAction(VideoAction.TurnOnCastTv) },
+            modifier = Modifier.testTag(VideoTags.TURN_ON_TV),
+            enabled = loaded,
+            hierarchy = ButtonHierarchy.Tertiary,
+            icon = vectorResource(IconsRes.drawable.ic_rotate_right),
+        )
+    }
     Spacer(Modifier.height(AppTheme.spacing.spacing16))
     VideoOptionsCard(
         endAction = state.endAction,

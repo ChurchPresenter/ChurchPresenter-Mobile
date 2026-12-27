@@ -162,6 +162,7 @@ class LocalMediaViewModel(
             VideoAction.Back10 -> transport.skip(-VIDEO_SKIP_MS)
             VideoAction.Forward10 -> transport.skip(VIDEO_SKIP_MS)
             VideoAction.ToggleLoop -> transport.toggleLoop()
+            VideoAction.TurnOnCastTv -> transport.turnOnCastTv()
             is VideoAction.SeekTo -> transport.seekTo(action.positionMs)
             is VideoAction.SetEndAction -> transport.setEndAction(action.endAction)
             is VideoAction.SetVolume -> transport.setVolume(action.volume)
@@ -252,6 +253,7 @@ sealed interface VideoAction {
     data object Back10 : VideoAction
     data object Forward10 : VideoAction
     data object ToggleLoop : VideoAction
+    data object TurnOnCastTv : VideoAction
     data class SeekTo(val positionMs: Long) : VideoAction
     data class SetEndAction(val endAction: VideoEndAction) : VideoAction
     data class SetVolume(val volume: Float) : VideoAction

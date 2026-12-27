@@ -238,7 +238,23 @@
     }
   }
 
+  // A Cast TV may play an upright phone video lying down, so the operator can turn it there. Every
+  // other screen follows the note in the file itself, and would be turned twice.
+  function turnVideo(turns) {
+    var quarter = hosted ? (turns || 0) % 4 : 0;
+    var upright = quarter % 2 === 1;
+    var style = el.video.style;
+    // Lying across the screen, the box is as wide as the screen is high.
+    style.width = upright ? '100vh' : '';
+    style.height = upright ? '100vw' : '';
+    style.left = upright ? 'calc(50vw - 50vh)' : '';
+    style.top = upright ? 'calc(50vh - 50vw)' : '';
+    style.right = style.bottom = upright ? 'auto' : '';
+    style.transform = quarter ? 'rotate(' + quarter * 90 + 'deg)' : '';
+  }
+
   function applyVideoCue(cue) {
+    turnVideo(cue ? cue.castTurns : 0);
     var v = el.video;
     if (!cue) {
       // A video slide that did not come from the transport: muted, looping, playing.
