@@ -17,6 +17,7 @@ import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.utils.io.writeFully
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlin.test.Test
@@ -172,5 +173,110 @@ class SidewaysVideoTest {
 
         assertEquals(1, h.conversions)
         assertEquals("v1-wide.mp4", h.loadedFile)
+    }
+
+    private fun TestScope.keepFixing(h: Harness) {
+        backgroundScope.launch { h.viewModel.keepReadyForTv() }
+        runCurrent()
+    }
+
+    private val Harness.fileNames get() = library.videos.value.map { it.fileName }
+
+    @Test
+    fun `videos already in the list are fixed one after another with nothing pressed`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.viewModel.import(picked("b.mp4"))
+        runCurrent()
+
+        keepFixing(h)
+
+        assertEquals(listOf("v2-wide.mp4", "v1-wide.mp4"), h.fileNames)
+        assertEquals("v2-wide.mp4", h.loadedFile, "the player has the new file too")
+        assertEquals(2, h.conversions)
+        assertNull(h.viewModel.fixProgress.value)
+    }
+
+    @Test
+    fun `nothing is started while a video is on the hall screen`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.viewModel.onAction(VideoAction.ToggleLive)
+
+        keepFixing(h)
+        assertEquals(0, h.conversions)
+
+        h.viewModel.onAction(VideoAction.Clear)
+        runCurrent()
+        assertEquals("v1-wide.mp4", h.loadedFile)
+    }
+
+    @Test
+    fun `a video put up while it is fixed is not touched until it comes down`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred()
+        keepFixing(h)
+        h.viewModel.onAction(VideoAction.ToggleLive)
+        h.gate.complete(Unit)
+        runCurrent()
+
+        assertTrue(h.viewModel.isOnScreen.value)
+        assertEquals("v1.mp4", h.loadedFile)
+        assertNull(h.viewModel.fixProgress.value, "the button can be pressed")
+
+        h.viewModel.onAction(VideoAction.Clear)
+        runCurrent()
+        assertEquals("v1-wide.mp4", h.loadedFile)
+        assertEquals(1, h.conversions)
+    }
+
+    @Test
+    fun `the button has the fixed one at once instead of waiting`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred()
+        keepFixing(h)
+        h.viewModel.onAction(VideoAction.ToggleLive)
+        h.gate.complete(Unit)
+        runCurrent()
+
+        h.viewModel.onAction(VideoAction.FixSideways)
+        runCurrent()
+
+        assertEquals("v1-wide.mp4", h.loadedFile)
+        assertFalse(h.viewModel.isOnScreen.value)
+        assertEquals(1, h.conversions)
+    }
+
+    @Test
+    fun `one that fails is tried once and left as it was`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred<Unit>().also { it.completeExceptionally(IllegalStateException("no encoder")) }
+
+        keepFixing(h)
+
+        assertEquals(listOf("v1.mp4"), h.fileNames)
+        assertEquals(1, h.conversions)
+        assertNull(h.viewModel.message.value, "nobody asked for it")
+    }
+
+    @Test
+    fun `leaving while a new file waits throws it away`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.gate = CompletableDeferred()
+        val fixing = backgroundScope.launch { h.viewModel.keepReadyForTv() }
+        runCurrent()
+        h.viewModel.onAction(VideoAction.ToggleLive)
+        h.gate.complete(Unit)
+        runCurrent()
+
+        fixing.cancel()
+        runCurrent()
+
+        assertEquals(listOf("v1.mp4"), h.fileNames)
+        assertFalse("v1-wide.mp4" in h.stored.files)
     }
 }

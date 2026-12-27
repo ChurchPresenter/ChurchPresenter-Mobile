@@ -79,7 +79,11 @@ internal actual fun readFileRange(path: String, offset: Long, length: Int): Byte
 }
 
 @OptIn(ExperimentalForeignApi::class)
-internal actual suspend fun probeVideoFile(path: String, thumbPath: String): VideoProbe? {
+internal actual suspend fun probeVideoFile(path: String, thumbPath: String): VideoProbe? =
+    withContext(Dispatchers.Default) { probe(path, thumbPath) }
+
+@OptIn(ExperimentalForeignApi::class)
+private fun probe(path: String, thumbPath: String): VideoProbe {
     val asset = AVURLAsset(uRL = NSURL.fileURLWithPath(path), options = null)
     val seconds = CMTimeGetSeconds(asset.duration)
     val track = asset.tracksWithMediaType(AVMediaTypeVideo).firstOrNull() as? AVAssetTrack

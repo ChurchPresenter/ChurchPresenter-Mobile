@@ -112,6 +112,8 @@ html, body {
   flex-direction: column;
   justify-content: center;
   align-items: inherit;
+  /* Words too long for the zone are cut off, never drawn over the reference. */
+  overflow: hidden;
 }
 
 /* Blanked or held back: fade rather than cut — a hard cut to black on a
@@ -120,6 +122,8 @@ html, body {
 
 .body {
   margin: 0;
+  /* Never taller than its zone, so words that do not fit still show from their first line. */
+  min-height: 0;
   /* Newlines in the slide text are meaningful — they are the poet's line breaks. */
   white-space: pre-line;
   line-height: 1.32;

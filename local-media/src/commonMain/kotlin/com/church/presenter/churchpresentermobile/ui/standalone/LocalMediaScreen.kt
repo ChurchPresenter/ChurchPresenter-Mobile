@@ -123,6 +123,9 @@ fun LocalMediaScreen(
         }
     }
 
+    LaunchedEffect(canCast) {
+        if (canCast) viewModel.keepReadyForTv()
+    }
     LaunchedEffect(openVideoId) {
         if (openVideoId != null) {
             viewModel.open(openVideoId)

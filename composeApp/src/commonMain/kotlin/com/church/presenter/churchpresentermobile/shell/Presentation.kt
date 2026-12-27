@@ -96,7 +96,6 @@ internal class Presentation(
      */
     suspend fun run(playLog: PlayLogRepository): Unit = coroutineScope {
         registerOutputs()
-        launch(Dispatchers.Default) { videos.learnTurns() }
         // A display can appear seconds after attach, or vanish mid-service.
         outputs.all().forEach { output -> launch { output.status.collect { outputs.refreshStatuses() } } }
         launch { photos.restore(Dispatchers.Default) }

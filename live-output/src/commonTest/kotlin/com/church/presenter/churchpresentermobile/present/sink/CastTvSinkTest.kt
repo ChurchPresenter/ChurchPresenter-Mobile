@@ -65,7 +65,7 @@ class CastTvSinkTest {
     fun `a failure says why`() = sinkTest { sink ->
         state.value = CastTvState.Failed("Timed out")
 
-        assertEquals(SinkState.FAILED, sink.status.value.state)
+        assertEquals(SinkState.ERROR, sink.status.value.state)
         assertTrue("Timed out" in sink.status.value.toString())
     }
 

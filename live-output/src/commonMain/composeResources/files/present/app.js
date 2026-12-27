@@ -461,15 +461,13 @@
   }
 
   /**
-   * Whether the slide is inside the screen.
+   * Whether the words are inside their zone, the space left above the reference and footer.
    *
-   * Measured against #screen, which is the element that actually has the
-   * viewport's height. .content is a flex child that sizes to its own words, so
-   * its scrollHeight and clientHeight are always equal and comparing those two —
-   * as this first did — reports "it fits" for a verse hanging off the bottom.
+   * .content always has the screen's height, so measuring it instead reports "it fits" for a verse
+   * running over its own reference.
    */
   function fits() {
-    return el.content.getBoundingClientRect().height <= el.screen.clientHeight &&
+    return el.body.scrollHeight <= el.body.parentElement.clientHeight &&
       el.body.scrollWidth <= el.body.clientWidth;
   }
 

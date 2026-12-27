@@ -230,6 +230,12 @@ class LocalMediaViewModel(
         }
     }
 
+    /** Fixes the videos some TVs would show turned, in the background, for as long as the caller waits. */
+    suspend fun keepReadyForTv() {
+        library.learnTurns()
+        fixer.fixAll(::select)
+    }
+
     /** Deletes [video]; if it is loaded, unloads it, and if it is up, clears the screen first. */
     fun delete(video: LocalVideo) {
         if (transport.state.value.video?.id == video.id) {

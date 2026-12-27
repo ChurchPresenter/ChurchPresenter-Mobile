@@ -38,9 +38,11 @@ import kotlin.test.assertTrue
 class FixSidewaysTest {
 
     private val stored = FakeVideoFiles()
+    private var converts = true
     private val files = object : VideoFiles by stored {
         override val canStandUp = true
         override suspend fun standUp(name: String, target: String, onProgress: (Float) -> Unit) {
+            check(converts) { "no encoder" }
             stored.files[target] = ByteArray(3)
         }
 
@@ -68,8 +70,19 @@ class FixSidewaysTest {
     }
 
     @Test
-    fun pressingItFixesTheVideoAndTheButtonGoesAway() = runComposeUiTest {
+    fun anUprightVideoIsFixedWithNothingPressed() = runComposeUiTest {
         val library = showVideo(width = 1080, height = 1920, canCast = true)
+
+        awaitThat { library.videos.value.single().fileName == "v1-wide.mp4" }
+        awaitThat { !exists(VideoTags.FIX_SIDEWAYS) }
+    }
+
+    @Test
+    fun pressingItTriesAgainAndTheButtonGoesAway() = runComposeUiTest {
+        converts = false
+        val library = showVideo(width = 1080, height = 1920, canCast = true)
+        awaitThat { exists(VideoTags.FIX_SIDEWAYS) }
+        converts = true
 
         click(VideoTags.FIX_SIDEWAYS)
 
@@ -93,6 +106,7 @@ class FixSidewaysTest {
 
     @Test
     fun theButtonFollowsTheVideoAndWhetherThePhoneCanCast() = runComposeUiTest {
+        converts = false
         val upright = LocalVideo("v1", "Baptism", "v1.mp4", width = 1080, height = 1920)
         val library = library(upright)
         val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry()) { }
