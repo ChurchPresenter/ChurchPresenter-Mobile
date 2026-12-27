@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Serves the Google Cast TV page from this computer, for testing.
+"""Serves the Google Cast TV page from this computer for testing, or writes it out for the website.
 
 The page is the phone's own display page with Google's receiver library and cast.js added, put
 together here on each request so there is no second copy to keep in step.
 
 Usage: python3 cast-receiver/serve.py [port]
+       python3 cast-receiver/serve.py --export <folder>
 """
 
 import socket
@@ -16,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "live-output/src/commonMain/composeResources/files/present"
 LIBRARY = "https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"
 APP_SCRIPT = '<script src="/app.js"></script>'
+TITLE = "<title>ChurchPresenter</title>"
 
 # Only these are served: this listens to the whole network.
 FILES = {
@@ -52,6 +54,19 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+def export(folder: Path) -> None:
+    """The same page in a folder of its own, so its files are named beside it and not at the site's root."""
+    html = page().decode("utf-8")
+    if html.count(TITLE) != 1:
+        raise RuntimeError("index.html no longer has the title this script expects")
+    html = html.replace(TITLE, TITLE + '\n  <meta name="robots" content="noindex">')
+    for path, (file, _) in FILES.items():
+        html = html.replace(f'"{path}"', f'"{path[1:]}"')
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / path[1:]).write_bytes(file.read_bytes())
+    (folder / "index.html").write_text(html, encoding="utf-8")
+
+
 def lan_address() -> str:
     # Sends nothing: it only asks which of this computer's addresses would be used.
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
@@ -60,6 +75,9 @@ def lan_address() -> str:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--export":
+        export(Path(sys.argv[2]))
+        sys.exit()
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8770
     print(f"TV page: http://{lan_address()}:{port}/  (Ctrl+C stops it)", flush=True)
     try:

@@ -14,4 +14,10 @@ The TV needs internet: the page has to load Google's own library.
 3. Put the application ID in `local.properties` as `cast.app.id=XXXXXXXX`, then build and install the app.
 4. In standalone mode, open Settings → Display and tap **Choose a TV**.
 
-If this computer's address changes, change it in the console too. Published, the page has to be on HTTPS.
+If this computer's address changes, change it in the console too.
+
+## Publishing
+
+A published app works on every Cast TV, with no serial numbers, but its page has to be on HTTPS.
+`python3 cast-receiver/serve.py --export ../ChurchPresenter-Website/public/cast` writes the page into the
+website. Run it again after changing `cast.js` or `:live-output`'s page: the website holds a copy.
