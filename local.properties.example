@@ -19,7 +19,7 @@ sdk.dir=/path/to/your/Android/sdk
 # Android signing path (set automatically by setup_signing.sh):
 signing.repo.path=/path/to/signing-repo/mobile
 
-# Google Cast trial (optional): the application ID from cast.google.com/publish.
-# Leave it out and the app has no Google Cast. See cast-receiver/README.md.
+# Google Cast (optional): the application ID from cast.google.com/publish.
+# Leave it out and this build has no Google Cast. Store builds take it from the CAST_APP_ID secret. See cast-receiver/README.md.
 # cast.app.id=XXXXXXXX
 

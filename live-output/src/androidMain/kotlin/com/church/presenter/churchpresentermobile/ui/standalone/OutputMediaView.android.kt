@@ -282,11 +282,15 @@ internal class CuePlayer(
      * Sends the sound to the phone's own speaker or headphones when asked to.
      * Android otherwise follows the picture: with a TV on the HDMI port or a
      * Cast screen attached, every app's audio goes to the TV.
+     *
+     * Only while it is heard: Android can send two players of one app to one place, so a silent
+     * preview kept on the phone's speaker brought the hall screen's sound there with it.
      */
     private fun routeSound(target: VideoView, active: MediaPlayer) {
         if (sdk < Build.VERSION_CODES.P) return
         val audio = target.context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
-        val device = if (soundOnDevice) phoneOutput(audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) else null
+        val heardHere = soundOnDevice && !muted
+        val device = if (heardHere) phoneOutput(audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) else null
         runCatching { active.setPreferredDevice(device) }
     }
 }

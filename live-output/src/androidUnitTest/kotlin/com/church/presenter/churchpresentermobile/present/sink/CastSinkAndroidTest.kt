@@ -103,7 +103,7 @@ class CastSinkAndroidTest {
         }
 
     private suspend fun attached(): OutputSink {
-        appWithId("cast:2C5AC2CB")
+        appWithId("cast:ABCD1234")
         library()
         return assertNotNull(createCastSink()).also { it.attach() }
     }
@@ -124,6 +124,10 @@ class CastSinkAndroidTest {
         appWithId("cast:12345678")
 
         assertEquals("12345678", castAppId(assertNotNull(ActivityHolder.current)))
+        assertEquals(
+            "12345678",
+            CastOptionsProvider().getCastOptions(assertNotNull(ActivityHolder.current)).receiverApplicationId,
+        )
         assertNull(CastOptionsProvider().getAdditionalSessionProviders(mockk()))
     }
 
@@ -229,7 +233,7 @@ class CastSinkAndroidTest {
 
     @Test
     fun `a phone where Google's library will not load says so`() = runTest {
-        appWithId("cast:2C5AC2CB")
+        appWithId("cast:ABCD1234")
         library(problem = IllegalStateException("no Play services"))
         val failing = assertNotNull(createCastSink())
         failing.attach()
@@ -242,11 +246,75 @@ class CastSinkAndroidTest {
     }
 
     @Test
+    fun `leaving standalone while Google's library is loading starts nothing`() = runTest {
+        appWithId("cast:ABCD1234")
+        library()
+        val loaded = slot<OnSuccessListener<CastContext>>()
+        val task = mockk<Task<CastContext>>()
+        every { task.addOnSuccessListener(capture(loaded)) } returns task
+        every { task.addOnFailureListener(any<OnFailureListener>()) } returns task
+        every { CastContext.getSharedInstance(any(), any()) } returns task
+        val sink = assertNotNull(createCastSink())
+        sink.attach()
+
+        sink.detach()
+        loaded.captured.onSuccess(mockk { every { sessionManager } returns manager })
+
+        verify(exactly = 0) { manager.addSessionManagerListener(any(), CastSession::class.java) }
+        assertEquals(SinkState.DETACHED, sink.status.value.state)
+    }
+
+    @Test
+    fun `a library that answers twice is listened to once`() = runTest {
+        appWithId("cast:ABCD1234")
+        library()
+        val loaded = slot<OnSuccessListener<CastContext>>()
+        val task = mockk<Task<CastContext>>()
+        every { task.addOnSuccessListener(capture(loaded)) } returns task
+        every { task.addOnFailureListener(any<OnFailureListener>()) } returns task
+        every { CastContext.getSharedInstance(any(), any()) } returns task
+        every { manager.currentCastSession } returns session(connected = false)
+        val sink = assertNotNull(createCastSink())
+        sink.attach()
+
+        repeat(2) { loaded.captured.onSuccess(mockk { every { sessionManager } returns manager }) }
+
+        verify(exactly = 1) { manager.addSessionManagerListener(any(), CastSession::class.java) }
+        assertEquals(SinkState.DETACHED, sink.status.value.state)
+    }
+
+    @Test
+    fun `with the app's screen gone there is nothing to attach to`() = runTest {
+        appWithId("cast:ABCD1234")
+        val sink = assertNotNull(createCastSink())
+        ActivityHolder.current?.let { ActivityHolder.detach(it) }
+
+        sink.detach()
+        sink.attach()
+
+        verify(exactly = 0) { CastContext.getSharedInstance(any(), any()) }
+    }
+
+    @Test
+    fun `an app whose details cannot be read has no casting`() {
+        val unreadable = mockk<Context>(relaxed = true) {
+            every { packageManager.getApplicationInfo(any<String>(), any<Int>()) } throws IllegalStateException("gone")
+        }
+        assertNull(castAppId(unreadable))
+
+        val bare = mockk<Context>(relaxed = true) {
+            every { packageManager.getApplicationInfo(any<String>(), any<Int>()) } returns ApplicationInfo()
+        }
+        assertNull(castAppId(bare))
+        assertNotNull(CastOptionsProvider().getCastOptions(bare))
+    }
+
+    @Test
     fun `stop casting ends the session whatever screen it is pressed on`() {
         stopCasting()
         verify(exactly = 0) { manager.endCurrentSession(any()) }
 
-        appWithId("cast:2C5AC2CB")
+        appWithId("cast:ABCD1234")
         library()
         stopCasting()
 

@@ -9,8 +9,8 @@ const val CAST_SINK_ID = "google_cast"
  * Creates the Google Cast sink, or `null` where there is none.
  *
  * Android only for now, and only in a build that was given a Cast app ID (`cast.app.id` in
- * local.properties): a TV opens the page registered under that ID, so without one there is
- * nothing to open.
+ * local.properties, or the `CAST_APP_ID` secret in a store build): a TV opens the page registered
+ * under that ID, so without one there is nothing to open.
  */
 expect fun createCastSink(): OutputSink?
 

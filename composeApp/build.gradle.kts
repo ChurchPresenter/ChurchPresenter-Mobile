@@ -949,9 +949,11 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 21
         versionName = "1.0.21"
-        // Which page a Cast TV opens. Empty, as in every release for now, leaves Google Cast out of the app.
+        // Which page a Cast TV opens: `cast.app.id` in local.properties, or the CAST_APP_ID secret in a
+        // store build. Without either, Google Cast is left out of the app.
         val castAppId = rootProject.file("local.properties").takeIf { it.exists() }
             ?.let { file -> Properties().apply { file.inputStream().use(::load) }.getProperty("cast.app.id") }
+            ?: providers.environmentVariable("CAST_APP_ID").orNull
         manifestPlaceholders["castAppId"] = castAppId.orEmpty().trim()
     }
     testOptions {
