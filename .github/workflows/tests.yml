@@ -324,10 +324,11 @@ jobs:
           done < changed-tests.txt
 
   # Golden-image tests, on a Mac because the committed goldens are recorded on one: text does not
-  # rasterise identically across operating systems.
+  # rasterise identically across operating systems, nor on two versions of macOS. This image is macOS 27,
+  # the version the goldens are recorded on; macos-26 drew 396 of them slightly differently.
   screenshots:
     needs: prepare
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 30
     permissions:
       # To push the pictures of what changed to `screenshot-diffs`: see "Publish what changed".

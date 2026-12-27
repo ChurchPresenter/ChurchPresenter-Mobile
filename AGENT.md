@@ -615,8 +615,8 @@ its `screenshots/` folder, committed. The commands below are the app's; another 
   goldens are declared as a task **input** in verify mode — without that, editing
   a PNG leaves the task `UP-TO-DATE` and the run that was supposed to catch the
   difference never happens.
-- 🖥️ **Record on a Mac, and commit the images in the same PR as the change.** The goldens are macOS
-  images: text does not rasterise identically on another system. Record only the modules you touched,
+- 🖥️ **Record on macOS 27, and commit the images in the same PR as the change.** The edges of letters are
+  drawn differently on another system, macOS 26 included, and CI's `xcode-27` image is macOS 27. Record only the modules you touched,
   then look at `git status`: only the screens you changed should differ.
 - 🔤 **Text is drawn in pinned fonts.** Every harness puts its content in `PinnedFonts` (`:screenshot-fonts`):
   the DejaVu fonts in place of the system's, which Apple revises with macOS releases.
