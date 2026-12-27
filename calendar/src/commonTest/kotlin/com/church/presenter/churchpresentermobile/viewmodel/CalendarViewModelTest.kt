@@ -295,6 +295,7 @@ class CalendarViewModelTest {
             saveState = { state = it },
             clientKeys = ClientKeySource(settings, websiteHttp, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, relayHttp) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
         val vm = viewModel(sync = engine)
         try {
@@ -345,6 +346,7 @@ class CalendarViewModelTest {
             saveState = { state = it },
             clientKeys = ClientKeySource(settings, websiteHttp, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, relayHttp) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
         val vm = viewModel(sync = engine, saveEnrollment = { state = it })
         try {
@@ -421,6 +423,7 @@ class CalendarViewModelTest {
             saveState = { state = it },
             clientKeys = ClientKeySource(settings, websiteHttp, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, relayHttp) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
     }
 

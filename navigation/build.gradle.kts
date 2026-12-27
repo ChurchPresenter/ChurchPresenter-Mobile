@@ -23,6 +23,7 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.compose.ui.test)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
         jvmTest {
             languageSettings.optIn("androidx.compose.ui.test.ExperimentalTestApi")
@@ -34,8 +35,7 @@ compose.resources {
     generateResClass = never
 }
 
-// The goldens in navigation/screenshots are recorded on Linux by the Tests workflow's record run, never
-// on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
+// The goldens are recorded on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
 
 tasks.withType<AbstractTestTask>().configureEach {

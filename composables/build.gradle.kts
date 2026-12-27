@@ -52,6 +52,7 @@ kotlin {
             implementation(libs.compose.ui.test)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
         // The screenshot harness passes ComposeUiTest blocks around; declared once, as in :composeApp.
         jvmTest {
@@ -114,8 +115,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 //   ./gradlew :composables:screenshotTest -Precord   → (re)write the goldens
 //   ./gradlew :composables:screenshotTest            → verify against them
 //
-// The goldens in composables/screenshots are committed and recorded on Linux by
-// the Tests workflow's record run, never on a Mac (AGENT.md). They assert nothing
+// The goldens are recorded on a Mac (AGENT.md). They assert nothing
 // about behaviour, so jvmTest, the run JaCoCo measures, leaves them out.
 // ---------------------------------------------------------------------------
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.composables.screenshot.*"

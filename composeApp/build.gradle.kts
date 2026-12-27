@@ -907,6 +907,7 @@ kotlin {
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.websockets)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
     }
 }

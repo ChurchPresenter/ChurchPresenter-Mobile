@@ -20,6 +20,7 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDate
 import kotlinx.io.IOException
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
@@ -149,6 +150,7 @@ class CalendarSyncEngineTest {
             pushToken = { pushToken },
             deviceName = { deviceName },
             clientFor = { s, k -> RelayClient(s, k, relayHttp) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
     }
 
@@ -227,6 +229,7 @@ class CalendarSyncEngineTest {
             clientKeys = ClientKeySource(settings, websiteHttp, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, relayHttp) },
             catalogStore = catalogStore,
+            currentDate = { LocalDate(2026, 9, 20) },
         )
 
         assertTrue(engine.sync())
@@ -452,6 +455,7 @@ class CalendarSyncEngineTest {
             saveState = { state = it },
             clientKeys = ClientKeySource(settings, broken, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, broken) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
 
         assertFalse(engine.sync())
@@ -470,6 +474,7 @@ class CalendarSyncEngineTest {
             saveState = { state = it },
             clientKeys = ClientKeySource(settings, HttpClient(MockEngine { error("unused") }), now = { 5_000_000L }),
             clientFor = { _, _ -> throw UnsupportedOperationException("Algorithm not found: AES-GCM") },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
 
         assertFalse(engine.sync())
@@ -533,6 +538,7 @@ class CalendarSyncEngineTest {
             clientKeys = ClientKeySource(settings, website, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             deviceName = { deviceName },
             clientFor = { s, k -> RelayClient(s, k, refusing) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
 
         assertTrue(engine.sync(), "the name is a courtesy; the round itself still succeeds")
@@ -630,6 +636,7 @@ class CalendarSyncEngineTest {
             saveState = { state = it },
             clientKeys = ClientKeySource(settings, unreachable, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, unreachable) },
+            currentDate = { LocalDate(2026, 9, 20) },
         )
 
         assertFalse(engine.sync())
@@ -713,6 +720,7 @@ class CalendarSyncEngineTest {
             clientKeys = ClientKeySource(settings, relayHttp, now = { 5_000_000L }, configUrl = { TEST_CONFIG_URL }),
             clientFor = { s, k -> RelayClient(s, k, relayHttp) },
             catalogStore = catalogStore,
+            currentDate = { LocalDate(2026, 9, 20) },
         )
 
         assertTrue(engine.sync())

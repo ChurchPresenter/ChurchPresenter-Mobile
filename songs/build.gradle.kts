@@ -42,6 +42,7 @@ kotlin {
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.websockets)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
         matching { "Test" in it.name }.configureEach {
             languageSettings.optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
@@ -56,8 +57,7 @@ compose.resources {
     generateResClass = never
 }
 
-// The goldens in songs/screenshots are recorded on Linux by the Tests workflow's record run, never
-// on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
+// The goldens are recorded on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
 
 tasks.withType<AbstractTestTask>().configureEach {

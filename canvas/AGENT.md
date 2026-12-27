@@ -41,5 +41,5 @@ The canvas: a page the operator draws, writes and places pictures on, and can pu
 - `present/FakeCanvasProjection` stands in for a real projection.
 - **Every composable here gets its screenshot tests in this module, one for each state it can be
   in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
-- Screenshots: `./gradlew :canvas:screenshotTest` checks them. The committed images are recorded on
-  CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.
+- Screenshots: `./gradlew :canvas:screenshotTest` checks them, and `-Precord`
+  rewrites them; "Screenshot tests" in the root `AGENT.md` has the rules.

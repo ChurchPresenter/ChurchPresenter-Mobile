@@ -33,14 +33,7 @@ on:
   # Lets main use a merge queue: the queue runs its checks on a `gh-readonly-queue/...` branch, and a
   # workflow that does not listen for this event never reports `test` there.
   merge_group:
-  # Manual "record" run -- see the screenshots job. Goldens are tied to the OS that drew them, so they
-  # have to be produced on a runner, not a laptop.
   workflow_dispatch:
-    inputs:
-      record:
-        description: "Re-record the screenshot goldens on Linux and upload them as an artifact"
-        type: boolean
-        default: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -330,12 +323,12 @@ jobs:
             done
           done < changed-tests.txt
 
-  # Golden-image tests. Runs on ubuntu and nowhere else: a golden is a byte-for-byte comparison, and
-  # text does not rasterise identically across operating systems, so the committed images are
-  # whatever THIS runner draws. Hence the record path below.
+  # Golden-image tests, on a Mac because the committed goldens are recorded on one: text does not
+  # rasterise identically across operating systems, nor on two versions of macOS. This image is macOS 27,
+  # the version the goldens are recorded on; macos-26 drew 396 of them slightly differently.
   screenshots:
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: xcode-27
     timeout-minutes: 30
     permissions:
       # To push the pictures of what changed to `screenshot-diffs`: see "Publish what changed".
@@ -350,12 +343,11 @@ jobs:
 
       # The gate. No -Precord, so Roborazzi compares against the committed goldens.
       - name: Verify screenshots
-        if: ${{ !inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-controls:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :navigation:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest --continue
+        run: ./gradlew screenshotTest --continue
 
       # What changed, as pictures: <name>_actual.png and a side-by-side <name>_compare.png per failure.
       - name: Upload diffs
-        if: ${{ failure() && !inputs.record }}
+        if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshot-diffs
@@ -396,7 +388,7 @@ jobs:
             --remote "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             --folder "$(date -u +%F)_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
       - name: Keep the results for the report
-        if: ${{ !cancelled() && !inputs.record }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: results-screenshots
@@ -427,175 +419,6 @@ jobs:
             songs/build/test-results/screenshotTest/
             statistics/build/test-results/screenshotTest/
             web/build/test-results/screenshotTest/
-
-      # The record path, run by hand from the Actions tab when a change is MEANT to move the pixels:
-      # it redraws every golden on this runner and uploads them. Deliberately NOT a push back to the
-      # branch: goldens are the thing being reviewed.
-      - name: Record screenshots
-        if: ${{ inputs.record }}
-        run: ./gradlew :composeApp:screenshotTest :announcements:screenshotTest :bible:screenshotTest :bible-library:screenshotTest :composables:screenshotTest :calendar:screenshotTest :canvas:screenshotTest :contact:screenshotTest :desktop-media:screenshotTest :dictionary:screenshotTest :live-controls:screenshotTest :live-output:screenshotTest :local-media:screenshotTest :navigation:screenshotTest :qa:screenshotTest :schedule:screenshotTest :settings-pages:screenshotTest :setup:screenshotTest :slides:screenshotTest :song-library:screenshotTest :songs:screenshotTest :statistics:screenshotTest :web:screenshotTest -Precord
-      - name: Upload recorded goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshots-linux
-          path: composeApp/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded component goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: composables-screenshots-linux
-          path: composables/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded calendar goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: calendar-screenshots-linux
-          path: calendar/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded canvas goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: canvas-screenshots-linux
-          path: canvas/screenshots/
-          if-no-files-found: error
-
-      - name: Upload recorded contact goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: contact-screenshots-linux
-          path: contact/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded dictionary goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: dictionary-screenshots-linux
-          path: dictionary/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Q&A goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: qa-screenshots-linux
-          path: qa/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded setup goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: setup-screenshots-linux
-          path: setup/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded song library goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: song-library-screenshots-linux
-          path: song-library/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded live controls goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: live-controls-screenshots-linux
-          path: live-controls/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded live output goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: live-output-screenshots-linux
-          path: live-output/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded local media goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: local-media-screenshots-linux
-          path: local-media/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded navigation goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: navigation-screenshots-linux
-          path: navigation/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Web goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: web-screenshots-linux
-          path: web/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded announcements goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: announcements-screenshots-linux
-          path: announcements/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Bible library goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: bible-library-screenshots-linux
-          path: bible-library/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Statistics goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: statistics-screenshots-linux
-          path: statistics/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Slides goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: slides-screenshots-linux
-          path: slides/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Settings pages goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: settings-pages-screenshots-linux
-          path: settings-pages/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Media goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: desktop-media-screenshots-linux
-          path: desktop-media/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Schedule goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: schedule-screenshots-linux
-          path: schedule/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Songs goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: songs-screenshots-linux
-          path: songs/screenshots/
-          if-no-files-found: error
-      - name: Upload recorded Bible goldens
-        if: ${{ inputs.record }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: bible-screenshots-linux
-          path: bible/screenshots/
-          if-no-files-found: error
 
   # The Gradle build's resolved dependency graph, submitted to GitHub so Dependabot alerts cover it (a
   # Gradle build has no lockfile GitHub can read), and on a pull request a review of what the change

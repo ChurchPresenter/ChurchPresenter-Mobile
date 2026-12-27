@@ -52,5 +52,5 @@ The settings sheet: its menu, every page behind it, and the Tutorials & blog pag
 - `SettingsHarness` opens the sheet with a desktop that answers, refuses or is not there.
 - **Every composable here gets its screenshot tests in this module, one for each state it can be
   in:** loading, empty, error, populated, selected, disabled, phone and tablet, whichever apply.
-- Screenshots: `./gradlew :settings-pages:screenshotTest` checks them. The committed images are
-  recorded on CI, never on a Mac; the steps are under "Screenshot tests" in the root `AGENT.md`.
+- Screenshots: `./gradlew :settings-pages:screenshotTest` checks them, and `-Precord`
+  rewrites them; "Screenshot tests" in the root `AGENT.md` has the rules.

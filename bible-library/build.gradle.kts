@@ -41,6 +41,7 @@ kotlin {
             implementation(libs.compose.ui.test)
             implementation(libs.cryptography.provider.jdk)
             implementation(libs.roborazzi.composeDesktop)
+            implementation(project(":screenshot-fonts"))
         }
         matching { "Test" in it.name }.configureEach {
             languageSettings.optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
@@ -55,8 +56,7 @@ compose.resources {
     generateResClass = never
 }
 
-// The goldens in bible-library/screenshots are recorded on Linux by the Tests workflow's record run, never
-// on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
+// The goldens are recorded on a Mac (AGENT.md). They assert nothing about behaviour, so every other run leaves them out.
 val screenshotTestPackage = "com.church.presenter.churchpresentermobile.screenshot.*"
 
 tasks.withType<AbstractTestTask>().configureEach {
