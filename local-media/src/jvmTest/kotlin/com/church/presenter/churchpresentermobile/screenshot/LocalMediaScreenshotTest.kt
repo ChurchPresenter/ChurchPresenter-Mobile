@@ -1,5 +1,6 @@
 package com.church.presenter.churchpresentermobile.screenshot
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import com.church.presenter.churchpresentermobile.model.AppMode
 import com.church.presenter.churchpresentermobile.model.VideoEndAction
@@ -13,6 +14,8 @@ import com.church.presenter.churchpresentermobile.present.VideoProbe
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.cueFor
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
+import com.church.presenter.churchpresentermobile.ui.standalone.AddVideoButton
+import com.church.presenter.churchpresentermobile.ui.standalone.FixSidewaysButton
 import com.church.presenter.churchpresentermobile.ui.standalone.LocalMediaScreen
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
@@ -45,6 +48,8 @@ class LocalMediaScreenshotTest {
             var index = 0
             val fake = FakeVideoFiles()
             val files = object : VideoFiles by fake {
+                override val canStandUp = true
+
                 // The bytes stay tiny; the size the list shows is the clip's real one.
                 override suspend fun importFrom(
                     file: PickedMediaFile,
@@ -69,7 +74,11 @@ class LocalMediaScreenshotTest {
             viewModel = LocalMediaViewModel(library, transport, engine)
         }
 
-        fun content(twoPane: Boolean = false, phoneSoundAvailable: Boolean = true): @Composable () -> Unit = {
+        fun content(
+            twoPane: Boolean = false,
+            phoneSoundAvailable: Boolean = true,
+            canCast: Boolean = false,
+        ): @Composable () -> Unit = {
             LocalMediaScreen(
                 library,
                 transport,
@@ -77,6 +86,7 @@ class LocalMediaScreenshotTest {
                 twoPane = twoPane,
                 onAddToSchedule = {},
                 phoneSoundAvailable = phoneSoundAvailable,
+                canCast = canCast,
                 providedViewModel = viewModel,
             )
         }
@@ -123,6 +133,21 @@ class LocalMediaScreenshotTest {
         f.viewModel.select(f.library.videos.value.first())
         f.viewModel.onAction(VideoAction.ToggleLive)
         screenshot("local-media__sound-follows-tv", content = f.content(phoneSoundAvailable = false))
+    }
+
+    @Test
+    fun uprightVideo() {
+        val f = Fixture(listOf(Clip("Baptism.mp4", VideoProbe(50_000L, 1080, 1920), 86L * MB)))
+        f.viewModel.select(f.library.videos.value.first())
+        screenshot("local-media__upright", content = f.content(canCast = true))
+    }
+
+    @Test
+    fun fixingAnUprightVideo() = screenshot("fix-sideways__working") { FixSidewaysButton(progress = 0.4f, onFix = {}) }
+
+    @Test
+    fun addingAnUprightVideo() = screenshot("add-video__fixing") {
+        Column { AddVideoButton(1f, onPicked = {}, onPickError = {}, fixProgress = 0.4f) }
     }
 
     @Test

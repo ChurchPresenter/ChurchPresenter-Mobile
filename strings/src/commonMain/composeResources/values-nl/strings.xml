@@ -826,6 +826,21 @@
     <string name="outputs_hint_airplay">Open het Bedieningspaneel, tik op Synchrone weergave en kies je Apple TV of een tv met AirPlay (veel modellen van Samsung, LG, Sony en Vizio). De telefoon en de tv moeten op hetzelfde wifi-netwerk zitten. De dia gaat naar de tv en de bediening blijft op je telefoon. Staat je tv er niet bij, gebruik dan een USB-C- of Lightning-adapter.</string>
     <string name="outputs_hint_cast">Veeg omlaag vanaf de bovenkant van het scherm, tik op Casten (of Scherm casten) en kies je Chromecast. De dia gaat naar de tv en de bediening blijft op je telefoon. Een HDMI- of USB-C-adapter werkt ook.</string>
     <string name="outputs_open_cast_settings">Cast-instellingen openen</string>
+    <string name="outputs_cast_choose">Kies een tv</string>
+    <string name="outputs_cast_stop">Stoppen met casten</string>
+    <string name="outputs_cast_tv">Tv</string>
+    <string name="outputs_cast_hint">Chromecast, of een tv met Google Cast</string>
+    <string name="outputs_cast_connecting">Verbinden…</string>
+    <string name="outputs_cast_failed">Verbinden is niet gelukt. Controleer of de tv aanstaat en op hetzelfde wifi-netwerk zit.</string>
+    <string name="outputs_other_ways">Andere manieren om te verbinden</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Sluit een HDMI- of USB-C-adapter aan</string>
+    <string name="outputs_browser">Webbrowser</string>
+    <string name="outputs_browser_hint">Open op een computer of andere tv</string>
+    <string name="outputs_tv_app">ChurchPresenter op de tv</string>
+    <string name="outputs_tv_app_hint">Alleen voor Android TV en Google TV</string>
+    <string name="outputs_not_listed">Staat je tv er niet bij?</string>
+    <string name="outputs_not_listed_hint">Spiegel in plaats daarvan het scherm van deze telefoon</string>
     <string name="outputs_state_attached">Verbonden</string>
     <string name="outputs_state_waiting">Wachten op een scherm</string>
     <string name="outputs_state_off">Uit</string>
@@ -1592,5 +1607,7 @@
     <string name="local_media_delete_title">Video verwijderen?</string>
     <string name="local_media_delete_body">“%1$s” wordt van deze telefoon verwijderd.</string>
     <string name="local_media_cd_loop">Herhalen</string>
+    <string name="local_media_fix_sideways">Gekantelde video rechtzetten</string>
+    <string name="local_media_fixing_sideways">Rechtzetten… %1$d%%</string>
     <string name="local_media_cd_delete">Video verwijderen</string>
 </resources>

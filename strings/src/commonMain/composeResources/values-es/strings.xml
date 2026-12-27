@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Abra el Centro de control, toque Duplicar pantalla y elija su Apple TV o un televisor con AirPlay (muchos de Samsung, LG, Sony y Vizio). El teléfono y el televisor deben estar en la misma red Wi‑Fi. La diapositiva pasa al televisor y el control se queda en su teléfono. Si su televisor no aparece, use un adaptador USB-C o Lightning.</string>
     <string name="outputs_hint_cast">Deslice hacia abajo desde la parte superior de la pantalla, toque Enviar (o Enviar pantalla) y elija su Chromecast. La diapositiva pasa al televisor y el control se queda en su teléfono. También funciona un adaptador HDMI o USB-C.</string>
     <string name="outputs_open_cast_settings">Abrir ajustes de envío</string>
+    <string name="outputs_cast_choose">Elegir un televisor</string>
+    <string name="outputs_cast_stop">Dejar de enviar</string>
+    <string name="outputs_cast_tv">Televisor</string>
+    <string name="outputs_cast_hint">Chromecast o un televisor con Google Cast</string>
+    <string name="outputs_cast_connecting">Conectando…</string>
+    <string name="outputs_cast_failed">No se pudo conectar. Compruebe que el televisor esté encendido y en la misma red Wi‑Fi.</string>
+    <string name="outputs_other_ways">Otras formas de conectar</string>
+    <string name="outputs_cable">Cable</string>
+    <string name="outputs_cable_hint">Conecte un adaptador HDMI o USB-C</string>
+    <string name="outputs_browser">Navegador web</string>
+    <string name="outputs_browser_hint">Ábralo en un ordenador u otro televisor</string>
+    <string name="outputs_tv_app">ChurchPresenter en el televisor</string>
+    <string name="outputs_tv_app_hint">Solo para Android TV y Google TV</string>
+    <string name="outputs_not_listed">¿Su televisor no aparece?</string>
+    <string name="outputs_not_listed_hint">Duplique la pantalla de este teléfono</string>
     <string name="outputs_state_attached">Conectada</string>
     <string name="outputs_state_waiting">Esperando una pantalla</string>
     <string name="outputs_state_off">Apagada</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">¿Eliminar el vídeo?</string>
     <string name="local_media_delete_body">«%1$s» se eliminará de este teléfono.</string>
     <string name="local_media_cd_loop">En bucle</string>
+    <string name="local_media_fix_sideways">Corregir vídeo de lado</string>
+    <string name="local_media_fixing_sideways">Corrigiendo… %1$d%%</string>
     <string name="local_media_cd_delete">Eliminar vídeo</string>
 </resources>

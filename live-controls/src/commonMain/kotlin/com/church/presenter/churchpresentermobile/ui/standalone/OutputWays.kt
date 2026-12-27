@@ -25,7 +25,7 @@ import com.church.presenter.churchpresentermobile.icons.ic_error_outline
 import com.church.presenter.churchpresentermobile.icons.ic_expand_less_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_expand_more_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_language_outlined
-import com.church.presenter.churchpresentermobile.icons.ic_smartphone
+import com.church.presenter.churchpresentermobile.icons.ic_smartphone_outlined
 import com.church.presenter.churchpresentermobile.icons.ic_tv_outlined
 import com.church.presenter.churchpresentermobile.model.MirroringRoute
 import com.church.presenter.churchpresentermobile.present.SinkState
@@ -71,12 +71,15 @@ internal fun CastTvCard(cast: SinkStatus, onChoose: () -> Unit, onStop: () -> Un
                 },
             ),
             leading = {
-                StateIcon(if (cast.isAttached) IconsRes.drawable.ic_cast_connected else IconsRes.drawable.ic_cast, cast.state)
+                val icon = if (cast.isAttached) IconsRes.drawable.ic_cast_connected else IconsRes.drawable.ic_cast
+                StateIcon(icon, cast.state)
             },
             threeLine = cast.state == SinkState.ERROR,
         )
         StandardButton(
-            text = stringResource(if (cast.isAttached) Res.string.outputs_cast_stop else Res.string.outputs_cast_choose),
+            text = stringResource(
+                if (cast.isAttached) Res.string.outputs_cast_stop else Res.string.outputs_cast_choose,
+            ),
             onClick = if (cast.isAttached) onStop else onChoose,
             modifier = Modifier
                 .padding(horizontal = AppTheme.spacing.spacing16)
@@ -94,6 +97,7 @@ internal fun CastTvCard(cast: SinkStatus, onChoose: () -> Unit, onStop: () -> Un
  * so the page is not four sets of instructions at once.
  *
  * @param tvApp the TVs running this app, or null to leave them out.
+ * @param opened whether every line starts open; a picture of the list cannot press them.
  */
 @Composable
 internal fun OtherWays(
@@ -101,18 +105,20 @@ internal fun OtherWays(
     route: MirroringRoute,
     foregroundOnly: Boolean,
     tvApp: (@Composable () -> Unit)?,
+    opened: Boolean = false,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.spacing04)) {
         SectionHeader(stringResource(Res.string.outputs_other_ways))
         ListGroup {
             sinks.firstOrNull { it.id == EXTERNAL_DISPLAY_SINK_ID }?.let { CableRow(it) }
-            sinks.firstOrNull { it.id == WEB_PAGE_SINK_ID }?.let { BrowserRow(it, foregroundOnly) }
+            sinks.firstOrNull { it.id == WEB_PAGE_SINK_ID }?.let { BrowserRow(it, foregroundOnly, opened) }
             if (tvApp != null) {
                 OpeningRow(
                     headline = stringResource(Res.string.outputs_tv_app),
                     supporting = stringResource(Res.string.outputs_tv_app_hint),
                     icon = IconsRes.drawable.ic_tv_outlined,
                     tag = StandaloneTags.OUTPUTS_TV_APP,
+                    opened = opened,
                     content = tvApp,
                 )
             }
@@ -120,8 +126,9 @@ internal fun OtherWays(
                 OpeningRow(
                     headline = stringResource(Res.string.outputs_not_listed),
                     supporting = stringResource(Res.string.outputs_not_listed_hint),
-                    icon = IconsRes.drawable.ic_smartphone,
+                    icon = IconsRes.drawable.ic_smartphone_outlined,
                     tag = StandaloneTags.OUTPUTS_NOT_LISTED,
+                    opened = opened,
                 ) { MirroringGuidanceCard(Modifier.testTag(StandaloneTags.OUTPUTS_GUIDANCE), route) }
             }
         }
@@ -144,7 +151,7 @@ private fun CableRow(cable: SinkStatus) {
 }
 
 @Composable
-private fun BrowserRow(browser: SinkStatus, foregroundOnly: Boolean) {
+private fun BrowserRow(browser: SinkStatus, foregroundOnly: Boolean, opened: Boolean) {
     val url = browser.webUrl()
     val hint = stringResource(Res.string.outputs_browser_hint)
     if (url == null) {
@@ -166,6 +173,7 @@ private fun BrowserRow(browser: SinkStatus, foregroundOnly: Boolean) {
             supporting = if (watching) stringResource(Res.string.outputs_state_attached) else hint,
             icon = IconsRes.drawable.ic_language_outlined,
             tag = StandaloneTags.sink(browser.id),
+            opened = opened,
             // The page is served all the time; only somebody looking at it is worth lighting up for.
             state = if (watching) SinkState.ATTACHED else SinkState.DETACHED,
         ) { DisplayUrlCard(url, foregroundOnly, Modifier.testTag(StandaloneTags.sinkUrl(browser.id))) }
@@ -179,10 +187,11 @@ private fun OpeningRow(
     supporting: String,
     icon: DrawableResource,
     tag: String,
+    opened: Boolean,
     state: SinkState = SinkState.DETACHED,
     content: @Composable () -> Unit,
 ) {
-    var open by rememberSaveable { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(opened) }
     ListRow(
         headline = headline,
         onClick = { open = !open },

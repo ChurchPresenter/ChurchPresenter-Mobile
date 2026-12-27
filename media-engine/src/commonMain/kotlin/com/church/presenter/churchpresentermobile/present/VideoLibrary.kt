@@ -93,6 +93,9 @@ fun interface VideoSource {
     }
 }
 
+/** Whether [video] is one some TVs play lying down, and this device can do something about it. */
+fun VideoLibrary.canStandUp(video: LocalVideo): Boolean = standsVideosUp && video.height > video.width
+
 /**
  * The videos the operator has copied onto this device.
  *
@@ -128,6 +131,9 @@ class VideoLibrary(
 
     /** False where the platform has nowhere to keep a video. */
     val isSupported: Boolean get() = files != null
+
+    /** Whether [standUp] works on this device. */
+    internal val standsVideosUp: Boolean get() = files?.canStandUp == true
 
     /** Reads the stored list, dropping entries whose file has gone missing. */
     fun load() {
@@ -186,9 +192,6 @@ class VideoLibrary(
             Logger.e(TAG, "import failed: ${it.message}", it)
         }
     }
-
-    /** Whether [video] is one some TVs play lying down, and this device can do something about it. */
-    fun canStandUp(video: LocalVideo): Boolean = files?.canStandUp == true && video.height > video.width
 
     /**
      * Replaces [id]'s file with one every TV plays the right way up.

@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">ເປີດສູນຄວບຄຸມ, ແຕະ ການສະທ້ອນໜ້າຈໍ, ແລ້ວເລືອກ Apple TV ຂອງທ່ານ ຫຼື TV ທີ່ມີ AirPlay (ຫຼາຍລຸ້ນຂອງ Samsung, LG, Sony ແລະ Vizio). ໂທລະສັບ ແລະ TV ຕ້ອງຢູ່ໃນ Wi‑Fi ດຽວກັນ. ສະໄລ້ຈະຍ້າຍໄປ TV ແລະ ຕົວຄວບຄຸມຈະຢູ່ໃນໂທລະສັບຂອງທ່ານ. ຖ້າ TV ຂອງທ່ານບໍ່ຢູ່ໃນລາຍການ, ໃຫ້ໃຊ້ອະແດັບເຕີ USB-C ຫຼື Lightning.</string>
     <string name="outputs_hint_cast">ປັດລົງຈາກເທິງສຸດຂອງໜ້າຈໍ, ແຕະ Cast (ຫຼື Screen cast), ແລ້ວເລືອກ Chromecast ຂອງທ່ານ. ສະໄລ້ຈະຍ້າຍໄປ TV ແລະ ຕົວຄວບຄຸມຈະຢູ່ໃນໂທລະສັບຂອງທ່ານ. ອະແດັບເຕີ HDMI ຫຼື USB-C ກໍໃຊ້ໄດ້.</string>
     <string name="outputs_open_cast_settings">ເປີດການຕັ້ງຄ່າ Cast</string>
+    <string name="outputs_cast_choose">ເລືອກໂທລະພາບ</string>
+    <string name="outputs_cast_stop">ຢຸດການສົ່ງພາບ</string>
+    <string name="outputs_cast_tv">ໂທລະພາບ</string>
+    <string name="outputs_cast_hint">Chromecast ຫຼື ໂທລະພາບທີ່ມີ Google Cast</string>
+    <string name="outputs_cast_connecting">ກຳລັງເຊື່ອມຕໍ່…</string>
+    <string name="outputs_cast_failed">ເຊື່ອມຕໍ່ບໍ່ໄດ້. ກວດເບິ່ງວ່າໂທລະພາບເປີດຢູ່ ແລະ ໃຊ້ Wi‑Fi ດຽວກັນ.</string>
+    <string name="outputs_other_ways">ວິທີເຊື່ອມຕໍ່ອື່ນໆ</string>
+    <string name="outputs_cable">ສາຍ</string>
+    <string name="outputs_cable_hint">ສຽບອະແດັບເຕີ HDMI ຫຼື USB-C</string>
+    <string name="outputs_browser">ເວັບບຣາວເຊີ</string>
+    <string name="outputs_browser_hint">ເປີດໃນຄອມພິວເຕີ ຫຼື ໂທລະພາບອື່ນ</string>
+    <string name="outputs_tv_app">ChurchPresenter ເທິງໂທລະພາບ</string>
+    <string name="outputs_tv_app_hint">ສຳລັບ Android TV ແລະ Google TV ເທົ່ານັ້ນ</string>
+    <string name="outputs_not_listed">ບໍ່ເຫັນໂທລະພາບໃນລາຍການບໍ?</string>
+    <string name="outputs_not_listed_hint">ສະທ້ອນໜ້າຈໍໂທລະສັບນີ້ແທນ</string>
     <string name="outputs_state_attached">ເຊື່ອມຕໍ່ແລ້ວ</string>
     <string name="outputs_state_waiting">ກຳລັງລໍຖ້າຈໍ</string>
     <string name="outputs_state_off">ປິດ</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">ລຶບວິດີໂອບໍ?</string>
     <string name="local_media_delete_body">“%1$s” ຈະຖືກລຶບອອກຈາກໂທລະສັບນີ້.</string>
     <string name="local_media_cd_loop">ວົນຊ້ຳ</string>
+    <string name="local_media_fix_sideways">ແກ້ວິດີໂອທີ່ນອນຂ້າງ</string>
+    <string name="local_media_fixing_sideways">ກຳລັງແກ້… %1$d%%</string>
     <string name="local_media_cd_delete">ລຶບວິດີໂອ</string>
 </resources>

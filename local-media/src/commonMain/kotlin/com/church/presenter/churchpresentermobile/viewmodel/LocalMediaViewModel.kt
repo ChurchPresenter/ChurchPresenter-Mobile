@@ -119,13 +119,13 @@ class LocalMediaViewModel(
     /** 0..1 while a video is being copied in, null otherwise. */
     val importProgress: StateFlow<Float?> = _importProgress.asStateFlow()
 
-    private val _standUpProgress = MutableStateFlow<Float?>(null)
-
-    /** 0..1 while an upright video is being made ready for a TV, null otherwise. */
-    val standUpProgress: StateFlow<Float?> = _standUpProgress.asStateFlow()
-
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()
+
+    private val fixer = SidewaysFixer(library, transport, engine, onFailure = ::showMessage)
+
+    /** 0..1 while an upright video is being made ready for a TV, null otherwise. */
+    val fixProgress: StateFlow<Float?> = fixer.progress
 
     init {
         viewModelScope.launch {
@@ -167,6 +167,7 @@ class LocalMediaViewModel(
             VideoAction.Back10 -> transport.skip(-VIDEO_SKIP_MS)
             VideoAction.Forward10 -> transport.skip(VIDEO_SKIP_MS)
             VideoAction.ToggleLoop -> transport.toggleLoop()
+            VideoAction.FixSideways -> viewModelScope.launch { fixer.fixLoaded(::select) }
             is VideoAction.SeekTo -> transport.seekTo(action.positionMs)
             is VideoAction.SetEndAction -> transport.setEndAction(action.endAction)
             is VideoAction.SetVolume -> transport.setVolume(action.volume)
@@ -221,39 +222,12 @@ class LocalMediaViewModel(
             library.import(file) { written ->
                 if (total > 0L) _importProgress.value = (written.toFloat() / total).coerceIn(0f, 1f)
             }.onSuccess { video ->
-                val fix = readyForTv && canStandUp(video) && _standUpProgress.value == null
-                select(if (fix) madeUpright(video) ?: video else video)
+                select(if (readyForTv) fixer.fixed(video) else video)
             }.onFailure {
                 _message.value = "Could not add the video: ${it.message}"
             }
             _importProgress.value = null
         }
-    }
-
-    /** Whether [video] could play sideways on a TV and can be fixed here. */
-    fun canStandUp(video: LocalVideo): Boolean = library.canStandUp(video)
-
-    /** Makes the loaded video one that every TV plays upright, and puts the new one in the player. */
-    fun standUp() {
-        val video = transport.state.value.video ?: return
-        if (_standUpProgress.value != null) return
-        viewModelScope.launch {
-            val wide = madeUpright(video) ?: return@launch
-            // The operator may have opened another video meanwhile; that one stays.
-            if (transport.state.value.video?.id == video.id) {
-                if (onScreenNow) engine.clear()
-                select(wide)
-            }
-        }
-    }
-
-    /** The upright version of [video], or null, having said why, when it could not be made. */
-    private suspend fun madeUpright(video: LocalVideo): LocalVideo? {
-        _standUpProgress.value = 0f
-        return library.standUp(video.id) { _standUpProgress.value = it }
-            .onFailure { _message.value = "Could not fix the video: ${it.message}" }
-            .getOrNull()
-            .also { _standUpProgress.value = null }
     }
 
     /** Deletes [video]; if it is loaded, unloads it, and if it is up, clears the screen first. */
@@ -274,7 +248,7 @@ class LocalMediaViewModel(
     }
 }
 
-private fun showsLoadedVideo(slide: Slide, state: VideoTransportState): Boolean =
+internal fun showsLoadedVideo(slide: Slide, state: VideoTransportState): Boolean =
     state.isLoaded && slide.kind == SlideKind.VIDEO && slide.mediaUrl == state.url && slide.isLive
 
 /** What the standalone player's controls ask for. One entry point keeps the ViewModel's surface small. */
@@ -287,6 +261,9 @@ sealed interface VideoAction {
     data object Back10 : VideoAction
     data object Forward10 : VideoAction
     data object ToggleLoop : VideoAction
+
+    /** Makes the loaded video one that every TV plays upright. */
+    data object FixSideways : VideoAction
     data class SeekTo(val positionMs: Long) : VideoAction
     data class SetEndAction(val endAction: VideoEndAction) : VideoAction
     data class SetVolume(val volume: Float) : VideoAction

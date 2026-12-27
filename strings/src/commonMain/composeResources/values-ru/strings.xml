@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Откройте Пункт управления, нажмите «Повтор экрана» и выберите Apple TV или телевизор с AirPlay (он есть у многих Samsung, LG, Sony и Vizio). Телефон и телевизор должны быть в одной сети Wi‑Fi. Слайд перейдёт на телевизор, а управление останется на телефоне. Если телевизора нет в списке, подключите адаптер USB-C или Lightning.</string>
     <string name="outputs_hint_cast">Проведите вниз от верхнего края экрана, нажмите «Трансляция» (или «Трансляция экрана») и выберите Chromecast. Слайд перейдёт на телевизор, а управление останется на телефоне. Подойдёт и адаптер HDMI или USB-C.</string>
     <string name="outputs_open_cast_settings">Открыть настройки трансляции</string>
+    <string name="outputs_cast_choose">Выбрать телевизор</string>
+    <string name="outputs_cast_stop">Остановить трансляцию</string>
+    <string name="outputs_cast_tv">Телевизор</string>
+    <string name="outputs_cast_hint">Chromecast или телевизор с Google Cast</string>
+    <string name="outputs_cast_connecting">Подключение…</string>
+    <string name="outputs_cast_failed">Не удалось подключиться. Проверьте, что телевизор включён и находится в той же сети Wi‑Fi.</string>
+    <string name="outputs_other_ways">Другие способы подключения</string>
+    <string name="outputs_cable">Кабель</string>
+    <string name="outputs_cable_hint">Подключите адаптер HDMI или USB-C</string>
+    <string name="outputs_browser">Веб-браузер</string>
+    <string name="outputs_browser_hint">Откройте на компьютере или другом телевизоре</string>
+    <string name="outputs_tv_app">ChurchPresenter на телевизоре</string>
+    <string name="outputs_tv_app_hint">Только для Android TV и Google TV</string>
+    <string name="outputs_not_listed">Телевизора нет в списке?</string>
+    <string name="outputs_not_listed_hint">Показать вместо этого экран телефона</string>
     <string name="outputs_state_attached">Подключён</string>
     <string name="outputs_state_waiting">Ожидание экрана</string>
     <string name="outputs_state_off">Выключен</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Удалить видео?</string>
     <string name="local_media_delete_body">«%1$s» будет удалено с этого телефона.</string>
     <string name="local_media_cd_loop">Повтор</string>
+    <string name="local_media_fix_sideways">Исправить видео, повёрнутое набок</string>
+    <string name="local_media_fixing_sideways">Исправление… %1$d%%</string>
     <string name="local_media_cd_delete">Удалить видео</string>
 </resources>

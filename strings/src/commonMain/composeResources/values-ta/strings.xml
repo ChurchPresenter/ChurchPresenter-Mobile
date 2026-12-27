@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">கட்டுப்பாட்டு மையத்தைத் திறந்து, Screen Mirroring என்பதைத் தட்டி, உங்கள் Apple TV அல்லது AirPlay உள்ள TV-ஐத் (Samsung, LG, Sony மற்றும் Vizio மாடல்கள் பலவற்றில் உள்ளது) தேர்ந்தெடுக்கவும். தொலைபேசியும் TV-யும் ஒரே Wi‑Fi-இல் இருக்க வேண்டும். படவில்லை TV-க்குச் செல்லும், கட்டுப்பாடு உங்கள் தொலைபேசியிலேயே இருக்கும். உங்கள் TV பட்டியலில் இல்லையெனில், USB-C அல்லது Lightning அடாப்டரைப் பயன்படுத்தவும்.</string>
     <string name="outputs_hint_cast">திரையின் மேலிருந்து கீழே இழுத்து, Cast (அல்லது Screen cast) என்பதைத் தட்டி, உங்கள் Chromecast-ஐத் தேர்ந்தெடுக்கவும். படவில்லை TV-க்குச் செல்லும், கட்டுப்பாடு உங்கள் தொலைபேசியிலேயே இருக்கும். HDMI அல்லது USB-C அடாப்டரும் வேலை செய்யும்.</string>
     <string name="outputs_open_cast_settings">Cast அமைப்புகளைத் திறக்கவும்</string>
+    <string name="outputs_cast_choose">TV-ஐத் தேர்ந்தெடுக்கவும்</string>
+    <string name="outputs_cast_stop">அனுப்புவதை நிறுத்து</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast அல்லது Google Cast உள்ள TV</string>
+    <string name="outputs_cast_connecting">இணைக்கிறது…</string>
+    <string name="outputs_cast_failed">இணைக்க முடியவில்லை. TV இயக்கத்தில் உள்ளதா, அதே Wi‑Fi-இல் உள்ளதா எனப் பார்க்கவும்.</string>
+    <string name="outputs_other_ways">இணைப்பதற்கான பிற வழிகள்</string>
+    <string name="outputs_cable">கேபிள்</string>
+    <string name="outputs_cable_hint">HDMI அல்லது USB-C அடாப்டரை இணைக்கவும்</string>
+    <string name="outputs_browser">இணைய உலாவி</string>
+    <string name="outputs_browser_hint">கணினியில் அல்லது வேறு TV-இல் திறக்கவும்</string>
+    <string name="outputs_tv_app">TV-இல் ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">Android TV மற்றும் Google TV-க்கு மட்டும்</string>
+    <string name="outputs_not_listed">TV பட்டியலில் இல்லையா?</string>
+    <string name="outputs_not_listed_hint">பதிலாக இந்தத் தொலைபேசியின் திரையைப் பிரதிபலிக்கவும்</string>
     <string name="outputs_state_attached">இணைக்கப்பட்டது</string>
     <string name="outputs_state_waiting">திரைக்காகக் காத்திருக்கிறது</string>
     <string name="outputs_state_off">அணைக்கப்பட்டது</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">வீடியோவை நீக்கவா?</string>
     <string name="local_media_delete_body">“%1$s” இந்த தொலைபேசியிலிருந்து அகற்றப்படும்.</string>
     <string name="local_media_cd_loop">மீண்டும் இயக்கு</string>
+    <string name="local_media_fix_sideways">பக்கவாட்டில் உள்ள வீடியோவைச் சரிசெய்</string>
+    <string name="local_media_fixing_sideways">சரிசெய்யப்படுகிறது… %1$d%%</string>
     <string name="local_media_cd_delete">வீடியோவை நீக்கு</string>
 </resources>

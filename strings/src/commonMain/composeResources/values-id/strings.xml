@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Buka Pusat Kontrol, ketuk Pencerminan Layar, lalu pilih Apple TV Anda atau TV dengan AirPlay (banyak model Samsung, LG, Sony dan Vizio). Ponsel dan TV harus berada di Wi‑Fi yang sama. Slide pindah ke TV dan kontrolnya tetap di ponsel Anda. Jika TV Anda tidak muncul, gunakan adaptor USB-C atau Lightning.</string>
     <string name="outputs_hint_cast">Geser ke bawah dari atas layar, ketuk Cast (atau Transmisi layar), lalu pilih Chromecast Anda. Slide pindah ke TV dan kontrolnya tetap di ponsel Anda. Adaptor HDMI atau USB-C juga bisa.</string>
     <string name="outputs_open_cast_settings">Buka pengaturan transmisi</string>
+    <string name="outputs_cast_choose">Pilih TV</string>
+    <string name="outputs_cast_stop">Hentikan transmisi</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast, atau TV dengan Google Cast</string>
+    <string name="outputs_cast_connecting">Menyambungkan…</string>
+    <string name="outputs_cast_failed">Tidak dapat tersambung. Pastikan TV menyala dan berada di Wi‑Fi yang sama.</string>
+    <string name="outputs_other_ways">Cara lain untuk menyambung</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Sambungkan adaptor HDMI atau USB-C</string>
+    <string name="outputs_browser">Browser web</string>
+    <string name="outputs_browser_hint">Buka di komputer atau TV lain</string>
+    <string name="outputs_tv_app">ChurchPresenter di TV</string>
+    <string name="outputs_tv_app_hint">Hanya untuk Android TV dan Google TV</string>
+    <string name="outputs_not_listed">TV tidak ada dalam daftar?</string>
+    <string name="outputs_not_listed_hint">Cerminkan layar ponsel ini saja</string>
     <string name="outputs_state_attached">Tersambung</string>
     <string name="outputs_state_waiting">Menunggu layar</string>
     <string name="outputs_state_off">Mati</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Hapus video?</string>
     <string name="local_media_delete_body">“%1$s” akan dihapus dari ponsel ini.</string>
     <string name="local_media_cd_loop">Ulangi</string>
+    <string name="local_media_fix_sideways">Perbaiki video miring</string>
+    <string name="local_media_fixing_sideways">Memperbaiki… %1$d%%</string>
     <string name="local_media_cd_delete">Hapus video</string>
 </resources>

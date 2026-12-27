@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Ouvrez le Centre de contrôle, touchez Recopie de l'écran, puis choisissez votre Apple TV ou un téléviseur avec AirPlay (de nombreux modèles Samsung, LG, Sony et Vizio). Le téléphone et le téléviseur doivent être sur le même réseau Wi‑Fi. La diapositive passe sur la télévision et les commandes restent sur votre téléphone. Si votre téléviseur n'apparaît pas, utilisez un adaptateur USB-C ou Lightning.</string>
     <string name="outputs_hint_cast">Balayez vers le bas depuis le haut de l'écran, appuyez sur Caster (ou Diffuser l'écran), puis choisissez votre Chromecast. La diapositive passe sur la télévision et les commandes restent sur votre téléphone. Un adaptateur HDMI ou USB-C fonctionne aussi.</string>
     <string name="outputs_open_cast_settings">Ouvrir les paramètres de diffusion</string>
+    <string name="outputs_cast_choose">Choisir un téléviseur</string>
+    <string name="outputs_cast_stop">Arrêter la diffusion</string>
+    <string name="outputs_cast_tv">Téléviseur</string>
+    <string name="outputs_cast_hint">Chromecast ou téléviseur avec Google Cast</string>
+    <string name="outputs_cast_connecting">Connexion…</string>
+    <string name="outputs_cast_failed">Connexion impossible. Vérifiez que le téléviseur est allumé et sur le même réseau Wi‑Fi.</string>
+    <string name="outputs_other_ways">Autres façons de se connecter</string>
+    <string name="outputs_cable">Câble</string>
+    <string name="outputs_cable_hint">Branchez un adaptateur HDMI ou USB-C</string>
+    <string name="outputs_browser">Navigateur web</string>
+    <string name="outputs_browser_hint">Ouvrez sur un ordinateur ou un autre téléviseur</string>
+    <string name="outputs_tv_app">ChurchPresenter sur le téléviseur</string>
+    <string name="outputs_tv_app_hint">Uniquement pour Android TV et Google TV</string>
+    <string name="outputs_not_listed">Téléviseur absent de la liste ?</string>
+    <string name="outputs_not_listed_hint">Dupliquez plutôt l'écran de ce téléphone</string>
     <string name="outputs_state_attached">Connecté</string>
     <string name="outputs_state_waiting">En attente d'un écran</string>
     <string name="outputs_state_off">Désactivé</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Supprimer la vidéo ?</string>
     <string name="local_media_delete_body">« %1$s » sera retirée de ce téléphone.</string>
     <string name="local_media_cd_loop">En boucle</string>
+    <string name="local_media_fix_sideways">Redresser la vidéo couchée</string>
+    <string name="local_media_fixing_sideways">Correction… %1$d%%</string>
     <string name="local_media_cd_delete">Supprimer la vidéo</string>
 </resources>

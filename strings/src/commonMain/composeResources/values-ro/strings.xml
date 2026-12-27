@@ -826,6 +826,21 @@
     <string name="outputs_hint_airplay">Deschide Centrul de control, atinge Oglindire ecran, apoi alege Apple TV-ul sau un televizor cu AirPlay (multe modele Samsung, LG, Sony și Vizio). Telefonul și televizorul trebuie să fie în aceeași rețea Wi‑Fi. Diapozitivul trece pe televizor, iar comenzile rămân pe telefon. Dacă televizorul nu apare în listă, folosește un adaptor USB-C sau Lightning.</string>
     <string name="outputs_hint_cast">Glisează în jos din partea de sus a ecranului, atinge Proiectează (sau Proiectarea ecranului), apoi alege Chromecast-ul. Diapozitivul trece pe televizor, iar comenzile rămân pe telefon. Merge și un adaptor HDMI sau USB-C.</string>
     <string name="outputs_open_cast_settings">Deschide setările de proiectare</string>
+    <string name="outputs_cast_choose">Alege un televizor</string>
+    <string name="outputs_cast_stop">Oprește proiectarea</string>
+    <string name="outputs_cast_tv">Televizor</string>
+    <string name="outputs_cast_hint">Chromecast sau un televizor cu Google Cast</string>
+    <string name="outputs_cast_connecting">Se conectează…</string>
+    <string name="outputs_cast_failed">Conectarea nu a reușit. Verifică dacă televizorul este pornit și în aceeași rețea Wi‑Fi.</string>
+    <string name="outputs_other_ways">Alte moduri de conectare</string>
+    <string name="outputs_cable">Cablu</string>
+    <string name="outputs_cable_hint">Conectează un adaptor HDMI sau USB-C</string>
+    <string name="outputs_browser">Browser web</string>
+    <string name="outputs_browser_hint">Deschide pe un computer sau pe alt televizor</string>
+    <string name="outputs_tv_app">ChurchPresenter pe televizor</string>
+    <string name="outputs_tv_app_hint">Doar pentru Android TV și Google TV</string>
+    <string name="outputs_not_listed">Televizorul nu apare în listă?</string>
+    <string name="outputs_not_listed_hint">Oglindește în schimb ecranul acestui telefon</string>
     <string name="outputs_state_attached">Conectat</string>
     <string name="outputs_state_waiting">Se așteaptă un ecran</string>
     <string name="outputs_state_off">Oprit</string>
@@ -1592,5 +1607,7 @@
     <string name="local_media_delete_title">Ștergi videoclipul?</string>
     <string name="local_media_delete_body">„%1$s” va fi eliminat de pe acest telefon.</string>
     <string name="local_media_cd_loop">Repetă</string>
+    <string name="local_media_fix_sideways">Îndreaptă videoclipul culcat</string>
+    <string name="local_media_fixing_sideways">Se îndreaptă… %1$d%%</string>
     <string name="local_media_cd_delete">Șterge videoclipul</string>
 </resources>

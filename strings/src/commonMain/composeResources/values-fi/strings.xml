@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Avaa Ohjauskeskus, napauta Näytön peilaus ja valitse Apple TV tai televisio, jossa on AirPlay (monet Samsung, LG, Sony ja Vizio -mallit). Puhelimen ja television on oltava samassa Wi‑Fi-verkossa. Dia siirtyy televisioon ja ohjaimet pysyvät puhelimessasi. Jos televisiotasi ei näy luettelossa, käytä USB-C- tai Lightning-sovitinta.</string>
     <string name="outputs_hint_cast">Pyyhkäise näytön yläreunasta alas, napauta Cast (tai Näytön jakaminen) ja valitse Chromecast. Dia siirtyy televisioon ja ohjaimet pysyvät puhelimessasi. Myös HDMI- tai USB-C-sovitin toimii.</string>
     <string name="outputs_open_cast_settings">Avaa suoratoistoasetukset</string>
+    <string name="outputs_cast_choose">Valitse televisio</string>
+    <string name="outputs_cast_stop">Lopeta lähetys</string>
+    <string name="outputs_cast_tv">Televisio</string>
+    <string name="outputs_cast_hint">Chromecast tai televisio, jossa on Google Cast</string>
+    <string name="outputs_cast_connecting">Yhdistetään…</string>
+    <string name="outputs_cast_failed">Yhteys epäonnistui. Tarkista, että televisio on päällä ja samassa Wi‑Fi-verkossa.</string>
+    <string name="outputs_other_ways">Muut yhteystavat</string>
+    <string name="outputs_cable">Kaapeli</string>
+    <string name="outputs_cable_hint">Liitä HDMI- tai USB-C-sovitin</string>
+    <string name="outputs_browser">Verkkoselain</string>
+    <string name="outputs_browser_hint">Avaa tietokoneella tai toisessa televisiossa</string>
+    <string name="outputs_tv_app">ChurchPresenter televisiossa</string>
+    <string name="outputs_tv_app_hint">Vain Android TV:lle ja Google TV:lle</string>
+    <string name="outputs_not_listed">Eikö televisio näy luettelossa?</string>
+    <string name="outputs_not_listed_hint">Peilaa sen sijaan puhelimen näyttö</string>
     <string name="outputs_state_attached">Yhdistetty</string>
     <string name="outputs_state_waiting">Odotetaan näyttöä</string>
     <string name="outputs_state_off">Pois</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Poistetaanko video?</string>
     <string name="local_media_delete_body">”%1$s” poistetaan tästä puhelimesta.</string>
     <string name="local_media_cd_loop">Silmukka</string>
+    <string name="local_media_fix_sideways">Korjaa kyljellään oleva video</string>
+    <string name="local_media_fixing_sideways">Korjataan… %1$d%%</string>
     <string name="local_media_cd_delete">Poista video</string>
 </resources>

@@ -1,0 +1,97 @@
+package com.church.presenter.churchpresentermobile.ui.standalone
+
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.v2.runComposeUiTest
+import com.church.presenter.churchpresentermobile.model.AppMode
+import com.church.presenter.churchpresentermobile.model.LocalVideo
+import com.church.presenter.churchpresentermobile.present.FakeVideoFiles
+import com.church.presenter.churchpresentermobile.present.SinkRegistry
+import com.church.presenter.churchpresentermobile.present.StandaloneEngine
+import com.church.presenter.churchpresentermobile.present.VIDEO_INDEX_FILE
+import com.church.presenter.churchpresentermobile.present.VideoFiles
+import com.church.presenter.churchpresentermobile.present.VideoLibrary
+import com.church.presenter.churchpresentermobile.present.VideoProbe
+import com.church.presenter.churchpresentermobile.present.VideoTransport
+import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
+import com.church.presenter.churchpresentermobile.ui.awaitThat
+import com.church.presenter.churchpresentermobile.ui.click
+import com.church.presenter.churchpresentermobile.ui.exists
+import com.church.presenter.churchpresentermobile.ui.showScreen
+import com.church.presenter.churchpresentermobile.ui.tagged
+import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/** "Fix sideways video": there for the videos that need it, on a phone that can cast, and nowhere else. */
+@OptIn(ExperimentalTestApi::class)
+class FixSidewaysTest {
+
+    private val stored = FakeVideoFiles()
+    private val files = object : VideoFiles by stored {
+        override val canStandUp = true
+        override suspend fun standUp(name: String, target: String, onProgress: (Float) -> Unit) {
+            stored.files[target] = ByteArray(3)
+        }
+
+        override suspend fun probe(name: String, thumbName: String) = VideoProbe(1_000L, 1920, 1080)
+    }
+
+    private fun library(video: LocalVideo): VideoLibrary {
+        val store = InMemoryFileStorage()
+        stored.files[video.fileName] = ByteArray(5)
+        store.write(VIDEO_INDEX_FILE, Json.encodeToString(ListSerializer(LocalVideo.serializer()), listOf(video)))
+        return VideoLibrary(files, store, newId = { "new" }, now = { 0L }).also {
+            it.load()
+            it.serveFrom("http://192.168.1.20:8766")
+        }
+    }
+
+    private fun ComposeUiTest.showVideo(width: Int, height: Int, canCast: Boolean): VideoLibrary {
+        val library = library(LocalVideo("v1", "Baptism", "v1.mp4", width = width, height = height))
+        val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry()) { }
+        val transport = VideoTransport(clock = { 0L })
+        val viewModel = LocalMediaViewModel(library, transport, engine)
+        viewModel.open("v1")
+        showScreen { LocalMediaScreen(library, transport, engine, canCast = canCast, providedViewModel = viewModel) }
+        return library
+    }
+
+    @Test
+    fun pressingItFixesTheVideoAndTheButtonGoesAway() = runComposeUiTest {
+        val library = showVideo(width = 1080, height = 1920, canCast = true)
+
+        click(VideoTags.FIX_SIDEWAYS)
+
+        awaitThat { !exists(VideoTags.FIX_SIDEWAYS) }
+        assertEquals("v1-wide.mp4", library.videos.value.single().fileName)
+    }
+
+    @Test
+    fun aWideVideoHasNothingToFix() = runComposeUiTest {
+        showVideo(width = 1920, height = 1080, canCast = true)
+
+        assertFalse(exists(VideoTags.FIX_SIDEWAYS))
+    }
+
+    @Test
+    fun aPhoneThatCannotCastDoesNotOfferIt() = runComposeUiTest {
+        showVideo(width = 1080, height = 1920, canCast = false)
+
+        assertFalse(exists(VideoTags.FIX_SIDEWAYS))
+    }
+
+    @Test
+    fun whileItWorksItCannotBePressedAgain() = runComposeUiTest {
+        showScreen { FixSidewaysButton(progress = 0.4f, onFix = {}) }
+
+        assertTrue(exists(VideoTags.FIX_SIDEWAYS))
+        tagged(VideoTags.FIX_SIDEWAYS).assertIsNotEnabled()
+    }
+}

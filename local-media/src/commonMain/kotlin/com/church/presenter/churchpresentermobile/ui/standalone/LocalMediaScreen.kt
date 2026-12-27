@@ -45,6 +45,7 @@ import com.church.presenter.churchpresentermobile.present.StandaloneEngine
 import com.church.presenter.churchpresentermobile.present.VideoLibrary
 import com.church.presenter.churchpresentermobile.present.VideoTransport
 import com.church.presenter.churchpresentermobile.present.VideoTransportState
+import com.church.presenter.churchpresentermobile.present.canStandUp
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.local_media_cd_loop
 import com.church.presenter.churchpresentermobile.strings.local_media_fix_sideways
@@ -184,10 +185,10 @@ private fun ColumnScope.LocalPlayer(
         cueNow = viewModel::currentCue,
         phoneSoundAvailable = phoneSoundAvailable,
     )
-    if (canCast && state.video?.let(viewModel::canStandUp) == true) {
-        val progress by viewModel.standUpProgress.collectAsState()
+    if (canCast && state.video?.let(library::canStandUp) == true) {
+        val progress by viewModel.fixProgress.collectAsState()
         Spacer(Modifier.height(AppTheme.spacing.spacing12))
-        FixSidewaysButton(progress, onFix = viewModel::standUp)
+        FixSidewaysButton(progress, onFix = { viewModel.onAction(VideoAction.FixSideways) })
     }
 }
 

@@ -99,7 +99,7 @@ internal fun ColumnScope.LocalVideoList(
     val videos by viewModel.videos.collectAsState()
     val state by viewModel.transportState.collectAsState()
     val importProgress by viewModel.importProgress.collectAsState()
-    val fixProgress by viewModel.standUpProgress.collectAsState()
+    val fixProgress by viewModel.fixProgress.collectAsState()
     LocalVideoListPane(
         videos = videos,
         loadedId = state.video?.id,
@@ -269,7 +269,8 @@ private fun AddVideoRow(importProgress: Float?, fixProgress: Float?, onClick: ()
     StandardButton(
         text = when {
             importProgress == null -> stringResource(Res.string.local_media_add_video)
-            fixProgress != null -> stringResource(Res.string.local_media_fixing_sideways, (fixProgress * PERCENT).toInt())
+            fixProgress != null ->
+                stringResource(Res.string.local_media_fixing_sideways, (fixProgress * PERCENT).toInt())
             else -> stringResource(Res.string.local_media_importing, (importProgress * PERCENT).toInt())
         },
         onClick = onClick,

@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">افتح مركز التحكم، واضغط على النسخ المطابق للشاشة، ثم اختر Apple TV أو تلفازًا يدعم AirPlay (كثير من أجهزة Samsung، LG، Sony وVizio). يجب أن يكون الهاتف والتلفاز على شبكة Wi‑Fi نفسها. تنتقل الشريحة إلى التلفاز ويبقى التحكم على هاتفك. إذا لم يظهر تلفازك، فاستخدم محوّل USB-C أو Lightning.</string>
     <string name="outputs_hint_cast">اسحب لأسفل من أعلى الشاشة، واضغط على البث (أو بث الشاشة)، ثم اختر Chromecast. تنتقل الشريحة إلى التلفاز ويبقى التحكم على هاتفك. يعمل أيضًا محوّل HDMI أو USB-C.</string>
     <string name="outputs_open_cast_settings">فتح إعدادات البث</string>
+    <string name="outputs_cast_choose">اختر تلفازًا</string>
+    <string name="outputs_cast_stop">إيقاف البث</string>
+    <string name="outputs_cast_tv">التلفاز</string>
+    <string name="outputs_cast_hint">Chromecast أو تلفاز يدعم Google Cast</string>
+    <string name="outputs_cast_connecting">جارٍ الاتصال…</string>
+    <string name="outputs_cast_failed">تعذّر الاتصال. تأكد من أن التلفاز قيد التشغيل وعلى شبكة Wi‑Fi نفسها.</string>
+    <string name="outputs_other_ways">طرق أخرى للاتصال</string>
+    <string name="outputs_cable">كابل</string>
+    <string name="outputs_cable_hint">وصّل محوّل HDMI أو USB-C</string>
+    <string name="outputs_browser">متصفح الويب</string>
+    <string name="outputs_browser_hint">افتحه على حاسوب أو تلفاز آخر</string>
+    <string name="outputs_tv_app">ChurchPresenter على التلفاز</string>
+    <string name="outputs_tv_app_hint">لأجهزة Android TV وGoogle TV فقط</string>
+    <string name="outputs_not_listed">التلفاز غير مدرج؟</string>
+    <string name="outputs_not_listed_hint">اعرض شاشة هذا الهاتف بدلًا من ذلك</string>
     <string name="outputs_state_attached">متصلة</string>
     <string name="outputs_state_waiting">بانتظار شاشة</string>
     <string name="outputs_state_off">متوقفة</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">حذف الفيديو؟</string>
     <string name="local_media_delete_body">ستتم إزالة «%1$s» من هذا الهاتف.</string>
     <string name="local_media_cd_loop">تكرار مستمر</string>
+    <string name="local_media_fix_sideways">إصلاح الفيديو المقلوب جانبيًا</string>
+    <string name="local_media_fixing_sideways">جارٍ الإصلاح… %1$d%%</string>
     <string name="local_media_cd_delete">حذف الفيديو</string>
 </resources>

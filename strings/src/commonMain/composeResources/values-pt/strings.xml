@@ -826,6 +826,21 @@
     <string name="outputs_hint_airplay">Abra a Central de Controle, toque em Espelhar Tela e escolha a sua Apple TV ou uma TV com AirPlay (muitos modelos Samsung, LG, Sony e Vizio). O celular e a TV precisam estar na mesma rede Wi‑Fi. O slide vai para a TV e os controles ficam no seu celular. Se a sua TV não aparecer, use um adaptador USB-C ou Lightning.</string>
     <string name="outputs_hint_cast">Deslize para baixo a partir do topo da tela, toque em Transmitir (ou Transmissão de tela) e escolha o seu Chromecast. O slide vai para a TV e os controles ficam no seu celular. Um adaptador HDMI ou USB-C também funciona.</string>
     <string name="outputs_open_cast_settings">Abrir configurações de transmissão</string>
+    <string name="outputs_cast_choose">Escolher uma TV</string>
+    <string name="outputs_cast_stop">Parar de transmitir</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast ou uma TV com Google Cast</string>
+    <string name="outputs_cast_connecting">Conectando…</string>
+    <string name="outputs_cast_failed">Não foi possível conectar. Verifique se a TV está ligada e na mesma rede Wi‑Fi.</string>
+    <string name="outputs_other_ways">Outras formas de conectar</string>
+    <string name="outputs_cable">Cabo</string>
+    <string name="outputs_cable_hint">Conecte um adaptador HDMI ou USB-C</string>
+    <string name="outputs_browser">Navegador da web</string>
+    <string name="outputs_browser_hint">Abra em um computador ou outra TV</string>
+    <string name="outputs_tv_app">ChurchPresenter na TV</string>
+    <string name="outputs_tv_app_hint">Somente para Android TV e Google TV</string>
+    <string name="outputs_not_listed">A TV não aparece na lista?</string>
+    <string name="outputs_not_listed_hint">Espelhe a tela deste celular</string>
     <string name="outputs_state_attached">Conectada</string>
     <string name="outputs_state_waiting">Aguardando uma tela</string>
     <string name="outputs_state_off">Desligada</string>
@@ -1592,5 +1607,7 @@
     <string name="local_media_delete_title">Excluir vídeo?</string>
     <string name="local_media_delete_body">“%1$s” será removido deste celular.</string>
     <string name="local_media_cd_loop">Repetir</string>
+    <string name="local_media_fix_sideways">Corrigir vídeo deitado</string>
+    <string name="local_media_fixing_sideways">Corrigindo… %1$d%%</string>
     <string name="local_media_cd_delete">Excluir vídeo</string>
 </resources>

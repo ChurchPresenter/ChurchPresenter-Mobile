@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Boshqaruv markazini oching, Ekranni takrorlash tugmasini bosing va Apple TV qurilmangizni yoki AirPlay bor televizorni (koʻp Samsung, LG, Sony va Vizio modellari) tanlang. Telefon va televizor bitta Wi‑Fi tarmogʻida boʻlishi kerak. Slayd televizorga o'tadi, boshqaruv esa telefoningizda qoladi. Televizoringiz roʻyxatda boʻlmasa, USB-C yoki Lightning adapteridan foydalaning.</string>
     <string name="outputs_hint_cast">Ekranning yuqorisidan pastga suring, Translyatsiya (yoki Ekran translyatsiyasi) tugmasini bosing va Chromecast qurilmangizni tanlang. Slayd televizorga o'tadi, boshqaruv esa telefoningizda qoladi. HDMI yoki USB-C adapteri ham ishlaydi.</string>
     <string name="outputs_open_cast_settings">Translyatsiya sozlamalarini ochish</string>
+    <string name="outputs_cast_choose">Televizorni tanlash</string>
+    <string name="outputs_cast_stop">Translyatsiyani to‘xtatish</string>
+    <string name="outputs_cast_tv">Televizor</string>
+    <string name="outputs_cast_hint">Chromecast yoki Google Cast’li televizor</string>
+    <string name="outputs_cast_connecting">Ulanmoqda…</string>
+    <string name="outputs_cast_failed">Ulanib bo‘lmadi. Televizor yoqilgan va o‘sha Wi‑Fi tarmog‘ida ekanini tekshiring.</string>
+    <string name="outputs_other_ways">Ulanishning boshqa usullari</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">HDMI yoki USB-C adapterini ulang</string>
+    <string name="outputs_browser">Veb-brauzer</string>
+    <string name="outputs_browser_hint">Kompyuterda yoki boshqa televizorda oching</string>
+    <string name="outputs_tv_app">Televizordagi ChurchPresenter</string>
+    <string name="outputs_tv_app_hint">Faqat Android TV va Google TV uchun</string>
+    <string name="outputs_not_listed">Televizor ro‘yxatda yo‘qmi?</string>
+    <string name="outputs_not_listed_hint">Buning o‘rniga telefon ekranini aks ettiring</string>
     <string name="outputs_state_attached">Ulangan</string>
     <string name="outputs_state_waiting">Ekran kutilmoqda</string>
     <string name="outputs_state_off">O'chiq</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Video o‘chirilsinmi?</string>
     <string name="local_media_delete_body">“%1$s” bu telefondan o‘chiriladi.</string>
     <string name="local_media_cd_loop">Takrorlash</string>
+    <string name="local_media_fix_sideways">Yonboshlab qolgan videoni to‘g‘rilash</string>
+    <string name="local_media_fixing_sideways">To‘g‘rilanmoqda… %1$d%%</string>
     <string name="local_media_cd_delete">Videoni o‘chirish</string>
 </resources>

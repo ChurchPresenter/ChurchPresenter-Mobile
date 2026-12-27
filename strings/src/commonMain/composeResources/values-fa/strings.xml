@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">مرکز کنترل را باز کنید، روی «بازتاب صفحه» بزنید و Apple TV خود یا تلویزیونی با AirPlay (بسیاری از مدل‌های Samsung، LG، Sony و Vizio) را انتخاب کنید. گوشی و تلویزیون باید به یک شبکهٔ Wi‑Fi وصل باشند. اسلاید به تلویزیون می‌رود و کنترل‌ها روی گوشی‌تان می‌مانند. اگر تلویزیون شما در فهرست نیست، از آداپتور USB-C یا Lightning استفاده کنید.</string>
     <string name="outputs_hint_cast">از بالای صفحه به پایین بکشید، روی Cast (یا ارسال صفحه) بزنید و Chromecast خود را انتخاب کنید. اسلاید به تلویزیون می‌رود و کنترل‌ها روی گوشی‌تان می‌مانند. آداپتور HDMI یا USB-C هم کار می‌کند.</string>
     <string name="outputs_open_cast_settings">باز کردن تنظیمات ارسال</string>
+    <string name="outputs_cast_choose">انتخاب تلویزیون</string>
+    <string name="outputs_cast_stop">توقف ارسال</string>
+    <string name="outputs_cast_tv">تلویزیون</string>
+    <string name="outputs_cast_hint">Chromecast یا تلویزیونی با Google Cast</string>
+    <string name="outputs_cast_connecting">در حال اتصال…</string>
+    <string name="outputs_cast_failed">اتصال برقرار نشد. بررسی کنید تلویزیون روشن و روی همان Wi‑Fi باشد.</string>
+    <string name="outputs_other_ways">راه‌های دیگر اتصال</string>
+    <string name="outputs_cable">کابل</string>
+    <string name="outputs_cable_hint">آداپتور HDMI یا USB-C را وصل کنید</string>
+    <string name="outputs_browser">مرورگر وب</string>
+    <string name="outputs_browser_hint">روی رایانه یا تلویزیون دیگری باز کنید</string>
+    <string name="outputs_tv_app">ChurchPresenter روی تلویزیون</string>
+    <string name="outputs_tv_app_hint">فقط برای Android TV و Google TV</string>
+    <string name="outputs_not_listed">تلویزیون در فهرست نیست؟</string>
+    <string name="outputs_not_listed_hint">به‌جای آن صفحهٔ این گوشی را نمایش دهید</string>
     <string name="outputs_state_attached">وصل است</string>
     <string name="outputs_state_waiting">در انتظار صفحه</string>
     <string name="outputs_state_off">خاموش</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">ویدیو حذف شود؟</string>
     <string name="local_media_delete_body">«%1$s» از این تلفن حذف خواهد شد.</string>
     <string name="local_media_cd_loop">حلقه</string>
+    <string name="local_media_fix_sideways">اصلاح ویدیوی خوابیده</string>
+    <string name="local_media_fixing_sideways">در حال اصلاح… %1$d%%</string>
     <string name="local_media_cd_delete">حذف ویدیو</string>
 </resources>

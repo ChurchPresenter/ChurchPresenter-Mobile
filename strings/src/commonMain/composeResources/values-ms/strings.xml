@@ -795,6 +795,21 @@
     <string name="outputs_hint_airplay">Buka Pusat Kawalan, ketik Pencerminan Skrin, kemudian pilih Apple TV anda atau TV dengan AirPlay (banyak model Samsung, LG, Sony dan Vizio). Telefon dan TV mesti berada pada Wi‑Fi yang sama. Slaid berpindah ke TV dan kawalan kekal pada telefon anda. Jika TV anda tidak tersenarai, gunakan penyesuai USB-C atau Lightning.</string>
     <string name="outputs_hint_cast">Leret ke bawah dari bahagian atas skrin, ketik Cast (atau Hantar skrin), kemudian pilih Chromecast anda. Slaid berpindah ke TV dan kawalan kekal pada telefon anda. Penyesuai HDMI atau USB-C juga boleh digunakan.</string>
     <string name="outputs_open_cast_settings">Buka tetapan cast</string>
+    <string name="outputs_cast_choose">Pilih TV</string>
+    <string name="outputs_cast_stop">Berhenti menghantar</string>
+    <string name="outputs_cast_tv">TV</string>
+    <string name="outputs_cast_hint">Chromecast, atau TV dengan Google Cast</string>
+    <string name="outputs_cast_connecting">Menyambung…</string>
+    <string name="outputs_cast_failed">Tidak dapat menyambung. Pastikan TV dihidupkan dan berada pada Wi‑Fi yang sama.</string>
+    <string name="outputs_other_ways">Cara lain untuk menyambung</string>
+    <string name="outputs_cable">Kabel</string>
+    <string name="outputs_cable_hint">Sambungkan penyesuai HDMI atau USB-C</string>
+    <string name="outputs_browser">Pelayar web</string>
+    <string name="outputs_browser_hint">Buka pada komputer atau TV lain</string>
+    <string name="outputs_tv_app">ChurchPresenter pada TV</string>
+    <string name="outputs_tv_app_hint">Hanya untuk Android TV dan Google TV</string>
+    <string name="outputs_not_listed">TV tiada dalam senarai?</string>
+    <string name="outputs_not_listed_hint">Cerminkan skrin telefon ini sebagai ganti</string>
     <string name="outputs_state_attached">Disambungkan</string>
     <string name="outputs_state_waiting">Menunggu skrin</string>
     <string name="outputs_state_off">Mati</string>
@@ -1561,5 +1576,7 @@
     <string name="local_media_delete_title">Padam video?</string>
     <string name="local_media_delete_body">“%1$s” akan dialih keluar daripada telefon ini.</string>
     <string name="local_media_cd_loop">Ulang</string>
+    <string name="local_media_fix_sideways">Betulkan video yang mengiring</string>
+    <string name="local_media_fixing_sideways">Membetulkan… %1$d%%</string>
     <string name="local_media_cd_delete">Padam video</string>
 </resources>
