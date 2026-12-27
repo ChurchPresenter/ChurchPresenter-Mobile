@@ -25,6 +25,7 @@ import com.church.presenter.churchpresentermobile.ui.showScreen
 import com.church.presenter.churchpresentermobile.ui.tagged
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
+import com.church.presenter.churchpresentermobile.viewmodel.open
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -142,6 +143,42 @@ class FixSidewaysTest {
 
         canCast = false
         awaitThat { !exists(VideoTags.FIX_SIDEWAYS) }
+    }
+
+    @Test
+    fun theScreenFollowsWhicheverListItIsGiven() = runComposeUiTest {
+        converts = false
+        val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry()) { }
+        val transport = VideoTransport(clock = { 0L })
+        val libraries = listOf("v1", "v2").map { id ->
+            library(LocalVideo(id, "Video $id", "$id.mp4", width = 1080, height = 1920))
+        }
+        val players = libraries.map { LocalMediaViewModel(it, transport, engine) }
+        var shown by mutableStateOf(0)
+        var opening by mutableStateOf<String?>(null)
+        var opened = 0
+        showScreen {
+            LocalMediaScreen(
+                libraries[shown],
+                transport,
+                engine,
+                openVideoId = opening,
+                onVideoOpened = { opened++ },
+                canCast = shown == 1,
+                providedViewModel = players[shown],
+            )
+        }
+        assertTrue(exists(VideoTags.row("v1")))
+
+        shown = 1
+        awaitThat { exists(VideoTags.row("v2")) && !exists(VideoTags.row("v1")) }
+        opening = "v2"
+        awaitThat { opened == 1 }
+        awaitThat { exists(VideoTags.FIX_SIDEWAYS) }
+
+        assertEquals("v2", transport.state.value.video?.id)
+        players[1].showMessage("Something happened")
+        awaitThat { players[1].message.value == null }
     }
 
     @Test

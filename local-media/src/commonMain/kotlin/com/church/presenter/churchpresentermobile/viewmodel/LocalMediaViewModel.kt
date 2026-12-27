@@ -151,11 +151,6 @@ class LocalMediaViewModel(
         _positionMs.value = 0L
     }
 
-    /** Loads the video with [id], as [select] does; one deleted since it was scheduled leaves the player alone. */
-    fun open(id: String) {
-        videos.value.firstOrNull { it.id == id }?.let(::select)
-    }
-
     /** Everything the player's buttons and sliders do. */
     fun onAction(action: VideoAction) {
         when (action) {
@@ -252,6 +247,11 @@ class LocalMediaViewModel(
     fun clearMessage() {
         _message.value = null
     }
+}
+
+/** Loads the video with [id], as selecting it does; one deleted since it was scheduled leaves the player alone. */
+fun LocalMediaViewModel.open(id: String) {
+    videos.value.firstOrNull { it.id == id }?.let(::select)
 }
 
 internal fun showsLoadedVideo(slide: Slide, state: VideoTransportState): Boolean =

@@ -279,4 +279,46 @@ class SidewaysVideoTest {
         assertEquals(listOf("v1.mp4"), h.fileNames)
         assertFalse("v1-wide.mp4" in h.stored.files)
     }
+
+    @Test
+    fun `a video being previewed is not swapped until it is paused`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.viewModel.onAction(VideoAction.TogglePlay)
+
+        keepFixing(h)
+        assertEquals("v1.mp4", h.loadedFile)
+
+        h.viewModel.onAction(VideoAction.TogglePlay)
+        runCurrent()
+        assertEquals("v1-wide.mp4", h.loadedFile)
+    }
+
+    @Test
+    fun `opening another video lets the waiting one be swapped`() = withHarness { h ->
+        h.viewModel.import(picked("a.mp4"))
+        runCurrent()
+        h.viewModel.import(picked("b.mp4"))
+        runCurrent()
+        h.viewModel.onAction(VideoAction.TogglePlay)
+        keepFixing(h)
+        assertEquals(listOf("v2.mp4", "v1.mp4"), h.fileNames)
+
+        h.viewModel.open("v1")
+        runCurrent()
+
+        assertEquals(listOf("v2-wide.mp4", "v1-wide.mp4"), h.fileNames)
+        assertEquals("v1-wide.mp4", h.loadedFile)
+    }
+
+    @Test
+    fun `with no video there is nothing to put up or take down`() = withHarness { h ->
+        h.viewModel.onAction(VideoAction.ToggleLive)
+        h.viewModel.onAction(VideoAction.Clear)
+        h.viewModel.open("gone")
+        runCurrent()
+
+        assertFalse(h.viewModel.isOnScreen.value)
+        assertNull(h.loadedFile)
+    }
 }

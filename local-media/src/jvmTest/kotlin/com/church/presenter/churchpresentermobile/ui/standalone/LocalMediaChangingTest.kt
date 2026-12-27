@@ -43,6 +43,7 @@ import com.church.presenter.churchpresentermobile.ui.isShowing
 import com.church.presenter.churchpresentermobile.ui.tagged
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
+import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
 import com.church.presenter.churchpresentermobile.viewmodel.LocalVideoStatus
 import com.church.presenter.churchpresentermobile.viewmodel.MusicState
 import com.church.presenter.churchpresentermobile.viewmodel.MusicViewModel
@@ -310,5 +311,66 @@ class LocalMediaChangingTest {
 
         assertEquals(loaded, transport.state.value.seq, "the video was loaded again")
         assertTrue(exists(LocalPhotosTags.photo("p0")))
+    }
+
+    @Test
+    fun theVideosAndTheMusicStayAsTheyAreWhileTheRestOfTheScreenChanges() = runComposeUiTest {
+        val library = videoLibraryWith("Welcome", "Countdown")
+        val transport = VideoTransport(clock = { 0L })
+        val videos = LocalMediaViewModel(library, transport, StandaloneFixture().engine)
+        val music = MusicViewModel(musicLibrary(), FakeAudioOutput(), presenter = null)
+        var elsewhere by mutableStateOf("before")
+        val scheduled = mutableListOf<String>()
+        val schedule: (LocalVideo) -> Unit = { scheduled += it.id }
+        showThemed {
+            Column {
+                Text(elsewhere)
+                LocalVideoList(videos, library, schedule, canCast = true)
+                MusicControls(music)
+            }
+        }
+        runOnIdle { music.addFiles(listOf(pickedSong("one.mp3"))) }
+        awaitThat { exists(LocalPhotosTags.track("t0.mp3")) }
+        click(VideoTags.row("v0"))
+        awaitThat { transport.state.value.video?.id == "v0" }
+        runOnIdle { videos.onAction(VideoAction.ToggleLoop) }
+        awaitThat { isShowing("∞") }
+
+        elsewhere = "after"
+        awaitThat { isShowing("after") }
+        click(VideoTags.schedule("v1"))
+        click(LocalPhotosTags.MUSIC_PLAY)
+        awaitThat { exists(LocalPhotosTags.MUSIC_STOP) }
+
+        assertEquals(listOf("v1"), scheduled)
+        assertEquals("v0", transport.state.value.video?.id)
+    }
+
+    @Test
+    fun whereTheFilePickerListsTheCameraRollAddVideoOpensItStraightAway() = runComposeUiTest {
+        var progress by mutableStateOf<Float?>(null)
+        var fixing by mutableStateOf<Float?>(null)
+        var asks by mutableStateOf(false)
+        showThemed {
+            Column {
+                AddVideoButton(progress, onPicked = {}, onPickError = {}, asksWhere = asks, fixProgress = fixing)
+            }
+        }
+        click(VideoTags.ADD)
+        waitForIdle()
+        assertFalse(exists(VideoTags.ADD_FROM_PHOTOS))
+
+        progress = 1f
+        awaitThat { isShowing("100") }
+        fixing = 0.4f
+        awaitThat { isShowing("40") }
+        tagged(VideoTags.ADD).assertIsNotEnabled()
+
+        progress = null
+        fixing = null
+        asks = true
+        waitForIdle()
+        click(VideoTags.ADD)
+        awaitThat { exists(VideoTags.ADD_FROM_PHOTOS) }
     }
 }
