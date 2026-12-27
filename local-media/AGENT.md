@@ -20,6 +20,7 @@ device, and for putting them on the wall.
 | `ui/standalone/LocalPhotosScreen.kt`, `SlideshowControls.kt` | photos picked for the service, and their slideshow |
 | `ui/standalone/MusicSection.kt`, `AudioPicker.kt` + actuals | the playlist under the photos (Android plays it) |
 | `viewmodel/LocalMediaViewModel`, `LocalPhotosViewModel`, `MusicViewModel` | turn taps into calls on the engine, the libraries and the transport |
+| `viewmodel/SidewaysFixer.kt` | an upright video made one that every TV plays upright, as it is added or with the button |
 | `ui/standalone/VideoTags.kt`, `LocalPhotosTags.kt` | test tags |
 
 ## Rules

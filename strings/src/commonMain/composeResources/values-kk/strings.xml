@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">«%1$s» осы телефоннан жойылады.</string>
     <string name="local_media_cd_loop">Қайталау</string>
     <string name="local_media_fix_sideways">Қырынан тұрған бейнені түзету</string>
-    <string name="local_media_fixing_sideways">Түзетілуде… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Түзетілуде… %1$d%</string>
     <string name="local_media_cd_delete">Бейнені жою</string>
 </resources>

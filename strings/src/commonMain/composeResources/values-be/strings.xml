@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">«%1$s» будзе выдалена з гэтага тэлефона.</string>
     <string name="local_media_cd_loop">Цыклам</string>
     <string name="local_media_fix_sideways">Выправіць відэа, павернутае набок</string>
-    <string name="local_media_fixing_sideways">Выпраўленне… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Выпраўленне… %1$d%</string>
     <string name="local_media_cd_delete">Выдаліць відэа</string>
 </resources>

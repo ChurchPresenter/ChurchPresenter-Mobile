@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">«%1$s» se eliminará de este teléfono.</string>
     <string name="local_media_cd_loop">En bucle</string>
     <string name="local_media_fix_sideways">Corregir vídeo de lado</string>
-    <string name="local_media_fixing_sideways">Corrigiendo… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Corrigiendo… %1$d%</string>
     <string name="local_media_cd_delete">Eliminar vídeo</string>
 </resources>

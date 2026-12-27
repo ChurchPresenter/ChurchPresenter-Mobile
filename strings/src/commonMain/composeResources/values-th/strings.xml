@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” จะถูกลบออกจากโทรศัพท์นี้</string>
     <string name="local_media_cd_loop">เล่นวน</string>
     <string name="local_media_fix_sideways">แก้วิดีโอที่ตะแคง</string>
-    <string name="local_media_fixing_sideways">กำลังแก้ไข… %1$d%%</string>
+    <string name="local_media_fixing_sideways">กำลังแก้ไข… %1$d%</string>
     <string name="local_media_cd_delete">ลบวิดีโอ</string>
 </resources>

@@ -1608,6 +1608,6 @@
     <string name="local_media_delete_body">„%1$s” va fi eliminat de pe acest telefon.</string>
     <string name="local_media_cd_loop">Repetă</string>
     <string name="local_media_fix_sideways">Îndreaptă videoclipul culcat</string>
-    <string name="local_media_fixing_sideways">Se îndreaptă… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Se îndreaptă… %1$d%</string>
     <string name="local_media_cd_delete">Șterge videoclipul</string>
 </resources>

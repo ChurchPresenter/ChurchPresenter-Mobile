@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">「%1$s」はこのスマートフォンから削除されます。</string>
     <string name="local_media_cd_loop">ループ</string>
     <string name="local_media_fix_sideways">横向きの動画を直す</string>
-    <string name="local_media_fixing_sideways">修正中… %1$d%%</string>
+    <string name="local_media_fixing_sideways">修正中… %1$d%</string>
     <string name="local_media_cd_delete">動画を削除</string>
 </resources>

@@ -1,12 +1,14 @@
 package com.church.presenter.churchpresentermobile.present
 
 import com.church.presenter.churchpresentermobile.library.FileStore
+import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.network.PickedMediaFile
 import com.church.presenter.churchpresentermobile.testutil.InMemoryFileStorage
 import io.ktor.utils.io.writeFully
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -44,6 +46,36 @@ class VideoLibraryEdgesTest {
 
         assertTrue(elsewhere.videos.value.isEmpty())
         assertEquals("[]", store.read(VIDEO_INDEX_FILE))
+    }
+
+    @Test
+    fun `where nothing can be kept there is nothing to play, show or delete`() {
+        val store = InMemoryFileStorage()
+        val nowhere = VideoLibrary(null, store, newId = { "x" }, now = { 1L })
+        val video = LocalVideo("a", "A", "a.mp4", thumbName = "a.jpg")
+
+        assertFalse(nowhere.isSupported)
+        assertNull(nowhere.playbackUrl(video))
+        assertNull(nowhere.thumbnailPath(video))
+        assertNull(nowhere.thumbnailPath(video.copy(thumbName = null)))
+        nowhere.remove("a")
+        assertNull(store.read(VIDEO_INDEX_FILE), "nothing was there, so nothing is written")
+    }
+
+    @Test
+    fun `a served address leads back to the file only while the video is here`() = runTest {
+        val lib = VideoLibrary(FakeVideoFiles(probe = null), InMemoryFileStorage(), newId = { "v1" }, now = { 1L })
+        lib.import(picked("a.mp4"))
+        lib.serveFrom("http://10.0.0.2:8766/")
+        assertEquals("http://10.0.0.2:8766", lib.baseUrl.value)
+
+        assertEquals("file:///data/videos/v1.mp4", lib.localFileUrl("http://10.0.0.2:8766/video/v1.mp4?t=1"))
+        assertNull(lib.localFileUrl("http://10.0.0.2:8766/photo/v1.jpg"))
+        lib.remove("v1")
+        assertNull(lib.localFileUrl("http://10.0.0.2:8766/video/v1.mp4"))
+
+        lib.serveFrom(null)
+        assertNull(lib.baseUrl.value)
     }
 
     @Test

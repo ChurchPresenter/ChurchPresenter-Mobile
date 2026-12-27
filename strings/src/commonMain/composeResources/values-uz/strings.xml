@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” bu telefondan o‘chiriladi.</string>
     <string name="local_media_cd_loop">Takrorlash</string>
     <string name="local_media_fix_sideways">Yonboshlab qolgan videoni to‘g‘rilash</string>
-    <string name="local_media_fixing_sideways">To‘g‘rilanmoqda… %1$d%%</string>
+    <string name="local_media_fixing_sideways">To‘g‘rilanmoqda… %1$d%</string>
     <string name="local_media_cd_delete">Videoni o‘chirish</string>
 </resources>

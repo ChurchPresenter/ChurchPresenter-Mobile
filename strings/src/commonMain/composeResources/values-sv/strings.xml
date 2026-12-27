@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">”%1$s” tas bort från den här telefonen.</string>
     <string name="local_media_cd_loop">Upprepa</string>
     <string name="local_media_fix_sideways">Rätta till video på sidan</string>
-    <string name="local_media_fixing_sideways">Rättar till … %1$d%%</string>
+    <string name="local_media_fixing_sideways">Rättar till … %1$d%</string>
     <string name="local_media_cd_delete">Radera video</string>
 </resources>

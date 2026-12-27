@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">ستتم إزالة «%1$s» من هذا الهاتف.</string>
     <string name="local_media_cd_loop">تكرار مستمر</string>
     <string name="local_media_fix_sideways">إصلاح الفيديو المقلوب جانبيًا</string>
-    <string name="local_media_fixing_sideways">جارٍ الإصلاح… %1$d%%</string>
+    <string name="local_media_fixing_sideways">جارٍ الإصلاح… %1$d%</string>
     <string name="local_media_cd_delete">حذف الفيديو</string>
 </resources>

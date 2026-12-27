@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” itaondolewa kwenye simu hii.</string>
     <string name="local_media_cd_loop">Rudia</string>
     <string name="local_media_fix_sideways">Rekebisha video iliyolala upande</string>
-    <string name="local_media_fixing_sideways">Inarekebisha… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Inarekebisha… %1$d%</string>
     <string name="local_media_cd_delete">Futa video</string>
 </resources>

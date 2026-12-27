@@ -93,8 +93,8 @@ private const val SELECTED_BORDER_ALPHA = 0.45f
 internal fun ColumnScope.LocalVideoList(
     viewModel: LocalMediaViewModel,
     library: VideoLibrary,
-    onAddToSchedule: ((LocalVideo) -> Unit)? = null,
-    canCast: Boolean = false,
+    onAddToSchedule: ((LocalVideo) -> Unit)?,
+    canCast: Boolean,
 ) {
     val videos by viewModel.videos.collectAsState()
     val state by viewModel.transportState.collectAsState()

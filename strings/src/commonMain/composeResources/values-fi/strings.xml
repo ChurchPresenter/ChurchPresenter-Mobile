@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">”%1$s” poistetaan tästä puhelimesta.</string>
     <string name="local_media_cd_loop">Silmukka</string>
     <string name="local_media_fix_sideways">Korjaa kyljellään oleva video</string>
-    <string name="local_media_fixing_sideways">Korjataan… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Korjataan… %1$d%</string>
     <string name="local_media_cd_delete">Poista video</string>
 </resources>

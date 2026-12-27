@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">„%1$s“ bude z tohoto telefonu odstraněno.</string>
     <string name="local_media_cd_loop">Ve smyčce</string>
     <string name="local_media_fix_sideways">Opravit video otočené na bok</string>
-    <string name="local_media_fixing_sideways">Opravuje se… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Opravuje se… %1$d%</string>
     <string name="local_media_cd_delete">Smazat video</string>
 </resources>

@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” ຈະຖືກລຶບອອກຈາກໂທລະສັບນີ້.</string>
     <string name="local_media_cd_loop">ວົນຊ້ຳ</string>
     <string name="local_media_fix_sideways">ແກ້ວິດີໂອທີ່ນອນຂ້າງ</string>
-    <string name="local_media_fixing_sideways">ກຳລັງແກ້… %1$d%%</string>
+    <string name="local_media_fixing_sideways">ກຳລັງແກ້… %1$d%</string>
     <string name="local_media_cd_delete">ລຶບວິດີໂອ</string>
 </resources>

@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">«%1$s» будет удалено с этого телефона.</string>
     <string name="local_media_cd_loop">Повтор</string>
     <string name="local_media_fix_sideways">Исправить видео, повёрнутое набок</string>
-    <string name="local_media_fixing_sideways">Исправление… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Исправление… %1$d%</string>
     <string name="local_media_cd_delete">Удалить видео</string>
 </resources>

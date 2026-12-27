@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” akan dialih keluar daripada telefon ini.</string>
     <string name="local_media_cd_loop">Ulang</string>
     <string name="local_media_fix_sideways">Betulkan video yang mengiring</string>
-    <string name="local_media_fixing_sideways">Membetulkan… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Membetulkan… %1$d%</string>
     <string name="local_media_cd_delete">Padam video</string>
 </resources>

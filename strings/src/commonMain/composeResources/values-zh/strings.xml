@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s”将从此手机中移除。</string>
     <string name="local_media_cd_loop">循环</string>
     <string name="local_media_fix_sideways">修正横倒的视频</string>
-    <string name="local_media_fixing_sideways">正在修正… %1$d%%</string>
+    <string name="local_media_fixing_sideways">正在修正… %1$d%</string>
     <string name="local_media_cd_delete">删除视频</string>
 </resources>

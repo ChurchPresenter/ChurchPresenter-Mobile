@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">„%1$s” zostanie usunięty z tego telefonu.</string>
     <string name="local_media_cd_loop">Zapętl</string>
     <string name="local_media_fix_sideways">Popraw film obrócony na bok</string>
-    <string name="local_media_fixing_sideways">Poprawianie… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Poprawianie… %1$d%</string>
     <string name="local_media_cd_delete">Usuń film</string>
 </resources>

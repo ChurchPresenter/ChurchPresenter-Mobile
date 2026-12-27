@@ -23,6 +23,7 @@ go to, and the announcements put up from this phone.
 | `ui/standalone/DisplaySettingsPage.kt` | Settings → Display: the looks, the backdrop and the screens |
 | `ui/standalone/LookSheet.kt`, `LookPresets.kt` | editing a look; the strip of built-in and saved ones |
 | `ui/standalone/OutputTargets.kt` | the screens and their state, the address to type, how to mirror this phone |
+| `ui/standalone/OutputWays.kt` | the same where the phone can cast: one button for the TV, and every other way a line that opens |
 | `ui/standalone/CameraControls.kt` | what goes over the camera, and showing it full screen |
 | `ui/standalone/LocalNoticesScreen.kt` | the Announcements tab |
 | `viewmodel/StandaloneViewModel`, `LocalNoticesViewModel` | turn taps into calls on the engine; keep the saved looks |

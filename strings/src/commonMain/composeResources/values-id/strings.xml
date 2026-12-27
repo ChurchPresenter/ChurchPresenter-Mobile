@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” akan dihapus dari ponsel ini.</string>
     <string name="local_media_cd_loop">Ulangi</string>
     <string name="local_media_fix_sideways">Perbaiki video miring</string>
-    <string name="local_media_fixing_sideways">Memperbaiki… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Memperbaiki… %1$d%</string>
     <string name="local_media_cd_delete">Hapus video</string>
 </resources>

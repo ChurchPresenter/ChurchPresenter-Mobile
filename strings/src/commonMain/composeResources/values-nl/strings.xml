@@ -1608,6 +1608,6 @@
     <string name="local_media_delete_body">“%1$s” wordt van deze telefoon verwijderd.</string>
     <string name="local_media_cd_loop">Herhalen</string>
     <string name="local_media_fix_sideways">Gekantelde video rechtzetten</string>
-    <string name="local_media_fixing_sideways">Rechtzetten… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Rechtzetten… %1$d%</string>
     <string name="local_media_cd_delete">Video verwijderen</string>
 </resources>

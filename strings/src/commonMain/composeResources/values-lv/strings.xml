@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” tiks noņemts no šī tālruņa.</string>
     <string name="local_media_cd_loop">Atkārtot</string>
     <string name="local_media_fix_sideways">Izlabot uz sāniem pagrieztu video</string>
-    <string name="local_media_fixing_sideways">Notiek labošana… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Notiek labošana… %1$d%</string>
     <string name="local_media_cd_delete">Dzēst video</string>
 </resources>

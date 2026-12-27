@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">«%1$s» از این تلفن حذف خواهد شد.</string>
     <string name="local_media_cd_loop">حلقه</string>
     <string name="local_media_fix_sideways">اصلاح ویدیوی خوابیده</string>
-    <string name="local_media_fixing_sideways">در حال اصلاح… %1$d%%</string>
+    <string name="local_media_fixing_sideways">در حال اصلاح… %1$d%</string>
     <string name="local_media_cd_delete">حذف ویدیو</string>
 </resources>

@@ -1608,6 +1608,6 @@
     <string name="local_media_delete_body">“%1$s” eemaldatakse sellest telefonist.</string>
     <string name="local_media_cd_loop">Kordus</string>
     <string name="local_media_fix_sideways">Paranda külili video</string>
-    <string name="local_media_fixing_sideways">Parandamine… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Parandamine… %1$d%</string>
     <string name="local_media_cd_delete">Kustuta video</string>
 </resources>

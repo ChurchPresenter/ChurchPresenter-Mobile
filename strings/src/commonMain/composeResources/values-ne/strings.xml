@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">“%1$s” यस फोनबाट हटाइनेछ।</string>
     <string name="local_media_cd_loop">दोहोर्‍याउनुहोस्</string>
     <string name="local_media_fix_sideways">तेर्सो भएको भिडियो मिलाउनुहोस्</string>
-    <string name="local_media_fixing_sideways">मिलाइँदै… %1$d%%</string>
+    <string name="local_media_fixing_sideways">मिलाइँदै… %1$d%</string>
     <string name="local_media_cd_delete">भिडियो मेटाउनुहोस्</string>
 </resources>

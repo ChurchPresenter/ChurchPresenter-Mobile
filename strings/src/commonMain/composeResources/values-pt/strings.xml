@@ -1608,6 +1608,6 @@
     <string name="local_media_delete_body">“%1$s” será removido deste celular.</string>
     <string name="local_media_cd_loop">Repetir</string>
     <string name="local_media_fix_sideways">Corrigir vídeo deitado</string>
-    <string name="local_media_fixing_sideways">Corrigindo… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Corrigindo… %1$d%</string>
     <string name="local_media_cd_delete">Excluir vídeo</string>
 </resources>

@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">„%1$s” bit će uklonjen s ovog telefona.</string>
     <string name="local_media_cd_loop">Ponavljaj</string>
     <string name="local_media_fix_sideways">Ispravi videozapis okrenut na bok</string>
-    <string name="local_media_fixing_sideways">Ispravljanje… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Ispravljanje… %1$d%</string>
     <string name="local_media_cd_delete">Izbriši videozapis</string>
 </resources>

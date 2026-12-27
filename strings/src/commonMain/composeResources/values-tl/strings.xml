@@ -1577,6 +1577,6 @@
     <string name="local_media_delete_body">Aalisin ang “%1$s” sa teleponong ito.</string>
     <string name="local_media_cd_loop">Ulitin</string>
     <string name="local_media_fix_sideways">Ayusin ang nakatagilid na video</string>
-    <string name="local_media_fixing_sideways">Inaayos… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Inaayos… %1$d%</string>
     <string name="local_media_cd_delete">Burahin ang video</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.church.presenter.churchpresentermobile.ui.standalone
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -21,6 +24,7 @@ import com.church.presenter.churchpresentermobile.ui.exists
 import com.church.presenter.churchpresentermobile.ui.showScreen
 import com.church.presenter.churchpresentermobile.ui.tagged
 import com.church.presenter.churchpresentermobile.viewmodel.LocalMediaViewModel
+import com.church.presenter.churchpresentermobile.viewmodel.VideoAction
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -85,6 +89,45 @@ class FixSidewaysTest {
         showVideo(width = 1080, height = 1920, canCast = false)
 
         assertFalse(exists(VideoTags.FIX_SIDEWAYS))
+    }
+
+    @Test
+    fun theButtonFollowsTheVideoAndWhetherThePhoneCanCast() = runComposeUiTest {
+        val upright = LocalVideo("v1", "Baptism", "v1.mp4", width = 1080, height = 1920)
+        val library = library(upright)
+        val engine = StandaloneEngine(MutableStateFlow(AppMode.STANDALONE), SinkRegistry()) { }
+        val transport = VideoTransport(clock = { 0L })
+        val viewModel = LocalMediaViewModel(library, transport, engine)
+        var canCast by mutableStateOf(false)
+        var phoneSound by mutableStateOf(true)
+        var schedule by mutableStateOf<((LocalVideo) -> Unit)?>(null)
+        showScreen {
+            LocalMediaScreen(
+                library,
+                transport,
+                engine,
+                onAddToSchedule = schedule,
+                phoneSoundAvailable = phoneSound,
+                canCast = canCast,
+                providedViewModel = viewModel,
+            )
+        }
+        assertFalse(exists(VideoTags.FIX_SIDEWAYS), "nothing is loaded")
+
+        canCast = true
+        waitForIdle()
+        assertFalse(exists(VideoTags.FIX_SIDEWAYS), "still nothing is loaded")
+        click(VideoTags.row("v1"))
+        awaitThat { exists(VideoTags.FIX_SIDEWAYS) }
+
+        schedule = {}
+        phoneSound = false
+        viewModel.onAction(VideoAction.ToggleLoop)
+        waitForIdle()
+        assertTrue(exists(VideoTags.FIX_SIDEWAYS))
+
+        canCast = false
+        awaitThat { !exists(VideoTags.FIX_SIDEWAYS) }
     }
 
     @Test

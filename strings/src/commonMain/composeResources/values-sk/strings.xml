@@ -1608,6 +1608,6 @@
     <string name="local_media_delete_body">„%1$s“ sa z tohto telefónu odstráni.</string>
     <string name="local_media_cd_loop">Opakovať</string>
     <string name="local_media_fix_sideways">Opraviť video otočené nabok</string>
-    <string name="local_media_fixing_sideways">Opravuje sa… %1$d%%</string>
+    <string name="local_media_fixing_sideways">Opravuje sa… %1$d%</string>
     <string name="local_media_cd_delete">Odstrániť video</string>
 </resources>
