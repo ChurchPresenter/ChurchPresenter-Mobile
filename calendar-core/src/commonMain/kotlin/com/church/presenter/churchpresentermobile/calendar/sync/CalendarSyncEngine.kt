@@ -2,6 +2,7 @@ package com.church.presenter.churchpresentermobile.calendar.sync
 
 import com.church.presenter.churchpresentermobile.calendar.CalendarRepository
 import com.church.presenter.churchpresentermobile.calendar.nowIso
+import com.church.presenter.churchpresentermobile.calendar.today
 import com.church.presenter.churchpresentermobile.model.PlannedService
 import com.church.presenter.churchpresentermobile.network.apiRunCatching
 import com.church.presenter.churchpresentermobile.util.CrashReporting
@@ -12,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.datetime.LocalDate
 
 private const val TAG = "CalendarSync"
 private const val NAME_CHARS = 120
@@ -68,6 +70,8 @@ class CalendarSyncEngine(
     private val clientFor: (CalendarSyncState, suspend () -> String) -> RelayClient = { s, k -> RelayClient(s, k) },
     /** Where the desktop's songbooks land when they arrive through the relay. */
     private val catalogStore: SongCatalogStore? = null,
+    /** The day the relay's retention window is measured from. */
+    private val currentDate: () -> LocalDate = ::today,
 ) {
     private val _status = MutableStateFlow<SyncStatus>(
         if (state().isEnrolled) SyncStatus.Synced("", 0, 0) else SyncStatus.NotEnrolled,
@@ -256,7 +260,7 @@ class CalendarSyncEngine(
                     // A sealed edit time ahead of this phone's clock is taken as now, so a device set
                     // to next year cannot make its copies win for a year.
                     val opened = sealing.open(record)?.let { it.copy(editedAt = EditOrder.clamped(it.editedAt, now)) }
-                    val service = opened?.takeUnless { it.deleted }?.let(Sanitize::service)
+                    val service = opened?.takeUnless { it.deleted }?.let { Sanitize.service(it, now = currentDate()) }
                     when {
                         opened == null -> unreadable++
                         opened.deleted && Sanitize.isId(opened.id) ->
