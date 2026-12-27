@@ -108,6 +108,7 @@
 				0512CE472E30CE1B6C82B974 /* Frameworks */,
 				E79D9947FB2792877CA48B68 /* Resources */,
 				D3D7BE9F10E1E79798E7E9DE /* [CP] Embed Pods Frameworks */,
+				35ED271AC480BC43623B9644 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -166,6 +167,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		35ED271AC480BC43623B9644 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		54E3472CB8E5AFA2BA88DFE3 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -205,7 +223,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-				shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n# Clear code-sign identity so Kotlin/Native skips codesigning the framework.\n# xcodebuild re-signs all embedded frameworks during the archive step anyway.\nexport EXPANDED_CODE_SIGN_IDENTITY=\"\"\nexport EXPANDED_CODE_SIGN_IDENTITY_NAME=\"\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode --stacktrace\n";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n# Clear code-sign identity so Kotlin/Native skips codesigning the framework.\n# xcodebuild re-signs all embedded frameworks during the archive step anyway.\nexport EXPANDED_CODE_SIGN_IDENTITY=\"\"\nexport EXPANDED_CODE_SIGN_IDENTITY_NAME=\"\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode --stacktrace\n";
 		};
 		D3D7BE9F10E1E79798E7E9DE /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;

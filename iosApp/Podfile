@@ -16,6 +16,8 @@ target 'iosApp' do
   pod 'FirebaseInAppMessaging', '~> 11.8-beta'
   pod 'FirebaseRemoteConfig', '~> 11.8'
   pod 'Sentry',               '~> 8.0'
+  # Casting to a TV (CastTv.swift). Google publishes nothing newer here: later versions are Swift packages.
+  pod 'google-cast-sdk',      '4.8.6'
 end
 
 # Disable code-signing for all Pod targets.
