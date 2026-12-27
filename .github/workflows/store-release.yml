@@ -446,6 +446,7 @@ jobs:
           PROVISIONING_PROFILE_SPECIFIER = ${IOS_PROVISIONING_PROFILE_NAME}
           PRODUCT_BUNDLE_IDENTIFIER = com.church.presenter.churchpresentermobile
           APS_ENVIRONMENT = production
+          CAST_APP_ID = ${CAST_APP_ID}
           XCEOF
 
       - name: Decode GoogleService-Info.plist

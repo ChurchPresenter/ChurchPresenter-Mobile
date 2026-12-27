@@ -5,11 +5,14 @@ import com.church.presenter.churchpresentermobile.present.OutputSink
 /** Stable id of the Google Cast sink within a registry. */
 const val CAST_SINK_ID = "google_cast"
 
+/** The channel slides travel on. `cast-receiver/cast.js` listens on the same name. */
+const val CAST_SLIDE_CHANNEL = "urn:x-cast:com.church.presenter.slide"
+
 /**
  * Creates the Google Cast sink, or `null` where there is none.
  *
- * Android only for now, and only in a build that was given a Cast app ID (`cast.app.id` in
- * local.properties, or the `CAST_APP_ID` secret in a store build): a TV opens the page registered
+ * Android and iOS, and only in a build that was given a Cast app ID (`cast.app.id` in local.properties,
+ * `CAST_APP_ID` in iosApp/Configuration/Cast.xcconfig, or the secret of that name in a store build): a TV opens the page registered
  * under that ID, so without one there is nothing to open.
  */
 expect fun createCastSink(): OutputSink?

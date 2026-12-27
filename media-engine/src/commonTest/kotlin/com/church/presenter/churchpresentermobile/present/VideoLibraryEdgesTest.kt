@@ -49,7 +49,7 @@ class VideoLibraryEdgesTest {
     }
 
     @Test
-    fun `where nothing can be kept there is nothing to play, show or delete`() {
+    fun `where nothing can be kept there is nothing to play or show or delete`() {
         val store = InMemoryFileStorage()
         val nowhere = VideoLibrary(null, store, newId = { "x" }, now = { 1L })
         val video = LocalVideo("a", "A", "a.mp4", thumbName = "a.jpg")

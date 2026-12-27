@@ -134,6 +134,7 @@ jobs:
 
       - name: Write Signing.xcconfig
         env:
+          CAST_APP_ID: ${{ secrets.CAST_APP_ID }}
           IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
           IOS_CODE_SIGN_IDENTITY: ${{ secrets.IOS_CODE_SIGN_IDENTITY }}
           IOS_PROVISIONING_PROFILE_NAME: ${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}
@@ -145,6 +146,7 @@ jobs:
           PROVISIONING_PROFILE_SPECIFIER = ${IOS_PROVISIONING_PROFILE_NAME}
           PRODUCT_BUNDLE_IDENTIFIER = com.church.presenter.churchpresentermobile
           APS_ENVIRONMENT = production
+          CAST_APP_ID = ${CAST_APP_ID}
           XCEOF
 
       - name: Decode GoogleService-Info.plist

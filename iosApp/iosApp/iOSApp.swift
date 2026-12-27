@@ -55,6 +55,13 @@ class AppDelegate: NSObject, UIApplicationDelegate,
                    UNUserNotificationCenterDelegate,
                    MessagingDelegate {
 
+    /// Google's list of Cast TVs opens on the delegate's window, and silently does not open without one. A
+    /// scene-based app has none there, so it is handed the operator's own.
+    var window: UIWindow? {
+        get { UIApplication.shared.appScene?.keyWindow }
+        set { _ = newValue }
+    }
+
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
@@ -82,6 +89,9 @@ class AppDelegate: NSObject, UIApplicationDelegate,
 
         // 1b. Bridge iOS Analytics to Kotlin
         IosAnalyticsBridge.shared.reporter = SwiftAnalyticsReporter()
+
+        // 1c. Google Cast, before Kotlin lists the screens it can present on
+        CastTvController.start()
 
         // 2. Track launches, and show the App Store review prompt once the
         //    operator has actually used the app (ReviewPrompt in Kotlin counts

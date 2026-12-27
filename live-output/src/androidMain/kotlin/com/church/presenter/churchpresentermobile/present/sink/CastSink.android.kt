@@ -32,9 +32,6 @@ import androidx.appcompat.R as AppCompatR
 
 private const val TAG = "CastSink"
 
-/** The channel slides travel on. `cast-receiver/cast.js` listens on the same name. */
-private const val SLIDE_CHANNEL = "urn:x-cast:com.church.presenter.slide"
-
 private const val APP_ID_KEY = "com.church.presenter.churchpresentermobile.CAST_APP_ID"
 
 // An app ID can be all digits, which the manifest would hand back as a number.
@@ -176,7 +173,7 @@ private class AndroidCastSink : OutputSink {
     private fun send(session: CastSession, envelope: SlideEnvelope) {
         if (!session.isConnected) return
         runCatching {
-            session.sendMessage(SLIDE_CHANNEL, json.encodeToString(envelope)).setResultCallback { result ->
+            session.sendMessage(CAST_SLIDE_CHANNEL, json.encodeToString(envelope)).setResultCallback { result ->
                 if (!result.isSuccess) Logger.e(TAG, "slide not delivered: ${reason(result.statusCode)}")
             }
         }.onFailure { Logger.e(TAG, "slide not sent: ${it.message}") }
