@@ -103,6 +103,7 @@ class BibleService(
      * @param verseNumber 1-based verse number.
      * @param verseText   Text to display on screen.
      * @param verseRange  Optional range string for multi-verse display (e.g. "1-3").
+     * @param page        Which of the desktop's pages of a long verse to show, from 0; null for all of it.
      */
     suspend fun selectBibleVerse(
         bookName: String,
@@ -112,6 +113,7 @@ class BibleService(
         verseRange: String? = null,
         source: VerseSource? = null,
         bookId: Int = 0,
+        page: Int? = null,
     ): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(
@@ -125,6 +127,7 @@ class BibleService(
                     bibleAbbreviation = source?.abbreviation.orEmpty(),
                     useClientText = source != null,
                     bookId = bookId,
+                    page = page,
                 ),
             )
             wsService.sendAction(WsMessageType.SELECT_BIBLE_VERSE, payload, fireAndForget = true).getOrThrow()

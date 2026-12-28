@@ -30,6 +30,7 @@ internal fun DesktopScreenScope.newBibleViewModel(): CreationExtras.() -> BibleV
         dependencies.presentation.engine,
         catalog = dependencies.bibleCatalog,
         service = dependencies.stores.serviceOrder,
+        desktopWordsPerPage = dependencies.desktop.wordsPerVersePage,
     )
 }
 

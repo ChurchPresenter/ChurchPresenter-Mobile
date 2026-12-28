@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.model.AppSettings
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
 import com.church.presenter.churchpresentermobile.model.DemoData
+import com.church.presenter.churchpresentermobile.model.LongVerses
 import com.church.presenter.churchpresentermobile.model.SlideDeck
 import com.church.presenter.churchpresentermobile.model.SlideDeckBuilder
 import com.church.presenter.churchpresentermobile.model.ToastEvent
@@ -74,6 +75,8 @@ class BibleViewModel(
     private val serviceFactory: (AppSettings) -> BibleService = { BibleService(it, eventService) },
     /** The running order on this device, which standalone adds to in place of a desktop's schedule. */
     private val service: ServiceOrder? = null,
+    /** The most words of a long verse the desktop shows at once, or 0 when it shows verses whole. */
+    private val desktopWordsPerPage: StateFlow<Int> = MutableStateFlow(0),
 ) : ViewModel() {
     private var bibleService = serviceFactory(appSettings)
 
@@ -153,29 +156,41 @@ class BibleViewModel(
     private val _projectedVerseIndex = MutableStateFlow<Int?>(null)
     val projectedVerseIndex = _projectedVerseIndex.asStateFlow()
 
-    /**
-     * Whether a long verse is two slides here — only where this device is the screen.
-     * The desktop shows a verse whole, so in remote mode the list draws no split.
-     */
-    val splitsLongVerses: StateFlow<Boolean> = mode
-        .map { it == AppMode.STANDALONE && presenter != null }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, mode.value == AppMode.STANDALONE && presenter != null)
+    /** How long verses are split: this device's slides, or in remote mode the desktop's own pages. */
+    val longVerses: StateFlow<LongVerses> = combine(mode, desktopWordsPerPage, ::splitFor)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, splitFor(mode.value, desktopWordsPerPage.value))
+
+    private fun splitFor(mode: AppMode, wordsPerPage: Int): LongVerses = when {
+        mode == AppMode.STANDALONE && presenter != null -> LongVerses.Slides
+        mode == AppMode.REMOTE && wordsPerPage > 0 -> LongVerses.DesktopPages(wordsPerPage)
+        else -> LongVerses.Whole
+    }
 
     /**
      * Which half of its verse is on this device's screen — 0 or 1 — read off the
      * engine, so stepping with the live bar moves the highlight too. Null when the
-     * screen is not showing a verse.
+     * screen is not showing a verse, and in remote mode, where [chosenHalf] is what was sent.
      */
     val projectedHalf: StateFlow<Int?> = (
         presenter?.let { engine -> combine(engine.deck, engine.index) { deck, i -> deck.verseHalfAt(i) } }
             ?: flowOf(null)
         ).stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** The half the operator last tapped, as (verse index, half), so Go Live shows that half. */
+    /**
+     * The half the operator last tapped, as (verse index, half), so Go Live shows that half. A desktop
+     * can split a verse into more than two, and then it is any of them.
+     */
     private val _chosenHalf = MutableStateFlow<Pair<Int, Int>?>(null)
     val chosenHalf: StateFlow<Pair<Int, Int>?> = _chosenHalf.asStateFlow()
 
     private fun halfFor(index: Int): Int = _chosenHalf.value?.takeIf { it.first == index }?.second ?: 0
+
+    /** Which of the desktop's pages of the verse at [index] to ask for, or null when it is shown whole. */
+    private fun desktopPageFor(index: Int): Int? {
+        val split = longVerses.value as? LongVerses.DesktopPages ?: return null
+        val pages = _verses.value.getOrNull(index)?.let { split.partsOf(it.displayText).size } ?: return null
+        return if (pages > 1) halfFor(index).coerceAtMost(pages - 1) else null
+    }
 
     private val _scheduleAdded = MutableStateFlow(false)
     val scheduleAdded = _scheduleAdded.asStateFlow()
@@ -563,6 +578,7 @@ class BibleViewModel(
                 verseRange = verseRange,
                 source = verseSource(),
                 bookId = book.bookId ?: 0,
+                page = if (verseRange == null) desktopPageFor(firstSelected) else null,
             ).onSuccess {
                 _isProjecting.value = true
                 _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
@@ -680,7 +696,7 @@ class BibleViewModel(
     }
 
     /**
-     * The operator tapped [half] (0 or 1) of the long verse at [index].
+     * The operator tapped [half] (from 0) of the long verse at [index].
      *
      * The verse is selected as a whole, as any verse is; the half only decides
      * which of its two slides goes up. Tapping the other half of a verse that is
@@ -747,6 +763,7 @@ class BibleViewModel(
                 verseText = verse.displayText,
                 source = verseSource(),
                 bookId = book.bookId ?: 0,
+                page = desktopPageFor(index),
             ).onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
                 _toastEvent.value = ToastEvent.FailedToProjectBible(
