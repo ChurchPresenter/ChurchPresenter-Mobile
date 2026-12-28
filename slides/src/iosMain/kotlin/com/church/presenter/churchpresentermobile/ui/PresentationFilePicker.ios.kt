@@ -72,9 +72,7 @@ private class IosDocumentPickerDelegate(
     ) {
         controller.dismissViewControllerAnimated(true, completion = null)
 
-        @Suppress("UNCHECKED_CAST")
-        val urls = didPickDocumentsAtURLs as List<NSURL>
-        val url = urls.firstOrNull() ?: run {
+        val url = didPickDocumentsAtURLs.firstOrNull() as? NSURL ?: run {
             onFilePicked(null)
             return
         }
