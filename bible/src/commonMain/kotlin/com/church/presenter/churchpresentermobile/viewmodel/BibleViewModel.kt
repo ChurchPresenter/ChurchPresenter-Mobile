@@ -510,28 +510,30 @@ class BibleViewModel(
         // selected verses" — stopping is the Clear Display button. See
         // [SongsViewModel.toggleProjecting] for why a toggle desynchronised here.
         val presenter = presenter
-        if (mode.value == AppMode.STANDALONE && presenter != null) {
-            projectLocally(presenter)
-            return
+        when {
+            mode.value == AppMode.STANDALONE && presenter != null -> projectLocally(presenter)
+            // Pressed again while the last press is still waiting on the desktop.
+            requests.isPending(DesktopRequest.PROJECT) -> Unit
+            _isProjecting.value -> stopProjecting()
+            else -> projectOnDesktop(book, chapter)
         }
-        // Pressed again while the last press is still waiting on the desktop.
-        if (requests.isPending(DesktopRequest.PROJECT)) return
-        if (_isProjecting.value) {
-            _isProjecting.value = false
-            _projectedVerseIndex.value = null
-            Analytics.logEvent(AnalyticsEvent.BIBLE_DISPLAY_CLEARED)
-            if (isDemoMode) {
-                return
-            }
-            requests.launch(viewModelScope, DesktopRequest.PROJECT) {
-                bibleService.clearDisplay()
-                    .onFailure { e ->
-                        Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
-                        e.recordNetworkError(TAG, "toggleProjecting/clearDisplay")
-                    }
-            }
-            return
+    }
+
+    private fun stopProjecting() {
+        _isProjecting.value = false
+        _projectedVerseIndex.value = null
+        Analytics.logEvent(AnalyticsEvent.BIBLE_DISPLAY_CLEARED)
+        if (isDemoMode) return
+        requests.launch(viewModelScope, DesktopRequest.PROJECT) {
+            bibleService.clearDisplay()
+                .onFailure { e ->
+                    Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
+                    e.recordNetworkError(TAG, "toggleProjecting/clearDisplay")
+                }
         }
+    }
+
+    private fun projectOnDesktop(book: BibleBook, chapter: Int) {
         val selectedVerses = _selectedVerseIndices.value
             .sorted()
             .mapNotNull { _verses.value.getOrNull(it) }

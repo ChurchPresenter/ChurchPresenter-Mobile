@@ -178,37 +178,35 @@ class MediaViewModel(
         }
     }
 
+    /** What is composed here, else what the desktop already has loaded, else null and a message saying why. */
     private fun buildPayload(): MediaItemPayload? {
-        // 1. The explicitly-composed source (uploaded file or typed URL).
-        when (_source.value) {
-            MediaSource.UPLOAD -> _uploaded.value?.let { up ->
-                return MediaItemPayload(id = "", mediaUrl = up.path, mediaTitle = up.title, mediaType = up.mediaType)
-            }
-            MediaSource.URL -> {
-                val full = normalizeUrl(_url.value)
-                if (full.isNotBlank()) {
-                    return MediaItemPayload(
-                        id = "",
-                        mediaUrl = full,
-                        mediaTitle = mediaTitleFrom(full),
-                        mediaType = "url",
-                    )
-                }
-            }
+        val payload = composedPayload() ?: loadedPayload()
+        if (payload == null) {
+            val fromFile = _source.value == MediaSource.UPLOAD
+            _message.value = if (fromFile) "Upload a file first" else "Enter a media URL first"
         }
-        // 2. Nothing composed → fall back to whatever is already loaded on the desktop.
+        return payload
+    }
+
+    /** The uploaded file or the typed URL, whichever is being used. */
+    private fun composedPayload(): MediaItemPayload? = when (_source.value) {
+        MediaSource.UPLOAD -> _uploaded.value?.let { up ->
+            MediaItemPayload(id = "", mediaUrl = up.path, mediaTitle = up.title, mediaType = up.mediaType)
+        }
+        MediaSource.URL -> normalizeUrl(_url.value).takeIf { it.isNotBlank() }?.let { full ->
+            MediaItemPayload(id = "", mediaUrl = full, mediaTitle = mediaTitleFrom(full), mediaType = "url")
+        }
+    }
+
+    private fun loadedPayload(): MediaItemPayload? =
         playback.value?.takeIf { it.isLoaded && it.source.isNotBlank() }?.let { live ->
-            return MediaItemPayload(
+            MediaItemPayload(
                 id = "",
                 mediaUrl = live.source,
                 mediaTitle = live.title.ifBlank { mediaTitleFrom(live.source) },
                 mediaType = live.mediaType.ifBlank { "url" },
             )
         }
-        // 3. Nothing to send.
-        _message.value = if (_source.value == MediaSource.UPLOAD) "Upload a file first" else "Enter a media URL first"
-        return null
-    }
 
     fun goLive() = send(service::goLive, sent = "Live", failed = "Failed to go live") {
         _liveUrl.value = it.mediaUrl

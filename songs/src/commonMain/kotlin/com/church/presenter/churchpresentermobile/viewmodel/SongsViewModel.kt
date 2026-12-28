@@ -418,36 +418,37 @@ class SongsViewModel(
         // the screen instead of projecting — and because clearing unloads the
         // engine's deck, every press after that showed nothing at all.
         val presenter = presenter
-        if (catalog.isLocal && presenter != null) {
-            projectLocally(presenter)
-            return
+        when {
+            catalog.isLocal && presenter != null -> projectLocally(presenter)
+            // Pressed again while the last press is still waiting on the desktop: a
+            // second toggle here would send a clear behind the go-live.
+            requests.isPending(DesktopRequest.PROJECT) -> Unit
+            _isProjecting.value -> stopProjecting()
+            else -> projectOnDesktop()
         }
-        // Pressed again while the last press is still waiting on the desktop: a
-        // second toggle here would send a clear behind the go-live.
-        if (requests.isPending(DesktopRequest.PROJECT)) return
-        val nowProjecting = !_isProjecting.value
-        _isProjecting.value = nowProjecting
-        if (!nowProjecting) {
-            _selectedVerseIndex.value = null
-            Analytics.logEvent(AnalyticsEvent.SONG_DISPLAY_CLEARED)
-            if (isDemoMode) {
-                return
-            }
-            requests.launch(viewModelScope, DesktopRequest.PROJECT) {
-                songService.clearDisplay()
-                    .onFailure { e ->
-                        Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
-                        e.recordNetworkError(TAG, "toggleProjecting/clearDisplay")
-                    }
-            }
-            return
+    }
+
+    private fun stopProjecting() {
+        _isProjecting.value = false
+        _selectedVerseIndex.value = null
+        Analytics.logEvent(AnalyticsEvent.SONG_DISPLAY_CLEARED)
+        if (isDemoMode) return
+        requests.launch(viewModelScope, DesktopRequest.PROJECT) {
+            songService.clearDisplay()
+                .onFailure { e ->
+                    Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
+                    e.recordNetworkError(TAG, "toggleProjecting/clearDisplay")
+                }
         }
+    }
+
+    private fun projectOnDesktop() {
         val song = _selectedSong.value
         if (song == null) {
             Logger.e(TAG, "toggleProjecting — _selectedSong is null, aborting")
-            _isProjecting.value = false
             return
         }
+        _isProjecting.value = true
         if (isDemoMode) {
             _toastEvent.value = ToastEvent.SongLive
             return
