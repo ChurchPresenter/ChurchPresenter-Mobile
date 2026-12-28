@@ -7,11 +7,8 @@ import com.church.presenter.churchpresentermobile.model.LocalSong
 import com.church.presenter.churchpresentermobile.model.LocalVideo
 import com.church.presenter.churchpresentermobile.model.SetlistEntryType
 import com.church.presenter.churchpresentermobile.model.Song
-import com.church.presenter.churchpresentermobile.util.Logger
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-
-private const val TAG = "ServiceOrder"
 
 /**
  * Id of the reserved setlist that holds the running order for the service in
@@ -117,7 +114,6 @@ class ServiceOrder(private val repository: LibraryRepository) {
     fun clear() = write(emptyList())
 
     internal fun append(entry: LocalSetlistEntry) {
-        Logger.d(TAG, "add — ${entry.type} ${entry.title}")
         write(current + entry)
     }
 

@@ -138,9 +138,9 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         try? rc.setDefaults(from: rcDefaults)
         rc.fetchAndActivate { status, error in
             if let error = error {
-                print("RemoteConfig fetchAndActivate error: \(error)")
+                debugLog("RemoteConfig fetchAndActivate error: \(error)")
             } else {
-                print("RemoteConfig activated: \(status != .error)")
+                debugLog("RemoteConfig activated: \(status != .error)")
             }
             // Push all fetched values to the Kotlin RemoteConfig bridge regardless
             // of whether the fetch succeeded — Firebase returns the last cached
@@ -163,7 +163,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         UNUserNotificationCenter.current().requestAuthorization(
             options: [.alert, .badge, .sound]
         ) { granted, _ in
-            print("Notification permission granted: \(granted)")
+            debugLog("Notification permission granted: \(granted)")
         }
         application.registerForRemoteNotifications()
 
@@ -219,7 +219,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         options: UIScene.ConnectionOptions
     ) -> UISceneConfiguration {
         let config = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
-        print("D/ExternalDisplay: scene requested — role=\(connectingSceneSession.role.rawValue)")
+        debugLog("D/ExternalDisplay: scene requested — role=\(connectingSceneSession.role.rawValue)")
         if connectingSceneSession.role == .windowExternalDisplayNonInteractive {
             config.delegateClass = ExternalDisplaySceneDelegate.self
         }
@@ -256,7 +256,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         _ application: UIApplication,
         didFailToRegisterForRemoteNotificationsWithError error: Error
     ) {
-        print("APNs registration failed: \(error.localizedDescription)")
+        debugLog("APNs registration failed: \(error.localizedDescription)")
     }
 
     // Handle silent / data-only push in background (content-available: 1)
@@ -345,7 +345,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
 
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard let token = fcmToken else { return }
-        print("FCM token: \(token)")
+        debugLog("FCM token refreshed")
         UserDefaults.standard.set(token, forKey: AppConstants.fcmTokenKey)
     }
 
@@ -367,7 +367,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let userInfo = response.notification.request.content.userInfo
-        print("Notification tapped: \(userInfo)")
+        debugLog("Notification tapped")
         // Forward to Firebase so analytics / messaging can process it.
         Messaging.messaging().appDidReceiveMessage(userInfo)
         completionHandler()
@@ -406,15 +406,15 @@ final class ExternalDisplaySceneDelegate: NSObject, UIWindowSceneDelegate {
         options connectionOptions: UIScene.ConnectionOptions
     ) {
         guard let windowScene = scene as? UIWindowScene else {
-            print("D/ExternalDisplay: willConnect — not a window scene")
+            debugLog("D/ExternalDisplay: willConnect — not a window scene")
             return
         }
-        print("D/ExternalDisplay: willConnect — \(windowScene.screen.bounds.size)")
+        debugLog("D/ExternalDisplay: willConnect — \(windowScene.screen.bounds.size)")
         ExternalDisplayScenes.shared.connect(scene: windowScene)
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
-        print("D/ExternalDisplay: didDisconnect")
+        debugLog("D/ExternalDisplay: didDisconnect")
         guard let windowScene = scene as? UIWindowScene else { return }
         ExternalDisplayScenes.shared.disconnect(scene: windowScene)
     }

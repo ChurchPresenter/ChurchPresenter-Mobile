@@ -29,10 +29,6 @@ import kotlinx.serialization.json.jsonObject
 
 private const val TAG = "SongService"
 
-/** How much of a response body, and of a song's plain text, the debug log shows. */
-private const val BODY_LOG_CHARS = 500
-private const val PLAIN_TEXT_LOG_CHARS = 80
-
 private val json = Json {
     ignoreUnknownKeys = true
     isLenient = true
@@ -48,13 +44,6 @@ class SongService(
     private val wsService: WsSender,
     private val client: HttpClient = createHttpClient(),
 ) : SongReader {
-    init {
-        Logger.d(
-            TAG,
-            "SongService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}",
-        )
-    }
-
     /**
      * Fetches the full song catalog from the server and flattens it into a single list.
      */
@@ -63,9 +52,7 @@ class SongService(
         Logger.d(TAG, "getSongs — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
-            Logger.d(TAG, "getSongs — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getSongs — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val response = json.decodeFromString<SongsResponse>(raw)
             val songs = response.songBook.flatMap { book ->
@@ -106,23 +93,15 @@ class SongService(
                 if (songId >= 0) parameter("id", songId)
                 if (number.isBlank() && !title.isNullOrBlank()) parameter("title", title)
             }
-            Logger.d(TAG, "getSongDetail — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getSongDetail — FULL raw body:\n$raw")
             httpResponse.ensureSuccess(raw)
 
             // Pass 1: standard decode (handles all @SerialName variants in the model)
             val base = json.decodeFromString<SongDetail>(raw)
-            Logger.d(
-                TAG,
-                "getSongDetail — pass1: verses=${base.allVerses.size}  " +
-                    "plainText=${base.plainText?.take(PLAIN_TEXT_LOG_CHARS)}",
-            )
 
             if (base.hasLyrics) return@apiRunCatching base
 
             // Pass 2: flexible scan — walk every key in the JsonObject
-            Logger.d(TAG, "getSongDetail — pass1 found no lyrics, running flexible scan")
             val obj = json.parseToJsonElement(raw).jsonObject
             flexibleSongDetail(base, obj)
         }.onFailure { e ->
@@ -138,14 +117,12 @@ class SongService(
         // --- Try any JsonArray whose objects contain at least one string value ---
         val versesFromScan: List<SongVerse>? = obj.entries
             .filter { (_, v) -> v is JsonArray }
-            .firstNotNullOfOrNull { (key, v) ->
+            .firstNotNullOfOrNull { (_, v) ->
                 val arr = v as JsonArray
-                Logger.d(TAG, "flexibleScan — checking array key='$key' size=${arr.size}")
                 runCatching { json.decodeFromJsonElement<List<SongVerse>>(arr) }
                     .getOrNull()
                     ?.filter { it.displayText.isNotBlank() }
                     ?.takeIf { it.isNotEmpty() }
-                    ?.also { Logger.d(TAG, "flexibleScan — found ${it.size} verses under key='$key'") }
             }
 
         // --- Try any string value that looks like multi-line lyrics ---
@@ -155,9 +132,6 @@ class SongService(
                 .map { (k, v) -> k to (v as JsonPrimitive).contentOrNull.orEmpty() }
                 .filter { (_, text) -> text.contains('\n') && text.length > 30 }
                 .maxByOrNull { (_, text) -> text.length }
-                ?.also { (key, text) ->
-                    Logger.d(TAG, "flexibleScan — found plain lyrics under key='$key' (${text.length} chars)")
-                }
                 ?.second
         } else {
             null
@@ -169,7 +143,6 @@ class SongService(
                 text = plainFromScan ?: base.text,
             )
         } else {
-            Logger.d(TAG, "flexibleScan — no lyrics found in any field")
             base
         }
     }
@@ -188,7 +161,6 @@ class SongService(
                     songbook = song.bookName,
                 ),
             )
-            Logger.d(TAG, "selectSong ▶ WS select_song  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_SONG, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e ->
             Logger.e(TAG, "selectSong — FAILED: ${e.message}", e)
@@ -205,7 +177,6 @@ class SongService(
     suspend fun selectVerse(songNumber: String, verseIndex: Int): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(SelectSectionRequest(number = songNumber, section = verseIndex))
-            Logger.d(TAG, "selectVerse ▶ WS select_song_section  section=$verseIndex  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_SONG_SECTION, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e ->
             Logger.e(TAG, "selectVerse — FAILED: ${e.message}", e)
@@ -216,7 +187,6 @@ class SongService(
      * Tells the presenter to clear the display (show nothing) via WebSocket clear.
      */
     suspend fun clearDisplay(): Result<Unit> {
-        Logger.d(TAG, "clearDisplay ▶ WS clear")
         return apiRunCatching {
             wsService.sendAction(WsMessageType.CLEAR, "", fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e) }
@@ -228,7 +198,6 @@ class SongService(
     suspend fun projectSong(song: Song): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(song.toProjectRequest())
-            Logger.d(TAG, "projectSong ▶ WS project  payload: $payload")
             wsService.sendAction(WsMessageType.PROJECT, payload).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "projectSong — FAILED: ${e.message}", e) }
     }
@@ -239,7 +208,6 @@ class SongService(
     suspend fun addSongToSchedule(song: Song): Result<Unit> {
         return apiRunCatching {
             val payload = json.encodeToString(song.toProjectRequest())
-            Logger.d(TAG, "addSongToSchedule ▶ WS add_to_schedule  payload: $payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "addSongToSchedule — FAILED: ${e.message}", e) }
     }
@@ -262,7 +230,6 @@ class SongService(
 
     /** Releases the underlying HTTP client. Call when the owning ViewModel is cleared. */
     fun closeClient() {
-        Logger.d(TAG, "closeClient — closing HTTP client")
         client.close()
     }
 }

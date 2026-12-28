@@ -144,7 +144,8 @@ internal fun desktopLiveStates(
                     send(LiveState.Picture(image, ++version))
                 }
             }
-        }.onFailure { Logger.d(TAG, "connection to ${source.host} failed: ${it.message}") }
+            // Not the message: a timeout's names the address, which can carry the API key.
+        }.onFailure { Logger.d(TAG, "connection to ${source.host} failed: ${it::class.simpleName}") }
         send(LiveState.Lost(lastSlide = null, lastPicture = last))
         delay(waitMs)
         waitMs = nextReconnectDelay(waitMs)

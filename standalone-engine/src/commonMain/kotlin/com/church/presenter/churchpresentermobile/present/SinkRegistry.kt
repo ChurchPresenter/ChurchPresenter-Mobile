@@ -36,7 +36,6 @@ class SinkRegistry {
     fun register(sink: OutputSink) {
         sinks[sink.id] = sink
         refreshStatuses()
-        Logger.d(TAG, "register — id=${sink.id} total=${sinks.size}")
     }
 
     /** Removes [id] from the registry. The caller is responsible for detaching it first. */

@@ -47,7 +47,6 @@ class BibleChoiceViewModel(
     /** Chooses the translation to read and present. */
     fun setActive(id: String) {
         repository.setActive(id)
-        Logger.d(TAG, "setActive — reading '$id'")
     }
 
     /** Deletes a translation from this device; the next one becomes the one read. */

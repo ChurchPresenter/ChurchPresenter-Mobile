@@ -48,12 +48,12 @@ final class CastTvController: NSObject, CastTv {
 
     func send(message: String) {
         guard let channel = channel, channel.isConnected else {
-            print("E/CastTv: slide not sent, no TV")
+            debugLog("E/CastTv: slide not sent, no TV")
             return
         }
         var error: GCKError?
         if !channel.sendTextMessage(message, error: &error) {
-            print("E/CastTv: slide not sent: \(error?.localizedDescription ?? "unknown")")
+            debugLog("E/CastTv: slide not sent: \(error?.localizedDescription ?? "unknown")")
         }
     }
 
@@ -91,7 +91,7 @@ extension CastTvController: GCKSessionManagerListener {
         didFailToStart session: GCKCastSession,
         withError error: Error
     ) {
-        print("E/CastTv: could not connect: \(error)")
+        debugLog("E/CastTv: could not connect: \(error)")
         channel = nil
         kotlin.failed(reason: error.localizedDescription)
     }
@@ -111,7 +111,7 @@ extension CastTvController: GCKSessionManagerListener {
     func sessionManager(_ sessionManager: GCKSessionManager, didEnd session: GCKCastSession, withError error: Error?) {
         channel = nil
         if let error = error {
-            print("E/CastTv: disconnected: \(error)")
+            debugLog("E/CastTv: disconnected: \(error)")
             kotlin.failed(reason: error.localizedDescription)
         } else {
             kotlin.ended()

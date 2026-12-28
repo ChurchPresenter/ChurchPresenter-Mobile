@@ -68,7 +68,6 @@ class ScheduleViewModel(
 
         if (isDemoMode) {
             _items.value = DemoData.scheduleItems
-            Logger.d(TAG, "loadSchedule — demo mode: loaded ${DemoData.scheduleItems.size} items")
             return
         }
         viewModelScope.launch {
@@ -77,7 +76,6 @@ class ScheduleViewModel(
             scheduleService.getSchedule()
                 .onSuccess { items ->
                     _items.value = items
-                    Logger.d(TAG, "loadSchedule — loaded ${items.size} items")
                 }
                 .onFailure { e ->
                     _error.value = e.recordNetworkError(TAG, "loadSchedule")
@@ -98,7 +96,6 @@ class ScheduleViewModel(
      */
     fun onSettingsSaved() {
         if (isDemoMode) return
-        Logger.d(TAG, "onSettingsSaved — rebuilding service and reloading")
         scheduleService.closeClient()
         scheduleService = serviceFactory(appSettings)
         eventService.reconnect()

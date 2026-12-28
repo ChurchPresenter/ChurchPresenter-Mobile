@@ -66,13 +66,11 @@ class PlayLogRepository(
     /** Appends one play of [credit], stamped with the current time. */
     fun recordSong(credit: SongCredit) {
         mutate { it.copy(songs = it.songs + SongPlay(credit = credit, at = now())) }
-        Logger.d(TAG, "recordSong — ${credit.title}")
     }
 
     /** Appends one play of [credit], stamped with the current time. */
     fun recordVerse(credit: VerseCredit) {
         mutate { it.copy(verses = it.verses + VersePlay(credit = credit, at = now())) }
-        Logger.d(TAG, "recordVerse — ${credit.reference}")
     }
 
     /** Forgets every play. There is no undo; the screen asks before calling this. */

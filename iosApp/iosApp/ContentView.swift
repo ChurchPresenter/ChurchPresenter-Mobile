@@ -45,7 +45,7 @@ final class ExternalDisplayAccessory {
         )
         self.registration = registration
         ExternalDisplayScenes.shared.observeWanted { wanted in
-            print("D/ExternalDisplay: accessory enabled=\(wanted.boolValue)")
+            debugLog("D/ExternalDisplay: accessory enabled=\(wanted.boolValue)")
             registration.isEnabled = wanted.boolValue
         }
     }

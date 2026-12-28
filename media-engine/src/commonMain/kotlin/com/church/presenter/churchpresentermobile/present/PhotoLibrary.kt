@@ -84,7 +84,6 @@ class PhotoLibrary(
      */
     fun serveFrom(baseUrl: String?) {
         _baseUrl.value = baseUrl?.trimEnd('/')
-        Logger.d(TAG, "serveFrom — $baseUrl")
     }
 
     /** Stores [bytes] and returns the photo, ready to be listed and projected. */

@@ -96,14 +96,6 @@ class SettingsViewModel(
     /** Whether usage analytics and crash reports are currently being shared. */
     val telemetryEnabled = _telemetryEnabled.asStateFlow()
 
-    init {
-        Logger.d(
-            TAG,
-            "SettingsViewModel init — loaded from storage: host=${appSettings.host} " +
-                "port=${appSettings.port} url=${appSettings.apiBaseUrl}",
-        )
-    }
-
     private val _hostError = MutableStateFlow<String?>(null)
 
     /** Validation error for the host field, or null when valid. */
@@ -173,7 +165,6 @@ class SettingsViewModel(
         appSettings.isTelemetryEnabled = enabled
         CrashReporting.setEnabled(enabled)
         Analytics.setEnabled(enabled)
-        Logger.d(TAG, "setTelemetryEnabled — $enabled")
     }
 
     /**

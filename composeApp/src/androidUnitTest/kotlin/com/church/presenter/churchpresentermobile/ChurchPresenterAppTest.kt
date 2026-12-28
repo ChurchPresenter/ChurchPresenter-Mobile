@@ -5,7 +5,9 @@ import com.church.presenter.churchpresentermobile.model.initSettingsContext
 import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.CrashReporting
+import com.church.presenter.churchpresentermobile.util.Logger
 import com.church.presenter.churchpresentermobile.util.clearAppContext
+import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.spyk
@@ -15,6 +17,7 @@ import io.mockk.verifyOrder
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 /** What happens before any screen: crash reporting starts, and the operator's privacy choice is put back. */
 class ChurchPresenterAppTest {
@@ -35,6 +38,7 @@ class ChurchPresenterAppTest {
     fun restore() {
         unmockkAll()
         clearAppContext()
+        Logger.enabled = false
     }
 
     @Test
@@ -48,6 +52,15 @@ class ChurchPresenterAppTest {
             verify { CrashReporting.setEnabled(allowed) }
             verify { Analytics.setEnabled(allowed) }
         }
+    }
+
+    @Test
+    fun `logging is on in a debug build and off in a release one`() {
+        Logger.enabled = !isDebugBuild
+
+        app.onCreate()
+
+        assertEquals(isDebugBuild, Logger.enabled)
     }
 
     @Test

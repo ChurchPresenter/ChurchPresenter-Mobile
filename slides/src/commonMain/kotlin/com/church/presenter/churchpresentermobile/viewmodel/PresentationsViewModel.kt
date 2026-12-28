@@ -129,12 +129,10 @@ class PresentationsViewModel(
         if (!AppModeHolder.hasDesktop && !isDemoMode) return
 
         if (isDemoMode) {
-            Logger.d(TAG, "loadPresentations — DEMO MODE")
             _presentations.value = DemoData.presentations
             _error.value = null
             return
         }
-        Logger.d(TAG, "loadPresentations — url=${appSettings.apiBaseUrl}")
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             _isLoading.value = true
@@ -157,7 +155,6 @@ class PresentationsViewModel(
      * In demo mode, looks up the presentation from [DemoData] without any network call.
      */
     fun navigateTo(presentationId: String) {
-        Logger.d(TAG, "navigateTo — presentationId=$presentationId")
         if (isDemoMode) {
             val found = DemoData.presentations.firstOrNull { it.id == presentationId }
                 ?: DemoData.presentations.firstOrNull()
@@ -215,14 +212,11 @@ class PresentationsViewModel(
             return
         }
         if (isDemoMode) {
-            Logger.d(TAG, "selectPresentation — DEMO MODE id=$id name=${presentation.displayName}")
             return
         }
-        Logger.d(TAG, "selectPresentation — id=$id name=${presentation.displayName} slideIndex=$slideIndex")
         requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             presentationService.selectPresentation(id, slideIndex)
                 .onSuccess {
-                    Logger.d(TAG, "selectPresentation — success")
                     Analytics.logEvent(
                         AnalyticsEvent.SLIDE_SELECTED,
                         mapOf(AnalyticsParam.SLIDE_INDEX to slideIndex.toString()),
@@ -241,7 +235,6 @@ class PresentationsViewModel(
      * Call this after the user saves new settings.
      */
     fun onSettingsSaved() {
-        Logger.d(TAG, "onSettingsSaved — new url=${appSettings.apiBaseUrl}")
         presentationService.closeClient()
         presentationService = serviceFactory(appSettings)
         _presentations.value = emptyList()
@@ -266,12 +259,10 @@ class PresentationsViewModel(
         // the Cast button can re-project and Add-to-Schedule still has a target.
         _scheduleAdded.value = false
         if (isDemoMode) {
-            Logger.d(TAG, "clearDisplay — DEMO MODE")
             return
         }
         requests.launch(viewModelScope, DesktopRequest.PROJECT) {
             presentationService.clearDisplay()
-                .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
                     e.recordNetworkError(TAG, "clearDisplay")
@@ -283,16 +274,13 @@ class PresentationsViewModel(
     fun addToSchedule() {
         val presentation = _selectedPresentation.value ?: return
         if (isDemoMode) {
-            Logger.d(TAG, "addToSchedule — DEMO MODE id=${presentation.displayId}")
             _scheduleAdded.value = true
             _scheduleRefreshTrigger.value++
             return
         }
-        Logger.d(TAG, "addToSchedule — id=${presentation.displayId}")
         requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             presentationService.addToSchedule(presentation)
                 .onSuccess {
-                    Logger.d(TAG, "addToSchedule — success")
                     _scheduleAdded.value = true
                     _scheduleRefreshTrigger.value++
                     Analytics.logEvent(AnalyticsEvent.PRESENTATION_ADDED)
@@ -339,11 +327,6 @@ class PresentationsViewModel(
                         if (attempt > 0) delay(UPLOAD_POLL_INTERVAL_MS)
                         presentationService.getPresentations()
                             .onSuccess { list ->
-                                Logger.d(
-                                    TAG,
-                                    "uploadPresentationFile — poll attempt=${attempt + 1} " +
-                                        "list.size=${list.size} ids=${list.map { it.id }}",
-                                )
                                 if (uploadedId == null || list.any { it.id == uploadedId }) {
                                     _presentations.value = list
                                     if (uploadedId != null) {

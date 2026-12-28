@@ -130,7 +130,6 @@ class StatusViewModel(
         viewModelScope.launch {
             service.fetchStatus()
                 .onSuccess { result ->
-                    Logger.d(TAG, "fetchStatus ✓ — result: ${result::class.simpleName}")
                     _uiState.value = when (result) {
                         is StatusProbeResult.Verified ->
                             StatusUiState.Success(result.status, result.status.deriveWarnings())
