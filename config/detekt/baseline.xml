@@ -35,10 +35,6 @@
     <ID>ReturnCount:SongsViewModel.kt$SongsViewModel$fun toggleProjecting()</ID>
     <ID>TooGenericExceptionCaught:LocalWebServer.mobile.kt$LocalWebServer$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ServerEventService.kt$ServerEventService$e: Exception</ID>
-    <ID>TooGenericExceptionThrown:ServerEventService.kt$ServerEventService$throw Exception("WebSocket not connected to ${settings.wsBaseUrl}")</ID>
-    <ID>TooGenericExceptionThrown:ServerEventService.kt$ServerEventService$throw Exception("WebSocket send timed out — connection may be broken")</ID>
-    <ID>TooGenericExceptionThrown:StatusServiceTest.kt$StatusServiceTest$throw RuntimeException("Connect timeout has expired")</ID>
-    <ID>TooGenericExceptionThrown:StatusViewModelTest.kt$StatusViewModelTest$throw RuntimeException("Connect timeout has expired")</ID>
     <ID>TooManyFunctions:AnnouncementsViewModel.kt$AnnouncementsViewModel : ViewModel</ID>
     <ID>TooManyFunctions:AppNavigationRules.kt$com.church.presenter.churchpresentermobile.AppNavigationRules.kt</ID>
     <ID>TooManyFunctions:BibleViewModel.kt$BibleViewModel : ViewModel</ID>
