@@ -62,9 +62,7 @@ private class IosPhotoPickerDelegate(
     override fun picker(picker: PHPickerViewController, didFinishPicking: List<*>) {
         picker.dismissViewControllerAnimated(true, completion = null)
 
-        @Suppress("UNCHECKED_CAST")
-        val results = didFinishPicking as List<PHPickerResult>
-
+        val results = didFinishPicking.filterIsInstance<PHPickerResult>()
         if (results.isEmpty()) {
             onPhotoPicked(emptyList())
             return

@@ -44,29 +44,130 @@ object SpbParser {
      * it already had after the first fifty lines.
      */
     fun parseBooks(text: String, fileName: String = ""): List<BibleBook> =
-        parseHeaderOnly(text).books.ifEmpty { parse(text, fileName).books }
+        headerBooks(text).ifEmpty { parse(text, fileName).books }
 
     /** The whole module: its title, its books, and its verses keyed for chapter lookup. */
     fun parse(text: String, fileName: String = ""): ParsedBible {
-        var title = ""
-        var abbreviation = ""
-        val headerOrder = mutableListOf<Int>()
-        val names = mutableMapOf<Int, String>()
-        val declared = mutableMapOf<Int, Int>()
-        val chapters = mutableMapOf<Int, MutableList<BibleVerse>>()
-        val chaptersSeen = mutableMapOf<Int, MutableSet<Int>>()
-        var headerDone = false
+        val module = ModuleReader()
+        text.lineSequence().forEach { module.read(it.trim()) }
+        return module.finish(fileName)
+    }
+
+    /** The books of the header block alone, abandoned as soon as the verses start. */
+    private fun headerBooks(text: String): List<BibleBook> {
+        val header = HeaderReader()
+        text.lineSequence()
+            .map { it.trim() }
+            .takeWhile { !it.startsWith(SEPARATOR) && !it.startsWith("B") }
+            .forEach { header.read(it) }
+        return header.books(emptyMap())
+    }
+
+    /** The books the header block declares. */
+    private class HeaderReader {
+        private val order = mutableListOf<Int>()
+        private val names = mutableMapOf<Int, String>()
+        private val declared = mutableMapOf<Int, Int>()
+
+        /** Takes in [line] if it is a book header, and says whether it was one. */
+        fun read(line: String): Boolean {
+            val header = BOOK_HEADER.matchEntire(line) ?: return false
+            val id = header.groupValues[HEADER_BOOK_ID].toInt()
+            order += id
+            names[id] = header.groupValues[HEADER_NAME].trim()
+            declared[id] = header.groupValues[HEADER_CHAPTER_COUNT].toInt()
+            return true
+        }
+
+        /**
+         * Books in header order, then any that appeared only in the verse data.
+         *
+         * A module is allowed to omit the header entirely, and one that does still has to open.
+         */
+        fun books(chaptersSeen: Map<Int, Set<Int>>): List<BibleBook> {
+            val ordered = order + chaptersSeen.keys.filter { it !in order }.sorted()
+            return ordered.map { id ->
+                BibleBook(
+                    name = names[id] ?: "Book $id",
+                    bookId = id,
+                    // The header's own count when it gave one: a module carrying only Genesis 1-2
+                    // still has fifty chapters, and the book list must not shrink to what downloaded.
+                    chapterTotal = declared[id] ?: chaptersSeen[id]?.maxOrNull() ?: 0,
+                )
+            }
+        }
+    }
+
+    /** What has been read of one module, a line at a time. */
+    private class ModuleReader {
+        private var title = ""
+        private var abbreviation = ""
+        private val header = HeaderReader()
+        private var headerDone = false
+        private val chapters = mutableMapOf<Int, MutableList<BibleVerse>>()
+        private val chaptersSeen = mutableMapOf<Int, MutableSet<Int>>()
 
         // The legacy form: a bare code line, then its text on the lines after it, until the next
         // code line or the end of the file.
-        var pendingCode: MatchResult? = null
-        val pendingText = StringBuilder()
+        private var pendingCode: MatchResult? = null
+        private val pendingText = StringBuilder()
 
-        fun flushPending() {
+        fun read(line: String) {
+            when {
+                line.startsWith(TITLE_PREFIX) -> title = line.removePrefix(TITLE_PREFIX).trim()
+                line.startsWith(ABBREVIATION_PREFIX) ->
+                    abbreviation = line.removePrefix(ABBREVIATION_PREFIX).trim()
+                line.startsWith("##") -> Unit
+                !headerDone && header.read(line) -> Unit
+                line.startsWith(SEPARATOR) -> headerDone = true
+                else -> {
+                    // A line starting with B ends the header but is still a verse, to be read as one.
+                    if (line.startsWith("B")) headerDone = true
+                    readVerse(line)
+                }
+            }
+        }
+
+        fun finish(fileName: String): ParsedBible {
+            flushPending()
+            return ParsedBible(
+                title = title.ifBlank { fileName.substringBeforeLast(".") },
+                books = header.books(chaptersSeen),
+                versesByChapter = chapters,
+                abbreviation = abbreviation,
+            )
+        }
+
+        private fun readVerse(line: String) {
+            val verse = VERSE_LINE.matchEntire(line)
+            val codeOnly = CODE_ONLY.matchEntire(line)
+            when {
+                verse != null -> {
+                    flushPending()
+                    // The code's numbers are the module's internal (Hebrew) numbering; the three that
+                    // follow are what the reader is shown. File by the latter, or a Russian module
+                    // lands its verses in the wrong chapter.
+                    add(
+                        book = verse.groupValues[2].toInt(),
+                        chapter = verse.groupValues[3].toInt(),
+                        number = verse.groupValues[4].toInt(),
+                        text = verse.groupValues[5].trim(),
+                    )
+                }
+                codeOnly != null -> {
+                    flushPending()
+                    pendingCode = codeOnly
+                }
+                pendingCode != null && line.isNotEmpty() -> {
+                    if (pendingText.isNotEmpty()) pendingText.append('\n')
+                    pendingText.append(line)
+                }
+            }
+        }
+
+        private fun flushPending() {
             val code = pendingCode ?: return
             add(
-                chapters,
-                chaptersSeen,
                 book = code.groupValues[1].toInt(),
                 chapter = code.groupValues[2].toInt(),
                 number = code.groupValues[3].toInt(),
@@ -76,143 +177,24 @@ object SpbParser {
             pendingText.setLength(0)
         }
 
-        for (raw in text.lineSequence()) {
-            val line = raw.trim()
-
-            if (line.startsWith(TITLE_PREFIX)) {
-                title = line.removePrefix(TITLE_PREFIX).trim()
-                continue
-            }
-            if (line.startsWith(ABBREVIATION_PREFIX)) {
-                abbreviation = line.removePrefix(ABBREVIATION_PREFIX).trim()
-                continue
-            }
-            if (line.startsWith("##")) continue
-
-            if (!headerDone) {
-                val header = BOOK_HEADER.matchEntire(line)
-                if (header != null) {
-                    val id = header.groupValues[HEADER_BOOK_ID].toInt()
-                    headerOrder += id
-                    names[id] = header.groupValues[HEADER_NAME].trim()
-                    declared[id] = header.groupValues[HEADER_CHAPTER_COUNT].toInt()
-                    continue
-                }
-                // The rule is consumed here; a line starting with B ends the header but is still
-                // a verse and must fall through to be read as one.
-                if (line.startsWith(SEPARATOR)) {
-                    headerDone = true
-                    continue
-                }
-                if (line.startsWith("B")) headerDone = true
-            }
-            if (line.startsWith(SEPARATOR)) continue
-
-            val verse = VERSE_LINE.matchEntire(line)
-            if (verse != null) {
-                flushPending()
-                // The code's numbers are the module's internal (Hebrew) numbering; the three that
-                // follow are what the reader is shown. File by the latter, or a Russian module
-                // lands its verses in the wrong chapter.
-                add(
-                    chapters,
-                    chaptersSeen,
-                    book = verse.groupValues[2].toInt(),
-                    chapter = verse.groupValues[3].toInt(),
-                    number = verse.groupValues[4].toInt(),
-                    text = verse.groupValues[5].trim(),
+        /**
+         * Records one verse, merging it into the previous when they share a number.
+         *
+         * The desktop merges these on read; doing it here reaches the same result. Skipping it shows
+         * a doubled verse 1 in exactly the modules that split a verse across two lines.
+         */
+        private fun add(book: Int, chapter: Int, number: Int, text: String) {
+            chaptersSeen.getOrPut(book) { mutableSetOf() } += chapter
+            val verses = chapters.getOrPut(key(book, chapter)) { mutableListOf() }
+            val previous = verses.lastOrNull()
+            if (previous != null && previous.number == number) {
+                verses[verses.lastIndex] = BibleVerse(
+                    verse = number,
+                    text = "${previous.displayText} $text".trim(),
                 )
-                continue
+            } else {
+                verses += BibleVerse(verse = number, text = text)
             }
-
-            val codeOnly = CODE_ONLY.matchEntire(line)
-            if (codeOnly != null) {
-                flushPending()
-                pendingCode = codeOnly
-            } else if (pendingCode != null && line.isNotEmpty()) {
-                if (pendingText.isNotEmpty()) pendingText.append('\n')
-                pendingText.append(line)
-            }
-        }
-        flushPending()
-
-        return ParsedBible(
-            title = title.ifBlank { fileName.substringBeforeLast(".") },
-            books = books(headerOrder, names, declared, chaptersSeen),
-            versesByChapter = chapters,
-            abbreviation = abbreviation,
-        )
-    }
-
-    /** Header block alone, abandoned as soon as the verses start. */
-    private fun parseHeaderOnly(text: String): ParsedBible {
-        val headerOrder = mutableListOf<Int>()
-        val names = mutableMapOf<Int, String>()
-        val declared = mutableMapOf<Int, Int>()
-        for (raw in text.lineSequence()) {
-            val line = raw.trim()
-            if (line.startsWith("##") || line.isEmpty()) continue
-            if (line.startsWith(SEPARATOR) || line.startsWith("B")) break
-            val header = BOOK_HEADER.matchEntire(line) ?: continue
-            val id = header.groupValues[HEADER_BOOK_ID].toInt()
-            headerOrder += id
-            names[id] = header.groupValues[HEADER_NAME].trim()
-            declared[id] = header.groupValues[HEADER_CHAPTER_COUNT].toInt()
-        }
-        return ParsedBible(
-            title = "",
-            books = books(headerOrder, names, declared, emptyMap()),
-            versesByChapter = emptyMap(),
-        )
-    }
-
-    /**
-     * Books in header order, then any that appeared only in the verse data.
-     *
-     * A module is allowed to omit the header entirely, and one that does still has to open.
-     */
-    private fun books(
-        headerOrder: List<Int>,
-        names: Map<Int, String>,
-        declared: Map<Int, Int>,
-        chaptersSeen: Map<Int, Set<Int>>,
-    ): List<BibleBook> {
-        val ordered = headerOrder + chaptersSeen.keys.filter { it !in headerOrder }.sorted()
-        return ordered.map { id ->
-            BibleBook(
-                name = names[id] ?: "Book $id",
-                bookId = id,
-                // The header's own count when it gave one: a module carrying only Genesis 1-2
-                // still has fifty chapters, and the book list must not shrink to what downloaded.
-                chapterTotal = declared[id] ?: chaptersSeen[id]?.maxOrNull() ?: 0,
-            )
-        }
-    }
-
-    /**
-     * Records one verse, merging it into the previous when they share a number.
-     *
-     * The desktop merges these on read; doing it here reaches the same result. Skipping it shows
-     * a doubled verse 1 in exactly the modules that split a verse across two lines.
-     */
-    private fun add(
-        chapters: MutableMap<Int, MutableList<BibleVerse>>,
-        chaptersSeen: MutableMap<Int, MutableSet<Int>>,
-        book: Int,
-        chapter: Int,
-        number: Int,
-        text: String,
-    ) {
-        chaptersSeen.getOrPut(book) { mutableSetOf() } += chapter
-        val verses = chapters.getOrPut(key(book, chapter)) { mutableListOf() }
-        val previous = verses.lastOrNull()
-        if (previous != null && previous.number == number) {
-            verses[verses.lastIndex] = BibleVerse(
-                verse = number,
-                text = "${previous.displayText} $text".trim(),
-            )
-        } else {
-            verses += BibleVerse(verse = number, text = text)
         }
     }
 

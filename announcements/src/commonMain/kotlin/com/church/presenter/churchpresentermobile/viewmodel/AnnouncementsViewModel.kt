@@ -73,61 +73,7 @@ class AnnouncementsViewModel(
 
     /** Reconstructs the composer from a schedule item (used when tapped in the schedule drawer). */
     fun preload(item: ScheduleItem) {
-        val label = item.displayText ?: ""
-        // Prefer the structured isTimer/timerMode fields (newer desktop). Fall back to the
-        // display label, which every desktop version sends (e.g. "Timer 05:00", "Clock", "Until 12:00:00").
-        val type = when {
-            item.isTimer == true -> when (item.timerMode) {
-                "count_up" -> AnnouncementType.COUNT_UP
-                "clock_display" -> AnnouncementType.CLOCK
-                "clock" -> AnnouncementType.COUNTDOWN_TO_TIME
-                else -> AnnouncementType.COUNTDOWN
-            }
-            item.isTimer == false -> AnnouncementType.TEXT
-            label.startsWith("Until ") -> AnnouncementType.COUNTDOWN_TO_TIME
-            label.equals("Duration Timer", ignoreCase = true) -> AnnouncementType.COUNT_UP
-            label.equals("Clock", ignoreCase = true) -> AnnouncementType.CLOCK
-            label.startsWith("Timer ") -> AnnouncementType.COUNTDOWN
-            else -> AnnouncementType.TEXT
-        }
-        // Numbers embedded in the label — used to recover timer values when the structured
-        // timer fields aren't provided by an older desktop.
-        val nums = Regex("\\d+").findAll(label).map { it.value.toIntOrNull() ?: 0 }.toList()
-        val hours = item.timerHours
-            ?: if (type == AnnouncementType.COUNTDOWN && nums.size >= 3) nums[0] else 0
-        val minutes = item.timerMinutes
-            ?: when {
-                type == AnnouncementType.COUNTDOWN && nums.size >= 3 -> nums[1]
-                type == AnnouncementType.COUNTDOWN && nums.size == 2 -> nums[0]
-                else -> 5
-            }
-        val seconds = item.timerSeconds
-            ?: when {
-                type == AnnouncementType.COUNTDOWN && nums.size >= 3 -> nums[2]
-                type == AnnouncementType.COUNTDOWN && nums.size == 2 -> nums[1]
-                else -> 0
-            }
-        val targetHour = item.targetHour
-            ?: if (type == AnnouncementType.COUNTDOWN_TO_TIME && nums.isNotEmpty()) nums[0] else 12
-        val targetMinute = item.targetMinute
-            ?: if (type == AnnouncementType.COUNTDOWN_TO_TIME && nums.size >= 2) nums[1] else 0
-        val animation = AnnouncementAnimation.entries.firstOrNull { it.value == item.animationType }
-            ?: AnnouncementAnimation.SLIDE_BOTTOM
-        _form.value = AnnouncementForm(
-            type = type,
-            text = if (type == AnnouncementType.TEXT) (item.text ?: label) else (item.text ?: ""),
-            textColor = item.textColor ?: "#FFFFFF",
-            backgroundColor = item.backgroundColor ?: "#000000",
-            fontSize = item.fontSize ?: 48,
-            animation = animation,
-            animationDuration = item.animationDuration ?: 5000,
-            hours = hours,
-            minutes = minutes,
-            seconds = seconds,
-            targetHour = targetHour,
-            targetMinute = targetMinute,
-            expiredText = item.timerExpiredText ?: "",
-        )
+        _form.value = formOf(item)
     }
 
     fun clearMessage() { _message.value = null }
@@ -223,3 +169,61 @@ class AnnouncementsViewModel(
         }
     }
 }
+
+/** What [item] describes, as the composer shows it. */
+private fun formOf(item: ScheduleItem): AnnouncementForm {
+    val label = item.displayText.orEmpty()
+    val type = typeOf(item, label)
+    // Numbers embedded in the label — used to recover timer values when the structured
+    // timer fields aren't provided by an older desktop.
+    val nums = Regex("\\d+").findAll(label).map { it.value.toIntOrNull() ?: 0 }.toList()
+    val (hours, minutes, seconds) = countdownFrom(if (type == AnnouncementType.COUNTDOWN) nums else emptyList())
+    val target = if (type == AnnouncementType.COUNTDOWN_TO_TIME) nums else emptyList()
+    return AnnouncementForm(
+        type = type,
+        text = item.text ?: if (type == AnnouncementType.TEXT) label else "",
+        textColor = item.textColor ?: "#FFFFFF",
+        backgroundColor = item.backgroundColor ?: "#000000",
+        fontSize = item.fontSize ?: 48,
+        animation = animationOf(item),
+        animationDuration = item.animationDuration ?: 5000,
+        hours = item.timerHours ?: hours,
+        minutes = item.timerMinutes ?: minutes,
+        seconds = item.timerSeconds ?: seconds,
+        targetHour = item.targetHour ?: target.getOrElse(0) { NOON },
+        targetMinute = item.targetMinute ?: target.getOrElse(1) { 0 },
+        expiredText = item.timerExpiredText.orEmpty(),
+    )
+}
+
+/**
+ * Prefers the structured isTimer/timerMode fields (newer desktop). Falls back to the display label,
+ * which every desktop version sends (e.g. "Timer 05:00", "Clock", "Until 12:00:00").
+ */
+private fun typeOf(item: ScheduleItem, label: String): AnnouncementType = when {
+    item.isTimer == true -> when (item.timerMode) {
+        "count_up" -> AnnouncementType.COUNT_UP
+        "clock_display" -> AnnouncementType.CLOCK
+        "clock" -> AnnouncementType.COUNTDOWN_TO_TIME
+        else -> AnnouncementType.COUNTDOWN
+    }
+    item.isTimer == false -> AnnouncementType.TEXT
+    label.startsWith("Until ") -> AnnouncementType.COUNTDOWN_TO_TIME
+    label.equals("Duration Timer", ignoreCase = true) -> AnnouncementType.COUNT_UP
+    label.equals("Clock", ignoreCase = true) -> AnnouncementType.CLOCK
+    label.startsWith("Timer ") -> AnnouncementType.COUNTDOWN
+    else -> AnnouncementType.TEXT
+}
+
+/** Hours, minutes and seconds from the numbers of "1:05:30" or "05:30"; five minutes from anything shorter. */
+private fun countdownFrom(nums: List<Int>): Triple<Int, Int, Int> = when (nums.size) {
+    0, 1 -> Triple(0, DEFAULT_MINUTES, 0)
+    2 -> Triple(0, nums[0], nums[1])
+    else -> Triple(nums[0], nums[1], nums[2])
+}
+
+private fun animationOf(item: ScheduleItem): AnnouncementAnimation =
+    AnnouncementAnimation.entries.firstOrNull { it.value == item.animationType } ?: AnnouncementAnimation.SLIDE_BOTTOM
+
+private const val DEFAULT_MINUTES = 5
+private const val NOON = 12

@@ -10,6 +10,7 @@ import com.church.presenter.churchpresentermobile.testutil.runVmTestUnconfined
 import com.church.presenter.churchpresentermobile.testutil.tearDown
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -79,7 +80,7 @@ class StatusViewModelTest {
 
     @Test
     fun connectivityFailureMapsToError() = runVmTestUnconfined {
-        val vm = vm { throw RuntimeException("Connect timeout has expired") }
+        val vm = vm { throw ConnectTimeoutException("Connect timeout has expired") }
         assertIs<StatusUiState.Error>(vm.settled())
     }
 

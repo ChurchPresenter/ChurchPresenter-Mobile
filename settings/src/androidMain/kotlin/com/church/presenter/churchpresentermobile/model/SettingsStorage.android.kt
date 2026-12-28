@@ -56,7 +56,7 @@ fun isRunningOnEmulator(): Boolean = looksLikeEmulator(
  * emulator. Getting a false positive here points the app at 10.0.2.2, which no
  * real phone can route to — the whole Songs tab then times out.
  */
-@Suppress("LongParameterList", "CyclomaticComplexMethod")
+@Suppress("LongParameterList")
 internal fun looksLikeEmulator(
     fingerprint: String?,
     model: String?,
@@ -66,18 +66,17 @@ internal fun looksLikeEmulator(
     product: String?,
     hardware: String?,
 ): Boolean =
-    fingerprint?.startsWith("generic") == true ||
-        fingerprint?.startsWith("unknown") == true ||
-        model?.contains("google_sdk") == true ||
-        model?.contains("Emulator") == true ||
-        model?.contains("Android SDK built for") == true ||
-        manufacturer?.contains("Genymotion") == true ||
-        brand?.startsWith("generic") == true ||
-        device?.startsWith("generic") == true ||
-        product?.contains("sdk_gphone") == true ||
-        product?.contains("vbox86p") == true ||
-        hardware == "goldfish" ||
-        hardware == "ranchu"
+    fingerprint.startsWithAny("generic", "unknown") ||
+        model.containsAny("google_sdk", "Emulator", "Android SDK built for") ||
+        manufacturer.containsAny("Genymotion") ||
+        brand.startsWithAny("generic") ||
+        device.startsWithAny("generic") ||
+        product.containsAny("sdk_gphone", "vbox86p") ||
+        hardware in setOf("goldfish", "ranchu")
+
+private fun String?.startsWithAny(vararg starts: String): Boolean = this != null && starts.any { startsWith(it) }
+
+private fun String?.containsAny(vararg parts: String): Boolean = this != null && parts.any { contains(it) }
 
 /**
  * On Android: returns 10.0.2.2 when running in the emulator (routes to host machine),

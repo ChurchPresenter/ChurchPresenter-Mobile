@@ -96,25 +96,27 @@ class BibleSyncService(
                 isRunning = true,
             )
 
-            val index = manifest.indexOf(fileName)
-            if (index < 0) {
-                Logger.e(TAG, "sync — '$fileName' is no longer offered; not guessing at an index")
-                failed += displayNameFor(fileName)
-                continue
-            }
-            val text = downloadTranslation(index).getOrElse { error ->
-                Logger.e(TAG, "sync — '$fileName' failed: ${error.message}")
-                failed += displayNameFor(fileName)
-                null
-            } ?: continue
-
-            val entry = repository.install(fileName, text, sourceHost())
-            if (entry == null) failed += displayNameFor(fileName) else installed += entry.title
+            val title = copy(fileName, manifest)
+            if (title == null) failed += displayNameFor(fileName) else installed += title
         }
 
         _progress.value = SyncProgress.IDLE
         Logger.d(TAG, "sync — installed ${installed.size}, failed ${failed.size}")
         BibleSyncOutcome.Success(installed = installed, failed = failed)
+    }
+
+    /** Downloads and installs [fileName]: its title, or null when it could not be copied. */
+    private suspend fun copy(fileName: String, manifest: List<String>): String? {
+        val index = manifest.indexOf(fileName)
+        if (index < 0) {
+            Logger.e(TAG, "sync — '$fileName' is no longer offered; not guessing at an index")
+            return null
+        }
+        val text = downloadTranslation(index).getOrElse { error ->
+            Logger.e(TAG, "sync — '$fileName' failed: ${error.message}")
+            return null
+        }
+        return repository.install(fileName, text, sourceHost())?.title
     }
 
     private companion object {
