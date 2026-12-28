@@ -62,9 +62,5 @@
     <ID>TooManyFunctions:StatusScreen.kt$com.church.presenter.churchpresentermobile.ui.StatusScreen.kt</ID>
     <ID>TooManyFunctions:UiTags.kt$UiTags</ID>
     <ID>TooManyFunctions:WebViewModel.kt$WebViewModel : ViewModel</ID>
-    <ID>UseCheckOrError:FakeOutputSink.kt$FakeOutputSink$throw IllegalStateException("sink $id is broken")</ID>
-    <ID>UseCheckOrError:LocalWebServer.mobile.kt$LocalWebServer$throw IllegalStateException("Could not bind any port for the presentation server")</ID>
-    <ID>UseCheckOrError:MediaFilePicker.android.kt$throw IllegalStateException("Could not open the selected file")</ID>
-    <ID>UseCheckOrError:PortAllocatorTest.kt$PortAllocatorTest$throw IllegalStateException("permission denied")</ID>
   </CurrentIssues>
 </SmellBaseline>
