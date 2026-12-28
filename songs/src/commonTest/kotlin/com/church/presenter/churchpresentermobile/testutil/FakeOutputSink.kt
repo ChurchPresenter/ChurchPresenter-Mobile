@@ -42,7 +42,7 @@ class FakeOutputSink(
     }
 
     override fun render(envelope: SlideEnvelope) {
-        if (failOnRender) throw IllegalStateException("sink $id is broken")
+        if (failOnRender) error("sink $id is broken")
         rendered += envelope
     }
 }

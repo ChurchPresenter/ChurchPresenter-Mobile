@@ -94,7 +94,7 @@ actual fun MediaFilePicker(
                             onProgress(sent)
                         }
                         channel.flush()
-                    } ?: throw IllegalStateException("Could not open the selected file")
+                    } ?: error("Could not open the selected file")
                 }
             }
             onFilePicked(picked)
