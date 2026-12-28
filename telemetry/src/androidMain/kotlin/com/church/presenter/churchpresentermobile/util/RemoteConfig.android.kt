@@ -34,7 +34,6 @@ actual object RemoteConfig {
         if (defaults.isNotEmpty()) {
             config.setDefaultsAsync(defaults)
         }
-        Logger.d("RemoteConfig", "Initialised — fetchInterval=${fetchIntervalSeconds}s defaults=${defaults.keys}")
     }
 
     actual fun fetchAndActivate(onComplete: (activated: Boolean) -> Unit) {
@@ -42,26 +41,6 @@ actual object RemoteConfig {
         config.fetchAndActivate()
             .addOnSuccessListener { activated ->
                 Logger.d(TAG, "fetchAndActivate — activated=$activated")
-                Logger.d(TAG, "  is_demo_mode              = ${config.getBoolean(RemoteConfigKeys.IS_DEMO_MODE)}")
-                Logger.d(TAG, "  maintenance_mode          = ${config.getBoolean(RemoteConfigKeys.MAINTENANCE_MODE)}")
-                Logger.d(
-                    TAG,
-                    "  feature_bible             = ${config.getBoolean(RemoteConfigKeys.FEATURE_BIBLE_ENABLED)}",
-                )
-                Logger.d(
-                    TAG,
-                    "  feature_songs             = ${config.getBoolean(RemoteConfigKeys.FEATURE_SONGS_ENABLED)}",
-                )
-                Logger.d(
-                    TAG,
-                    "  feature_pictures          = ${config.getBoolean(RemoteConfigKeys.FEATURE_PICTURES_ENABLED)}",
-                )
-                Logger.d(
-                    TAG,
-                    "  feature_presentation      = ${config.getBoolean(RemoteConfigKeys.FEATURE_PRESENTATION_ENABLED)}",
-                )
-                Logger.d(TAG, "  min_app_version           = ${config.getLong(RemoteConfigKeys.MIN_APP_VERSION)}")
-                Logger.d(TAG, "  announcement_banner       = ${config.getString(RemoteConfigKeys.ANNOUNCEMENT_BANNER)}")
                 onComplete(activated)
             }
             .addOnFailureListener { e ->

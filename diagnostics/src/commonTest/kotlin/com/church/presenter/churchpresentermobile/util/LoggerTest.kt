@@ -1,5 +1,7 @@
 package com.church.presenter.churchpresentermobile.util
 
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 
 /**
@@ -7,6 +9,16 @@ import kotlin.test.Test
  * throw, or a failure being logged becomes a crash.
  */
 class LoggerTest {
+
+    @BeforeTest
+    fun on() {
+        Logger.enabled = true
+    }
+
+    @AfterTest
+    fun off() {
+        Logger.enabled = false
+    }
 
     @Test
     fun `a debug line is harmless`() {

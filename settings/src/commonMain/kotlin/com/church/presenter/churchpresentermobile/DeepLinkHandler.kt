@@ -35,8 +35,6 @@ object DeepLinkHandler {
      * @return true if the link was recognised and settings were updated.
      */
     fun handle(url: String, settings: AppSettings): Boolean {
-        Logger.d(TAG, "handle url=$url")
-
         if (!url.lowercase().startsWith("churchpresenter://connect")) return false
 
         val queryString = url.substringAfter("?", "")
@@ -62,7 +60,7 @@ object DeepLinkHandler {
         settings.port = port
         params["apikey"]?.trim()?.let { settings.apiKey = it }
 
-        Logger.d(TAG, "Applied deep link — host=$host port=$port apiKey=${params["apikey"] ?: "(none)"}")
+        Logger.d(TAG, "Applied deep link — host=$host port=$port hasApiKey=${!params["apikey"].isNullOrBlank()}")
         _appliedCount.value += 1
         return true
     }

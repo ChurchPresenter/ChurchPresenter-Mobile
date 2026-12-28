@@ -81,7 +81,6 @@ class WebAssets(private val files: Map<String, WebAsset>) {
                         .onFailure { Logger.e(TAG, "missing bundled asset '$name': ${it.message}") }
                 }
             }
-            Logger.d(TAG, "loaded ${loaded.size}/${FILE_NAMES.size} display assets")
             return WebAssets(loaded)
         }
     }

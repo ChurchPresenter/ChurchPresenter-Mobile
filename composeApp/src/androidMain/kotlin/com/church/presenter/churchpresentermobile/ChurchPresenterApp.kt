@@ -9,6 +9,7 @@ import com.church.presenter.churchpresentermobile.model.initSettingsContext
 import com.church.presenter.churchpresentermobile.service.FirebasePushService
 import com.church.presenter.churchpresentermobile.util.Analytics
 import com.church.presenter.churchpresentermobile.util.CrashReporting
+import com.church.presenter.churchpresentermobile.util.Logger
 import com.church.presenter.churchpresentermobile.util.appVersion
 import com.church.presenter.churchpresentermobile.util.isDebugBuild
 import com.church.presenter.churchpresentermobile.strings.R as StringsR
@@ -17,6 +18,7 @@ class ChurchPresenterApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        Logger.enabled = isDebugBuild
         // Needed before any AppSettings() use below — also covers entry points
         // other than MainActivity (e.g. FirebasePushService) that run first.
         initSettingsContext(this)
