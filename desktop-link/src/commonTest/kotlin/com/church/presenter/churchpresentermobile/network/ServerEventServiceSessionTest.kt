@@ -318,6 +318,18 @@ class ServerEventServiceSessionTest {
     }
 
     @Test
+    fun `the verse split is the connected desktop's own`() = runTest {
+        val session = open(FakeSession())
+        session.push("""{"type":"verse_split_changed","payload":"{\"wordsPerPage\":30}"}""")
+        session.push("""{"type":"verse_split_changed","payload":"not json"}""")
+        runCurrent()
+        assertEquals(30, svc.wordsPerVersePage.value)
+
+        open(FakeSession())
+        assertEquals(0, svc.wordsPerVersePage.value, "a desktop that never says is not given the last one's")
+    }
+
+    @Test
     fun `a live state that cannot be read leaves the live slide alone`() = runTest {
         val session = open(FakeSession())
         session.push("""{"type":"live_state_changed","payload":"{\"liveSlide\":\"PICTURES\"}"}""")

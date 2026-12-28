@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.BibleVerse
+import com.church.presenter.churchpresentermobile.model.LongVerses
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -27,7 +28,7 @@ class BibleLongVersesTest {
 
     private fun ComposeUiTest.showVerses(
         verses: List<BibleVerse> = listOf(long, short),
-        splits: Boolean = true,
+        split: LongVerses = LongVerses.Slides,
         projected: Int? = null,
         half: Int? = null,
         selected: Set<Int> = setOfNotNull(projected),
@@ -49,7 +50,7 @@ class BibleLongVersesTest {
             onToggleProjecting = {},
             onAddToSchedule = {},
             isLoading = isLoading,
-            splitsLongVerses = splits,
+            longVerses = split,
             projectedHalf = half,
             chosenHalf = chosen,
             isMultiSelectMode = picksSeveral,
@@ -68,7 +69,7 @@ class BibleLongVersesTest {
 
     @Test
     fun aDesktopThatDoesNotSplitGetsTheVerseWhole() = runComposeUiTest {
-        showVerses(splits = false)
+        showVerses(split = LongVerses.Whole)
 
         assertFalse(exists(UiTags.bibleVerseHalf(0, 0)))
         assertTrue(isShowing("$first $second"))
@@ -144,5 +145,22 @@ class BibleLongVersesTest {
 
         assertTrue(exists(UiTags.bibleVerse(0)), "chapter three is the page on show")
         assertEquals(emptyList(), asked)
+    }
+
+    @Test
+    fun aVerseTheDesktopShowsInThreePagesHasThreeParts() = runComposeUiTest {
+        val tapped = mutableListOf<Pair<Int, Int>>()
+        showVerses(
+            split = LongVerses.DesktopPages(words = 20),
+            projected = 0,
+            chosen = 0 to 2,
+            onHalf = { index, part -> tapped += index to part },
+        )
+
+        // Nothing on this device says which page is up, so it is the one that was sent.
+        tagged(UiTags.bibleVerseHalf(0, 2)).assertIsSelected()
+        tagged(UiTags.bibleVerseHalf(0, 0)).assertIsNotSelected()
+        click(UiTags.bibleVerseHalf(0, 1))
+        assertEquals(listOf(0 to 1), tapped)
     }
 }

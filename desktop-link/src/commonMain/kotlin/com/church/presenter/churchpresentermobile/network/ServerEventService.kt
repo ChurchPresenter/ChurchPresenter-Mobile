@@ -34,6 +34,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -145,6 +146,11 @@ internal fun liveSlideOf(payload: String): String? = runCatching {
     listOf("liveSlide", "contentType").firstNotNullOfOrNull { field ->
         state[field]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
     }
+}.getOrNull()
+
+/** The words a page in a `verse_split_changed` payload, or null when it cannot be read. */
+internal fun wordsPerVersePageOf(payload: String): Int? = runCatching {
+    json.parseToJsonElement(payload).jsonObject["wordsPerPage"]?.jsonPrimitive?.intOrNull
 }.getOrNull()
 
 /**
@@ -273,6 +279,14 @@ class ServerEventService(
      * from its `live_state_changed` event ([liveSlideOf]). Null until it has said.
      */
     val liveSlide: StateFlow<String?> = _liveSlide.asStateFlow()
+
+    private val _wordsPerVersePage = MutableStateFlow(0)
+
+    /**
+     * The most words the desktop shows of a long verse at once, from its `verse_split_changed` event.
+     * 0 when it shows verses whole, or is too old to say.
+     */
+    val wordsPerVersePage: StateFlow<Int> = _wordsPerVersePage.asStateFlow()
 
     private val _mediaState = MutableStateFlow<MediaPlaybackState?>(null)
 
@@ -520,6 +534,8 @@ class ServerEventService(
      */
     internal suspend fun runSession(session: DefaultWebSocketSession) {
         Logger.d(TAG, "listen — connected")
+        // Said again by each desktop as it connects; one that never says it must not inherit the last one's.
+        _wordsPerVersePage.value = 0
         activeSession = session
         connectionReady.value = true
         for (frame in session.incoming) {
@@ -559,6 +575,9 @@ class ServerEventService(
             }
             "live_state_changed" -> liveSlideOf(event.payload)?.let {
                 _liveSlide.value = it
+            }
+            "verse_split_changed" -> wordsPerVersePageOf(event.payload)?.let {
+                _wordsPerVersePage.value = it
             }
             "presentation_updated" -> _presentationUpdated.tryEmit(Unit)
             "pictures_updated" -> _picturesUpdated.tryEmit(Unit)

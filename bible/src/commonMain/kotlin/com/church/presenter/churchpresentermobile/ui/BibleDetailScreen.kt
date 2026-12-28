@@ -41,7 +41,7 @@ import com.church.presenter.churchpresentermobile.composables.progress.ProgressS
 import com.church.presenter.churchpresentermobile.composables.surface.HorizontalDivider
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
-import com.church.presenter.churchpresentermobile.model.splitVerse
+import com.church.presenter.churchpresentermobile.model.LongVerses
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.bible_multi_select_count
 import com.church.presenter.churchpresentermobile.strings.bible_no_verses
@@ -139,8 +139,8 @@ fun BibleVersesPane(
     onClearDisplay: () -> Unit = {},
     /** Requests still waiting on the desktop; their buttons spin and take no taps. */
     pendingRequests: Set<DesktopRequest> = emptySet(),
-    /** Whether long verses are drawn as two halves, each tappable on its own. */
-    splitsLongVerses: Boolean = false,
+    /** How long verses are drawn: whole, or as the parts that go up one at a time, each tappable on its own. */
+    longVerses: LongVerses = LongVerses.Whole,
     /** The half of the projected verse on screen, when it is a long one. */
     projectedHalf: Int? = null,
     /** The half that goes up next, as (verse index, half), when the operator tapped one. */
@@ -191,7 +191,7 @@ fun BibleVersesPane(
                         projectedVerseIndex = projectedVerseIndex,
                         onVerseToggle = onVerseToggleSelection,
                         modifier = Modifier.fillMaxSize(),
-                        splitsLongVerses = splitsLongVerses,
+                        longVerses = longVerses,
                         projectedHalf = projectedHalf,
                         chosenHalf = chosenHalf,
                         onVerseHalfTap = onVerseHalfTap,
@@ -298,7 +298,7 @@ private fun VersesList(
     projectedVerseIndex: Int?,
     onVerseToggle: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    splitsLongVerses: Boolean = false,
+    longVerses: LongVerses = LongVerses.Whole,
     projectedHalf: Int? = null,
     /** The half that goes up next, as (verse index, half), when the operator tapped one. */
     chosenHalf: Pair<Int, Int>? = null,
@@ -348,9 +348,9 @@ private fun VersesList(
                     verse = verse,
                     isSelected = isSelected,
                     isProjected = isProjected,
-                    splits = splitsLongVerses,
+                    longVerses = longVerses,
                     markedHalf = when {
-                        isProjected -> projectedHalf ?: 0
+                        isProjected -> projectedHalf ?: nextHalf
                         isSelected && !isMultiSelectMode -> nextHalf
                         else -> null
                     },
@@ -366,11 +366,9 @@ private fun VersesList(
 /**
  * One verse of the chapter.
  *
- * A verse long enough to be two slides (see `splitVerse`) is drawn as its two
- * halves with a rule between them, and each half is its own tap target, so the
- * operator can put up either one directly. It is still one verse to select,
- * range and schedule. Only where [splits] — standalone, where this device makes
- * the slides; the desktop shows a verse whole.
+ * A verse that goes up in parts (see [LongVerses]) is drawn as those parts with a
+ * rule between them, and each is its own tap target, so the operator can put up
+ * any one directly. It is still one verse to select, range and schedule.
  *
  * @param markedHalf The half on screen, or the one that goes up next when the verse is only selected.
  *   Null when the verse is neither, or is one of several picked, where it counts as a whole.
@@ -381,15 +379,13 @@ private fun VerseRow(
     verse: BibleVerse,
     isSelected: Boolean,
     isProjected: Boolean,
-    splits: Boolean,
+    longVerses: LongVerses,
     markedHalf: Int?,
     onToggle: () -> Unit,
     onHalfTap: (Int) -> Unit,
 ) {
     val colors = LocalAppColors.current
-    val halves = remember(verse.displayText, splits) {
-        if (splits) splitVerse(verse.displayText.trim()) else listOf(verse.displayText)
-    }
+    val halves = remember(verse.displayText, longVerses) { longVerses.partsOf(verse.displayText) }
     val isSplit = halves.size > 1
     val highlighted = isProjected || isSelected
     // A split verse tints only its marked half: the one the room is seeing, or is about to.

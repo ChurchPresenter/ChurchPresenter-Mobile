@@ -16,6 +16,7 @@ import com.church.presenter.churchpresentermobile.testutil.InMemorySettingsStora
 import com.church.presenter.churchpresentermobile.testutil.mockClient
 import io.ktor.client.engine.mock.respond
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 
 // The BibleViewModels that BibleViewModelTest and BibleViewModelFailuresTest are built on.
@@ -38,7 +39,10 @@ internal fun demoBibleVmInChapter(chapter: Int = 1): BibleViewModel {
  * A BibleViewModel on the real paths: reading from an injected catalog with Genesis 1 in it, the
  * projection actions through an injected service that sends over [ws].
  */
-internal fun liveBibleVm(ws: FakeWsSender = FakeWsSender()): BibleViewModel {
+internal fun liveBibleVm(
+    ws: FakeWsSender = FakeWsSender(),
+    desktopWordsPerPage: StateFlow<Int> = MutableStateFlow(0),
+): BibleViewModel {
     val settings = AppSettings(InMemorySettingsStorage())
     val reader = object : BibleReader {
         override suspend fun getBooks(): Result<List<BibleBook>> =
@@ -62,6 +66,7 @@ internal fun liveBibleVm(ws: FakeWsSender = FakeWsSender()): BibleViewModel {
         mode = mode,
         catalog = BibleCatalog(mode, reader, LocalBibleRepository(InMemoryFileStorage()) { 1L }),
         serviceFactory = { BibleService(it, ws, mockClient { respond("{}") }) },
+        desktopWordsPerPage = desktopWordsPerPage,
     )
 }
 

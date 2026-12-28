@@ -143,4 +143,6 @@ data class BibleSelectRequest(
     val useClientText: Boolean = false,
     /** The canonical book number, 1–66, so the desktop matches the book whatever it is called. */
     val bookId: Int = 0,
+    /** Which of the desktop's pages of a long verse to show, from 0; see [LongVerses.DesktopPages]. */
+    val page: Int? = null,
 )

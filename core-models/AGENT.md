@@ -26,7 +26,7 @@ library, the canvas, the calendar and the reports.
 | Where | What it holds |
 |---|---|
 | Desktop API shapes (what `/api/*` returns and accepts) | `Song`, `Bible`, `Schedule`, `Presentation`, `Picture`, `Media`, `Website` (and `WebAddress`, a typed address made usable), `Announcement`, `QAModels`, `StrongsEntry`, `ServerStatus`, `ApiException` |
-| Slides and how content becomes them | `Slide` (the slide wire protocol), `SlideDeckBuilder`, `SlideBreaks`, `SectionSplit`, `VerseSplit`, `SlideScale`, `SlideThemePresets` |
+| Slides and how content becomes them | `Slide` (the slide wire protocol), `SlideDeckBuilder`, `SlideBreaks`, `SectionSplit`, `VerseSplit`, `LongVerses` (how a long verse is split, here or as the desktop does it), `SlideScale`, `SlideThemePresets` |
 | The on-device library and its files | `LibraryModels`, `LibraryValidation`, `LibrarySyncState`, `LocalSongAdapter`, `BibleLibrary`, `LocalVideo`, `CpsetDocument` (`.cpset` import/export) |
 | The canvas (whiteboard) | `Canvas` (the document), `CanvasTools`, `CanvasPalette`, and the pure geometry: `CanvasPlacing`, `CanvasArrange`, `CanvasEditing`, `CanvasHitTest`, `CanvasRotate`, `CanvasSnap` |
 | Planner and reports | `Calendar` (`calendar.json`), `PlayLog`, `CcliReport`, `ReportActivity`, `ReportDates` |
