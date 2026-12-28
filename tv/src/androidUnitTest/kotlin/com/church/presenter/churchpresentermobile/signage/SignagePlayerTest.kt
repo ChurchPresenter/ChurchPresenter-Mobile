@@ -117,6 +117,7 @@ class SignagePlayerTest {
 
     @Test
     fun `a preview request is answered with what is on screen`() = runTest {
+        paired()
         val picture = PlayerMessage.Preview("jpeg", 480, 270, 0)
         var asked: Pair<Int, SignageScreen>? = null
         val player = SignagePlayer(
@@ -132,6 +133,51 @@ class SignagePlayerTest {
 
         assertEquals(480 to SignageScreen.Searching, asked)
         assertEquals(picture, player.outgoing.receive())
+    }
+
+    @Test
+    fun `a paired TV is not paired over its owner's head`() = runTest {
+        paired()
+        val before = store.identity()
+
+        player().handle(ServerMessage.Paired("theirs", "them", "Their PC"), "a:1")
+
+        assertEquals(before, store.identity())
+    }
+
+    @Test
+    fun `a new token is kept only over the encrypted link`() = runTest {
+        paired()
+        player().handle(ServerMessage.NewToken("fresh"), "a:1")
+        assertEquals("t", store.identity().token)
+
+        store.saveIdentity(store.identity().copy(secure = true))
+        player().handle(ServerMessage.NewToken("fresh"), "a:1")
+
+        assertEquals("fresh", store.identity().token)
+    }
+
+    @Test
+    fun `an unpaired TV takes no commands`() = runTest {
+        val before = store.identity()
+
+        for (message in listOf(ServerMessage.Released, ServerMessage.Wipe, ServerMessage.NewToken("x"))) {
+            assertEquals(SessionNext.STAY, player().handle(message, "a:1"))
+        }
+        player().handle(ServerMessage.PairingRejected, "a:1")
+
+        assertEquals(before, store.identity())
+    }
+
+    @Test
+    fun `a paired TV ignores pairing messages`() = runTest {
+        paired()
+        val player = player()
+
+        player.handle(ServerMessage.PairingPending("1"), "a:1")
+        player.handle(ServerMessage.PairingRejected, "a:1")
+
+        assertEquals(SignageScreen.Searching, player.screen.value)
     }
 
     // ── Sync ─────────────────────────────────────────────────────────────
@@ -452,6 +498,7 @@ class SignagePlayerTest {
 
     @Test
     fun `a changed manifest is fetched from the desktop that said so`() = runTest {
+        paired()
         val asked = ArrayList<String>()
         val player = SignagePlayer(store, sync = {
             asked += it

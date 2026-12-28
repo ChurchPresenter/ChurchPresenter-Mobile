@@ -51,6 +51,7 @@ internal class SignageConnection(
     private val player: SignagePlayer,
     private val info: PlayerInfo,
     private val addresses: () -> List<String>,
+    private val dialer: SignageDialer = SignageDialer(client, store),
 ) {
     /** Keeps trying, for as long as this runs. */
     suspend fun run() {
@@ -79,8 +80,11 @@ internal class SignageConnection(
     private suspend fun connect(address: String): SessionNext {
         var next = SessionNext.STAY
         val identity = store.identity()
-        client.webSocket(urlString = "ws://$address/api/signage/ws", request = { identity.token?.let(::bearerAuth) }) {
-            next = session(address, identity, incoming, outgoing)
+        dialer.open(address).use { link ->
+            val url = "${link.ws}/api/signage/ws"
+            link.client.webSocket(urlString = url, request = { identity.token?.let(::bearerAuth) }) {
+                next = session(address, identity, incoming, outgoing)
+            }
         }
         return next
     }
@@ -99,7 +103,7 @@ internal class SignageConnection(
         outgoing: SendChannel<Frame>,
     ): SessionNext = coroutineScope {
         var next = SessionNext.STAY
-        store.saveIdentity(identity.copy(lastAddress = address))
+        store.saveIdentity(store.identity().copy(lastAddress = address))
         val hello = helloFor(identity, info, store.manifest()?.version, player.pairingCode)
         outgoing.send(Frame.Text(encode(hello)))
         if (!identity.isPaired) player.awaitingApproval()

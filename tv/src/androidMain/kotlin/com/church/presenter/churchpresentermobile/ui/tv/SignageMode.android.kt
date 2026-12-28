@@ -29,15 +29,18 @@ import com.church.presenter.churchpresentermobile.signage.ManifestSync
 import com.church.presenter.churchpresentermobile.signage.PlayerInfo
 import com.church.presenter.churchpresentermobile.signage.ScreenPreviews
 import com.church.presenter.churchpresentermobile.signage.SignageConnection
+import com.church.presenter.churchpresentermobile.signage.SignageDialer
 import com.church.presenter.churchpresentermobile.signage.SignagePlayer
 import com.church.presenter.churchpresentermobile.signage.SignageScreen
 import com.church.presenter.churchpresentermobile.signage.SignageStore
+import com.church.presenter.churchpresentermobile.signage.SyncResult
 import com.church.presenter.churchpresentermobile.strings.Res
 import com.church.presenter.churchpresentermobile.strings.tv_signage_searching
 import com.church.presenter.churchpresentermobile.tv.DESKTOP_SERVICE_TYPE
 import com.church.presenter.churchpresentermobile.tv.KeepScreenOn
 import com.church.presenter.churchpresentermobile.tv.ServiceFinder
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.churchpresenter.signage.core.MediaKind
 import org.churchpresenter.signage.core.PlaylistItem
@@ -71,13 +74,18 @@ actual fun SignageMode(appVersion: String, onFilled: (Boolean) -> Unit) {
     val client = remember { createWebSocketClient() }
     DisposableEffect(client) { onDispose { client.close() } }
     val store = remember { SignageStore(File(context.filesDir, "signage").apply { mkdirs() }) }
+    val dialer = remember { SignageDialer(client, store) }
     val player = remember {
         val previews = (context as? Activity)?.window?.let(::ScreenPreviews)
         SignagePlayer(
             store = store,
             sync = { address ->
                 val token = store.identity().token.orEmpty()
-                ManifestSync(store, HttpContentSource(client, "http://$address", token)).sync()
+                runCatching {
+                    dialer.open(address).use {
+                        ManifestSync(store, HttpContentSource(it.client, it.http, token)).sync()
+                    }
+                }.getOrElse { if (it is CancellationException) throw it else SyncResult.Failed("link: ${it.message}") }
             },
             previews = previews?.let { it::take },
         )
@@ -91,6 +99,7 @@ actual fun SignageMode(appVersion: String, onFilled: (Boolean) -> Unit) {
             player = player,
             info = PlayerInfo(appVersion, metrics.widthPixels, metrics.heightPixels),
             addresses = { finder.found.value.map { "${it.host}:${it.port}" } },
+            dialer = dialer,
         ).run()
     }
     val screen by player.screen.collectAsState()

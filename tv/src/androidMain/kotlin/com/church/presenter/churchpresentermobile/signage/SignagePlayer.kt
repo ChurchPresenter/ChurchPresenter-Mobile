@@ -105,6 +105,18 @@ internal class PlaylistCursor {
         ?: DEFAULT_IMAGE_MS.takeIf { item.kind == MediaKind.IMAGE }
 }
 
+/**
+ * Whether [message] makes sense for a screen that is [identity]. A paired one takes no word on pairing,
+ * so nobody can pair it over its owner's head; an unpaired one takes nothing else; and a new token is
+ * taken only by one on the encrypted link.
+ */
+private fun expected(message: ServerMessage, identity: PlayerIdentity): Boolean = when (message) {
+    is ServerMessage.Unsupported -> true
+    is ServerMessage.PairingPending, is ServerMessage.Paired, ServerMessage.PairingRejected -> !identity.isPaired
+    is ServerMessage.NewToken -> identity.isPaired && identity.secure
+    else -> identity.isPaired
+}
+
 /** What a TV says about itself in its hello. */
 internal data class PlayerInfo(val version: String, val width: Int, val height: Int)
 
@@ -217,13 +229,20 @@ internal class SignagePlayer(
     }
 
     /** Acts on one message from ChurchPresenter at [address]. */
-    suspend fun handle(message: ServerMessage, address: String): SessionNext = when (message) {
+    suspend fun handle(message: ServerMessage, address: String): SessionNext =
+        if (expected(message, store.identity())) act(message, address) else SessionNext.STAY
+
+    private suspend fun act(message: ServerMessage, address: String): SessionNext = when (message) {
         is ServerMessage.Unsupported -> SessionNext.WAIT_LONG
         is ServerMessage.Paired -> {
             store.saveIdentity(
                 store.identity().copy(token = message.token, ownerId = message.ownerId, ownerName = message.ownerName),
             )
             SessionNext.RECONNECT
+        }
+        is ServerMessage.NewToken -> {
+            store.saveIdentity(store.identity().copy(token = message.token))
+            SessionNext.STAY
         }
         ServerMessage.Released -> {
             store.wipe()
