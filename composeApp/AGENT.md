@@ -32,6 +32,7 @@ decides where the operator is and puts the screens together.
 | `present/CanvasOutput.kt`, `RemoteCanvasProjector.kt` | the canvas on this device's outputs, and on the desktop's |
 | `network/PingReporter.kt` | the launch and connected pings |
 | `util/BuildUtils.kt` + actuals | the app's version and build kind |
+| `res/xml/backup_rules.xml`, `data_extraction_rules.xml` (Android) | the preference files kept out of backups: up to Android 11, and from 12 |
 | `util/AppUpdate.kt`, `AppReview.kt` (Android) | in-app updates and the review prompt |
 
 ## Rules
@@ -53,7 +54,7 @@ decides where the operator is and puts the screens together.
 |---|---|
 | `commonTest` | navigation, its rules, and the stores and services the shell joins |
 | `jvmTest` | the shell and its parts, whole flows through `App()`, and pushes over a real socket (`PushingDesktop`) |
-| `androidUnitTest` | the Android entry points, pushes, updates and the slide outputs |
+| `androidUnitTest` | the Android entry points, the backup rules, pushes, updates and the slide outputs |
 | `jvmTest`, `screenshot` package | screenshot tests, light and dark, against the images in `screenshots/`: one folder per screen or component |
 
 - The whole app is composed in `jvmTest`, where standalone mode is not offered: pass the mode in to

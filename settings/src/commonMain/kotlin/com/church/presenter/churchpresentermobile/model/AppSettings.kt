@@ -49,6 +49,24 @@ private const val KEY_RELAY_CLIENT_KEY_AT = "relay_client_key_at"
 private const val KEY_SEEN_NEW_BADGES = "seen_new_badges"
 
 /**
+ * What must never leave this device in a backup: keys, passwords and tokens, and the device id,
+ * which is what a desktop approved. A new setting that holds any of these goes here too.
+ *
+ * [KEY_TV_LAST_SOURCE] is one because the address it remembers carries the desktop's API key, and
+ * [KEY_RELAY_CLIENT_KEY_AT] because a restored date without its key would claim a key we lack.
+ */
+internal val DEVICE_ONLY_KEYS = setOf(
+    KEY_API_KEY,
+    KEY_QA_PASSWORD,
+    KEY_DEVICE_ID,
+    KEY_FCM_TOKEN,
+    KEY_TV_LAST_SOURCE,
+    KEY_CALENDAR_SYNC,
+    KEY_RELAY_CLIENT_KEY,
+    KEY_RELAY_CLIENT_KEY_AT,
+)
+
+/**
  * Increment this whenever DEFAULT_HOST or DEFAULT_PORT changes.
  * Causes stored host/port to be reset to the platform-appropriate defaults on next launch.
  */

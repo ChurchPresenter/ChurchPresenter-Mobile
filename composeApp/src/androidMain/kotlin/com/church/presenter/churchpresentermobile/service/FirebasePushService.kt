@@ -7,6 +7,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.edit
 import com.church.presenter.churchpresentermobile.MainActivity
 import com.church.presenter.churchpresentermobile.calendar.sync.CalendarSyncTrigger
+import com.church.presenter.churchpresentermobile.model.DEVICE_ONLY_PREFS_NAME
 import com.church.presenter.churchpresentermobile.util.Logger
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -24,9 +25,9 @@ open class FirebasePushService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         Logger.d(TAG, "FCM token refreshed: $token")
-        // Persist the token using the same SharedPreferences file as AppSettings
+        // The file AppSettings reads the token from, which is kept out of backups
         applicationContext
-            .getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+            .getSharedPreferences(DEVICE_ONLY_PREFS_NAME, MODE_PRIVATE)
             .edit { putString(KEY_FCM_TOKEN, token) }
     }
 
@@ -108,7 +109,6 @@ open class FirebasePushService : FirebaseMessagingService() {
             fromNotification ?: fromData ?: ""
 
         const val CHANNEL_ID = "church_presenter_channel"
-        const val PREFS_NAME = "church_presenter_prefs"
         const val KEY_FCM_TOKEN = "fcm_token"
         private const val KEY_DATA_TITLE = "title"
         private const val KEY_DATA_BODY = "body"
