@@ -9,6 +9,13 @@ import com.church.presenter.churchpresentermobile.util.appContext
 import com.church.presenter.churchpresentermobile.util.initAppContext
 
 private const val TAG = "SettingsStorage"
+private const val PREFS_NAME = "church_presenter_prefs"
+
+/**
+ * The preference file for [DEVICE_ONLY_KEYS]. The app's `backup_rules.xml` and
+ * `data_extraction_rules.xml` exclude it by this name, so the three change together.
+ */
+const val DEVICE_ONLY_PREFS_NAME = "church_presenter_device_only"
 
 /**
  * Must be called once from [MainActivity.onCreate] before any [AppSettings] is created.
@@ -85,26 +92,53 @@ actual fun resolveDefaultHost(): String {
 }
 
 /**
- * Android implementation of [SettingsStorage] backed by [SharedPreferences].
+ * Android implementation of [SettingsStorage] backed by [SharedPreferences]: one file that is
+ * backed up, and one for [DEVICE_ONLY_KEYS] that is not.
  */
 class AndroidSettingsStorage : SettingsStorage {
-    private val prefs: SharedPreferences =
-        requireNotNull(appContext()) {
-            "initSettingsContext() must be called from MainActivity before using AppSettings"
-        }.getSharedPreferences("church_presenter_prefs", Context.MODE_PRIVATE)
+    private val context: Context = requireNotNull(appContext()) {
+        "initSettingsContext() must be called from MainActivity before using AppSettings"
+    }
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val deviceOnly = context.getSharedPreferences(DEVICE_ONLY_PREFS_NAME, Context.MODE_PRIVATE)
+
+    init {
+        moveDeviceOnlyKeys()
+    }
+
+    /**
+     * Moves what an earlier version kept in the backed-up file. A value already in the new file is
+     * the newer one and stays. The old copy goes only once the new one is on disk, so an app killed
+     * in between loses nothing.
+     */
+    private fun moveDeviceOnlyKeys() {
+        val stored = DEVICE_ONLY_KEYS.filter { prefs.contains(it) }
+        if (stored.isEmpty()) return
+        val copy = deviceOnly.edit()
+        stored.filterNot { deviceOnly.contains(it) }.forEach { copy.putString(it, prefs.getString(it, "")) }
+        if (!copy.commit()) {
+            Logger.e(TAG, "could not move the device-only settings; trying again next time")
+            return
+        }
+        val cleanup = prefs.edit()
+        stored.forEach { cleanup.remove(it) }
+        cleanup.apply()
+    }
+
+    private fun prefsFor(key: String): SharedPreferences = if (key in DEVICE_ONLY_KEYS) deviceOnly else prefs
 
     override fun getString(key: String, defaultValue: String): String =
-        prefs.getString(key, defaultValue) ?: defaultValue
+        prefsFor(key).getString(key, defaultValue) ?: defaultValue
 
     override fun putString(key: String, value: String) {
-        prefs.edit().putString(key, value).apply()
+        prefsFor(key).edit().putString(key, value).apply()
     }
 
     override fun getInt(key: String, defaultValue: Int): Int =
-        prefs.getInt(key, defaultValue)
+        prefsFor(key).getInt(key, defaultValue)
 
     override fun putInt(key: String, value: Int) {
-        prefs.edit().putInt(key, value).apply()
+        prefsFor(key).edit().putInt(key, value).apply()
     }
 }
 

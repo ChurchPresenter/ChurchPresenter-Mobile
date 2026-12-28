@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.service
 import android.content.Context
 import com.church.presenter.churchpresentermobile.model.AndroidSettingsStorage
 import com.church.presenter.churchpresentermobile.model.AppSettings
+import com.church.presenter.churchpresentermobile.model.DEVICE_ONLY_PREFS_NAME
 import com.church.presenter.churchpresentermobile.model.initSettingsContext
 import com.church.presenter.churchpresentermobile.testutil.RecordingContext
 import kotlin.test.Test
@@ -42,7 +43,7 @@ class FirebasePushServiceTest {
 
         TestableService(context).onNewToken("token-abc")
 
-        val prefs = context.preferenceFiles.getValue(FirebasePushService.PREFS_NAME)
+        val prefs = context.preferenceFiles.getValue(DEVICE_ONLY_PREFS_NAME)
         assertEquals("token-abc", prefs.getString(FirebasePushService.KEY_FCM_TOKEN, null))
     }
 
@@ -67,7 +68,7 @@ class FirebasePushServiceTest {
         service.onNewToken("first")
         service.onNewToken("second")
 
-        val prefs = context.preferenceFiles.getValue(FirebasePushService.PREFS_NAME)
+        val prefs = context.preferenceFiles.getValue(DEVICE_ONLY_PREFS_NAME)
         assertEquals("second", prefs.getString(FirebasePushService.KEY_FCM_TOKEN, null))
     }
 
@@ -78,7 +79,7 @@ class FirebasePushServiceTest {
 
         TestableService(context).onNewToken("token-abc")
 
-        assertEquals(setOf(FirebasePushService.PREFS_NAME), context.preferenceFiles.keys)
+        assertEquals(setOf(DEVICE_ONLY_PREFS_NAME), context.preferenceFiles.keys)
     }
 
     @Test
