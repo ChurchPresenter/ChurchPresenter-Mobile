@@ -42,9 +42,9 @@ actual object Analytics {
         resolved = analytics != null
     }
 
+    /** Leaves collection as it is: whether to collect is the operator's choice, through [setEnabled]. */
     actual fun init() {
         runCatching {
-            fa?.setAnalyticsCollectionEnabled(true)
             // Disable automatic Activity-class screen reporting so only our
             // manual logScreenView() calls appear in "Pages and screens".
             fa?.setSessionTimeoutDuration(SESSION_TIMEOUT_MS)

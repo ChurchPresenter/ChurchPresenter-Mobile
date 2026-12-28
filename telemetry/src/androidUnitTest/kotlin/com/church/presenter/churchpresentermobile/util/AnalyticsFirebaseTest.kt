@@ -44,10 +44,12 @@ class AnalyticsFirebaseTest {
     }
 
     @Test
-    fun `initialising turns collection on`() {
+    fun `initialising does not turn collection on`() {
+        // It runs at every start, before the operator's choice is put back: turning it on here
+        // would collect for a moment from someone who had said no.
         Analytics.init()
 
-        verify { firebase.setAnalyticsCollectionEnabled(true) }
+        verify(exactly = 0) { firebase.setAnalyticsCollectionEnabled(any()) }
     }
 
     @Test
