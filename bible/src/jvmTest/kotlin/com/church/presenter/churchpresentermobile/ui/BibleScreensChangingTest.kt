@@ -13,6 +13,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
+import com.church.presenter.churchpresentermobile.model.LongVerses
 import com.church.presenter.churchpresentermobile.ui.theme.AppTheme
 import com.church.presenter.churchpresentermobile.ui.theme.ThemeMode
 import com.church.presenter.churchpresentermobile.viewmodel.DesktopRequest
@@ -160,7 +161,7 @@ class BibleScreensChangingTest {
                 onToggleProjecting = {},
                 onAddToSchedule = {},
                 isMultiSelectMode = multi,
-                splitsLongVerses = splits,
+                longVerses = if (splits) LongVerses.Slides else LongVerses.Whole,
                 projectedHalf = half,
             )
         }
@@ -204,7 +205,7 @@ class BibleScreensChangingTest {
                     onVerseToggleSelection = { told += "$name verse $it" },
                     onToggleProjecting = { told += "$name cast" },
                     onAddToSchedule = { told += "$name add" },
-                    splitsLongVerses = true,
+                    longVerses = LongVerses.Slides,
                     onVerseHalfTap = { index, half -> told += "$name half $index/$half" },
                 )
             }

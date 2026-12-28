@@ -3,6 +3,7 @@ package com.church.presenter.churchpresentermobile.screenshot
 import androidx.compose.runtime.Composable
 import com.church.presenter.churchpresentermobile.model.BibleBook
 import com.church.presenter.churchpresentermobile.model.BibleVerse
+import com.church.presenter.churchpresentermobile.model.LongVerses
 import com.church.presenter.churchpresentermobile.ui.BibleBooksScreen
 import com.church.presenter.churchpresentermobile.ui.BibleDetailScreen
 import com.church.presenter.churchpresentermobile.ui.BibleVersesPane
@@ -164,6 +165,7 @@ class BibleScreenshotTest {
         projected: Int? = null,
         projectedHalf: Int? = null,
         chosenHalf: Pair<Int, Int>? = null,
+        longVerses: LongVerses = LongVerses.Slides,
     ): @Composable () -> Unit = {
         BibleVersesPane(
             book = genesis,
@@ -176,7 +178,7 @@ class BibleScreenshotTest {
             onVerseToggleSelection = {},
             onToggleProjecting = {},
             onAddToSchedule = {},
-            splitsLongVerses = true,
+            longVerses = longVerses,
             projectedHalf = projectedHalf,
             chosenHalf = chosenHalf,
         )
@@ -196,5 +198,16 @@ class BibleScreenshotTest {
     fun longVerseSecondHalfLive() = screenshot(
         "bible-detail__long-verse-half-live",
         content = longVersePane(selected = setOf(1), projected = 1, projectedHalf = 1),
+    )
+
+    @Test
+    fun longVerseInDesktopPages() = screenshot(
+        "bible-detail__long-verse-desktop-pages",
+        content = longVersePane(
+            selected = setOf(1),
+            projected = 1,
+            chosenHalf = 1 to 1,
+            longVerses = LongVerses.DesktopPages(words = 20),
+        ),
     )
 }
