@@ -2,6 +2,7 @@ import ComposeApp
 import FirebaseAnalytics
 import FirebaseCore
 import FirebaseCrashlytics
+import FirebaseInAppMessaging
 import FirebaseMessaging
 import FirebaseRemoteConfig
 import Sentry
@@ -83,6 +84,7 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         FirebaseApp.configure()
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(false)
         FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(telemetryEnabled)
+        AppDelegate.setInAppMessagingEnabled(telemetryEnabled)
 
         // 1a. Bridge iOS Crashlytics to Kotlin
         IosCrashlyticsReporterBridge.shared.reporter = SwiftCrashlyticsReporter()
@@ -178,6 +180,18 @@ class AppDelegate: NSObject, UIApplicationDelegate,
         let defaults = UserDefaults.standard
         guard defaults.object(forKey: AppConstants.telemetryEnabledKey) != nil else { return true }
         return defaults.integer(forKey: AppConstants.telemetryEnabledKey) == 1
+    }
+
+    /// In-app messaging collects on its own, whatever Analytics is told: it sends the installation id to
+    /// fetch campaigns, and reports the ones it shows. Off stops both that and the messages.
+    static func setInAppMessagingEnabled(_ enabled: Bool) {
+        let messaging = InAppMessaging.inAppMessaging()
+        messaging.messageDisplaySuppressed = !enabled
+        // Only on a change: Firebase remembers this, and setting it to what it already is while the
+        // SDK is still starting can start its listeners twice.
+        if messaging.automaticDataCollectionEnabled != enabled {
+            messaging.automaticDataCollectionEnabled = enabled
+        }
     }
 
     /// Starts the Sentry SDK. Extracted so it can be re-invoked from
@@ -507,6 +521,7 @@ class SwiftAnalyticsReporter: NSObject, IosAnalyticsReporter {
 
     func setEnabled(enabled: Bool) {
         FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
+        AppDelegate.setInAppMessagingEnabled(enabled)
     }
 }
 

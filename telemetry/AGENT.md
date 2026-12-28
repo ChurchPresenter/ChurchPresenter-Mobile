@@ -34,6 +34,9 @@ What the app reports about how it is used, and what it is told from outside.
   including those with no backend; nothing here may throw at a caller.
 - **The relay secret comes from the environment** (`CALENDAR_RELAY_CONFIG_URL`), which CI's release
   workflows set.
+- **The privacy switch stops everything Firebase collects here**: `Analytics.setEnabled` turns in-app
+  messaging off along with analytics, on Android here and on iOS in `iOSApp.swift`. A Firebase product
+  added later that collects on its own goes there too.
 - **Callers pass names and values in.** Nothing here knows about songs, screens or settings.
 
 ## Tests
@@ -42,4 +45,4 @@ What the app reports about how it is used, and what it is told from outside.
 |---|---|
 | `commonTest` | the stubs never throw (`TelemetryStubTest`), the Settings page names (`AnalyticsScreenTest`) |
 | `jvmTest` | the JVM remote-config stub's defaults (`RemoteConfigStubTest`) |
-| `androidUnitTest` | Firebase Analytics calls and Remote Config's fetch, defaults and fallbacks (MockK) |
+| `androidUnitTest` | Firebase Analytics calls, the privacy switch reaching in-app messaging, and Remote Config's fetch, defaults and fallbacks (MockK) |

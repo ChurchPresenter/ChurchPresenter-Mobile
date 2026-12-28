@@ -55,6 +55,7 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.firebase.analytics)
             implementation(libs.firebase.config)
+            implementation(libs.firebase.inappmessaging)
             implementation(project.dependencies.platform(libs.firebase.bom))
         }
         androidUnitTest.dependencies {
