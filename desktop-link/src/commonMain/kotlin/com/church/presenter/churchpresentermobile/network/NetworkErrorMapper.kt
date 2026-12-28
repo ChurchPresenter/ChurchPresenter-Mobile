@@ -146,65 +146,69 @@ private val UNUSABLE_ADDRESS_MARKERS = listOf(
  * This extension collapses the most common patterns into friendly one-liners.
  */
 fun Throwable.toFriendlyNetworkMessage(): String {
-    // ── Server answered with a non-2xx ───────────────────────────────────────
-    // The desktop's own `reason` is written for humans ("No picture folder
-    // loaded"), so prefer it over anything synthesised here. Only when it says
-    // nothing useful does the status code get translated into words — a bare
-    // "HTTP 403" tells the operator nothing they can act on.
-    if (this is ApiException) {
-        reason?.let { return it }
-        return when (httpStatus) {
-            HttpStatusCode.Unauthorized.value, HttpStatusCode.Forbidden.value ->
-                "Server refused the request. Check the API key in Settings."
-            HttpStatusCode.NotFound.value -> "Not found on the server."
-            HttpStatusCode.RequestTimeout.value -> "The server took too long to respond."
-            HttpStatusCode.ServiceUnavailable.value -> "The desktop isn't ready yet."
-            in 500..599 -> "The desktop app reported an error."
-            else -> "Server error ($httpStatus)."
-        }
-    }
-
-    val raw = message ?: return "Connection error"
-
-    // Nothing was sent: the address itself is not a URL. Says so plainly, because
-    // "server not reachable" would send the operator looking at the wrong thing.
-    if (isUnusableAddressError()) return "That server address isn't valid. Check it in Settings."
-
-    // ── iOS: Ktor Darwin engine wraps NSURLError like
-    //    "Exception in http request: Error Domain=NSURLErrorDomain Code=-1200 ..."
-    if (raw.startsWith("Exception in http request:")) {
-        val inner = raw.removePrefix("Exception in http request:").trim()
-        return when {
-            inner.contains("Code=-1200") ||
-                inner.contains("TLS", ignoreCase = true) ||
-                inner.contains("SSL", ignoreCase = true) ||
-                inner.contains("secure connection", ignoreCase = true) ->
-                "SSL error: could not establish a secure connection. Check server settings."
-            inner.contains("Code=-1009") ||
-                inner.contains("offline", ignoreCase = true) ->
-                "No network connection."
-            inner.contains("Code=-1005") ||
-                inner.contains("network connection was lost", ignoreCase = true) ->
-                "Connection lost. Check your Wi-Fi and the server."
-            inner.contains("Code=306 ") ||
-                inner.contains("web proxy server", ignoreCase = true) ->
-                "The Wi-Fi's proxy blocked the connection. Check its proxy settings."
-            inner.contains("Code=-1004") ||
-                inner.contains("Could not connect", ignoreCase = true) ->
-                "Server not reachable. Check the IP address and port."
-            inner.contains("Code=-1001") ||
-                inner.contains("timed out", ignoreCase = true) ->
-                "Connection timed out. Make sure the server is running."
-            inner.contains("Code=-1003") ||
-                inner.contains("hostname", ignoreCase = true) ->
-                "Invalid server address. Check the IP address."
-            // Fallback: first line only, capped at 120 chars
-            else -> inner.lines().firstOrNull()?.take(MAX_FALLBACK_MESSAGE_CHARS) ?: "Connection error"
-        }
-    }
-
-    // ── Android / OkHttp patterns ────────────────────────────────────────────
+    val raw = message
     return when {
+        this is ApiException -> reason ?: statusMessage(httpStatus)
+        raw == null -> "Connection error"
+        // Nothing was sent: the address itself is not a URL. Says so plainly, because
+        // "server not reachable" would send the operator looking at the wrong thing.
+        isUnusableAddressError() -> "That server address isn't valid. Check it in Settings."
+        raw.startsWith(DARWIN_PREFIX) -> darwinMessage(raw.removePrefix(DARWIN_PREFIX).trim())
+        else -> okHttpMessage(raw)
+    }
+}
+
+/**
+ * What a non-2xx answer means. The desktop's own `reason` is written for humans ("No picture folder
+ * loaded"), so this is used only when it gave none: a bare "HTTP 403" tells the operator nothing they
+ * can act on.
+ */
+private fun statusMessage(httpStatus: Int): String =
+    when (httpStatus) {
+        HttpStatusCode.Unauthorized.value, HttpStatusCode.Forbidden.value ->
+            "Server refused the request. Check the API key in Settings."
+        HttpStatusCode.NotFound.value -> "Not found on the server."
+        HttpStatusCode.RequestTimeout.value -> "The server took too long to respond."
+        HttpStatusCode.ServiceUnavailable.value -> "The desktop isn't ready yet."
+        in 500..599 -> "The desktop app reported an error."
+        else -> "Server error ($httpStatus)."
+    }
+
+/** iOS: the Ktor Darwin engine wraps NSURLError like "… Error Domain=NSURLErrorDomain Code=-1200 …". */
+private const val DARWIN_PREFIX = "Exception in http request:"
+
+private fun darwinMessage(inner: String): String =
+    when {
+        inner.contains("Code=-1200") ||
+            inner.contains("TLS", ignoreCase = true) ||
+            inner.contains("SSL", ignoreCase = true) ||
+            inner.contains("secure connection", ignoreCase = true) ->
+            "SSL error: could not establish a secure connection. Check server settings."
+        inner.contains("Code=-1009") ||
+            inner.contains("offline", ignoreCase = true) ->
+            "No network connection."
+        inner.contains("Code=-1005") ||
+            inner.contains("network connection was lost", ignoreCase = true) ->
+            "Connection lost. Check your Wi-Fi and the server."
+        inner.contains("Code=306 ") ||
+            inner.contains("web proxy server", ignoreCase = true) ->
+            "The Wi-Fi's proxy blocked the connection. Check its proxy settings."
+        inner.contains("Code=-1004") ||
+            inner.contains("Could not connect", ignoreCase = true) ->
+            "Server not reachable. Check the IP address and port."
+        inner.contains("Code=-1001") ||
+            inner.contains("timed out", ignoreCase = true) ->
+            "Connection timed out. Make sure the server is running."
+        inner.contains("Code=-1003") ||
+            inner.contains("hostname", ignoreCase = true) ->
+            "Invalid server address. Check the IP address."
+        // Fallback: first line only, capped at 120 chars
+        else -> inner.lines().firstOrNull()?.take(MAX_FALLBACK_MESSAGE_CHARS) ?: "Connection error"
+    }
+
+/** Android and the desktop JVM: OkHttp's wording. */
+private fun okHttpMessage(raw: String): String =
+    when {
         raw.contains("Handshake failed", ignoreCase = true) ||
             raw.contains("PKIX path", ignoreCase = true) ||
             raw.contains("Trust anchor", ignoreCase = true) ||
@@ -235,4 +239,3 @@ fun Throwable.toFriendlyNetworkMessage(): String {
 
         else -> raw.take(MAX_FALLBACK_MESSAGE_CHARS)
     }
-}

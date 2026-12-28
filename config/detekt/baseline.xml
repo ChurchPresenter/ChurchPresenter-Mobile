@@ -4,7 +4,6 @@
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:AnnouncementsViewModel.kt$AnnouncementsViewModel$fun preload(item: ScheduleItem)</ID>
     <ID>CyclomaticComplexMethod:ChordProParser.kt$ChordProParser$fun parse(text: String, id: String, fallbackTitle: String = ""): LocalSong</ID>
-    <ID>CyclomaticComplexMethod:NetworkErrorMapper.kt$fun Throwable.toFriendlyNetworkMessage(): String</ID>
     <ID>CyclomaticComplexMethod:ServerEventService.kt$ServerEventService$override suspend fun sendAction(type: String, payloadJson: String, fireAndForget: Boolean): Result&lt;Unit&gt;</ID>
     <ID>CyclomaticComplexMethod:SpbParser.kt$SpbParser$fun parse(text: String, fileName: String = ""): ParsedBible</ID>
     <ID>LongMethod:BibleSyncSection.kt$@Composable internal fun BibleSyncSection( bibles: LocalBibleRepository, settings: AppSettings, /** Supplied by tests only; the sheet owns its own otherwise. */ providedViewModel: BibleSyncViewModel? = null, providedChoice: BibleChoiceViewModel? = null, )</ID>
@@ -17,10 +16,6 @@
     <ID>LoopWithTooManyJumpStatements:BibleSyncService.kt$BibleSyncService$for</ID>
     <ID>LoopWithTooManyJumpStatements:SpbParser.kt$SpbParser$for</ID>
     <ID>NestedBlockDepth:ChordProParser.kt$ChordProParser$fun parse(text: String, id: String, fallbackTitle: String = ""): LocalSong</ID>
-    <ID>ReturnCount:BibleViewModel.kt$BibleViewModel$fun toggleProjecting()</ID>
-    <ID>ReturnCount:MediaViewModel.kt$MediaViewModel$private fun buildPayload(): MediaItemPayload?</ID>
-    <ID>ReturnCount:NetworkErrorMapper.kt$fun Throwable.toFriendlyNetworkMessage(): String</ID>
-    <ID>ReturnCount:SongsViewModel.kt$SongsViewModel$fun toggleProjecting()</ID>
     <ID>TooGenericExceptionCaught:LocalWebServer.mobile.kt$LocalWebServer$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ServerEventService.kt$ServerEventService$e: Exception</ID>
     <ID>TooManyFunctions:AnnouncementsViewModel.kt$AnnouncementsViewModel : ViewModel</ID>
