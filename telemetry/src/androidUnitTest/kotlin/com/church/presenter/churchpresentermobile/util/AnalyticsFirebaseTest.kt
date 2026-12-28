@@ -1,8 +1,11 @@
 package com.church.presenter.churchpresentermobile.util
 
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.inappmessaging.FirebaseInAppMessaging
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -25,17 +28,28 @@ class AnalyticsFirebaseTest {
 
     private val firebase = mockk<FirebaseAnalytics>(relaxed = true)
 
+    private val messaging = mockk<FirebaseInAppMessaging>(relaxed = true)
+
     @BeforeTest
-    fun installFirebase() = Analytics.useHandle(firebase)
+    fun installFirebase() {
+        Analytics.useHandle(firebase)
+        mockkStatic(FirebaseInAppMessaging::class)
+        every { FirebaseInAppMessaging.getInstance() } returns messaging
+    }
 
     @AfterTest
-    fun removeFirebase() = Analytics.useHandle(null)
+    fun removeFirebase() {
+        Analytics.useHandle(null)
+        unmockkStatic(FirebaseInAppMessaging::class)
+    }
 
     @Test
-    fun `initialising turns collection on`() {
+    fun `initialising does not turn collection on`() {
+        // It runs at every start, before the operator's choice is put back: turning it on here
+        // would collect for a moment from someone who had said no.
         Analytics.init()
 
-        verify { firebase.setAnalyticsCollectionEnabled(true) }
+        verify(exactly = 0) { firebase.setAnalyticsCollectionEnabled(any()) }
     }
 
     @Test
@@ -61,6 +75,40 @@ class AnalyticsFirebaseTest {
 
         Analytics.setEnabled(true)
         verify { firebase.setAnalyticsCollectionEnabled(true) }
+    }
+
+    @Test
+    fun `turning telemetry off stops in-app messaging collecting and showing`() {
+        Analytics.setEnabled(false)
+
+        verify { messaging.setAutomaticDataCollectionEnabled(false) }
+        verify { messaging.setMessagesSuppressed(true) }
+    }
+
+    @Test
+    fun `turning telemetry on brings in-app messaging back`() {
+        Analytics.setEnabled(true)
+
+        verify { messaging.setAutomaticDataCollectionEnabled(true) }
+        verify { messaging.setMessagesSuppressed(false) }
+    }
+
+    @Test
+    fun `in-app messaging is stopped even when analytics cannot be`() {
+        every { firebase.setAnalyticsCollectionEnabled(any()) } throws IllegalStateException("boom")
+
+        Analytics.setEnabled(false)
+
+        verify { messaging.setAutomaticDataCollectionEnabled(false) }
+    }
+
+    @Test
+    fun `in-app messaging that is not there does not reach the caller`() {
+        every { FirebaseInAppMessaging.getInstance() } throws IllegalStateException("not initialised")
+
+        Analytics.setEnabled(false)
+
+        verify { firebase.setAnalyticsCollectionEnabled(false) }
     }
 
     @Test

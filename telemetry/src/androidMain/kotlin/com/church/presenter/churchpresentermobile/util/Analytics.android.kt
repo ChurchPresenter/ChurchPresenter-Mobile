@@ -4,6 +4,7 @@ import android.os.Bundle
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
+import com.google.firebase.inappmessaging.FirebaseInAppMessaging
 
 actual object Analytics {
 
@@ -41,9 +42,9 @@ actual object Analytics {
         resolved = analytics != null
     }
 
+    /** Leaves collection as it is: whether to collect is the operator's choice, through [setEnabled]. */
     actual fun init() {
         runCatching {
-            fa?.setAnalyticsCollectionEnabled(true)
             // Disable automatic Activity-class screen reporting so only our
             // manual logScreenView() calls appear in "Pages and screens".
             fa?.setSessionTimeoutDuration(SESSION_TIMEOUT_MS)
@@ -53,6 +54,18 @@ actual object Analytics {
 
     actual fun setEnabled(enabled: Boolean) {
         runCatching { fa?.setAnalyticsCollectionEnabled(enabled) }
+        runCatching { setInAppMessagingEnabled(enabled) }
+    }
+
+    /**
+     * In-app messaging collects on its own, whatever analytics is told: it sends the installation id
+     * to fetch campaigns, and reports the ones it shows. Both calls are needed, as a campaign fetched
+     * earlier is still shown when only collection is off.
+     */
+    private fun setInAppMessagingEnabled(enabled: Boolean) {
+        val messaging = FirebaseInAppMessaging.getInstance()
+        messaging.setAutomaticDataCollectionEnabled(enabled)
+        messaging.setMessagesSuppressed(!enabled)
     }
 
     actual fun logEvent(name: String, params: Map<String, String>) {

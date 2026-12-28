@@ -764,7 +764,6 @@ kotlin {
             implementation(libs.firebase.analytics)
             implementation(libs.firebase.config)
             implementation(libs.firebase.crashlytics)
-            implementation(libs.firebase.inappmessaging)
             implementation(libs.firebase.messaging)
             implementation(libs.play.app.update)
             implementation(libs.play.review)
