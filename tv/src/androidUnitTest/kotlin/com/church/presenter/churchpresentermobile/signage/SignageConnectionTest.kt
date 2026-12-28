@@ -18,6 +18,7 @@ import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.churchpresenter.signage.core.PlayerMessage
+import org.churchpresenter.signage.core.SECURE_PORT_PATH
 import org.churchpresenter.signage.core.ServerMessage
 import org.churchpresenter.signage.core.SignageJson
 import java.io.File
@@ -58,7 +59,10 @@ class SignageConnectionTest {
 
     private val refusing = HttpClient(
         MockEngine { request ->
-            asked.trySend("${request.url.host}:${request.url.port}" to request.headers[HttpHeaders.Authorization])
+            // The question about an encrypted port comes first; what is counted is the control channel.
+            if (request.url.encodedPath != SECURE_PORT_PATH) {
+                asked.trySend("${request.url.host}:${request.url.port}" to request.headers[HttpHeaders.Authorization])
+            }
             respond("", HttpStatusCode.NotFound)
         },
     ) { install(WebSockets) }
