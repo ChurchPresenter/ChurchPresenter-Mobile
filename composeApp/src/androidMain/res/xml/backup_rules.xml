@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 11 and older: what stays out of a backup. Everything else is backed up.
+    Keep in step with data_extraction_rules.xml, which Android 12 and newer read.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="church_presenter_device_only.xml"/>
+    <!-- Firebase Messaging's own copy of the push token. -->
+    <exclude domain="sharedpref" path="com.google.android.gms.appid.xml"/>
+</full-backup-content>
