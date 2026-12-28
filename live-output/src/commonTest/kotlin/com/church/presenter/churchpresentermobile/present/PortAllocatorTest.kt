@@ -54,7 +54,7 @@ class PortAllocatorTest {
     @Test
     fun `a probe that throws is treated as busy rather than crashing the service`() {
         val chosen = PortAllocator.choose(8766, candidates) { port ->
-            if (port == 8766) throw IllegalStateException("permission denied")
+            if (port == 8766) error("permission denied")
             port == 8767
         }
         assertEquals(8767, chosen)

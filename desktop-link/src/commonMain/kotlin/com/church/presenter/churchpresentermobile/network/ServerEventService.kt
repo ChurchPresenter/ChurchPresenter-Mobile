@@ -330,7 +330,7 @@ class ServerEventService(
             }
             val result = apiRunCatching {
                 val session = activeSession
-                    ?: throw Exception("WebSocket not connected to ${settings.wsBaseUrl}")
+                    ?: error("WebSocket not connected to ${settings.wsBaseUrl}")
 
                 val envelope = json.encodeToString(
                     WsOutboundMessage(type = type, payload = payloadJson),
@@ -341,7 +341,7 @@ class ServerEventService(
                         withTimeout(WS_SEND_TIMEOUT_MS) { session.send(Frame.Text(envelope)) }
                     } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
                         reconnect()
-                        throw Exception("WebSocket send timed out — connection may be broken")
+                        error("WebSocket send timed out — connection may be broken")
                     } catch (e: Exception) {
                         reconnect()
                         throw e
@@ -358,7 +358,7 @@ class ServerEventService(
                             } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
                                 // Send hung — mark connection broken so the next retry waits for a fresh session.
                                 reconnect()
-                                throw Exception("WebSocket send timed out — connection may be broken")
+                                error("WebSocket send timed out — connection may be broken")
                             } catch (e: Exception) {
                                 reconnect()
                                 throw e

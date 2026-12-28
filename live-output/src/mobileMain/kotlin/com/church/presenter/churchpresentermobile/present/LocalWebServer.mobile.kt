@@ -112,7 +112,7 @@ actual class LocalWebServer actual constructor(
                 Logger.d(TAG, "port $port unavailable: ${(e.cause ?: e).message}")
             }
         }
-        throw IllegalStateException("Could not bind any port for the presentation server")
+        error("Could not bind any port for the presentation server")
     }
 
     private suspend fun startOn(port: Int): Int {
