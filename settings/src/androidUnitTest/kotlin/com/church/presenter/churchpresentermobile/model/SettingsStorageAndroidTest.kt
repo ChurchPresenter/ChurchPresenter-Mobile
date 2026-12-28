@@ -1,7 +1,14 @@
 package com.church.presenter.churchpresentermobile.model
 
+import android.content.Context
+import android.content.SharedPreferences
 import com.church.presenter.churchpresentermobile.network.ApiConstants
+import com.church.presenter.churchpresentermobile.testutil.FakePreferences
 import com.church.presenter.churchpresentermobile.testutil.RecordingContext
+import com.church.presenter.churchpresentermobile.tv.SourceKind
+import com.church.presenter.churchpresentermobile.tv.TvSource
+import io.mockk.every
+import io.mockk.mockk
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -18,6 +25,10 @@ class SettingsStorageAndroidTest {
         initSettingsContext(context)
         return AndroidSettingsStorage()
     }
+
+    private fun RecordingContext.backedUp() = getSharedPreferences("church_presenter_prefs", 0) as FakePreferences
+
+    private fun RecordingContext.deviceOnly() = getSharedPreferences(DEVICE_ONLY_PREFS_NAME, 0) as FakePreferences
 
     @Test
     fun `the application context is kept, not the one that was passed`() {
@@ -75,16 +86,82 @@ class SettingsStorageAndroidTest {
     }
 
     @Test
-    fun `everything lands in the one shared preference file`() {
-        // The same file FirebasePushService writes the FCM token into; a second
-        // file here would split the app's settings across two stores.
+    fun `an ordinary setting lands in the file that is backed up`() {
         val context = RecordingContext()
         val storage = storageOver(context)
 
         storage.putString("a", "1")
         storage.putInt("b", 2)
 
-        assertEquals(setOf("church_presenter_prefs"), context.preferenceFiles.keys)
+        assertEquals(mapOf<String, Any?>("a" to "1", "b" to 2), context.backedUp().values)
+        assertTrue(context.deviceOnly().values.isEmpty())
+    }
+
+    @Test
+    fun `no secret is written to the file that is backed up`() {
+        val context = RecordingContext()
+        val settings = AppSettings(storageOver(context))
+
+        settings.apiKey = "secret-api"
+        settings.qaPassword = "secret-qa"
+        settings.fcmToken = "secret-push"
+        settings.calendarSyncJson = """{"deviceToken":"secret-calendar"}"""
+        settings.relayClientKey = "secret-relay"
+        settings.tvLastSource = TvSource("Hall", "10.0.0.5", 8765, SourceKind.DESKTOP, apiKey = "secret-tv")
+        val deviceId = settings.deviceId
+
+        val backedUp = context.backedUp().values.values.map { it.toString() }
+        assertTrue(backedUp.none { "secret" in it || deviceId in it }, "backed up: $backedUp")
+        assertEquals("secret-api", settings.apiKey)
+        assertEquals("secret-tv", settings.tvLastSource?.apiKey)
+    }
+
+    @Test
+    fun `an update moves the secrets out of the backed-up file and keeps them`() {
+        val context = RecordingContext()
+        context.backedUp().values += mapOf("api_key" to "old-key", "device_id" to "id-1", "server_host" to "10.0.0.5")
+
+        val storage = storageOver(context)
+
+        assertEquals("old-key", storage.getString("api_key", ""))
+        assertEquals("id-1", storage.getString("device_id", ""))
+        assertEquals(mapOf<String, Any?>("server_host" to "10.0.0.5"), context.backedUp().values)
+    }
+
+    @Test
+    fun `an update does not put an old push token over a newer one`() {
+        // The push service can write a new token before any AppSettings has been made.
+        val context = RecordingContext()
+        context.backedUp().values["fcm_token"] = "old"
+        context.deviceOnly().values["fcm_token"] = "new"
+
+        val storage = storageOver(context)
+
+        assertEquals("new", storage.getString("fcm_token", ""))
+        assertFalse(context.backedUp().contains("fcm_token"))
+    }
+
+    @Test
+    fun `a move that cannot be saved leaves the secrets where they were`() {
+        val backedUp = FakePreferences().apply { values["api_key"] = "old-key" }
+        val editor = mockk<SharedPreferences.Editor> {
+            every { putString(any(), any()) } returns this@mockk
+            every { commit() } returns false
+        }
+        val unwritable = mockk<SharedPreferences> {
+            every { contains(any()) } returns false
+            every { edit() } returns editor
+        }
+        val context = mockk<Context> {
+            every { applicationContext } returns this@mockk
+            every { getSharedPreferences("church_presenter_prefs", any()) } returns backedUp
+            every { getSharedPreferences(DEVICE_ONLY_PREFS_NAME, any()) } returns unwritable
+        }
+        initSettingsContext(context)
+
+        AndroidSettingsStorage()
+
+        assertEquals("old-key", backedUp.values["api_key"])
     }
 
     @Test

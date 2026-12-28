@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 12 and newer: what stays out of a cloud backup and a phone-to-phone transfer.
+    Everything else goes. Keep in step with backup_rules.xml, which older versions read.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="church_presenter_device_only.xml"/>
+        <!-- Firebase Messaging's own copy of the push token. -->
+        <exclude domain="sharedpref" path="com.google.android.gms.appid.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="church_presenter_device_only.xml"/>
+        <!-- Firebase Messaging's own copy of the push token. -->
+        <exclude domain="sharedpref" path="com.google.android.gms.appid.xml"/>
+    </device-transfer>
+</data-extraction-rules>
