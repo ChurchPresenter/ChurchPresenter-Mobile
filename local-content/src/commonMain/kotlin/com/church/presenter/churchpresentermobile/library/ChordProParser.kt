@@ -66,22 +66,95 @@ object ChordProParser {
      *   the file name, which is usually right.
      */
     fun parse(text: String, id: String, fallbackTitle: String = ""): LocalSong {
-        var title = ""
-        var subtitle = ""
-        var artist = ""
-        var number = ""
-        var book = ""
-        var copyright = ""
+        val song = SongReader()
+        text.lineSequence().forEach { song.read(it) }
+        return song.finish(id, fallbackTitle)
+    }
 
-        val sections = mutableListOf<LocalSongSection>()
-        val buffer = StringBuilder()
-        var currentType = SectionType.VERSE
+    /** What has been read of one song, a line at a time. */
+    private class SongReader {
+        private var title = ""
+        private var subtitle = ""
+        private var artist = ""
+        private var number = ""
+        private var book = ""
+        private var copyright = ""
+
+        private val sections = mutableListOf<LocalSongSection>()
+        private val buffer = StringBuilder()
+        private var currentType = SectionType.VERSE
+
         // Non-null while inside an explicit {soc}…{eoc} block, which suppresses
         // the blank-line splitting so a chorus with a gap stays one section.
-        var explicitType: SectionType? = null
-        var pendingLabel: String? = null
+        private var explicitType: SectionType? = null
+        private var pendingLabel: String? = null
 
-        fun flush() {
+        fun read(rawLine: String) {
+            val directive = directivePattern.find(rawLine)
+            if (directive != null) {
+                readDirective(key = directive.groupValues[1].lowercase(), value = directive.groupValues[2].trim())
+            } else {
+                readLyric(chordPattern.replace(rawLine, "").trimEnd())
+            }
+        }
+
+        fun finish(id: String, fallbackTitle: String): LocalSong {
+            flush()
+            return LocalSong(
+                id = id,
+                number = number,
+                title = listOf(title, fallbackTitle).firstOrNull { it.isNotBlank() }.orEmpty(),
+                author = listOf(artist, subtitle).firstOrNull { it.isNotBlank() },
+                bookName = book.takeIf { it.isNotBlank() },
+                copyright = copyright.takeIf { it.isNotBlank() },
+                sections = sections.filter { it.text.isNotBlank() },
+            )
+        }
+
+        private fun readDirective(key: String, value: String) {
+            when (key) {
+                in sectionStarts -> {
+                    flush()
+                    explicitType = sectionStarts.getValue(key)
+                    if (value.isNotEmpty()) pendingLabel = value
+                }
+
+                in sectionEnds -> {
+                    flush()
+                    explicitType = null
+                    currentType = SectionType.VERSE
+                }
+
+                "title", "t" -> title = value
+                "subtitle", "st" -> subtitle = value
+                "artist", "composer" -> artist = value
+                "album", "book", "songbook" -> book = value
+                "number", "no" -> number = value
+                "copyright", "ccli" -> copyright = value
+
+                // A free-standing comment usually names the part that follows.
+                "comment", "c", "ci" -> {
+                    flush()
+                    pendingLabel = value.takeIf { it.isNotEmpty() }
+                    currentType = typeFromLabel(value)
+                }
+
+                // Anything else (key, tempo, tab settings) is not projected.
+                else -> Unit
+            }
+        }
+
+        private fun readLyric(line: String) {
+            // A blank line separates stanzas — unless an explicit block owns them.
+            if (line.isBlank() && explicitType == null) {
+                flush()
+            } else if (line.isNotBlank() || buffer.isNotEmpty()) {
+                if (buffer.isNotEmpty()) buffer.append('\n')
+                buffer.append(line)
+            }
+        }
+
+        private fun flush() {
             val body = buffer.toString().trim()
             buffer.clear()
             if (body.isEmpty()) return
@@ -92,67 +165,6 @@ object ChordProParser {
             )
             pendingLabel = null
         }
-
-        text.lineSequence().forEach { rawLine ->
-            val directive = directivePattern.find(rawLine)
-            if (directive != null) {
-                val key = directive.groupValues[1].lowercase()
-                val value = directive.groupValues[2].trim()
-
-                when {
-                    key in sectionStarts -> {
-                        flush()
-                        explicitType = sectionStarts.getValue(key)
-                        if (value.isNotEmpty()) pendingLabel = value
-                    }
-
-                    key in sectionEnds -> {
-                        flush()
-                        explicitType = null
-                        currentType = SectionType.VERSE
-                    }
-
-                    key == "title" || key == "t" -> title = value
-                    key == "subtitle" || key == "st" -> subtitle = value
-                    key == "artist" || key == "composer" -> artist = value
-                    key == "album" || key == "book" || key == "songbook" -> book = value
-                    key == "number" || key == "no" -> number = value
-                    key == "copyright" || key == "ccli" -> copyright = value
-
-                    // A free-standing comment usually names the part that follows.
-                    key == "comment" || key == "c" || key == "ci" -> {
-                        flush()
-                        pendingLabel = value.takeIf { it.isNotEmpty() }
-                        currentType = typeFromLabel(value)
-                    }
-
-                    // Anything else (key, tempo, tab settings) is not projected.
-                    else -> Unit
-                }
-                return@forEach
-            }
-
-            val line = chordPattern.replace(rawLine, "").trimEnd()
-
-            // A blank line separates stanzas — unless an explicit block owns them.
-            if (line.isBlank() && explicitType == null) {
-                flush()
-            } else if (line.isNotBlank() || buffer.isNotEmpty()) {
-                if (buffer.isNotEmpty()) buffer.append('\n')
-                buffer.append(line)
-            }
-        }
-        flush()
-
-        return LocalSong(
-            id = id,
-            number = number,
-            title = listOf(title, fallbackTitle).firstOrNull { it.isNotBlank() }.orEmpty(),
-            author = listOf(artist, subtitle).firstOrNull { it.isNotBlank() },
-            bookName = book.takeIf { it.isNotBlank() },
-            copyright = copyright.takeIf { it.isNotBlank() },
-            sections = sections.filter { it.text.isNotBlank() },
-        )
     }
 
     /** True when [text] looks like ChordPro — used to pick a parser for a dropped file. */
