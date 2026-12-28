@@ -150,7 +150,8 @@ internal fun phoneLiveStates(
                     EnvelopeOutcome.Ignore -> Unit
                 }
             }
-        }.onFailure { Logger.d(TAG, "connection to ${source.liveUrl} failed: ${it.message}") }
+            // Not the message: a timeout's names the address, which can carry the API key.
+        }.onFailure { Logger.d(TAG, "connection to ${source.host} failed: ${it::class.simpleName}") }
         send(LiveState.Lost(lastSlide))
         delay(waitMs)
         waitMs = nextReconnectDelay(waitMs)

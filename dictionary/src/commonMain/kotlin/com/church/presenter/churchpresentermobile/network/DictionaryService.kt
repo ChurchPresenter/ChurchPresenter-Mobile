@@ -120,14 +120,12 @@ class DictionaryService(
     /** Sends the entry to the presenter window immediately (requires desktop approval). */
     suspend fun projectEntry(entry: StrongsEntry): Result<Unit> = apiRunCatching {
         val payload = json.encodeToString(entry.toProjectRequest())
-        Logger.d(TAG, "projectEntry ▶ WS project  payload=$payload")
         wsService.sendAction(WsMessageType.PROJECT, payload).getOrThrow()
     }.onFailure { e -> Logger.e(TAG, "projectEntry — FAILED: ${e.message}", e) }
 
     /** Adds the entry to the schedule list (does not go live). */
     suspend fun addEntryToSchedule(entry: StrongsEntry): Result<Unit> = apiRunCatching {
         val payload = json.encodeToString(entry.toProjectRequest())
-        Logger.d(TAG, "addEntryToSchedule ▶ WS add_to_schedule  payload=$payload")
         wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
     }.onFailure { e -> Logger.e(TAG, "addEntryToSchedule — FAILED: ${e.message}", e) }
 

@@ -23,7 +23,7 @@ import com.church.presenter.churchpresentermobile.strings.R as StringsR
 open class FirebasePushService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
-        Logger.d(TAG, "FCM token refreshed: $token")
+        Logger.d(TAG, "FCM token refreshed")
         // Persist the token using the same SharedPreferences file as AppSettings
         applicationContext
             .getSharedPreferences(PREFS_NAME, MODE_PRIVATE)

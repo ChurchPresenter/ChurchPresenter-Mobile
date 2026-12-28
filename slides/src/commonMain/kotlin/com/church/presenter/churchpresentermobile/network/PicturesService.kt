@@ -20,10 +20,6 @@ import kotlinx.serialization.json.Json
 
 private const val TAG = "PicturesService"
 
-/** How much of a response body the debug log shows. */
-private const val BODY_LOG_CHARS = 300
-private const val UPLOAD_BODY_LOG_CHARS = 200
-
 private val json = Json {
     ignoreUnknownKeys = true
     isLenient = true
@@ -42,10 +38,6 @@ class PicturesService(
     private val uploadClient: HttpClient = createActionHttpClient(),
 ) {
 
-    init {
-        Logger.d(TAG, "PicturesService created — baseUrl=${settings.apiBaseUrl}")
-    }
-
     /**
      * Fetches a pictures folder from the API.
      *
@@ -63,9 +55,7 @@ class PicturesService(
         Logger.d(TAG, "getPictures — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
-            Logger.d(TAG, "getPictures — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getPictures — raw body (first 300 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val folder = json.decodeFromString<PicturesFolder>(raw)
             // Thumbnail URLs are root-relative — prefix with scheme+host+port only (not /api)
@@ -102,10 +92,6 @@ class PicturesService(
             val payload = json.encodeToString(
                 PictureSelectRequest(folderId = folderId, fileName = fileName, index = indexFallback),
             )
-            Logger.d(
-                TAG,
-                "selectPicture ▶ WS select_picture  folderId=$folderId  index=$indexFallback  payload=$payload",
-            )
             wsService.sendAction(WsMessageType.SELECT_PICTURE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e ->
             Logger.e(TAG, "selectPicture — FAILED: ${e.message}", e)
@@ -114,7 +100,6 @@ class PicturesService(
 
     /** Tells the presenter to clear the display (show nothing) via WebSocket clear. */
     suspend fun clearDisplay(): Result<Unit> {
-        Logger.d(TAG, "clearDisplay ▶ WS clear")
         return apiRunCatching {
             wsService.sendAction(WsMessageType.CLEAR, "", fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e) }
@@ -134,7 +119,6 @@ class PicturesService(
                     PictureSchedulePayload(folderId = folderId, imageIndex = imageIndex, displayText = displayText),
                 ),
             )
-            Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "addToSchedule — FAILED: ${e.message}", e) }
     }
@@ -172,7 +156,6 @@ class PicturesService(
                 }
             }
             val raw = response.bodyAsText()
-            Logger.d(TAG, "uploadPhoto ◀ status=${response.status}  body=${raw.take(UPLOAD_BODY_LOG_CHARS)}")
             response.ensureSuccess(raw)
             json.decodeFromString<UploadPhotoResponse>(raw)
         }.onFailure { e -> Logger.e(TAG, "uploadPhoto — FAILED: ${e.message}", e) }
@@ -185,7 +168,6 @@ class PicturesService(
     }
 
     fun closeClient() {
-        Logger.d(TAG, "closeClient")
         client.close()
         uploadClient.close()
     }

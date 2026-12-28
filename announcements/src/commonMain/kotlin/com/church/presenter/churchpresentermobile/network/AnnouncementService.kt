@@ -25,14 +25,12 @@ class AnnouncementService(
     /** Adds the announcement/timer to the desktop schedule (does not go live). */
     suspend fun addToSchedule(item: AnnouncementItemPayload): Result<Unit> = apiRunCatching {
         val payload = json.encodeToString(AnnouncementRequest(item))
-        Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  payload=$payload")
         wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
     }.onFailure { e -> Logger.e(TAG, "addToSchedule — FAILED: ${e.message}", e) }
 
     /** Shows the announcement/timer on the desktop screen now (requires operator approval). */
     suspend fun showOnScreen(item: AnnouncementItemPayload): Result<Unit> = apiRunCatching {
         val payload = json.encodeToString(AnnouncementRequest(item))
-        Logger.d(TAG, "showOnScreen ▶ WS project  payload=$payload")
         wsService.sendAction(WsMessageType.PROJECT, payload).getOrThrow()
     }.onFailure { e -> Logger.e(TAG, "showOnScreen — FAILED: ${e.message}", e) }
 

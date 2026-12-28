@@ -265,7 +265,6 @@ class SongsViewModel(
 
     fun loadSongs(forceReload: Boolean = false) {
         if (isDemoMode) {
-            Logger.d(TAG, "loadSongs — DEMO MODE")
             _allSongs.value = DemoData.songs
             _error.value = null
             tryOpenPendingSong()
@@ -274,11 +273,9 @@ class SongsViewModel(
         // If we already have a successful result, don't throw it away on a tab switch.
         // forceReload bypasses this guard for explicit refreshes and settings-change reloads.
         if (!forceReload && _allSongs.value.isNotEmpty() && !_isLoading.value) {
-            Logger.d(TAG, "loadSongs — already loaded (${_allSongs.value.size} songs), skipping")
             tryOpenPendingSong()
             return
         }
-        Logger.d(TAG, "loadSongs — url=${appSettings.apiBaseUrl}")
         // Set loading state synchronously so no frame can see empty data + isLoading=false
         val generation = ++loadGeneration
         _isLoading.value = true
@@ -294,7 +291,6 @@ class SongsViewModel(
                     .onFailure { e ->
                         Logger.e(TAG, "loadSongs — FAILED: ${e.message}", e)
                         if (generation != loadGeneration) {
-                            Logger.d(TAG, "loadSongs — ignoring a superseded load's failure")
                             return@onFailure
                         }
                         _error.value = "Failed to load songs: ${e.recordNetworkError(TAG, "loadSongs")}"
@@ -318,7 +314,6 @@ class SongsViewModel(
      * @param bookName Optional songbook name to narrow the match.
      */
     fun openSongByTitle(title: String, bookName: String?) {
-        Logger.d(TAG, "openSongByTitle — title='$title' book='$bookName'")
         pendingOpenTitle = title
         pendingOpenBook = bookName
         tryOpenPendingSong()
@@ -358,7 +353,6 @@ class SongsViewModel(
         _detailError.value = null
         Analytics.logEvent(AnalyticsEvent.SONG_OPENED)
         if (isDemoMode) {
-            Logger.d(TAG, "openSongDetail — DEMO MODE for ${song.number}")
             val demoDetail = DemoData.getSongDetail(song.number)
             _songDetail.value = demoDetail
             val deck = SlideDeckBuilder.fromSong(song, demoDetail)
@@ -373,10 +367,6 @@ class SongsViewModel(
                     _songDetail.value = loaded.detail
                     loadedDeck = loaded.deck
                     presenter?.loadDeck(loaded.deck)
-                    Logger.d(
-                        TAG,
-                        "openSongDetail — loaded detail for ${song.number}, verses=${loaded.detail.allVerses.size}",
-                    )
                 }
                 .onFailure { e ->
                     _detailError.value = "Failed to load song details: ${e.recordNetworkError(TAG, "openSongDetail")}"
@@ -385,9 +375,7 @@ class SongsViewModel(
             _isLoadingDetail.value = false
 
             // Also send the select notification
-            Logger.d(TAG, "openSongDetail — firing selectSong for ${song.number}")
             songService.selectSong(song)
-                .onSuccess { Logger.d(TAG, "selectSong — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "selectSong — FAILED: ${e.message}", e)
                     _error.value = "Failed to select song: ${e.recordNetworkError(TAG, "selectSong")}"
@@ -443,13 +431,10 @@ class SongsViewModel(
             _selectedVerseIndex.value = null
             Analytics.logEvent(AnalyticsEvent.SONG_DISPLAY_CLEARED)
             if (isDemoMode) {
-                Logger.d(TAG, "toggleProjecting OFF — DEMO MODE, skipping clear API call")
                 return
             }
-            Logger.d(TAG, "toggleProjecting OFF — firing clearDisplay")
             requests.launch(viewModelScope, DesktopRequest.PROJECT) {
                 songService.clearDisplay()
-                    .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                     .onFailure { e ->
                         Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
                         e.recordNetworkError(TAG, "toggleProjecting/clearDisplay")
@@ -464,15 +449,12 @@ class SongsViewModel(
             return
         }
         if (isDemoMode) {
-            Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success for ${song.number}")
             _toastEvent.value = ToastEvent.SongLive
             return
         }
-        Logger.d(TAG, "toggleProjecting — firing projectSong for ${song.number}")
         requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             songService.projectSong(song)
                 .onSuccess {
-                    Logger.d(TAG, "projectSong — success")
                     Analytics.logEvent(AnalyticsEvent.SONG_PROJECTED)
                     ReviewPrompt.recordProjection(appSettings)
                     _toastEvent.value = ToastEvent.SongLive
@@ -497,7 +479,6 @@ class SongsViewModel(
     private fun projectLocally(presenter: StandaloneEngine) {
         val deck = loadedDeck
         if (deck == null) {
-            Logger.d(TAG, "projectLocally — nothing loaded yet, ignoring")
             return
         }
         presenter.present(deck, _selectedVerseIndex.value ?: 0)
@@ -505,7 +486,6 @@ class SongsViewModel(
         Analytics.logEvent(AnalyticsEvent.SONG_PROJECTED)
         ReviewPrompt.recordProjection(appSettings)
         _toastEvent.value = ToastEvent.SongLive
-        Logger.d(TAG, "projectLocally — projected ${deck.slides.size} slides")
     }
 
     /** Clears the desktop display without toggling projection mode off. */
@@ -514,13 +494,10 @@ class SongsViewModel(
         _selectedVerseIndex.value = null
         Analytics.logEvent(AnalyticsEvent.SONG_DISPLAY_CLEARED)
         if (isDemoMode) {
-            Logger.d(TAG, "clearDisplay — DEMO MODE")
             return
         }
-        Logger.d(TAG, "clearDisplay — firing clear")
         viewModelScope.launch {
             songService.clearDisplay()
-                .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
                     e.recordNetworkError(TAG, "clearDisplay")
@@ -538,7 +515,6 @@ class SongsViewModel(
             return
         }
         if (isDemoMode) {
-            Logger.d(TAG, "addSongToSchedule — DEMO MODE, simulating success for ${song.number} / ${song.title}")
             _toastEvent.value = ToastEvent.SongAddedToSchedule(song.title)
             _scheduleAdded.value = true
             _scheduleRefreshTrigger.value++
@@ -556,11 +532,9 @@ class SongsViewModel(
             _scheduleRefreshTrigger.value++
             return
         }
-        Logger.d(TAG, "addSongToSchedule — firing for ${song.number} / ${song.title}")
         requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             songService.addSongToSchedule(song)
                 .onSuccess {
-                    Logger.d(TAG, "addSongToSchedule — success")
                     Analytics.logEvent(AnalyticsEvent.SONG_ADDED_TO_SCHEDULE)
                     _toastEvent.value = ToastEvent.SongAddedToSchedule(song.title)
                     _scheduleAdded.value = true
@@ -577,11 +551,9 @@ class SongsViewModel(
 
     fun onSettingsSaved(settingsSaveToken: Int = 0) {
         if (settingsSaveToken > 0 && settingsSaveToken == lastSettingsSaveToken) {
-            Logger.d(TAG, "onSettingsSaved — token $settingsSaveToken already processed, skipping")
             return
         }
         lastSettingsSaveToken = settingsSaveToken
-        Logger.d(TAG, "onSettingsSaved — new url=${appSettings.apiBaseUrl}")
         // Mark as loading immediately so the UI never sees empty-data + isLoading=false.
         // _allSongs is intentionally NOT cleared here — old songs remain visible while
         // the new server's songs load, preventing a "no songs" flash.
@@ -616,14 +588,11 @@ class SongsViewModel(
             mapOf(AnalyticsParam.VERSE_INDEX to index.toString()),
         )
         if (isDemoMode) {
-            Logger.d(TAG, "selectVerse — DEMO MODE, skipping API call")
             return
         }
         val song = _selectedSong.value ?: return
-        Logger.d(TAG, "selectVerse — firing for ${song.number} section=$index bookName=${song.bookName}")
         viewModelScope.launch {
             songService.selectVerse(song.number, index)
-                .onSuccess { Logger.d(TAG, "selectVerse — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "selectVerse — FAILED: ${e.message}", e)
                     _error.value = "Failed to select verse: ${e.recordNetworkError(TAG, "selectVerse")}"

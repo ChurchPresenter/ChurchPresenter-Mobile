@@ -14,9 +14,6 @@ import kotlinx.serialization.json.decodeFromJsonElement
 
 private const val TAG = "ScheduleService"
 
-/** How much of a response body the debug log shows. */
-private const val BODY_LOG_CHARS = 500
-
 private val lenientJson = Json {
     ignoreUnknownKeys = true
     isLenient = true
@@ -31,10 +28,6 @@ class ScheduleService(
     private val settings: AppSettings,
     private val client: HttpClient = createHttpClient(),
 ) {
-    init {
-        Logger.d(TAG, "ScheduleService created — baseUrl=${settings.apiBaseUrl}")
-    }
-
     /**
      * Fetches the schedule items from the server.
      *
@@ -46,9 +39,7 @@ class ScheduleService(
         Logger.d(TAG, "getSchedule — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
-            Logger.d(TAG, "getSchedule — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getSchedule — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
 
             // Parse flexibly: the endpoint may return a bare array or a wrapper object
@@ -76,7 +67,6 @@ class ScheduleService(
 
     /** Releases the underlying HTTP client. Call when the owning ViewModel is cleared. */
     fun closeClient() {
-        Logger.d(TAG, "closeClient — closing HTTP client")
         client.close()
     }
 }

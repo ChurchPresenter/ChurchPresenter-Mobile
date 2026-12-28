@@ -41,7 +41,6 @@ object AppModeHolder {
      */
     fun init(settings: AppSettings) {
         _mode.value = settings.appMode
-        Logger.d(TAG, "init — mode=${_mode.value}")
     }
 
     /** Persists and publishes a new mode. */

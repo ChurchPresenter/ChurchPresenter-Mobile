@@ -21,9 +21,6 @@ import kotlinx.serialization.json.Json
 
 private const val TAG = "BibleService"
 
-/** How much of a response body the debug log shows. */
-private const val BODY_LOG_CHARS = 500
-
 /** Lenient JSON parser — ignores unknown keys and is tolerant of malformed input. */
 private val json = Json {
     ignoreUnknownKeys = true
@@ -40,13 +37,6 @@ class BibleService(
     private val wsService: WsSender,
     private val client: HttpClient = createHttpClient(),
 ) : BibleReader, DictionaryBible {
-    init {
-        Logger.d(
-            TAG,
-            "BibleService created — host=${settings.host} port=${settings.port} baseUrl=${settings.apiBaseUrl}",
-        )
-    }
-
     /**
      * Fetches the list of available Bible books from the server.
      */
@@ -55,10 +45,8 @@ class BibleService(
         Logger.d(TAG, "getBooks — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
-            Logger.d(TAG, "getBooks — HTTP status: ${httpResponse.status}")
             // Read body once as text — avoids double-read and works regardless of Content-Type
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getBooks — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val response = json.decodeFromString<BibleBooksResponse>(raw)
             val books = response.allBooks
@@ -87,9 +75,7 @@ class BibleService(
                 parameter("chapter", chapter)
                 applyApiKey()
             }
-            Logger.d(TAG, "getChapter — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getChapter — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val response = json.decodeFromString<BibleChapterResponse>(raw)
             val verses = response.allVerses
@@ -103,7 +89,6 @@ class BibleService(
     private fun io.ktor.client.request.HttpRequestBuilder.applyApiKey() {
         val key = settings.apiKey
         if (key.isNotBlank()) {
-            Logger.d(TAG, "applyApiKey — adding ${ApiConstants.API_KEY_HEADER} header")
             header(ApiConstants.API_KEY_HEADER, key)
         }
         identifyDevice(settings)
@@ -142,7 +127,6 @@ class BibleService(
                     bookId = bookId,
                 ),
             )
-            Logger.d(TAG, "selectBibleVerse ▶ WS select_bible_verse  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_BIBLE_VERSE, payload, fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e) }
     }
@@ -151,7 +135,6 @@ class BibleService(
      * Tells the presenter to clear the display (show nothing) via WebSocket clear.
      */
     suspend fun clearDisplay(): Result<Unit> {
-        Logger.d(TAG, "clearDisplay ▶ WS clear")
         return apiRunCatching {
             wsService.sendAction(WsMessageType.CLEAR, "", fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e) }
@@ -162,7 +145,6 @@ class BibleService(
      * current verse even as the user browses other verses on mobile.
      */
     suspend fun setBibleHold(hold: Boolean): Result<Unit> {
-        Logger.d(TAG, "setBibleHold ▶ WS bible_hold hold=$hold")
         return apiRunCatching {
             wsService.sendAction(WsMessageType.BIBLE_HOLD, """{"hold":$hold}""", fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "setBibleHold — FAILED: ${e.message}", e) }
@@ -194,7 +176,6 @@ class BibleService(
                     ),
                 ),
             )
-            Logger.d(TAG, "projectBibleVerse ▶ WS project  payload=$payload")
             wsService.sendAction(WsMessageType.PROJECT, payload).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "projectBibleVerse — FAILED: ${e.message}", e) }
     }
@@ -252,14 +233,12 @@ class BibleService(
                     ),
                 ),
             )
-            Logger.d(TAG, "addBibleToSchedule ▶ WS add_to_schedule  verseRange=$verseRange  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "addBibleToSchedule — FAILED: ${e.message}", e) }
     }
 
     /** Releases the underlying HTTP client. Call when the owning ViewModel is cleared. */
     override fun closeClient() {
-        Logger.d(TAG, "closeClient — closing HTTP client")
         client.close()
     }
 }

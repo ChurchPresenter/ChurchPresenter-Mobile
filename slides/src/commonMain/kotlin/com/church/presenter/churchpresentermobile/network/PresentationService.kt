@@ -21,10 +21,6 @@ import kotlinx.serialization.json.Json
 
 private const val TAG = "PresentationService"
 
-/** How much of a response body the debug log shows. */
-private const val BODY_LOG_CHARS = 500
-private const val UPLOAD_BODY_LOG_CHARS = 300
-
 /** Lenient JSON parser — ignores unknown keys and is tolerant of malformed input. */
 private val json = Json {
     ignoreUnknownKeys = true
@@ -45,10 +41,6 @@ class PresentationService(
     private val uploadClient: HttpClient = createActionHttpClient(),
 ) {
 
-    init {
-        Logger.d(TAG, "PresentationService created — baseUrl=${settings.apiBaseUrl}")
-    }
-
     /**
      * Fetches a single presentation by its ID from GET /api/presentations/{id}.
      * Used when navigating from a schedule item.
@@ -60,9 +52,7 @@ class PresentationService(
         Logger.d(TAG, "getPresentationById — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
-            Logger.d(TAG, "getPresentationById — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getPresentationById — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             val imageBase = "http://${settings.host}:${settings.port}"
             val presentation = json.decodeFromString<Presentation>(raw)
@@ -87,9 +77,7 @@ class PresentationService(
         Logger.d(TAG, "getPresentations — requesting URL: $url")
         return apiRunCatching {
             val httpResponse = client.get(url) { applyApiKey() }
-            Logger.d(TAG, "getPresentations — HTTP status: ${httpResponse.status}")
             val raw = httpResponse.bodyAsText()
-            Logger.d(TAG, "getPresentations — raw body (first 500 chars): ${raw.take(BODY_LOG_CHARS)}")
             httpResponse.ensureSuccess(raw)
             // Thumbnail URLs are root-relative (e.g. /api/presentations/…/slides/0),
             // so prefix with scheme+host+port only — NOT apiBaseUrl which already appends /api.
@@ -120,7 +108,6 @@ class PresentationService(
     suspend fun selectPresentation(id: String, slideIndex: Int): Result<String> {
         return apiRunCatching {
             val payload = json.encodeToString(SelectSlideWsPayload(id = id, index = slideIndex))
-            Logger.d(TAG, "selectPresentation ▶ WS select_slide  id=$id  slideIndex=$slideIndex  payload=$payload")
             wsService.sendAction(WsMessageType.SELECT_SLIDE, payload, fireAndForget = true).getOrThrow()
             "ok"
         }.onFailure { e ->
@@ -138,7 +125,6 @@ class PresentationService(
 
     /** Tells the presenter to clear the display (show nothing) via WebSocket clear. */
     suspend fun clearDisplay(): Result<Unit> {
-        Logger.d(TAG, "clearDisplay ▶ WS clear")
         return apiRunCatching {
             wsService.sendAction(WsMessageType.CLEAR, "", fireAndForget = true).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e) }
@@ -158,7 +144,6 @@ class PresentationService(
                     ),
                 ),
             )
-            Logger.d(TAG, "addToSchedule ▶ WS add_to_schedule  id=${presentation.displayId}  payload=$payload")
             wsService.sendAction(WsMessageType.ADD_TO_SCHEDULE, payload).getOrThrow()
         }.onFailure { e -> Logger.e(TAG, "addToSchedule — FAILED: ${e.message}", e) }
     }
@@ -207,7 +192,6 @@ class PresentationService(
                 }
             }
             val raw = response.bodyAsText()
-            Logger.d(TAG, "uploadPresentation ◀ status=${response.status}  body=${raw.take(UPLOAD_BODY_LOG_CHARS)}")
             response.ensureSuccess(raw)
             // Parse leniently: accept {"ok":true} with no id/name (both are nullable)
             runCatching { json.decodeFromString<UploadPresentationResponse>(raw) }
@@ -217,7 +201,6 @@ class PresentationService(
 
     /** Releases the underlying HTTP client. Call when the owning ViewModel is cleared. */
     fun closeClient() {
-        Logger.d(TAG, "closeClient — closing HTTP client")
         client.close()
         uploadClient.close()
     }

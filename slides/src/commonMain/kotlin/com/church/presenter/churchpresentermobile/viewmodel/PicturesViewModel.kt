@@ -111,12 +111,10 @@ class PicturesViewModel(
         if (!AppModeHolder.hasDesktop && !isDemoMode) return
 
         if (isDemoMode) {
-            Logger.d(TAG, "loadPictures — DEMO MODE folderId=$folderId")
             _folder.value = DemoData.picturesFolder
             _error.value = null
             return
         }
-        Logger.d(TAG, "loadPictures — url=${appSettings.apiBaseUrl} folderId=$folderId")
         viewModelScope.launch {
             _isLoading.value = true
             _error.value = null
@@ -156,7 +154,6 @@ class PicturesViewModel(
      * had already been cleared by [onPendingScrollHandled]).
      */
     fun navigateTo(folderId: String?, imageIndex: Int?) {
-        Logger.d(TAG, "navigateTo — folderId=$folderId imageIndex=$imageIndex")
         if (isDemoMode) {
             _folder.value = DemoData.picturesFolder
             _pendingScrollIndex.value = imageIndex
@@ -213,13 +210,10 @@ class PicturesViewModel(
         _isProjecting.value = true
         Analytics.logEvent(AnalyticsEvent.PICTURE_SELECTED)
         if (isDemoMode) {
-            Logger.d(TAG, "selectPicture — DEMO MODE folderId=$folderId fileName=${image.fileName}")
             return
         }
-        Logger.d(TAG, "selectPicture — folderId=$folderId fileName=${image.fileName} index=${image.index}")
         requests.launch(viewModelScope, DesktopRequest.PROJECT) {
             picturesService.selectPicture(folderId, image.fileName, image.index)
-                .onSuccess { Logger.d(TAG, "selectPicture — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "selectPicture — FAILED: ${e.message}", e)
                     _error.value = "Failed to select picture: ${e.recordNetworkError(TAG, "selectPicture")}"
@@ -235,12 +229,10 @@ class PicturesViewModel(
         // the same image and Add-to-Schedule still has a target.
         _scheduleAdded.value = false
         if (isDemoMode) {
-            Logger.d(TAG, "clearDisplay — DEMO MODE")
             return
         }
         requests.launch(viewModelScope, DesktopRequest.PROJECT) {
             picturesService.clearDisplay()
-                .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                 .onFailure { e -> Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e) }
         }
     }
@@ -252,16 +244,13 @@ class PicturesViewModel(
         val folderId = folder.folderId ?: return
         val label = image.fileName ?: "Image ${image.index}"
         if (isDemoMode) {
-            Logger.d(TAG, "addToSchedule — DEMO MODE folderId=$folderId fileName=${image.fileName}")
             _scheduleAdded.value = true
             _scheduleRefreshTrigger.value++
             return
         }
-        Logger.d(TAG, "addToSchedule — folderId=$folderId index=${image.index} label=$label")
         requests.launch(viewModelScope, DesktopRequest.SCHEDULE) {
             picturesService.addToSchedule(folderId, image.index, label)
                 .onSuccess {
-                    Logger.d(TAG, "addToSchedule — success")
                     _scheduleAdded.value = true
                     _scheduleRefreshTrigger.value++
                     Analytics.logEvent(AnalyticsEvent.PICTURE_ADDED_TO_SCHEDULE)
@@ -324,16 +313,10 @@ class PicturesViewModel(
                 _uploadProgress.value = (photoIndex + 1).toFloat() / photos.size.toFloat()
             }
             lastUploaded?.let { uploaded ->
-                Logger.d(
-                    TAG,
-                    "uploadDevicePhotos — projecting folderId=${uploaded.folderId} " +
-                        "fileName=${uploaded.fileName} index=${uploaded.imageIndex}",
-                )
                 _isProjecting.value = true
                 // Track the selected image so Cast button can re-project it
                 _selectedImage.value = PictureImage(index = uploaded.imageIndex, fileName = uploaded.fileName)
                 picturesService.selectPicture(uploaded.folderId, uploaded.fileName, uploaded.imageIndex)
-                    .onSuccess { Logger.d(TAG, "uploadDevicePhotos — selectPicture success") }
                     .onFailure { e ->
                         Logger.e(TAG, "uploadDevicePhotos — selectPicture FAILED: ${e.message}", e)
                         _error.value = "Uploaded but failed to project: ${e.toFriendlyNetworkMessage()}"
@@ -361,7 +344,6 @@ class PicturesViewModel(
 
     /** Rebuilds the service with updated settings and reloads. */
     fun onSettingsSaved() {
-        Logger.d(TAG, "onSettingsSaved — new url=${appSettings.apiBaseUrl}")
         picturesService.closeClient()
         picturesService = serviceFactory(appSettings)
         _folder.value = null

@@ -314,7 +314,6 @@ class ServerEventService(
             // Wait for the connection to be ready before each attempt (handles first-launch,
             // reconnect races, and connection drops that occur while queued behind actionMutex).
             if (!connectionReady.value) {
-                Logger.d(TAG, "sendAction — waiting for WebSocket connection (attempt ${attempt + 1})…")
                 wake.trySend(Unit)
                 try {
                     withTimeout(WS_CONNECTION_TIMEOUT_MS) {
@@ -336,7 +335,6 @@ class ServerEventService(
                 val envelope = json.encodeToString(
                     WsOutboundMessage(type = type, payload = payloadJson),
                 )
-                Logger.d(TAG, "sendAction ▶ sending frame: ${envelope.take(300)}")
 
                 if (fireAndForget) {
                     try {
@@ -349,7 +347,6 @@ class ServerEventService(
                         throw e
                     }
                     delivered = true
-                    Logger.d(TAG, "sendAction ◀ fire-and-forget completed  type=$type")
                 } else {
                     // Approval-gated: serialise so only one action waits at a time
                     actionMutex.withLock {
@@ -655,7 +652,6 @@ class ServerEventService(
 
     /** Releases the underlying WebSocket client. Call when the owning ViewModel is cleared. */
     fun closeClient() {
-        Logger.d(TAG, "closeClient")
         connectionReady.value = false
         activeSession = null
         pendingResponse?.cancel()

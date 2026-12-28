@@ -17,10 +17,6 @@ import kotlinx.serialization.json.jsonObject
 
 private const val TAG = "StatusService"
 
-/** How much of a response body the debug log shows. */
-private const val STATUS_BODY_LOG_CHARS = 300
-private const val PROBE_BODY_LOG_CHARS = 200
-
 private val json = Json {
     ignoreUnknownKeys = true
     isLenient = true
@@ -73,7 +69,6 @@ class StatusService(
         return apiRunCatching {
             val response = client.get(statusUrl) { applyHeaders() }
             val raw = response.bodyAsText()
-            Logger.d(TAG, "fetchStatus — status=${response.status}  body=${raw.take(STATUS_BODY_LOG_CHARS)}")
 
             when {
                 isUnauthorized(response) -> {
@@ -128,10 +123,8 @@ class StatusService(
      */
     private suspend fun probeSongs(): StatusProbeResult {
         val songsUrl = "$baseUrl/${ApiConstants.SONGS_ENDPOINT}"
-        Logger.d(TAG, "probeSongs — GET $songsUrl")
         val response = client.get(songsUrl) { applyHeaders() }
         val raw = response.bodyAsText()
-        Logger.d(TAG, "probeSongs — status=${response.status}  body=${raw.take(PROBE_BODY_LOG_CHARS)}")
 
         if (isUnauthorized(response)) {
             return StatusProbeResult.Unauthorized(response.status.value)

@@ -307,7 +307,6 @@ class BibleViewModel(
             return
         }
         if (isDemoMode) {
-            Logger.d(TAG, "loadBooks — DEMO MODE")
             _allBooks.value = DemoData.books
             _error.value = null
             tryProcessPendingNav()
@@ -316,11 +315,9 @@ class BibleViewModel(
         // If we already have a successful result, don't throw it away on a tab switch.
         // forceReload bypasses this guard for explicit refreshes and settings-change reloads.
         if (!forceReload && _allBooks.value.isNotEmpty() && !_isLoading.value) {
-            Logger.d(TAG, "loadBooks — already loaded (${_allBooks.value.size} books), skipping")
             tryProcessPendingNav()
             return
         }
-        Logger.d(TAG, "loadBooks — url=${appSettings.apiBaseUrl}")
         // Set loading state synchronously so no frame can see empty data + isLoading=false
         _isLoading.value = true
         _error.value = null
@@ -336,7 +333,6 @@ class BibleViewModel(
                     .onFailure { e ->
                         Logger.e(TAG, "loadBooks — FAILED: ${e.message}", e)
                         if (generation != loadGeneration) {
-                            Logger.d(TAG, "loadBooks — ignoring a superseded load's failure")
                             return@onFailure
                         }
                         _error.value = "Failed to load Bible books: ${e.recordNetworkError(TAG, "loadBooks")}"
@@ -361,7 +357,6 @@ class BibleViewModel(
         chapter: Int,
         verseNumbers: Set<Int> = emptySet(),
     ) {
-        Logger.d(TAG, "navigateToBookAndChapter — $bookName $chapter verses=$verseNumbers")
         pendingNavBook = bookName
         pendingNavChapter = chapter
         pendingNavVerseNumbers = verseNumbers
@@ -403,7 +398,6 @@ class BibleViewModel(
      */
     fun selectBook(book: BibleBook) {
         val bookNumber = book.bookId ?: (_allBooks.value.indexOf(book) + 1)
-        Logger.d(TAG, "selectBook — ${book.displayName} (bookNumber=$bookNumber)")
         _selectedBook.value = book
         _selectedBookNumber.value = bookNumber
         _selectedChapter.value = null
@@ -420,7 +414,6 @@ class BibleViewModel(
     fun selectChapter(chapter: Int) {
         val book = _selectedBook.value ?: return
         val bookNumber = _selectedBookNumber.value ?: return
-        Logger.d(TAG, "selectChapter — ${book.displayName} (bookNumber=$bookNumber) chapter $chapter")
         _selectedChapter.value = chapter
         _verses.value = emptyList()
         _isProjecting.value = false
@@ -432,7 +425,6 @@ class BibleViewModel(
         Analytics.logEvent(AnalyticsEvent.BIBLE_CHAPTER_SELECTED)
 
         if (isDemoMode) {
-            Logger.d(TAG, "selectChapter — DEMO MODE, serving demo verses")
             val verses = DemoData.getVerses(book.displayName, chapter)
             _verses.value = verses
             val deck = SlideDeckBuilder.fromBibleChapter(book, chapter, verses, bibleName = catalog.activeBibleName)
@@ -529,13 +521,10 @@ class BibleViewModel(
             _projectedVerseIndex.value = null
             Analytics.logEvent(AnalyticsEvent.BIBLE_DISPLAY_CLEARED)
             if (isDemoMode) {
-                Logger.d(TAG, "toggleProjecting OFF — DEMO MODE, skipping clear API call")
                 return
             }
-            Logger.d(TAG, "toggleProjecting OFF — firing clearDisplay")
             requests.launch(viewModelScope, DesktopRequest.PROJECT) {
                 bibleService.clearDisplay()
-                    .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                     .onFailure { e ->
                         Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
                         e.recordNetworkError(TAG, "toggleProjecting/clearDisplay")
@@ -558,7 +547,6 @@ class BibleViewModel(
             presenter?.present(deck, deck.slideOfVerse(firstVerse.number, halfFor(firstSelected)) ?: firstSelected)
         }
         if (isDemoMode) {
-            Logger.d(TAG, "toggleProjecting — DEMO MODE, simulating success")
             _isProjecting.value = true
             _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
             _toastEvent.value = ToastEvent.BibleLive
@@ -566,11 +554,6 @@ class BibleViewModel(
         }
         val nums = selectedVerses.map { it.number }
         val verseRange: String? = verseRangeString(nums)
-        Logger.d(
-            TAG,
-            "toggleProjecting ON — firing selectBibleVerse " +
-                "${book.displayName} $chapter:${firstVerse.number} range=$verseRange",
-        )
         requests.launch(viewModelScope, DesktopRequest.PROJECT, onSlow = waitingForDesktop) {
             bibleService.selectBibleVerse(
                 bookName = book.displayName,
@@ -581,7 +564,6 @@ class BibleViewModel(
                 source = verseSource(),
                 bookId = book.bookId ?: 0,
             ).onSuccess {
-                Logger.d(TAG, "selectBibleVerse — success")
                 _isProjecting.value = true
                 _projectedVerseIndex.value = _selectedVerseIndices.value.minOrNull()
                 _toastEvent.value = ToastEvent.BibleLive
@@ -610,7 +592,6 @@ class BibleViewModel(
         }
         val deck = loadedDeck
         if (deck == null) {
-            Logger.d(TAG, "projectLocally — no chapter loaded yet, ignoring")
             return
         }
         val number = _verses.value.getOrNull(firstSelected)?.number
@@ -620,7 +601,6 @@ class BibleViewModel(
         _toastEvent.value = ToastEvent.BibleLive
         Analytics.logEvent(AnalyticsEvent.BIBLE_PROJECTED)
         ReviewPrompt.recordProjection(appSettings)
-        Logger.d(TAG, "projectLocally — projected verse index $firstSelected")
     }
 
     /**
@@ -631,13 +611,10 @@ class BibleViewModel(
         val newHold = !_isHolding.value
         _isHolding.value = newHold
         if (isDemoMode) {
-            Logger.d(TAG, "toggleHold — DEMO MODE, hold=$newHold")
             return
         }
-        Logger.d(TAG, "toggleHold — firing setBibleHold hold=$newHold")
         viewModelScope.launch {
             bibleService.setBibleHold(newHold)
-                .onSuccess { Logger.d(TAG, "setBibleHold — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "setBibleHold — FAILED: ${e.message}", e)
                     e.recordNetworkError(TAG, "toggleHold/setBibleHold")
@@ -653,13 +630,10 @@ class BibleViewModel(
         _projectedVerseIndex.value = null
         _isHolding.value = false
         if (isDemoMode) {
-            Logger.d(TAG, "clearDisplay — DEMO MODE")
             return
         }
-        Logger.d(TAG, "clearDisplay — firing clear")
         viewModelScope.launch {
             bibleService.clearDisplay()
-                .onSuccess { Logger.d(TAG, "clearDisplay — success") }
                 .onFailure { e ->
                     Logger.e(TAG, "clearDisplay — FAILED: ${e.message}", e)
                     e.recordNetworkError(TAG, "clearDisplay")
@@ -763,13 +737,8 @@ class BibleViewModel(
             presenter?.showSlideOf(deck, deck.slideOfVerse(verse.number, halfFor(index)) ?: index)
         }
         if (isDemoMode) {
-            Logger.d(TAG, "projectVerseAtIndex — DEMO MODE, skipping API call")
             return
         }
-        Logger.d(
-            TAG,
-            "projectVerseAtIndex — firing selectBibleVerse ${book.displayName} $chapter:${verse.number} index=$index",
-        )
         viewModelScope.launch {
             bibleService.selectBibleVerse(
                 bookName = book.displayName,
@@ -778,9 +747,7 @@ class BibleViewModel(
                 verseText = verse.displayText,
                 source = verseSource(),
                 bookId = book.bookId ?: 0,
-            ).onSuccess {
-                Logger.d(TAG, "selectBibleVerse — success")
-            }.onFailure { e ->
+            ).onFailure { e ->
                 Logger.e(TAG, "selectBibleVerse — FAILED: ${e.message}", e)
                 _toastEvent.value = ToastEvent.FailedToProjectBible(
                     e.recordNetworkError(TAG, "projectVerseAtIndex/selectBibleVerse"),
@@ -810,7 +777,6 @@ class BibleViewModel(
             "${book.displayName} $chapter:${verseRangeString(nums)}"
         }
         if (isDemoMode) {
-            Logger.d(TAG, "addToSchedule — DEMO MODE, simulating success")
             _scheduleAdded.value = true
             _scheduleRefreshTrigger.value++
             _toastEvent.value = ToastEvent.BibleAddedToSchedule(ref)
@@ -827,7 +793,6 @@ class BibleViewModel(
             _toastEvent.value = ToastEvent.BibleAddedToSchedule(ref)
             return
         }
-        Logger.d(TAG, "addToSchedule — firing addBibleToSchedule for $ref (${selectedVerses.size} verses)")
         requests.launch(viewModelScope, DesktopRequest.SCHEDULE, onSlow = waitingForDesktop) {
             bibleService.addBibleToSchedule(
                 bookName = book.displayName,
@@ -836,7 +801,6 @@ class BibleViewModel(
                 source = verseSource(),
                 bookId = book.bookId ?: 0,
             ).onSuccess {
-                Logger.d(TAG, "addBibleToSchedule — success")
                 _scheduleAdded.value = true
                 _scheduleRefreshTrigger.value++
                 _toastEvent.value = ToastEvent.BibleAddedToSchedule(ref)
@@ -889,11 +853,9 @@ class BibleViewModel(
      */
     fun onSettingsSaved(settingsSaveToken: Int = 0) {
         if (settingsSaveToken > 0 && settingsSaveToken == lastSettingsSaveToken) {
-            Logger.d(TAG, "onSettingsSaved — token $settingsSaveToken already processed, skipping")
             return
         }
         lastSettingsSaveToken = settingsSaveToken
-        Logger.d(TAG, "onSettingsSaved — new url=${appSettings.apiBaseUrl}")
         // Mark as loading immediately so the UI never sees empty-data + isLoading=false.
         // _allBooks is intentionally NOT cleared here — old books remain visible while
         // the new server's books load, preventing a "no books" flash.
