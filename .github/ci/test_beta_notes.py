@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
-from beta_notes import FOOTER, NOTHING_TO_NAME, PLAY_LIMIT, in_the_app, last_beta, notes, title  # noqa: E402
+from beta_notes import FOOTER, NOTHING_TO_NAME, PLAY_LIMIT, in_the_app, last_beta, notes, title, typed  # noqa: E402
 
 
 class LastBetaTest(unittest.TestCase):
@@ -54,6 +54,15 @@ class NotesTest(unittest.TestCase):
         self.assertLessEqual(len(text), PLAY_LIMIT)
         self.assertGreater(len(text), PLAY_LIMIT - 65)
         self.assertTrue(text.endswith(FOOTER))
+
+
+class TypedTest(unittest.TestCase):
+
+    def test_a_bar_or_a_new_line_ends_a_line(self):
+        self.assertEqual(["One", "Two", "Three"], typed("One | - Two\nThree |"))
+
+    def test_nothing_written_is_nothing(self):
+        self.assertEqual([], typed(" | \n"))
 
 
 if __name__ == "__main__":

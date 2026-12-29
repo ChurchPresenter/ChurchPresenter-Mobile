@@ -50,6 +50,8 @@ Do these in order. Nothing is scheduled until step 5.
 ## Running it
 
 - **A beta right now**: Store Release with **Public beta** ticked.
+- **Write the notes yourself**: fill in **Public beta notes** on that run, with `|` between lines. They replace
+  the pull request titles for that run only.
 - **Pause the scheduled ones**: set `SCHEDULED_BETA` to `false`.
 - **Stop new people joining**: turn off the public link in TestFlight, pause open testing in Play Console, and
   empty both links in the website's `mobileBeta.ts`.
