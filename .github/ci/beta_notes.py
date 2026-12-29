@@ -8,6 +8,9 @@ since then counts, unless it touched only files that are not in the app (documen
 
 Writes the "what to test" notes, made from the pull request titles, to the folder:
 `play/whatsnew-en-US` (Google Play, 500 characters) and `testflight.txt` (TestFlight, 4000).
+When the NOTES environment variable has text, its lines are used instead of the titles; `|` also ends a line,
+because the Run workflow form has only one.
+
 Sets the step output `changed` to true or false. Needs the full history and the tags.
 """
 import os
@@ -44,6 +47,12 @@ def title(subject, body):
     """A merge commit's pull request title is the first line of its body; any other commit is its own title."""
     first = body.strip().splitlines()[:1]
     return first[0].strip() if subject.startswith("Merge pull request") and first else subject
+
+
+def typed(text):
+    """The lines of notes written by hand, without blank ones or a leading dash."""
+    lines = (re.sub(r"^[-•*]\s+", "", line.strip()) for line in re.split(r"[|\n]", text))
+    return [line for line in lines if line]
 
 
 def notes(titles, limit):
@@ -84,12 +93,13 @@ def main(folder):
     base = last_beta(store_tags())
     titles = list(app_changes(base))
     changed = bool(titles) or base is None
+    shown = typed(os.environ.get("NOTES", "")) or titles
     os.makedirs(os.path.join(folder, "play"), exist_ok=True)
     for path, limit in (("play/whatsnew-en-US", PLAY_LIMIT), ("testflight.txt", TESTFLIGHT_LIMIT)):
         with open(os.path.join(folder, path), "w", encoding="utf-8") as out:
-            out.write(notes(titles, limit))
+            out.write(notes(shown, limit))
     print(f"Last public beta: {base or 'none'}. Changes in the app since: {len(titles)}")
-    print(notes(titles, TESTFLIGHT_LIMIT))
+    print(notes(shown, TESTFLIGHT_LIMIT))
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write(f"changed={'true' if changed else 'false'}\n")

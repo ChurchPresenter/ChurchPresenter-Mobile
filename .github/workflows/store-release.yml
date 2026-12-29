@@ -45,6 +45,11 @@ on:
         description: "Public beta: open testing on Play (whatever the track below says) and the public TestFlight group"
         type: boolean
         default: false
+      notes:
+        description: "Public beta notes, lines separated by | (empty: the pull request titles)"
+        type: string
+        required: false
+        default: ""
       android:
         description: Upload to Google Play
         type: boolean
@@ -106,6 +111,8 @@ jobs:
 
       - name: Write the beta notes
         id: notes
+        env:
+          NOTES: ${{ inputs.notes }}
         run: python3 .github/ci/beta_notes.py "$RUNNER_TEMP/beta-notes"
 
       - name: Decide what to release
