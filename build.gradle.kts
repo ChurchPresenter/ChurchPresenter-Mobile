@@ -1,8 +1,15 @@
 // AGP brings vulnerable versions onto the build classpath, and into every module through its lint
 // tool: Bouncy Castle 1.80.2 (GHSA-9pwp-9qqc-pr26, GHSA-qp49-qgx5-5m26), Guava 33.4.0
 // (GHSA-xxph-c9ww-hj94), jose4j 0.9.5 (GHSA-3677-xxcr-wjqv) and jdom2 2.0.6 (GHSA-2363-cqg2-863c).
+// Its analytics bring httpclient 4.5.6 (CVE-2020-13956) and commons-compress brings commons-lang3
+// 3.16.0 (CVE-2025-48924); Kotlin's Swift export brings opentelemetry-api 1.41.0 (CVE-2026-45292).
 // All are held at the catalog's patched versions here, in every module below, and in build-logic;
 // Guava keeps the flavor (-jre or -android) that was asked for.
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
+import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnPlugin
+import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnRootExtension
+
 buildscript {
     configurations.classpath {
         resolutionStrategy.eachDependency {
@@ -10,6 +17,9 @@ buildscript {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
                 "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
                 "org.jdom" -> if (requested.name == "jdom2") useVersion(libs.versions.jdom2.get())
+                "org.apache.commons" -> if (requested.name == "commons-lang3") useVersion(libs.versions.commons.lang3.get())
+                "org.apache.httpcomponents" -> if (requested.name == "httpclient") useVersion(libs.versions.httpclient.get())
+                "io.opentelemetry" -> if (requested.name == "opentelemetry-api") useVersion(libs.versions.opentelemetry.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
@@ -40,6 +50,9 @@ subprojects {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
                 "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
                 "org.jdom" -> if (requested.name == "jdom2") useVersion(libs.versions.jdom2.get())
+                "org.apache.commons" -> if (requested.name == "commons-lang3") useVersion(libs.versions.commons.lang3.get())
+                "org.apache.httpcomponents" -> if (requested.name == "httpclient") useVersion(libs.versions.httpclient.get())
+                "io.opentelemetry" -> if (requested.name == "opentelemetry-api") useVersion(libs.versions.opentelemetry.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
@@ -48,6 +61,11 @@ subprojects {
         }
     }
 }
+
+// Ktor's web client names ws 8.18.0, which has known denial-of-service holes. After changing the
+// version, run `./gradlew kotlinWasmUpgradeYarnLock` and commit kotlin-js-store/wasm/yarn.lock.
+plugins.withType<YarnPlugin> { the<YarnRootExtension>().resolution("ws", libs.versions.ws.get()) }
+plugins.withType<WasmYarnPlugin> { the<WasmYarnRootExtension>().resolution("ws", libs.versions.ws.get()) }
 
 // What every module used to repeat -- detekt and its plugins, the JaCoCo floor, the test
 // conventions -- lives in build-logic/ as convention plugins (`cp.*`), applied by each module's own

@@ -16,7 +16,7 @@ dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.kotlin.get()}")
 }
 
-// Bouncy Castle, Guava, jose4j and jdom2 held at patched versions; the root build says why.
+// The vulnerable build libraries held at patched versions; the root build says why.
 configurations.configureEach {
     if (isCanBeResolved) {
         resolutionStrategy.eachDependency {
@@ -24,6 +24,9 @@ configurations.configureEach {
                 "org.bouncycastle" -> useVersion(libs.versions.bouncycastle.get())
                 "org.bitbucket.b_c" -> useVersion(libs.versions.jose4j.get())
                 "org.jdom" -> if (requested.name == "jdom2") useVersion(libs.versions.jdom2.get())
+                "org.apache.commons" -> if (requested.name == "commons-lang3") useVersion(libs.versions.commons.lang3.get())
+                "org.apache.httpcomponents" -> if (requested.name == "httpclient") useVersion(libs.versions.httpclient.get())
+                "io.opentelemetry" -> if (requested.name == "opentelemetry-api") useVersion(libs.versions.opentelemetry.get())
                 "com.google.guava" -> if (requested.name == "guava") {
                     val flavor = if (requested.version.orEmpty().endsWith("-android")) "android" else "jre"
                     useVersion(libs.versions.guava.get().substringBefore('-') + "-" + flavor)
